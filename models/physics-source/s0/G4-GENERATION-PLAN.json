@@ -1,0 +1,77 @@
+{
+ "schema": "physics-source-s0-g4-generation-plan",
+ "written_utc": "2026-11-27T23:44:34Z",
+ "written_before": "any G4 walk of a table body of the prefix B0000-B0599, and before the pilot below",
+ "scope": "step S0, generator G4 (PROTOCOL.md 7.5, 7.7); simulation of table bodies on reference walks of the 18 known training people; no test-group byte is read",
+ "authority": [
+  "PROTOCOL.md sections 7.4, 7.5, 7.7",
+  "LEAD-DECISIONS.json decisions 1, 3, 7 and 10",
+  "GATE-THRESHOLDS-P12.json (frozen)",
+  "G4C-ENGINEERING.json (the controller and its attempts on the nominal body)"
+ ],
+ "gate": {
+  "file": "GATE-THRESHOLDS-P12.json",
+  "sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+  "judge": "gate_apply_p12.per_walk; corpus criteria gate_apply_p12.corpus"
+ },
+ "controller": {
+  "design": "base_sb (TrackerWB of g4c_control.py on the contact-consistent references of g4c_reference.py)",
+  "departures_from_protocol_text": "the protocol describes proportional-derivative joint torques followed by static optimisation; the controller that walks solves one bounded least-squares problem for the 80 activations and the 6 root residual components every 10 ms, with foot-placement feedback, and its residual caps are half the protocol caps. Recorded in G4C-ENGINEERING.json; whether this needs protocol version 2 is for the separate reviewer.",
+  "candidate_settings": {
+   "B52": {
+    "file": "G4-SETTING-B52.json",
+    "sha256": "d1e167000b592745641e424ea66d2ee9aed27e719d141e014781ecef09a288be",
+    "nominal_body_54_references": {
+     "walks_lasting_12_s": 46,
+     "walks_passing_the_gate": 6
+    }
+   },
+   "B53": {
+    "file": "G4-SETTING-B53.json",
+    "sha256": "8cf86720f9dd6ae8ad3c4a1dd466a0ed4a88098205d7d0a3a3c1a03944ffc51a",
+    "nominal_body_54_references": {
+     "walks_lasting_12_s": 42,
+     "walks_passing_the_gate": 7
+    },
+    "difference": "reference vertical-acceleration weight w_zacc 0.002"
+   }
+  },
+  "choice_rule": "Pilot on the 64 development bodies B0600-B0663, which lie outside every generator prefix of ALLOCATION.json (G4 B0000-B0599, G1 B0000-B0127, G3c B0000-B0031, G3f B0000-B0015). Both settings run the same three reference walks per body (the rule below). The setting with more passing bodies is taken; on a tie the one with more passing walks; on a further tie B52. The pilot walks are development: they enter no corpus, no register count and no rule.",
+  "frozen_after_choice": "the chosen setting file and the code are frozen before the first walk of a prefix body; the prefix is run once. A process that crashes is restarted and continues with the bodies that have no record; no recorded body is rerun."
+ },
+ "checks_before_this_plan": {
+  "reproduction": "two nominal-body walks of attempt B52-s3-g12i1-all54 (references SUBJ011 trial 2 and SUBJ062 trial 1) were rerun with the current code: fall time, gate result, speed and stance peak numbers are identical to the attempt register",
+  "runner_smoke_test": "one development body (B1023, outside every prefix and outside the pilot) was run with g4_generate.py and setting B52: 3 walks of 12 s, 0 passing, 38 s of wall time on one CPU"
+ },
+ "protocol_run": {
+  "bodies": "B0000-B0599",
+  "walks_per_body": 3,
+  "walk_s": 12,
+  "runner": "g4_generate.py through slots_hold.py and g4_generate_lanes.py",
+  "cpus": "16-23 (8 single-thread lanes, shared slot folder; the walking-scale track keeps 24-31)",
+  "reference_rule": "walk w of body B takes the reference walk with the smallest sha256('physics-source-g4-ref-v1|' + body id + '|' + w + '|' + subject code + '|' + author trial index)",
+  "reference_pool_in_S0": "the 54 walks of the 18 known training people for which references exist (G4-REFERENCES-D7.json; three author trials per person, SUBJ082 trials 1, 3 and 4). The binding lists 159 candidate walks (54 plus 105 of the people added from the walking-scale allocation); references of the added people do not exist in step S0, so the S0 run applies the rule to the 54. The assignment over 159 walks is for the S2 corpus.",
+  "target_speed": "speed factor x reference speed x sqrt(stature / reference stature), clipped to 0.95-1.70 m/s (g4_track.target_speed)",
+  "root_residual": "logged per walk; judged by the gate criterion (RMS at most 5% of body weight)"
+ },
+ "rules_applied_after_the_run": {
+  "body": "a body passes if at least 2 of its 3 walks pass the per-walk gate",
+  "count": "at least 128 distinct passing bodies",
+  "coverage": "for each of the ten factors of section 7.4, the passing bodies must span at least 80% of the factor range: (largest - smallest unit coordinate u of ALLOCATION.json over the passing bodies) >= 0.80. For body mass index the drawn value (before the mass clip) is used.",
+  "corpus": "joint box and per-plate onset rate (plates 1 and 2) over the passing walks of passing bodies; the same numbers over all passing walks are reported, not used",
+  "failure_register": "every body that does not pass is listed with its failed criteria per walk"
+ },
+ "time_box": {
+  "g4_work_began_utc_about": "2026-11-27T13:49Z",
+  "protocol_box_days": 2,
+  "box_ends_utc_about": "2026-11-29T13:49Z",
+  "lead_decision": 1
+ },
+ "if_g4_fails": "the corrected G1-cal objective (one that never rewards a shorter rollout) is recorded before the one proper G1-cal try (lead decision 2); if that try fails too, the negative feasibility result is written and the test group stays sealed (PROTOCOL.md 7.7)",
+ "not_done_here": [
+  "no G3c before G4 passes",
+  "no test-group file is opened",
+  "no weights are trained"
+ ],
+ "later_runs": "a further G4 run with a changed controller inside the time box would be a separate run with its own plan record written first; the records of this run stay as they are"
+}

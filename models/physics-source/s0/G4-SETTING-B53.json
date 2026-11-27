@@ -1,0 +1,41 @@
+{
+ "name": "B53",
+ "source_attempt": "B53-s3-g12i1-z002-all54",
+ "design": "base_sb",
+ "tracker_kw": {
+  "inertia_weights": false,
+  "mode": "simbicon",
+  "stance_ik": false,
+  "w_joint_names": {
+   "hip_flexion": 1.0,
+   "hip_adduction": 1.0,
+   "hip_rotation": 0.4092888498295605,
+   "knee_angle": 1.0,
+   "ankle_angle": 0.3,
+   "subtalar_angle": 0.1596404666672124,
+   "mtp_angle": 0.04364972997260649
+  },
+  "f_joint": 6.017816866979073,
+  "lambda_act": 0.13186681503495298,
+  "lambda_dact": 0.05144816864833051,
+  "lambda_res": 3.4122773931102985,
+  "lambda_dres": 0.14587178544741028,
+  "w_root_t": 5.969160628448809,
+  "w_root_r": 3.323447839262623,
+  "f_root_xy": 0.7362161641020333,
+  "f_root_z": 1.984734981858235,
+  "f_root_rot": 3.0000000000000004,
+  "cp": 1.2958625981173413,
+  "cv": 0.05766984865094807,
+  "az_up_g": 0.16154659735025442,
+  "toeoff_lift_m": 0.012477919221811332,
+  "plant_after_swing": 0.736718932847039,
+  "fb_ramp": 0.6185609216564503,
+  "cap_scale_f": 0.5
+ },
+ "reference_kw": {
+  "clearance_max": 0.02,
+  "clearance_ramp_off": 0.5,
+  "w_zacc": 0.002
+ }
+}
