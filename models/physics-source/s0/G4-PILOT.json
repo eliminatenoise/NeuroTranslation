@@ -1,0 +1,183 @@
+{
+ "schema": "physics-source-s0-g4-pilot",
+ "written_utc": "2026-11-27T23:55:38Z",
+ "written_before": "any G4 walk of a table body of the prefix B0000-B0599",
+ "plan": {
+  "file": "G4-GENERATION-PLAN.json",
+  "sha256": "0d157b66f49c9b36b1276c5abb3cff55a48747c648f30d6c39fc782e12257e77"
+ },
+ "kind": "simulated, reference-tracking; development walks: they enter no corpus, no register count and no rule",
+ "bodies": "B0600-B0663 (64 development bodies outside every generator prefix)",
+ "walks_per_body": 3,
+ "walk_s": 12,
+ "reference_pool_walks": 54,
+ "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+ "judge": "gate_apply_p12.per_walk; register by g4_register.py",
+ "cpus": "16-23 through the shared slot folder, one single-thread lane per CPU; one setting after the other",
+ "results": {
+  "B52": {
+   "setting_file": "G4-SETTING-B52.json",
+   "setting_sha256": "d1e167000b592745641e424ea66d2ee9aed27e719d141e014781ecef09a288be",
+   "bodies": "B0600-B0663",
+   "bodies_run": 64,
+   "walks": 192,
+   "walks_lasting_12_s": 116,
+   "walks_passing": 6,
+   "bodies_by_passing_walks": {
+    "0": 59,
+    "1": 4,
+    "2": 1
+   },
+   "bodies_passing": 1,
+   "passing": [
+    "B0642"
+   ],
+   "failed_criteria_counts_over_all_walks": {
+    "no_fall": 76,
+    "speed": 62,
+    "cadence": 120,
+    "peak_force": 175,
+    "stance_time": 159,
+    "double_support": 86,
+    "flight": 82,
+    "closure": 34,
+    "tracking_residual": 34,
+    "error": 0
+   },
+   "failed_criteria_counts_over_walks_lasting_12_s": {
+    "no_fall": 0,
+    "speed": 3,
+    "cadence": 45,
+    "peak_force": 99,
+    "stance_time": 83,
+    "double_support": 29,
+    "flight": 9,
+    "closure": 0,
+    "tracking_residual": 0,
+    "error": 0
+   },
+   "only_failed_criterion_counts": {
+    "double_support": 2,
+    "peak_force": 23,
+    "stance_time": 7
+   },
+   "medians_over_walks_lasting_12_s": {
+    "stance_peak_median_bw": 1.3062230801997292,
+    "stance_peak_p99_bw": 1.9983885914360293,
+    "speed_m_s": 1.1181081173147733,
+    "cadence_steps_min": 126.0,
+    "double_support_median": 0.24643553266714233,
+    "residual_force_rms_bw": 0.04589177662573814
+   },
+   "distinct_reference_people_among_passing_walks": 4,
+   "timing": {
+    "walk_wall_s_sum": 1477.3105377280153,
+    "walk_wall_s_median": 10.115275580319576,
+    "body_wall_s_sum": 2146.734244003659,
+    "body_wall_s_median": 34.90214659401681,
+    "first_finished_utc": "2026-11-27T23:45:28Z",
+    "last_finished_utc": "2026-11-27T23:49:57Z"
+   },
+   "register_file": "logs/g4gen/pilot/PILOT-REGISTER-B52.json",
+   "register_sha256": "480679afc0187db596bc25a1fd2f4a46c3797416165886c90f057b81c1153881"
+  },
+  "B53": {
+   "setting_file": "G4-SETTING-B53.json",
+   "setting_sha256": "8cf86720f9dd6ae8ad3c4a1dd466a0ed4a88098205d7d0a3a3c1a03944ffc51a",
+   "bodies": "B0600-B0663",
+   "bodies_run": 64,
+   "walks": 192,
+   "walks_lasting_12_s": 120,
+   "walks_passing": 12,
+   "bodies_by_passing_walks": {
+    "0": 52,
+    "1": 12
+   },
+   "bodies_passing": 0,
+   "passing": [],
+   "failed_criteria_counts_over_all_walks": {
+    "no_fall": 72,
+    "speed": 53,
+    "cadence": 124,
+    "peak_force": 169,
+    "stance_time": 157,
+    "double_support": 84,
+    "flight": 75,
+    "closure": 27,
+    "tracking_residual": 27,
+    "error": 0
+   },
+   "failed_criteria_counts_over_walks_lasting_12_s": {
+    "no_fall": 0,
+    "speed": 3,
+    "cadence": 56,
+    "peak_force": 97,
+    "stance_time": 85,
+    "double_support": 28,
+    "flight": 8,
+    "closure": 0,
+    "tracking_residual": 0,
+    "error": 0
+   },
+   "only_failed_criterion_counts": {
+    "peak_force": 20,
+    "stance_time": 4
+   },
+   "medians_over_walks_lasting_12_s": {
+    "stance_peak_median_bw": 1.3035423124109542,
+    "stance_peak_p99_bw": 1.805330362205165,
+    "speed_m_s": 1.1382677793490046,
+    "cadence_steps_min": 132.0,
+    "double_support_median": 0.23486340173328307,
+    "residual_force_rms_bw": 0.04599778198510966
+   },
+   "distinct_reference_people_among_passing_walks": 9,
+   "timing": {
+    "walk_wall_s_sum": 1509.4706685787532,
+    "walk_wall_s_median": 10.214891864452511,
+    "body_wall_s_sum": 2244.148373288568,
+    "body_wall_s_median": 35.35444633895531,
+    "first_finished_utc": "2026-11-27T23:50:23Z",
+    "last_finished_utc": "2026-11-27T23:54:55Z"
+   },
+   "register_file": "logs/g4gen/pilot/PILOT-REGISTER-B53.json",
+   "register_sha256": "f3681a499b0f061578aaad5791bfc98839bc084b0f06e0ce771ca348ab366c72"
+  }
+ },
+ "choice": {
+  "rule": "the setting with more passing bodies; on a tie the one with more passing walks; on a further tie B52 (G4-GENERATION-PLAN.json)",
+  "passing_bodies": {
+   "B52": 1,
+   "B53": 0
+  },
+  "passing_walks": {
+   "B52": 6,
+   "B53": 12
+  },
+  "chosen": "B52",
+  "decided_by": "more passing bodies",
+  "note": "B53 has more passing walks (12 against 6) but they fall on 12 different bodies, so no body has two; B52 has one body with two passing walks. The rule written before the pilot counts bodies first, so it is applied as written."
+ },
+ "frozen_for_the_protocol_run": {
+  "setting_file": "G4-SETTING-B52.json",
+  "setting_sha256": "d1e167000b592745641e424ea66d2ee9aed27e719d141e014781ecef09a288be",
+  "code_sha256": {
+   "g4_generate.py": "9d7a3e9c1068a181b49bd88ae41aae9a4df067d0c6258a02e3993957f4dce449",
+   "g4c_track.py": "77a0571d81f3a64c5f52228fd14bc367429a988eef25c945d8e1ca74c63959b3",
+   "g4c_reference.py": "a9b36ccfaef22405724c99ca28dde2c2fdeef89f8bc81940530ae649d1277c27",
+   "g4c_designs.py": "e821f446e6bd04359b468b73f6242237bd46fe086113697b6ccd4ae7b033c789",
+   "g4c_control.py": "5f87ab289f3d15be0972993b1924910ffc10950f41b2b3c8082ec1c613d09c6f",
+   "g4_track.py": "677017fed474e774cd56696b3ca1368e914d55200db0df7a9e7e6599c0f12007",
+   "g4_reference.py": "30201730e75f1bb7d65479772fc0377ef9b9d56cb63e3af35383b4521d1dc6ba",
+   "gate_apply.py": "148eb8fd4a32f059af77e8d4a3caf8c66004cd5d38e566f23c726dbe15c1200b",
+   "gate_apply_p12.py": "e46b21185d507ea7d3b33d3bc35a5996893a4a82e8cca96e250a10ebf5f2fe91",
+   "body_scaling.py": "6a3a4b25c7d5a3e74b7d4bd239d5176208156f88a5e5e209fd1d5e18bba2a53f",
+   "vlab_sensors.py": "7b8833f2e8a58b922f1291bdfc632adba79f3e755dbc2b2e72643412ac8b3c5e",
+   "vlab_record.py": "7c79a76d36097c27f18e4091192e8251642e7d5efedd0ffe84b7f57765625f20",
+   "task_definition.py": "4fb58de66e708d2848ed979e43207d6b4daa01b94a5cb87dba5e0d908554a93f"
+  },
+  "g4_register.py_sha256": "ed613f95590e2d88eb6322f426704d87847519e1f260b3ca431bc8d291f4cb05",
+  "statement": "the protocol run on B0000-B0599 uses this setting file and this code unchanged; it is run once"
+ },
+ "what_the_pilot_shows": "With either setting about 60% of the walks last 12 s and 3% to 6% pass the per-walk gate; the stance peak force is the criterion that fails most often among walks that last (the median over those walks of the 99th-percentile stance peak is 2.0 body weights for B52 and 1.8 for B53, against the limit of 1.5), then stance time and cadence. One of 64 development bodies passes with B52 and none with B53."
+}
