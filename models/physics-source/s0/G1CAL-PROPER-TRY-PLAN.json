@@ -1,0 +1,65 @@
+{
+ "schema": "physics-source-s0-g1cal-proper-try-plan",
+ "written_utc": "2026-11-27T23:57:20Z",
+ "written_before": "any rollout of the try; the G4 table-body run is still going and its result is not known",
+ "authority": [
+  "PROTOCOL.md 7.5 (G1-cal) and 7.7 (stop rule)",
+  "LEAD-DECISIONS.json decision 2"
+ ],
+ "run_only_if": "the G4 run on B0000-B0599 does not meet the rules of G4-GENERATION-PLAN.json (fewer than 128 passing bodies, or coverage or corpus criteria not met). If G4 passes, this try is not run.",
+ "why_the_early_run_does_not_count": "the early objective (g1cal_search.py) was J = J_G1 - 2 x (P_peak + P_stance + P_ds) with penalties that did not depend on the rollout length, so a walker that fell before two complete stances could score higher than one that walked longer with hard landings (lead decision 2). It is reported and not counted.",
+ "corrected_objective": {
+  "J": "t_s + EPS x Q",
+  "EPS_s": 0.009,
+  "Q": "1 - (C_V x r_v + C_A x r_a + C_G x P_g) / (C_V + C_A + C_G), in [0, 1]; 0 for a rollout of zero length",
+  "C_V": 0.4,
+  "C_A": 0.4,
+  "C_G": 0.8,
+  "r_v": "time mean of the G1 speed penalty rate min(|v - v_target| / v_target, 1)",
+  "r_a": "time mean of the G1 effort penalty rate min(mean(activation^3) / 0.05, 1)",
+  "P_g": "(min(P_peak, 1) + P_stance + min(P_ds, 1)) / 3; 1 for a rollout with fewer than 2 complete stances",
+  "P_peak": "distance of the median stance peak (body weights) from 1.00-1.30 plus the excess of the 99th percentile over 1.50",
+  "P_stance": "share of stances outside the frozen stance-time range 0.3229-0.8307 s",
+  "P_ds": "distance of the median double-support share of the stride from 0.15-0.30, divided by 0.15",
+  "property": "t_s is a multiple of the 10 ms control step and EPS x Q is at most 0.009 s, so of two rollouts the longer one always has the higher J, whatever the penalties; speed, effort and the gate targets rank rollouts of equal length, in particular all that last 12 s",
+  "gate_targets_from": {
+   "file": "GATE-THRESHOLDS-P12.json",
+   "sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "note": "fixed literature values and the training-people stance-time range; no measured walk is read"
+  }
+ },
+ "search": {
+  "as": "g1_search.run_nominal, unchanged",
+  "body": "NOMINAL (unit factors)",
+  "target_speed_m_s": 1.25,
+  "start": "shipped reflex parameters (46)",
+  "population": 24,
+  "pilot": "three mappings x 20 generations",
+  "rollouts_cap": 6000,
+  "restart_rule": "40 generations without a gain of more than 0.01 in J, restart at 0.5 sigma from the best",
+  "seed": 20261127,
+  "horizon_s": 12,
+  "cpus": "16-23 through the shared slot folder (8 single-thread workers); the result does not depend on the number of workers"
+ },
+ "pass_rule": "the best rollout lasts 12 s and its recorded walk (g1_walk.record_walk) passes the per-walk gate (gate_apply_p12.per_walk plus the external-force check of gate_judge.py). Only then do bodies B0000-B0127 follow with 1,200 rollouts each from the nearest solved body, three target speeds each, and the 128-body, coverage and corpus rules. Otherwise G1-cal has failed after the nominal body and the stop rule of PROTOCOL.md 7.7 applies.",
+ "one_try": "the search is run once with this file and this seed; no second objective, budget or seed is tried",
+ "checks_before_the_try": {
+  "ordering": "for every rollout length from 0.02 s to 12 s, J of a rollout with the worst quality is at least 0.001 s above J of a rollout one control step shorter with the best quality (computed with the quality function of the code)",
+  "code_path": "one rollout of the shipped start parameters on the nominal body (mapping consistent), no search: it falls at 0.25 s, Q = 0.158, J = 0.2514"
+ },
+ "limits": [
+  "among rollouts that fall, the gate targets act only between rollouts of exactly equal length; the search is in effect a search for a walker that lasts, and the gate targets shape it only once rollouts reach 12 s",
+  "the restart rule counts a gain only above 0.01 in J, so a gain in Q alone does not reset its counter (rule unchanged from G1)",
+  "G1 with its own objective reached 3.1 s in 6,000 rollouts and 4.18 s at 16 times the cap (S0 part 0c)"
+ ],
+ "code_sha256": {
+  "g1cal2_search.py": "aa8f5b4966ade4930ed0536131e937514f01bd79863bb04ec11696f1309ce845",
+  "g1cal_search.py": "9b4a1899a990e6f50410d7dde3901c63a49cb620ce894d1f3475a3392e974378",
+  "g1_search.py": "2020050b12f6da6eb5a9b48632d1afddead2129d6193b5ef27db979ef7c7154b",
+  "g1_reflex.py": "2faac316df0346cd339c710930ba801c05d71ac6f90f687ebb00a92915369540",
+  "g1_walk.py": "b2a4fe88d7aaea17dee826ffa3ded1418b6cc4363529308b9c702b6108168982",
+  "cmaes.py": "e5034f7076db6c818593cee401d2502b026efd8a0a3c2998f643cfba2544c121",
+  "body_scaling.py": "6a3a4b25c7d5a3e74b7d4bd239d5176208156f88a5e5e209fd1d5e18bba2a53f",
+  "gate_apply_p12.py": "e46b21185d507ea7d3b33d3bc35a5996893a4a82e8cca96e250a10ebf5f2fe91"
+ }
+}
