@@ -1,0 +1,114 @@
+{
+ "schema": "physics-source-s0-lead-decisions-v1",
+ "recorded_utc": "2026-11-27T14:54:53Z",
+ "what_this_is": "The lead's decisions on the open items of step S0, copied verbatim in field 'text'. The other fields of each decision are pointers to the S0 records they settle. Recorded and committed before any G4 walk is generated. They enter BINDING.json revision 2.",
+ "protocol": {
+  "version": 1,
+  "PROTOCOL.json_sha256": "6dc2af9f1b77c7e86ba86a607a57bccfb6de3da408571fb289a9f654cae4e13b",
+  "PROTOCOL.md_sha256": "a8a575d3a97a199967a653617e647f34aa4cf60c87d65c2ac87501a46fc499ef",
+  "commit": "e01ae83"
+ },
+ "binding": {
+  "revision_1_commit": "d3ec3bb",
+  "revision_1_BINDING.json_sha256": "1d4913ad5dfea027d4906e707c0e586ee31b479e37e448815fcddd7a05845d59",
+  "goes_into": "revision 2"
+ },
+ "state_when_recorded": {
+  "G4_walks_generated": 0,
+  "G4_walks_judged": 0,
+  "test_group": "listed in BINDING.json revision 1 (not yet on main); no byte opened",
+  "test_group_bytes_opened": 0,
+  "reserved_bytes_opened": 0,
+  "GATE-THRESHOLDS-P12.json": "not computed yet"
+ },
+ "decisions": [
+  {
+   "number": 1,
+   "text": "G4 gets the rest of its 2-day protocol time box.",
+   "settles": "S0 review, major item 1: G4 had been tried for less than an hour of its 2-day time box (PROTOCOL.md 7.5).",
+   "g4_work_before_this_record": "Part 0e: marker extraction of the 54 training walks (logs/g4/PIG-EXTRACT.json, written 2026-11-27T13:49:55Z), reference gait cycles v1 to v5, and controller trials of 5 tracking designs on the nominal body and 3 references (logs/g4/G4-CONTROLLER-TRIALS.json, written 2026-11-27T14:22:32Z). Every trial fell between 0.51 and 2.02 s. No trial was judged against a gate file, and none reached the 2 s warm-up, so none gives steady-part numbers or gate rows."
+  },
+  {
+   "number": 2,
+   "text": "The early G1-cal run does not count as the protocol's one G1-cal try: it ran before G4 was judged and its objective rewarded falling early; if G4 fails, one proper G1-cal try is made with an objective that never rewards a shorter rollout (record the corrected objective before running it).",
+   "settles": "S0 review, major item 2.",
+   "early_run": "logs/g1cal/nominal (SUMMARY.json sha256 aeafac3fcc8ee160fd97619a191f0b63467423a73cfb5e8ae10d17d8da08c716): best rollout fell at 0.99 s with 2 stances; longest rollout 2.97 s. It stays in the S0 records as a reported run.",
+   "corrected_objective": "not recorded yet; it is recorded and committed before the proper G1-cal try runs, and that try runs only if G4 fails."
+  },
+  {
+   "number": 3,
+   "text": "The realism gate that judges every generator uses plates 1 and 2 only, the plates the bound walking-scale adapter scores: freeze GATE-THRESHOLDS-P12.json from the 18 training people's plate 1-2 rows by the same rules (10% widening) now, before any G4 walk exists; the plates 1-4 file stays as a record.",
+   "settles": "S0 review, major item 3.",
+   "implemented_by": "GATE-THRESHOLDS-P12.json and gate_thresholds_p12.py, computed and committed after this file.",
+   "record_kept": "GATE-THRESHOLDS.json (plates 1-4), sha256 85829a62faae8235f516c006c93c79a8aa2669a86cd1502c0b0011966827d7b5, frozen 2026-11-27T13:47:39Z."
+  },
+  {
+   "number": 4,
+   "text": "The scaling engine's three departures are accepted as engineered and recorded (exact constant-leg-length thigh/shank split; length ranges scaled by the per-muscle median length ratio; the third as described in part 0b).",
+   "settles": "S0 review, minor item on the scaling engine (S0-PART-0B-RECORD.json problems 1-3, sha256 d043cd4df3e9de4bc4b8d2f331068345e674646a6e919c4a7ee0fd0b5f11ba07).",
+   "departures": [
+    "Thigh/shank split: thigh a = (Lt + Ls) / (Lt + Ls / f), shank b = a / f, with nominal Lt = 0.404425 m and Ls = 0.4 m. The ratio changes by exactly f at constant leg length. The factors differ from the PROTOCOL.json form (thigh x sqrt(f), shank / sqrt(f)) by at most 5.8e-4.",
+    "Muscle length ranges: MuJoCo's compile-time length-range computation does not converge on this model. Each muscle's shipped length range and tendon spring length are multiplied by the median, over a 16,384-configuration joint grid, of its scaled-to-nominal muscle-tendon length ratio. The factor is exactly 1 at unit factors and exactly s under uniform scaling.",
+    "Maximum shortening velocity: the table value is written into MuJoCo's vmax, whose unit is the muscle's L0 per second (nominal 10 in every MyoLeg muscle), not OpenSim's optimal fibre lengths per second."
+   ]
+  },
+  {
+   "number": 5,
+   "text": "MyoGen: at most 25 core-hours, 6 MUAP sets (BF, GAS, RF, ST, TA, VL) at the package-default geometry and the nominal fat depth, shared by both sides and all bodies; time the spike trains before S2; all MyoGen-derived arms stay private, scores only.",
+   "settles": "S0 review, minor item on MyoGen cost (S0-PART-0D-RECORD.json cap proposal, sha256 266499b017e6518efdc5ae95f332d45cb4e507a58a7005ba57bf18e548503ec4).",
+   "licence": "MyoGen is AGPL-3.0-or-later; its outputs and every model trained on them stay private, scores only (PROTOCOL.md 7.6)."
+  },
+  {
+   "number": 6,
+   "text": "CR-EMG is accepted as frozen (9709ac1d); its spectral offset is reported, not tuned.",
+   "frozen_file": "cr_emg.py sha256 9709ac1db1f3d0f0f6bf23d11bfaeccb8a80ae3a364d8b4dbc09dbf47299056d",
+   "spectral_offset_reported": "Part 0d: simulated median frequency 86-100 Hz against measured 66-94 Hz (median over people per channel); 8-30 Hz above the measured value on 9 of 12 channels."
+  },
+  {
+   "number": 7,
+   "text": "Body descriptors: a static-trial height more than 10% away from the marker-estimated stature is replaced by the marker estimate (SUBJ047 164.5 read as cm is 1645 mm; SUBJ075 1915 mm becomes the marker estimate), chosen now on training people only.",
+   "marker_estimate": "highest static-trial median head-marker height (LFHD, RFHD, LBHD, RBHD) plus 50 mm, the rule of PROTOCOL.md 5.4 source 2",
+   "application_on_the_18_training_people": [
+    {
+     "subject_code": "SUBJ047",
+     "static_trial_height": 164.5,
+     "marker_estimate_mm": 1664.2,
+     "body_vector_height_mm": 1645.0,
+     "how": "164.5 read as cm; 1645 mm is 1.2% from the marker estimate"
+    },
+    {
+     "subject_code": "SUBJ075",
+     "static_trial_height_mm": 1915.0,
+     "marker_estimate_mm": 1620.1,
+     "body_vector_height_mm": 1620.1,
+     "how": "18.2% from the marker estimate; replaced by it"
+    },
+    {
+     "other_16": "recorded height kept; largest difference from the marker estimate 2.95% (SUBJ112)"
+    }
+   ],
+   "source": "logs/BODY-DESCRIPTORS-18.json, sha256 54d2fd064f157b4249eec5f794481774e0ab9ee71f0490066926c231fcfe9b17",
+   "applies_to": "the body vector (PROTOCOL.md 5.4) and the reference stature in the G4 target-speed rule (PROTOCOL.md 7.5). Body weight is unchanged (Bodymass x 9.81 m/s^2 for all 18).",
+   "code_note": "g4_reference.py as committed in part 0e takes the marker estimate for every flagged height, which gives SUBJ047 1664.2 mm; G4 references built from now on use 1645 mm."
+  },
+  {
+   "number": 8,
+   "text": "Variant K's lag: 160 ms (the 1% impulse-response rule), fixed now.",
+   "source": "logs/feasibility/VARIANT-K-LAG.json, sha256 9c7195c0569b8bffb5accf79bc70289f0508c441ef5a91fdaabedade075ef44f",
+   "rule": "smallest multiple of 10 ms at which the matched filter (second-order zero-lag Butterworth at the 5.5 Hz training-people marker cutoff) leaves at most 1% of its absolute impulse-response area beyond the lag",
+   "values": "3.17% beyond 100 ms; 1.04% beyond 150 ms; lag 160 ms",
+   "effect": "variant K takes heel and toe markers ending at the last marker frame at or before t - 160 ms (PROTOCOL.md 6 states 100 ms)."
+  },
+  {
+   "number": 9,
+   "text": "G2 stays outside the go/no-go, as the protocol says, although the policy's licence is Apache-2.0.",
+   "protocol": "PROTOCOL.md 7.5 (G2) and 7.7 (go/no-go names G4, G1 and G1-cal)",
+   "licence_verified": "S0 part 0a: Apache-2.0 at the pinned checkpoint (sha256 4e7697f296278f9c8c0b4028353eb83db2dcebc6688e1d6c35f4edb68be79d05)."
+  },
+  {
+   "number": 10,
+   "text": "G3c's passing walks pool into S* if G4 passes and G3c passes its own rule (the earlier recorded decision).",
+   "earlier_record": "S0 part 0a and part 0e records, corrections item 'G3c and the S* corpus': G3c passes if at least 75% of its 32 bodies pass the per-walk criteria and the corpus criteria hold; its passing walks are sampled with the other passing clean generators, generator then body; G3c does not count toward the 128-body go/no-go; G3f and G2 stay out of S*."
+  }
+ ]
+}
