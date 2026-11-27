@@ -1,0 +1,28 @@
+{
+ "schema": "physics-source-s0-gate-apply-p12-check",
+ "purpose": "the plates 1-2 judge and the pinned judge differ in the plates only; no generator is judged here",
+ "sha256": {
+  "gate_apply_p12.py": "e46b21185d507ea7d3b33d3bc35a5996893a4a82e8cca96e250a10ebf5f2fe91",
+  "gate_apply.py": "148eb8fd4a32f059af77e8d4a3caf8c66004cd5d38e566f23c726dbe15c1200b",
+  "task_definition.py": "4fb58de66e708d2848ed979e43207d6b4daa01b94a5cb87dba5e0d908554a93f",
+  "vlab_sensors.py": "7b8833f2e8a58b922f1291bdfc632adba79f3e755dbc2b2e72643412ac8b3c5e"
+ },
+ "gate_thresholds_p12_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+ "walk": {
+  "kind": "simulated (existing S0 recording; not a G4 walk)",
+  "sha256": "50a32686bac3d33018e77ecf6140e039a18d6a4b0537ed6a7f5969d8adb13343"
+ },
+ "check": {
+  "label": "check|policy-walk-20s-final",
+  "all_plates_rows_equal_pinned": true,
+  "traversals": 6,
+  "rows_plates_1_4": 1088,
+  "rows_plates_1_2": 376,
+  "onsets_plates_1_2_equal_pinned_columns": true,
+  "rows_plates_1_2_by_plate": {
+   "1": 155,
+   "2": 221
+  }
+ },
+ "corpus_function_runs": true
+}
