@@ -30,6 +30,9 @@ closest to the middle of the walk; every channel is made periodic by removing it
 harmonics (joint angles, pelvis height, lateral position, orientation as a rotation vector in the walking frame, and
 forward position minus the stride's mean speed). Reference speed = stride length / stride time.
 
+Reference stature (used by the G4 target-speed rule only, not by the inverse kinematics): lead decision 7, see
+stature_decision7.
+
 Usage: python -I g4_reference.py <PIG-54.npz> <PIG-EXTRACT.json> <BODY-DESCRIPTORS-18.json> <LAB-FACTS.json> <out dir>
 """
 import hashlib
@@ -172,6 +175,17 @@ def calibrated_sites(m, heel_h, toe_h):
         out[k] = (body, tuple(o))
         det[k] = {'offset_m': o.tolist(), 'sole_z_m': float(sole), 'body_axis': ax, 'site_height_above_sole_m': float(target_z - sole)}
     return out, det
+
+
+def stature_decision7(height, marker_mm):
+    """Reference stature in mm under lead decision 7 (LEAD-DECISIONS.json): the static-trial PROCESSING Height when it
+    is within 10% of the marker-estimated stature; a value under 300 is first read as centimetres (SUBJ047: 164.5 is
+    1645 mm); a height still more than 10% away, or missing, is replaced by the marker estimate (SUBJ075)."""
+    if height:
+        h = float(height) * (10.0 if float(height) < 300.0 else 1.0)
+        if abs(h - marker_mm) <= 0.10 * marker_mm:
+            return h, 'PROCESSING Height' + (' read as centimetres (lead decision 7)' if h != float(height) else '')
+    return float(marker_mm), 'static-trial marker estimate (PROCESSING Height more than 10% away; lead decision 7)'
 
 
 def person_row(nom, thigh, shank, hip_sep, mass, heel_toe=None, model_heel_toe=None):
@@ -409,10 +423,7 @@ def main(npz_p, idx_p, body_p, facts_p, out_dir):
             sep.append(np.linalg.norm(pig['LFEP'] - pig['RFEP'], axis=1))
         thigh, shank, hsep, heel_toe = (float(np.nanmedian(np.concatenate(v))) / 1000.0 for v in (th, sh, sep, ht))
         r = body[subj]
-        h = r['height_mm']
-        stature_src = 'PROCESSING Height'
-        if not r['height_mm'] or r['plausibility_flags']:
-            h, stature_src = r['descriptive_marker_height_mm'], 'static-trial marker estimate (PROCESSING Height flagged implausible)'
+        h, stature_src = stature_decision7(r['height_mm'], r['descriptive_marker_height_mm'])
         if model_heel_toe is None:
             m0, _, _ = bs.build(nom.unit_row(), nom)
             model_heel_toe = Kin(m0).site_distance_heel_toe()

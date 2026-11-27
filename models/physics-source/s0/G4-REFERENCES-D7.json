@@ -1,0 +1,33 @@
+{
+ "schema": "physics-source-s0-g4-references-decision7-summary",
+ "created_utc": "2026-11-27T21:50:08Z",
+ "what": "The 54 G4 references of the 18 training people were rebuilt with the reference stature of lead decision 7 before any further G4 walk was generated. The stature enters the G4 target-speed rule only; the inverse kinematics does not use it.",
+ "code_sha256": {
+  "g4_reference.py": "30201730e75f1bb7d65479772fc0377ef9b9d56cb63e3af35383b4521d1dc6ba"
+ },
+ "people": 18,
+ "walks_old": 54,
+ "walks_new": 54,
+ "same_walk_names": true,
+ "walks_with_any_array_differing": [
+  "SUBJ047_1",
+  "SUBJ047_2",
+  "SUBJ047_3"
+ ],
+ "only_stature_differs_in_those": true,
+ "arrays_per_walk": 29,
+ "SUBJ047": {
+  "recorded_height": 164.5,
+  "read_as_mm": 1645.0,
+  "stature_mm_used": 1645.0,
+  "stature_mm_before": 1664.2
+ },
+ "SUBJ075": {
+  "recorded_height_mm": 1915.0,
+  "marker_estimate_mm": 1620.1,
+  "stature_mm_used": 1620.1,
+  "stature_mm_before": 1620.1
+ },
+ "other_16_people_use_recorded_height": true,
+ "note": "Walks generated before this rebuild used the references of SUBJ011, SUBJ062 and SUBJ112 on the nominal body; every array of those references is equal before and after the rebuild."
+}
