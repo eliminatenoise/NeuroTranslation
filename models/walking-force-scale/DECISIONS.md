@@ -2,7 +2,7 @@
 
 [Results](README.md) · [Results, Simple edition](README-SIMPLE.md) · [Run code, Technical edition](README-CODE.md) · [Run code, Simple edition](README-CODE-SIMPLE.md) · [Protocol](PROTOCOL.md) · [Protocol, Simple edition](PROTOCOL-SIMPLE.md) · [Machine-readable protocol](PROTOCOL.json)
 
-Protocol version 1 ([PROTOCOL.json](PROTOCOL.json)) fixes the data, the split of people into groups, the models and the scoring. It leaves 18 smaller details to the code. This file lists each one: what the code does, why, and which function does it. The results cite these items by their numbers. If this file and PROTOCOL.json disagree, PROTOCOL.json governs.
+Protocol version 1 ([PROTOCOL.json](PROTOCOL.json)) fixes the data, the split of people into groups, the models and the scoring. It leaves 19 smaller details open: 18 to the code of the run, and one to the export of the fitted models after the run. This file lists each one: what was done, why, and which function does it. The results cite these items by their numbers. If this file and PROTOCOL.json disagree, PROTOCOL.json governs.
 
 ## Words used here
 
@@ -18,14 +18,20 @@ Protocol version 1 ([PROTOCOL.json](PROTOCOL.json)) fixes the data, the split of
 - **M1, M2, M3**: the three model families (the compact three-pass recurrent model, ridge and logistic regression, boosted trees). An **arm** is a variant of a family, such as S2 (force only), S4 (fixed number of rows) or S6 (EMG window ending 500 ms before the issue); protocol section 9 lists them all.
 - **F4**: the published force baselines (`common-six.npz`), straight-line models stored with four penalty settings each; one setting is chosen on the training-pool people (protocol section 8). Its two earlier-EMG arms, one for impulse and one for new load, use an EMG window that ends 500 ms before the issue.
 - **EMG**: muscle voltage measured on the skin. It is not a nerve recording.
+- **Fit**: one model trained once on one training set. The run made 1,742 fits; FIT-COMPLETE.json lists each with the sha256 of its file. **Seed**: the number that fixes the random choices of a fit. **Weights**: the numbers a fitted model consists of.
+- **safetensors**, **npz**, **ONNX**: three open file formats. A safetensors file holds named arrays of numbers and no program code. An npz file is NumPy's archive of named arrays. An ONNX file holds a fitted model as a graph of standard operations, so that programs other than the one that fitted it can run it.
 
 ## When these choices were fixed
 
-All 18 choices were written into the code before any byte of the 80 new people's recordings was read, and none was made by looking at a result. Items 1 to 12 and 18 were in the code reviewed at stage C1b. Items 13 to 17 are the fixes for that review's findings. They were committed after the review and before D1, and they were first reviewed with the allocation at stage C2, which found them correct.
+Items 1 to 18 were written into the code before any byte of the 80 new people's recordings was read, and none of them was made by looking at a result. Items 1 to 12 and 18 were in the code reviewed at stage C1b. Items 13 to 17 are the fixes for that review's findings. They were committed after the review and before D1, and they were first reviewed with the allocation at stage C2, which found them correct.
 
 D1 therefore ran on the code reviewed at C1b plus these fixes. Of the fixes, only items 13 and 14 change code that D1 uses, and they change only its retry and halt paths. Neither path was taken in D1: all 241 reads were first attempts, every ranged read was answered with status 206, and no local header differed from the central directory.
 
 The first wording of this file was committed together with those fixes, before D1 began: the commit's author time is 11:54:47 UTC on 27 November 2026, and D1 started at 11:55:07 UTC. That commit was not pushed before D1, so this order rests on the local commit record, not on a public time. The first wording said that the choices were written into the code reviewed at C1b; that was wrong for items 13 to 17, as stated above. After D1 and the allocation, the file was reworded in plainer language; after the C2 review, the review history above was corrected and the word list was extended. No choice changed. The first wording has sha256 `55f8f68d9a3ffa56cd262c92e5b1a1358f51212921d1d65c13ce85fde6ae2e95` (git blob `9bc409b59bd61907a078711668a195911539fb05`) and stays in this folder's history. D1 read only the file headers of the candidates' walks. The later stages, from the training-pool download (D2) to the final scoring (S-c), ran on the same day with no choice changed. The results are in [README.md](README.md) and [README-SIMPLE.md](README-SIMPLE.md).
+
+The commit time given above is an author time. The branch that holds these commits was later joined to the repository's main branch by a merge commit (`4762963`). A merge adds one commit and leaves the earlier ones as they are, so in the public history each of them still has its own id, author time and committer time.
+
+Item 19 is of another kind. It was fixed on 28 November 2026, at the export of the weights, after the results had been published. It settles which fitted models are published and in which file formats. It changes no fit, no forecast and no number in the results.
 
 ## Data and indices
 
@@ -72,3 +78,13 @@ The first wording of this file was committed together with those fixes, before D
 17. **Custody folders.** Evaluation walks (D3) and their receipts go to `eval-walks/`, and the EVAL-* arrays to `eval-arrays/`, inside the private folder. The physics-source track may be given read access to `walks/` (the training pool's decoded walks) and `arrays/` (the TRAIN-* arrays, which hold the rows of the 12 earlier fit people and of the training pool), and is never given the evaluation folders, fits or forecasts. (`common.PRIVATE_FOLDERS`)
 
 18. **Forecast precision and disk.** Forecasts are stored as 64-bit floats. Before D1, for the largest case of Q = 80 qualified people (24 evaluation people), they were estimated at roughly 0.5 GB uncompressed. The actual Q is 65, with 20 evaluation people, and the same estimate gives roughly 0.45 GB. The decoded walks of the training pool and the evaluation group add 258,302,336 bytes (from ALLOCATION.json), so the private folder was expected to exceed the protocol's estimate of under 0.7 GB. After the run it holds 1,005,701,390 bytes: the forecasts take 408,303,877, the fits 266,748,297, the decoded walks of the training pool 165,541,248, the decoded walks of the evaluation group with their download records 92,820,207, the arrays 71,913,957 and the other download records 373,804. This changes storage only, not any number. (`issue.py`)
+
+## Export of the weights
+
+19. **Which fits are published, and in which form.** Protocol section 18 promises "the M1 N_max checkpoint (seed 20261124) without metadata plus its sidecar, the M3 N_max trees as ONNX checked against scikit-learn, and the M2 N_max coefficients". N_max is 47 people. The run made many fits at that rung: 50 of M1 with seeds 20261124 to 20261173, one each of M2 and M3, and the secondary arms and the control C4. The export takes the narrowest reading, exactly one fit of each family:
+
+    - M1: the fit `M1|N047|dx|r00`, the first of the 50, because 20261124 is the only seed the protocol names. The published file is the sealed file itself, byte for byte; it already has no metadata block. The scores the results give for M1 are means over the 50 fits, and the results hold no score for this fit alone.
+    - M2: the fit `M2|N047|dx`, the only M2 fit of the main ladder at that rung. Its two coefficient vectors and two intercepts are stored as 64-bit numbers in one npz file, value for value as scikit-learn holds them. The sealed file is a joblib file, which can run code when it is loaded, and stays private.
+    - M3: the fit `M3|N047|dx`, likewise the only one. Its two tree models are converted to two ONNX graphs that work with 32-bit numbers, in the same way as the project's earlier tree export (F2). Such graphs do not repeat scikit-learn's 64-bit forecasts bit for bit; [weights/WEIGHTS.json](weights/WEIGHTS.json) gives the measured differences.
+
+    No secondary arm, no control, no other seed and no fit of a smaller rung is published. A wider reading, for example all 50 M1 fits, would have published more than the protocol names. The choice was made after the results were known. It selects among fits that FIT-COMPLETE.json had already sealed, and the published files can be checked against the sha256 values in that file. (the files in `weights/`; `weights/weights_check.py`, `tests/test_weights.py`)
