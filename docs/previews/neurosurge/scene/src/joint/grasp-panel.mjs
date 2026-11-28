@@ -16,10 +16,12 @@ export function bindGraspPanel(dialog, close) {
   function reset() {
     section.hidden=true;dialog.classList.remove('ns-grasp-open');iframe?.remove();iframe=null;
   }
-  function open() {
-    reset();iframe=doc.createElement('iframe');iframe.title='Recorded grasp signals and forecasts';
+  function open(study='grasp') {
+    const song=study==='birdsong';
+    heading.textContent=song?'Birdsong forecasts':'Grasp forecasts';
+    reset();iframe=doc.createElement('iframe');iframe.title=song?'Recorded birdsong and forecasts':'Recorded grasp signals and forecasts';
     iframe.allow="camera 'none'; microphone 'none'; geolocation 'none'";iframe.referrerPolicy='no-referrer';
-    iframe.src=new URL('./grasp/index.html',import.meta.url).href;
+    iframe.src=new URL(song?'./birdsong/index.html':'./grasp/index.html',import.meta.url).href;
     section.append(iframe);section.hidden=false;dialog.classList.add('ns-grasp-open');
     dialog.setAttribute('aria-labelledby',heading.id);dialog.removeAttribute('aria-describedby');
     back.focus({preventScroll:true});

@@ -1,0 +1,7 @@
+# Input and output format
+
+Use example.json for band values or example-microphone.json for original samples. Run `python bird_model.py example.json` in this folder and compare with expected-example.json. The browser also accepts these files. format must equal 1. The eight values in history_end_ms are −280, −240, −200, −160, −120, −80, −40 and 0. Every source bin is open on the left and closed on the right.
+
+event_counts contains eight rows of 85 nonnegative integer event counts in the released B1 channel order. Supply it for neural or both inputs. For sound or both, supply one of two representations. band_energy has eight rows of eight nonnegative log(1+power) values. The band edges in Hz are 250, 500, 1000, 1500, 2200, 3200, 4800, 7000 and 10000. Alternatively supply sample_rate_hz equal to 25000 and microphone_samples containing 8,000 original values in time order. The model extracts the final 500 samples from each 1,000-sample interval. Use the original microphone scale from the collection. Other microphones and electrode arrays need their own validation.
+
+elapsed_ms is optional except for the clock reference, which requires the elapsed time in this motif between 0 and 900 ms. Forecasts give eight log-band energies over +20 to +40 ms and 85 expected channel counts over the next 40 ms. The last-reading reference supplies only the physical output its chosen inputs can observe. An unconstrained learned log-band-energy estimate can fall slightly below zero. Sound playback on the web page comes from the measured waveform.

@@ -337,6 +337,13 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
         return;
       }
     }
+    if (event.submitter?.hasAttribute('data-birdsong') || ['show birdsong','forecast birdsong'].includes(normalize(field.value))) {
+      clearSearch();
+      stopVoice();
+      form.hidden = true;
+      graspStudy.open('birdsong');
+      return;
+    }
     if (event.submitter?.hasAttribute('data-grasp-signals') || ['show grasp signals','forecast a grasp'].includes(normalize(field.value))) {
       clearSearch();
       stopVoice();

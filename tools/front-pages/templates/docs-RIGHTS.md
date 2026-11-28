@@ -40,6 +40,10 @@ Studies 6 to 8. Recorded and shared by Mengpu Cai, Rongrong Fu, Yaodong Wang, Bi
 
 [OpenNeuro ds006840](https://doi.org/10.18112/openneuro.ds006840.v1.0.0) · [Descriptor paper](https://doi.org/10.1038/s41597-026-07146-x) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+### Birdsong forecasts
+
+FALCON B1 supplied public electrode and microphone recordings from a zebra finch. The study includes transformed signals, credited audio excerpts, fitting packets and model weights. [Sources and transformations](../models/birdsong/NOTICE.md)
+
 ### Grasp forecasts from brain and muscle signals
 
 The grasp study reuses WAY-EEG-GAL and FALCON M1-A/B. It adds short credited excerpts from five public recordings alongside aggregate results and fitted weights. The scope of the earlier papers in the section below applies to those earlier editions. [Sources, licences and transformations](../models/neural-grasp/NOTICE.md)

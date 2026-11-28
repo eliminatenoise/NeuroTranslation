@@ -4,6 +4,8 @@
 
 ## Current downloads
 
+[Birdsong model, training inputs and code](birdsong/) · [Run the browser model](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/birdsong/) · [Download the offline study](https://github.com/eliminatenoise/NeuroTranslation/releases/download/birdsong-2026-11-29/NeuroTranslate-Birdsong.zip)
+
 [Grasp model, measurements and source](neural-grasp/) · [Grasp viewer](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grasp/) · [Research Edition](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neural-grasp-2026-11-29/NeuroTranslate-Grasp-Research.zip)
 
 [3D movement model and source](spatial-motion/) · [Interactive 3D viewer](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/spatial/) · [Download the complete model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/spatial-motion-2026-11-29/NeuroTranslate-Spatial-Motion.zip)

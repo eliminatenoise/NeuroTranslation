@@ -1,0 +1,1531 @@
+{
+  "format": 1,
+  "arrays": {
+    "scratch-241": {
+      "blocks.0.ff.0.bias": {
+        "offset": 0,
+        "length": 96,
+        "shape": [
+          96
+        ]
+      },
+      "blocks.0.ff.0.weight": {
+        "offset": 96,
+        "length": 4608,
+        "shape": [
+          96,
+          48
+        ]
+      },
+      "blocks.0.ff.2.bias": {
+        "offset": 4704,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.ff.2.weight": {
+        "offset": 4752,
+        "length": 4608,
+        "shape": [
+          48,
+          96
+        ]
+      },
+      "blocks.0.norm1.bias": {
+        "offset": 9360,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm1.weight": {
+        "offset": 9408,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm2.bias": {
+        "offset": 9456,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm2.weight": {
+        "offset": 9504,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.proj.bias": {
+        "offset": 9552,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.proj.weight": {
+        "offset": 9600,
+        "length": 2304,
+        "shape": [
+          48,
+          48
+        ]
+      },
+      "blocks.0.qkv.bias": {
+        "offset": 11904,
+        "length": 144,
+        "shape": [
+          144
+        ]
+      },
+      "blocks.0.qkv.weight": {
+        "offset": 12048,
+        "length": 6912,
+        "shape": [
+          144,
+          48
+        ]
+      },
+      "blocks.1.ff.0.bias": {
+        "offset": 18960,
+        "length": 96,
+        "shape": [
+          96
+        ]
+      },
+      "blocks.1.ff.0.weight": {
+        "offset": 19056,
+        "length": 4608,
+        "shape": [
+          96,
+          48
+        ]
+      },
+      "blocks.1.ff.2.bias": {
+        "offset": 23664,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.ff.2.weight": {
+        "offset": 23712,
+        "length": 4608,
+        "shape": [
+          48,
+          96
+        ]
+      },
+      "blocks.1.norm1.bias": {
+        "offset": 28320,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm1.weight": {
+        "offset": 28368,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm2.bias": {
+        "offset": 28416,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm2.weight": {
+        "offset": 28464,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.proj.bias": {
+        "offset": 28512,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.proj.weight": {
+        "offset": 28560,
+        "length": 2304,
+        "shape": [
+          48,
+          48
+        ]
+      },
+      "blocks.1.qkv.bias": {
+        "offset": 30864,
+        "length": 144,
+        "shape": [
+          144
+        ]
+      },
+      "blocks.1.qkv.weight": {
+        "offset": 31008,
+        "length": 6912,
+        "shape": [
+          144,
+          48
+        ]
+      },
+      "mode.weight": {
+        "offset": 37920,
+        "length": 144,
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "neural.weight": {
+        "offset": 38064,
+        "length": 4080,
+        "shape": [
+          48,
+          85
+        ]
+      },
+      "norm.bias": {
+        "offset": 42144,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "norm.weight": {
+        "offset": 42192,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "output.bias": {
+        "offset": 42240,
+        "length": 93,
+        "shape": [
+          93
+        ]
+      },
+      "output.weight": {
+        "offset": 42333,
+        "length": 4464,
+        "shape": [
+          93,
+          48
+        ]
+      },
+      "sound.weight": {
+        "offset": 46797,
+        "length": 384,
+        "shape": [
+          48,
+          8
+        ]
+      },
+      "times": {
+        "offset": 47181,
+        "length": 384,
+        "shape": [
+          8,
+          48
+        ]
+      }
+    },
+    "scratch-487": {
+      "blocks.0.ff.0.bias": {
+        "offset": 47565,
+        "length": 96,
+        "shape": [
+          96
+        ]
+      },
+      "blocks.0.ff.0.weight": {
+        "offset": 47661,
+        "length": 4608,
+        "shape": [
+          96,
+          48
+        ]
+      },
+      "blocks.0.ff.2.bias": {
+        "offset": 52269,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.ff.2.weight": {
+        "offset": 52317,
+        "length": 4608,
+        "shape": [
+          48,
+          96
+        ]
+      },
+      "blocks.0.norm1.bias": {
+        "offset": 56925,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm1.weight": {
+        "offset": 56973,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm2.bias": {
+        "offset": 57021,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm2.weight": {
+        "offset": 57069,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.proj.bias": {
+        "offset": 57117,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.proj.weight": {
+        "offset": 57165,
+        "length": 2304,
+        "shape": [
+          48,
+          48
+        ]
+      },
+      "blocks.0.qkv.bias": {
+        "offset": 59469,
+        "length": 144,
+        "shape": [
+          144
+        ]
+      },
+      "blocks.0.qkv.weight": {
+        "offset": 59613,
+        "length": 6912,
+        "shape": [
+          144,
+          48
+        ]
+      },
+      "blocks.1.ff.0.bias": {
+        "offset": 66525,
+        "length": 96,
+        "shape": [
+          96
+        ]
+      },
+      "blocks.1.ff.0.weight": {
+        "offset": 66621,
+        "length": 4608,
+        "shape": [
+          96,
+          48
+        ]
+      },
+      "blocks.1.ff.2.bias": {
+        "offset": 71229,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.ff.2.weight": {
+        "offset": 71277,
+        "length": 4608,
+        "shape": [
+          48,
+          96
+        ]
+      },
+      "blocks.1.norm1.bias": {
+        "offset": 75885,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm1.weight": {
+        "offset": 75933,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm2.bias": {
+        "offset": 75981,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm2.weight": {
+        "offset": 76029,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.proj.bias": {
+        "offset": 76077,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.proj.weight": {
+        "offset": 76125,
+        "length": 2304,
+        "shape": [
+          48,
+          48
+        ]
+      },
+      "blocks.1.qkv.bias": {
+        "offset": 78429,
+        "length": 144,
+        "shape": [
+          144
+        ]
+      },
+      "blocks.1.qkv.weight": {
+        "offset": 78573,
+        "length": 6912,
+        "shape": [
+          144,
+          48
+        ]
+      },
+      "mode.weight": {
+        "offset": 85485,
+        "length": 144,
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "neural.weight": {
+        "offset": 85629,
+        "length": 4080,
+        "shape": [
+          48,
+          85
+        ]
+      },
+      "norm.bias": {
+        "offset": 89709,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "norm.weight": {
+        "offset": 89757,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "output.bias": {
+        "offset": 89805,
+        "length": 93,
+        "shape": [
+          93
+        ]
+      },
+      "output.weight": {
+        "offset": 89898,
+        "length": 4464,
+        "shape": [
+          93,
+          48
+        ]
+      },
+      "sound.weight": {
+        "offset": 94362,
+        "length": 384,
+        "shape": [
+          48,
+          8
+        ]
+      },
+      "times": {
+        "offset": 94746,
+        "length": 384,
+        "shape": [
+          8,
+          48
+        ]
+      }
+    },
+    "scratch-769": {
+      "blocks.0.ff.0.bias": {
+        "offset": 95130,
+        "length": 96,
+        "shape": [
+          96
+        ]
+      },
+      "blocks.0.ff.0.weight": {
+        "offset": 95226,
+        "length": 4608,
+        "shape": [
+          96,
+          48
+        ]
+      },
+      "blocks.0.ff.2.bias": {
+        "offset": 99834,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.ff.2.weight": {
+        "offset": 99882,
+        "length": 4608,
+        "shape": [
+          48,
+          96
+        ]
+      },
+      "blocks.0.norm1.bias": {
+        "offset": 104490,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm1.weight": {
+        "offset": 104538,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm2.bias": {
+        "offset": 104586,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm2.weight": {
+        "offset": 104634,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.proj.bias": {
+        "offset": 104682,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.proj.weight": {
+        "offset": 104730,
+        "length": 2304,
+        "shape": [
+          48,
+          48
+        ]
+      },
+      "blocks.0.qkv.bias": {
+        "offset": 107034,
+        "length": 144,
+        "shape": [
+          144
+        ]
+      },
+      "blocks.0.qkv.weight": {
+        "offset": 107178,
+        "length": 6912,
+        "shape": [
+          144,
+          48
+        ]
+      },
+      "blocks.1.ff.0.bias": {
+        "offset": 114090,
+        "length": 96,
+        "shape": [
+          96
+        ]
+      },
+      "blocks.1.ff.0.weight": {
+        "offset": 114186,
+        "length": 4608,
+        "shape": [
+          96,
+          48
+        ]
+      },
+      "blocks.1.ff.2.bias": {
+        "offset": 118794,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.ff.2.weight": {
+        "offset": 118842,
+        "length": 4608,
+        "shape": [
+          48,
+          96
+        ]
+      },
+      "blocks.1.norm1.bias": {
+        "offset": 123450,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm1.weight": {
+        "offset": 123498,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm2.bias": {
+        "offset": 123546,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm2.weight": {
+        "offset": 123594,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.proj.bias": {
+        "offset": 123642,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.proj.weight": {
+        "offset": 123690,
+        "length": 2304,
+        "shape": [
+          48,
+          48
+        ]
+      },
+      "blocks.1.qkv.bias": {
+        "offset": 125994,
+        "length": 144,
+        "shape": [
+          144
+        ]
+      },
+      "blocks.1.qkv.weight": {
+        "offset": 126138,
+        "length": 6912,
+        "shape": [
+          144,
+          48
+        ]
+      },
+      "mode.weight": {
+        "offset": 133050,
+        "length": 144,
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "neural.weight": {
+        "offset": 133194,
+        "length": 4080,
+        "shape": [
+          48,
+          85
+        ]
+      },
+      "norm.bias": {
+        "offset": 137274,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "norm.weight": {
+        "offset": 137322,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "output.bias": {
+        "offset": 137370,
+        "length": 93,
+        "shape": [
+          93
+        ]
+      },
+      "output.weight": {
+        "offset": 137463,
+        "length": 4464,
+        "shape": [
+          93,
+          48
+        ]
+      },
+      "sound.weight": {
+        "offset": 141927,
+        "length": 384,
+        "shape": [
+          48,
+          8
+        ]
+      },
+      "times": {
+        "offset": 142311,
+        "length": 384,
+        "shape": [
+          8,
+          48
+        ]
+      }
+    },
+    "transfer-241": {
+      "blocks.0.ff.0.bias": {
+        "offset": 142695,
+        "length": 96,
+        "shape": [
+          96
+        ]
+      },
+      "blocks.0.ff.0.weight": {
+        "offset": 142791,
+        "length": 4608,
+        "shape": [
+          96,
+          48
+        ]
+      },
+      "blocks.0.ff.2.bias": {
+        "offset": 147399,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.ff.2.weight": {
+        "offset": 147447,
+        "length": 4608,
+        "shape": [
+          48,
+          96
+        ]
+      },
+      "blocks.0.norm1.bias": {
+        "offset": 152055,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm1.weight": {
+        "offset": 152103,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm2.bias": {
+        "offset": 152151,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm2.weight": {
+        "offset": 152199,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.proj.bias": {
+        "offset": 152247,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.proj.weight": {
+        "offset": 152295,
+        "length": 2304,
+        "shape": [
+          48,
+          48
+        ]
+      },
+      "blocks.0.qkv.bias": {
+        "offset": 154599,
+        "length": 144,
+        "shape": [
+          144
+        ]
+      },
+      "blocks.0.qkv.weight": {
+        "offset": 154743,
+        "length": 6912,
+        "shape": [
+          144,
+          48
+        ]
+      },
+      "blocks.1.ff.0.bias": {
+        "offset": 161655,
+        "length": 96,
+        "shape": [
+          96
+        ]
+      },
+      "blocks.1.ff.0.weight": {
+        "offset": 161751,
+        "length": 4608,
+        "shape": [
+          96,
+          48
+        ]
+      },
+      "blocks.1.ff.2.bias": {
+        "offset": 166359,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.ff.2.weight": {
+        "offset": 166407,
+        "length": 4608,
+        "shape": [
+          48,
+          96
+        ]
+      },
+      "blocks.1.norm1.bias": {
+        "offset": 171015,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm1.weight": {
+        "offset": 171063,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm2.bias": {
+        "offset": 171111,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm2.weight": {
+        "offset": 171159,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.proj.bias": {
+        "offset": 171207,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.proj.weight": {
+        "offset": 171255,
+        "length": 2304,
+        "shape": [
+          48,
+          48
+        ]
+      },
+      "blocks.1.qkv.bias": {
+        "offset": 173559,
+        "length": 144,
+        "shape": [
+          144
+        ]
+      },
+      "blocks.1.qkv.weight": {
+        "offset": 173703,
+        "length": 6912,
+        "shape": [
+          144,
+          48
+        ]
+      },
+      "mode.weight": {
+        "offset": 180615,
+        "length": 144,
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "neural.weight": {
+        "offset": 180759,
+        "length": 4080,
+        "shape": [
+          48,
+          85
+        ]
+      },
+      "norm.bias": {
+        "offset": 184839,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "norm.weight": {
+        "offset": 184887,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "output.bias": {
+        "offset": 184935,
+        "length": 93,
+        "shape": [
+          93
+        ]
+      },
+      "output.weight": {
+        "offset": 185028,
+        "length": 4464,
+        "shape": [
+          93,
+          48
+        ]
+      },
+      "sound.weight": {
+        "offset": 189492,
+        "length": 384,
+        "shape": [
+          48,
+          8
+        ]
+      },
+      "times": {
+        "offset": 189876,
+        "length": 384,
+        "shape": [
+          8,
+          48
+        ]
+      }
+    },
+    "transfer-487": {
+      "blocks.0.ff.0.bias": {
+        "offset": 190260,
+        "length": 96,
+        "shape": [
+          96
+        ]
+      },
+      "blocks.0.ff.0.weight": {
+        "offset": 190356,
+        "length": 4608,
+        "shape": [
+          96,
+          48
+        ]
+      },
+      "blocks.0.ff.2.bias": {
+        "offset": 194964,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.ff.2.weight": {
+        "offset": 195012,
+        "length": 4608,
+        "shape": [
+          48,
+          96
+        ]
+      },
+      "blocks.0.norm1.bias": {
+        "offset": 199620,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm1.weight": {
+        "offset": 199668,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm2.bias": {
+        "offset": 199716,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm2.weight": {
+        "offset": 199764,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.proj.bias": {
+        "offset": 199812,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.proj.weight": {
+        "offset": 199860,
+        "length": 2304,
+        "shape": [
+          48,
+          48
+        ]
+      },
+      "blocks.0.qkv.bias": {
+        "offset": 202164,
+        "length": 144,
+        "shape": [
+          144
+        ]
+      },
+      "blocks.0.qkv.weight": {
+        "offset": 202308,
+        "length": 6912,
+        "shape": [
+          144,
+          48
+        ]
+      },
+      "blocks.1.ff.0.bias": {
+        "offset": 209220,
+        "length": 96,
+        "shape": [
+          96
+        ]
+      },
+      "blocks.1.ff.0.weight": {
+        "offset": 209316,
+        "length": 4608,
+        "shape": [
+          96,
+          48
+        ]
+      },
+      "blocks.1.ff.2.bias": {
+        "offset": 213924,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.ff.2.weight": {
+        "offset": 213972,
+        "length": 4608,
+        "shape": [
+          48,
+          96
+        ]
+      },
+      "blocks.1.norm1.bias": {
+        "offset": 218580,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm1.weight": {
+        "offset": 218628,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm2.bias": {
+        "offset": 218676,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm2.weight": {
+        "offset": 218724,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.proj.bias": {
+        "offset": 218772,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.proj.weight": {
+        "offset": 218820,
+        "length": 2304,
+        "shape": [
+          48,
+          48
+        ]
+      },
+      "blocks.1.qkv.bias": {
+        "offset": 221124,
+        "length": 144,
+        "shape": [
+          144
+        ]
+      },
+      "blocks.1.qkv.weight": {
+        "offset": 221268,
+        "length": 6912,
+        "shape": [
+          144,
+          48
+        ]
+      },
+      "mode.weight": {
+        "offset": 228180,
+        "length": 144,
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "neural.weight": {
+        "offset": 228324,
+        "length": 4080,
+        "shape": [
+          48,
+          85
+        ]
+      },
+      "norm.bias": {
+        "offset": 232404,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "norm.weight": {
+        "offset": 232452,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "output.bias": {
+        "offset": 232500,
+        "length": 93,
+        "shape": [
+          93
+        ]
+      },
+      "output.weight": {
+        "offset": 232593,
+        "length": 4464,
+        "shape": [
+          93,
+          48
+        ]
+      },
+      "sound.weight": {
+        "offset": 237057,
+        "length": 384,
+        "shape": [
+          48,
+          8
+        ]
+      },
+      "times": {
+        "offset": 237441,
+        "length": 384,
+        "shape": [
+          8,
+          48
+        ]
+      }
+    },
+    "transfer-769": {
+      "blocks.0.ff.0.bias": {
+        "offset": 237825,
+        "length": 96,
+        "shape": [
+          96
+        ]
+      },
+      "blocks.0.ff.0.weight": {
+        "offset": 237921,
+        "length": 4608,
+        "shape": [
+          96,
+          48
+        ]
+      },
+      "blocks.0.ff.2.bias": {
+        "offset": 242529,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.ff.2.weight": {
+        "offset": 242577,
+        "length": 4608,
+        "shape": [
+          48,
+          96
+        ]
+      },
+      "blocks.0.norm1.bias": {
+        "offset": 247185,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm1.weight": {
+        "offset": 247233,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm2.bias": {
+        "offset": 247281,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm2.weight": {
+        "offset": 247329,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.proj.bias": {
+        "offset": 247377,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.proj.weight": {
+        "offset": 247425,
+        "length": 2304,
+        "shape": [
+          48,
+          48
+        ]
+      },
+      "blocks.0.qkv.bias": {
+        "offset": 249729,
+        "length": 144,
+        "shape": [
+          144
+        ]
+      },
+      "blocks.0.qkv.weight": {
+        "offset": 249873,
+        "length": 6912,
+        "shape": [
+          144,
+          48
+        ]
+      },
+      "blocks.1.ff.0.bias": {
+        "offset": 256785,
+        "length": 96,
+        "shape": [
+          96
+        ]
+      },
+      "blocks.1.ff.0.weight": {
+        "offset": 256881,
+        "length": 4608,
+        "shape": [
+          96,
+          48
+        ]
+      },
+      "blocks.1.ff.2.bias": {
+        "offset": 261489,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.ff.2.weight": {
+        "offset": 261537,
+        "length": 4608,
+        "shape": [
+          48,
+          96
+        ]
+      },
+      "blocks.1.norm1.bias": {
+        "offset": 266145,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm1.weight": {
+        "offset": 266193,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm2.bias": {
+        "offset": 266241,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm2.weight": {
+        "offset": 266289,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.proj.bias": {
+        "offset": 266337,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.proj.weight": {
+        "offset": 266385,
+        "length": 2304,
+        "shape": [
+          48,
+          48
+        ]
+      },
+      "blocks.1.qkv.bias": {
+        "offset": 268689,
+        "length": 144,
+        "shape": [
+          144
+        ]
+      },
+      "blocks.1.qkv.weight": {
+        "offset": 268833,
+        "length": 6912,
+        "shape": [
+          144,
+          48
+        ]
+      },
+      "mode.weight": {
+        "offset": 275745,
+        "length": 144,
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "neural.weight": {
+        "offset": 275889,
+        "length": 4080,
+        "shape": [
+          48,
+          85
+        ]
+      },
+      "norm.bias": {
+        "offset": 279969,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "norm.weight": {
+        "offset": 280017,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "output.bias": {
+        "offset": 280065,
+        "length": 93,
+        "shape": [
+          93
+        ]
+      },
+      "output.weight": {
+        "offset": 280158,
+        "length": 4464,
+        "shape": [
+          93,
+          48
+        ]
+      },
+      "sound.weight": {
+        "offset": 284622,
+        "length": 384,
+        "shape": [
+          48,
+          8
+        ]
+      },
+      "times": {
+        "offset": 285006,
+        "length": 384,
+        "shape": [
+          8,
+          48
+        ]
+      }
+    },
+    "linear": {
+      "neural_mean": {
+        "offset": 285390,
+        "length": 85,
+        "shape": [
+          85
+        ]
+      },
+      "neural_sd": {
+        "offset": 285475,
+        "length": 85,
+        "shape": [
+          85
+        ]
+      },
+      "offset": {
+        "offset": 285560,
+        "length": 279,
+        "shape": [
+          3,
+          93
+        ]
+      },
+      "sound_mean": {
+        "offset": 285839,
+        "length": 8,
+        "shape": [
+          8
+        ]
+      },
+      "sound_sd": {
+        "offset": 285847,
+        "length": 8,
+        "shape": [
+          8
+        ]
+      },
+      "weights": {
+        "offset": 285855,
+        "length": 103788,
+        "shape": [
+          3,
+          372,
+          93
+        ]
+      },
+      "y_mean": {
+        "offset": 389643,
+        "length": 93,
+        "shape": [
+          93
+        ]
+      },
+      "y_sd": {
+        "offset": 389736,
+        "length": 93,
+        "shape": [
+          93
+        ]
+      }
+    },
+    "clock": {
+      "clock": {
+        "offset": 389829,
+        "length": 8463,
+        "shape": [
+          91,
+          93
+        ]
+      }
+    }
+  },
+  "selected": {
+    "neural": {
+      "energy": "transfer_neural",
+      "counts_standardized": "transfer_neural"
+    },
+    "sound": {
+      "energy": "scratch_sound",
+      "counts_standardized": "mean"
+    },
+    "both": {
+      "energy": "scratch_sound",
+      "counts_standardized": "transfer_neural"
+    }
+  },
+  "bytes": 1593168,
+  "sha256": "a674b3fbbfda95a8beebe534b69b8429ca1bf2905cc9b6aad9c0fb629075f911",
+  "seeds": [
+    241,
+    487,
+    769
+  ]
+}
