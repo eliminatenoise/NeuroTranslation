@@ -8407,7 +8407,7 @@ export function start(params = {}) {
   }
 
   if (cameraOpen) {
-    motionCamera = createCameraCapture({host:doc.body,onPose:applyTrackedPose,
+    motionCamera = createCameraCapture({host:doc.body,onPose:applyTrackedPose,openForecast:openMovementForecast,
       returnFocus() {if (gameReady() && shellIsPlaying(shellState)) canvas.focus({preventScroll:true});}});
     if (mirrorBackend === 'local-model' && takeRecorder) {
       takeRecorder.hidden = false;

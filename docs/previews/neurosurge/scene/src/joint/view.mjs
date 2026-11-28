@@ -25,8 +25,8 @@ const markup=`
 <p id="joint-follow-help" hidden>Choose what moves the avatar. Choose Forecast only to keep manual control. Show a clear knee bend to start following a knee in live or side-view leg tracking.</p>
 <label>Point to forecast <select data-side><option value="auto">Either visible wrist</option></select></label>
 <p id="joint-forecast-help" hidden>The forecast can use a different point, including a hip or ankle. It shows where that point may appear in the image 0.12 seconds later.</p>
-<label>Forecast method <select data-method aria-describedby="joint-method-help"><option value="model">NeuroTranslate 0.0</option><option value="adaptive">Adapt to recent tracking</option><optgroup label="Known movement"><option value="A1D1">Walking</option><option value="A3D1">Squat</option><option value="A6D1">Shoulder press</option><option value="A9D3">Jumping jacks</option></optgroup></select></label>
-<p id="joint-method-help">Choose a named movement when you know the action. Recent tracking combines forecasts using earlier points found by your camera tracker.</p>
+<label>Forecast method <select data-method aria-describedby="joint-method-help"><option value="model">NeuroTranslate 0.0</option><option value="adaptive">Adapt to recent tracking</option><optgroup label="Human motion"><option value="human">Human motion model</option><option value="human_adaptive">Human motion with tracking feedback</option></optgroup><optgroup label="Known movement"><option value="A1D1">Walking</option><option value="A3D1">Squat</option><option value="A6D1">Shoulder press</option><option value="A9D3">Jumping jacks</option></optgroup></select></label>
+<p id="joint-method-help">The human motion model estimates where the selected body point will appear 0.12 seconds later. Tracking feedback adjusts its contribution as later frames arrive. Choose a named movement when you already know the action.</p>
 <p><a href="https://eliminatenoise.github.io/NeuroTranslation/reaching-ultrasound-300ms/" target="_blank" rel="noopener">300 ms reaching forecast from recorded readings</a></p>
 <p id="joint-take-help" hidden>Save up to eight seconds of tracked movement for the limbs the avatar follows. The movement readings stay in this tab.</p>
 <button data-start type="button">Start camera</button> <button data-save-take type="button" aria-describedby="joint-take-help" hidden disabled>Save take</button> <button data-stop type="button" disabled>Stop</button>
@@ -37,7 +37,7 @@ const markup=`
 <p data-language role="status">Try “Raise my left hand above my shoulder.” The avatar attempts the goal. The ring forecasts its wrist.</p></form>
 ${touchPanel}
 <details><summary>Virtual brain</summary><p>The model ranks three units from invented spike histories. This example uses separate inputs.</p><button data-brain type="button">Score virtual units</button><output data-brain-output></output></details>
-<details><summary>Measurements and limits</summary><p>The tracker estimates joint positions in each image. The forecast uses five frames to predict where the selected point will be 120 ms later. Both scores use the same tracked frame within 40 ms of the target time. The stay-put forecast uses the last tracked position. A virtual goal uses a simulated frame for both scores.</p><p>Results are in image pixels. Sparse pictures and tracking losses can leave gaps. The model learned from animal movement recordings. Live human accuracy remains unverified. The game measures a virtual goal on the drawn body in metres.</p><p><a href="${new URL('./model/NOTICE.html',import.meta.url)}">Model and recording sources</a></p></details>
+<details><summary>Measurements and limits</summary><p>The tracker estimates joint positions in each image. The forecast uses five frames to predict where the selected point will be 120 ms later. Both scores use the same tracked frame within 40 ms of the target time. The stay-put forecast uses the last tracked position. A virtual goal uses a simulated frame for both scores.</p><p>Results are in image pixels. Sparse pictures and tracking losses can leave gaps. NeuroTranslate 0.0's attention model learned from animal tracks. The human motion model learned from Carnegie Mellon and Georgia Tech optical recordings. Human motion with tracking feedback combines it with the earlier blend. The two-camera benchmark used 86 people. Accuracy with a physical webcam on this computer remains unmeasured. The game measures a virtual goal on the drawn body in metres.</p><p><a href="${new URL('./model/NOTICE.html',import.meta.url)}">NeuroTranslate 0.0 sources</a> · <a href="${new URL('./model/HUMAN-CAMERA.html',import.meta.url)}">Human motion sources and results</a></p></details>
 <p data-model></p>
 </div></div>`;
 const finitePair=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
@@ -87,6 +87,9 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
   const comparisons=new Set();
   let media=null,epoch=0,controller=new AbortController(),pending=null,busy=false,rows=[],latest=null,shown=null,schedule=null,modelHash=null,recognizer=null,active=false,simSide=null,lastIssue=-Infinity,activePoint=null;
   let adaptiveHistory=newCameraHistory(), browserPredictor=null;
+  let humanModule=null,humanFeedback=null;
+  const usingHuman=()=>['human','human_adaptive'].includes(methodControl.value);
+  const usingFeedback=()=>['adaptive','human_adaptive'].includes(methodControl.value);
   let lastComparisonIssue=-Infinity;
   let lastBodyPose = null, bodyRevision = 0;
   let captureChoice = null, kneeState = {}, lastKneeTime = null;
@@ -179,6 +182,8 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
   function clearHistory(reason='', {keepImage=false}={}) {
     epoch++;controller.abort();controller=new AbortController();pending=null;rows=[];shown=null;lastIssue=-Infinity;activePoint=null;
     adaptiveHistory=newCameraHistory();
+    humanFeedback=humanModule?.newHumanFeedback()??null;
+    delete node.dataset.humanCheckpoint;
     if (!keepImage) latest=null;
     pointCue.textContent='';
     selectionKey.hidden=true;
@@ -259,16 +264,28 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
     return prediction;
   }
   function forecastFromTracking(packet) {
+    let human;
+    if (usingHuman()) {
+      human=humanModule.humanCameraForecast(rows,packet.point);
+      node.dataset.humanCheckpoint=human.checkpoint;
+      if (methodControl.value==='human') return {position:human.position,summary:human.fallback
+        ? 'Holding the last visible point while the model collects enough body measurements.'
+        : 'Human motion forecast from five earlier camera frames.'};
+    }
     const previous=rows.slice(0,-1).findLast(row=>finitePair(row.xy[packet.point]));
     const velocity=packet.origin.map((value,axis)=>value+packet.lead*(value-previous.xy[packet.point][axis])/(packet.issue-previous.t));
     const base={persistence:packet.origin,velocity,...localMotion(rows,packet.point,packet.lead)};
-    if (methodControl.value!=='adaptive') {
+    if (!usingFeedback()) {
       const {known_movement}=movementForecast(methodControl.value,base);
       return {position:known_movement,summary:'Forecast uses the movement name.'};
     }
     base.attention=endpoint(packet,acceptPrediction('landmark_motion',browserPredictor('landmark_motion',packet.X)));
     const {camera_blend,cameraEvidence}=cameraForecasts(adaptiveHistory,base);
     queueCameraForecast(adaptiveHistory,packet,base);
+    if (human) {
+      const mix=humanModule.blendHumanForecast(humanFeedback,packet,human,camera_blend);
+      return {position:mix.position,summary:'Human motion with tracking feedback · '+mix.matured+' earlier forecasts scored.'};
+    }
     return {position:camera_blend,summary:cameraEvidence.matured
       ? 'Forecast uses recent tracking feedback.' : 'Holding the last point while collecting tracking feedback.'};
   }
@@ -277,13 +294,17 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
       clearHistory('Forecast method changed. Building a new window.',{keepImage:true});
       text('[data-model]','Waiting for tracked movement.');
     }
-    if (methodControl.value!=='adaptive' || browserPredictor) return;
+    const selected=methodControl.value;
+    if ((!usingHuman() || humanModule) && (!usingFeedback() || browserPredictor)) return;
     if (!simSide) text('[data-model]','Loading the forecast model.');
     try {
-      await getBrowserPredictor();
-      if (!simSide && methodControl.value==='adaptive') text('[data-model]','Waiting for tracked movement.');
+      await Promise.all([usingFeedback()?getBrowserPredictor():null,
+        usingHuman()&&!humanModule?import('./human-camera.mjs').then(m=>{
+          humanModule=m;humanFeedback??=m.newHumanFeedback();
+        }):null]);
+      if (!simSide && methodControl.value===selected) text('[data-model]','Waiting for tracked movement.');
     } catch {
-      if (methodControl.value!=='adaptive') return;
+      if (methodControl.value!==selected) return;
       methodControl.value='model';
       if (!simSide) text('[data-model]','Could not load the forecast model. A named movement can still use tracked positions.');
     }
@@ -366,9 +387,11 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
       observeTarget(job, frame);
       showComparison(job);
     }
-    const adapting=Boolean(frame.bitmap) && methodControl.value==='adaptive';
+    const adapting=Boolean(frame.bitmap) && usingFeedback();
     if (adapting) advanceCameraHistory(adaptiveHistory,frame,observeTarget);
-    if (present && (!adapting || browserPredictor) && frame.t>=lastIssue+.12-1e-9) {
+    if (frame.bitmap && methodControl.value==='human_adaptive' && humanFeedback) humanModule.advanceHumanFeedback(humanFeedback,frame,observeTarget);
+    const ready=(!adapting || browserPredictor) && (!frame.bitmap || !usingHuman() || humanModule);
+    if (present && ready && frame.t>=lastIssue+.12-1e-9) {
       const packet=observation(rows,point.index);
       if(packet) {
         lastIssue=frame.t;

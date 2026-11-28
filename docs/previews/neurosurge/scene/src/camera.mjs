@@ -58,8 +58,9 @@ function createTrackingFeedback(document) {
   };
 }
 
-export function createCameraCapture({ onPose, onArmPose, returnFocus = () => {}, host = document.body }) {
+export function createCameraCapture({ onPose, onArmPose, openForecast, returnFocus = () => {}, host = document.body }) {
   let current = null, panel, video, preview, feedback, status, startButton, button, select, disposed = false;
+  let forecastButton;
   let cameraWrap, cameraSelect, cameraListRequest = 0;
   let sourceMode = 'camera', sourceSelect, fileWrap, fileInput, videoSave, videoSaveStatus, videoTake;
   let pictureWrap, pictureFiles, pictureTimes, pictureNames, pictureSave, pictureTake;
@@ -201,6 +202,12 @@ export function createCameraCapture({ onPose, onArmPose, returnFocus = () => {},
       startButton = document.createElement('button');
       startButton.type = 'button';
       startButton.addEventListener('click', startSelected);
+      if (openForecast) {
+        forecastButton=document.createElement('button');
+        forecastButton.type='button';
+        forecastButton.textContent='Forecast a tracked point';
+        forecastButton.addEventListener('click',()=>{if (!current) openForecast();});
+      }
       button = document.createElement('button');
       button.type = 'button';
       button.style.marginTop = '6px';
@@ -343,6 +350,7 @@ export function createCameraCapture({ onPose, onArmPose, returnFocus = () => {},
       });
       panel.append(sourceLabel, label, cameraWrap, fileWrap, pictureWrap, preview.element, status, feedback.element,
         startButton, button, videoTakeControls, pictureSave);
+      if (forecastButton) panel.append(forecastButton);
       take = createLimbTake({
         panel, emit, returnFocus,
         onFinish: () => stop(),
@@ -363,6 +371,7 @@ export function createCameraCapture({ onPose, onArmPose, returnFocus = () => {},
     startButton.textContent = pictures ? 'Track pictures' : recorded ? 'Play video' : 'Start camera';
     startButton.hidden = active;
     startButton.disabled = active;
+    if (forecastButton) forecastButton.hidden=active || sourceMode!=='camera' || Boolean(fileInput.files?.length || pictureFiles.files?.length);
     button.textContent = active ? (pictures ? 'Stop tracking' : recorded ? 'Stop video' : 'Stop camera') : 'Dismiss';
     videoSave.hidden = !recorded || (!active && !videoTake?.hasSamples);
     videoSave.disabled = !videoTake?.hasSamples;
