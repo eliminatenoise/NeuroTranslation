@@ -1,12 +1,12 @@
 {
  "schema": "physics-source-s0-part0f-record",
- "recorded_utc": "2026-11-28T00:45:57Z",
+ "recorded_utc": "2026-11-28T00:46:26Z",
  "protocol": "physics-source v1, PROTOCOL.json sha256 6dc2af9f1b77c7e86ba86a607a57bccfb6de3da408571fb289a9f654cae4e13b",
  "scope": "S0 part 0f: the G4 table-body run with the plan, the pilot and the frozen setting recorded first; every walk judged against the frozen plates 1-2 gate; the body pass register; the 128-body, coverage and corpus rules; the one proper G1-cal try with its corrected objective recorded first; the go/no-go and FEASIBILITY.json.",
  "order_of_records": [
   "G4-GENERATION-PLAN.json (before any table-body walk and before the pilot)",
   "G4-PILOT.json (development bodies B0600-B0663; setting chosen by the rule of the plan and frozen)",
-  "G1CAL-PROPER-TRY-PLAN.json (corrected objective, before any rollout of the try and before the G4 result was known)",
+  "G1CAL-PROPER-TRY-PLAN.json (corrected objective, before any rollout of the try; written while the G4 run was going: 21 of 600 table bodies had finished, 0 of them passing; the pilot result was known)",
   "G4 run on B0000-B0599, then G4-GENERATION-RESULT.json",
   "G1-cal proper try, then G1CAL-PROPER-TRY.json",
   "FEASIBILITY.json, BODY-PASS-REGISTER.json, GENERATORS-PASSED.json"
@@ -45,8 +45,8 @@
   "g4_time_box": {
    "began_utc_about": "2026-11-27T13:49:00Z",
    "days": 2,
-   "recorded_utc": "2026-11-28T00:45:57Z",
-   "hours_left_at_this_record": 37.1,
+   "recorded_utc": "2026-11-28T00:46:26Z",
+   "hours_left_at_this_record": 37.0,
    "note": "the G4 run that the rules were applied to was run once, as its plan says. Time is left in the box. A further G4 run with a changed controller would be a separate run with its own plan record written first (G4-GENERATION-PLAN.json, later_runs); whether the box is used for one before the negative result is published is the lead's decision. This record does not use it."
   },
   "for_the_lead_and_the_separate_reviewer": [
@@ -156,9 +156,9 @@
   "G4-GENERATION-RESULT.json": "14cb0247ba7d8bad5934f7ac537dba4481762e48bbc542f8b5702e8282a2ff9e",
   "G1CAL-PROPER-TRY-PLAN.json": "bb8e7dc55dd2da00ca25773efd5c438dc393c3af05449605e21bf27ded919fbe",
   "G1CAL-PROPER-TRY.json": "31c071c18934f0f88fb69e5d46118595295ae5443fd3895941a740931200d345",
-  "FEASIBILITY.json": "0fdd34f251aee29916532b33b32c52dbcce9268658f0d268c97bc612b7125ac6",
-  "BODY-PASS-REGISTER.json": "5c7b712b275f4dd6f9d46908b54329ad2769b4170505613de0e4f8bc9d2ab274",
-  "GENERATORS-PASSED.json": "548efcca03752f91c5233605cfda6620ed182bc6f5f69267cf1f219036ac6d77",
+  "FEASIBILITY.json": "36cda2a3e7e836fab06f32aaffc80a5cd0523230cec11e2816761e931ec85817",
+  "BODY-PASS-REGISTER.json": "f30ce96862fdcc5890613dae4cd322c83d005cbb5c25a87d553808d64a5037ba",
+  "GENERATORS-PASSED.json": "22cfa55838622b38dd3dc5a94876b528c3f2caeec7dd72a412f0c3806d3b6268",
   "logs/g4gen/pilot/PILOT-REGISTER-B52.json": "480679afc0187db596bc25a1fd2f4a46c3797416165886c90f057b81c1153881",
   "logs/g4gen/pilot/PILOT-REGISTER-B53.json": "f3681a499b0f061578aaad5791bfc98839bc084b0f06e0ce771ca348ab366c72",
   "logs/g4gen/run/BODIES.sha256": "777e03985909cca6978b7949fa7d76626f779a7eec3c7b8beac74232b599f95b",
@@ -172,7 +172,7 @@
   "g4_generate_lanes.py": "aa34d28738487042f54aeba365d2414ce3191f58ede7e9e666e70a1ea0df0e22",
   "g4_register.py": "ed613f95590e2d88eb6322f426704d87847519e1f260b3ca431bc8d291f4cb05",
   "g1cal2_search.py": "aa8f5b4966ade4930ed0536131e937514f01bd79863bb04ec11696f1309ce845",
-  "make_part0f_record.py": "41271349706505472ac03493ebc895a2e31e31fe4b6262f92aca45d82e9297c1",
+  "make_part0f_record.py": "c699483c4d06cf75ff3e56012e46331a599029682c39045ee1b887618baaf883",
   "slots_hold.py": "30cc75f36f04a10bd7abfe271eb80871ee456b4e81493de2b5ef23799867284c"
  }
 }

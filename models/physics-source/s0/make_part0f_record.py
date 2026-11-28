@@ -137,6 +137,9 @@ def main(proto_p, recorded):
     g1c = load(g1c_p) if g1c_p.exists() else None
     assert g4_pass or g1c is not None, 'G4 failed: the G1-cal proper try must exist before this record'
     g1c_pass = bool(g1c and g1c['nominal_body_passes'])
+    plan_utc = load(HERE / 'G1CAL-PROPER-TRY-PLAN.json')['written_utc']
+    early = sum(r['finished_utc'] <= plan_utc for r in recs)
+    early_pass = sum(r['body_pass'] for r in recs if r['finished_utc'] <= plan_utc)
     if g1c:
         gens = [json.loads(x) for x in (L / 'g1cal2/nominal/gens.jsonl').read_text().splitlines()]
         g1c_max_t = max(g['gen_max_t_s'] for g in gens)
@@ -367,7 +370,8 @@ def main(proto_p, recorded):
                   'with its corrected objective recorded first; the go/no-go and FEASIBILITY.json.'),
         'order_of_records': ['G4-GENERATION-PLAN.json (before any table-body walk and before the pilot)',
                              'G4-PILOT.json (development bodies B0600-B0663; setting chosen by the rule of the plan and frozen)',
-                             'G1CAL-PROPER-TRY-PLAN.json (corrected objective, before any rollout of the try and before the G4 result was known)',
+                             ('G1CAL-PROPER-TRY-PLAN.json (corrected objective, before any rollout of the try; written while the G4 run was '
+                              f'going: {early} of 600 table bodies had finished, {early_pass} of them passing; the pilot result was known)'),
                              'G4 run on B0000-B0599, then G4-GENERATION-RESULT.json',
                              'G1-cal proper try, then G1CAL-PROPER-TRY.json',
                              'FEASIBILITY.json, BODY-PASS-REGISTER.json, GENERATORS-PASSED.json'],
