@@ -1,6 +1,6 @@
 # Walking-force quantity ladder: results
 
-Technical edition · [Simple edition](README-SIMPLE.md) · [Protocol](PROTOCOL.md) · [Protocol, Simple edition](PROTOCOL-SIMPLE.md) · [Run code](README-CODE.md) · [Run code, Simple edition](README-CODE-SIMPLE.md) · [Choices left to the code](DECISIONS.md) · [Results file](RESULTS.json) · [Supplement](RESULTS-SUPPLEMENT.json) · [Sources and terms](NOTICE.md)
+Technical edition · [Simple edition](README-SIMPLE.md) · [Protocol](PROTOCOL.md) · [Protocol, Simple edition](PROTOCOL-SIMPLE.md) · [Run code](README-CODE.md) · [Run code, Simple edition](README-CODE-SIMPLE.md) · [Choices left to the code](DECISIONS.md) · [Results file](RESULTS.json) · [Supplement](RESULTS-SUPPLEMENT.json) · [Weights](weights/WEIGHTS.json) · [Sources and terms](NOTICE.md)
 
 Protocol version 1 of the walking-force quantity ladder asked whether three fixed recipes forecast vertical ground force better, for people they have not seen, when they are fitted on more people from the same laboratory. This file reports every result the protocol declared in advance, whichever way it fell.
 
@@ -15,6 +15,7 @@ The numbers come from two files in this folder. [RESULTS.json](RESULTS.json) was
 - **First test of the 0.0 preview on other people.** The walking-force model of the NeuroTranslate 0.0 preview, the past-load gate with trainable core (F3), had been fitted on the 12 earlier fit people and never tested on other people. Persistence is the control that holds the plate's latest 20 ms mean force for the next 100 ms. The gate had 6.02% lower impulse error than persistence on all issue times (−7.57% to −4.39%) and 3.28% lower on the 24-position schedule of its model card, which takes 24 issue times per walk (−5.81% to −0.39%). Its error is still 52.39% above M1 at 47 people and cannot be told apart from M2 at 47 people.
 - **Secondary arms.** M1's fixed budget of 900 updates holds its error up: the same model with updates scaled to the training rows (S1) reached 1.5964 N·s at 47 people, against 2.1957 for M1, and a wider model (S3) 1.5484. Removing EMG raised the impulse error at 47 people by 2.03% (M1), 0.69% (M2) and 1.50% (M3, interval includes zero). These arms are outside the corrected tests.
 - **Scope.** One laboratory, one task, plates 1 and 2, people whose files carry six named EMG channels, and a ladder that always contains the same 12 people. Surface EMG is muscle voltage at the skin, not a nerve recording. The curve is a short-range result on four steps, not a scaling law.
+- **Published weights.** The folder [weights/](weights/) holds one fit of each family at 47 people under CC0 1.0: M1 of seed 20261124 as a safetensors file, the M2 coefficients as an npz file and the M3 trees as two ONNX graphs. The M1 and M2 files give the sealed forecasts of their fits on all 17,888 rows bit for bit. The M3 graphs work in 32-bit numbers and differ from the scored scikit-learn model by at most 0.065185 N·s in impulse and 0.003490 in probability, with a median of 0.0000000057 N·s and 0.00000003. The files are published for reuse and checking; they are not the best models of the track ([Weights at 47 people](#weights-at-47-people)).
 - **Custody.** Two statements in the sealed records need qualifying, and both are set out under [Custody and the order of events](#custody-and-the-order-of-events): the extractor decoded the evaluation targets before the forecasts were issued, although the issuing processes never read them, and the forecast seal became public only after the first scoring step.
 
 ## What was run
@@ -444,7 +445,7 @@ Brier score:
 | S6, M2 at N = 47 | 0.029247 | 0.029435 | −0.000188 | −0.000521 to +0.000144 | −0.64% | −1.90% to +0.46% | 0.273 |
 | F4, force and EMG | 0.029359 | 0.029662 | −0.000303 | −0.000953 to +0.000421 | −1.02% | −3.32% to +1.37% | 0.385 |
 
-No change is detectable for M1 or M2 when the EMG window ends 500 ms earlier. Gait rhythm can survive in the earlier window, so the protocol treats this as a timing check and not as a removal of muscle information. The F4 arm with the earlier window has a lower impulse error than its arm with EMG up to the issue (−3.46%, −6.10% to −1.04%). In impulse error neither arm is below persistence on these rows. In Brier score the arm with EMG up to the issue is 0.93% below C1 (−1.29% to −0.61%), and the arm with the earlier window cannot be told apart from it (−1.94%, −4.32% to +0.56%). The two F4 arms against persistence and against the families on the same rows, impulse error and then Brier score:
+No change is detectable for M1 or M2 when the EMG window ends 500 ms earlier. Gait rhythm can survive in the earlier window, so the protocol treats this as a timing check and not as a removal of muscle information. The F4 arm with the earlier window has a lower impulse error than its arm with EMG up to the issue (−3.46%, −6.10% to −1.04%). In impulse error neither arm is below persistence on these rows. In Brier score the arm with EMG up to the issue is 0.93% below C1 (−1.29% to −0.61%), and the arm with the earlier window cannot be told apart from C1 (−1.94%, −4.32% to +0.56%). The two F4 arms against persistence and against the families on the same rows, impulse error and then Brier score:
 
 | Arm | Against C1 | Against M1 at N = 12 | Against M1 at N = 47 | Against M2 at N = 12 | Against M2 at N = 47 | Against M3 at N = 12 | Against M3 at N = 47 |
 |---|---|---|---|---|---|---|---|
@@ -592,7 +593,7 @@ Ranking by impulse error on the 24-position schedule:
 - **N = 36:** F1 1.6639; M3 1.8298; M1 1.9971; F2 2.0409; F3, gate, trainable 3.1320; F3, gate, frozen 3.2318; C1, persistence 3.2381; M2 3.2510; F4, force only 3.4698; F4, force and EMG 3.6515; C3, linear trend 3.7574; F3, expanded, trainable 9.1315; C2, unconditional 9.6248; F3, expanded, frozen 9.6701; F4, EMG only 16.8181.
 - **N = 47:** F1 1.6639; M3 1.8088; M1 1.9944; F2 2.0409; F3, gate, trainable 3.1320; M2 3.2307; F3, gate, frozen 3.2318; C1, persistence 3.2381; C4 3.2393; F4, force only 3.4698; F4, force and EMG 3.6515; C3, linear trend 3.7574; F3, expanded, trainable 9.1315; C2, unconditional 9.6248; F3, expanded, frozen 9.6701; F4, EMG only 16.8181.
 
-By impulse error the order of the families is M3, M1, M2 at every rung on both sets of rows. By Brier score on all issue times M3 is first at every rung; M1 is ahead of M2 at 12 people and M2 is ahead of M1 from 18 people on, each time by less than 0.0001. In impulse error M2 passes persistence between 12 and 18 people on all issue times; on the 24-position schedule it passes persistence only at 47.
+By impulse error the order of the families is M3, M1, M2 at every rung on both sets of rows. By Brier score on all issue times M3 is first of the three families at every rung; M1 is ahead of M2 at 12 people and M2 is ahead of M1 from 18 people on, each time by less than 0.0001. In impulse error M2 passes persistence between 12 and 18 people on all issue times; on the 24-position schedule it passes persistence only at 47.
 
 ## Limits
 
@@ -610,7 +611,7 @@ By impulse error the order of the families is M3, M1, M2 at every rung on both s
 
 ## Custody and the order of events
 
-Each of the protocol's seals (C1 to C5) was committed before the stage that depends on it began; [README-CODE.md](README-CODE.md) gives the commands and records. Commit times are the author times in the commit records; push times are from this machine's record of each push. Three commits also carry a later committer time, from a rebase after D1; the paragraph "Header probe before allocation" below sets this out.
+Each of the protocol's seals (C1 to C5) was committed before the stage that depends on it began; [README-CODE.md](README-CODE.md) gives the commands and records. Commit times are the author times in the commit records; push times are from this machine's record of each push. Three commits also carry a later committer time, from a rebase after D1; the paragraph "Header probe before allocation" below sets this out. The branch that holds these commits was later joined to the repository's main branch by a merge commit (`4762963`). A merge adds one commit and leaves the earlier ones as they are, so each of them has the same id, author time and committer time in the public history.
 
 | Event | Time (UTC) | Record |
 | --- | --- | --- |
@@ -651,11 +652,40 @@ Each of the protocol's seals (C1 to C5) was committed before the stage that depe
 
 ## What is published
 
-In this folder: the protocol, the code, the probe and download receipts without signed addresses, the allocation, the three seals (`FIT-COMPLETE.json`, `FORECASTS-SEAL.json`, `P2-TREND-PREDICTION.json`), `RESULTS.json` with the per-person errors by archive code, `RESULTS-SUPPLEMENT.json`, these two results editions and [NOTICE.md](NOTICE.md).
+In this folder: the protocol, the code, the probe and download receipts without signed addresses, the allocation, the three seals (`FIT-COMPLETE.json`, `FORECASTS-SEAL.json`, `P2-TREND-PREDICTION.json`), `RESULTS.json` with the per-person errors by archive code, `RESULTS-SUPPLEMENT.json`, the weights of three fits at 47 people in [weights/](weights/), these two results editions and [NOTICE.md](NOTICE.md).
 
-Not yet published: the weights at N = 47 that protocol section 18 lists (the M1 checkpoint of seed 20261124, the M3 trees as ONNX and the M2 coefficients, under CC0 1.0). FIT-COMPLETE.json holds a sha256 for every fit, so a later export can be checked against the seal.
+Not published: the other 1,739 fits. FIT-COMPLETE.json holds the sha256 of each.
 
 Never published: the recordings, the extracted arrays, the forecasts and the targets (protocol section 17).
+
+### Weights at 47 people
+
+Weights are the numbers a fitted model consists of. Protocol section 18 lists three sets of them for publication under CC0 1.0, and [weights/](weights/) holds them: one fit of each family at N = 47. [DECISIONS.md](DECISIONS.md), item 19, gives the selection. The files were exported on 28 November 2026, after the results; no fit, forecast or score changed.
+
+These files are published for reuse and for checking the results. They are not published because they are the best models of the track, and they are not. At 47 people the impulse errors of the three families on all issue times are 1.9255 N·s (M3), 2.1957 N·s (M1, mean of 50 fits) and 3.4474 N·s (M2). The frozen checkpoint F1 has 1.8099 N·s; it is published with [its own benchmark](../../benchmarks/walking-neural-scaling/README.md). Two secondary arms of the compact model are lower still: S1, with updates scaled to the training rows, at 1.5964 N·s, and S3, wider and with scaled updates, at 1.5484 N·s. The fits of S1 and S3 are not published.
+
+| Model | Files | Content | Relation to the scored fit |
+| --- | --- | --- | --- |
+| M1 | `M1-N047-seed-20261124.safetensors` (31,480 bytes) and its description `M1-N047-seed-20261124.json` | 7,634 parameters in 12 tensors of 32-bit numbers, without a metadata block. The first of the 50 M1 fits at 47 people, seed 20261124 | The sealed file itself: its sha256 is the one that FIT-COMPLETE.json records |
+| M2 | `M2-N047.npz` (2,034 bytes) and `M2-N047.json` | 61 coefficients and one intercept for each of the two regressions, as 64-bit numbers. The only M2 fit of the main ladder at 47 people | The values of the two sealed scikit-learn models, equal in every bit |
+| M3 | `M3-N047-load.onnx` (62,188 bytes), `M3-N047-impulse-residual.onnx` (288,120 bytes) and `M3-N047.json` | Two ONNX graphs of 128 trees each, in 32-bit numbers; the JSON file holds the centre and scale of the eight input channels. The only M3 fit of the main ladder at 47 people | Converted from the two sealed scikit-learn models; the forecasts are not identical (below) |
+
+In FIT-COMPLETE.json the three fits have the ids `M1|N047|dx|r00`, `M2|N047|dx` and `M3|N047|dx`. Each JSON file beside a model states the input layout with units, the arithmetic from the 200 ms window to the forecast, the training set and the limits. `EXAMPLE.json` holds 16 synthetic input rows and each model's forecasts for them. `WEIGHTS.json` lists every file with its size and sha256 and holds the numbers of the checks below. `weights_check.py` repeats the checks that need no recording.
+
+**Checks at the export.** The checks read the evaluation inputs and the sealed forecasts. The evaluation targets were not opened, so no error of a published file was computed.
+
+- **M1.** Loaded with PyTorch in runtime A, the published file gives the sealed forecasts of this fit on all 17,888 issued rows bit for bit. `weights_check.py` also computes the model with NumPy alone; on those rows that route differs from the sealed forecasts by at most 0.000049 N·s in impulse and 0.00000004 in probability.
+- **M2.** Two scikit-learn models rebuilt from the published arrays give the sealed forecasts on all 17,888 rows bit for bit, and their forecasts on the 40,620 training rows have the sha256 that the fit record holds. The NumPy route gives the same impulse in every bit and probabilities within 6 × 10⁻¹⁷.
+- **M3.** The sealed scikit-learn models give the sealed forecasts bit for bit; the ONNX graphs do not. On the 17,888 rows the largest difference between the graphs and the sealed forecasts is 0.065185 N·s in impulse and 0.003490 in probability. 26 rows lie beyond the impulse tolerance of the F2 export check (0.000017 N·s) and 42 beyond its probability tolerance (0.00000026). The median difference is 0.0000000057 N·s and 0.00000003. With people weighted equally over their issued rows, the mean difference is 0.0000049 N·s and 0.00000024. On the 40,620 training rows the largest differences are 0.001515 N·s and 0.000372, with 57 and 132 rows beyond the tolerances.
+
+The scored M3 is the scikit-learn model. The graphs compare 32-bit inputs with 32-bit thresholds and add 32-bit leaf values, so a row whose input lies very close to a threshold can take another branch of a tree than in scikit-learn and reach another leaf. The export followed every tree of the sealed models with 64-bit and with 32-bit numbers to find these rows. On the evaluation rows, 14 rows reach another leaf in at least one impulse tree and 2 rows in one new-load tree; on the training rows, 40 rows and 3 rows. Every one of these rows lies beyond the tolerance, and they carry the largest differences. The other rows beyond the tolerances reach the same leaves in every tree, and their differences come from the 32-bit arithmetic of the graphs: 12 and 40 evaluation rows, at most 0.000028 N·s and 0.00000061, and 17 and 129 training rows, at most 0.000029 N·s and 0.00000077. The [export check of F2 against M3](#export-check-of-f2-against-m3) shows differences of the same kind (largest 0.011366 N·s). The protocol asks for the trees "as ONNX checked against scikit-learn" and sets no stop rule for this check.
+
+**Limits of these files.**
+
+- **Where they were fitted and tested.** One laboratory, one walking task, healthy adults, plates 1 and 2, and six named muscle channels (LBF, LERS, LGAS, LRF, LST, RERS). Nothing was tested on other laboratories, tasks, sensors or patient groups. Surface EMG is muscle voltage at the skin, not a nerve recording.
+- **M1 is limited by its update budget.** It was trained for 900 updates at every rung. The impulse error of 2.1957 N·s is the mean over the 50 M1 fits at 47 people; the published file is one of them, and RESULTS.json holds no score for it alone. F1, S1 and S3 have lower errors, as stated above.
+- **A missing other plate was not tested for M3.** The other plate's force was available in all 40,620 training rows and all 17,888 evaluation rows. Two of the example rows leave it out; they exercise the arithmetic of that case and nothing more.
+- **No error was measured for the exported forms.** The M1 and M2 files reproduce their scored forecasts exactly, so the published scores of those fits apply to them; for M1 that score is not published separately. For the M3 graphs the differences above are the measure of how far they are from the scored model.
 
 ## Rerunning and checking
 
@@ -673,8 +703,9 @@ Never published: the recordings, the extracted arrays, the forecasts and the tar
 
 2. Recompute the three primary contrasts, their intervals and p-values from the per-person errors in RESULTS.json, with the short script under "Checks a reader can repeat" in README-CODE.md.
 3. Rebuild the pool, the hash orders and the allocation from the archive's central directory and the probe receipt (the same section).
+4. Check the published weights. `python -B weights/weights_check.py` compares every file in [weights/](weights/) with the size and sha256 in `WEIGHTS.json`, computes each model's forecasts for the 16 synthetic rows of `EXAMPLE.json` and compares them with the stored values. It needs NumPy, and ONNX Runtime for M3; with PyTorch and safetensors installed it also runs M1 through PyTorch. `tests/test_weights.py` (runtime B) compares the manifest with FIT-COMPLETE.json and the check program's input code with the code of the run. Neither reads a recording, so neither repeats the comparison with the sealed forecasts, which are not published.
 
-Everything from the training-pool download onward needs the recordings, which are public under CC0 1.0 and are not redistributed here. The receipts give each walk's byte range in the archive and the sha256 of the bytes received, so the same bytes can be fetched and compared. The fits are deterministic on one thread in the two runtimes of protocol section 16 (A: CPython 3.13.15, torch 2.14.1+cpu, numpy 2.5.3, safetensors 0.8.0; B: CPython 3.12.14, numpy 2.5.5, scikit-learn 1.9.1, joblib 1.6.0, onnxruntime 1.32.0), and FIT-COMPLETE.json lists a sha256 for every fit.
+Refitting or rescoring, which is everything from the training-pool download onward, needs the recordings, which are public under CC0 1.0 and are not redistributed here. The receipts give each walk's byte range in the archive and the sha256 of the bytes received, so the same bytes can be fetched and compared. The fits are deterministic on one thread in the two runtimes of protocol section 16 (A: CPython 3.13.15, torch 2.14.1+cpu, numpy 2.5.3, safetensors 0.8.0; B: CPython 3.12.14, numpy 2.5.5, scikit-learn 1.9.1, joblib 1.6.0, onnxruntime 1.32.0), and FIT-COMPLETE.json lists a sha256 for every fit.
 
 Measured times of this run: the header probe 8 min 51 s, the training-pool download 5 min 36 s, the fits 23 min 38 s (runtime A, 1,450 fits) and 7 min 53 s (runtime B, 292 fits) on 8 CPU lanes, the evaluation download 3 min 19 s, the forecasts 43 min 20 s (runtime A) beside 5 min 2 s (runtime B), and each scoring step under 10 s.
 
