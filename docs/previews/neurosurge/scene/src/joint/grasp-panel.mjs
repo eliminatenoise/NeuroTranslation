@@ -19,6 +19,7 @@ export function bindGraspPanel(dialog, close) {
   const studies={
     grasp:{label:'Grasp forecasts',title:'Recorded grasp signals and forecasts',page:'./grasp/index.html'},
     birdsong:{label:'Birdsong forecasts',title:'Recorded birdsong and forecasts',page:'./birdsong/index.html'},
+    phone:{label:'Knee movement',title:'Phone and optical motion',page:'./movement/phone/index.html'},
     movement:{label:'Movement forecasts',title:'Movement forecasts across recordings',page:'./movement/index.html'}
   };
   function open(study='grasp') {

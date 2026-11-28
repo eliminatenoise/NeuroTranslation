@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light"><title>Knee movement · NeuroTranslate</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Guides"><span>NeuroTranslate 0.1</span><a href="simple.html">Simple guide</a><a href="technical.html">Technical guide</a></nav>
+  <header><h1>Knee movement</h1><p>Use a phone recording to forecast how far a knee moves up or down in 133 milliseconds. Reveal the measurement from a separate motion-capture system to check the forecast.</p></header>
+  <section class="controls" aria-label="Forecast controls">
+    <label>Recording<select id="record"></select></label>
+    <label>Knee<select id="knee"><option value="0">Left</option><option value="1">Right</option></select></label>
+    <label>Forecast method<select id="method">
+      <option value="compact">Shared attention model</option><option value="replay">Match an earlier repetition</option>
+      <option value="stationary">No movement</option><option value="velocity">Continue recent speed</option>
+      <option value="linear">Learned recent motion</option><option value="native">Research Edition · updated</option>
+      <option value="frozen_native">Research Edition · earlier weights</option>
+    </select></label>
+  </section>
+  <div class="stage">
+    <figure class="body"><figcaption><h2>Optical markers</h2><label class="switch"><input type="checkbox" id="bones" checked>Reference bones</label></figcaption>
+      <canvas id="optical" width="760" height="450" role="img" aria-label="Rotatable laboratory markers, selected knee, and vertical forecast"></canvas>
+      <div class="axis"><label for="angle">Rotate view</label><input type="range" id="angle" min="-180" max="180" value="24" step="1"><output id="degrees" for="angle">24°</output></div>
+    </figure>
+    <figure class="phone"><figcaption><h2>Phone tracking</h2><span id="view"></span></figcaption>
+      <canvas id="phone" width="450" height="450" role="img" aria-label="Body landmarks estimated in the recorded phone image"></canvas>
+      <p id="phone-time"></p>
+    </figure>
+  </div>
+  <div class="legend" aria-label="Marker key"><span><i class="dot"></i>Marker at issue time</span><span><i class="ring"></i>Forecast height</span><span id="measured-key" hidden><i class="square"></i>Measured later height</span></div>
+  <p class="caption">The optical view uses archived skin-marker positions. The researchers smoothed these tracks and filled short gaps before release. The bone surfaces illustrate the leg’s orientation using a separate anatomical atlas. The phone view shows the earlier image positions used by the model.</p>
+  <section class="results" aria-label="Vertical displacement">
+    <div><span>Forecast</span><strong id="forecast">—</strong></div><div><span>Measured movement</span><strong id="actual">Hidden</strong></div>
+    <div><span>Absolute error</span><strong id="error">—</strong></div>
+  </section>
+  <section class="transport" aria-label="Recording playback">
+    <button id="play" type="button">Play</button><label>Recording time<input id="frame" type="range" min="0" max="0" value="0" step="1"></label>
+    <button id="reveal" type="button" aria-pressed="false">Reveal measurement</button>
+  </section>
+  <p id="time"></p><p id="status" role="status" aria-live="polite">Loading the recording.</p>
+  <details><summary>Run a forecast on this device</summary>
+    <p>Save the selected input to run it in Python or open it here. A local input contains camera measurements and motion history in the model’s format. The browser calculates the shared attention forecast. Local files stay on this device.</p>
+    <button id="save" type="button">Save this input</button><label class="file">Open model input <input id="local" type="file" accept=".json,application/json"></label>
+    <output id="local-result" role="status"></output>
+  </details>
+  <footer><a href="credits.html">Data, anatomy and model credits</a></footer>
+</main>
+<script type="module" src="viewer.mjs"></script>
+</body></html>

@@ -41,6 +41,10 @@ Studies 6 to 8. Recorded and shared by Mengpu Cai, Rongrong Fu, Yaodong Wang, Bi
 
 [OpenNeuro ds006840](https://doi.org/10.18112/openneuro.ds006840.v1.0.0) · [Descriptor paper](https://doi.org/10.1038/s41597-026-07146-x) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+### Phone and optical knee motion
+
+Capital University of Physical Education and Sports supplied the recordings. BodyParts3D supplied the reference leg surfaces. The viewer credits both sources and describes the changes. [Data and model terms](../models/phone-motion/NOTICE.md)
+
 ### Joint movement forecasts
 
 The FALCON, WAY and HVC collections supplied the paired recordings. Their original authors, measurement transformations and terms are listed with the model. [Recording and model credits](../models/joint-movement/NOTICE.md)

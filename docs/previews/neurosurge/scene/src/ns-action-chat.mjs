@@ -337,6 +337,13 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
         return;
       }
     }
+    if (['compare knee movement','compare phone movement','phone and optical motion'].includes(normalize(field.value))) {
+      clearSearch();
+      stopVoice();
+      form.hidden = true;
+      graspStudy.open('phone');
+      return;
+    }
     if (event.submitter?.hasAttribute('data-compare-recordings') || ['compare recordings','show joint model','forecast recorded movement'].includes(normalize(field.value))) {
       clearSearch();
       stopVoice();

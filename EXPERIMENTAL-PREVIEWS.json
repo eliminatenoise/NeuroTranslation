@@ -22293,5 +22293,13 @@
         "sha256": "426783472adc3ee87621e414e0cb405247ea7da760739f779f9d51147df0b47e"
       }
     ]
+  },
+  "phone_optical_knee_movement": {
+    "url": "previews/neurosurge/scene/src/joint/movement/phone/",
+    "model": "models/phone-motion",
+    "mean_absolute_error_mm": 19.279437681980756,
+    "eligible_people": 5,
+    "viewer_archive": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/phone-optical-motion-2026-11-29/NeuroTranslate-Phone-Motion.zip",
+    "research_archive": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/phone-optical-motion-2026-11-29/NeuroTranslate-Phone-Research.zip"
   }
 }
