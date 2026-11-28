@@ -2,6 +2,10 @@
 
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Technical guide](PLAYER-GUIDE-TECHNICAL.md)
 
+## Grasp signals
+
+Press **F**, choose **Show grasp signals** or type **show grasp signals** and press Enter. Pick a recording, compare the forecast with the next measurement, then select **Return to game**. [Open the recorded study](scene/src/joint/grasp/index.html)
+
 ## Forecast in three dimensions
 
 Press **F**, enter **forecast in 3D** and press Enter. You can also press **C**, select **Forecast a tracked point** and expand **3D motion forecast**. Choose **Start camera** only when ready. The live panel estimates movement relative to the hips. It begins with the last position. The trained model is selectable. [Open the recorded 3D study](scene/src/joint/spatial/index.html)
@@ -22,7 +26,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/spatial-motion-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neural-grasp-2026-11-29/NeuroSurge-Lite.zip)
 
 ## Move a body part from the brain
 

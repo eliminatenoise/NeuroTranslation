@@ -4,6 +4,8 @@
 
 ## Current downloads
 
+[Grasp model, measurements and source](neural-grasp/) · [Grasp viewer](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grasp/) · [Research Edition](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neural-grasp-2026-11-29/NeuroTranslate-Grasp-Research.zip)
+
 [3D movement model and source](spatial-motion/) · [Interactive 3D viewer](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/spatial/) · [Download the complete model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/spatial-motion-2026-11-29/NeuroTranslate-Spatial-Motion.zip)
 
 [Human camera motion · interactive viewer](https://eliminatenoise.github.io/NeuroTranslation/camera-motion/) · [Small model and offline viewer](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroTranslate-Camera-Motion.zip) · [Full Research Edition](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroTranslate-Camera-Research.zip) · [Setup and results](camera-motion/)

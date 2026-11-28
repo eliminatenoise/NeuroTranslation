@@ -1,3 +1,4 @@
+import {bindGraspPanel} from './joint/grasp-panel.mjs';
 import {parseGoal} from './joint/landmark.mjs';
 import {bindGripPreview, gripCommand} from './grip-preview/panel.mjs';
 import {bindWristForecast} from './camera/wrist-forecast/panel.mjs';
@@ -187,6 +188,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
   let searchVersion = 0;
   const generated = bindWordMotion(dialog.querySelector('[data-word-motion]'), () => dismiss());
 
+  const graspStudy = bindGraspPanel(dialog, () => dismiss());
   const reachStudy = bindReachStudy(dialog.querySelector('[data-reach-study]'), getLatestTake, () => dismiss(), takeRecorderInstruction);
 
   const gripPanel = dialog.querySelector('[data-grip-preview]');
@@ -268,6 +270,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     dialog.close();
     generated.reset();
     reachStudy.reset();
+    graspStudy.reset();
     wristForecast.reset();
     if (!gripPanel.hidden) {
       grip.reset();
@@ -333,6 +336,13 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
         else { message.textContent = localGoalHelp; field.focus(); }
         return;
       }
+    }
+    if (event.submitter?.hasAttribute('data-grasp-signals') || ['show grasp signals','forecast a grasp'].includes(normalize(field.value))) {
+      clearSearch();
+      stopVoice();
+      form.hidden = true;
+      graspStudy.open();
+      return;
     }
     const gripText = gripCommand(field.value);
     if (gripText !== null || event.submitter?.hasAttribute('data-grip-command')) {
@@ -693,6 +703,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     named.dispose();
     generated.dispose();
     reachStudy.dispose();
+    graspStudy.dispose();
     wristForecast.dispose();
     grip.dispose();
     for (const remove of listeners) remove();
