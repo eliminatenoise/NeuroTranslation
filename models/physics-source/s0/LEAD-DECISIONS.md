@@ -2,7 +2,7 @@
 
 Recorded 2026-11-27T14:54:53Z, before any G4 walk was generated. Protocol version 1 (`PROTOCOL.json` sha256 `6dc2af9f…`, commit `e01ae83`). These decisions enter `BINDING.json` revision 2. [Machine-readable record](LEAD-DECISIONS.json)
 
-The ten decisions are copied word for word. The notes under each one point to the S0 records it settles; they add no rule.
+The ten decisions are copied word for word. The notes under each one point to the S0 records it settles; they add no rule. Decision 11 was appended on 28 November 2026, after the first G4 table run; its section gives its own recording time.
 
 ## 1. G4 time box
 
@@ -73,3 +73,15 @@ Part 0a verified the Apache-2.0 licence at the pinned checkpoint.
 > G3c's passing walks pool into S* if G4 passes and G3c passes its own rule (the earlier recorded decision).
 
 G3c passes if at least 75% of its 32 bodies pass the per-walk criteria and the corpus criteria hold. It does not count toward the 128-body go/no-go. G3f and G2 stay out of S\*.
+
+## 11. One further G4 engineering attempt inside the time box
+
+Recorded 2026-11-28T01:15:58Z, after the first G4 table run (setting B52, 11 passing bodies of 600, simulated) and the separate review of it, and before any new G4 walk was generated. Decided on 28 November 2026 at about 01:15 UTC. The text above this section describes decisions 1 to 10 and is unchanged.
+
+> The G4 time box is not closed early. One further engineering attempt on the G4 tracking controller is made inside the box, aimed at landing force and stance time, on development material only: the 54 training references of the 18 known training people and development bodies B0600 to B0663. Engineering ends at 2026-11-28T20:00Z at the latest. The setting is then frozen in a plan record committed before any confirmation walk. A confirmation pilot on development bodies B0664 to B0727 (64 bodies of the table, not used before, 3 walks each by the protocol's hash rule) decides: with at least 14 passing bodies by the protocol's rule (at least 2 of 3 walks passing the frozen plates 1-2 gate) the table run on B0000 to B0599 is made once more with the frozen setting and judged by the same frozen gate and judge; with fewer, no further table run is made and the first run's no-go stands. A second table run, if made, is the last. All computing ends before 2026-11-29T13:49Z. No constant of the controller, the reference builder or any search objective may be set from a gate threshold or from a measured force; a force target may come only from a reference's own kinematics and the body's mass. Whatever the outcome, the record says that the first judged run failed with 11 passing bodies of 600 (8 when a repeated reference is counted once), that the second setting was engineered after that run with gate verdicts in view, and that the controller differs from protocol 7.5. Every count is given both by the protocol's rule and with a repeated reference counted once. The G1-cal try is spent and is not repeated. A pass would not open the test group: it would need protocol version 2 and a separate reviewer's admission first, and G3c would be a later step decided by the lead.
+
+Notes, which add no rule:
+
+- The first run's records stay as they are. A second table run, if made, gets its own run folder, plan record and body pass register.
+- "Repeated reference counted once": the hash rule of protocol section 7.5 can draw the same reference walk for two of a body's three walks; the controller is deterministic, so the two walks are identical. The second count takes such a pair as one walk.
+- `GATE-THRESHOLDS-P12.json` pins the hash of `LEAD-DECISIONS.json` as it was with decisions 1 to 10 (`5561873e…`). The gate file and the judge are not changed by this decision.

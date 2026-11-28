@@ -109,6 +109,32 @@
    "number": 10,
    "text": "G3c's passing walks pool into S* if G4 passes and G3c passes its own rule (the earlier recorded decision).",
    "earlier_record": "S0 part 0a and part 0e records, corrections item 'G3c and the S* corpus': G3c passes if at least 75% of its 32 bodies pass the per-walk criteria and the corpus criteria hold; its passing walks are sampled with the other passing clean generators, generator then body; G3c does not count toward the 128-body go/no-go; G3f and G2 stay out of S*."
+  },
+  {
+   "number": 11,
+   "text": "The G4 time box is not closed early. One further engineering attempt on the G4 tracking controller is made inside the box, aimed at landing force and stance time, on development material only: the 54 training references of the 18 known training people and development bodies B0600 to B0663. Engineering ends at 2026-11-28T20:00Z at the latest. The setting is then frozen in a plan record committed before any confirmation walk. A confirmation pilot on development bodies B0664 to B0727 (64 bodies of the table, not used before, 3 walks each by the protocol's hash rule) decides: with at least 14 passing bodies by the protocol's rule (at least 2 of 3 walks passing the frozen plates 1-2 gate) the table run on B0000 to B0599 is made once more with the frozen setting and judged by the same frozen gate and judge; with fewer, no further table run is made and the first run's no-go stands. A second table run, if made, is the last. All computing ends before 2026-11-29T13:49Z. No constant of the controller, the reference builder or any search objective may be set from a gate threshold or from a measured force; a force target may come only from a reference's own kinematics and the body's mass. Whatever the outcome, the record says that the first judged run failed with 11 passing bodies of 600 (8 when a repeated reference is counted once), that the second setting was engineered after that run with gate verdicts in view, and that the controller differs from protocol 7.5. Every count is given both by the protocol's rule and with a repeated reference counted once. The G1-cal try is spent and is not repeated. A pass would not open the test group: it would need protocol version 2 and a separate reviewer's admission first, and G3c would be a later step decided by the lead.",
+   "decided_utc": "2026-11-28, about 01:15Z, after the first G4 table run and its separate review",
+   "recorded_utc": "2026-11-28T01:15:58Z",
+   "recorded_before": "any new G4 walk of the second engineering attempt was generated",
+   "state_when_recorded": {
+    "first_table_run": "setting B52, bodies B0000 to B0599, judged once: 11 passing bodies of 600 by the protocol's rule, 8 when a repeated reference is counted once; the rule needs 128 (all values simulated)",
+    "development_bodies_B0600_to_B0663": "used by the first pilot (settings B52 and B53)",
+    "development_bodies_B0664_to_B0727": "no walk generated",
+    "test_group_bytes_opened": 0,
+    "reserved_bytes_opened": 0
+   },
+   "file_before_this_decision": {
+    "LEAD-DECISIONS.json_sha256": "5561873eac751886bfe0939f470735f69f42321d82795eddd7303fd9a9eef252",
+    "note": "GATE-THRESHOLDS-P12.json and FEASIBILITY.json pin this earlier hash of the file with decisions 1 to 10; decisions 1 to 10 are unchanged and the gate file is not rewritten"
+   },
+   "settles": "the unused part of the G4 time box that the first run's records and the separate review of them left to the lead"
+  }
+ ],
+ "appended": [
+  {
+   "decision": 11,
+   "recorded_utc": "2026-11-28T01:15:58Z",
+   "note": "decision 11 was appended after the first G4 table run; fields 'recorded_utc', 'what_this_is' and 'state_when_recorded' at the top describe decisions 1 to 10"
   }
  ]
 }
