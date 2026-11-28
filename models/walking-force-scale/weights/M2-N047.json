@@ -1,0 +1,196 @@
+{
+ "schema": "walking-force-scale-weights-sidecar-v1",
+ "model": "M2, ridge and logistic regression",
+ "protocol_version": 1,
+ "protocol_sha256": "1768c4df8553095b2cd2a49c8f5297cd507fe90008d240bb3b189e526a447b33",
+ "terms": "CC0 1.0 (see ../NOTICE.md)",
+ "file": "M2-N047.npz",
+ "bytes": 2034,
+ "sha256": "dc62874f400d6902283afd911dcf2bba5059307e4f87afbf7f1023a783cda0da",
+ "format": "NumPy .npz, four arrays of 64-bit floats, not compressed, no pickle",
+ "relation_to_sealed_file": "the coefficients and intercepts of the two scikit-learn models of the sealed fit file, value for value; the sealed file itself (a joblib pickle) is not published",
+ "arrays": {
+  "load_coefficients": {
+   "shape": [
+    61
+   ],
+   "use": "logit of a new load = columns . load_coefficients + load_intercept"
+  },
+  "load_intercept": {
+   "shape": [],
+   "value": -0.48124451805458435
+  },
+  "impulse_residual_coefficients": {
+   "shape": [
+    61
+   ],
+   "use": "impulse correction in N s = columns . impulse_residual_coefficients + impulse_residual_intercept"
+  },
+  "impulse_residual_intercept": {
+   "shape": [],
+   "value": 0.009098372700736669,
+   "unit": "N s"
+  }
+ },
+ "fit": {
+  "id": "M2|N047|dx",
+  "family": "M2",
+  "record_file_in_fit_complete": "M2/M2_N047_dx.joblib",
+  "sealed_file_sha256": "f427c9ae7a986d48cd8d9adda877dd372adf8bc603cd921e33773720e3f6c133",
+  "fit_complete_sha256": "7280ea43b4b4ac084e51cc709e7ce6ff059d9fcf49740c6681c852d887bf8b57",
+  "fitted_utc": "2026-11-27T13:46:50.142731+00:00",
+  "prediction_sha256_on_training_rows": "df880e9cf6fcdb8ecb95c5f7e9bbf02f2e004759da7dbf5dc28d47b42a73ea22"
+ },
+ "training_set": {
+  "rung": "N047",
+  "people": 47,
+  "draw": null,
+  "draw_note": "The largest rung has one training set and no draw. In fit ids the place of the draw number holds the letter x (dx).",
+  "composition": "The 12 people of twelve_person_rung and all 35 people of groups.training_pool in ALLOCATION.json; three walks per person (141 walks).",
+  "allocation_sha256": "d1f28610855bf01587bf6286e50f2596bc67fafc6d99dc020459b63553822e08",
+  "walks": 141,
+  "issue_rows": 42030,
+  "impulse_rows": 40620,
+  "new_load_rows": 39729,
+  "positive_new_load_rows": 1339,
+  "distinct_onsets": 274,
+  "source": "Van Criekinge and colleagues, healthy cohort, figshare 10.6084/m9.figshare.24192480.v1, CC0 1.0. No other data entered the fit."
+ },
+ "task": {
+  "issue_times": "every 20 ms, at analog sample t = 199 + 20 k of the stored 1,000 Hz clock, for plate 1 and for plate 2",
+  "analog_sampling_hz": 1000,
+  "history_ms": 200,
+  "history_bins": 10,
+  "history_bin_ms": 20,
+  "horizon_ms": 100,
+  "bin_order": "oldest first: bin b (0 to 9) covers samples t - 199 + 20 b to t - 180 + 20 b",
+  "issued_rows": "A forecast is issued only when all six EMG channels and the target plate are valid (all 20 samples finite) in all ten bins."
+ },
+ "history_ms": 200,
+ "horizon_ms": 100,
+ "raw_input": [
+  {
+   "name": "emg_rms_v",
+   "shape": [
+    10,
+    6
+   ],
+   "unit": "V",
+   "meaning": "root mean square of the 20 samples of each bin, per channel; surface EMG, the voltage that muscles produce at the skin (not a nerve recording)",
+   "channels": [
+    "LBF",
+    "LERS",
+    "LGAS",
+    "LRF",
+    "LST",
+    "RERS"
+   ],
+   "archive_labels": [
+    "Voltage.LBF",
+    "Voltage.LERS",
+    "Voltage.LGAS",
+    "Voltage.LRF",
+    "Voltage.LST",
+    "Voltage.RERS"
+   ],
+   "volts": "(stored value - OFFSET) x SCALE x GEN_SCALE of the C3D file; no envelope, no filter, no amplitude normalisation before the RMS"
+  },
+  {
+   "name": "own_plate_force_n",
+   "shape": [
+    10
+   ],
+   "unit": "N",
+   "meaning": "mean vertical force on the target plate over the 20 samples of each bin, upward positive"
+  }
+ ],
+ "model_input": {
+  "shape": [
+   61
+  ],
+  "dtype": "float64",
+  "from": {
+   "shape": [
+    10,
+    5
+   ],
+   "dtype": "float32",
+   "features_per_bin": [
+    "own-plate force / 800 N",
+    "median, across the usable channels, of log(1 + RMS / baseline)",
+    "80th percentile (linear interpolation), across the usable channels, of log(1 + RMS / baseline)",
+    "force mask (1 in every bin of an issued row)",
+    "EMG-summary mask (1 where at least one channel is usable, otherwise 0 with both summaries 0)"
+   ],
+   "baseline": "per channel, the square root of the mean squared RMS of the earlier bins of the same window",
+   "usable_channel": "bins 3 to 9 only (at least three earlier bins), and baseline above 1e-12 V",
+   "constants": {
+    "force_divisor_n": 800.0,
+    "minimum_earlier_bins": 3,
+    "baseline_floor_v": 1e-12,
+    "quantiles": [
+     0.5,
+     0.8
+    ],
+    "persistence_seconds": 0.1
+   },
+   "channel_names": "do not enter: the summaries are taken across the channels"
+  },
+  "columns": {
+   "0-49": "the compact input, ten bins, oldest first, five features per bin",
+   "50-54": "the five features of the latest bin",
+   "55-59": "the mean of each feature over the ten bins",
+   "60": "the force feature of the latest bin minus that of the oldest bin"
+  }
+ },
+ "model_outputs": [
+  "probability = 1 / (1 + exp(-logit))",
+  "impulse = persistence + impulse correction, where persistence = latest bin mean force (N) x 0.1 s"
+ ],
+ "normalisation_constants": {
+  "force_divisor_n": 800.0,
+  "baseline_floor_v": 1e-12,
+  "persistence_seconds": 0.1,
+  "columns": "no further centring or scaling of the 61 columns",
+  "emg": "no fitted constant: each channel is compared with its own earlier bins of the window"
+ },
+ "outputs": [
+  {
+   "name": "new_load_probability",
+   "unit": "probability, 0 to 1",
+   "meaning": "probability that a new load on the plate begins within the next 100 ms (the vertical force of an unloaded plate crosses +20 N and stays at or above it for the next 19 samples)"
+  },
+  {
+   "name": "impulse_ns",
+   "unit": "N s",
+   "meaning": "signed vertical impulse on the plate over samples t + 1 to t + 100 (sum of the upward force x 0.001 s)"
+  }
+ ],
+ "training": {
+  "load": {
+   "model": "logistic regression",
+   "C": 1.0,
+   "max_iter": 1000,
+   "solver": "lbfgs",
+   "iterations_used": 29,
+   "rows": 39729
+  },
+  "impulse_residual": {
+   "model": "ridge regression",
+   "alpha": 1.0,
+   "rows": 40620,
+   "target": "impulse minus persistence"
+  },
+  "sample_weight": "person-equal weight x number of rows",
+  "threads": 1,
+  "rows_in_training_table": 40620,
+  "seed": "none: both fits are deterministic"
+ },
+ "runtime": {
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "scikit-learn": "1.9.1",
+  "joblib": "1.6.0"
+ },
+ "limits": "Fitted on healthy adults walking barefoot overground at their preferred speed in one laboratory, on plates 1 and 2 and on six named surface EMG channels. Not tested on other laboratories, tasks, sensors or patient groups. Published for reuse and for checking the results, not as the best model of the track."
+}

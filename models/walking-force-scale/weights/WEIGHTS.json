@@ -1,0 +1,435 @@
+{
+ "schema": "walking-force-scale-weights-v1",
+ "what": "The fitted models that protocol section 18 promises: one fit of each of the three families at the largest rung (47 people). Published for reuse and for checking the results, not as the best models of the track.",
+ "protocol": {
+  "version": 1,
+  "section": 18,
+  "sha256": "1768c4df8553095b2cd2a49c8f5297cd507fe90008d240bb3b189e526a447b33"
+ },
+ "selection": "DECISIONS.md, item 19",
+ "terms": "CC0 1.0 (see ../NOTICE.md)",
+ "exported": "2026-11-28",
+ "sealed_records_sha256": {
+  "PROTOCOL.json": "1768c4df8553095b2cd2a49c8f5297cd507fe90008d240bb3b189e526a447b33",
+  "ALLOCATION.json": "d1f28610855bf01587bf6286e50f2596bc67fafc6d99dc020459b63553822e08",
+  "FIT-COMPLETE.json": "7280ea43b4b4ac084e51cc709e7ce6ff059d9fcf49740c6681c852d887bf8b57",
+  "FORECASTS-SEAL.json": "98a0b76f7e0eacba02c6014704bd241fbd02ef490e8ca16a3fda1fac124bc2e2"
+ },
+ "not_listed": "WEIGHTS.json cannot hold its own sha256. weights_check.py is the program that reads this list.",
+ "files": [
+  {
+   "file": "M1-N047-seed-20261124.safetensors",
+   "bytes": 31480,
+   "sha256": "1f46e30366f164c21616c0edffed576668147a7c52c1c72292c8ee19a5ee09e1",
+   "role": "weights of M1 (safetensors)",
+   "model": "M1",
+   "fit_id": "M1|N047|dx|r00",
+   "sealed_sha256_checked_against": "1f46e30366f164c21616c0edffed576668147a7c52c1c72292c8ee19a5ee09e1",
+   "checks": [
+    {
+     "check": "sha256 of the published file against file_sha256 of the fit record in FIT-COMPLETE.json",
+     "outcome": "same: the published file is a byte-identical copy of the sealed fit file"
+    },
+    {
+     "check": "metadata block in the header",
+     "outcome": "none"
+    },
+    {
+     "check": "tensor sha256 against tensor_sha256 of the fit record",
+     "value": "ff255e2add9686383c98a3eba86109bede2ae26189d7f369f5209938449f4581",
+     "outcome": "same"
+    }
+   ]
+  },
+  {
+   "file": "M1-N047-seed-20261124.json",
+   "bytes": 8004,
+   "sha256": "f39525d3b7211686f35fa93327be9bedb95e5d96b2b18c4f71fb58f7d762e45f",
+   "role": "sidecar of M1",
+   "model": "M1",
+   "fit_id": "M1|N047|dx|r00",
+   "sealed_sha256_checked_against": null,
+   "checks": []
+  },
+  {
+   "file": "M2-N047.npz",
+   "bytes": 2034,
+   "sha256": "dc62874f400d6902283afd911dcf2bba5059307e4f87afbf7f1023a783cda0da",
+   "role": "coefficients and intercepts of M2 (NumPy archive, four 64-bit arrays)",
+   "model": "M2",
+   "fit_id": "M2|N047|dx",
+   "sealed_sha256_checked_against": "f427c9ae7a986d48cd8d9adda877dd372adf8bc603cd921e33773720e3f6c133",
+   "checks": [
+    {
+     "check": "the sealed fit file (a joblib file, not published) against file_sha256 of the fit record before reading it",
+     "outcome": "same"
+    },
+    {
+     "check": "the four arrays, read back from the published file, against coef_ and intercept_ of the two sealed scikit-learn models",
+     "outcome": "equal in every bit"
+    },
+    {
+     "check": "writing the file a second time",
+     "outcome": "same bytes"
+    }
+   ]
+  },
+  {
+   "file": "M2-N047.json",
+   "bytes": 6813,
+   "sha256": "92767074ce9e27ff7cc62c631cb51a39e99f3cf6907dfff0c6eff4b9f62789bf",
+   "role": "sidecar of M2",
+   "model": "M2",
+   "fit_id": "M2|N047|dx",
+   "sealed_sha256_checked_against": null,
+   "checks": []
+  },
+  {
+   "file": "M3-N047-load.onnx",
+   "bytes": 62188,
+   "sha256": "2762e55e5697e8644251a7335e896732def75c7db04043c5fad85a079969cd73",
+   "role": "new-load trees of M3 (ONNX graph)",
+   "model": "M3",
+   "fit_id": "M3|N047|dx",
+   "sealed_sha256_checked_against": "e652968f1d255be69657318ceaba0695c8ed0333f42d63338663000c23281d1b",
+   "checks": [
+    {
+     "check": "the sealed fit file (a joblib file, not published) against file_sha256 of the fit record before reading it",
+     "outcome": "same"
+    },
+    {
+     "check": "converting a second time",
+     "outcome": "same bytes"
+    },
+    {
+     "check": "ONNX checker (onnx 1.23.2)",
+     "outcome": "no error"
+    },
+    {
+     "check": "trees, nodes and leaves in the graph against the scikit-learn model",
+     "trees": 128,
+     "nodes": 1664,
+     "leaves": 896,
+     "outcome": "same counts"
+    }
+   ]
+  },
+  {
+   "file": "M3-N047-impulse-residual.onnx",
+   "bytes": 288120,
+   "sha256": "b1fb73ae78d81534960638ea45a80db49d1c9aa7b954094b158f287f053fc5d4",
+   "role": "impulse-correction trees of M3 (ONNX graph)",
+   "model": "M3",
+   "fit_id": "M3|N047|dx",
+   "sealed_sha256_checked_against": "e652968f1d255be69657318ceaba0695c8ed0333f42d63338663000c23281d1b",
+   "checks": [
+    {
+     "check": "the sealed fit file (a joblib file, not published) against file_sha256 of the fit record before reading it",
+     "outcome": "same"
+    },
+    {
+     "check": "converting a second time",
+     "outcome": "same bytes"
+    },
+    {
+     "check": "ONNX checker (onnx 1.23.2)",
+     "outcome": "no error"
+    },
+    {
+     "check": "trees, nodes and leaves in the graph against the scikit-learn model",
+     "trees": 128,
+     "nodes": 7808,
+     "leaves": 3968,
+     "outcome": "same counts"
+    }
+   ]
+  },
+  {
+   "file": "M3-N047.json",
+   "bytes": 8596,
+   "sha256": "0516b477175e8907d03d096eaa7733cbdbffa779db39c3ce5f0283b9a06b47c7",
+   "role": "sidecar of M3 (centre, scale and fallback)",
+   "model": "M3",
+   "fit_id": "M3|N047|dx",
+   "sealed_sha256_checked_against": null,
+   "checks": []
+  },
+  {
+   "file": "EXAMPLE.json",
+   "bytes": 25949,
+   "sha256": "a7122e749756d01ed21556604b5cda720f8b11771ac9bcc1b7db0a3158e9a58d",
+   "role": "synthetic input rows with the expected forecasts and the tolerances",
+   "model": null,
+   "fit_id": null,
+   "sealed_sha256_checked_against": null,
+   "checks": []
+  }
+ ],
+ "models": {
+  "M1": {
+   "sidecar": "M1-N047-seed-20261124.json",
+   "fit_id": "M1|N047|dx|r00",
+   "sealed_file_sha256": "1f46e30366f164c21616c0edffed576668147a7c52c1c72292c8ee19a5ee09e1",
+   "relation": "byte-identical copy of the sealed fit file",
+   "checks": [
+    {
+     "check": "evaluation forecasts through PyTorch (runtime A: CPython 3.13.15, torch 2.14.1+cpu, one thread), model loaded from the published file",
+     "against": "the sealed forecasts of this fit in FORECASTS-NMAX-torch.npz",
+     "forecast_file_sha256": "b08a0cc3512db9153859f03c79f74fca2e29e0b93cd6c085aa549dbf2eef7c4e",
+     "rows": 17888,
+     "identical": true,
+     "largest_difference_impulse_ns": 0.0,
+     "largest_difference_probability": 0.0,
+     "outcome": "reproduced bit for bit"
+    },
+    {
+     "check": "evaluation forecasts through the NumPy route of weights_check.py",
+     "against": "the same sealed forecasts",
+     "rows": 17888,
+     "identical": false,
+     "largest_difference_impulse_ns": 4.863739013671875e-05,
+     "largest_difference_probability": 4.0388101111774044e-08,
+     "outcome": "not bit for bit; differences as given (32-bit rounding in another order of operations)"
+    },
+    {
+     "check": "training rows through the NumPy model code of weights_check.py, with the compact input from compact.py",
+     "against": "the PyTorch route on the same rows",
+     "rows": 40620,
+     "identical": false,
+     "largest_difference_impulse_ns": 5.245208740234375e-05,
+     "largest_difference_probability": 4.195160692790911e-08,
+     "outcome": "not bit for bit; differences as given"
+    },
+    {
+     "check": "compact input computed by weights_check.py",
+     "against": "compact.py on the evaluation rows and on the example rows",
+     "outcome": "equal in every bit"
+    },
+    {
+     "check": "example rows through the PyTorch route of weights_check.py",
+     "against": "the values stored in EXAMPLE.json",
+     "rows": 16,
+     "outcome": "equal in every bit"
+    },
+    {
+     "check": "example rows through the NumPy route of weights_check.py",
+     "against": "the values stored in EXAMPLE.json",
+     "rows": 16,
+     "identical": false,
+     "largest_difference_impulse_ns": 1.2874603271484375e-05,
+     "largest_difference_probability": 6.6041768373437115e-09,
+     "tolerance": {
+      "new_load_probability": 1e-06,
+      "impulse_ns": 0.001
+     },
+     "outcome": "within the tolerance"
+    }
+   ]
+  },
+  "M2": {
+   "sidecar": "M2-N047.json",
+   "fit_id": "M2|N047|dx",
+   "sealed_file_sha256": "f427c9ae7a986d48cd8d9adda877dd372adf8bc603cd921e33773720e3f6c133",
+   "relation": "the coefficients and intercepts of the two scikit-learn models of the sealed fit file, value for value; the sealed file itself (a joblib pickle) is not published",
+   "checks": [
+    {
+     "check": "evaluation forecasts through scikit-learn (runtime B: CPython 3.12.14, scikit-learn 1.9.1), two models rebuilt from the published arrays",
+     "against": "the sealed forecasts of this fit in FORECASTS-NMAX-sk.npz",
+     "forecast_file_sha256": "6a5491cfd034932522a9ebcd88f2d6eb4fef5acc8a814bc4a721a131acd592c4",
+     "rows": 17888,
+     "identical": true,
+     "largest_difference_impulse_ns": 0.0,
+     "largest_difference_probability": 0.0,
+     "outcome": "reproduced bit for bit"
+    },
+    {
+     "check": "sha256 of the forecasts of the rebuilt models on the training rows",
+     "against": "prediction_sha256 of the fit record",
+     "rows": 40620,
+     "value": "df880e9cf6fcdb8ecb95c5f7e9bbf02f2e004759da7dbf5dc28d47b42a73ea22",
+     "outcome": "same"
+    },
+    {
+     "check": "evaluation forecasts through the NumPy route of weights_check.py",
+     "against": "the same sealed forecasts",
+     "rows": 17888,
+     "identical": false,
+     "largest_difference_impulse_ns": 0.0,
+     "largest_difference_probability": 5.551115123125783e-17,
+     "outcome": "impulse equal in every bit; probability differs by at most one rounding step of a 64-bit number"
+    },
+    {
+     "check": "training rows through the arithmetic of the NumPy route of weights_check.py, written out in the export check, with the columns from compact.py",
+     "against": "scikit-learn on the same rows",
+     "rows": 40620,
+     "identical": false,
+     "largest_difference_impulse_ns": 0.0,
+     "largest_difference_probability": 5.551115123125783e-17,
+     "outcome": "impulse equal in every bit; probability differs by at most one rounding step of a 64-bit number"
+    },
+    {
+     "check": "example rows through the NumPy route of weights_check.py",
+     "against": "the values stored in EXAMPLE.json",
+     "rows": 16,
+     "identical": true,
+     "largest_difference_impulse_ns": 0.0,
+     "largest_difference_probability": 0.0,
+     "tolerance": {
+      "new_load_probability": 1e-09,
+      "impulse_ns": 1e-09
+     },
+     "outcome": "equal in every bit"
+    }
+   ]
+  },
+  "M3": {
+   "sidecar": "M3-N047.json",
+   "fit_id": "M3|N047|dx",
+   "sealed_file_sha256": "e652968f1d255be69657318ceaba0695c8ed0333f42d63338663000c23281d1b",
+   "relation": "converted from the two scikit-learn models of the sealed fit file; the sealed file itself (a joblib pickle) is not published",
+   "tolerance_of_the_counts": {
+    "new_load_probability": 2.6e-07,
+    "impulse_ns": 1.7e-05,
+    "source": "the tolerances of the export check of F2 against M3 (protocol section 8); a row is counted when its absolute difference is larger than the tolerance"
+   },
+   "checks": [
+    {
+     "check": "evaluation forecasts through scikit-learn (runtime B) with the sealed fit file, the object that was converted",
+     "against": "the sealed forecasts of this fit in FORECASTS-NMAX-sk.npz",
+     "forecast_file_sha256": "6a5491cfd034932522a9ebcd88f2d6eb4fef5acc8a814bc4a721a131acd592c4",
+     "rows": 17888,
+     "identical": true,
+     "largest_difference_impulse_ns": 0.0,
+     "largest_difference_probability": 0.0,
+     "outcome": "reproduced bit for bit"
+    },
+    {
+     "check": "sha256 of the scikit-learn forecasts on the training rows",
+     "against": "prediction_sha256 of the fit record",
+     "rows": 40620,
+     "value": "dd00d884fca25b0e1c2bc28d1b54ce708876a91f1f8c00d9594c14c5783de591",
+     "outcome": "same"
+    },
+    {
+     "check": "evaluation forecasts through the two ONNX graphs (onnxruntime 1.32.0, one thread)",
+     "against": "the sealed forecasts of this fit (scikit-learn)",
+     "rows": 17888,
+     "identical": false,
+     "largest_difference_impulse_ns": 0.06518470438370372,
+     "largest_difference_probability": 0.0034899485754578442,
+     "rows_beyond_impulse_tolerance": 26,
+     "rows_beyond_probability_tolerance": 42,
+     "median_difference_impulse_ns": 5.684449966292249e-09,
+     "median_difference_probability": 2.9803453920063117e-08,
+     "mean_difference_over_rows_impulse_ns": 4.2958658789387335e-06,
+     "mean_difference_over_rows_probability": 2.5020699193877896e-07,
+     "mean_difference_people_equal_impulse_ns": 4.9145859220168355e-06,
+     "mean_difference_people_equal_probability": 2.3724114315416115e-07,
+     "sum_of_differences_impulse_ns": 0.07684444884245606,
+     "sum_of_differences_probability": 0.004475702671800878,
+     "means": "over all 17,888 issued rows; with people weighted equally, each of the 20 people's mean over that person's issued rows comes first. The error of the graphs against the targets was not computed, because the targets were not opened.",
+     "another_leaf": {
+      "method": "every tree of the sealed scikit-learn models followed twice for each row: with 64-bit inputs and thresholds, and with both rounded to 32-bit numbers as in the graphs",
+      "impulse": {
+       "rows_reaching_another_leaf_in_at_least_one_tree": 14,
+       "most_trees_with_another_leaf_in_one_row": 3,
+       "of_these_rows_beyond_the_tolerance": 14,
+       "rows_beyond_the_tolerance_reaching_the_same_leaves": 12,
+       "largest_difference_impulse_ns_among_rows_reaching_the_same_leaves": 2.8267001063397856e-05
+      },
+      "new_load": {
+       "rows_reaching_another_leaf_in_at_least_one_tree": 2,
+       "most_trees_with_another_leaf_in_one_row": 1,
+       "of_these_rows_beyond_the_tolerance": 2,
+       "rows_beyond_the_tolerance_reaching_the_same_leaves": 40,
+       "largest_difference_probability_among_rows_reaching_the_same_leaves": 6.103141372282295e-07
+      }
+     },
+     "outcome": "not bit for bit; differences and counts as given"
+    },
+    {
+     "check": "training rows through the two ONNX graphs",
+     "against": "scikit-learn on the same rows",
+     "rows": 40620,
+     "identical": false,
+     "largest_difference_impulse_ns": 0.001515057410665037,
+     "largest_difference_probability": 0.0003717168008143309,
+     "rows_beyond_impulse_tolerance": 57,
+     "rows_beyond_probability_tolerance": 132,
+     "median_difference_impulse_ns": 6.421871076578434e-09,
+     "median_difference_probability": 2.9864994698883696e-08,
+     "another_leaf": {
+      "method": "every tree of the sealed scikit-learn models followed twice for each row: with 64-bit inputs and thresholds, and with both rounded to 32-bit numbers as in the graphs",
+      "impulse": {
+       "rows_reaching_another_leaf_in_at_least_one_tree": 40,
+       "most_trees_with_another_leaf_in_one_row": 7,
+       "of_these_rows_beyond_the_tolerance": 40,
+       "rows_beyond_the_tolerance_reaching_the_same_leaves": 17,
+       "largest_difference_impulse_ns_among_rows_reaching_the_same_leaves": 2.8667632257395326e-05
+      },
+      "new_load": {
+       "rows_reaching_another_leaf_in_at_least_one_tree": 3,
+       "most_trees_with_another_leaf_in_one_row": 1,
+       "of_these_rows_beyond_the_tolerance": 3,
+       "rows_beyond_the_tolerance_reaching_the_same_leaves": 129,
+       "largest_difference_probability_among_rows_reaching_the_same_leaves": 7.698118478227656e-07
+      }
+     },
+     "outcome": "not bit for bit; differences and counts as given"
+    },
+    {
+     "check": "the 185 input columns computed by weights_check.py",
+     "against": "trees.py on the evaluation rows, the training rows and the example rows",
+     "outcome": "equal in every bit"
+    },
+    {
+     "check": "centre, scale and fallback in the sidecar",
+     "against": "the sealed fit file",
+     "outcome": "equal in every bit"
+    },
+    {
+     "check": "example rows through the two ONNX graphs",
+     "against": "the values stored in EXAMPLE.json (scikit-learn)",
+     "rows": 16,
+     "identical": false,
+     "largest_difference_impulse_ns": 2.981297704707231e-06,
+     "largest_difference_probability": 6.330475380532385e-08,
+     "rows_beyond_impulse_tolerance": 0,
+     "rows_beyond_probability_tolerance": 0,
+     "tolerance": {
+      "new_load_probability": 2.6e-07,
+      "impulse_ns": 1.7e-05
+     },
+     "outcome": "within the tolerance"
+    }
+   ],
+   "note": "The ONNX graphs compare 32-bit inputs with 32-bit thresholds and add 32-bit leaf values. A row whose input lies very close to a threshold can take another branch than in scikit-learn and reach another leaf. The entries another_leaf count these rows: they give the largest differences, and every one of them lies beyond the tolerance. The other rows beyond the tolerance reach the same leaves in every tree; their differences come from 32-bit rounding of the sums and are at most the values given there. The other plate was available in all 40,620 training rows and all 17,888 evaluation rows."
+  }
+ },
+ "data_opened_for_the_checks": "The evaluation inputs (17,888 issued rows) and the sealed forecasts. The evaluation targets were not opened. The training arrays were read to rebuild the 40,620 training rows of the fit records; no model was fitted and no result was issued or changed.",
+ "runtimes_of_the_checks": {
+  "A": {
+   "python": "3.13.15",
+   "torch": "2.14.1+cpu",
+   "numpy": "2.5.3",
+   "safetensors": "0.8.0",
+   "threads": 1
+  },
+  "B": {
+   "python": "3.12.14",
+   "numpy": "2.5.5",
+   "scikit-learn": "1.9.1",
+   "joblib": "1.6.0",
+   "onnxruntime": "1.32.0"
+  },
+  "conversion": {
+   "python": "3.12.14",
+   "numpy": "2.5.5",
+   "scikit-learn": "1.9.1",
+   "joblib": "1.6.0",
+   "onnx": "1.23.2",
+   "skl2onnx": "1.20.0"
+  }
+ },
+ "limits": "Fitted on healthy adults walking barefoot overground at their preferred speed in one laboratory, on plates 1 and 2 and on six named surface EMG channels. Not tested on other laboratories, tasks, sensors or patient groups. Published for reuse and for checking the results, not as the best model of the track."
+}
