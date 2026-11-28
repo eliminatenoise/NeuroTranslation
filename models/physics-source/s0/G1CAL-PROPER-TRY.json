@@ -1,0 +1,129 @@
+{
+ "schema": "physics-source-s0-g1cal-proper-try",
+ "generator": "G1-cal",
+ "kind": "simulated, generated, calibrated",
+ "body": "NOMINAL (unit factors)",
+ "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+ "judge": "gate_apply_p12.per_walk",
+ "rollouts_spent": 6000,
+ "cap": 6000,
+ "pop": 24,
+ "chosen_mapping": "consistent",
+ "pilot_best_J": {
+  "published": 2.5528411272843723,
+  "consistent": 2.5729362983392434,
+  "consistent_flip_alpha_f": 2.532871151000229
+ },
+ "restarts": 2,
+ "best_J": 3.831081450170347,
+ "best_rollout": {
+  "J": 3.831081450170347,
+  "J_g1": 1.4237833023120938,
+  "t_s": 3.83,
+  "fell": true,
+  "pen_speed": 2.1938616303501823,
+  "pen_effort": 3.821680113869583,
+  "P_peak": 2.2380556468292534,
+  "P_stance": 0.9230769230769231,
+  "P_ds": 2.166666666666667,
+  "effort_int_a3": 0.6969157080119049,
+  "distance_m": 2.127002735249827,
+  "mean_speed_m_s": 0.5553531945822002,
+  "gate_stances": 13,
+  "gate_peak_median_bw": 0.18275205360322128,
+  "gate_stance_median_s": 0.04,
+  "gate_double_support_median": 0.625,
+  "J_part0e_not_used": -9.231815170833594,
+  "Q": 0.12016113003854378,
+  "P_g": 0.9743589743589745,
+  "wall_s": 0.22839831397868693
+ },
+ "reevaluation_equal": true,
+ "objective_corrected": {
+  "J": "t_s + EPS x Q",
+  "EPS_s": 0.009,
+  "C_V": 0.4,
+  "C_A": 0.4,
+  "C_G": 0.8,
+  "gate_thresholds_p12_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+  "code_sha256": {
+   "g1cal2_search.py": "aa8f5b4966ade4930ed0536131e937514f01bd79863bb04ec11696f1309ce845",
+   "g1cal_search.py": "9b4a1899a990e6f50410d7dde3901c63a49cb620ce894d1f3475a3392e974378"
+  }
+ },
+ "best_rollout_lasts_12_s": false,
+ "recorded_walk_s": 3.83,
+ "per_walk_gate": {
+  "steps": 3830,
+  "fell_at_s": 3.83,
+  "steady_s": 1.83,
+  "no_fall": false,
+  "nonfoot_floor_contact_rows_steady": 0,
+  "flight_fraction": 0.012021857923497269,
+  "full_stances": 13,
+  "cadence_steps_min": 426.2295081967213,
+  "speed_m_s": 0.550877841162842,
+  "double_support_median": 0.06673842841765339,
+  "stance_peak_bw": {
+   "median": 0.244225302804744,
+   "p99": 1.4112284710828291,
+   "max": 1.4599804137051102
+  },
+  "stance_time_s": {
+   "median": 0.025,
+   "p01": 0.00124,
+   "p99": 0.5540399999999994
+  },
+  "closure_whole": 2.5501847471212583e-05,
+  "closure_steady": 0.0002631070089115589,
+  "criteria": {
+   "no_fall": false,
+   "speed": false,
+   "cadence": false,
+   "peak_force": false,
+   "stance_time": false,
+   "double_support": false,
+   "flight": false,
+   "closure": true,
+   "tracking_residual": true,
+   "external_force": true
+  },
+  "failed": [
+   "no_fall",
+   "speed",
+   "cadence",
+   "peak_force",
+   "stance_time",
+   "double_support",
+   "flight"
+  ],
+  "pass": false,
+  "unexplained_force_rms_bw": {
+   "forward": 0.003985138992830833,
+   "lateral": 0.005985095605102031,
+   "vertical": 0.0025144341073453733
+  }
+ },
+ "nominal_body_passes": false,
+ "table_bodies_run": 0,
+ "rollout_core_s": 477.4178633240517,
+ "wall_s": 72.61079788208008,
+ "cpus": [
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23
+ ],
+ "code_sha256": {
+  "g1_reflex.py": "2faac316df0346cd339c710930ba801c05d71ac6f90f687ebb00a92915369540",
+  "g1_search.py": "2020050b12f6da6eb5a9b48632d1afddead2129d6193b5ef27db979ef7c7154b",
+  "cmaes.py": "e5034f7076db6c818593cee401d2502b026efd8a0a3c2998f643cfba2544c121",
+  "body_scaling.py": "6a3a4b25c7d5a3e74b7d4bd239d5176208156f88a5e5e209fd1d5e18bba2a53f",
+  "g1cal2_search.py": "aa8f5b4966ade4930ed0536131e937514f01bd79863bb04ec11696f1309ce845",
+  "g1cal_search.py": "9b4a1899a990e6f50410d7dde3901c63a49cb620ce894d1f3475a3392e974378"
+ }
+}
