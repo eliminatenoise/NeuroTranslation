@@ -1,0 +1,178 @@
+{
+ "schema": "physics-source-s0-part0f-record",
+ "recorded_utc": "2026-11-28T00:45:57Z",
+ "protocol": "physics-source v1, PROTOCOL.json sha256 6dc2af9f1b77c7e86ba86a607a57bccfb6de3da408571fb289a9f654cae4e13b",
+ "scope": "S0 part 0f: the G4 table-body run with the plan, the pilot and the frozen setting recorded first; every walk judged against the frozen plates 1-2 gate; the body pass register; the 128-body, coverage and corpus rules; the one proper G1-cal try with its corrected objective recorded first; the go/no-go and FEASIBILITY.json.",
+ "order_of_records": [
+  "G4-GENERATION-PLAN.json (before any table-body walk and before the pilot)",
+  "G4-PILOT.json (development bodies B0600-B0663; setting chosen by the rule of the plan and frozen)",
+  "G1CAL-PROPER-TRY-PLAN.json (corrected objective, before any rollout of the try and before the G4 result was known)",
+  "G4 run on B0000-B0599, then G4-GENERATION-RESULT.json",
+  "G1-cal proper try, then G1CAL-PROPER-TRY.json",
+  "FEASIBILITY.json, BODY-PASS-REGISTER.json, GENERATORS-PASSED.json"
+ ],
+ "test_group_bytes_opened": 0,
+ "reserved_bytes_opened": 0,
+ "test_group_bound": false,
+ "measured_bytes_read_in_this_part": "none directly. The G4 walks track the 54 reference gait cycles built in the earlier part from the walks of the 18 known training people (private, derived); the gate file holds thresholds from the same people.",
+ "downloads_in_this_part": "none",
+ "weights_trained_in_this_part": "none",
+ "decision": {
+  "go_no_go": "no-go: negative feasibility result (PROTOCOL.md 7.7 stop rule)",
+  "why": "No clean generator passes the frozen plates 1-2 gate. G4 (muscle-driven tracking of training-people walks, setting B52) was run once on the 600 table bodies B0000-B0599 with 3 walks of 12 s each: 1089 of 1800 walks last 12 s, 97 walks pass the per-walk gate, and 11 bodies pass (at least 2 of 3 walks); the rule needs 128. The passing bodies cover at least 80% of the range for 5 of the 10 factors. Among walks that last, the criteria that fail most often are peak_force (871 walks), stance_time (743) and cadence (460). G1 (3D reflex walking, CMA-ES) never walks on the nominal body (best 3.1 s at the 6,000-rollout cap; 4.18 s at 16 times the cap), so no G1 body can start. The one proper G1-cal try (objective recorded first: rollout length, then speed, effort and the gate targets among rollouts of equal length) spent 6000 rollouts on the nominal body: the best rollout lasts 3.83 s (longest of any rollout 3.83 s) and does not pass the per-walk gate, so no table body was started. By the stop rule the work stops here, the test group stays sealed, and the negative feasibility result is to be published.",
+  "stop_rule_state": {
+   "G4": "fails: 11 passing bodies of 600 (rule: at least 128), one run inside its time box",
+   "G1": "fails (part 0c): the nominal body never walks, no body solved",
+   "G1-cal": "fails: the one proper try (lead decision 2) does not walk the nominal body for 12 s",
+   "G1-cal early run (part 0e)": "reported, not counted (lead decision 2)",
+   "G3c": "not run: it runs only if G4 passes",
+   "result": "the work stops; the test group stays sealed; the negative feasibility result is published by the lead"
+  },
+  "generators_passed": [],
+  "passing_bodies": {
+   "G4": 11,
+   "G1": 0,
+   "G1-cal": 0
+  },
+  "rules": {
+   "G4": {
+    "passing_bodies_at_least_128": false,
+    "coverage_at_least_80_percent_of_every_factor_range": false,
+    "corpus_criteria": false
+   }
+  },
+  "test_group": "sealed (not bound; no byte opened)",
+  "g4_time_box": {
+   "began_utc_about": "2026-11-27T13:49:00Z",
+   "days": 2,
+   "recorded_utc": "2026-11-28T00:45:57Z",
+   "hours_left_at_this_record": 37.1,
+   "note": "the G4 run that the rules were applied to was run once, as its plan says. Time is left in the box. A further G4 run with a changed controller would be a separate run with its own plan record written first (G4-GENERATION-PLAN.json, later_runs); whether the box is used for one before the negative result is published is the lead's decision. This record does not use it."
+  },
+  "for_the_lead_and_the_separate_reviewer": [
+   "whether the rest of the G4 time box is used for a further G4 run (own plan record first) before the negative result is published",
+   "the G4 controller departs from the protocol text (bounded least squares with foot-placement feedback instead of joint PD plus static optimisation; residual caps at half the protocol caps): G4-GENERATION-PLAN.json",
+   "the S0 run draws its references from the 54 walks of the 18 known training people; the binding lists 159 candidate walks",
+   "the corrected G1-cal objective is strictly rollout length first, so the gate targets act only among rollouts of equal length (G1CAL-PROPER-TRY-PLAN.json, limits)",
+   "the negative result needs its public text in both editions (lead)"
+  ]
+ },
+ "g4": {
+  "run": {
+   "bodies": "B0000-B0599",
+   "bodies_run": 600,
+   "walks": 1800,
+   "walk_s": 12,
+   "setting": "B52",
+   "setting_sha256": "d1e167000b592745641e424ea66d2ee9aed27e719d141e014781ecef09a288be",
+   "mujoco": "3.17.0",
+   "reference_pool_walks": 54,
+   "plan": "G4-GENERATION-PLAN.json",
+   "pilot": "G4-PILOT.json",
+   "result": "G4-GENERATION-RESULT.json",
+   "result_sha256": "14cb0247ba7d8bad5934f7ac537dba4481762e48bbc542f8b5702e8282a2ff9e"
+  },
+  "walks_lasting_12_s": 1089,
+  "walks_passing": 97,
+  "bodies_by_passing_walks": {
+   "0": 516,
+   "1": 73,
+   "2": 9,
+   "3": 2
+  },
+  "bodies_passing": 11,
+  "rules": {
+   "passing_bodies_at_least_128": false,
+   "coverage_at_least_80_percent_of_every_factor_range": false,
+   "corpus_criteria": false
+  },
+  "coverage_share_of_range": {
+   "stature": 0.5615,
+   "bmi": 0.9334,
+   "thigh_shank_ratio": 0.8691,
+   "foot_length": 0.8524,
+   "pelvis_width": 0.8872,
+   "strength_base": 0.7286,
+   "vmax": 0.9709,
+   "contact_time_constant": 0.7131,
+   "friction": 0.6555,
+   "speed_factor": 0.7525
+  }
+ },
+ "g1cal": {
+  "kind": "simulated, generated, calibrated",
+  "licence": "clean",
+  "judged": true,
+  "pass": false,
+  "plan": "G1CAL-PROPER-TRY-PLAN.json",
+  "result": "G1CAL-PROPER-TRY.json",
+  "result_sha256": "31c071c18934f0f88fb69e5d46118595295ae5443fd3895941a740931200d345",
+  "objective": {
+   "J": "t_s + EPS x Q",
+   "EPS_s": 0.009,
+   "C_V": 0.4,
+   "C_A": 0.4,
+   "C_G": 0.8,
+   "gate_thresholds_p12_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "code_sha256": {
+    "g1cal2_search.py": "aa8f5b4966ade4930ed0536131e937514f01bd79863bb04ec11696f1309ce845",
+    "g1cal_search.py": "9b4a1899a990e6f50410d7dde3901c63a49cb620ce894d1f3475a3392e974378"
+   }
+  },
+  "rollouts": 6000,
+  "chosen_mapping": "consistent",
+  "restarts": 2,
+  "best_J": 3.831081450170347,
+  "best_rollout_survival_s": 3.83,
+  "best_rollout_quality_Q": 0.12016113003854378,
+  "max_survival_any_rollout_s": 3.83,
+  "best_rollout_lasts_12_s": false,
+  "per_walk_gate_failed": [
+   "no_fall",
+   "speed",
+   "cadence",
+   "peak_force",
+   "stance_time",
+   "double_support",
+   "flight"
+  ],
+  "nominal_body_passes": false,
+  "table_bodies_run": 0,
+  "compute_core_s": 477.4178633240517,
+  "wall_s": 72.61079788208008
+ },
+ "procedural_notes": [
+  "CPU use went through the shared slot folder: the pilot, the table run and the G1-cal search each held slots 16-23 with slots_hold.py (8 single-thread processes); CPUs 24-31 were left to the other track",
+  "short single-thread steps ran on CPUs 0-15, outside the slot folder: the registers of the pilot and of the table run, the judge of the G1-cal best rollout (one recorded rollout of 3.83 s), a property check of the G1-cal objective with one 0.25 s rollout of the shipped start, and this record",
+  "no process of another track was stopped; no pkill or killall was used; nothing was pushed",
+  "the per-body records of the table run (600 files) and the raw arrays of the passing walks stay in the records folder and the private folder; BODIES.sha256 lists their hashes",
+  "this record maker reads files that are kept in the records folder and are not in the repository: the logs folder, the records of parts 0a to 0e and the part 0e versions of the three records"
+ ],
+ "outputs_sha256": {
+  "G4-GENERATION-PLAN.json": "0d157b66f49c9b36b1276c5abb3cff55a48747c648f30d6c39fc782e12257e77",
+  "G4-SETTING-B52.json": "d1e167000b592745641e424ea66d2ee9aed27e719d141e014781ecef09a288be",
+  "G4-SETTING-B53.json": "8cf86720f9dd6ae8ad3c4a1dd466a0ed4a88098205d7d0a3a3c1a03944ffc51a",
+  "G4-PILOT.json": "da50eab7f27658c8c9e032c1d3f42a981310ffb2986d11b6628fd129113e055d",
+  "G4-GENERATION-RESULT.json": "14cb0247ba7d8bad5934f7ac537dba4481762e48bbc542f8b5702e8282a2ff9e",
+  "G1CAL-PROPER-TRY-PLAN.json": "bb8e7dc55dd2da00ca25773efd5c438dc393c3af05449605e21bf27ded919fbe",
+  "G1CAL-PROPER-TRY.json": "31c071c18934f0f88fb69e5d46118595295ae5443fd3895941a740931200d345",
+  "FEASIBILITY.json": "0fdd34f251aee29916532b33b32c52dbcce9268658f0d268c97bc612b7125ac6",
+  "BODY-PASS-REGISTER.json": "5c7b712b275f4dd6f9d46908b54329ad2769b4170505613de0e4f8bc9d2ab274",
+  "GENERATORS-PASSED.json": "548efcca03752f91c5233605cfda6620ed182bc6f5f69267cf1f219036ac6d77",
+  "logs/g4gen/pilot/PILOT-REGISTER-B52.json": "480679afc0187db596bc25a1fd2f4a46c3797416165886c90f057b81c1153881",
+  "logs/g4gen/pilot/PILOT-REGISTER-B53.json": "f3681a499b0f061578aaad5791bfc98839bc084b0f06e0ce771ca348ab366c72",
+  "logs/g4gen/run/BODIES.sha256": "777e03985909cca6978b7949fa7d76626f779a7eec3c7b8beac74232b599f95b",
+  "logs/g1cal2/nominal/SUMMARY.json": "9a6b98ea98f2285e1745f80ff53de6315cfe6a90e50456c1903beab272261642",
+  "logs/g1cal2/nominal/gens.jsonl": "d2b85d5d208e4740767a8b8f459a2995c1c886970e662e13fd04bfe6538647b3",
+  "logs/g1cal2/nominal/BEST.json": "d8be645f1c779713002704daea382ba049ea0b358be27cce734245f9a77fbb3f"
+ },
+ "outputs_missing": [],
+ "code_sha256": {
+  "g4_generate.py": "9d7a3e9c1068a181b49bd88ae41aae9a4df067d0c6258a02e3993957f4dce449",
+  "g4_generate_lanes.py": "aa34d28738487042f54aeba365d2414ce3191f58ede7e9e666e70a1ea0df0e22",
+  "g4_register.py": "ed613f95590e2d88eb6322f426704d87847519e1f260b3ca431bc8d291f4cb05",
+  "g1cal2_search.py": "aa8f5b4966ade4930ed0536131e937514f01bd79863bb04ec11696f1309ce845",
+  "make_part0f_record.py": "41271349706505472ac03493ebc895a2e31e31fe4b6262f92aca45d82e9297c1",
+  "slots_hold.py": "30cc75f36f04a10bd7abfe271eb80871ee456b4e81493de2b5ef23799867284c"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "schema": "physics-source-generators-passed-v1",
+ "recorded_utc": "2026-11-28T00:45:57Z",
+ "gate_thresholds_file": "GATE-THRESHOLDS-P12.json",
+ "gate_thresholds_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+ "generators_passed": [],
+ "go_no_go": "no-go: negative feasibility result (PROTOCOL.md 7.7 stop rule)",
+ "clean_generators_judged_failed": [
+  "G4",
+  "G1",
+  "G1-cal"
+ ],
+ "not_judged": [
+  "G3c",
+  "G3f",
+  "G2",
+  "SLIP"
+ ],
+ "test_group": "sealed"
+}

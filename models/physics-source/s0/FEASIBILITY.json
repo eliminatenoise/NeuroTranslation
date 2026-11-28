@@ -1,0 +1,1040 @@
+{
+ "schema": "physics-source-feasibility-v1",
+ "recorded_utc": "2026-11-28T00:45:57Z",
+ "protocol": {
+  "version": 1,
+  "PROTOCOL.json_sha256": "6dc2af9f1b77c7e86ba86a607a57bccfb6de3da408571fb289a9f654cae4e13b",
+  "section": "7.7 go/no-go and 12 steps"
+ },
+ "gate_thresholds_file": "GATE-THRESHOLDS-P12.json",
+ "gate_thresholds_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+ "lead_decisions": {
+  "file": "LEAD-DECISIONS.json",
+  "sha256": "5561873eac751886bfe0939f470735f69f42321d82795eddd7303fd9a9eef252",
+  "recorded_utc": "2026-11-27T14:54:53Z"
+ },
+ "scope": "S0: simulation and the 18 known training people only; no test-group, reserved or evaluation byte opened; the test group is not bound",
+ "supersedes": {
+  "what": "the part 0e records, which said \"not decided\"",
+  "kept_at": "logs/part0e",
+  "sha256": {
+   "FEASIBILITY.json": "3c34b11745ddfff68a0bca2b68b4abce9d137f0557bdecc39850b1c19e5c3321",
+   "BODY-PASS-REGISTER.json": "f7bd859784bc3f9171421b7647cd2a581fff2c64525476b9d45eedc99299b8d2",
+   "GENERATORS-PASSED.json": "256d251ef4f387721083cfb58ca0cde8d06ccfab2e1ca8aca4718007b349a4c2"
+  }
+ },
+ "decision": {
+  "go_no_go": "no-go: negative feasibility result (PROTOCOL.md 7.7 stop rule)",
+  "why": "No clean generator passes the frozen plates 1-2 gate. G4 (muscle-driven tracking of training-people walks, setting B52) was run once on the 600 table bodies B0000-B0599 with 3 walks of 12 s each: 1089 of 1800 walks last 12 s, 97 walks pass the per-walk gate, and 11 bodies pass (at least 2 of 3 walks); the rule needs 128. The passing bodies cover at least 80% of the range for 5 of the 10 factors. Among walks that last, the criteria that fail most often are peak_force (871 walks), stance_time (743) and cadence (460). G1 (3D reflex walking, CMA-ES) never walks on the nominal body (best 3.1 s at the 6,000-rollout cap; 4.18 s at 16 times the cap), so no G1 body can start. The one proper G1-cal try (objective recorded first: rollout length, then speed, effort and the gate targets among rollouts of equal length) spent 6000 rollouts on the nominal body: the best rollout lasts 3.83 s (longest of any rollout 3.83 s) and does not pass the per-walk gate, so no table body was started. By the stop rule the work stops here, the test group stays sealed, and the negative feasibility result is to be published.",
+  "stop_rule_state": {
+   "G4": "fails: 11 passing bodies of 600 (rule: at least 128), one run inside its time box",
+   "G1": "fails (part 0c): the nominal body never walks, no body solved",
+   "G1-cal": "fails: the one proper try (lead decision 2) does not walk the nominal body for 12 s",
+   "G1-cal early run (part 0e)": "reported, not counted (lead decision 2)",
+   "G3c": "not run: it runs only if G4 passes",
+   "result": "the work stops; the test group stays sealed; the negative feasibility result is published by the lead"
+  },
+  "generators_passed": [],
+  "passing_bodies": {
+   "G4": 11,
+   "G1": 0,
+   "G1-cal": 0
+  },
+  "rules": {
+   "G4": {
+    "passing_bodies_at_least_128": false,
+    "coverage_at_least_80_percent_of_every_factor_range": false,
+    "corpus_criteria": false
+   }
+  },
+  "test_group": "sealed (not bound; no byte opened)",
+  "g4_time_box": {
+   "began_utc_about": "2026-11-27T13:49:00Z",
+   "days": 2,
+   "recorded_utc": "2026-11-28T00:45:57Z",
+   "hours_left_at_this_record": 37.1,
+   "note": "the G4 run that the rules were applied to was run once, as its plan says. Time is left in the box. A further G4 run with a changed controller would be a separate run with its own plan record written first (G4-GENERATION-PLAN.json, later_runs); whether the box is used for one before the negative result is published is the lead's decision. This record does not use it."
+  },
+  "for_the_lead_and_the_separate_reviewer": [
+   "whether the rest of the G4 time box is used for a further G4 run (own plan record first) before the negative result is published",
+   "the G4 controller departs from the protocol text (bounded least squares with foot-placement feedback instead of joint PD plus static optimisation; residual caps at half the protocol caps): G4-GENERATION-PLAN.json",
+   "the S0 run draws its references from the 54 walks of the 18 known training people; the binding lists 159 candidate walks",
+   "the corrected G1-cal objective is strictly rollout length first, so the gate targets act only among rollouts of equal length (G1CAL-PROPER-TRY-PLAN.json, limits)",
+   "the negative result needs its public text in both editions (lead)"
+  ]
+ },
+ "per_generator": {
+  "G4": {
+   "kind": "simulated, reference-tracking",
+   "licence": "clean",
+   "judged": true,
+   "pass": false,
+   "run": {
+    "bodies": "B0000-B0599",
+    "bodies_run": 600,
+    "walks": 1800,
+    "walk_s": 12,
+    "setting": "B52",
+    "setting_sha256": "d1e167000b592745641e424ea66d2ee9aed27e719d141e014781ecef09a288be",
+    "mujoco": "3.17.0",
+    "reference_pool_walks": 54,
+    "plan": "G4-GENERATION-PLAN.json",
+    "pilot": "G4-PILOT.json",
+    "result": "G4-GENERATION-RESULT.json",
+    "result_sha256": "14cb0247ba7d8bad5934f7ac537dba4481762e48bbc542f8b5702e8282a2ff9e"
+   },
+   "walks_lasting_12_s": 1089,
+   "walks_passing": 97,
+   "bodies_by_passing_walks": {
+    "0": 516,
+    "1": 73,
+    "2": 9,
+    "3": 2
+   },
+   "bodies_passing": 11,
+   "passing": [
+    "B0030",
+    "B0086",
+    "B0110",
+    "B0118",
+    "B0170",
+    "B0230",
+    "B0282",
+    "B0343",
+    "B0394",
+    "B0402",
+    "B0428"
+   ],
+   "rules": {
+    "passing_bodies_at_least_128": false,
+    "coverage_at_least_80_percent_of_every_factor_range": false,
+    "corpus_criteria": false
+   },
+   "coverage_share_of_range": {
+    "stature": 0.5615,
+    "bmi": 0.9334,
+    "thigh_shank_ratio": 0.8691,
+    "foot_length": 0.8524,
+    "pelvis_width": 0.8872,
+    "strength_base": 0.7286,
+    "vmax": 0.9709,
+    "contact_time_constant": 0.7131,
+    "friction": 0.6555,
+    "speed_factor": 0.7525
+   },
+   "failed_criteria_counts_over_all_walks": {
+    "no_fall": 711,
+    "speed": 590,
+    "cadence": 1166,
+    "peak_force": 1582,
+    "stance_time": 1454,
+    "double_support": 804,
+    "flight": 759,
+    "closure": 302,
+    "tracking_residual": 302,
+    "error": 0
+   },
+   "failed_criteria_counts_over_walks_lasting_12_s": {
+    "no_fall": 0,
+    "speed": 35,
+    "cadence": 460,
+    "peak_force": 871,
+    "stance_time": 743,
+    "double_support": 251,
+    "flight": 76,
+    "closure": 0,
+    "tracking_residual": 0,
+    "error": 0
+   },
+   "only_failed_criterion_counts": {
+    "cadence": 1,
+    "double_support": 14,
+    "peak_force": 204,
+    "stance_time": 50
+   },
+   "medians_over_walks_lasting_12_s": {
+    "stance_peak_median_bw": 1.2839409131867883,
+    "stance_peak_p99_bw": 1.8891985216476195,
+    "speed_m_s": 1.1000416476164652,
+    "cadence_steps_min": 126.0,
+    "double_support_median": 0.25539482921244094,
+    "residual_force_rms_bw": 0.04576399975479919
+   },
+   "corpus_over_passing_walks_of_passing_bodies": {
+    "plates": [
+     1,
+     2
+    ],
+    "rows": 4022,
+    "traversals": 49,
+    "joint_box_share": 0.8856290402784684,
+    "onset_rate_per_plate": {
+     "1": 0.9387755102040817,
+     "2": 1.1020408163265305
+    },
+    "onset_rate_ok_per_plate": {
+     "1": true,
+     "2": false
+    },
+    "feature_quantiles": {
+     "p05": [
+      0.07989301785880469,
+      0.38024341005335205,
+      -1.6388018477560898e-05
+     ],
+     "median": [
+      0.660797699608286,
+      0.9967450517896231,
+      0.06732282942086076
+     ],
+     "p95": [
+      0.9658559849512366,
+      1.2355955459282226,
+      0.10359824315367358
+     ]
+    },
+    "criteria": {
+     "joint_box": true,
+     "onset_rate": false
+    },
+    "pass": false
+   },
+   "corpus_over_all_passing_walks_reported_only": {
+    "plates": [
+     1,
+     2
+    ],
+    "rows": 16725,
+    "traversals": 207,
+    "joint_box_share": 0.8656502242152466,
+    "onset_rate_per_plate": {
+     "1": 1.1159420289855073,
+     "2": 1.1159420289855073
+    },
+    "onset_rate_ok_per_plate": {
+     "1": false,
+     "2": false
+    },
+    "feature_quantiles": {
+     "p05": [
+      0.06790933102518326,
+      0.3117309519328169,
+      -1.9758607671166732e-05
+     ],
+     "median": [
+      0.6269446654086478,
+      0.9815113504130182,
+      0.06310065482017718
+     ],
+     "p95": [
+      0.9613531571635127,
+      1.2635987439718586,
+      0.10292960442095582
+     ]
+    },
+    "criteria": {
+     "joint_box": true,
+     "onset_rate": false
+    },
+    "pass": false
+   },
+   "diagnostics": {
+    "walks": 1800,
+    "walks_that_fell": 711,
+    "walks_lasting_12_s": 1089,
+    "walks_lasting_12_s_by_number_of_failed_criteria": {
+     "0": 97,
+     "1": 269,
+     "2": 253,
+     "3": 279,
+     "4": 137,
+     "5": 48,
+     "6": 6
+    },
+    "quantiles_5_25_50_75_95_over_walks_lasting_12_s": {
+     "stance_peak_median_bw (limit 1.00-1.30)": [
+      0.4011,
+      1.1878,
+      1.2839,
+      1.4459,
+      1.8068
+     ],
+     "stance_peak_p99_bw (limit 1.50)": [
+      1.299,
+      1.543,
+      1.8892,
+      2.4058,
+      3.3682
+     ],
+     "cadence_steps_min": [
+      90.0,
+      102.0,
+      126.0,
+      174.0,
+      306.0
+     ],
+     "speed_m_s": [
+      0.917,
+      1.0022,
+      1.1,
+      1.2133,
+      1.3605
+     ],
+     "double_support_median (limit 0.15-0.30)": [
+      0.1725,
+      0.2213,
+      0.2554,
+      0.291,
+      0.4314
+     ],
+     "residual_force_rms_bw (limit 0.05)": [
+      0.0428,
+      0.0446,
+      0.0458,
+      0.0467,
+      0.0477
+     ]
+    },
+    "bodies_with_2_walks_that_fail_nothing_else_reported_only": {
+     "note": "arithmetic on the recorded failures, not a gate result: how many bodies would have 2 walks without a failed criterion if the named criteria were left out. The rule needs 128 with every criterion kept.",
+     "leaving out peak_force": 60,
+     "leaving out peak_force, stance_time": 148,
+     "leaving out peak_force, stance_time, cadence": 245,
+     "leaving out peak_force, stance_time, cadence, double_support": 328
+    },
+    "by_third_of_each_factor_range": {
+     "stature": [
+      {
+       "u": "0.00-0.33",
+       "walks": 597,
+       "lasting_12_s": 0.6834,
+       "passing": 0.0787,
+       "bodies": 199,
+       "bodies_passing": 10
+      },
+      {
+       "u": "0.33-0.67",
+       "walks": 603,
+       "lasting_12_s": 0.6053,
+       "passing": 0.0431,
+       "bodies": 201,
+       "bodies_passing": 1
+      },
+      {
+       "u": "0.67-1.00",
+       "walks": 600,
+       "lasting_12_s": 0.5267,
+       "passing": 0.04,
+       "bodies": 200,
+       "bodies_passing": 0
+      }
+     ],
+     "bmi": [
+      {
+       "u": "0.00-0.33",
+       "walks": 600,
+       "lasting_12_s": 0.68,
+       "passing": 0.07,
+       "bodies": 200,
+       "bodies_passing": 7
+      },
+      {
+       "u": "0.33-0.67",
+       "walks": 603,
+       "lasting_12_s": 0.6119,
+       "passing": 0.0498,
+       "bodies": 201,
+       "bodies_passing": 3
+      },
+      {
+       "u": "0.67-1.00",
+       "walks": 597,
+       "lasting_12_s": 0.5226,
+       "passing": 0.0419,
+       "bodies": 199,
+       "bodies_passing": 1
+      }
+     ],
+     "thigh_shank_ratio": [
+      {
+       "u": "0.00-0.33",
+       "walks": 603,
+       "lasting_12_s": 0.6352,
+       "passing": 0.0763,
+       "bodies": 201,
+       "bodies_passing": 8
+      },
+      {
+       "u": "0.33-0.67",
+       "walks": 597,
+       "lasting_12_s": 0.6248,
+       "passing": 0.0452,
+       "bodies": 199,
+       "bodies_passing": 1
+      },
+      {
+       "u": "0.67-1.00",
+       "walks": 600,
+       "lasting_12_s": 0.555,
+       "passing": 0.04,
+       "bodies": 200,
+       "bodies_passing": 2
+      }
+     ],
+     "foot_length": [
+      {
+       "u": "0.00-0.33",
+       "walks": 603,
+       "lasting_12_s": 0.6451,
+       "passing": 0.0614,
+       "bodies": 201,
+       "bodies_passing": 5
+      },
+      {
+       "u": "0.33-0.67",
+       "walks": 600,
+       "lasting_12_s": 0.6067,
+       "passing": 0.035,
+       "bodies": 200,
+       "bodies_passing": 2
+      },
+      {
+       "u": "0.67-1.00",
+       "walks": 597,
+       "lasting_12_s": 0.5628,
+       "passing": 0.0653,
+       "bodies": 199,
+       "bodies_passing": 4
+      }
+     ],
+     "pelvis_width": [
+      {
+       "u": "0.00-0.33",
+       "walks": 600,
+       "lasting_12_s": 0.6283,
+       "passing": 0.0517,
+       "bodies": 200,
+       "bodies_passing": 2
+      },
+      {
+       "u": "0.33-0.67",
+       "walks": 597,
+       "lasting_12_s": 0.5863,
+       "passing": 0.0452,
+       "bodies": 199,
+       "bodies_passing": 5
+      },
+      {
+       "u": "0.67-1.00",
+       "walks": 603,
+       "lasting_12_s": 0.6003,
+       "passing": 0.0647,
+       "bodies": 201,
+       "bodies_passing": 4
+      }
+     ],
+     "strength_base": [
+      {
+       "u": "0.00-0.33",
+       "walks": 600,
+       "lasting_12_s": 0.4983,
+       "passing": 0.0317,
+       "bodies": 200,
+       "bodies_passing": 3
+      },
+      {
+       "u": "0.33-0.67",
+       "walks": 603,
+       "lasting_12_s": 0.6517,
+       "passing": 0.0647,
+       "bodies": 201,
+       "bodies_passing": 1
+      },
+      {
+       "u": "0.67-1.00",
+       "walks": 597,
+       "lasting_12_s": 0.665,
+       "passing": 0.0653,
+       "bodies": 199,
+       "bodies_passing": 7
+      }
+     ],
+     "vmax": [
+      {
+       "u": "0.00-0.33",
+       "walks": 597,
+       "lasting_12_s": 0.5327,
+       "passing": 0.0553,
+       "bodies": 199,
+       "bodies_passing": 4
+      },
+      {
+       "u": "0.33-0.67",
+       "walks": 600,
+       "lasting_12_s": 0.6017,
+       "passing": 0.0483,
+       "bodies": 200,
+       "bodies_passing": 2
+      },
+      {
+       "u": "0.67-1.00",
+       "walks": 603,
+       "lasting_12_s": 0.6799,
+       "passing": 0.058,
+       "bodies": 201,
+       "bodies_passing": 5
+      }
+     ],
+     "contact_time_constant": [
+      {
+       "u": "0.00-0.33",
+       "walks": 600,
+       "lasting_12_s": 0.5733,
+       "passing": 0.045,
+       "bodies": 200,
+       "bodies_passing": 6
+      },
+      {
+       "u": "0.33-0.67",
+       "walks": 603,
+       "lasting_12_s": 0.6153,
+       "passing": 0.0597,
+       "bodies": 201,
+       "bodies_passing": 1
+      },
+      {
+       "u": "0.67-1.00",
+       "walks": 597,
+       "lasting_12_s": 0.6265,
+       "passing": 0.057,
+       "bodies": 199,
+       "bodies_passing": 4
+      }
+     ],
+     "friction": [
+      {
+       "u": "0.00-0.33",
+       "walks": 600,
+       "lasting_12_s": 0.5417,
+       "passing": 0.03,
+       "bodies": 200,
+       "bodies_passing": 1
+      },
+      {
+       "u": "0.33-0.67",
+       "walks": 600,
+       "lasting_12_s": 0.6183,
+       "passing": 0.0567,
+       "bodies": 200,
+       "bodies_passing": 4
+      },
+      {
+       "u": "0.67-1.00",
+       "walks": 600,
+       "lasting_12_s": 0.655,
+       "passing": 0.075,
+       "bodies": 200,
+       "bodies_passing": 6
+      }
+     ],
+     "speed_factor": [
+      {
+       "u": "0.00-0.33",
+       "walks": 600,
+       "lasting_12_s": 0.8017,
+       "passing": 0.0717,
+       "bodies": 200,
+       "bodies_passing": 6
+      },
+      {
+       "u": "0.33-0.67",
+       "walks": 600,
+       "lasting_12_s": 0.6267,
+       "passing": 0.055,
+       "bodies": 200,
+       "bodies_passing": 2
+      },
+      {
+       "u": "0.67-1.00",
+       "walks": 600,
+       "lasting_12_s": 0.3867,
+       "passing": 0.035,
+       "bodies": 200,
+       "bodies_passing": 3
+      }
+     ]
+    },
+    "by_reference_person": {
+     "SUBJ011": {
+      "walks": 99,
+      "lasting_12_s": 73,
+      "passing": 12
+     },
+     "SUBJ024": {
+      "walks": 97,
+      "lasting_12_s": 71,
+      "passing": 3
+     },
+     "SUBJ038": {
+      "walks": 99,
+      "lasting_12_s": 30,
+      "passing": 0
+     },
+     "SUBJ039": {
+      "walks": 80,
+      "lasting_12_s": 48,
+      "passing": 3
+     },
+     "SUBJ040": {
+      "walks": 107,
+      "lasting_12_s": 35,
+      "passing": 4
+     },
+     "SUBJ043": {
+      "walks": 94,
+      "lasting_12_s": 29,
+      "passing": 0
+     },
+     "SUBJ044": {
+      "walks": 96,
+      "lasting_12_s": 73,
+      "passing": 3
+     },
+     "SUBJ047": {
+      "walks": 104,
+      "lasting_12_s": 50,
+      "passing": 2
+     },
+     "SUBJ061": {
+      "walks": 98,
+      "lasting_12_s": 85,
+      "passing": 0
+     },
+     "SUBJ062": {
+      "walks": 101,
+      "lasting_12_s": 79,
+      "passing": 7
+     },
+     "SUBJ066": {
+      "walks": 101,
+      "lasting_12_s": 46,
+      "passing": 18
+     },
+     "SUBJ075": {
+      "walks": 94,
+      "lasting_12_s": 89,
+      "passing": 2
+     },
+     "SUBJ082": {
+      "walks": 104,
+      "lasting_12_s": 27,
+      "passing": 0
+     },
+     "SUBJ096": {
+      "walks": 101,
+      "lasting_12_s": 51,
+      "passing": 1
+     },
+     "SUBJ110": {
+      "walks": 109,
+      "lasting_12_s": 100,
+      "passing": 5
+     },
+     "SUBJ112": {
+      "walks": 114,
+      "lasting_12_s": 107,
+      "passing": 20
+     },
+     "SUBJ115": {
+      "walks": 92,
+      "lasting_12_s": 56,
+      "passing": 0
+     },
+     "SUBJ116": {
+      "walks": 110,
+      "lasting_12_s": 40,
+      "passing": 17
+     }
+    },
+    "reference_people_with_a_passing_walk": 13
+   },
+   "development_before_the_run": {
+    "nominal_body": "Stopped on the first condition: walks of the nominal body pass the frozen plates 1-2 gate on some training-people references (attempt_walks_passing_the_gate, all_reference_attempts). The time box was not used up. The pass holds on a small share of the 54 references; stance peak force is the criterion that fails most often, so the tracking controller is not ready for the body sweep.",
+    "pilot_64_development_bodies": {
+     "B52": {
+      "walks": 192,
+      "walks_lasting_12_s": 116,
+      "walks_passing": 6,
+      "bodies_passing": 1
+     },
+     "B53": {
+      "walks": 192,
+      "walks_lasting_12_s": 120,
+      "walks_passing": 12,
+      "bodies_passing": 0
+     }
+    },
+    "chosen": "B52",
+    "decided_by": "more passing bodies"
+   },
+   "blocker": "three things together. 711 of 1800 walks fall before 12 s. Among the 1089 walks that last, the stance peak force is outside its limit for 871 (the tracked walks land harder than the gate allows: median stance peak 1.00-1.30 body weights and 99th percentile at most 1.50), the stance time for 743 and the cadence for 460. Leaving out the peak-force criterion alone would give 60 bodies with 2 walks that fail nothing else, still under 128 (diagnostics; arithmetic, not a gate result). The falls grow with the walking-speed factor: 80% of the walks last in the lowest third of the speed factor and 39% in the highest third.",
+   "ideas_not_tried": [
+    "per-foot force rows or a compliant landing term in the least-squares solve",
+    "a joint search of the reference vertical-acceleration weight with the controller weights",
+    "a 1 ms inner loop or implicit damping for the toe and subtalar joints",
+    "a search objective evaluated on several bodies of the development part of the table instead of the nominal body alone"
+   ]
+  },
+  "G1": {
+   "kind": "simulated, generated",
+   "licence": "clean",
+   "judged": true,
+   "pass": false,
+   "walks_judged": 9,
+   "walks_passing": 0,
+   "failed_criteria_counts": {
+    "no_fall": 9,
+    "speed": 7,
+    "cadence": 9,
+    "peak_force": 8,
+    "stance_time": 8,
+    "double_support": 9,
+    "flight": 9,
+    "closure": 0,
+    "tracking_residual": 0,
+    "external_force": 0
+   },
+   "bodies_run": "nominal only: B0000-B0127 start from the nearest solved body (protocol 7.5) and no body is solved",
+   "compute_core_h": 3.8372867864468008,
+   "source": "S0-PART-0C-RECORD.json; walks re-recorded and re-judged in GATE-APPLIED-EXISTING.json",
+   "gate_note": "judged in part 0e with the plates 1-4 gate file; all 9 walks fail the no-fall criterion, which does not depend on the plates"
+  },
+  "G1-cal": {
+   "kind": "simulated, generated, calibrated",
+   "licence": "clean",
+   "judged": true,
+   "pass": false,
+   "plan": "G1CAL-PROPER-TRY-PLAN.json",
+   "result": "G1CAL-PROPER-TRY.json",
+   "result_sha256": "31c071c18934f0f88fb69e5d46118595295ae5443fd3895941a740931200d345",
+   "objective": {
+    "J": "t_s + EPS x Q",
+    "EPS_s": 0.009,
+    "C_V": 0.4,
+    "C_A": 0.4,
+    "C_G": 0.8,
+    "gate_thresholds_p12_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+    "code_sha256": {
+     "g1cal2_search.py": "aa8f5b4966ade4930ed0536131e937514f01bd79863bb04ec11696f1309ce845",
+     "g1cal_search.py": "9b4a1899a990e6f50410d7dde3901c63a49cb620ce894d1f3475a3392e974378"
+    }
+   },
+   "rollouts": 6000,
+   "chosen_mapping": "consistent",
+   "restarts": 2,
+   "best_J": 3.831081450170347,
+   "best_rollout_survival_s": 3.83,
+   "best_rollout_quality_Q": 0.12016113003854378,
+   "max_survival_any_rollout_s": 3.83,
+   "best_rollout_lasts_12_s": false,
+   "per_walk_gate_failed": [
+    "no_fall",
+    "speed",
+    "cadence",
+    "peak_force",
+    "stance_time",
+    "double_support",
+    "flight"
+   ],
+   "nominal_body_passes": false,
+   "table_bodies_run": 0,
+   "compute_core_s": 477.4178633240517,
+   "wall_s": 72.61079788208008
+  },
+  "G1-cal early run (part 0e; reported, not counted)": {
+   "kind": "simulated, generated, calibrated",
+   "licence": "clean",
+   "judged": true,
+   "pass": false,
+   "rollouts": 6000,
+   "best_J": -0.6492913787361061,
+   "best_rollout_survival_s": 0.99,
+   "max_survival_any_rollout_s": 2.97,
+   "chosen_mapping": "consistent",
+   "compute_core_s": 288.1834658323787,
+   "note": "the penalty units (2 s of survival each) let short rollouts with few stances score well; survival, the binding criterion, never exceeded 3 s, below the 8 s no-fall rule, as for G1"
+  },
+  "G3c": {
+   "judged": false,
+   "why": "runs only if G4 passes (protocol 7.5, lead decision 10); G4 did not pass, so no G3c walk was made",
+   "engine_port_to_MuJoCo_4.0.1": "not started"
+  },
+  "G3f": {
+   "judged": false,
+   "why": "driven by the G4 tracker; private, scores only; not run"
+  },
+  "G2": {
+   "judged": false,
+   "why": "outside the go/no-go (lead decision 9)"
+  },
+  "SLIP": {
+   "judged": false,
+   "why": "optional control; not run"
+  },
+  "reported_not_generators": {
+   "G1_planar_fallback": {
+    "walks": 18,
+    "passing": 0,
+    "failed_criteria_counts": {
+     "no_fall": 12,
+     "speed": 10,
+     "cadence": 14,
+     "peak_force": 18,
+     "stance_time": 17,
+     "double_support": 17,
+     "flight": 11,
+     "closure": 7,
+     "tracking_residual": 7,
+     "external_force": 11
+    }
+   },
+   "published_policy_unscreened_control": {
+    "walks": 1,
+    "passing": 0,
+    "failed": [
+     "peak_force",
+     "stance_time",
+     "double_support",
+     "flight"
+    ],
+    "corpus_over_all_walks_reported_only": {
+     "rows": 600,
+     "traversals": 6,
+     "joint_box_share": 0.26666666666666666,
+     "onset_rate_per_plate": [
+      1.1666666666666667,
+      1.1666666666666667,
+      0.0,
+      0.16666666666666666
+     ],
+     "onset_rate_ok_per_plate": {
+      "1": false,
+      "2": false,
+      "3": true,
+      "4": true
+     },
+     "feature_quantiles": {
+      "p05": [
+       0.03129307784172694,
+       0.031649362288332594,
+       -2.428740805904584e-05
+      ],
+      "median": [
+       0.49010071252707,
+       1.3136121884002296,
+       0.0200503980904956
+      ],
+      "p95": [
+       1.2395549067297649,
+       3.206117737676972,
+       0.14705140614481807
+      ]
+     },
+     "criteria": {
+      "joint_box": false,
+      "onset_rate": false
+     },
+     "pass": false
+    }
+   }
+  }
+ },
+ "simulated_emg_status": {
+  "CR-EMG": {
+   "state": "frozen and accepted (lead decision 6)",
+   "file": "cr_emg.py",
+   "sha256": "9709ac1db1f3d0f0f6bf23d11bfaeccb8a80ae3a364d8b4dbc09dbf47299056d",
+   "spectral_offset": "reported, not tuned: simulated median frequency 86-100 Hz against measured 66-94 Hz (part 0d)",
+   "run_on_a_corpus": "no: no generator corpus exists",
+   "cpu_s_per_walk_second_12_channels": 0.751236104775
+  },
+  "MyoGen": {
+   "state": "timing only (part 0d); private, scores only (AGPL-3.0-or-later)",
+   "cap": "at most 25 core-hours in total, 6 MUAP sets (lead decision 5)",
+   "core_h_spent_upper_bound": 6.2,
+   "core_h_left_under_the_cap": 18.8,
+   "muap_sets_made_for_the_corpus": 0,
+   "spike_trains_timed": false,
+   "note": "the spike-train timing was due before S2; with the no-go there is no S2, so it was not run and no further MyoGen core-hour was spent in this part"
+  }
+ },
+ "variant_K": {
+  "measured": [
+   {
+    "cutoff_hz": 4.0,
+    "share_beyond_50ms": 0.1540614262113845,
+    "share_beyond_100ms": 0.0418200007509142,
+    "share_beyond_150ms": 0.028803747141683246,
+    "share_beyond_200ms": 0.012660750886557853,
+    "share_beyond_300ms": 0.0014558051321454317
+   },
+   {
+    "cutoff_hz": 5.0,
+    "share_beyond_50ms": 0.1061250268279786,
+    "share_beyond_100ms": 0.03294467681146933,
+    "share_beyond_150ms": 0.016014944802196295,
+    "share_beyond_200ms": 0.0033067076908305806,
+    "share_beyond_300ms": 0.0005449701907625524
+   },
+   {
+    "cutoff_hz": 5.5,
+    "share_beyond_50ms": 0.08764020911792346,
+    "share_beyond_100ms": 0.03171481124107191,
+    "share_beyond_150ms": 0.010426172467917052,
+    "share_beyond_200ms": 0.001807464359248856,
+    "share_beyond_300ms": 0.00020046905884650525
+   },
+   {
+    "cutoff_hz": 6.0,
+    "share_beyond_50ms": 0.07231438239499151,
+    "share_beyond_100ms": 0.028421012689660213,
+    "share_beyond_150ms": 0.006320937374515749,
+    "share_beyond_200ms": 0.001548227561763511,
+    "share_beyond_300ms": 8.12156196967963e-05
+   },
+   {
+    "cutoff_hz": 7.0,
+    "share_beyond_50ms": 0.051181829316198135,
+    "share_beyond_100ms": 0.019386298042214974,
+    "share_beyond_150ms": 0.002230650721199777,
+    "share_beyond_200ms": 0.0008624697248571724,
+    "share_beyond_300ms": 3.8393607820961805e-05
+   },
+   {
+    "cutoff_hz": 8.0,
+    "share_beyond_50ms": 0.039544229683620924,
+    "share_beyond_100ms": 0.011020852504220722,
+    "share_beyond_150ms": 0.0016543532641884475,
+    "share_beyond_200ms": 0.00024532671936927197,
+    "share_beyond_300ms": 5.355113644125881e-06
+   }
+  ],
+  "matched_filter_share_beyond_100ms": 0.03171481124107191,
+  "lag_ms_at_1pct": 160,
+  "finding": "100 ms leaves 3.2% of the matched zero-lag filter's impulse-response area after the issue time; 1% is reached at 160 ms",
+  "proposal_for_binding": "lag = smallest multiple of 10 ms at which the matched filter (cutoff from the training-people spectra) leaves at most 1% of its absolute impulse-response area beyond the lag; variant K is dropped if the published processing filter is documented and its support is longer",
+  "limit": "the cohort's own processing filter is not documented in the files read; the matched stand-in filter is measured",
+  "lead_decision_8": "lag 160 ms"
+ },
+ "measured_unit_costs": {
+  "source": "logs/feasibility/UNIT-COSTS.json (one thread, CPU-pinned)",
+  "forecaster": {
+   "class": "walking-scale threepass.RecordedForecast",
+   "threepass_sha256": "5b83db0af75bccd3c756866b07812d3fc4e33ef312dd274a4b81e5923b642ba6",
+   "torch": "2.14.1+cpu",
+   "by_width": {
+    "24": {
+     "s_per_update_batch256": 0.002917262566431115,
+     "fit_4000_updates_s": 11.66905026572446,
+     "s_per_10000_rows_forecast": 0.045737359672784805
+    },
+    "64": {
+     "s_per_update_batch256": 0.008683148996594052,
+     "fit_4000_updates_s": 34.73259598637621,
+     "s_per_10000_rows_forecast": 0.11401605303399265
+    },
+    "128": {
+     "s_per_update_batch256": 0.022991063870334377,
+     "fit_4000_updates_s": 91.9642554813375,
+     "s_per_10000_rows_forecast": 0.34240674204193056
+    }
+   }
+  },
+  "trees": {
+   "rows": 40000,
+   "features": 26,
+   "iterations": 400,
+   "leaves": 31,
+   "regressor_fit_s": 0.9233781928196549,
+   "classifier_fit_s": 1.149328743107617
+  },
+  "virtual_lab_and_task_code": {
+   "walk_s": 20.0,
+   "traversals": 6,
+   "wall_s": 0.07237430801615119,
+   "s_per_traversal": 0.012062384669358531,
+   "box_rows": 548
+  },
+  "g1_rollout_core_s": 0.09848703111389963,
+  "g4_controller_wall_per_simulated_s": [
+   0.5460397916890326,
+   1.0532095858324615
+  ],
+  "cr_emg_cpu_s_per_walk_second": 0.751236104775,
+  "g4_table_run_core_s_per_walk_median": 10.26,
+  "g4_table_run_core_s_per_body_median": 34.71,
+  "g1cal_rollout_core_s": 0.0796
+ },
+ "eta": {
+  "state": "not scheduled: the go/no-go is no-go. The numbers below say what S2-S5 would cost if a clean generator passed.",
+  "basis": "measured unit costs; 8 single-thread lanes on CPUs 16-23 through the shared slot files; core-hours are single-thread CPU time",
+  "S2_corpus": {
+   "state": "blocked: no generator passed",
+   "G4_table_run_measured": {
+    "bodies": 600,
+    "walks": 1800,
+    "core_h": 5.71,
+    "core_s_per_body_median": 34.7,
+    "core_s_per_walk_median": 10.3,
+    "started_utc": "2026-11-27T23:55:45Z",
+    "wall_h_8_lanes": 0.77,
+    "share_of_walks_passing": 0.0539,
+    "share_of_bodies_passing": 0.0183,
+    "note": "at the measured share of passing bodies the whole 1,024-body table would give about 19 passing bodies; the protocol gives G4 the bodies B0000-B0599 only"
+   },
+   "CR_EMG_on_1800_walks": {
+    "core_h": 4.51,
+    "wall_h_8_lanes": 0.56
+   },
+   "virtual_lab_windows": {
+    "core_h": 0.018
+   },
+   "G1_or_G1-cal_if_it_walked": {
+    "rollouts": 463200,
+    "core_h": 12.671998003321752
+   },
+   "MyoGen": "at most 18.8 core-h left under the cap; spike trains not timed"
+  },
+  "S3_inner_folds": {
+   "neural_fits": 480,
+   "core_h_neural": 5.2,
+   "tree_fits": 320,
+   "core_h_trees_upper": 0.46,
+   "wall_h_8_lanes": 0.71,
+   "note": "per family: stage A 5 recipes at width 64, stage B widths 24, 128 and 64 with the body vector; 4 folds x 5 seeds; 4,000 updates each"
+  },
+  "S4_final_fits": {
+   "fits": 375,
+   "core_h_range_width_64_to_128": [
+    3.62,
+    9.58
+   ],
+   "wall_h_8_lanes": [
+    0.45,
+    1.2
+   ]
+  },
+  "S5_test": {
+   "download": "the physics-source group of the walking-scale allocation after binding (draft binding: 10 people, 30 walks, about 25 MB compressed, plus static trials); paced ranged reads, minutes",
+   "issue_and_score_core_h": 0.03990561856189743,
+   "note": "about 300 seed-models x 42,000 plate rows; scoring and replay take seconds; the step is bounded by the admissions and reviews, not compute"
+  },
+  "critical_path": "a clean generator that passes the gate. Compute is not the limit: the whole G4 table run took 46 min on 8 lanes, and S2-S5 with a G4-sized corpus would need about 20-25 core-hours without MyoGen."
+ },
+ "compute_used_core_h": {
+  "part_0e": 0.7,
+  "g4_pilot_two_settings": 1.22,
+  "g4_table_run": 5.71,
+  "g1cal_proper_try": 0.13
+ }
+}
