@@ -16,12 +16,21 @@ export function bindGraspPanel(dialog, close) {
   function reset() {
     section.hidden=true;dialog.classList.remove('ns-grasp-open');iframe?.remove();iframe=null;
   }
+  const studies={
+    grasp:{label:'Grasp forecasts',title:'Recorded grasp signals and forecasts',page:'./grasp/index.html'},
+    birdsong:{label:'Birdsong forecasts',title:'Recorded birdsong and forecasts',page:'./birdsong/index.html'},
+    movement:{label:'Movement forecasts',title:'Movement forecasts across recordings',page:'./movement/index.html'}
+  };
   function open(study='grasp') {
-    const song=study==='birdsong';
-    heading.textContent=song?'Birdsong forecasts':'Grasp forecasts';
-    reset();iframe=doc.createElement('iframe');iframe.title=song?'Recorded birdsong and forecasts':'Recorded grasp signals and forecasts';
-    iframe.allow="camera 'none'; microphone 'none'; geolocation 'none'";iframe.referrerPolicy='no-referrer';
-    iframe.src=new URL(song?'./birdsong/index.html':'./grasp/index.html',import.meta.url).href;
+    const model=studies[study];
+    if(!model)return;
+    reset();
+    heading.textContent=model.label;
+    iframe=doc.createElement('iframe');
+    iframe.title=model.title;
+    iframe.allow="camera 'none'; microphone 'none'; geolocation 'none'";
+    iframe.referrerPolicy='no-referrer';
+    iframe.src=new URL(model.page,import.meta.url).href;
     section.append(iframe);section.hidden=false;dialog.classList.add('ns-grasp-open');
     dialog.setAttribute('aria-labelledby',heading.id);dialog.removeAttribute('aria-describedby');
     back.focus({preventScroll:true});

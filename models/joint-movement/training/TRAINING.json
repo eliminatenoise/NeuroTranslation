@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "sources": [
+    "M1-A",
+    "M1-B",
+    "WAY",
+    "B1",
+    "HVC"
+  ],
+  "initial_weights": "d0373faba72a1a1ddd6776e17ff9aed6bdee29eda023f640eefe8d91716a7d9d",
+  "files": {
+    "fit-0.npz": "9a81bc1f0fc56d5f7dd463de074bb6fdec478d0e1c6c0481fb9392cbbb575310",
+    "fit-1.npz": "9f15cb08ea1f6279ed83b6c830a3de1a5597b64fae150c645971fa9280ebaa6d",
+    "fit-2.npz": "7b243a0f2db207115d181266289ae8f2640ad53639ca495cdbbce6367e5a9d20",
+    "fit-3.npz": "29dd9f132d79c10a230416084ca9d8c7c0e111091d024b8102924be8b5ed8ef9",
+    "fit-4.npz": "bd5c619ffb4412cb6c161dbb3048b4517513a500e2bd32e83abb86b85c405aed",
+    "fit-recordings.json": "54a5d986504ffbfa7e2c37300812aeb907c1b21aa3fe0581fa1358c262105ff6",
+    "tune-0.npz": "ad6ff3df8e8127be1ead9abfb64f0d3c3fb75a094577cf8c048d0eea39df967e",
+    "tune-1.npz": "f32e8a7203423a9c9734b550a52575dfebddad049d19e82f98bcadb9299d439a",
+    "tune-2.npz": "520efc41792173d8b2eb357c3082dbe6533a6e904a58009aae0da2059b67e068",
+    "tune-3.npz": "afe967a8bef1845fcc570d0f79d3318964d1dae6962e7b3b22b3260dec9868c3",
+    "tune-4.npz": "28749cbae7ece580ffdd715e1094c471584e5873414ce37587e31add35d04bf1",
+    "tune-recordings.json": "fbc544fc373061b7d21dd4d4137991412a69f2c718dfdab662b457da32999843"
+  },
+  "draw_weights": [
+    0.16666666666666666,
+    0.16666666666666666,
+    0.3333333333333333,
+    0.16666666666666666,
+    0.16666666666666666
+  ],
+  "shared_update": 750,
+  "reference": "5815503a7eb6b252bd5e3a7c019de6c431e1a6c106f8697da3fb2510b9505836",
+  "scope": "Standardized fitting and validation data. Each NPZ packet retains the original source units through the separately supplied scale files and contains measured input and target masks where present."
+}

@@ -1,0 +1,2421 @@
+{
+  "issued": 62206,
+  "scored": 59777,
+  "systems": [
+    {
+      "source": "M1-A",
+      "recordings": [
+        "mL-20120928",
+        "mL-20121004",
+        "mL-20121017",
+        "mL-20121024"
+      ],
+      "issued": 10185,
+      "scored": 9732,
+      "averages": {
+        "mean": {
+          "events": 1.4716671511488992,
+          "muscle": 0.6177077349590795,
+          "muscle_source_units": 0.2283773641005939
+        },
+        "clock": {
+          "events": 1.4060076197511755,
+          "muscle": 0.45764998034055326,
+          "muscle_source_units": 0.16539446629557364
+        },
+        "hold": {
+          "muscle": 0.41294746117978853,
+          "muscle_source_units": 0.13421684961715744
+        },
+        "last_events": {
+          "events": 0.875030589947696
+        },
+        "velocity": {},
+        "linear_neural": {
+          "events": 1.2960083005962055,
+          "muscle": 0.7397935985733861,
+          "muscle_source_units": 0.2922368377830086
+        },
+        "linear_body": {
+          "events": 1.3835924031879276,
+          "muscle": 0.38539363718907427,
+          "muscle_source_units": 0.1281000963137501
+        },
+        "linear_combined": {
+          "events": 1.2919116367226815,
+          "muscle": 0.5460839758218248,
+          "muscle_source_units": 0.1966341301168844
+        },
+        "shared_neural": {
+          "events": 1.2791607534856173,
+          "muscle": 0.6784444656849522,
+          "muscle_source_units": 0.2693464840297032
+        },
+        "shared_body": {
+          "events": 1.3635190280434148,
+          "muscle": 0.3051136119705459,
+          "muscle_source_units": 0.09862029884905181
+        },
+        "shared_combined": {
+          "events": 1.2780019991512928,
+          "muscle": 0.4702722687523673,
+          "muscle_source_units": 0.16951648609961056
+        },
+        "anchor_neural": {
+          "events": 0.8691593623706038,
+          "muscle": 0.679571353486486,
+          "muscle_source_units": 0.26848758881141643
+        },
+        "anchor_body": {
+          "events": 1.3753905943509959,
+          "muscle": 0.33209183157949096,
+          "muscle_source_units": 0.10947292107446369
+        },
+        "anchor_combined": {
+          "events": 0.8658201788052322,
+          "muscle": 0.32769693762702967,
+          "muscle_source_units": 0.10755528242177724
+        },
+        "trained_anchor_neural": {
+          "events": 1.2501151204458933,
+          "muscle": 0.7035434241986407,
+          "muscle_source_units": 0.28152758828568436
+        },
+        "trained_anchor_body": {
+          "events": 1.3662816312150747,
+          "muscle": 0.3017611262447677,
+          "muscle_source_units": 0.097377027503187
+        },
+        "trained_anchor_combined": {
+          "events": 1.268723962885146,
+          "muscle": 0.38325267762790594,
+          "muscle_source_units": 0.13478859872816534
+        },
+        "isolated_neural": {
+          "events": 1.2828056262244036,
+          "muscle": 0.6853636785342339,
+          "muscle_source_units": 0.27209225583451
+        },
+        "isolated_body": {
+          "events": 1.3631989563899218,
+          "muscle": 0.29565309823328195,
+          "muscle_source_units": 0.09478744248185281
+        },
+        "isolated_combined": {
+          "events": 1.2742532222156382,
+          "muscle": 0.46807418386639266,
+          "muscle_source_units": 0.1697026852235279
+        },
+        "replay_shared_neural": {
+          "events": 1.0216825151996447,
+          "muscle": 0.6784444656849522,
+          "muscle_source_units": 0.2693464840297032
+        },
+        "replay_shared_body": {
+          "events": 1.3635190277431537,
+          "muscle": 0.3080194605290994,
+          "muscle_source_units": 0.09992639395253393
+        },
+        "replay_shared_combined": {
+          "events": 1.015464448900158,
+          "muscle": 0.3947615696444367,
+          "muscle_source_units": 0.13700359242780422
+        },
+        "learned_replay_shared_neural": {
+          "events": 1.2239658257555046,
+          "muscle": 0.6784444656849522,
+          "muscle_source_units": 0.2693464840297032
+        },
+        "learned_replay_shared_body": {
+          "events": 1.3635190277431537,
+          "muscle": 0.3041876843551632,
+          "muscle_source_units": 0.09847665984610715
+        },
+        "learned_replay_shared_combined": {
+          "events": 1.2216162415182226,
+          "muscle": 0.4548080697977257,
+          "muscle_source_units": 0.1631504827306689
+        },
+        "isolated_replay_shared_neural": {
+          "events": 1.1692536091877634,
+          "muscle": 0.6784444656849522,
+          "muscle_source_units": 0.2693464840297032
+        },
+        "isolated_replay_shared_body": {
+          "events": 1.3635190277431537,
+          "muscle": 0.3038251091685744,
+          "muscle_source_units": 0.09852105784397641
+        },
+        "isolated_replay_shared_combined": {
+          "events": 1.1657354841993561,
+          "muscle": 0.4373527625613136,
+          "muscle_source_units": 0.1559275994121169
+        },
+        "replay_anchor_neural": {
+          "events": 0.8689444740295528,
+          "muscle": 0.679571353486486,
+          "muscle_source_units": 0.26848758881141643
+        },
+        "replay_anchor_body": {
+          "events": 1.3753905942140487,
+          "muscle": 0.31891081729485027,
+          "muscle_source_units": 0.10430588953412254
+        },
+        "replay_anchor_combined": {
+          "events": 0.8524640401447449,
+          "muscle": 0.3162499067200157,
+          "muscle_source_units": 0.10328850881680861
+        },
+        "learned_replay_anchor_neural": {
+          "events": 0.8722254346635044,
+          "muscle": 0.679571353486486,
+          "muscle_source_units": 0.26848758881141643
+        },
+        "learned_replay_anchor_body": {
+          "events": 1.3753905942140487,
+          "muscle": 0.3289868097087749,
+          "muscle_source_units": 0.10819208921809848
+        },
+        "learned_replay_anchor_combined": {
+          "events": 0.863265457495402,
+          "muscle": 0.3263319175806705,
+          "muscle_source_units": 0.10707811242126705
+        },
+        "isolated_replay_anchor_neural": {
+          "events": 0.8675125966996002,
+          "muscle": 0.679571353486486,
+          "muscle_source_units": 0.26848758881141643
+        },
+        "isolated_replay_anchor_body": {
+          "events": 1.3753905942140487,
+          "muscle": 0.32264944455322797,
+          "muscle_source_units": 0.10579411285904156
+        },
+        "isolated_replay_anchor_combined": {
+          "events": 0.85591690601157,
+          "muscle": 0.3197988915838733,
+          "muscle_source_units": 0.10465256049219582
+        },
+        "replay_trained_neural": {
+          "events": 1.005759644332563,
+          "muscle": 0.7035434241986407,
+          "muscle_source_units": 0.28152758828568436
+        },
+        "replay_trained_body": {
+          "events": 1.366281630982972,
+          "muscle": 0.3047092331205001,
+          "muscle_source_units": 0.09853415194223969
+        },
+        "replay_trained_combined": {
+          "events": 1.0100598127402027,
+          "muscle": 0.34220033740899436,
+          "muscle_source_units": 0.11546866862804872
+        },
+        "learned_replay_trained_neural": {
+          "events": 1.1652548805193876,
+          "muscle": 0.7035434241986407,
+          "muscle_source_units": 0.28152758828568436
+        },
+        "learned_replay_trained_body": {
+          "events": 1.366281630982972,
+          "muscle": 0.30063751381608717,
+          "muscle_source_units": 0.09716786939331078
+        },
+        "learned_replay_trained_combined": {
+          "events": 1.1788434902815117,
+          "muscle": 0.3702434108041624,
+          "muscle_source_units": 0.128814888522613
+        },
+        "isolated_replay_trained_neural": {
+          "events": 1.1629265625740657,
+          "muscle": 0.7035434241986407,
+          "muscle_source_units": 0.28152758828568436
+        },
+        "isolated_replay_trained_body": {
+          "events": 1.366281630982972,
+          "muscle": 0.30063182669642863,
+          "muscle_source_units": 0.09716430607069121
+        },
+        "isolated_replay_trained_combined": {
+          "events": 1.1763148024952441,
+          "muscle": 0.37042323233249286,
+          "muscle_source_units": 0.12887153700947726
+        },
+        "cheap_context_neural": {
+          "events": 0.8691593623706038,
+          "muscle": 0.679571353486486,
+          "muscle_source_units": 0.26848758881141643
+        },
+        "cheap_context_body": {
+          "events": 1.3753905943509959,
+          "muscle": 0.33209183157949096,
+          "muscle_source_units": 0.10947292107446369
+        },
+        "cheap_context_combined": {
+          "events": 0.8658201788052322,
+          "muscle": 0.32769693762702967,
+          "muscle_source_units": 0.10755528242177724
+        },
+        "frozen_native_neural": {
+          "events": 0.8657363991413402,
+          "muscle": 0.6795319506522138,
+          "muscle_source_units": 0.2692422177085417
+        },
+        "frozen_native_body": {
+          "events": 1.3700400731404745,
+          "muscle": 0.30401687717004544,
+          "muscle_source_units": 0.09825836147473592
+        },
+        "frozen_native_combined": {
+          "events": 0.8603466453484276,
+          "muscle": 0.3093403208383761,
+          "muscle_source_units": 0.10159530298764738
+        },
+        "native_neural": {
+          "events": 0.8645319222491545,
+          "muscle": 0.6776891634453205,
+          "muscle_source_units": 0.2679951013705684
+        },
+        "native_body": {
+          "events": 1.369209782759257,
+          "muscle": 0.3043208153620012,
+          "muscle_source_units": 0.0983478023020882
+        },
+        "native_combined": {
+          "events": 0.8581003846512304,
+          "muscle": 0.3081686646936252,
+          "muscle_source_units": 0.10142275607152142
+        },
+        "positive_native_neural": {
+          "events": 0.8645319222491545,
+          "muscle": 0.6776891634453205,
+          "muscle_source_units": 0.2679951013705684
+        },
+        "positive_native_body": {
+          "events": 1.369209782759257,
+          "muscle": 0.3043208153620012,
+          "muscle_source_units": 0.0983478023020882
+        },
+        "positive_native_combined": {
+          "events": 0.8581003846512304,
+          "muscle": 0.3081686646936252,
+          "muscle_source_units": 0.10142275607152142
+        },
+        "legacy_grasp_neural": {
+          "events": 0.875030589947696,
+          "muscle": 0.6947662906614834,
+          "muscle_source_units": 0.27765878931819277
+        },
+        "legacy_grasp_body": {
+          "events": 1.3613974833779223,
+          "muscle": 0.30753161888593405,
+          "muscle_source_units": 0.09965251181109988
+        },
+        "legacy_grasp_combined": {
+          "events": 0.875030589947696,
+          "muscle": 0.30753161888593405,
+          "muscle_source_units": 0.09965251181109988
+        },
+        "legacy_compact_neural": {
+          "events": 1.2822795721589901,
+          "muscle": 0.6879694732779776,
+          "muscle_source_units": 0.27397096508148805
+        },
+        "legacy_compact_body": {
+          "events": 1.3613974833779223,
+          "muscle": 0.30753161888593405,
+          "muscle_source_units": 0.09965251181109988
+        },
+        "legacy_compact_combined": {
+          "events": 1.2758503418009437,
+          "muscle": 0.47058659976297323,
+          "muscle_source_units": 0.17038983957589218
+        },
+        "legacy_recurrent_neural": {
+          "events": 1.2826863272574556,
+          "muscle": 0.6948755382728153,
+          "muscle_source_units": 0.27763546923293725
+        },
+        "legacy_recurrent_combined": {
+          "events": 1.2774473512262003,
+          "muscle": 0.4769414374292969,
+          "muscle_source_units": 0.17409107712247884
+        },
+        "selected_neural": {
+          "events": 0.8657363991413402,
+          "muscle": 0.6784444656849522,
+          "muscle_source_units": 0.2693464840297032
+        },
+        "selected_body": {
+          "events": 1.3700400731404745,
+          "muscle": 0.3043208153620012,
+          "muscle_source_units": 0.0983478023020882
+        },
+        "selected_combined": {
+          "events": 0.8524640401447449,
+          "muscle": 0.3043208153620012,
+          "muscle_source_units": 0.0983478023020882
+        }
+      }
+    },
+    {
+      "source": "M1-B",
+      "recordings": [
+        "mX-20121212",
+        "mX-20121213",
+        "mX-20121214",
+        "mX-20121218",
+        "mX-20121219"
+      ],
+      "issued": 11046,
+      "scored": 10570,
+      "averages": {
+        "mean": {
+          "events": 0.3844868460624598,
+          "muscle": 0.6129766050070202,
+          "muscle_source_units": 0.21243411192234857
+        },
+        "clock": {
+          "events": 0.341234581221501,
+          "muscle": 0.431922068456005,
+          "muscle_source_units": 0.14285294301825077
+        },
+        "hold": {
+          "muscle": 0.32013405422723856,
+          "muscle_source_units": 0.10649846321429568
+        },
+        "last_events": {
+          "events": 0.30586248934462995
+        },
+        "velocity": {},
+        "linear_neural": {
+          "events": 0.3528999868744679,
+          "muscle": 0.5459529593346364,
+          "muscle_source_units": 0.1863369088388053
+        },
+        "linear_body": {
+          "events": 0.32323766750581645,
+          "muscle": 0.31484010872538953,
+          "muscle_source_units": 0.10654518762187422
+        },
+        "linear_combined": {
+          "events": 0.34219458746094666,
+          "muscle": 0.3617044780428563,
+          "muscle_source_units": 0.12156625983479721
+        },
+        "shared_neural": {
+          "events": 0.30358057961270685,
+          "muscle": 0.44885632776791384,
+          "muscle_source_units": 0.15169366294693085
+        },
+        "shared_body": {
+          "events": 0.3005197963932735,
+          "muscle": 0.2217947210607411,
+          "muscle_source_units": 0.07184840337867385
+        },
+        "shared_combined": {
+          "events": 0.30589110849248546,
+          "muscle": 0.2839213930696922,
+          "muscle_source_units": 0.09268687882460236
+        },
+        "anchor_neural": {
+          "events": 0.30375753307319386,
+          "muscle": 0.45281426059355157,
+          "muscle_source_units": 0.15348329775824163
+        },
+        "anchor_body": {
+          "events": 0.31295987879871473,
+          "muscle": 0.22671616204382813,
+          "muscle_source_units": 0.07382970521527517
+        },
+        "anchor_combined": {
+          "events": 0.30318139300641456,
+          "muscle": 0.22880517243605403,
+          "muscle_source_units": 0.07460553619930517
+        },
+        "trained_anchor_neural": {
+          "events": 0.31263746164825656,
+          "muscle": 0.4846706279758249,
+          "muscle_source_units": 0.163144347456952
+        },
+        "trained_anchor_body": {
+          "events": 0.30247610522804014,
+          "muscle": 0.22361441316000544,
+          "muscle_source_units": 0.07223957028754462
+        },
+        "trained_anchor_combined": {
+          "events": 0.3117088988237959,
+          "muscle": 0.23025997325655814,
+          "muscle_source_units": 0.07431775487461803
+        },
+        "isolated_neural": {
+          "events": 0.3093483738694258,
+          "muscle": 0.44953552494211346,
+          "muscle_source_units": 0.15083541304419207
+        },
+        "isolated_body": {
+          "events": 0.3017699751377354,
+          "muscle": 0.21680151768992356,
+          "muscle_source_units": 0.07011157673675643
+        },
+        "isolated_combined": {
+          "events": 0.30758729693976317,
+          "muscle": 0.28040820728492843,
+          "muscle_source_units": 0.09132199353253548
+        },
+        "replay_shared_neural": {
+          "events": 0.2887868704192232,
+          "muscle": 0.44885632776791384,
+          "muscle_source_units": 0.15169366294693085
+        },
+        "replay_shared_body": {
+          "events": 0.30051979592068745,
+          "muscle": 0.22442738917396227,
+          "muscle_source_units": 0.07266053794890288
+        },
+        "replay_shared_combined": {
+          "events": 0.28654776162835155,
+          "muscle": 0.269197639469701,
+          "muscle_source_units": 0.0883287909009223
+        },
+        "learned_replay_shared_neural": {
+          "events": 0.2996062173372782,
+          "muscle": 0.44885632776791384,
+          "muscle_source_units": 0.15169366294693085
+        },
+        "learned_replay_shared_body": {
+          "events": 0.30051979592068745,
+          "muscle": 0.22130958042859078,
+          "muscle_source_units": 0.07171691302886513
+        },
+        "learned_replay_shared_combined": {
+          "events": 0.30109826836381526,
+          "muscle": 0.28016819773170787,
+          "muscle_source_units": 0.09157714038861853
+        },
+        "isolated_replay_shared_neural": {
+          "events": 0.2961380468790994,
+          "muscle": 0.44885632776791384,
+          "muscle_source_units": 0.15169366294693085
+        },
+        "isolated_replay_shared_body": {
+          "events": 0.30051979592068745,
+          "muscle": 0.2213559598751976,
+          "muscle_source_units": 0.07173536935213694
+        },
+        "isolated_replay_shared_combined": {
+          "events": 0.2966694333325678,
+          "muscle": 0.2758697303886121,
+          "muscle_source_units": 0.09027328561312738
+        },
+        "replay_anchor_neural": {
+          "events": 0.2879615527990883,
+          "muscle": 0.45281426059355157,
+          "muscle_source_units": 0.15348329775824163
+        },
+        "replay_anchor_body": {
+          "events": 0.31295987861593,
+          "muscle": 0.22431705027693621,
+          "muscle_source_units": 0.07279168971425914
+        },
+        "replay_anchor_combined": {
+          "events": 0.2866384222156359,
+          "muscle": 0.22541666980353262,
+          "muscle_source_units": 0.07320615527397234
+        },
+        "learned_replay_anchor_neural": {
+          "events": 0.3019889178631122,
+          "muscle": 0.45281426059355157,
+          "muscle_source_units": 0.15348329775824163
+        },
+        "learned_replay_anchor_body": {
+          "events": 0.31295987861593,
+          "muscle": 0.22831901494997084,
+          "muscle_source_units": 0.0742445908070227
+        },
+        "learned_replay_anchor_combined": {
+          "events": 0.30118053920729293,
+          "muscle": 0.23067096683746965,
+          "muscle_source_units": 0.07506755691597197
+        },
+        "isolated_replay_anchor_neural": {
+          "events": 0.2989274628149429,
+          "muscle": 0.45281426059355157,
+          "muscle_source_units": 0.15348329775824163
+        },
+        "isolated_replay_anchor_body": {
+          "events": 0.31295987861593,
+          "muscle": 0.2250065607996153,
+          "muscle_source_units": 0.07315484385106123
+        },
+        "isolated_replay_anchor_combined": {
+          "events": 0.2980965149756215,
+          "muscle": 0.22667098642128342,
+          "muscle_source_units": 0.07377437612759283
+        },
+        "replay_trained_neural": {
+          "events": 0.29289471259784494,
+          "muscle": 0.4846706279758249,
+          "muscle_source_units": 0.163144347456952
+        },
+        "replay_trained_body": {
+          "events": 0.30247610489992044,
+          "muscle": 0.22585829043480424,
+          "muscle_source_units": 0.07290731173419408
+        },
+        "replay_trained_combined": {
+          "events": 0.2917003268808527,
+          "muscle": 0.2260175626214284,
+          "muscle_source_units": 0.07305852256121763
+        },
+        "learned_replay_trained_neural": {
+          "events": 0.30471201427088757,
+          "muscle": 0.4846706279758249,
+          "muscle_source_units": 0.163144347456952
+        },
+        "learned_replay_trained_body": {
+          "events": 0.30247610489992044,
+          "muscle": 0.22313866369691807,
+          "muscle_source_units": 0.07209870308349865
+        },
+        "learned_replay_trained_combined": {
+          "events": 0.30371029149897527,
+          "muscle": 0.22825532750341715,
+          "muscle_source_units": 0.07372559205253375
+        },
+        "isolated_replay_trained_neural": {
+          "events": 0.3074403005351349,
+          "muscle": 0.4846706279758249,
+          "muscle_source_units": 0.163144347456952
+        },
+        "isolated_replay_trained_body": {
+          "events": 0.30247610489992044,
+          "muscle": 0.2231766998703461,
+          "muscle_source_units": 0.07210944130234784
+        },
+        "isolated_replay_trained_combined": {
+          "events": 0.3064646141021123,
+          "muscle": 0.2288402463810443,
+          "muscle_source_units": 0.07390278865660042
+        },
+        "cheap_context_neural": {
+          "events": 0.30375753307319386,
+          "muscle": 0.45281426059355157,
+          "muscle_source_units": 0.15348329775824163
+        },
+        "cheap_context_body": {
+          "events": 0.31295987879871473,
+          "muscle": 0.22671616204382813,
+          "muscle_source_units": 0.07382970521527517
+        },
+        "cheap_context_combined": {
+          "events": 0.30318139300641456,
+          "muscle": 0.22880517243605403,
+          "muscle_source_units": 0.07460553619930517
+        },
+        "frozen_native_neural": {
+          "events": 0.30411899881049725,
+          "muscle": 0.44981203066293524,
+          "muscle_source_units": 0.15144553979516504
+        },
+        "frozen_native_body": {
+          "events": 0.29960580189779806,
+          "muscle": 0.2168880474244399,
+          "muscle_source_units": 0.07029304614243603
+        },
+        "frozen_native_combined": {
+          "events": 0.301051601993538,
+          "muscle": 0.2186901536376184,
+          "muscle_source_units": 0.07088726297714061
+        },
+        "native_neural": {
+          "events": 0.30374798518608814,
+          "muscle": 0.4504053330506405,
+          "muscle_source_units": 0.15151902000661946
+        },
+        "native_body": {
+          "events": 0.301035530889476,
+          "muscle": 0.21714604316741629,
+          "muscle_source_units": 0.0704250626494204
+        },
+        "native_combined": {
+          "events": 0.29980656514935916,
+          "muscle": 0.21831099791011194,
+          "muscle_source_units": 0.07071170620734821
+        },
+        "positive_native_neural": {
+          "events": 0.30374798518608814,
+          "muscle": 0.4504053330506405,
+          "muscle_source_units": 0.15151902000661946
+        },
+        "positive_native_body": {
+          "events": 0.301035530889476,
+          "muscle": 0.21714604316741629,
+          "muscle_source_units": 0.0704250626494204
+        },
+        "positive_native_combined": {
+          "events": 0.29980656514935916,
+          "muscle": 0.21831099791011194,
+          "muscle_source_units": 0.07071170620734821
+        },
+        "legacy_grasp_neural": {
+          "events": 0.30721317167959694,
+          "muscle": 0.45327768446216127,
+          "muscle_source_units": 0.152776306466721
+        },
+        "legacy_grasp_body": {
+          "events": 0.30515801817637145,
+          "muscle": 0.22286335504041924,
+          "muscle_source_units": 0.07242319671335755
+        },
+        "legacy_grasp_combined": {
+          "events": 0.30794727766451296,
+          "muscle": 0.22286335504041924,
+          "muscle_source_units": 0.07242319671335755
+        },
+        "legacy_compact_neural": {
+          "events": 0.30722682087634373,
+          "muscle": 0.4549819059398882,
+          "muscle_source_units": 0.15395124732870294
+        },
+        "legacy_compact_body": {
+          "events": 0.30515801817637145,
+          "muscle": 0.22286335504041924,
+          "muscle_source_units": 0.07242319671335755
+        },
+        "legacy_compact_combined": {
+          "events": 0.30794727766451296,
+          "muscle": 0.28210201353568487,
+          "muscle_source_units": 0.09239364616456487
+        },
+        "legacy_recurrent_neural": {
+          "events": 0.30721145574047815,
+          "muscle": 0.45327768446216127,
+          "muscle_source_units": 0.152776306466721
+        },
+        "legacy_recurrent_combined": {
+          "events": 0.30852542826330764,
+          "muscle": 0.2811710278156139,
+          "muscle_source_units": 0.0917413022862826
+        },
+        "selected_neural": {
+          "events": 0.2879615527990883,
+          "muscle": 0.44885632776791384,
+          "muscle_source_units": 0.15169366294693085
+        },
+        "selected_body": {
+          "events": 0.29960580189779806,
+          "muscle": 0.22361441316000544,
+          "muscle_source_units": 0.07223957028754462
+        },
+        "selected_combined": {
+          "events": 0.2866384222156359,
+          "muscle": 0.23025997325655814,
+          "muscle_source_units": 0.07431775487461803
+        }
+      }
+    },
+    {
+      "source": "WAY",
+      "recordings": [
+        "h03-s01",
+        "h03-s02",
+        "h03-s03",
+        "h03-s04",
+        "h03-s05",
+        "h03-s06",
+        "h03-s07",
+        "h03-s08",
+        "h03-s09",
+        "h08-s01",
+        "h08-s02",
+        "h08-s03",
+        "h08-s04",
+        "h08-s05",
+        "h08-s06",
+        "h08-s07",
+        "h08-s08",
+        "h08-s09",
+        "h10-s01",
+        "h10-s02",
+        "h10-s03",
+        "h10-s04",
+        "h10-s05",
+        "h10-s06",
+        "h10-s07",
+        "h10-s08",
+        "h10-s09"
+      ],
+      "issued": 32020,
+      "scored": 31138,
+      "averages": {
+        "mean": {
+          "grip": 2.540443919531897,
+          "muscle": 0.6703072890923586,
+          "muscle_source_units": 0.018759045321376684,
+          "wrist": 11.83335552263592
+        },
+        "clock": {
+          "grip": 1.7241641877596525,
+          "muscle": 0.6669452977720879,
+          "muscle_source_units": 0.018808118062040084,
+          "wrist": 6.457284843562476
+        },
+        "hold": {
+          "grip": 0.228419955628257,
+          "muscle": 0.3261680185177877,
+          "muscle_source_units": 0.009527840029708004,
+          "wrist": 9.304011345012144
+        },
+        "last_events": {},
+        "velocity": {
+          "wrist": 3.886730324122936
+        },
+        "linear_neural": {
+          "grip": 2.713304373285068,
+          "muscle": 0.6193397586596349,
+          "muscle_source_units": 0.017885171050930095,
+          "wrist": 11.168346020247478
+        },
+        "linear_body": {
+          "grip": 0.24108550249183905,
+          "muscle": 0.3043376494442205,
+          "muscle_source_units": 0.008791558686790666,
+          "wrist": 2.9467639131385988
+        },
+        "linear_combined": {
+          "grip": 0.30232039461088145,
+          "muscle": 0.3224667494668114,
+          "muscle_source_units": 0.00943260602289952,
+          "wrist": 3.048148668353123
+        },
+        "shared_neural": {
+          "grip": 2.5974568145549823,
+          "muscle": 0.5818505802328736,
+          "muscle_source_units": 0.016767069070684672,
+          "wrist": 10.35388005326149
+        },
+        "shared_body": {
+          "grip": 0.2444338643289353,
+          "muscle": 0.2827080479115068,
+          "muscle_source_units": 0.00821467851671466,
+          "wrist": 2.9093962499150314
+        },
+        "shared_combined": {
+          "grip": 0.33776798297141825,
+          "muscle": 0.3131099298440574,
+          "muscle_source_units": 0.009170453574543339,
+          "wrist": 3.2794973231634628
+        },
+        "anchor_neural": {
+          "grip": 2.521538947612114,
+          "muscle": 0.6120789928814175,
+          "muscle_source_units": 0.017727964623932366,
+          "wrist": 11.650233429787514
+        },
+        "anchor_body": {
+          "grip": 0.26201652488200433,
+          "muscle": 0.28263514014883734,
+          "muscle_source_units": 0.008147799101935181,
+          "wrist": 2.9561556008535397
+        },
+        "anchor_combined": {
+          "grip": 0.32979415975054316,
+          "muscle": 0.2887782265640744,
+          "muscle_source_units": 0.008307706371374667,
+          "wrist": 3.039007502495654
+        },
+        "trained_anchor_neural": {
+          "grip": 2.6950288908161038,
+          "muscle": 0.5955730690036883,
+          "muscle_source_units": 0.017270505239564273,
+          "wrist": 10.251412966525097
+        },
+        "trained_anchor_body": {
+          "grip": 0.2409361488625202,
+          "muscle": 0.2810101347726228,
+          "muscle_source_units": 0.008122751555739943,
+          "wrist": 2.6871731305242363
+        },
+        "trained_anchor_combined": {
+          "grip": 0.25954736547406043,
+          "muscle": 0.2978263028922907,
+          "muscle_source_units": 0.008633889561173037,
+          "wrist": 2.8347395334192917
+        },
+        "isolated_neural": {
+          "grip": 2.8319456861453087,
+          "muscle": 0.599930990103923,
+          "muscle_source_units": 0.017514708716562275,
+          "wrist": 10.406839528872412
+        },
+        "isolated_body": {
+          "grip": 0.28283569313863577,
+          "muscle": 0.2825504017682831,
+          "muscle_source_units": 0.008157442941198757,
+          "wrist": 2.937432141531217
+        },
+        "isolated_combined": {
+          "grip": 0.3495663785062766,
+          "muscle": 0.3121741890147097,
+          "muscle_source_units": 0.009148202517887345,
+          "wrist": 3.1267702167113427
+        },
+        "replay_shared_neural": {
+          "grip": 2.5974568145549823,
+          "muscle": 0.5818505802328736,
+          "muscle_source_units": 0.016767069070684672,
+          "wrist": 10.35388005326149
+        },
+        "replay_shared_body": {
+          "grip": 0.21611169531136543,
+          "muscle": 0.27796966689545705,
+          "muscle_source_units": 0.008095443081122351,
+          "wrist": 2.9093962499150314
+        },
+        "replay_shared_combined": {
+          "grip": 0.26442449751567637,
+          "muscle": 0.29158805572126284,
+          "muscle_source_units": 0.00853929958016149,
+          "wrist": 3.2794973231634628
+        },
+        "learned_replay_shared_neural": {
+          "grip": 2.5974568145549823,
+          "muscle": 0.5818505802328736,
+          "muscle_source_units": 0.016767069070684672,
+          "wrist": 10.35388005326149
+        },
+        "learned_replay_shared_body": {
+          "grip": 0.23820619818642222,
+          "muscle": 0.28038932849185355,
+          "muscle_source_units": 0.008150764879459017,
+          "wrist": 2.9093962499150314
+        },
+        "learned_replay_shared_combined": {
+          "grip": 0.32259233937725557,
+          "muscle": 0.30722177989383137,
+          "muscle_source_units": 0.008997434773205496,
+          "wrist": 3.2794973231634628
+        },
+        "isolated_replay_shared_neural": {
+          "grip": 2.5974568145549823,
+          "muscle": 0.5818505802328736,
+          "muscle_source_units": 0.016767069070684672,
+          "wrist": 10.35388005326149
+        },
+        "isolated_replay_shared_body": {
+          "grip": 0.22805077150715303,
+          "muscle": 0.2766930222343698,
+          "muscle_source_units": 0.00804083156166011,
+          "wrist": 2.9093962499150314
+        },
+        "isolated_replay_shared_combined": {
+          "grip": 0.29456101177344163,
+          "muscle": 0.29761666386166125,
+          "muscle_source_units": 0.008711121629681,
+          "wrist": 3.2794973231634628
+        },
+        "replay_anchor_neural": {
+          "grip": 2.521538947612114,
+          "muscle": 0.6120789928814175,
+          "muscle_source_units": 0.017727964623932366,
+          "wrist": 11.650233429787514
+        },
+        "replay_anchor_body": {
+          "grip": 0.23593780200914602,
+          "muscle": 0.2737719532021205,
+          "muscle_source_units": 0.007933695621594414,
+          "wrist": 2.9561556008535397
+        },
+        "replay_anchor_combined": {
+          "grip": 0.2873734217760692,
+          "muscle": 0.2753541945450096,
+          "muscle_source_units": 0.00796937425270928,
+          "wrist": 3.039007502495654
+        },
+        "learned_replay_anchor_neural": {
+          "grip": 2.521538947612114,
+          "muscle": 0.6120789928814175,
+          "muscle_source_units": 0.017727964623932366,
+          "wrist": 11.650233429787514
+        },
+        "learned_replay_anchor_body": {
+          "grip": 0.2601420060156813,
+          "muscle": 0.2792575195429073,
+          "muscle_source_units": 0.008062744163777894,
+          "wrist": 2.9561556008535397
+        },
+        "learned_replay_anchor_combined": {
+          "grip": 0.3302182396379701,
+          "muscle": 0.2842026706280563,
+          "muscle_source_units": 0.008189337968508311,
+          "wrist": 3.039007502495654
+        },
+        "isolated_replay_anchor_neural": {
+          "grip": 2.521538947612114,
+          "muscle": 0.6120789928814175,
+          "muscle_source_units": 0.017727964623932366,
+          "wrist": 11.650233429787514
+        },
+        "isolated_replay_anchor_body": {
+          "grip": 0.24563378505491348,
+          "muscle": 0.27480258639315847,
+          "muscle_source_units": 0.007954195239104267,
+          "wrist": 2.9561556008535397
+        },
+        "isolated_replay_anchor_combined": {
+          "grip": 0.3058228658775943,
+          "muscle": 0.27734217913131776,
+          "muscle_source_units": 0.008014725662187782,
+          "wrist": 3.039007502495654
+        },
+        "replay_trained_neural": {
+          "grip": 2.6950288908161038,
+          "muscle": 0.5955730690036883,
+          "muscle_source_units": 0.017270505239564273,
+          "wrist": 10.251412966525097
+        },
+        "replay_trained_body": {
+          "grip": 0.21092386474970093,
+          "muscle": 0.27695388492442735,
+          "muscle_source_units": 0.008051472671106424,
+          "wrist": 2.6871731305242363
+        },
+        "replay_trained_combined": {
+          "grip": 0.22192897674692746,
+          "muscle": 0.2806182397362919,
+          "muscle_source_units": 0.008159332219630182,
+          "wrist": 2.8347395334192917
+        },
+        "learned_replay_trained_neural": {
+          "grip": 2.6950288908161038,
+          "muscle": 0.5955730690036883,
+          "muscle_source_units": 0.017270505239564273,
+          "wrist": 10.251412966525097
+        },
+        "learned_replay_trained_body": {
+          "grip": 0.23315726991403304,
+          "muscle": 0.2777479437966835,
+          "muscle_source_units": 0.008042697577077465,
+          "wrist": 2.6871731305242363
+        },
+        "learned_replay_trained_combined": {
+          "grip": 0.2514483152386445,
+          "muscle": 0.2904859623313418,
+          "muscle_source_units": 0.008428776581240274,
+          "wrist": 2.8347395334192917
+        },
+        "isolated_replay_trained_neural": {
+          "grip": 2.6950288908161038,
+          "muscle": 0.5955730690036883,
+          "muscle_source_units": 0.017270505239564273,
+          "wrist": 10.251412966525097
+        },
+        "isolated_replay_trained_body": {
+          "grip": 0.23185915643201524,
+          "muscle": 0.27680623815469224,
+          "muscle_source_units": 0.008018669768696009,
+          "wrist": 2.6871731305242363
+        },
+        "isolated_replay_trained_combined": {
+          "grip": 0.25080067240626386,
+          "muscle": 0.28828142288054176,
+          "muscle_source_units": 0.008366059383712937,
+          "wrist": 2.8347395334192917
+        },
+        "cheap_context_neural": {
+          "grip": 2.521538947612114,
+          "muscle": 0.6120789928814175,
+          "muscle_source_units": 0.017727964623932366,
+          "wrist": 11.650233429787514
+        },
+        "cheap_context_body": {
+          "grip": 0.26201652488200433,
+          "muscle": 0.28263514014883734,
+          "muscle_source_units": 0.008147799101935181,
+          "wrist": 2.9561556008535397
+        },
+        "cheap_context_combined": {
+          "grip": 0.32979415975054316,
+          "muscle": 0.2887782265640744,
+          "muscle_source_units": 0.008307706371374667,
+          "wrist": 3.039007502495654
+        },
+        "frozen_native_neural": {
+          "grip": 2.4090132209346207,
+          "muscle": 0.5807934387600762,
+          "muscle_source_units": 0.016786656904275377,
+          "wrist": 9.585500790343195
+        },
+        "frozen_native_body": {
+          "grip": 0.24933631530703235,
+          "muscle": 0.2819301128086495,
+          "muscle_source_units": 0.008124918468726526,
+          "wrist": 2.972591281364588
+        },
+        "frozen_native_combined": {
+          "grip": 0.2881633343394854,
+          "muscle": 0.2886477164143084,
+          "muscle_source_units": 0.008388395358783529,
+          "wrist": 2.9389331446381566
+        },
+        "native_neural": {
+          "grip": 2.4062378697874123,
+          "muscle": 0.5928872913642061,
+          "muscle_source_units": 0.01706536761909162,
+          "wrist": 9.493262935810963
+        },
+        "native_body": {
+          "grip": 0.24305564679381217,
+          "muscle": 0.2829419765461921,
+          "muscle_source_units": 0.008162590185518294,
+          "wrist": 2.9706990608422092
+        },
+        "native_combined": {
+          "grip": 0.2668744829433833,
+          "muscle": 0.2856767696256198,
+          "muscle_source_units": 0.008261048514949182,
+          "wrist": 2.96037148526066
+        },
+        "positive_native_neural": {
+          "grip": 2.4062378697874123,
+          "muscle": 0.5928872913642061,
+          "muscle_source_units": 0.01706536761909162,
+          "wrist": 9.493262935810963
+        },
+        "positive_native_body": {
+          "grip": 0.24305564679381217,
+          "muscle": 0.2829419765461921,
+          "muscle_source_units": 0.008162590185518294,
+          "wrist": 2.9706990608422092
+        },
+        "positive_native_combined": {
+          "grip": 0.2668744829433833,
+          "muscle": 0.2856767696256198,
+          "muscle_source_units": 0.008261048514949182,
+          "wrist": 2.96037148526066
+        },
+        "legacy_grasp_neural": {
+          "grip": 2.540443919531897,
+          "muscle": 0.5979837207503026,
+          "muscle_source_units": 0.017280763780037362,
+          "wrist": 11.83335552263592
+        },
+        "legacy_grasp_body": {
+          "grip": 0.24108550249183905,
+          "muscle": 0.28011685958067173,
+          "muscle_source_units": 0.008118159188313,
+          "wrist": 2.9189796654427433
+        },
+        "legacy_grasp_combined": {
+          "grip": 0.24108550249183905,
+          "muscle": 0.28011685958067173,
+          "muscle_source_units": 0.008118159188313,
+          "wrist": 2.9189796654427433
+        },
+        "legacy_compact_neural": {
+          "grip": 2.6571641343100794,
+          "muscle": 0.5989772425079555,
+          "muscle_source_units": 0.01732985059686819,
+          "wrist": 10.327407288647976
+        },
+        "legacy_compact_body": {
+          "grip": 0.25386020897392986,
+          "muscle": 0.28011685958067173,
+          "muscle_source_units": 0.008118159188313,
+          "wrist": 2.9189796654427433
+        },
+        "legacy_compact_combined": {
+          "grip": 0.3479794726078156,
+          "muscle": 0.31048949230031475,
+          "muscle_source_units": 0.009107401580992507,
+          "wrist": 3.167887223721179
+        },
+        "legacy_recurrent_neural": {
+          "grip": 2.610603464180375,
+          "muscle": 0.5992022726757452,
+          "muscle_source_units": 0.017312575760143594,
+          "wrist": 10.339866612485372
+        },
+        "legacy_recurrent_combined": {
+          "grip": 0.355872245062092,
+          "muscle": 0.3126683101469994,
+          "muscle_source_units": 0.009125793257982314,
+          "wrist": 3.1612886461574004
+        },
+        "selected_neural": {
+          "grip": 2.4062378697874123,
+          "muscle": 0.6120789928814175,
+          "muscle_source_units": 0.017727964623932366,
+          "wrist": 9.493262935810963
+        },
+        "selected_body": {
+          "grip": 0.21092386474970093,
+          "muscle": 0.2737719532021205,
+          "muscle_source_units": 0.007933695621594414,
+          "wrist": 2.6871731305242363
+        },
+        "selected_combined": {
+          "grip": 0.21092386474970093,
+          "muscle": 0.2737719532021205,
+          "muscle_source_units": 0.007933695621594414,
+          "wrist": 2.6871731305242363
+        }
+      }
+    },
+    {
+      "source": "B1",
+      "recordings": [
+        "20210630",
+        "20210701",
+        "20210705"
+      ],
+      "issued": 522,
+      "scored": 396,
+      "averages": {
+        "mean": {
+          "events": 3.5280849505334753,
+          "song": 1.3691744833031592,
+          "song_source_units": 2.456508964838305
+        },
+        "clock": {
+          "events": 2.8088814238275313,
+          "song": 1.2969947082472737,
+          "song_source_units": 2.266634810558323
+        },
+        "hold": {
+          "song": 1.259685082336592,
+          "song_source_units": 2.4962359238181056
+        },
+        "last_events": {
+          "events": 4.062329168525168
+        },
+        "velocity": {},
+        "linear_neural": {
+          "events": 3.139306009604539,
+          "song": 1.3078244001268526,
+          "song_source_units": 2.308489470293634
+        },
+        "linear_body": {
+          "events": 4.7952897459110195,
+          "song": 1.0241046951825152,
+          "song_source_units": 1.8945188431720699
+        },
+        "linear_combined": {
+          "events": 3.1679426767070784,
+          "song": 1.2939641365074486,
+          "song_source_units": 2.3347473040520925
+        },
+        "shared_neural": {
+          "events": 3.168648691001083,
+          "song": 1.300191141612176,
+          "song_source_units": 2.287709925165757
+        },
+        "shared_body": {
+          "events": 4.863775234603589,
+          "song": 0.9815091113690354,
+          "song_source_units": 1.8097986824420744
+        },
+        "shared_combined": {
+          "events": 3.1421025576498316,
+          "song": 1.2799345758843022,
+          "song_source_units": 2.3183659250958644
+        },
+        "anchor_neural": {
+          "events": 3.123243748076499,
+          "song": 1.3070205048296877,
+          "song_source_units": 2.3075563136633197
+        },
+        "anchor_body": {
+          "events": 3.4688034209736336,
+          "song": 0.9713401211235091,
+          "song_source_units": 1.8165614260979208
+        },
+        "anchor_combined": {
+          "events": 3.0918836075579197,
+          "song": 0.9826382417206442,
+          "song_source_units": 1.8195781429371216
+        },
+        "trained_anchor_neural": {
+          "events": 3.2334555856615634,
+          "song": 1.310248008046928,
+          "song_source_units": 2.322451261954113
+        },
+        "trained_anchor_body": {
+          "events": 4.0469910772193245,
+          "song": 1.0158652438314324,
+          "song_source_units": 1.8714927538839525
+        },
+        "trained_anchor_combined": {
+          "events": 3.15693418277028,
+          "song": 1.1667880240929296,
+          "song_source_units": 2.100980015436059
+        },
+        "isolated_neural": {
+          "events": 3.1672117565816102,
+          "song": 1.3379892519869,
+          "song_source_units": 2.370585565691263
+        },
+        "isolated_body": {
+          "events": 4.520183267826444,
+          "song": 0.9977936295886461,
+          "song_source_units": 1.8385525540055934
+        },
+        "isolated_combined": {
+          "events": 3.1713377519925303,
+          "song": 1.2572524345590808,
+          "song_source_units": 2.2779785383081923
+        },
+        "replay_shared_neural": {
+          "events": 3.0396259433550585,
+          "song": 1.300191141612176,
+          "song_source_units": 2.287709925165757
+        },
+        "replay_shared_body": {
+          "events": 4.86377523273299,
+          "song": 0.893211758663095,
+          "song_source_units": 1.700684014191354
+        },
+        "replay_shared_combined": {
+          "events": 3.016606905110176,
+          "song": 1.0127274092221634,
+          "song_source_units": 1.8802311824129194
+        },
+        "learned_replay_shared_neural": {
+          "events": 3.117608394716774,
+          "song": 1.300191141612176,
+          "song_source_units": 2.287709925165757
+        },
+        "learned_replay_shared_body": {
+          "events": 4.86377523273299,
+          "song": 0.9526643131283329,
+          "song_source_units": 1.7669337972592916
+        },
+        "learned_replay_shared_combined": {
+          "events": 3.088895575337079,
+          "song": 1.210443377140017,
+          "song_source_units": 2.1982307721321894
+        },
+        "isolated_replay_shared_neural": {
+          "events": 3.1710497594647564,
+          "song": 1.300191141612176,
+          "song_source_units": 2.287709925165757
+        },
+        "isolated_replay_shared_body": {
+          "events": 4.86377523273299,
+          "song": 0.98485032399637,
+          "song_source_units": 1.8108430495320034
+        },
+        "isolated_replay_shared_combined": {
+          "events": 3.146181165326469,
+          "song": 1.303209084312961,
+          "song_source_units": 2.357049247032036
+        },
+        "replay_anchor_neural": {
+          "events": 2.998427440841026,
+          "song": 1.3070205048296877,
+          "song_source_units": 2.3075563136633197
+        },
+        "replay_anchor_body": {
+          "events": 3.4688034209736336,
+          "song": 0.8618208883732462,
+          "song_source_units": 1.6461627679466087
+        },
+        "replay_anchor_combined": {
+          "events": 2.971047992499973,
+          "song": 0.861152150958544,
+          "song_source_units": 1.6322198806575978
+        },
+        "learned_replay_anchor_neural": {
+          "events": 3.1037709057644585,
+          "song": 1.3070205048296877,
+          "song_source_units": 2.3075563136633197
+        },
+        "learned_replay_anchor_body": {
+          "events": 3.4688034209736336,
+          "song": 0.9491605552760699,
+          "song_source_units": 1.779037378345956
+        },
+        "learned_replay_anchor_combined": {
+          "events": 3.073201609790915,
+          "song": 0.956556907171953,
+          "song_source_units": 1.774257590239922
+        },
+        "isolated_replay_anchor_neural": {
+          "events": 3.0647893477513235,
+          "song": 1.3070205048296877,
+          "song_source_units": 2.3075563136633197
+        },
+        "isolated_replay_anchor_body": {
+          "events": 3.4688034209736336,
+          "song": 0.9303258665841536,
+          "song_source_units": 1.7470977092256463
+        },
+        "isolated_replay_anchor_combined": {
+          "events": 3.035156065037095,
+          "song": 0.9388687040040112,
+          "song_source_units": 1.7462705536472314
+        },
+        "replay_trained_neural": {
+          "events": 3.086048801852314,
+          "song": 1.310248008046928,
+          "song_source_units": 2.322451261954113
+        },
+        "replay_trained_body": {
+          "events": 4.046991076427012,
+          "song": 0.8760677675912883,
+          "song_source_units": 1.6636967211019436
+        },
+        "replay_trained_combined": {
+          "events": 3.0304607684344127,
+          "song": 0.955137675438634,
+          "song_source_units": 1.7711331729868567
+        },
+        "learned_replay_trained_neural": {
+          "events": 3.151030006366056,
+          "song": 1.310248008046928,
+          "song_source_units": 2.322451261954113
+        },
+        "learned_replay_trained_body": {
+          "events": 4.046991076427012,
+          "song": 0.9579824344044469,
+          "song_source_units": 1.780747967528428
+        },
+        "learned_replay_trained_combined": {
+          "events": 3.0779648818512437,
+          "song": 1.0748284423346128,
+          "song_source_units": 1.9461659621205218
+        },
+        "isolated_replay_trained_neural": {
+          "events": 3.182315813753487,
+          "song": 1.310248008046928,
+          "song_source_units": 2.322451261954113
+        },
+        "isolated_replay_trained_body": {
+          "events": 4.046991076427012,
+          "song": 0.9812067176288183,
+          "song_source_units": 1.8173055610922209
+        },
+        "isolated_replay_trained_combined": {
+          "events": 3.1092639941787947,
+          "song": 1.1129731326312904,
+          "song_source_units": 2.0109068416010576
+        },
+        "cheap_context_neural": {
+          "events": 3.123243748076499,
+          "song": 1.3070205048296877,
+          "song_source_units": 2.3075563136633197
+        },
+        "cheap_context_body": {
+          "events": 3.4688034209736336,
+          "song": 0.9713401211235091,
+          "song_source_units": 1.8165614260979208
+        },
+        "cheap_context_combined": {
+          "events": 3.0918836075579197,
+          "song": 0.9826382417206442,
+          "song_source_units": 1.8195781429371216
+        },
+        "frozen_native_neural": {
+          "events": 3.120383843096283,
+          "song": 1.296674086416375,
+          "song_source_units": 2.281776685999883
+        },
+        "frozen_native_body": {
+          "events": 3.4267441390078104,
+          "song": 0.9741814533894045,
+          "song_source_units": 1.8128715660608943
+        },
+        "frozen_native_combined": {
+          "events": 3.072530569451963,
+          "song": 1.005227102715611,
+          "song_source_units": 1.8551697400355798
+        },
+        "native_neural": {
+          "events": 3.116850946538287,
+          "song": 1.296588439886575,
+          "song_source_units": 2.2851404671227447
+        },
+        "native_body": {
+          "events": 3.4344422288007874,
+          "song": 0.9732936747623722,
+          "song_source_units": 1.8116257857488087
+        },
+        "native_combined": {
+          "events": 3.0693296819341445,
+          "song": 0.9943885834128571,
+          "song_source_units": 1.8332789518323729
+        },
+        "positive_native_neural": {
+          "events": 3.116850946538287,
+          "song": 1.296588439886575,
+          "song_source_units": 2.2851404671227447
+        },
+        "positive_native_body": {
+          "events": 3.4344422288007874,
+          "song": 0.9732936747623722,
+          "song_source_units": 1.8116257857488087
+        },
+        "positive_native_combined": {
+          "events": 3.0693296819341445,
+          "song": 0.9943885834128571,
+          "song_source_units": 1.8332789518323729
+        },
+        "single_bird_scratch_neural": {
+          "events": 3.1717167266931448,
+          "song": 1.3087523388183104,
+          "song_source_units": 2.3263295417771697
+        },
+        "single_bird_scratch_body": {
+          "events": 4.72750912607665,
+          "song": 0.9549434568124698,
+          "song_source_units": 1.7690905564044304
+        },
+        "single_bird_scratch_combined": {
+          "events": 3.1523495002015647,
+          "song": 1.1930321541475966,
+          "song_source_units": 2.138168581943221
+        },
+        "single_bird_transfer_neural": {
+          "events": 3.169803572811595,
+          "song": 1.3020882635365423,
+          "song_source_units": 2.3076784045714227
+        },
+        "single_bird_transfer_body": {
+          "events": 4.71006262034728,
+          "song": 0.985616548567343,
+          "song_source_units": 1.8240744361287895
+        },
+        "single_bird_transfer_combined": {
+          "events": 3.202422736391894,
+          "song": 1.2571452460479948,
+          "song_source_units": 2.2761455970515008
+        },
+        "single_bird_selected_neural": {
+          "events": 3.169803572811595,
+          "song": 1.3020882635365423,
+          "song_source_units": 2.3076784045714227
+        },
+        "single_bird_selected_body": {
+          "events": 3.5280849505334753,
+          "song": 0.9549434568124698,
+          "song_source_units": 1.7690905564044304
+        },
+        "single_bird_selected_combined": {
+          "events": 3.169803572811595,
+          "song": 0.9549434568124698,
+          "song_source_units": 1.7690905564044304
+        },
+        "selected_neural": {
+          "events": 2.998427440841026,
+          "song": 1.300191141612176,
+          "song_source_units": 2.287709925165757
+        },
+        "selected_body": {
+          "events": 3.4267441390078104,
+          "song": 0.8760677675912883,
+          "song_source_units": 1.6636967211019436
+        },
+        "selected_combined": {
+          "events": 3.072530569451963,
+          "song": 0.8760677675912883,
+          "song_source_units": 1.6636967211019436
+        }
+      }
+    },
+    {
+      "source": "HVC",
+      "recordings": [
+        "z028-s0-r2",
+        "z028-s0-r6",
+        "z028-s0-r8",
+        "z028-s0-r9",
+        "z028-s0-r10",
+        "z028-s0-r11",
+        "z028-s0-r12",
+        "z028-s0-r14",
+        "z028-s0-r15",
+        "z028-s0-r18",
+        "z028-s0-r19"
+      ],
+      "issued": 8433,
+      "scored": 7941,
+      "averages": {
+        "mean": {
+          "active_fraction_percentage_points": 13.936250359019143,
+          "mean_events_per_cluster": 1.0176772643942027,
+          "population": 0.9347531058146733,
+          "song": 0.8633464599001105,
+          "song_source_units": 2.6349738784490238
+        },
+        "clock": {
+          "active_fraction_percentage_points": 14.071031831162424,
+          "mean_events_per_cluster": 1.0306292938613242,
+          "population": 0.9479998256627716,
+          "song": 0.8926146735732565,
+          "song_source_units": 2.7357686318089995
+        },
+        "hold": {
+          "song": 0.7740667210020625,
+          "song_source_units": 2.409039533916685
+        },
+        "last_events": {
+          "active_fraction_percentage_points": 6.020117858726089,
+          "mean_events_per_cluster": 0.13899772776145713,
+          "population": 0.19425982276505263
+        },
+        "velocity": {},
+        "linear_neural": {
+          "active_fraction_percentage_points": 7.554256549598131,
+          "mean_events_per_cluster": 0.5285228779466719,
+          "population": 0.5648089280087245,
+          "song": 0.8305337770143232,
+          "song_source_units": 2.5766337946957667
+        },
+        "linear_body": {
+          "active_fraction_percentage_points": 8.456611972937067,
+          "mean_events_per_cluster": 0.438435165319838,
+          "population": 0.5412214422894943,
+          "song": 0.7866524122671387,
+          "song_source_units": 2.4372756359400864
+        },
+        "linear_combined": {
+          "active_fraction_percentage_points": 6.04485147743265,
+          "mean_events_per_cluster": 0.3110167174043737,
+          "population": 0.3600130661934621,
+          "song": 0.8326372384282393,
+          "song_source_units": 2.5962744636710315
+        },
+        "shared_neural": {
+          "active_fraction_percentage_points": 8.933291073056596,
+          "mean_events_per_cluster": 0.5714001028205593,
+          "population": 0.5958724740783092,
+          "song": 0.8266417581675938,
+          "song_source_units": 2.5566038964406506
+        },
+        "shared_body": {
+          "active_fraction_percentage_points": 8.679034037081014,
+          "mean_events_per_cluster": 0.38853598481113144,
+          "population": 0.5091973529108886,
+          "song": 0.7730489567179437,
+          "song_source_units": 2.396197555106281
+        },
+        "shared_combined": {
+          "active_fraction_percentage_points": 6.099513642308005,
+          "mean_events_per_cluster": 0.3592534332556008,
+          "population": 0.3940705814319367,
+          "song": 0.8233991646552791,
+          "song_source_units": 2.5643225953110194
+        },
+        "anchor_neural": {
+          "active_fraction_percentage_points": 5.977626448470416,
+          "mean_events_per_cluster": 0.14982018592092564,
+          "population": 0.20618458806753173,
+          "song": 0.8499024619320081,
+          "song_source_units": 2.594385291971198
+        },
+        "anchor_body": {
+          "active_fraction_percentage_points": 13.06628622754111,
+          "mean_events_per_cluster": 0.9819698773632601,
+          "population": 0.906804761933924,
+          "song": 0.7488539248833164,
+          "song_source_units": 2.330412714149994
+        },
+        "anchor_combined": {
+          "active_fraction_percentage_points": 5.779984734098293,
+          "mean_events_per_cluster": 0.1569488293968833,
+          "population": 0.21253094220204602,
+          "song": 0.7278310668510322,
+          "song_source_units": 2.264217375464262
+        },
+        "trained_anchor_neural": {
+          "active_fraction_percentage_points": 7.843822610628236,
+          "mean_events_per_cluster": 0.5775607768900225,
+          "population": 0.5974217172554452,
+          "song": 0.8717382567222285,
+          "song_source_units": 2.7176217184554785
+        },
+        "trained_anchor_body": {
+          "active_fraction_percentage_points": 8.728620350678595,
+          "mean_events_per_cluster": 0.42508344594965536,
+          "population": 0.5318283820999254,
+          "song": 0.7571230898695618,
+          "song_source_units": 2.3508991606907155
+        },
+        "trained_anchor_combined": {
+          "active_fraction_percentage_points": 6.01449669388876,
+          "mean_events_per_cluster": 0.416488008306294,
+          "population": 0.456096128382271,
+          "song": 0.8446280951229262,
+          "song_source_units": 2.637572670077276
+        },
+        "isolated_neural": {
+          "active_fraction_percentage_points": 7.554256549598131,
+          "mean_events_per_cluster": 0.5285228779466719,
+          "population": 0.5648089280087245,
+          "song": 0.8305337770143232,
+          "song_source_units": 2.5766337946957667
+        },
+        "isolated_body": {
+          "active_fraction_percentage_points": 8.456611972937067,
+          "mean_events_per_cluster": 0.438435165319838,
+          "population": 0.5412214422894943,
+          "song": 0.7866524122671387,
+          "song_source_units": 2.4372756359400864
+        },
+        "isolated_combined": {
+          "active_fraction_percentage_points": 6.04485147743265,
+          "mean_events_per_cluster": 0.3110167174043737,
+          "population": 0.3600130661934621,
+          "song": 0.8326372384282393,
+          "song_source_units": 2.5962744636710315
+        },
+        "replay_shared_neural": {
+          "active_fraction_percentage_points": 6.716149525433044,
+          "mean_events_per_cluster": 0.3087484814750201,
+          "population": 0.34318161155111626,
+          "song": 0.8266417581675938,
+          "song_source_units": 2.5566038964406506
+        },
+        "replay_shared_body": {
+          "active_fraction_percentage_points": 8.679034032788893,
+          "mean_events_per_cluster": 0.38853598481113144,
+          "population": 0.5091973523148047,
+          "song": 0.7424688346712016,
+          "song_source_units": 2.3081634952013594
+        },
+        "replay_shared_combined": {
+          "active_fraction_percentage_points": 5.809855608663556,
+          "mean_events_per_cluster": 0.23888411106458401,
+          "population": 0.2680433760667944,
+          "song": 0.7549451934393588,
+          "song_source_units": 2.3513662852392
+        },
+        "learned_replay_shared_neural": {
+          "active_fraction_percentage_points": 8.409862617266981,
+          "mean_events_per_cluster": 0.5174138207540147,
+          "population": 0.5430032157577612,
+          "song": 0.8266417581675938,
+          "song_source_units": 2.5566038964406506
+        },
+        "learned_replay_shared_body": {
+          "active_fraction_percentage_points": 8.679034032788893,
+          "mean_events_per_cluster": 0.38853598481113144,
+          "population": 0.5091973523148047,
+          "song": 0.7672947119628638,
+          "song_source_units": 2.378886550508422
+        },
+        "learned_replay_shared_combined": {
+          "active_fraction_percentage_points": 6.023726064837903,
+          "mean_events_per_cluster": 0.33268189893243094,
+          "population": 0.3664946863972855,
+          "song": 0.8145197591580229,
+          "song_source_units": 2.536507866112078
+        },
+        "isolated_replay_shared_neural": {
+          "active_fraction_percentage_points": 8.082743826180034,
+          "mean_events_per_cluster": 0.4983121990509845,
+          "population": 0.5299053551879226,
+          "song": 0.8266417581675938,
+          "song_source_units": 2.5566038964406506
+        },
+        "isolated_replay_shared_body": {
+          "active_fraction_percentage_points": 8.679034032788893,
+          "mean_events_per_cluster": 0.38853598481113144,
+          "population": 0.5091973523148047,
+          "song": 0.763055739947101,
+          "song_source_units": 2.366110240239269
+        },
+        "isolated_replay_shared_combined": {
+          "active_fraction_percentage_points": 5.970787056641968,
+          "mean_events_per_cluster": 0.31765872161137226,
+          "population": 0.35570772892773994,
+          "song": 0.8084721467685824,
+          "song_source_units": 2.517401861485652
+        },
+        "replay_anchor_neural": {
+          "active_fraction_percentage_points": 5.968004956819854,
+          "mean_events_per_cluster": 0.14203952519229535,
+          "population": 0.19856712364470494,
+          "song": 0.8499024619320081,
+          "song_source_units": 2.594385291971198
+        },
+        "replay_anchor_body": {
+          "active_fraction_percentage_points": 13.06628622754111,
+          "mean_events_per_cluster": 0.9819698773632601,
+          "population": 0.906804761933924,
+          "song": 0.7612127073327173,
+          "song_source_units": 2.3691280461537145
+        },
+        "replay_anchor_combined": {
+          "active_fraction_percentage_points": 5.7834676849597,
+          "mean_events_per_cluster": 0.1413850105089967,
+          "population": 0.19748509110273324,
+          "song": 0.735936127929645,
+          "song_source_units": 2.2900317566896855
+        },
+        "learned_replay_anchor_neural": {
+          "active_fraction_percentage_points": 5.804196033379532,
+          "mean_events_per_cluster": 0.14300520981321355,
+          "population": 0.1975047365149594,
+          "song": 0.8499024619320081,
+          "song_source_units": 2.594385291971198
+        },
+        "learned_replay_anchor_body": {
+          "active_fraction_percentage_points": 13.06628622754111,
+          "mean_events_per_cluster": 0.9819698773632601,
+          "population": 0.906804761933924,
+          "song": 0.7308106687206858,
+          "song_source_units": 2.2735263787134254
+        },
+        "learned_replay_anchor_combined": {
+          "active_fraction_percentage_points": 5.6521688508203765,
+          "mean_events_per_cluster": 0.14779084074220492,
+          "population": 0.20235230937899884,
+          "song": 0.7130167912374819,
+          "song_source_units": 2.2176264833508053
+        },
+        "isolated_replay_anchor_neural": {
+          "active_fraction_percentage_points": 5.9649503978254605,
+          "mean_events_per_cluster": 0.18097444137380136,
+          "population": 0.22800010696331288,
+          "song": 0.8499024619320081,
+          "song_source_units": 2.594385291971198
+        },
+        "isolated_replay_anchor_body": {
+          "active_fraction_percentage_points": 13.06628622754111,
+          "mean_events_per_cluster": 0.9819698773632601,
+          "population": 0.906804761933924,
+          "song": 0.70338815613091,
+          "song_source_units": 2.1844643779788635
+        },
+        "isolated_replay_anchor_combined": {
+          "active_fraction_percentage_points": 5.79922162190638,
+          "mean_events_per_cluster": 0.22219575825834603,
+          "population": 0.2671534417282385,
+          "song": 0.7075458135877633,
+          "song_source_units": 2.19664570511914
+        },
+        "replay_trained_neural": {
+          "active_fraction_percentage_points": 6.382964213106055,
+          "mean_events_per_cluster": 0.3112524632298777,
+          "population": 0.3443603911834774,
+          "song": 0.8717382567222285,
+          "song_source_units": 2.7176217184554785
+        },
+        "replay_trained_body": {
+          "active_fraction_percentage_points": 8.72862034689562,
+          "mean_events_per_cluster": 0.42508344594965536,
+          "population": 0.5318283815668223,
+          "song": 0.7445201762566543,
+          "song_source_units": 2.3177653870557013
+        },
+        "replay_trained_combined": {
+          "active_fraction_percentage_points": 5.7767436107033925,
+          "mean_events_per_cluster": 0.2436706641068624,
+          "population": 0.2854314908451809,
+          "song": 0.7543748676367851,
+          "song_source_units": 2.3507317316960106
+        },
+        "learned_replay_trained_neural": {
+          "active_fraction_percentage_points": 7.301049606742665,
+          "mean_events_per_cluster": 0.488930591994853,
+          "population": 0.5117254936983435,
+          "song": 0.8717382567222285,
+          "song_source_units": 2.7176217184554785
+        },
+        "learned_replay_trained_body": {
+          "active_fraction_percentage_points": 8.72862034689562,
+          "mean_events_per_cluster": 0.42508344594965536,
+          "population": 0.5318283815668223,
+          "song": 0.7499805862604912,
+          "song_source_units": 2.328789252661402
+        },
+        "learned_replay_trained_combined": {
+          "active_fraction_percentage_points": 5.8990361456719,
+          "mean_events_per_cluster": 0.3568565485772101,
+          "population": 0.39697401064510385,
+          "song": 0.819463296227141,
+          "song_source_units": 2.556388829279222
+        },
+        "isolated_replay_trained_neural": {
+          "active_fraction_percentage_points": 6.8346709669360735,
+          "mean_events_per_cluster": 0.40183635853284033,
+          "population": 0.4292208625361827,
+          "song": 0.8717382567222285,
+          "song_source_units": 2.7176217184554785
+        },
+        "isolated_replay_trained_body": {
+          "active_fraction_percentage_points": 8.72862034689562,
+          "mean_events_per_cluster": 0.42508344594965536,
+          "population": 0.5318283815668223,
+          "song": 0.742324727026796,
+          "song_source_units": 2.3050803858658884
+        },
+        "isolated_replay_trained_combined": {
+          "active_fraction_percentage_points": 5.8069467396632914,
+          "mean_events_per_cluster": 0.29948514442373014,
+          "population": 0.3408922526209536,
+          "song": 0.7932543052115603,
+          "song_source_units": 2.472042950516213
+        },
+        "cheap_context_neural": {
+          "active_fraction_percentage_points": 5.977626448470416,
+          "mean_events_per_cluster": 0.14982018592092564,
+          "population": 0.20618458806753173,
+          "song": 0.8499024619320081,
+          "song_source_units": 2.594385291971198
+        },
+        "cheap_context_body": {
+          "active_fraction_percentage_points": 13.06628622754111,
+          "mean_events_per_cluster": 0.9819698773632601,
+          "population": 0.906804761933924,
+          "song": 0.7488539248833164,
+          "song_source_units": 2.330412714149994
+        },
+        "cheap_context_combined": {
+          "active_fraction_percentage_points": 5.779984734098293,
+          "mean_events_per_cluster": 0.1569488293968833,
+          "population": 0.21253094220204602,
+          "song": 0.7278310668510322,
+          "song_source_units": 2.264217375464262
+        },
+        "frozen_native_neural": {
+          "active_fraction_percentage_points": 6.443592190781259,
+          "mean_events_per_cluster": 0.20511507201261733,
+          "population": 0.2331972890861688,
+          "song": 0.8342062828960741,
+          "song_source_units": 2.571397813752002
+        },
+        "frozen_native_body": {
+          "active_fraction_percentage_points": 15.344509055032944,
+          "mean_events_per_cluster": 0.9740133929722312,
+          "population": 0.8944388455215996,
+          "song": 0.7241612107796943,
+          "song_source_units": 2.2512461854268944
+        },
+        "frozen_native_combined": {
+          "active_fraction_percentage_points": 6.166435147928638,
+          "mean_events_per_cluster": 0.21930188091056274,
+          "population": 0.25035642372379435,
+          "song": 0.7277316975329193,
+          "song_source_units": 2.2624259501831463
+        },
+        "native_neural": {
+          "active_fraction_percentage_points": 6.094330128863811,
+          "mean_events_per_cluster": 0.17957063975445725,
+          "population": 0.21534618591984325,
+          "song": 0.8299692379695867,
+          "song_source_units": 2.5806545409694888
+        },
+        "native_body": {
+          "active_fraction_percentage_points": 9.514482470258688,
+          "mean_events_per_cluster": 0.6945381249919618,
+          "population": 0.6958424065221686,
+          "song": 0.7193881793280141,
+          "song_source_units": 2.2365804526881496
+        },
+        "native_combined": {
+          "active_fraction_percentage_points": 6.040994143634819,
+          "mean_events_per_cluster": 0.17840165104877437,
+          "population": 0.2279992241146718,
+          "song": 0.7159165248342,
+          "song_source_units": 2.2253008879378355
+        },
+        "positive_native_neural": {
+          "active_fraction_percentage_points": 6.094330128863811,
+          "mean_events_per_cluster": 0.17957063975445725,
+          "population": 0.21534618591984325,
+          "song": 0.8299692379695867,
+          "song_source_units": 2.5806545409694888
+        },
+        "positive_native_body": {
+          "active_fraction_percentage_points": 9.514482470258688,
+          "mean_events_per_cluster": 0.6945381249919618,
+          "population": 0.6958424065221686,
+          "song": 0.7193881793280141,
+          "song_source_units": 2.2365804526881496
+        },
+        "positive_native_combined": {
+          "active_fraction_percentage_points": 6.040994143634819,
+          "mean_events_per_cluster": 0.17840165104877437,
+          "population": 0.2279992241146718,
+          "song": 0.7159165248342,
+          "song_source_units": 2.2253008879378355
+        },
+        "b1_only_sound_scratch": {
+          "song": 1.1249323337121928,
+          "song_source_units": 3.534379418720101
+        },
+        "b1_only_sound_transfer": {
+          "song": 1.1155046699547684,
+          "song_source_units": 3.503057573595929
+        },
+        "selected_neural": {
+          "active_fraction_percentage_points": 6.716149525433044,
+          "mean_events_per_cluster": 0.3087484814750201,
+          "population": 0.34318161155111626,
+          "song": 0.8633464599001105,
+          "song_source_units": 2.6349738784490238
+        },
+        "selected_body": {
+          "active_fraction_percentage_points": 13.936250359019143,
+          "mean_events_per_cluster": 1.0176772643942027,
+          "population": 0.9347531058146733,
+          "song": 0.7445201762566543,
+          "song_source_units": 2.3177653870557013
+        },
+        "selected_combined": {
+          "active_fraction_percentage_points": 5.7767436107033925,
+          "mean_events_per_cluster": 0.2436706641068624,
+          "population": 0.2854314908451809,
+          "song": 0.7445201762566543,
+          "song_source_units": 2.3177653870557013
+        }
+      }
+    }
+  ],
+  "contributions": {
+    "M1-A": {
+      "muscle": {
+        "shared": 0.4702722687523673,
+        "same_update_shared": 0.47027226561797775,
+        "same_update_isolated": 0.4697225291356272,
+        "same_update_difference": 0.0005497364823505713,
+        "individually_selected": 0.46807418386639266,
+        "native": 0.3081686646936252,
+        "frozen": 0.3093403208383761,
+        "selected": 0.3043208153620012,
+        "mean": 0.6177077349590795,
+        "clock": 0.45764998034055326
+      },
+      "events": {
+        "shared": 1.2780019991512928,
+        "same_update_shared": 1.2780020073744223,
+        "same_update_isolated": 1.276636795961081,
+        "same_update_difference": 0.0013652114133413384,
+        "individually_selected": 1.2742532222156382,
+        "native": 0.8581003846512304,
+        "frozen": 0.8603466453484276,
+        "selected": 0.8524640401447449,
+        "mean": 1.4716671511488992,
+        "clock": 1.4060076197511755
+      }
+    },
+    "M1-B": {
+      "muscle": {
+        "shared": 0.2839213930696922,
+        "same_update_shared": 0.2839214052008411,
+        "same_update_isolated": 0.28167106897225136,
+        "same_update_difference": 0.002250336228589722,
+        "individually_selected": 0.28040820728492843,
+        "native": 0.21831099791011194,
+        "frozen": 0.2186901536376184,
+        "selected": 0.23025997325655814,
+        "mean": 0.6129766050070202,
+        "clock": 0.431922068456005
+      },
+      "events": {
+        "shared": 0.30589110849248546,
+        "same_update_shared": 0.30589110700767835,
+        "same_update_isolated": 0.30511159483958006,
+        "same_update_difference": 0.0007795121680982953,
+        "individually_selected": 0.30758729693976317,
+        "native": 0.29980656514935916,
+        "frozen": 0.301051601993538,
+        "selected": 0.2866384222156359,
+        "mean": 0.3844868460624598,
+        "clock": 0.341234581221501
+      }
+    },
+    "WAY": {
+      "muscle": {
+        "shared": 0.3131099298440574,
+        "same_update_shared": 0.3131099300481053,
+        "same_update_isolated": 0.31373144505805034,
+        "same_update_difference": -0.0006215150099450617,
+        "individually_selected": 0.3121741890147097,
+        "native": 0.2856767696256198,
+        "frozen": 0.2886477164143084,
+        "selected": 0.2737719532021205,
+        "mean": 0.6703072890923586,
+        "clock": 0.6669452977720879
+      },
+      "grip": {
+        "shared": 0.33776798297141825,
+        "same_update_shared": 0.33776797213737764,
+        "same_update_isolated": 0.3367786571570884,
+        "same_update_difference": 0.0009893149802892576,
+        "individually_selected": 0.3495663785062766,
+        "native": 0.2668744829433833,
+        "frozen": 0.2881633343394854,
+        "selected": 0.21092386474970093,
+        "mean": 2.540443919531897,
+        "clock": 1.7241641877596525
+      },
+      "wrist": {
+        "shared": 3.2794973231634628,
+        "same_update_shared": 3.27949736202437,
+        "same_update_isolated": 3.26406353677959,
+        "same_update_difference": 0.01543382524478032,
+        "individually_selected": 3.1267702167113427,
+        "native": 2.96037148526066,
+        "frozen": 2.9389331446381566,
+        "selected": 2.6871731305242363,
+        "mean": 11.83335552263592,
+        "clock": 6.457284843562476
+      }
+    },
+    "B1": {
+      "song": {
+        "shared": 1.2799345758843022,
+        "same_update_shared": 1.2799345636612813,
+        "same_update_isolated": 1.2438209479123268,
+        "same_update_difference": 0.03611361574895455,
+        "individually_selected": 1.2572524345590808,
+        "native": 0.9943885834128571,
+        "frozen": 1.005227102715611,
+        "selected": 0.8760677675912883,
+        "mean": 1.3691744833031592,
+        "clock": 1.2969947082472737
+      },
+      "events": {
+        "shared": 3.1421025576498316,
+        "same_update_shared": 3.142102546318982,
+        "same_update_isolated": 3.1636728314005107,
+        "same_update_difference": -0.021570285081528695,
+        "individually_selected": 3.1713377519925303,
+        "native": 3.0693296819341445,
+        "frozen": 3.072530569451963,
+        "selected": 3.072530569451963,
+        "mean": 3.5280849505334753,
+        "clock": 2.8088814238275313
+      }
+    },
+    "HVC": {
+      "song": {
+        "shared": 0.8233991646552791,
+        "same_update_shared": 0.8233991702127461,
+        "same_update_isolated": 0.8116969062868382,
+        "same_update_difference": 0.011702263925907896,
+        "individually_selected": 0.8326372384282393,
+        "native": 0.7159165248342,
+        "frozen": 0.7277316975329193,
+        "selected": 0.7445201762566543,
+        "mean": 0.8633464599001105,
+        "clock": 0.8926146735732565
+      },
+      "population": {
+        "shared": 0.3940705814319367,
+        "same_update_shared": 0.3940705742449623,
+        "same_update_isolated": 0.3399493638862035,
+        "same_update_difference": 0.054121210358758776,
+        "individually_selected": 0.3600130661934621,
+        "native": 0.2279992241146718,
+        "frozen": 0.25035642372379435,
+        "selected": 0.2854314908451809,
+        "mean": 0.9347531058146733,
+        "clock": 0.9479998256627716
+      }
+    }
+  },
+  "same_step_results": {
+    "M1-A": {
+      "shared_neural": {
+        "events": 1.2791607599158439,
+        "muscle": 0.678444457916646,
+        "muscle_source_units": 0.2693464781192236
+      },
+      "shared_body": {
+        "events": 1.3635190305410796,
+        "muscle": 0.3051136111784777,
+        "muscle_source_units": 0.09862029797899191
+      },
+      "shared_combined": {
+        "events": 1.2780020073744223,
+        "muscle": 0.47027226561797775,
+        "muscle_source_units": 0.16951648231746574
+      },
+      "isolated_neural": {
+        "events": 1.2770394993921836,
+        "muscle": 0.675369369022325,
+        "muscle_source_units": 0.26799191521484234
+      },
+      "isolated_body": {
+        "events": 1.3655506231953898,
+        "muscle": 0.30547098296574365,
+        "muscle_source_units": 0.09854186115468766
+      },
+      "isolated_combined": {
+        "events": 1.276636795961081,
+        "muscle": 0.4697225291356272,
+        "muscle_source_units": 0.1693060621040274
+      }
+    },
+    "M1-B": {
+      "shared_neural": {
+        "events": 0.3035805804820672,
+        "muscle": 0.44885634201417723,
+        "muscle_source_units": 0.1516936675169346
+      },
+      "shared_body": {
+        "events": 0.3005197951346279,
+        "muscle": 0.22179472032773861,
+        "muscle_source_units": 0.07184840283085768
+      },
+      "shared_combined": {
+        "events": 0.30589110700767835,
+        "muscle": 0.2839214052008411,
+        "muscle_source_units": 0.09268688235048521
+      },
+      "isolated_neural": {
+        "events": 0.30244682891901836,
+        "muscle": 0.4462592495916729,
+        "muscle_source_units": 0.15065680191427486
+      },
+      "isolated_body": {
+        "events": 0.3013497054924849,
+        "muscle": 0.22221823507244798,
+        "muscle_source_units": 0.07212338137618965
+      },
+      "isolated_combined": {
+        "events": 0.30511159483958006,
+        "muscle": 0.28167106897225136,
+        "muscle_source_units": 0.09188414731960845
+      }
+    },
+    "WAY": {
+      "shared_neural": {
+        "grip": 2.5974568952527455,
+        "muscle": 0.5818505996805957,
+        "muscle_source_units": 0.016767069705514753,
+        "wrist": 10.353880066351913
+      },
+      "shared_body": {
+        "grip": 0.24443383188789605,
+        "muscle": 0.2827080500972882,
+        "muscle_source_units": 0.008214678578284422,
+        "wrist": 2.90939641718025
+      },
+      "shared_combined": {
+        "grip": 0.33776797213737764,
+        "muscle": 0.3131099300481053,
+        "muscle_source_units": 0.009170453593326633,
+        "wrist": 3.27949736202437
+      },
+      "isolated_neural": {
+        "grip": 2.59681194919682,
+        "muscle": 0.582542575254995,
+        "muscle_source_units": 0.01677807472104301,
+        "wrist": 10.346443884598079
+      },
+      "isolated_body": {
+        "grip": 0.2383695653834029,
+        "muscle": 0.28130243122292603,
+        "muscle_source_units": 0.008175542868430018,
+        "wrist": 2.963595492819993
+      },
+      "isolated_combined": {
+        "grip": 0.3367786571570884,
+        "muscle": 0.31373144505805034,
+        "muscle_source_units": 0.009192395908635019,
+        "wrist": 3.26406353677959
+      }
+    },
+    "B1": {
+      "shared_neural": {
+        "events": 3.1686486897329385,
+        "song": 1.3001911405529731,
+        "song_source_units": 2.2877099229473097
+      },
+      "shared_body": {
+        "events": 4.863775210610391,
+        "song": 0.9815091057581696,
+        "song_source_units": 1.8097986665806232
+      },
+      "shared_combined": {
+        "events": 3.142102546318982,
+        "song": 1.2799345636612813,
+        "song_source_units": 2.3183658946539687
+      },
+      "isolated_neural": {
+        "events": 3.156007140542922,
+        "song": 1.2748418797544752,
+        "song_source_units": 2.2341512735063342
+      },
+      "isolated_body": {
+        "events": 4.915499402078607,
+        "song": 1.0041797440203253,
+        "song_source_units": 1.856807729671463
+      },
+      "isolated_combined": {
+        "events": 3.1636728314005107,
+        "song": 1.2438209479123268,
+        "song_source_units": 2.2414855668983282
+      }
+    },
+    "HVC": {
+      "shared_neural": {
+        "active_fraction_percentage_points": 8.933290667006771,
+        "mean_events_per_cluster": 0.5714000821259504,
+        "population": 0.5958724650278048,
+        "song": 0.8266417750235037,
+        "song_source_units": 2.5566039562095244
+      },
+      "shared_body": {
+        "active_fraction_percentage_points": 8.679034086220584,
+        "mean_events_per_cluster": 0.38853599298948127,
+        "population": 0.509197356027014,
+        "song": 0.7730489608412859,
+        "song_source_units": 2.396197567311383
+      },
+      "shared_combined": {
+        "active_fraction_percentage_points": 6.099513627297937,
+        "mean_events_per_cluster": 0.35925340148789076,
+        "population": 0.3940705742449623,
+        "song": 0.8233991702127461,
+        "song_source_units": 2.5643226146629012
+      },
+      "isolated_neural": {
+        "active_fraction_percentage_points": 7.706005252790775,
+        "mean_events_per_cluster": 0.4738423709310276,
+        "population": 0.5252750730161103,
+        "song": 0.8044481752450178,
+        "song_source_units": 2.487123832195443
+      },
+      "isolated_body": {
+        "active_fraction_percentage_points": 9.241970547846348,
+        "mean_events_per_cluster": 0.32057813856901796,
+        "population": 0.4562543596195818,
+        "song": 0.7639836950359715,
+        "song_source_units": 2.3702094868236254
+      },
+      "isolated_combined": {
+        "active_fraction_percentage_points": 6.3076099604881195,
+        "mean_events_per_cluster": 0.280693605262988,
+        "population": 0.3399493638862035,
+        "song": 0.8116969062868382,
+        "song_source_units": 2.528903656335029
+      }
+    }
+  },
+  "motif_comparison": {
+    "B1": {
+      "issued": 348,
+      "scored": 264,
+      "means": {
+        "neural_now": {
+          "events": 3.1688592696881144,
+          "song": 1.2680360301638398,
+          "song_source_units": 2.2298219905484435
+        },
+        "neural_earlier": {
+          "events": 3.2539399975693417,
+          "song": 1.2877555488964088,
+          "song_source_units": 2.2700679769027805
+        },
+        "sound_now": {
+          "events": 4.730085059659537,
+          "song": 0.9336221854726209,
+          "song_source_units": 1.7048846052443078
+        },
+        "sound_earlier": {
+          "events": 5.114477309552629,
+          "song": 0.9876765447642163,
+          "song_source_units": 1.8403455654722878
+        },
+        "both_now": {
+          "events": 3.1393987952619224,
+          "song": 1.2266499643145368,
+          "song_source_units": 2.2112597623735653
+        },
+        "both_earlier_neural": {
+          "events": 3.234199850817681,
+          "song": 1.2283489673645265,
+          "song_source_units": 2.2131258542936334
+        },
+        "both_earlier_sound": {
+          "events": 3.171836775307988,
+          "song": 1.269634342040511,
+          "song_source_units": 2.3064489429346815
+        },
+        "both_earlier": {
+          "events": 3.255698098800775,
+          "song": 1.2757125933008922,
+          "song_source_units": 2.316572884423449
+        }
+      }
+    },
+    "HVC": {
+      "issued": 7773,
+      "scored": 7324,
+      "means": {
+        "neural_now": {
+          "active_fraction_percentage_points": 8.992032061360407,
+          "mean_events_per_cluster": 0.5744411919459188,
+          "population": 0.5996868028546951,
+          "song": 0.8303469759287296,
+          "song_source_units": 2.5691413185529997
+        },
+        "neural_earlier": {
+          "active_fraction_percentage_points": 9.927615349907143,
+          "mean_events_per_cluster": 0.5963669428943287,
+          "population": 0.61841726312239,
+          "song": 0.8451875133021697,
+          "song_source_units": 2.6173389646056795
+        },
+        "sound_now": {
+          "active_fraction_percentage_points": 8.621757184815065,
+          "mean_events_per_cluster": 0.3892617680947921,
+          "population": 0.5095090151691865,
+          "song": 0.7795802456724368,
+          "song_source_units": 2.417457838542492
+        },
+        "sound_earlier": {
+          "active_fraction_percentage_points": 8.319733473867636,
+          "mean_events_per_cluster": 0.39282376598267166,
+          "population": 0.5114145504887626,
+          "song": 0.7662352442784336,
+          "song_source_units": 2.3718241225386305
+        },
+        "both_now": {
+          "active_fraction_percentage_points": 6.139665873609039,
+          "mean_events_per_cluster": 0.3583681306072591,
+          "population": 0.3936396010839092,
+          "song": 0.8293060374670216,
+          "song_source_units": 2.5838982135074953
+        },
+        "both_earlier_neural": {
+          "active_fraction_percentage_points": 6.5385231296851805,
+          "mean_events_per_cluster": 0.3829186797092754,
+          "population": 0.412693034517366,
+          "song": 0.8333562102407414,
+          "song_source_units": 2.5965716910123415
+        },
+        "both_earlier_sound": {
+          "active_fraction_percentage_points": 6.081137705028353,
+          "mean_events_per_cluster": 0.35695344321507555,
+          "population": 0.38910839679140863,
+          "song": 0.8189190701268906,
+          "song_source_units": 2.5472674492639107
+        },
+        "both_earlier": {
+          "active_fraction_percentage_points": 6.340409375442625,
+          "mean_events_per_cluster": 0.36377010489688827,
+          "population": 0.3969457555384928,
+          "song": 0.8284432386253303,
+          "song_source_units": 2.5781798772830906
+        }
+      }
+    }
+  },
+  "physical_metrics": {
+    "muscle": "muscle signal, training SD",
+    "grip": "grip, N",
+    "wrist": "wrist, mm",
+    "events": "events per electrode",
+    "song": "sound energy, training SD",
+    "population": "cluster summary, training SD"
+  },
+  "scope": "z028 was the previously unexamined animal. The other four evaluation cohorts had been scored in earlier studies."
+}

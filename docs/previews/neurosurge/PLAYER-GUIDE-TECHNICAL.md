@@ -2,6 +2,10 @@
 
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Simple guide](PLAYER-GUIDE.md)
 
+## Compare recordings
+
+Press **F**, choose **Compare recordings**, then select a human, macaque or zebra finch recording. Choose the signals, run a forecast and reveal the later measurement. **Return to game** restores your view. [Open movement forecasts](scene/src/joint/movement/index.html)
+
 ## Birdsong forecasts
 
 Press **F** and choose **Show birdsong**, or type **show birdsong** and press Enter. Choose electrodes, sound or both, run a forecast and reveal the later recording. **Return to game** closes the model. [Open the birdsong viewer](scene/src/joint/birdsong/index.html)
@@ -30,7 +34,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/birdsong-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/joint-movement-2026-11-29/NeuroSurge-Lite.zip)
 
 ## Input and movement
 

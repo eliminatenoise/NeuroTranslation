@@ -1,0 +1,278 @@
+{
+  "format": 1,
+  "title": "NeuroTranslate 0.1 joint movement forecast",
+  "sources": [
+    "M1-A",
+    "M1-B",
+    "WAY",
+    "B1",
+    "HVC"
+  ],
+  "passes": 5,
+  "parameters": 111873,
+  "common_temporal_parameters": 38544,
+  "source_updates": 6250,
+  "selected_shared_step": 0,
+  "updated_shared_step": 750,
+  "updated_anchor_step": 960,
+  "isolated_selected_steps": [
+    5250,
+    5250,
+    2750,
+    5250,
+    0
+  ],
+  "cheap_width": 572,
+  "selection": {
+    "0": {
+      "neural": {
+        "muscle": "shared_neural",
+        "events": "frozen_native_neural"
+      },
+      "body": {
+        "muscle": "native_body",
+        "events": "frozen_native_body"
+      },
+      "combined": {
+        "muscle": "native_body",
+        "events": "replay_anchor_combined"
+      }
+    },
+    "1": {
+      "neural": {
+        "muscle": "shared_neural",
+        "events": "replay_anchor_neural"
+      },
+      "body": {
+        "muscle": "trained_anchor_body",
+        "events": "frozen_native_body"
+      },
+      "combined": {
+        "muscle": "trained_anchor_combined",
+        "events": "replay_anchor_combined"
+      }
+    },
+    "2": {
+      "neural": {
+        "muscle": "anchor_neural",
+        "grip": "native_neural",
+        "wrist": "native_neural"
+      },
+      "body": {
+        "muscle": "replay_anchor_body",
+        "grip": "replay_trained_body",
+        "wrist": "trained_anchor_body"
+      },
+      "combined": {
+        "muscle": "replay_anchor_body",
+        "grip": "replay_trained_body",
+        "wrist": "trained_anchor_body"
+      }
+    },
+    "3": {
+      "neural": {
+        "song": "shared_neural",
+        "events": "replay_anchor_neural"
+      },
+      "body": {
+        "song": "replay_trained_body",
+        "events": "frozen_native_body"
+      },
+      "combined": {
+        "song": "replay_trained_body",
+        "events": "frozen_native_combined"
+      }
+    },
+    "4": {
+      "neural": {
+        "song": "mean",
+        "population": "replay_shared_neural"
+      },
+      "body": {
+        "song": "replay_trained_body",
+        "population": "mean"
+      },
+      "combined": {
+        "song": "replay_trained_body",
+        "population": "replay_trained_combined"
+      }
+    }
+  },
+  "feedback": {
+    "replay_shared": [
+      [
+        0.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.5,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "replay_anchor": [
+      [
+        0.0,
+        0.5,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.5,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.5,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.5,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.5,
+        0.0,
+        0.0
+      ]
+    ],
+    "replay_trained": [
+      [
+        0.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.5,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "files": {
+    "weights/anchor.safetensors": "e6f9bae43544c44f45188df3995c9259d159012279d3ac88c20a5d5432745767",
+    "weights/cheap_context.safetensors": "df9db5c91e45733333d91b99f622979475913ad016919f7839ef13f757a4919e",
+    "weights/initial_shared.safetensors": "d0373faba72a1a1ddd6776e17ff9aed6bdee29eda023f640eefe8d91716a7d9d",
+    "weights/isolated-0.safetensors": "56eb04ddeff81ffa7f01342c932bc407e09818216043d42ad9058ac1278ed96a",
+    "weights/isolated-1.safetensors": "8b8ed934532cd56d02d9c4f3a54b6708766f0a0d72995782871f16767879a08b",
+    "weights/isolated-2.safetensors": "ade038b13825275aada43309916a2dfcb67235a4f4fc6fbeb3e08b4607bc26fa",
+    "weights/isolated-3.safetensors": "16d64ecd4353ab31fb998660e0acaf265414461f60001a46e005851f7adcfa27",
+    "weights/isolated-4.safetensors": "d0373faba72a1a1ddd6776e17ff9aed6bdee29eda023f640eefe8d91716a7d9d",
+    "weights/shared.safetensors": "5815503a7eb6b252bd5e3a7c019de6c431e1a6c106f8697da3fb2510b9505836",
+    "weights/trained_anchor.safetensors": "9f7001380b597b2ccd789b35c94015dfc9575fb46c6803e46ec9cc124f6939ab",
+    "scales/B1.npz": "b08e3db592c1c43b8212df8a3d55527211b1b7057c16f1a59f884e0bffb2a11f",
+    "scales/HVC.npz": "d109b19dc0eb6fcb02ce7b223d2fefd15d34f3e908d455f837d16e8aeca90362",
+    "scales/M1-A.npz": "77bf1c53c2703caa76c94318a4f44cadbdd31183221a2da6aa14fea15f2750ab",
+    "scales/M1-B.npz": "b0fc60ef81f911807c2126bbb1056e49d05c55fcc9b90133a683b4cb1bbea336",
+    "scales/WAY.npz": "6088c213f1e9d6b006eb66e4f4255ef062b0c82287202ab4eb73443ca0724d6f",
+    "adaptive_arch.py": "ef480c5b42d565802b92d3353d7aa654da4ac123d18ee54e9ac55e97eca486e1",
+    "contexts.py": "6568804544b43da2aea38c6182f256fa07874412999568cb6e787598066c4897",
+    "export_onnx.py": "c72e252ec34927fd9955bd921bd7233c49f1704832bf4e435f6cb26f3c58cdb1",
+    "feedback.py": "dc806d6847032f3128b27c8ed1888073c181fa0cef108e1dd2c93b2925332187",
+    "joint_arch.py": "68eaf84e0f228b920dd63d86976ee63cf5f06deacef11ae09cc7b8394fff1c63",
+    "movement.py": "47e93e47567249c7a67fabd6e6cfb4ddaeb72793ca5b3dbc94a5e5b6ed55412f",
+    "native_arch.py": "684f6833957d4839951790ff317b4f1eea9aeb083521a85d58c1b03aa77da8a7",
+    "population.py": "f2ff2d6f385695002fe59ade8d84d2d914b66ea7c01623d78d10d33b9c777656",
+    "predict_onnx.py": "c04999dc4d63f5d1d33c3de2c1e8eb20b711f8e2ad933e26622ded6a16b5a29c",
+    "recording.py": "51461e9c6fe865371e31b0b6364038e715e31d4e7eed898d0b46a19db499df56",
+    "research.py": "9fca5312f6b926b43c52653d2c284c14f875ff83accacfd582d10aae4747fe55"
+  },
+  "research": {
+    "seed": 2026112907,
+    "files": {
+      "grasp-recurrence.safetensors": "a68b6a94bfc79785e7f3bd1267b458c60f3a47803755b57ec07cd5784c27640b",
+      "published/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "published/NOTICE.md": "cfe618d49d50305661a244c69cb89166bad0a81d763f3aea4185c4e0ba181730",
+      "published/README.md": "0bae0414ac876a59a3d5d2b10ab8356b459736576c0c2053d6527e3df636136c",
+      "published/RESULTS.json": "42035bd31f25fc9d86ec3c68fc60a03b65d297044db21d3a2b79c57d2f488937",
+      "published/SIMPLE.md": "24550303caed5747785c62928c6d28f52e438e94a0a1c3ce59753c9d5cd25ccd",
+      "published/TECHNICAL.md": "350625a83384ed54e8c6465282d2da777188db25808754e6425311b18a1b53d5",
+      "published/VERIFICATION.json": "c130ef79a5553149339f0bd799c0f8e33793d5cee9c843a01ae99c3001d4d9a3",
+      "published/checkpoint.json": "43c91015e7fb6552766844c92c2b1bf7a007855ad7e8b065492b7c70a1221b97",
+      "published/demo.py": "f999b768e7e84b5ecf02da4032841f5fc6f57887b76121fb479ecb9506cd6f2e",
+      "published/example.json": "dfea4d6a2b194014212ab4e7753a8fea0f0d890a24bdb3de7015bcb23a3b5b71",
+      "published/forecast.py": "9cfb9d81a6b339d5c412aad86c28c5c388b04a202d25e837d5e668027f5157c2",
+      "published/launch-linux.sh": "b65ef4f349fa4b8f8c23f9712b52e75bc498dc41c48aee71184e326fa6ef7b70",
+      "published/launch-macos.command": "b65ef4f349fa4b8f8c23f9712b52e75bc498dc41c48aee71184e326fa6ef7b70",
+      "published/launch-windows.cmd": "ca604d216b3bf7766b00d1a862f8b66927673220ffea20fba22b05cf7afec8a7",
+      "published/launch.py": "b5a4e47de49f3265704647ce5e8dd530083346bf50903804718888284c9e5c04",
+      "published/model.py": "a7af6b33190dbb94379207a3111f9765ef7c7fa1bb707c36459a383f5f0d471e",
+      "published/plate_forecast.py": "1fc992bffaf4e861e475d8d6b7d7667f20cc9f464fc301880d238738e14758f6",
+      "published/requirements.txt": "79eb2a9b7925658775310e3024ac315fcf487653f168e97a6b7d7ed5bb3c5956",
+      "published/sensor_loop.py": "56dbac58d010051fc4847530e18fdb67a9082b7900dc239ae8e39d127d063f88",
+      "published/synthetic_fixture.py": "8c979c599d36b3a6782cee2dd6a76a7d545c33f0732c316dfd910fe81e36760e",
+      "published/SHA256SUMS": "18a8cc4842694551c21e7bee00969bb049f037af6466f465f1cf278ed24bc160",
+      "published/third-party/Apache-2.0.txt": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
+      "published/weights/native-recurrence-inference.safetensors": "010d275573c7c5c32b547c4bfad363e64d4bd5b1827a82fada10935bcf32097d",
+      "frozen-head.safetensors": "48f78912e4a3ad1d091c63fe7181bbe757d2131d17aeaeb24e538afa7ece440a",
+      "head-best.safetensors": "f16253f4ae6d20e3c415c04d8a7694527cbf0932b8dfeb517aabb66cc3493ff0",
+      "native-best.safetensors": "93bdb784b16e63b862f84e3ea995bd7a82c5c42ee64b581c7e6a3c2bc46367cb"
+    },
+    "methods": {
+      "frozen_native": {
+        "head": "frozen-head.safetensors"
+      },
+      "native": {
+        "head": "head-best.safetensors",
+        "state": "native-best.safetensors"
+      },
+      "positive_native": {
+        "head": "head-best.safetensors",
+        "state": "native-best.safetensors"
+      }
+    },
+    "trained_parameters": 29534496,
+    "head_parameters": 178947,
+    "selected_update": 18,
+    "positive_update": 18,
+    "attempted": 24,
+    "starting_readout": "010d275573c7c5c32b547c4bfad363e64d4bd5b1827a82fada10935bcf32097d"
+  }
+}
