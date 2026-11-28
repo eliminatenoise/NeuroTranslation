@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Forecast a body point · NeuroTranslate</title><link rel="stylesheet" href="study.css"></head>
-<body><main><nav><a href="simple.html">Simple guide</a><a href="technical.html">Technical guide</a><a href="https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/">Open NeuroSurge</a></nav>
+<body><main><nav><a href="../previews/neurosurge/scene/src/joint/spatial/">3D movement study</a><a href="simple.html">Simple guide</a><a href="technical.html">Technical guide</a><a href="https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/">Open NeuroSurge</a></nav>
 <h1>Forecast a body point</h1><p>Choose a point on a recorded human movement. The model uses five images’ worth of earlier positions to predict where the point will appear 120 milliseconds later.</p>
 <div class="choices"><label>CMU recording<select id="clip"></select></label><label>Body point<select id="point"></select></label><label>Forecast<select id="method"><option value="human">Human motion model</option><option value="zero">Stay at the last point</option></select></label></div>
 <div class="layout"><section class="plot"><canvas id="body" width="720" height="540" aria-label="Projected optical marker positions, selected point and predicted image position"></canvas>

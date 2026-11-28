@@ -4,6 +4,8 @@
 
 ## Current downloads
 
+[3D movement model and source](spatial-motion/) · [Interactive 3D viewer](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/spatial/) · [Download the complete model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/spatial-motion-2026-11-29/NeuroTranslate-Spatial-Motion.zip)
+
 [Human camera motion · interactive viewer](https://eliminatenoise.github.io/NeuroTranslation/camera-motion/) · [Small model and offline viewer](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroTranslate-Camera-Motion.zip) · [Full Research Edition](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroTranslate-Camera-Research.zip) · [Setup and results](camera-motion/)
 
 [NeuroTranslate 0.1 walking checkpoint](https://github.com/eliminatenoise/NeuroTranslation/releases/download/expanded-walking-2026-11-24/NeuroTranslate-0.1-Expanded-Walking.zip). The ZIP contains the saved training changes and a runnable example with invented readings for two force plates. Run the forecast on Linux with a separately downloaded 19.53 GB base model. [Setup](https://github.com/eliminatenoise/NeuroTranslation/releases/tag/expanded-walking-2026-11-24) · [Simple results](../benchmarks/expanded-walking-research/SIMPLE.md) · [Technical results](../benchmarks/expanded-walking-research/TECHNICAL.md)

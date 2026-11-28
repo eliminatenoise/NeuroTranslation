@@ -151,6 +151,17 @@ self.onmessage = async ({ data }) => {
           if (!wrists?.leftArm) xy[15] = null;
           if (!Number.isFinite(wrists?.joints?.r_elbow_flex)) xy[16] = null;
           message.xy = xy;
+          if (data.spatialPoints === true) {
+            // The pose model estimates hip-relative coordinates in metres.
+            // Only return sites supported by this frame's image tracking.
+            const modelPoints = pose.worldLandmarks?.[0];
+            message.xyz = [11,12,13,14,15,16,23,24,25,26,27,28].map(i => {
+              const p = modelPoints?.[i];
+              return xy[i] && p && [p.x,p.y,p.z].every(Number.isFinite)
+                ? [1000*p.x,1000*p.y,1000*p.z] : null;
+            });
+          }
+
         }
         if (data.captureWrists === true && (result?.leftArm || Number.isFinite(result?.joints?.r_elbow_flex))) {
           message.wrists = observedWrists(points, frame.width, frame.height, result);

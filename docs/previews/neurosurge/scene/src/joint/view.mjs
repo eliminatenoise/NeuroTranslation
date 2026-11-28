@@ -37,9 +37,17 @@ const markup=`
 <p data-language role="status">Try “Raise my left hand above my shoulder.” The avatar attempts the goal. The ring forecasts its wrist.</p></form>
 ${touchPanel}
 <details><summary>Virtual brain</summary><p>The model ranks three units from invented spike histories. This example uses separate inputs.</p><button data-brain type="button">Score virtual units</button><output data-brain-output></output></details>
+
 <details><summary>Measurements and limits</summary><p>The tracker estimates joint positions in each image. The forecast uses five frames to predict where the selected point will be 120 ms later. Both scores use the same tracked frame within 40 ms of the target time. The stay-put forecast uses the last tracked position. A virtual goal uses a simulated frame for both scores.</p><p>Results are in image pixels. Sparse pictures and tracking losses can leave gaps. NeuroTranslate 0.0's attention model learned from animal tracks. The human motion model learned from Carnegie Mellon and Georgia Tech optical recordings. Human motion with tracking feedback combines it with the earlier blend. The two-camera benchmark used 86 people. Accuracy with a physical webcam on this computer remains unmeasured. The game measures a virtual goal on the drawn body in metres.</p><p><a href="${new URL('./model/NOTICE.html',import.meta.url)}">NeuroTranslate 0.0 sources</a> · <a href="${new URL('./model/HUMAN-CAMERA.html',import.meta.url)}">Human motion sources and results</a></p></details>
 <p data-model></p>
-</div></div>`;
+</div></div>
+<details data-spatial-panel><summary>3D motion forecast</summary>
+<p>One camera estimates the positions of visible joints relative to the midpoint of your hips. Depth is estimated. Keep both hips and the selected point in view. The green outline shows the 120 ms forecast. Keeping the last estimate gave the smaller error in our two-person single-camera test.</p>
+<label>3D method <select data-spatial-method><option value="hold">Keep the last position</option><option value="model">Trained 3D model</option></select></label>
+<canvas data-spatial-canvas width="470" height="270" aria-label="Estimated body and movement relative to the hips" style="display:block;width:100%;height:auto"></canvas>
+<button type="button" data-turn-left>Turn 3D view left</button><button type="button" data-turn-right>Turn 3D view right</button>
+<p data-spatial-value>Waiting for a camera, recorded video or timestamped pictures.</p><p data-spatial-score></p>
+<a data-spatial-study target="_blank" rel="noopener">Open the recorded 3D study</a></details>`;
 const finitePair=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
 const dedicatedChoices=new Set([...Object.keys(sideArmParts),...Object.keys(hipJoints),...Object.keys(sideLegs),...Object.keys(handSelections)]);
 export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,onClose=()=>{},onSaveTake=null,onOpenCommand=null,backend='local-model'}) {
@@ -55,6 +63,16 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
   const stageImage=document.createElement('canvas'), frameCtx=stageImage.getContext('2d',{alpha:false});
   const source=el('[data-source]'),pointControl=el('[data-side]'),followControl=el('[data-follow]'),goalField=el('#joint-outcome');
   const methodControl=el('[data-method]');
+  const spatialPanel=el('[data-spatial-panel]');
+  el('[data-spatial-study]').href=new URL('./spatial/index.html',import.meta.url).href;
+  let spatialView=null;
+  spatialPanel.addEventListener('toggle',async()=>{
+    if(!spatialPanel.open){spatialView?.clear();return;}
+    try {
+      const module=await import('./spatial/live.mjs');
+      if(spatialPanel.open&&node.isConnected){spatialView??=module.bindSpatial(spatialPanel);spatialView.clear();}
+    }catch{ text('[data-spatial-value]','The 3D model could not be loaded.'); }
+  });
   if (!browserModel) methodControl.querySelector('option[value="adaptive"]').remove();
   const cameraFollow=el('[data-camera-follow]'), title=el('.joint-title h1');
   const pointCue=el('[data-point-cue]'), selectionKey=el('.joint-selection');
@@ -180,6 +198,7 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
     }
   }
   function clearHistory(reason='', {keepImage=false}={}) {
+    spatialView?.clear();
     epoch++;controller.abort();controller=new AbortController();pending=null;rows=[];shown=null;lastIssue=-Infinity;activePoint=null;
     adaptiveHistory=newCameraHistory();
     humanFeedback=humanModule?.newHumanFeedback()??null;
@@ -369,6 +388,7 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
       text('[data-forecast]','Building a forecast for the '+point.label+'.');
     }
     activePoint=present ? point.index : null;
+    if(spatialPanel.open)spatialView?.add(frame,activePoint);
     if(frame.bitmap){stageImage.width=frame.w;stageImage.height=frame.h;frameCtx.drawImage(frame.bitmap,0,0);}
     latest={xy:frame.xy,t:frame.t,id:frame.id,w:frame.w,h:frame.h,photo:!!frame.bitmap};
     if (frame.bitmap) {
@@ -438,7 +458,7 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
         cameraMessage(message);
       }
       captureChoice=embedded ? poseChoice() : 'bothArms';
-      media=captureSource({kind,video,clip,stills,followKnees:embedded,jointPoints:true,
+      media=captureSource({kind,video,clip,stills,followKnees:embedded,jointPoints:true,getSpatialPoints:()=>spatialPanel.open,
         getLimb:embedded ? () => captureChoice : undefined,captureWrists:canSaveTake,waitForFinalFrame:true,
         getBodyRevision:()=>kind==='clip' && video.paused ? null : bodyRevision,
         getForecastRevision:()=>epoch,
@@ -663,6 +683,6 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
   const params=new URLSearchParams(location.search);
   if(params.get('goal')==='above_shoulder' && ['left_hand','right_hand'].includes(params.get('effector')))goalField.value='Raise my '+params.get('effector').split('_')[0]+' hand above my shoulder';
   changeSource();if(embedded)node.hidden=true;
-  return {askTouch: browserModel ? null : askTouch,open(){node.hidden=false;compact(false);el('[data-start]').focus();},run(intent,words){node.hidden=false;goalField.value=words||('Raise my '+intent.side+' hand above my shoulder');runGoal(intent);},stop,close,get active(){return active;},get visible(){return !node.hidden;},
+  return {askTouch: browserModel ? null : askTouch,open({spatial=false}={}){node.hidden=false;compact(false);if(spatial)spatialPanel.open=true;el('[data-start]').focus();},run(intent,words){node.hidden=false;goalField.value=words||('Raise my '+intent.side+' hand above my shoulder');runGoal(intent);},stop,close,get active(){return active;},get visible(){return !node.hidden;},
     dispose(){touch?.clear();stop();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',leave);window.removeEventListener('blur',stopDictation);window.removeEventListener('keydown',keys);window.removeEventListener('keydown',closeFocusedMirror,true);node.remove();}};
 }

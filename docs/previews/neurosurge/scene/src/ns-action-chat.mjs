@@ -314,6 +314,10 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     }
     if (!event.submitter || event.submitter === form.querySelector('button[type=submit]')) {
       const words = field.value;
+      if (openMovementForecast && /^forecast (?:movement )?in (?:3d|three dimensions)$/u.test(normalize(words))) {
+        dismiss(()=>openMovementForecast(true));
+        return;
+      }
       if (openMovementForecast && /^forecast (?:a )?tracked point$/u.test(normalize(words))) {
         dismiss(openMovementForecast);
         return;

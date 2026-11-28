@@ -2,6 +2,10 @@
 
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Simple guide](PLAYER-GUIDE.md)
 
+## Forecast in three dimensions
+
+Press **F**, enter **forecast in 3D** and press Enter. You can also press **C**, select **Forecast a tracked point** and expand **3D motion forecast**. Choose **Start camera** only when ready. The live panel estimates movement relative to the hips. It begins with the last position. The trained model is selectable. In the four-view, two-person optical comparison the trained model had 130.65 mm endpoint error and the last-position baseline had 119.65 mm. [Open the recorded 3D study](scene/src/joint/spatial/index.html)
+
 ## Forecast a body point
 
 Press **C** and choose **Forecast a tracked point** in the idle live-camera recorder, or press **F** and type **forecast a tracked point**. Choose a body point and a forecast method. The two human motion options use five earlier poses. The later frame scores the result. [Marker viewer and model comparison](https://eliminatenoise.github.io/NeuroTranslation/camera-motion/)
@@ -18,7 +22,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/spatial-motion-2026-11-29/NeuroSurge-Lite.zip)
 
 ## Input and movement
 

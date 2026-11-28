@@ -1,0 +1,44 @@
+{
+  "format_version": 1,
+  "prediction_horizon_ms": 120,
+  "length_mm": true,
+  "frame_count": 5,
+  "supported_points": [
+    "left shoulder",
+    "right shoulder",
+    "left elbow",
+    "right elbow",
+    "left wrist",
+    "right wrist",
+    "left hip",
+    "right hip",
+    "left knee",
+    "right knee",
+    "left ankle",
+    "right ankle"
+  ],
+  "muscle_rms_volts_median": [
+    2.3741300537949428e-05,
+    1.4373478734341916e-05,
+    1.0309966455679387e-05,
+    4.897083272226155e-06,
+    4.041508873342536e-06,
+    8.033346603042446e-06,
+    3.4040149330394343e-06,
+    7.326964805542957e-06
+  ],
+  "trainable_parameters": 18532,
+  "fixed_coefficients": 120,
+  "checkpoint_sha256": "56af95edf426e9b3d8047cb8a67608feb59e11cbe0d127a64d7e0014151ff70d",
+  "license_scope": "Original code and trained checkpoint. See NOTICE.md for source and upstream terms.",
+  "muscle_rms_volts_order": [
+    "right tibialis anterior",
+    "right soleus",
+    "right medial gastrocnemius",
+    "right vastus medialis",
+    "right rectus femoris",
+    "right semitendinosus",
+    "right gluteus maximus",
+    "right gluteus medius"
+  ]
+}

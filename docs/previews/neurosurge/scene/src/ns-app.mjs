@@ -8397,9 +8397,9 @@ export function start(params = {}) {
     });
     return jointView;
   }
-  const openMovementForecast = mirrorBackend ? () => openCameraControls(() => {
+  const openMovementForecast = mirrorBackend ? (spatial=false) => openCameraControls(() => {
     motionCamera?.close();
-    movementMirror().open();
+    movementMirror().open({spatial:spatial===true});
   }) : null;
   if (forecastOpen && openMovementForecast) {
     forecastOpen.hidden = false;
