@@ -365,6 +365,9 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
       }
     }
     const fingerCommand=normalize(field.value);
+    if(event.submitter?.hasAttribute('data-limb-paths') || ['compare limb paths','show wrist paths','show ankle paths','compare wrist and ankle paths'].includes(fingerCommand)){
+      clearSearch();stopVoice();form.hidden=true;graspStudy.open('paths');return;
+    }
     const partialFingers=['compare missing fingers','show partial finger forecasts'].includes(fingerCommand);
     const fingerRanges=event.submitter?.hasAttribute('data-finger-ranges') || ['compare hand ranges','compare finger ranges','show hand forecast ranges'].includes(fingerCommand);
     if (fingerRanges || partialFingers || event.submitter?.hasAttribute('data-finger-forecasts') || ['show finger forecasts','compare finger motion'].includes(fingerCommand)) {

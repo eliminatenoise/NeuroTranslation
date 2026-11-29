@@ -6,6 +6,14 @@ Press F and choose Compare finger motion to replay a recording or its forecast o
 
 
 
+## Wrist and ankle paths
+
+Press F and choose Compare limb paths. Pick a wrist or ankle, inspect the dashed forecast, then select Show later measurements. The green path comes from the sensor. Each point is one tenth of a second apart.
+
+For your own movement, press C, choose an arm or leg and enable Show the tracked path and forecast. Start the camera or play a local video. Use earlier camera errors checks completed predictions and adjusts the next one. In two camera studies this improved average endpoint accuracy by less than one pixel. On one system it made ankle estimates worse.
+
+[Open the recorded paths](scene/src/joint/paths/)
+
 ## Finger forecast ranges
 
 Press F and choose Compare hand ranges to try a recording. Choose a finger joint, reveal the later angle, then advance one forecast. The five excerpts open directly in the game.
@@ -90,7 +98,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-range-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/limb-paths-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Move a body part from the brain
 

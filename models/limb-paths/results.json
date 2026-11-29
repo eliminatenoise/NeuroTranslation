@@ -1,0 +1,1966 @@
+{
+  "units": {
+    "recorded_motion": "millimetres per consecutive 100 ms interval",
+    "camera": "pixels in each evaluated image; MoVi 640 by 480, SUMediPose 409 by 640. Endpoint errors accumulate from the forecast origin."
+  },
+  "checkpoint_sha256": "2ec7d0672739f706bb21f07126e0dec6acee95a21e1be0c3e7c1fde8cbd02db0",
+  "held_motion": {
+    "way": {
+      "scheduled_in_supported_recordings": 8015,
+      "issued": 8015,
+      "recordings": 27,
+      "groups": 3,
+      "all_scheduled_before_site_requirements": 8015,
+      "sections": {
+        "all": {
+          "100": {
+            "scored": 7779,
+            "groups": 3,
+            "mean": {
+              "hold": 9.345203426857756,
+              "last_velocity": 3.8720345880511116,
+              "recent_velocity": 5.393663811951629,
+              "linear_way": 3.0008089544009042,
+              "attention_way": 2.778613924020035,
+              "linear_cmu": 3.829724730525586,
+              "attention_cmu": 3.5219231868754104,
+              "linear_cmu-continued": 3.829724730525586,
+              "attention_cmu-continued": 3.66819970592639,
+              "linear_pooled": 3.3453256624260725,
+              "attention_pooled": 2.9791501723163396
+            }
+          },
+          "200": {
+            "scored": 7574,
+            "groups": 3,
+            "mean": {
+              "hold": 8.692757029047025,
+              "last_velocity": 7.556785182508827,
+              "recent_velocity": 8.72615193881178,
+              "linear_way": 5.379973972332473,
+              "attention_way": 4.975410137113678,
+              "linear_cmu": 6.632661087302716,
+              "attention_cmu": 6.134983014534468,
+              "linear_cmu-continued": 6.632661087302716,
+              "attention_cmu-continued": 6.372018487399597,
+              "linear_pooled": 5.811545415946604,
+              "attention_pooled": 5.195290755484817
+            }
+          },
+          "300": {
+            "scored": 7351,
+            "groups": 3,
+            "mean": {
+              "hold": 7.640164644414963,
+              "last_velocity": 10.023013903342466,
+              "recent_velocity": 10.833887084528838,
+              "linear_way": 6.228796705874938,
+              "attention_way": 5.93142370147732,
+              "linear_cmu": 7.636610113980941,
+              "attention_cmu": 6.8876464153565875,
+              "linear_cmu-continued": 7.636610113980941,
+              "attention_cmu-continued": 7.053807937889278,
+              "linear_pooled": 6.543677645135282,
+              "attention_pooled": 6.096820192107184
+            }
+          }
+        },
+        "wrists": {
+          "100": {
+            "scored": 7779,
+            "groups": 3,
+            "mean": {
+              "hold": 9.345203426857756,
+              "last_velocity": 3.8720345880511116,
+              "recent_velocity": 5.393663811951629,
+              "linear_way": 3.0008089544009042,
+              "attention_way": 2.778613924020035,
+              "linear_cmu": 3.829724730525586,
+              "attention_cmu": 3.5219231868754104,
+              "linear_cmu-continued": 3.829724730525586,
+              "attention_cmu-continued": 3.66819970592639,
+              "linear_pooled": 3.3453256624260725,
+              "attention_pooled": 2.9791501723163396
+            }
+          },
+          "200": {
+            "scored": 7574,
+            "groups": 3,
+            "mean": {
+              "hold": 8.692757029047025,
+              "last_velocity": 7.556785182508827,
+              "recent_velocity": 8.72615193881178,
+              "linear_way": 5.379973972332473,
+              "attention_way": 4.975410137113678,
+              "linear_cmu": 6.632661087302716,
+              "attention_cmu": 6.134983014534468,
+              "linear_cmu-continued": 6.632661087302716,
+              "attention_cmu-continued": 6.372018487399597,
+              "linear_pooled": 5.811545415946604,
+              "attention_pooled": 5.195290755484817
+            }
+          },
+          "300": {
+            "scored": 7351,
+            "groups": 3,
+            "mean": {
+              "hold": 7.640164644414963,
+              "last_velocity": 10.023013903342466,
+              "recent_velocity": 10.833887084528838,
+              "linear_way": 6.228796705874938,
+              "attention_way": 5.93142370147732,
+              "linear_cmu": 7.636610113980941,
+              "attention_cmu": 6.8876464153565875,
+              "linear_cmu-continued": 7.636610113980941,
+              "attention_cmu-continued": 7.053807937889278,
+              "linear_pooled": 6.543677645135282,
+              "attention_pooled": 6.096820192107184
+            }
+          }
+        }
+      }
+    },
+    "cmu": {
+      "scheduled_in_supported_recordings": 9424,
+      "issued": 9328,
+      "recordings": 32,
+      "groups": 9,
+      "all_scheduled_before_site_requirements": 10292,
+      "sections": {
+        "all": {
+          "100": {
+            "scored": 9261,
+            "groups": 9,
+            "mean": {
+              "hold": 45.36818675509418,
+              "last_velocity": 20.285600236502518,
+              "recent_velocity": 28.049291178164587,
+              "linear_way": 17.255364173822304,
+              "attention_way": 22.43116661839535,
+              "linear_cmu": 20.68989966599347,
+              "attention_cmu": 15.793330537252327,
+              "linear_cmu-continued": 20.68989966599347,
+              "attention_cmu-continued": 15.35917027956596,
+              "linear_pooled": 19.378887405664734,
+              "attention_pooled": 17.00949188951852
+            }
+          },
+          "200": {
+            "scored": 9201,
+            "groups": 9,
+            "mean": {
+              "hold": 45.5046702612406,
+              "last_velocity": 40.14774755709994,
+              "recent_velocity": 44.861027737704795,
+              "linear_way": 35.38309959542828,
+              "attention_way": 40.390928404905104,
+              "linear_cmu": 38.53721133981334,
+              "attention_cmu": 31.099986329865374,
+              "linear_cmu-continued": 38.53721133981334,
+              "attention_cmu-continued": 30.698058822413383,
+              "linear_pooled": 36.910833894969194,
+              "attention_pooled": 32.954525915249434
+            }
+          },
+          "300": {
+            "scored": 9157,
+            "groups": 9,
+            "mean": {
+              "hold": 45.51507002818041,
+              "last_velocity": 52.7985993444387,
+              "recent_velocity": 55.95114706438858,
+              "linear_way": 43.55617487822222,
+              "attention_way": 47.173199418853834,
+              "linear_cmu": 46.059943947484385,
+              "attention_cmu": 39.22880408277871,
+              "linear_cmu-continued": 46.059943947484385,
+              "attention_cmu-continued": 39.078170885022026,
+              "linear_pooled": 44.59564344549515,
+              "attention_pooled": 41.37301058689046
+            }
+          }
+        },
+        "wrists": {
+          "100": {
+            "scored": 4583,
+            "groups": 9,
+            "mean": {
+              "hold": 55.493265104939745,
+              "last_velocity": 21.810302681911857,
+              "recent_velocity": 30.27751959212645,
+              "linear_way": 18.28366434907605,
+              "attention_way": 19.264609588990115,
+              "linear_cmu": 23.849871696304444,
+              "attention_cmu": 16.00038538978659,
+              "linear_cmu-continued": 23.849871696304444,
+              "attention_cmu-continued": 15.508193417085048,
+              "linear_pooled": 21.461049035568646,
+              "attention_pooled": 17.822413814629265
+            }
+          },
+          "200": {
+            "scored": 4553,
+            "groups": 9,
+            "mean": {
+              "hold": 55.81418313394337,
+              "last_velocity": 45.1762689625177,
+              "recent_velocity": 49.66628471659885,
+              "linear_way": 39.87053370077768,
+              "attention_way": 37.878007874004716,
+              "linear_cmu": 44.24844830222341,
+              "attention_cmu": 34.604227133927715,
+              "linear_cmu-continued": 44.24844830222341,
+              "attention_cmu-continued": 34.33507684873286,
+              "linear_pooled": 41.69595561113514,
+              "attention_pooled": 36.11993643350066
+            }
+          },
+          "300": {
+            "scored": 4531,
+            "groups": 9,
+            "mean": {
+              "hold": 56.17726603966602,
+              "last_velocity": 59.100056894107496,
+              "recent_velocity": 61.87989889631824,
+              "linear_way": 50.10206327829956,
+              "attention_way": 48.6309493302234,
+              "linear_cmu": 52.991799736884616,
+              "attention_cmu": 45.033035388184054,
+              "linear_cmu-continued": 52.991799736884616,
+              "attention_cmu-continued": 44.683337546579246,
+              "linear_pooled": 50.703039421926306,
+              "attention_pooled": 47.275316168050956
+            }
+          }
+        },
+        "ankles": {
+          "100": {
+            "scored": 4678,
+            "groups": 9,
+            "mean": {
+              "hold": 34.88693101920257,
+              "last_velocity": 18.532103265076348,
+              "recent_velocity": 25.607658726777398,
+              "linear_way": 16.014314097697817,
+              "attention_way": 24.940069989093747,
+              "linear_cmu": 17.643349815971586,
+              "attention_cmu": 15.53577441574183,
+              "linear_cmu-continued": 17.643349815971586,
+              "attention_cmu-continued": 15.130493552984431,
+              "linear_pooled": 17.19355364989549,
+              "attention_pooled": 16.00225233818858
+            }
+          },
+          "200": {
+            "scored": 4648,
+            "groups": 9,
+            "mean": {
+              "hold": 34.90517448894428,
+              "last_velocity": 35.06419931928107,
+              "recent_velocity": 39.97612721077424,
+              "linear_way": 30.82657340005475,
+              "attention_way": 42.08979245758452,
+              "linear_cmu": 32.83371268484799,
+              "attention_cmu": 27.616273818546137,
+              "linear_cmu-continued": 32.83371268484799,
+              "attention_cmu-continued": 27.115969926079483,
+              "linear_pooled": 32.0574729103286,
+              "attention_pooled": 29.58262136535403
+            }
+          },
+          "300": {
+            "scored": 4626,
+            "groups": 9,
+            "mean": {
+              "hold": 34.630678060646055,
+              "last_velocity": 46.41254440388849,
+              "recent_velocity": 49.906324449643044,
+              "linear_way": 36.88202782468441,
+              "attention_way": 45.04409885676741,
+              "linear_cmu": 38.95852066406386,
+              "attention_cmu": 33.157189149190195,
+              "linear_cmu-continued": 38.95852066406386,
+              "attention_cmu-continued": 33.225166771475614,
+              "linear_pooled": 38.27451844940049,
+              "attention_pooled": 35.253298355533545
+            }
+          }
+        }
+      }
+    }
+  },
+  "human_signals": {
+    "base": {
+      "100": {
+        "wrist_mm": {
+          "mean": 2.97915017231634,
+          "rows": 7779
+        },
+        "muscle_fit_sd": {
+          "mean": 0.3219216314779774,
+          "rows": 7779
+        },
+        "grip_N": {
+          "mean": 0.2292380247606682,
+          "rows": 7779
+        }
+      },
+      "200": {
+        "wrist_mm": {
+          "mean": 5.195290755484817,
+          "rows": 7574
+        },
+        "muscle_fit_sd": {
+          "mean": 0.34910375094887813,
+          "rows": 7574
+        },
+        "grip_N": {
+          "mean": 0.44370964503738747,
+          "rows": 7574
+        }
+      },
+      "300": {
+        "wrist_mm": {
+          "mean": 6.096820192107184,
+          "rows": 7351
+        },
+        "muscle_fit_sd": {
+          "mean": 0.3650658561564762,
+          "rows": 7351
+        },
+        "grip_N": {
+          "mean": 0.6538299289206287,
+          "rows": 7351
+        }
+      }
+    },
+    "body_local": {
+      "100": {
+        "wrist_mm": {
+          "mean": 2.7421197125359065,
+          "rows": 7779
+        },
+        "muscle_fit_sd": {
+          "mean": 0.32111036148146344,
+          "rows": 7779
+        },
+        "grip_N": {
+          "mean": 0.22029845461610034,
+          "rows": 7779
+        }
+      },
+      "200": {
+        "wrist_mm": {
+          "mean": 5.176592253166116,
+          "rows": 7574
+        },
+        "muscle_fit_sd": {
+          "mean": 0.34936864680527724,
+          "rows": 7574
+        },
+        "grip_N": {
+          "mean": 0.5015710878614693,
+          "rows": 7574
+        }
+      },
+      "300": {
+        "wrist_mm": {
+          "mean": 6.565945485683598,
+          "rows": 7351
+        },
+        "muscle_fit_sd": {
+          "mean": 0.3649147118639286,
+          "rows": 7351
+        },
+        "grip_N": {
+          "mean": 0.8132006906617334,
+          "rows": 7351
+        }
+      }
+    },
+    "body_native": {
+      "100": {
+        "wrist_mm": {
+          "mean": 2.750942740364518,
+          "rows": 7779
+        },
+        "muscle_fit_sd": {
+          "mean": 0.32111082218816245,
+          "rows": 7779
+        },
+        "grip_N": {
+          "mean": 0.23063978468853263,
+          "rows": 7779
+        }
+      },
+      "200": {
+        "wrist_mm": {
+          "mean": 5.209825991479409,
+          "rows": 7574
+        },
+        "muscle_fit_sd": {
+          "mean": 0.34942077385484366,
+          "rows": 7574
+        },
+        "grip_N": {
+          "mean": 0.5631018141879677,
+          "rows": 7574
+        }
+      },
+      "300": {
+        "wrist_mm": {
+          "mean": 6.602424024438693,
+          "rows": 7351
+        },
+        "muscle_fit_sd": {
+          "mean": 0.3649680418164473,
+          "rows": 7351
+        },
+        "grip_N": {
+          "mean": 0.8144972483387134,
+          "rows": 7351
+        }
+      }
+    },
+    "combined_local": {
+      "100": {
+        "wrist_mm": {
+          "mean": 2.763252610044257,
+          "rows": 7779
+        },
+        "muscle_fit_sd": {
+          "mean": 0.3207975064666059,
+          "rows": 7779
+        },
+        "grip_N": {
+          "mean": 0.26776378897848707,
+          "rows": 7779
+        }
+      },
+      "200": {
+        "wrist_mm": {
+          "mean": 5.394753491344775,
+          "rows": 7574
+        },
+        "muscle_fit_sd": {
+          "mean": 0.34899694102156004,
+          "rows": 7574
+        },
+        "grip_N": {
+          "mean": 0.6674905016305498,
+          "rows": 7574
+        }
+      },
+      "300": {
+        "wrist_mm": {
+          "mean": 6.831379342136391,
+          "rows": 7351
+        },
+        "muscle_fit_sd": {
+          "mean": 0.36520468733411865,
+          "rows": 7351
+        },
+        "grip_N": {
+          "mean": 0.7715090717091838,
+          "rows": 7351
+        }
+      }
+    },
+    "combined_native": {
+      "100": {
+        "wrist_mm": {
+          "mean": 2.765608307693899,
+          "rows": 7779
+        },
+        "muscle_fit_sd": {
+          "mean": 0.3208013839136028,
+          "rows": 7779
+        },
+        "grip_N": {
+          "mean": 0.2723285502192056,
+          "rows": 7779
+        }
+      },
+      "200": {
+        "wrist_mm": {
+          "mean": 5.395374674592307,
+          "rows": 7574
+        },
+        "muscle_fit_sd": {
+          "mean": 0.349013388195944,
+          "rows": 7574
+        },
+        "grip_N": {
+          "mean": 0.6785268576213109,
+          "rows": 7574
+        }
+      },
+      "300": {
+        "wrist_mm": {
+          "mean": 6.833843584392846,
+          "rows": 7351
+        },
+        "muscle_fit_sd": {
+          "mean": 0.36525543475542427,
+          "rows": 7351
+        },
+        "grip_N": {
+          "mean": 0.7714460223681967,
+          "rows": 7351
+        }
+      }
+    }
+  },
+  "camera": {
+    "movi": {
+      "scheduled": 105896,
+      "issued": 65046,
+      "declared_people": 86,
+      "views": 172,
+      "summary": {
+        "100": {
+          "all": {
+            "people": 86,
+            "windows": 44194,
+            "segment_px": {
+              "mean": {
+                "hold": 6.300639387346749,
+                "recurrent": 8.892667217255152,
+                "adaptive": 5.976824357328306
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.3238150300184432,
+                  "lower_in": 83,
+                  "paired95": [
+                    -0.36579889086420614,
+                    -0.2820084838137724
+                  ]
+                },
+                "recurrent": {
+                  "mean": -2.9158428599268444,
+                  "lower_in": 86,
+                  "paired95": [
+                    -3.1854892951072777,
+                    -2.668370796431896
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 9.083545664043866,
+                "recurrent": 11.411426687645193,
+                "adaptive": 8.796643125209185
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.28690253883468236,
+                  "lower_in": 82,
+                  "paired95": [
+                    -0.32534159098918447,
+                    -0.24945086130190577
+                  ]
+                },
+                "recurrent": {
+                  "mean": -2.614783562436008,
+                  "lower_in": 86,
+                  "paired95": [
+                    -2.9022425230520765,
+                    -2.3641261451808027
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 6.300639387346749,
+                "recurrent": 8.892667217255152,
+                "adaptive": 5.976824357328306
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.3238150300184432,
+                  "lower_in": 83,
+                  "paired95": [
+                    -0.36579889086420614,
+                    -0.2820084838137724
+                  ]
+                },
+                "recurrent": {
+                  "mean": -2.9158428599268444,
+                  "lower_in": 86,
+                  "paired95": [
+                    -3.1854892951072777,
+                    -2.668370796431896
+                  ]
+                }
+              }
+            }
+          },
+          "wrists": {
+            "people": 86,
+            "windows": 16050,
+            "segment_px": {
+              "mean": {
+                "hold": 8.153603734948524,
+                "recurrent": 7.088373539758869,
+                "adaptive": 7.316082092305613
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.8375216426429095,
+                  "lower_in": 86,
+                  "paired95": [
+                    -0.8981045420776668,
+                    -0.7762606793907946
+                  ]
+                },
+                "recurrent": {
+                  "mean": 0.22770855254674002,
+                  "lower_in": 36,
+                  "paired95": [
+                    -0.04800496955694259,
+                    0.48692818845852837
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 9.454337924515027,
+                "recurrent": 9.190677569961164,
+                "adaptive": 8.77711530979014
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.6772226147248902,
+                  "lower_in": 84,
+                  "paired95": [
+                    -0.7338647515625197,
+                    -0.6200374166710415
+                  ]
+                },
+                "recurrent": {
+                  "mean": -0.4135622601710245,
+                  "lower_in": 53,
+                  "paired95": [
+                    -0.7109703969821287,
+                    -0.13706409602609917
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 8.153603734948524,
+                "recurrent": 7.088373539758869,
+                "adaptive": 7.316082092305613
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.8375216426429095,
+                  "lower_in": 86,
+                  "paired95": [
+                    -0.8981045420776668,
+                    -0.7762606793907946
+                  ]
+                },
+                "recurrent": {
+                  "mean": 0.22770855254674002,
+                  "lower_in": 36,
+                  "paired95": [
+                    -0.04800496955694259,
+                    0.48692818845852837
+                  ]
+                }
+              }
+            }
+          },
+          "ankles": {
+            "people": 86,
+            "windows": 28144,
+            "segment_px": {
+              "mean": {
+                "hold": 4.4476750397449765,
+                "recurrent": 10.696960894751431,
+                "adaptive": 4.637566622350999
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": 0.18989158260602323,
+                  "lower_in": 16,
+                  "paired95": [
+                    0.1396027760820806,
+                    0.24268147305423857
+                  ]
+                },
+                "recurrent": {
+                  "mean": -6.059394272400428,
+                  "lower_in": 86,
+                  "paired95": [
+                    -6.4658328815419095,
+                    -5.673987336918442
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 8.712753403572702,
+                "recurrent": 13.632175805329224,
+                "adaptive": 8.816170940628224
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": 0.10341753705552545,
+                  "lower_in": 26,
+                  "paired95": [
+                    0.059371544793224096,
+                    0.15006379787568971
+                  ]
+                },
+                "recurrent": {
+                  "mean": -4.816004864700992,
+                  "lower_in": 86,
+                  "paired95": [
+                    -5.222655151696377,
+                    -4.438191256630514
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 4.4476750397449765,
+                "recurrent": 10.696960894751431,
+                "adaptive": 4.637566622350999
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": 0.18989158260602323,
+                  "lower_in": 16,
+                  "paired95": [
+                    0.1396027760820806,
+                    0.24268147305423857
+                  ]
+                },
+                "recurrent": {
+                  "mean": -6.059394272400428,
+                  "lower_in": 86,
+                  "paired95": [
+                    -6.4658328815419095,
+                    -5.673987336918442
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "200": {
+          "all": {
+            "people": 86,
+            "windows": 43328,
+            "segment_px": {
+              "mean": {
+                "hold": 6.492952288437983,
+                "recurrent": 9.490272158459897,
+                "adaptive": 6.5497924322617385
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": 0.05684014382375897,
+                  "lower_in": 35,
+                  "paired95": [
+                    0.027170299553550232,
+                    0.0864985341972521
+                  ]
+                },
+                "recurrent": {
+                  "mean": -2.940479726198156,
+                  "lower_in": 86,
+                  "paired95": [
+                    -3.147211779679697,
+                    -2.7484048905419036
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 14.276550097441822,
+                "recurrent": 19.612562271798687,
+                "adaptive": 13.953984704369555
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.3225653930722582,
+                  "lower_in": 76,
+                  "paired95": [
+                    -0.3830459095442839,
+                    -0.26259920008821014
+                  ]
+                },
+                "recurrent": {
+                  "mean": -5.658577567429142,
+                  "lower_in": 86,
+                  "paired95": [
+                    -6.151751433112575,
+                    -5.217048830981094
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 12.09528033163964,
+                "recurrent": 17.81933867667051,
+                "adaptive": 11.76983311581447
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.3254472158251626,
+                  "lower_in": 75,
+                  "paired95": [
+                    -0.388353499071555,
+                    -0.26322366857933543
+                  ]
+                },
+                "recurrent": {
+                  "mean": -6.04950556085604,
+                  "lower_in": 86,
+                  "paired95": [
+                    -6.525491088343948,
+                    -5.608675809096708
+                  ]
+                }
+              }
+            }
+          },
+          "wrists": {
+            "people": 86,
+            "windows": 15706,
+            "segment_px": {
+              "mean": {
+                "hold": 8.459417835704066,
+                "recurrent": 9.354230241505473,
+                "adaptive": 8.225763856373199
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.23365397933086832,
+                  "lower_in": 78,
+                  "paired95": [
+                    -0.2753843236074202,
+                    -0.19435213479607538
+                  ]
+                },
+                "recurrent": {
+                  "mean": -1.1284663851322776,
+                  "lower_in": 73,
+                  "paired95": [
+                    -1.361435790755825,
+                    -0.9054031876054894
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 16.53363717654627,
+                "recurrent": 17.335761804850346,
+                "adaptive": 15.608361702608022
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.9252754739382438,
+                  "lower_in": 84,
+                  "paired95": [
+                    -1.0145999977707119,
+                    -0.8363824374693046
+                  ]
+                },
+                "recurrent": {
+                  "mean": -1.727400102242323,
+                  "lower_in": 70,
+                  "paired95": [
+                    -2.21341468127438,
+                    -1.2775325923760024
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 15.661237879336285,
+                "recurrent": 15.799197516426663,
+                "adaptive": 14.612141166799677
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -1.0490967125366062,
+                  "lower_in": 85,
+                  "paired95": [
+                    -1.1421033152454494,
+                    -0.9569512468512668
+                  ]
+                },
+                "recurrent": {
+                  "mean": -1.1870563496269868,
+                  "lower_in": 57,
+                  "paired95": [
+                    -1.6853604805232025,
+                    -0.7203865502905111
+                  ]
+                }
+              }
+            }
+          },
+          "ankles": {
+            "people": 86,
+            "windows": 27622,
+            "segment_px": {
+              "mean": {
+                "hold": 4.526486741171899,
+                "recurrent": 9.626314075414317,
+                "adaptive": 4.8738210081502835
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": 0.3473342669783862,
+                  "lower_in": 0,
+                  "paired95": [
+                    0.30605386913414034,
+                    0.39158757267545297
+                  ]
+                },
+                "recurrent": {
+                  "mean": -4.752493067264035,
+                  "lower_in": 86,
+                  "paired95": [
+                    -5.041318412096451,
+                    -4.481721206853913
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 12.019463018337364,
+                "recurrent": 21.889362738747067,
+                "adaptive": 12.299607706131091
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": 0.2801446877937284,
+                  "lower_in": 18,
+                  "paired95": [
+                    0.20628918444295338,
+                    0.36219123679874
+                  ]
+                },
+                "recurrent": {
+                  "mean": -9.589755032615962,
+                  "lower_in": 86,
+                  "paired95": [
+                    -10.287420052770347,
+                    -8.933825974687092
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 8.529322783942975,
+                "recurrent": 19.839479836914354,
+                "adaptive": 8.927525064829256
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": 0.3982022808862806,
+                  "lower_in": 9,
+                  "paired95": [
+                    0.32182596171141015,
+                    0.4804312586479103
+                  ]
+                },
+                "recurrent": {
+                  "mean": -10.911954772085094,
+                  "lower_in": 86,
+                  "paired95": [
+                    -11.599357778488391,
+                    -10.266386691675267
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "300": {
+          "all": {
+            "people": 86,
+            "windows": 42378,
+            "segment_px": {
+              "mean": {
+                "hold": 6.624408981333526,
+                "recurrent": 8.424343052709503,
+                "adaptive": 6.792708570481236
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": 0.16829958914770493,
+                  "lower_in": 5,
+                  "paired95": [
+                    0.1437056728347964,
+                    0.1929094605866079
+                  ]
+                },
+                "recurrent": {
+                  "mean": -1.6316344822282671,
+                  "lower_in": 86,
+                  "paired95": [
+                    -1.743024722006543,
+                    -1.5268162552785958
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 19.023262911975838,
+                "recurrent": 26.309171783775444,
+                "adaptive": 18.758340243551537
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.2649226684243025,
+                  "lower_in": 70,
+                  "paired95": [
+                    -0.33557473912414354,
+                    -0.19547987065490607
+                  ]
+                },
+                "recurrent": {
+                  "mean": -7.550831540223915,
+                  "lower_in": 86,
+                  "paired95": [
+                    -8.16024424656027,
+                    -7.000281175114515
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 17.163475197221953,
+                "recurrent": 24.805200965793393,
+                "adaptive": 16.902637188564007
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.260838008657943,
+                  "lower_in": 66,
+                  "paired95": [
+                    -0.3328251757642803,
+                    -0.1892949525263683
+                  ]
+                },
+                "recurrent": {
+                  "mean": -7.9025637772294,
+                  "lower_in": 86,
+                  "paired95": [
+                    -8.512295566725747,
+                    -7.346112654075382
+                  ]
+                }
+              }
+            }
+          },
+          "wrists": {
+            "people": 86,
+            "windows": 15313,
+            "segment_px": {
+              "mean": {
+                "hold": 8.71873895041355,
+                "recurrent": 9.333552047121197,
+                "adaptive": 8.691257755723505
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.027481194690047082,
+                  "lower_in": 51,
+                  "paired95": [
+                    -0.054729539490385566,
+                    -0.0003582034727612511
+                  ]
+                },
+                "recurrent": {
+                  "mean": -0.642294291397694,
+                  "lower_in": 70,
+                  "paired95": [
+                    -0.7836886117059458,
+                    -0.5045882822616721
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 22.94132855437705,
+                "recurrent": 24.778043895347018,
+                "adaptive": 22.055884111556242
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.8854444428208228,
+                  "lower_in": 84,
+                  "paired95": [
+                    -0.9896726867137062,
+                    -0.7868966751293163
+                  ]
+                },
+                "recurrent": {
+                  "mean": -2.722159783790787,
+                  "lower_in": 73,
+                  "paired95": [
+                    -3.3525918336335176,
+                    -2.118025543512906
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 22.195749697368434,
+                "recurrent": 23.45290015503069,
+                "adaptive": 21.19209600114661
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -1.0036536962218212,
+                  "lower_in": 85,
+                  "paired95": [
+                    -1.1125582807519587,
+                    -0.899821249403124
+                  ]
+                },
+                "recurrent": {
+                  "mean": -2.2608041538840795,
+                  "lower_in": 66,
+                  "paired95": [
+                    -2.918045249497168,
+                    -1.6267229571681894
+                  ]
+                }
+              }
+            }
+          },
+          "ankles": {
+            "people": 86,
+            "windows": 27065,
+            "segment_px": {
+              "mean": {
+                "hold": 4.530079012253508,
+                "recurrent": 7.515134058297804,
+                "adaptive": 4.8941593852389635
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": 0.36408037298545676,
+                  "lower_in": 0,
+                  "paired95": [
+                    0.32728684768870614,
+                    0.40299180905700205
+                  ]
+                },
+                "recurrent": {
+                  "mean": -2.6209746730588406,
+                  "lower_in": 86,
+                  "paired95": [
+                    -2.7743308541727205,
+                    -2.471562227549706
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 15.105197269574612,
+                "recurrent": 27.840299672203866,
+                "adaptive": 15.46079637554683
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": 0.35559910597221883,
+                  "lower_in": 14,
+                  "paired95": [
+                    0.2632570041023823,
+                    0.4529619787937046
+                  ]
+                },
+                "recurrent": {
+                  "mean": -12.379503296657042,
+                  "lower_in": 86,
+                  "paired95": [
+                    -13.245442472123466,
+                    -11.5819372738283
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 12.13120069707547,
+                "recurrent": 26.157501776556124,
+                "adaptive": 12.613178375981402
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": 0.48197767890593474,
+                  "lower_in": 8,
+                  "paired95": [
+                    0.38820874536303257,
+                    0.5808224503519593
+                  ]
+                },
+                "recurrent": {
+                  "mean": -13.544323400574719,
+                  "lower_in": 86,
+                  "paired95": [
+                    -14.380759944684845,
+                    -12.749017945453053
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sumedi": {
+      "scheduled": 6796,
+      "issued": 3015,
+      "declared_people": 19,
+      "views": 152,
+      "summary": {
+        "100": {
+          "all": {
+            "people": 19,
+            "windows": 2995,
+            "segment_px": {
+              "mean": {
+                "hold": 11.703732492753437,
+                "recurrent": 9.331625666323314,
+                "adaptive": 11.557172179980611
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.14656031277282375,
+                  "lower_in": 18,
+                  "paired95": [
+                    -0.20357723942746786,
+                    -0.09252827536577651
+                  ]
+                },
+                "recurrent": {
+                  "mean": 2.225546513657296,
+                  "lower_in": 2,
+                  "paired95": [
+                    1.4385089381155916,
+                    3.088257663230764
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 15.50831261319778,
+                "recurrent": 13.59073623210116,
+                "adaptive": 15.380279715036139
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.12803289816164407,
+                  "lower_in": 17,
+                  "paired95": [
+                    -0.17704841716556385,
+                    -0.07990950274860655
+                  ]
+                },
+                "recurrent": {
+                  "mean": 1.7895434829349814,
+                  "lower_in": 3,
+                  "paired95": [
+                    0.9764890438754243,
+                    2.6915471200492243
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 11.703732492753437,
+                "recurrent": 9.331625666323314,
+                "adaptive": 11.557172179980611
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.14656031277282375,
+                  "lower_in": 18,
+                  "paired95": [
+                    -0.20357723942746786,
+                    -0.09252827536577651
+                  ]
+                },
+                "recurrent": {
+                  "mean": 2.225546513657296,
+                  "lower_in": 2,
+                  "paired95": [
+                    1.4385089381155916,
+                    3.088257663230764
+                  ]
+                }
+              }
+            }
+          },
+          "wrists": {
+            "people": 19,
+            "windows": 1247,
+            "segment_px": {
+              "mean": {
+                "hold": 19.189313399876117,
+                "recurrent": 13.370187251850178,
+                "adaptive": 18.926478511465934
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.2628348884101842,
+                  "lower_in": 19,
+                  "paired95": [
+                    -0.37513855131386303,
+                    -0.15870077753439132
+                  ]
+                },
+                "recurrent": {
+                  "mean": 5.556291259615755,
+                  "lower_in": 0,
+                  "paired95": [
+                    4.05583907645893,
+                    7.177218349531058
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 21.990572441245284,
+                "recurrent": 17.73816917277902,
+                "adaptive": 21.766584235620513
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.2239882056247713,
+                  "lower_in": 19,
+                  "paired95": [
+                    -0.3216618328856143,
+                    -0.131483706566138
+                  ]
+                },
+                "recurrent": {
+                  "mean": 4.0284150628414945,
+                  "lower_in": 1,
+                  "paired95": [
+                    2.5193911588648765,
+                    5.731757779838731
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 19.189313399876117,
+                "recurrent": 13.370187251850178,
+                "adaptive": 18.926478511465934
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.2628348884101842,
+                  "lower_in": 19,
+                  "paired95": [
+                    -0.37513855131386303,
+                    -0.15870077753439132
+                  ]
+                },
+                "recurrent": {
+                  "mean": 5.556291259615755,
+                  "lower_in": 0,
+                  "paired95": [
+                    4.05583907645893,
+                    7.177218349531058
+                  ]
+                }
+              }
+            }
+          },
+          "ankles": {
+            "people": 19,
+            "windows": 1748,
+            "segment_px": {
+              "mean": {
+                "hold": 4.218151585630752,
+                "recurrent": 5.293064080796452,
+                "adaptive": 4.187865848495287
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.030285737135463734,
+                  "lower_in": 11,
+                  "paired95": [
+                    -0.05112971795461062,
+                    -0.009995281700575846
+                  ]
+                },
+                "recurrent": {
+                  "mean": -1.105198232301164,
+                  "lower_in": 18,
+                  "paired95": [
+                    -1.5168500837223187,
+                    -0.7660158005961005
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 9.026052785150279,
+                "recurrent": 9.443303291423295,
+                "adaptive": 8.993975194451762
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.03207759069851699,
+                  "lower_in": 13,
+                  "paired95": [
+                    -0.05355976331574436,
+                    -0.011677507354546838
+                  ]
+                },
+                "recurrent": {
+                  "mean": -0.4493280969715317,
+                  "lower_in": 12,
+                  "paired95": [
+                    -0.832610888850204,
+                    -0.10209159931477207
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 4.218151585630752,
+                "recurrent": 5.293064080796452,
+                "adaptive": 4.187865848495287
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.030285737135463734,
+                  "lower_in": 11,
+                  "paired95": [
+                    -0.05112971795461062,
+                    -0.009995281700575846
+                  ]
+                },
+                "recurrent": {
+                  "mean": -1.105198232301164,
+                  "lower_in": 18,
+                  "paired95": [
+                    -1.5168500837223187,
+                    -0.7660158005961005
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "200": {
+          "all": {
+            "people": 19,
+            "windows": 2988,
+            "segment_px": {
+              "mean": {
+                "hold": 11.901434836891557,
+                "recurrent": 12.65082319833178,
+                "adaptive": 11.89904308865188
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.002391748239676554,
+                  "lower_in": 9,
+                  "paired95": [
+                    -0.03168546478931762,
+                    0.026958692536374014
+                  ]
+                },
+                "recurrent": {
+                  "mean": -0.7517801096798997,
+                  "lower_in": 17,
+                  "paired95": [
+                    -1.3384393382726794,
+                    -0.22391677054447515
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 25.558726713382754,
+                "recurrent": 24.43701973821688,
+                "adaptive": 25.422294393434118
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.136432319948643,
+                  "lower_in": 16,
+                  "paired95": [
+                    -0.1835972374192269,
+                    -0.09240885453447767
+                  ]
+                },
+                "recurrent": {
+                  "mean": 0.9852746552172317,
+                  "lower_in": 7,
+                  "paired95": [
+                    -0.212725506330578,
+                    2.2052900034152962
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 22.298223592043588,
+                "recurrent": 21.187553687670146,
+                "adaptive": 22.146392258469326
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.1518313335742721,
+                  "lower_in": 16,
+                  "paired95": [
+                    -0.202865299252703,
+                    -0.10472651514834584
+                  ]
+                },
+                "recurrent": {
+                  "mean": 0.958838570799176,
+                  "lower_in": 7,
+                  "paired95": [
+                    -0.1959883012318253,
+                    2.1280477709622554
+                  ]
+                }
+              }
+            }
+          },
+          "wrists": {
+            "people": 19,
+            "windows": 1242,
+            "segment_px": {
+              "mean": {
+                "hold": 19.03538748981622,
+                "recurrent": 18.75917695118078,
+                "adaptive": 19.002437074546126
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.032950415270090745,
+                  "lower_in": 14,
+                  "paired95": [
+                    -0.08932116093684736,
+                    0.019552060847238175
+                  ]
+                },
+                "recurrent": {
+                  "mean": 0.24326012336534997,
+                  "lower_in": 9,
+                  "paired95": [
+                    -0.7049950022887892,
+                    1.1826893886414125
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 38.191953200779786,
+                "recurrent": 34.028242954960945,
+                "adaptive": 37.95361964469347
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.23833355608632126,
+                  "lower_in": 19,
+                  "paired95": [
+                    -0.3351537145103819,
+                    -0.15267103852633482
+                  ]
+                },
+                "recurrent": {
+                  "mean": 3.9253766897325275,
+                  "lower_in": 5,
+                  "paired95": [
+                    1.6799094506430088,
+                    6.289193846005545
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 36.09349209643079,
+                "recurrent": 30.990655800061543,
+                "adaptive": 35.82678576365699
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.266706332773789,
+                  "lower_in": 19,
+                  "paired95": [
+                    -0.3743900925900823,
+                    -0.17067571724251984
+                  ]
+                },
+                "recurrent": {
+                  "mean": 4.836129963595454,
+                  "lower_in": 4,
+                  "paired95": [
+                    2.6949981332461608,
+                    7.0331360235831974
+                  ]
+                }
+              }
+            }
+          },
+          "ankles": {
+            "people": 19,
+            "windows": 1746,
+            "segment_px": {
+              "mean": {
+                "hold": 4.767482183966892,
+                "recurrent": 6.54246944548278,
+                "adaptive": 4.795649102757629
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": 0.028166918790736892,
+                  "lower_in": 4,
+                  "paired95": [
+                    0.004285539639775739,
+                    0.055335855430723654
+                  ]
+                },
+                "recurrent": {
+                  "mean": -1.7468203427251503,
+                  "lower_in": 19,
+                  "paired95": [
+                    -2.12115794041166,
+                    -1.4224899106817905
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 12.925500225985719,
+                "recurrent": 14.845796521472817,
+                "adaptive": 12.890969142174752
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.034531083810964654,
+                  "lower_in": 11,
+                  "paired95": [
+                    -0.063127489308899,
+                    -0.007860107931359758
+                  ]
+                },
+                "recurrent": {
+                  "mean": -1.9548273792980655,
+                  "lower_in": 18,
+                  "paired95": [
+                    -2.664064712145457,
+                    -1.318136800424109
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 8.502955087656407,
+                "recurrent": 11.384451575278753,
+                "adaptive": 8.465998753281653
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.03695633437475393,
+                  "lower_in": 10,
+                  "paired95": [
+                    -0.07011972624776427,
+                    -0.0067126777290292365
+                  ]
+                },
+                "recurrent": {
+                  "mean": -2.9184528219971004,
+                  "lower_in": 19,
+                  "paired95": [
+                    -3.5888981140311524,
+                    -2.326497175705418
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "300": {
+          "all": {
+            "people": 19,
+            "windows": 2986,
+            "segment_px": {
+              "mean": {
+                "hold": 10.997491421509901,
+                "recurrent": 12.080948208468863,
+                "adaptive": 10.981456036011297
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.016035385498599685,
+                  "lower_in": 11,
+                  "paired95": [
+                    -0.03197338894250089,
+                    -0.0012829214916396478
+                  ]
+                },
+                "recurrent": {
+                  "mean": -1.0994921724575655,
+                  "lower_in": 19,
+                  "paired95": [
+                    -1.5098816049380739,
+                    -0.7739089714855512
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 32.059462226147474,
+                "recurrent": 33.15306060784066,
+                "adaptive": 31.938282854742308
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.12117937140517131,
+                  "lower_in": 14,
+                  "paired95": [
+                    -0.18404448078173438,
+                    -0.06720793874639355
+                  ]
+                },
+                "recurrent": {
+                  "mean": -1.2147777530983506,
+                  "lower_in": 12,
+                  "paired95": [
+                    -3.154641247575814,
+                    0.44725898625044197
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 29.04459982483737,
+                "recurrent": 30.435836425229738,
+                "adaptive": 28.913793550404126
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.13080627443323342,
+                  "lower_in": 15,
+                  "paired95": [
+                    -0.19606040805367234,
+                    -0.07545585817869545
+                  ]
+                },
+                "recurrent": {
+                  "mean": -1.5220428748255976,
+                  "lower_in": 14,
+                  "paired95": [
+                    -3.409620807370685,
+                    0.10081884419774396
+                  ]
+                }
+              }
+            }
+          },
+          "wrists": {
+            "people": 19,
+            "windows": 1241,
+            "segment_px": {
+              "mean": {
+                "hold": 17.766521422224493,
+                "recurrent": 18.616939464837625,
+                "adaptive": 17.714676828609505
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.05184459361498281,
+                  "lower_in": 14,
+                  "paired95": [
+                    -0.08316646129362655,
+                    -0.022587447758838964
+                  ]
+                },
+                "recurrent": {
+                  "mean": -0.9022626362281166,
+                  "lower_in": 15,
+                  "paired95": [
+                    -1.5212556427159336,
+                    -0.4127550507049646
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 48.74416081654476,
+                "recurrent": 47.47555295670156,
+                "adaptive": 48.52954463106067
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.21461618548408942,
+                  "lower_in": 16,
+                  "paired95": [
+                    -0.32984801997109076,
+                    -0.11624082890208828
+                  ]
+                },
+                "recurrent": {
+                  "mean": 1.0539916743591211,
+                  "lower_in": 9,
+                  "paired95": [
+                    -2.0121352125834346,
+                    4.007958597961815
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 46.963367261209406,
+                "recurrent": 45.18546878924801,
+                "adaptive": 46.72555263811329
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.23781462309611898,
+                  "lower_in": 17,
+                  "paired95": [
+                    -0.359010613183615,
+                    -0.1340374997213951
+                  ]
+                },
+                "recurrent": {
+                  "mean": 1.5400838488652697,
+                  "lower_in": 9,
+                  "paired95": [
+                    -1.389647747726215,
+                    4.300033777782846
+                  ]
+                }
+              }
+            }
+          },
+          "ankles": {
+            "people": 19,
+            "windows": 1745,
+            "segment_px": {
+              "mean": {
+                "hold": 4.228461420795307,
+                "recurrent": 5.5449569521001045,
+                "adaptive": 4.24823524341309
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": 0.019773822617783276,
+                  "lower_in": 5,
+                  "paired95": [
+                    -0.004420080223425083,
+                    0.03991248386607423
+                  ]
+                },
+                "recurrent": {
+                  "mean": -1.2967217086870146,
+                  "lower_in": 19,
+                  "paired95": [
+                    -1.5458573151888277,
+                    -1.0827091061321668
+                  ]
+                }
+              }
+            },
+            "endpoint_px": {
+              "mean": {
+                "hold": 15.374763635750188,
+                "recurrent": 18.830568258979756,
+                "adaptive": 15.347021078423936
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.027742557326253758,
+                  "lower_in": 11,
+                  "paired95": [
+                    -0.05543254632230725,
+                    -0.0018024621294840224
+                  ]
+                },
+                "recurrent": {
+                  "mean": -3.4835471805558207,
+                  "lower_in": 19,
+                  "paired95": [
+                    -4.687420266076273,
+                    -2.511212918658112
+                  ]
+                }
+              }
+            },
+            "displacement_px": {
+              "mean": {
+                "hold": 11.125832388465334,
+                "recurrent": 15.686204061211447,
+                "adaptive": 11.102034462694986
+              },
+              "adaptive_minus": {
+                "hold": {
+                  "mean": -0.023797925770348168,
+                  "lower_in": 9,
+                  "paired95": [
+                    -0.05043400092821798,
+                    0.0008723388275832199
+                  ]
+                },
+                "recurrent": {
+                  "mean": -4.584169598516463,
+                  "lower_in": 19,
+                  "paired95": [
+                    -5.759703967266651,
+                    -3.611917126794788
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

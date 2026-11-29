@@ -17,6 +17,7 @@ export function bindGraspPanel(dialog, close, replay) {
     section.hidden=true;dialog.classList.remove('ns-grasp-open');iframe?.remove();iframe=null;
   }
   const studies={
+    paths:{label:'Wrist and ankle paths',title:'Measured movement and three-step forecasts',page:'./paths/index.html'},
     fingers:{label:'Finger movement',title:'Finger bends and forearm recordings',page:'./fingers/index.html'},
     fingerRanges:{label:'Finger forecast ranges',title:'Check a forecast against a later finger angle',page:'./fingers/range.html'},
     partialFingers:{label:'Partly visible hands',title:'Finger forecasts with part of the hand out of view',page:'./fingers/partial.html'},

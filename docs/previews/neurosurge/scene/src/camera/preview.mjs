@@ -24,7 +24,7 @@ export function createCameraPreview(video) {
   function setMirrored(mirrored) {
     video.style.transform = overlay.style.transform = mirrored ? 'scaleX(-1)' : 'none';
   }
-  function draw(paths, pose, width, height) {
+  function draw(paths, pose, width, height, traces=[]) {
     const limbs = trackedLimbs(pose).filter(limb => paths?.[limb]);
     if (!ctx || limbs.length === 0 || !width || !height) { clear(); return; }
 
@@ -61,6 +61,22 @@ export function createCameraPreview(video) {
         ctx.strokeStyle = '#132b35';
         ctx.lineWidth = 2;
         ctx.stroke();
+      }
+    }
+    for(const trace of traces){
+      for(const [points,forecast] of [[trace.history,false],[trace.forecast,true]]){
+        if(points.length<2)continue;
+        ctx.save();ctx.lineWidth=thickness+1;
+        ctx.strokeStyle=forecast?'#fff0a5':'#66cfff';
+        ctx.setLineDash(forecast?[thickness*2,thickness*1.5]:[]);
+        ctx.beginPath();ctx.moveTo(...points[0]);
+        for(const p of points.slice(1))ctx.lineTo(...p);
+        ctx.stroke();
+        if(forecast){
+          ctx.fillStyle='#ffe27a';
+          for(const p of points.slice(1)){ctx.beginPath();ctx.arc(p[0],p[1],thickness,0,2*Math.PI);ctx.fill();}
+        }
+        ctx.restore();
       }
     }
     overlay.hidden = false;

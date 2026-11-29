@@ -1,0 +1,20 @@
+{
+  "name": "NeuroTranslate 0.1 wrist and ankle paths",
+  "history_bins": 8,
+  "history_bin_ms": 40,
+  "intervals_ms": [
+    100,
+    200,
+    300
+  ],
+  "chosen": "attention_pooled",
+  "fit_sources": [
+    "WAY-EEG-GAL",
+    "CMU motion capture"
+  ],
+  "seed": 292030,
+  "architecture": "48-wide recurrent multi-head attention. The same two temporal blocks run twice. Eight scalar coefficients per interval combine past direction vectors.",
+  "selection": "Equal weights for the grasp and motion-capture development sets. Hold, recent velocity, three-horizon linear filters and three recurrent fits compared before the held results.",
+  "sample_precision": "Training and compact weights use float32. Linear system fits and assessment reductions use float64. Synthetic projection is an orthographic training augmentation.",
+  "checkpoint_sha256": "2ec7d0672739f706bb21f07126e0dec6acee95a21e1be0c3e7c1fde8cbd02db0"
+}

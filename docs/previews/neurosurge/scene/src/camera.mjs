@@ -1,6 +1,7 @@
 // Opt-in control. No camera, worker, or model asset is opened during construction.
 import {bindLiveBends} from './joint/movement/bends/live-bends.mjs';
 import {bindFingerFeedback} from './joint/fingers/live.mjs';
+import {bindMovementPaths} from './joint/paths/live.mjs';
 import {createLimbTake, createTakeTimeline, createVideoTakeWindow, pictureOffsetMs, TAKE_LIMIT_MS} from './camera/limb-take.mjs';
 import {createCameraPreview} from './camera/preview.mjs';
 import {ankleNames, calibratedPose, hipJoints, kneeJoints, sideLegs, trackedLimbs, trackingChoices as choices} from './camera/limb-pose.mjs';
@@ -69,7 +70,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   let sourceMode = 'camera', sourceSelect, fileWrap, fileInput, videoSave, videoSaveStatus, videoTake;
   let pictureWrap, pictureFiles, pictureTimes, pictureNames, pictureSave, pictureTake;
   let limb = 'rightArm', selection = 0;
-  let take, liveBends, fingerFeedback;
+  let take, liveBends, fingerFeedback, movementPaths;
   const emit = onPose || (result => onArmPose({joints: result?.joints ?? null}));
   const clearPose = () => { preview?.clear(); feedback?.clear(); emit(null); };
   function clearVideoTake() {
@@ -143,6 +144,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   function resetTracking(session, expiresAt) {
     liveBends?.reset();
     fingerFeedback?.reset();
+    movementPaths?.reset();
     take?.observe(null, expiresAt, expiresAt !== undefined);
     session.knees = {};
     clearPose();
@@ -163,6 +165,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     take?.interrupt('Take cancelled on limb change.');
     if (!current && !fromChooser) return;
     limb = value;
+    movementPaths?.source(sourceMode, limb);
     updateHandSearch();
     clearVideoTake();
     clearPictureTake();
@@ -380,13 +383,15 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       });
       liveBends = bindLiveBends(document);
       fingerFeedback = bindFingerFeedback(document);
-      panel.append(liveBends.element, fingerFeedback.element);
+      movementPaths = bindMovementPaths(document);
+      panel.append(liveBends.element, fingerFeedback.element, movementPaths.element);
       host.appendChild(panel);
     }
     updateHandSearch();
     panel.hidden = false;
     liveBends.source(sourceMode === 'camera');
     fingerFeedback.source(sourceMode, limb);
+    movementPaths.source(sourceMode, limb);
     const recorded = sourceMode === 'clip';
     const pictures = sourceMode === 'stills';
     updateCameraChooser();
@@ -411,6 +416,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   function stop(message) {
     liveBends?.source(false);
     fingerFeedback?.source(null, null);
+    movementPaths?.source(null, null);
     take?.interrupt('Take cancelled.');
     const session = current;
     current = null;
@@ -616,7 +622,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
               else fingerFeedback.reset();
             }
             emit(result, limb);
-            preview.draw(data.limbPaths, result, ...session.frameSize);
+            const paths=movementPaths?.observe(capturedAt,fresh?data.limbPaths:null,...session.frameSize);
+            preview.draw(data.limbPaths, result, ...session.frameSize,paths);
             if (fresh) feedback.show(choices[limb].parts, observed, tracked);
             else feedback.clear();
             if (take.recording && data.wrists) take.observe(tracked, capturedAt, false, data.wrists, data.armGeometry);
@@ -700,7 +707,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         videoTake.observe(tracked, frame.t * 1000, frame.wrists, frame.armGeometry);
         const result = fingerFeedback?.wants() ? fingerFeedback.observe(frame.t*1000,frame.fingerAngles,tracked,frame.fingerSources) : tracked;
         emit(result, limb);
-        preview.draw(frame.limbPaths, result, frame.w, frame.h);
+        const paths=movementPaths?.observe(frame.t*1000,frame.limbPaths,frame.w,frame.h);
+        preview.draw(frame.limbPaths, result, frame.w, frame.h,paths);
         feedback.show(choices[limb].parts, frame.pose, tracked, true);
         show(handTrackingMessages[frame.handStatus] ??
           (result ? 'Following the selected limb in the video.' : 'No usable pose in this frame.'), true);

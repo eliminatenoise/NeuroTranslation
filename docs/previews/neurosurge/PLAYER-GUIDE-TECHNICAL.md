@@ -6,6 +6,14 @@ The compact model issues 300 ms forecasts from eight 50 ms observations. The cam
 
 
 
+## Wrist and ankle paths
+
+F → Compare limb paths opens recorded 3D trajectories with separate 100, 200 and 300 ms endpoints. Show later measurements displays interval and endpoint errors in millimetres. Choose the recurrent checkpoint, fixed linear filter, continued recent velocity or held position.
+
+In C, enable Show the tracked path and forecast for a wrist or ankle. Up to 24 earlier camera outcomes set a separate weight for each endpoint. Compared with holding, mean 300 ms optical endpoint errors fell by 0.265 px on MoVi and 0.121 px on SUMediPose. MoVi ankle error increased by 0.356 px.
+
+[Open the recorded paths](scene/src/joint/paths/)
+
 ## Finger forecast ranges
 
 Press F and enter “compare hand ranges” for the recorded example. Press C for a live camera or local video, select a hand, enable the finger forecast and then “Show the range for a camera estimate”. The compact model uses eight 50 ms samples. The centre is the current angle plus 25% of its predicted change at 300 ms. The separate virtual-hand drive uses its selected forecast method.
@@ -82,7 +90,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-range-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/limb-paths-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Input and movement
 
