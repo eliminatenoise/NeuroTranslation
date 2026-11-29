@@ -830,7 +830,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     openGlovePractice(target) {
       if (disposed || current || take?.playing) return false;
       if (sourceMode === 'stills') sourceMode='camera';
-      show(beforeStart(),false);sourceSelect.value=sourceMode;choose('rightHand',true);
+      const side=target.side??'rightHand';if(!['leftHand','rightHand'].includes(side))return false;
+      show(beforeStart(),false);sourceSelect.value=sourceMode;choose(side,true);
       glovePractice.begin(target);refreshCameras();startButton.focus({preventScroll:true});return true;
     },
     openHandCue(side) {

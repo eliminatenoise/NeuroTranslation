@@ -2,7 +2,7 @@
 
 Press F and choose Compare finger motion to replay a recording or its forecast on either virtual hand. Press C, choose a hand, then select Start camera. Enable Predict finger bends 0.30 s ahead to check predictions against later camera frames. [Open the finger viewer](../scene/src/joint/fingers/index.html).
 
-[Play Lite](../scene/example/preview.html?edition=lite) · [Download the offline preview](https://github.com/eliminatenoise/NeuroTranslation/releases/download/continuous-hand-2026-11-30/NeuroSurge-Lite.zip) · [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Technical guide](technical.html) · [Simple guide](simple.html)
+[Play Lite](../scene/example/preview.html?edition=lite) · [Download the offline preview](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grasp-load-2026-11-30/NeuroSurge-Lite.zip) · [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Technical guide](technical.html) · [Simple guide](simple.html)
 
 Both editions use the same game, 3D shapes and controls. Lite compresses the mesh packs without changing their decoded bytes. The five packs, index and body rig use 4,999,707 bytes in Lite and 5,995,969 bytes in Full. When the browser needs the local 142,385-byte Brotli module, the Lite total for those assets and the module is 5,142,092 bytes.
 
@@ -11,6 +11,12 @@ To play offline, extract **NeuroSurge-Lite.zip**. It includes the game and one s
 The mesh records, source hashes, source file lengths, comments, object IDs, positions, triangles and rig bytes are identical to Full after decoding. Run `node tools/build-lite-packs.mjs --check` from the repository to rebuild the encoding and compare it with the stored files. The checked build uses Node.js 26.8.2 with Brotli 1.2.0. The [asset attribution index](../ASSET-ATTRIBUTION-INDEX.md), [credits and licences](../CREDITS-AND-LICENCES.md) and [decoder licences](BROTLI-THIRD-PARTY.txt) identify the original work.
 
 
+
+## Finger movement and grip force
+
+Press F and choose Compare grasp loads. Select an object, a sensor input and a forecast time. Reveal the later fingertip forces and the change in bottle height. You can replay the movement on the matching virtual hand. To compare your movement, first reveal the later recording. Choose Compare my hand movement and start a camera or local video. With the four long fingers of the selected hand visible, choose Set my starting posture. The comparison uses the change in finger bend. The forces shown belong to the recorded volunteer.
+
+[Compare a recorded grasp](../scene/src/joint/grasp-load/)
 
 ## Finger movement and pressing force
 

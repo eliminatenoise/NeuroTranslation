@@ -1,3 +1,4 @@
+import {validate as validGraspLoad} from './grasp-load/recording.mjs';
 import {validSelection} from './untimed-hand/recording.mjs';
 /** Keep the game paused while the player examines an archived recording. */
 export function bindGraspPanel(dialog, close, replay) {
@@ -13,7 +14,7 @@ export function bindGraspPanel(dialog, close, replay) {
   const style=doc.createElement('style');
   style.textContent='dialog.ns-grasp-open{box-sizing:border-box;width:min(96vw,1140px);max-width:96vw;max-height:93vh;padding:12px;overflow:auto} [data-grasp-study]>div{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}[data-grasp-study] h2{margin:0;font:600 1rem system-ui,sans-serif}[data-grasp-study] iframe{display:block;width:100%;height:73vh;border:0;border-radius:6px}';
   doc.head.append(style);
-  let iframe=null,motorCueView=null,gloveView=null,continuousView=null;
+  let iframe=null,motorCueView=null,gloveView=null,continuousView=null,graspLoadView=null;
   const gloveMethods=new Set(['combined','no_muscle','personal','still','motion','earlier_trial','words','overlap','family','mismatch']);
   function rememberGlove(id,horizon,method){
     if(typeof id==='string'&&/^trial-0[1-8]$/.test(id)&&[0,1,2].includes(horizon)&&gloveMethods.has(method)){
@@ -25,6 +26,7 @@ export function bindGraspPanel(dialog, close, replay) {
     section.hidden=true;dialog.classList.remove('ns-grasp-open');iframe?.remove();iframe=null;
   }
   const studies={
+    graspLoad:{label:'Finger movement and grip force',title:'Measured finger movement and grip force',page:'./grasp-load/index.html'},
     continuousHand:{label:'Finger movement and pressing force',title:'Finger movement and pressing force',page:'./untimed-hand/index.html'},
     glove:{label:'Hand instructions and finger bends',title:'Glove measurements and hand forecasts',page:'./glove/index.html'},
     cues:{label:'Scalp signals and movement cues',title:'Scalp signals and movement cues',page:'./cues/index.html'},
@@ -39,7 +41,7 @@ export function bindGraspPanel(dialog, close, replay) {
     phone:{label:'Knee movement',title:'Phone and optical motion',page:'./movement/phone/index.html'},
     movement:{label:'Movement forecasts',title:'Movement forecasts across recordings',page:'./movement/index.html'}
   };
-  function open(study='grasp') {
+  function open(study='grasp', caseId=null) {
     const model=studies[study];
     if(!model)return;
     reset();
@@ -49,6 +51,11 @@ export function bindGraspPanel(dialog, close, replay) {
     iframe.allow="camera 'none'; microphone 'none'; geolocation 'none'";
     iframe.referrerPolicy='no-referrer';
     const target=new URL(model.page,import.meta.url);
+    if(study==='graspLoad'){
+      if(graspLoadView && (!caseId || caseId===graspLoadView.id))
+        for(const [key,value] of Object.entries(graspLoadView))target.searchParams.set(key,String(value));
+      if(caseId && /^case-[1-6]$/.test(caseId))target.searchParams.set('id',caseId);
+    }
     if(study==='continuousHand'&&continuousView){
       for(const key of ['id','mode','method','bin','horizon'])target.searchParams.set(key,String(continuousView[key]));
     }
@@ -77,6 +84,18 @@ export function bindGraspPanel(dialog, close, replay) {
       if(event.data?.type==='ns-finger-replay'){
         const {person,side,method,mode}=event.data;
         replay({kind:'recorded-fingers',person,side,method,mode},message=>send({type:'ns-finger-error',message}));
+      }
+    } else if(samePage(studies.graspLoad.page)){
+      if(event.data==='ns-grasp-load-ready')send('ns-grasp-load-game');
+      const selection=event.data?.selection;
+      if(validGraspLoad(selection) && ['ns-grasp-load-selection','ns-grasp-load-play'].includes(event.data.type)){
+        const {id,bin,context,lead,method,mode}=selection;
+        graspLoadView={id,bin,context,lead,method,mode};
+        const play=event.data.play;
+        if(event.data.type==='ns-grasp-load-play' && ['forecast','measured','practice'].includes(play)){
+          replay({...graspLoadView,kind:play==='practice'?'grasp-load-practice':'grasp-load-replay',play},
+            message=>send({type:'ns-grasp-load-error',message}));
+        }
       }
     } else if(samePage(studies.continuousHand.page)){
       if(event.data==='ns-continuous-ready')send('ns-continuous-game');

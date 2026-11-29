@@ -34,7 +34,7 @@ export function bindGlovePractice(doc) {
   let target=null,trial=null,source='',selected='';
   function clear(){target=null;trial=null;box.hidden=true;status.textContent='';}
   function description(){return labels.map((name,i)=>name+' '+target.target[i].toFixed(1)+'°').join(', ');}
-  function sync(){box.hidden=!target||!['clip','camera'].includes(source)||selected!=='rightHand';}
+  function sync(){box.hidden=!target||!['clip','camera'].includes(source)||selected!==(target.side??'rightHand');}
   function reset(){if(trial&&!trial.result){trial.reset();status.textContent='Tracking paused. Show all four middle knuckles to set a fresh starting posture.';}}
   go.onclick=()=>{
     if(!target||box.hidden)return;
@@ -47,14 +47,16 @@ export function bindGlovePractice(doc) {
     source=kind;selected=limb;sync();
   },begin(data){
     new RelativeHandTrial(data.target,data.lead);
-    target=data;trial=null;sync();intro.textContent=data.label+' · target change over '+data.lead+' ms. '+description()+'.';
-    status.textContent='Start the camera or local video, then choose Set my starting posture. The camera and glove estimate joint angles in different ways.';
+    target=data;trial=null;sync();
+    const optical=data.kind==='optical-marker';
+    legend.textContent=optical?'Compare with recorded optical markers':'Compare with a glove recording';intro.textContent=data.label+' · target change over '+data.lead+' ms. '+description()+'.';
+    status.textContent='Start the camera or local video, then choose Set my starting posture. '+(optical?'The camera measures changes in visible finger bend. Fingertip forces belong to the archive.':'The camera and glove estimate joint angles in different ways.');
   },wants:()=>Boolean(trial&&!trial.result&&!box.hidden),observe(t,angles){
     if(!trial||trial.result||box.hidden)return;
-    trial.observe(t,angles?.rightHand);
+    trial.observe(t,angles?.[target.side??'rightHand']);
     if(trial.result){
       const {change,time,difference}=trial.result;
-      status.textContent='Camera change over '+time.toFixed(0)+' ms: '+labels.map((v,i)=>v+' '+change[i].toFixed(1)+'°').join(', ')+'. Average difference from the recorded glove change: '+(difference.reduce((a,b)=>a+b,0)/4).toFixed(1)+'°. Repeat to compare another attempt.';
+      status.textContent='Camera change over '+time.toFixed(0)+' ms: '+labels.map((v,i)=>v+' '+change[i].toFixed(1)+'°').join(', ')+'. Mean difference from the recorded '+(target.kind==='optical-marker'?'marker':'glove')+' change '+(difference.reduce((a,b)=>a+b,0)/4).toFixed(1)+'°. Repeat to compare another attempt.';
     }else if(trial.baseline){status.textContent='Starting posture recorded. Measuring the change.';}
   }};
 }

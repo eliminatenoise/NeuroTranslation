@@ -6,6 +6,12 @@ Press F and choose Compare finger motion to replay a recording or its forecast o
 
 
 
+## Finger movement and grip force
+
+Press F and choose Compare grasp loads. Select an object, a sensor input and a forecast time. Reveal the later fingertip forces and the change in bottle height. You can replay the movement on the matching virtual hand. To compare your movement, first reveal the later recording. Choose Compare my hand movement and start a camera or local video. With the four long fingers of the selected hand visible, choose Set my starting posture. The comparison uses the change in finger bend. The forces shown belong to the recorded volunteer.
+
+[Compare a recorded grasp](scene/src/joint/grasp-load/)
+
 ## Finger movement and pressing force
 
 Press F, then select Compare finger movement and force. Move the time slider before looking at the answer. The first hand shows the prediction. Reveal the later glove reading to see how the volunteer actually moved. You can play either movement on the virtual hand. For your own hand, type “forecast my right hand” in the Command box or choose a hand in C. Enable hand forecast, then start your camera or play a local video. After stopping, “replay my right finger forecast” and “replay my right hand movement” play the most recent completed comparison. Substitute left for a left-hand recording.
@@ -116,7 +122,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/continuous-hand-2026-11-30/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grasp-load-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Move a body part from the brain
 

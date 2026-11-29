@@ -1,3 +1,4 @@
+import {practiceTarget as graspCameraTarget, take as graspLoadTake} from './joint/grasp-load/recording.mjs';
 import {archivedHand} from './joint/untimed-hand/recording.mjs';
 import {gloveTake,targetForCamera} from './joint/glove/recording.mjs';
 import {gripRequest,gripTake} from './joint/grips/recording.mjs';
@@ -200,9 +201,9 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     const version = searchVersion;
     try {
       if (canReplayArchive && !canReplayArchive()) throw new Error('Stop the current camera or replay before playing an archive.');
-      if(request.kind==='glove-practice'){
+      if(request.kind==='glove-practice'||request.kind==='grasp-load-practice'){
         if(!openGlovePractice)throw Error('The camera comparison is unavailable in this build.');
-        const target=await targetForCamera(request.id,request.horizon);
+        const target=request.kind==='grasp-load-practice'?await graspCameraTarget(request):await targetForCamera(request.id,request.horizon);
         if(!dialog.open||version!==searchVersion)return;
         if(canReplayArchive&&!canReplayArchive())throw Error('Finish the current recording or replay first.');
         dismiss(()=>openGlovePractice(target));return;
@@ -214,7 +215,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
         if(canReplayArchive && !canReplayArchive())throw Error('Finish the current recording or replay first.');
         dismiss(()=>openHandCue(side));return;
       }
-      const openTake = {'continuous-hand':archivedHand,'glove-trajectory':gloveTake,'recorded-grip':gripTake,'recorded-fingers':fingerTake,'movement-cue':cueTake,'estimated-movement-cue':cueTake}[request.kind] ?? archiveTake;
+      const openTake = {'grasp-load-replay':graspLoadTake,'continuous-hand':archivedHand,'glove-trajectory':gloveTake,'recorded-grip':gripTake,'recorded-fingers':fingerTake,'movement-cue':cueTake,'estimated-movement-cue':cueTake}[request.kind] ?? archiveTake;
       const {take, label} = await openTake(request);
       if (!dialog.open || version !== searchVersion) return;
       if (canReplayArchive && !canReplayArchive()) throw new Error('The recorder is busy. Stop it before playing an archive.');
@@ -364,6 +365,12 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
         else message.textContent='Hand tracking is unavailable in this build.';
       }
       return;
+    }
+    const graspCases={'compare grasp loads':null,'show the full bottle grasp':'case-1',
+      'show the half-full bottle grasp':'case-2','show the soft ellipsoid grasp':'case-4',
+      'show left hand grasp':'case-6','show the left hand grasp':'case-6'};
+    if(event.submitter?.hasAttribute('data-grasp-load')||Object.hasOwn(graspCases,text)){
+      clearSearch();stopVoice();form.hidden=true;graspStudy.open('graspLoad',graspCases[text]??null);return;
     }
     if (event.submitter?.hasAttribute('data-continuous-hand') || ['compare continuous hand forecasts','compare finger movement and force'].includes(text)) {
       clearSearch();stopVoice();form.hidden=true;graspStudy.open('continuousHand');return;

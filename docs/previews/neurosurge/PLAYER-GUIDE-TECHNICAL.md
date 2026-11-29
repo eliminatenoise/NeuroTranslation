@@ -6,6 +6,12 @@ The compact model issues 300 ms forecasts from eight 50 ms observations. The cam
 
 
 
+## Finger movement and grip force
+
+Press F and choose Compare grasp loads. Select an object, a sensor input and a forecast time. Reveal the later fingertip forces and the change in bottle height. You can replay the movement on the matching virtual hand.
+
+[Compare a recorded grasp](scene/src/joint/grasp-load/)
+
 ## Finger movement and pressing force
 
 F opens Compare finger movement and force. Select the issue time and sensor inputs, compare a 100, 300 or 600 ms forecast with the later measured angles, and replay the selected movement. The pressing exercise has six calibrated sensors and a separate 14-person summary. F accepts “forecast my left hand”, “forecast my right hand” and “forecast both hands”. C starts optical input only on request. The default holds the most recent visible angle. Optional forecasts and subsequent camera estimates can be replayed on the virtual hand after capture ends.
@@ -108,7 +114,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/continuous-hand-2026-11-30/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grasp-load-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Input and movement
 
