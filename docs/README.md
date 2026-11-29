@@ -9,6 +9,7 @@ This folder is served as [eliminatenoise.github.io/NeuroTranslation](https://eli
 | [Handle force in a reach forecast](https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/handle-force/) | See what force measured under the handle added to forecasts of movement and brain activity in one macaque recording. |
 | [Twenty milliseconds of a grasp](https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/grasp-sensor/) | Compare forecasts from six sensors in one recording. See what changes when the same model also gets earlier brain activity. |
 | [Fingertip touch](https://eliminatenoise.github.io/NeuroTranslation/touch-feedback/) | Try an eight-task model and compare forecasts of measured nerve spikes in three new people. |
+| [Recorded hand grips](previews/neurosurge/scene/src/joint/grips/) | Replay three grips and run a forecast from earlier scalp and muscle readings. |
 | [Elbow and knee replay](previews/neurosurge/scene/src/joint/movement/bends/) | Estimate joint bend, reveal the optical reference and replay the recording in Full or Lite. |
 | [Phone and optical knee motion](previews/neurosurge/scene/src/joint/movement/phone/) | Rotate recorded optical markers and compare knee-height forecasts with later measurements. |
 | [`START.html`](https://eliminatenoise.github.io/NeuroTranslation/START.html) | The start page. The finding so far, invented examples to try, and a list that matches each open dataset to the page that reads it. |

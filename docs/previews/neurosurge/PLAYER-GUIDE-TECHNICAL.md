@@ -2,6 +2,10 @@
 
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Simple guide](PLAYER-GUIDE.md)
 
+## Replay a hand grip
+
+Press F and enter `replay thumb and ring finger` to move the player and mirror on the recorded clock. Choose **Compare recorded hand grips** to follow the scalp and muscle readings. **Stop grip replay** returns control immediately. [View the three recordings](scene/src/joint/grips/index.html)
+
 ## Replay a recorded movement
 
 Press F and enter `replay phone high knees` to move the player and mirror. Choose **Replay elbow and knee movement** to compare the measured version with a model estimate. In the C recorder, **Show estimate** reads a visible bend locally. **Start camera** opens the camera when you choose it. [Replay and instructions](scene/src/joint/movement/bends/index.html)
@@ -42,7 +46,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/joint-bend-replay-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-signals-2026-11-29/NeuroSurge-Lite.zip)
 
 ## Input and movement
 

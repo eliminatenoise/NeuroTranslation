@@ -1,3 +1,4 @@
+import {gripRequest,gripTake} from './joint/grips/recording.mjs';
 import {bindGraspPanel} from './joint/grasp-panel.mjs';
 import {parseGoal} from './joint/landmark.mjs';
 import {bindGripPreview, gripCommand} from './grip-preview/panel.mjs';
@@ -195,7 +196,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     const version = searchVersion;
     try {
       if (canReplayArchive && !canReplayArchive()) throw new Error('Stop the current camera or replay before playing an archive.');
-      const {take, label} = await archiveTake(request);
+      const {take, label} = await (request.kind === 'recorded-grip' ? gripTake(request) : archiveTake(request));
       if (!dialog.open || version !== searchVersion) return;
       if (canReplayArchive && !canReplayArchive()) throw new Error('The recorder is busy. Stop it before playing an archive.');
       dismiss(() => replayTake(take, label));
@@ -335,7 +336,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     }
     if (!event.submitter || event.submitter === form.querySelector('button[type=submit]')) {
       const words = field.value;
-      const archive = replayRequest(normalize(words));
+      const archive = gripRequest(normalize(words)) || replayRequest(normalize(words));
       if (archive) {
         playArchive(archive);
         return;
@@ -359,6 +360,13 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
         else { message.textContent = localGoalHelp; field.focus(); }
         return;
       }
+    }
+    if (event.submitter?.hasAttribute('data-recorded-grips') || ['show recorded grips','compare grip signals'].includes(normalize(field.value))) {
+      clearSearch();
+      stopVoice();
+      form.hidden = true;
+      graspStudy.open('grips');
+      return;
     }
     if (event.submitter?.hasAttribute('data-joint-bends') || ['compare joint bends','compare joint angles','show elbow and knee angles'].includes(normalize(field.value))) {
       clearSearch();

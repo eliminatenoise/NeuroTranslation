@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recorded grips · NeuroTranslate</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div><p class="project">NeuroTranslate</p><h1>Recorded hand grips</h1>
+<p class="intro">Choose a grip and press Play. Follow one person’s scalp and muscle readings from the go cue to the moment the object reaches the top of the rail.</p></div>
+<nav aria-label="Guides"><a href="simple.html">Simple guide</a><a href="technical.html">Technical guide</a></nav></header>
+<fieldset class="controls"><label>Grip recording<select id="trial" data-ready disabled></select></label>
+<label>Illustrated hand<select id="side" data-ready disabled><option value="recorded">As recorded</option><option value="left">Left</option><option value="right">Right</option></select></label>
+<button id="use-game" hidden type="button">Replay on player and mirror</button></fieldset>
+<div class="views">
+  <figure><figcaption><h2>Scalp electrodes</h2><span>Recorded voltage</span></figcaption><canvas id="head" tabindex="0" aria-label="Rotatable reference skull with 62 scalp electrodes"></canvas>
+    <p class="key"><i class="minus"></i> Negative <i class="zero"></i> At baseline <i class="plus"></i> Positive</p></figure>
+  <figure><figcaption><h2 id="hand-title">Hand illustration</h2><span>Reference anatomy</span></figcaption><canvas id="hand" tabindex="0" aria-label="Rotatable reference finger bones illustrating the selected grip"></canvas>
+    <p class="key">Gold bones participate in the illustrated grip. Drag either view or use its arrow keys to rotate.</p></figure>
+</div>
+<p id="graphics" hidden>3D graphics are unavailable in this browser. The recordings, model and timeline are available below.</p>
+<section class="timeline" aria-label="Recording playback"><button id="play" data-ready disabled type="button">Play</button>
+<label class="range">Time after the go cue<input id="time" data-ready disabled type="range" min="0" max="63" value="7" step="1"></label><output id="clock">0.00 s</output>
+<strong id="phase">Go cue</strong></section>
+<div class="marks"><button id="to-cue" data-ready disabled>Go cue</button><button id="to-touch" data-ready disabled>First contact</button><button id="to-top" data-ready disabled>Top of rail</button><span id="record"></span></div>
+<section id="charts"><h2>Electrical recordings</h2><div class="traces">
+<div><label>Scalp electrode<select id="scalp" data-ready disabled></select></label><output id="scalp-val"></output><canvas id="scalp-trace" aria-label="Scalp voltage over time"></canvas></div>
+<div><label>Muscle electrode<select id="muscle" data-ready disabled></select></label><output id="emg-val"></output><canvas id="emg-trace" aria-label="Muscle activity over time"></canvas></div></div>
+<p>Each value covers the preceding 50 milliseconds. The scalp reading is signed. The muscle reading measures signal size. Both use the same electrode’s quiet period as a reference.</p></section>
+<section class="model"><h2>Forecast the next 0.2 seconds</h2>
+<div class="controls"><label>Model input<select id="signals" data-ready disabled><option value="muscle">Muscles</option><option value="scalp">Scalp</option><option value="scalp-muscle">Scalp and muscles</option><option value="eyes">Eye electrodes</option></select></label>
+<label>Grip supplied to event forecast<select id="cue" data-ready disabled><option value="0">Unknown</option><option value="1">Thumb and index</option><option value="2">Thumb and ring</option><option value="3">Whole hand</option></select></label></div>
+<p id="unavailable" hidden>Forecast times run from the go cue to 2.40 seconds.</p>
+<div id="prediction"><p>Forecast interval <strong id="horizon"></strong></p><dl class="results"><div><dt>First contact</dt><dd id="chance-touch">—</dd></div><div><dt>Top of rail</dt><dd id="chance-lift">—</dd></div></dl>
+<h3>Inferred grip</h3><dl class="classes"><div><dt>Thumb and index</dt><dd id="pg">—</dd></div><div><dt>Thumb and ring</dt><dd id="ug">—</dd></div><div><dt>Whole hand</dt><dd id="wh">—</dd></div></dl>
+<h3>Later muscle signal</h3><p>Model <strong id="muscle-pred">—</strong> &nbsp; Recording <strong id="muscle-actual">Hidden</strong> &nbsp; <label><input type="checkbox" id="reveal" data-ready disabled> Reveal measurement</label></p>
+<p>The two numbers use log(1 + RMS relative to baseline). RMS is the average signal size after squaring the samples and taking the square root.</p></div></section>
+<footer><p>Finger angles come from the virtual hand. The experiment measured scalp and muscle signals, object contact and arrival at the top of the rail.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13287487/">Lomele and colleagues</a> · <a href="https://doi.org/10.17605/OSF.IO/RSV4Z">Grasping Box data</a> · <a href="credits.html">Sources and licences</a></p></footer>
+<p id="status" role="status">Opening the recordings…</p></main><script type="module" src="app.mjs"></script></body></html>

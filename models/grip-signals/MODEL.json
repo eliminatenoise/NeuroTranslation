@@ -1,0 +1,206 @@
+{
+  "compact": "transfer-pooled",
+  "fits": {
+    "linear-pooled": {
+      "family": "linear",
+      "subset": "pooled",
+      "parameters": 53427,
+      "best_step": 1040,
+      "steps": 1440,
+      "weights": "2bbc0e38f18b5cc8be4cfd64c94281d8dde95512389df5aa9cbe2adc8f1f9590",
+      "seed": 2026112953,
+      "batch": 192
+    },
+    "fresh-pooled": {
+      "family": "fresh",
+      "subset": "pooled",
+      "parameters": 60657,
+      "best_step": 1040,
+      "steps": 1440,
+      "weights": "094bd6e7304d894c337b513383385f6b8378125c45801d69a105bf914f3634e6",
+      "seed": 2026112953,
+      "batch": 192
+    },
+    "transfer-pooled": {
+      "family": "transfer",
+      "subset": "pooled",
+      "parameters": 60657,
+      "best_step": 1040,
+      "steps": 1440,
+      "weights": "53c0a71097120110eb9d46a1617cd2b639ac517ce6137146a03acfb6cd36cf01",
+      "seed": 2026112953,
+      "batch": 192
+    },
+    "fresh-box": {
+      "family": "fresh",
+      "subset": "box",
+      "parameters": 60657,
+      "best_step": 400,
+      "steps": 800,
+      "weights": "b7cf54f48da23ba4133a39721b821f1f276a28c686c7b381979ceaf5957616dc",
+      "seed": 2026112953,
+      "batch": 192
+    },
+    "transfer-box": {
+      "family": "transfer",
+      "subset": "box",
+      "parameters": 60657,
+      "best_step": 160,
+      "steps": 560,
+      "weights": "fcc40c91ab46d4e7f4c432ef0ad9e686795e450645c66fb8876b614bd3a8ac36",
+      "seed": 2026112953,
+      "batch": 192
+    }
+  },
+  "widths": [
+    320,
+    10,
+    45,
+    21
+  ],
+  "modalities": [
+    "scalp",
+    "eye",
+    "muscle",
+    "motion"
+  ],
+  "scalp": [
+    "Iz",
+    "O2",
+    "Oz",
+    "O1",
+    "PO8",
+    "PO4",
+    "POz",
+    "PO3",
+    "PO7",
+    "P8",
+    "P6",
+    "P4",
+    "P2",
+    "Pz",
+    "P1",
+    "P3",
+    "P5",
+    "P7",
+    "TP10",
+    "TP8",
+    "CP6",
+    "CP4",
+    "CP2",
+    "CPz",
+    "CP1",
+    "CP3",
+    "CP5",
+    "TP7",
+    "TP9",
+    "T8",
+    "C6",
+    "C4",
+    "C2",
+    "Cz",
+    "C1",
+    "C3",
+    "C5",
+    "T7",
+    "FT8",
+    "FC6",
+    "FC4",
+    "FC2",
+    "FCz",
+    "FC1",
+    "FC3",
+    "FC5",
+    "FT7",
+    "F8",
+    "F6",
+    "F4",
+    "F2",
+    "Fz",
+    "F1",
+    "F3",
+    "F5",
+    "F7",
+    "AF4",
+    "AFz",
+    "AF3",
+    "Fp2",
+    "Fpz",
+    "Fp1",
+    "PO9",
+    "PO10"
+  ],
+  "eyes": [
+    "VEOG",
+    "HEOG"
+  ],
+  "muscles": [
+    "DA",
+    "BB",
+    "TB",
+    "ECR",
+    "ECU",
+    "EDC",
+    "FCR",
+    "FDS",
+    "FCU",
+    "APB",
+    "FDI",
+    "ADM",
+    "FPL",
+    "BR",
+    "FD-unspecified"
+  ],
+  "motion": [
+    "wrist x",
+    "wrist y",
+    "wrist z",
+    "object x",
+    "object y",
+    "object z",
+    "grip force"
+  ],
+  "domain": {
+    "0": "Grasping Box",
+    "1": "WAY"
+  },
+  "inputs": "Eight 50 ms token readings ending at the issue. Missing signals have a zero validity feature and zero values. Each strength is relative to that recording's pre-cue baseline.",
+  "recorded_muscle_indices": {
+    "Grasping Box": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "WAY": [
+      0,
+      13,
+      14,
+      5,
+      10
+    ]
+  },
+  "event_rows": {
+    "Grasping Box": [
+      "unknown grip",
+      "thumb and index",
+      "thumb and ring",
+      "whole hand"
+    ],
+    "WAY": [
+      "unknown grip"
+    ]
+  },
+  "outputs": "Event pairs are first contact and the source's lift event. Grasp-category probabilities are available for Grasping Box. The muscle vector has 15 positions in log(1 + RMS relative to resting RMS). Use the recorded indices for each source and its validity flags. WAY also has six displacement coordinates in mm and signed grip force in newtons.",
+  "selection": 5,
+  "starting_attention": "5a9c85a5f1db3dd976d4c47596640039931213a01f5103df144904fb1ebaa612"
+}

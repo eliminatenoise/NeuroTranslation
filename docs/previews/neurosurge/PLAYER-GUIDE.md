@@ -2,6 +2,10 @@
 
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Technical guide](PLAYER-GUIDE-TECHNICAL.md)
 
+## Replay a hand grip
+
+Press F and enter `replay thumb and ring finger` to move the player and mirror on the recorded clock. Choose **Compare recorded hand grips** to follow the scalp and muscle readings. **Stop grip replay** returns control immediately. [View the three recordings](scene/src/joint/grips/index.html)
+
 ## Replay a recorded movement
 
 Press F and enter `replay phone high knees` to move the player and mirror. Choose **Replay elbow and knee movement** to compare the measured version with a model estimate. In the C recorder, **Show estimate** reads a visible bend locally. **Start camera** opens the camera when you choose it. [Replay and instructions](scene/src/joint/movement/bends/index.html)
@@ -42,7 +46,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/joint-bend-replay-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-signals-2026-11-29/NeuroSurge-Lite.zip)
 
 ## Move a body part from the brain
 

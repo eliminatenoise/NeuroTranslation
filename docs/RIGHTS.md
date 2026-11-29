@@ -41,6 +41,10 @@ Studies 6 to 8. Recorded and shared by Mengpu Cai, Rongrong Fu, Yaodong Wang, Bi
 
 [OpenNeuro ds006840](https://doi.org/10.18112/openneuro.ds006840.v1.0.0) · [Descriptor paper](https://doi.org/10.1038/s41597-026-07146-x) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+### Recorded hand grips
+
+Scalp and muscle readings come from Grasping Box and WAY. The virtual hand and skull use BodyParts3D. [Source credits and licence terms](../models/grip-signals/NOTICE.md)
+
 ### Elbow and knee replay
 
 The viewer uses licensed Fitness landmarks and BodyParts3D bones. The model was independently evaluated on SUMediPose. Its public results give group averages. [Sources and terms](../models/joint-bends/NOTICE.md)

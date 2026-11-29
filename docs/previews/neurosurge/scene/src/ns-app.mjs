@@ -1,3 +1,4 @@
+import {attachReadings} from './joint/grips/recording.mjs';
 
 
 
@@ -8378,7 +8379,11 @@ export function start(params = {}) {
     cameraOpenAfterUnlock = open;
     if (!exitLock()) cameraOpenAfterUnlock = null;
   }
+  let recordedGripReadings = null;
   function applyTrackedPose(pose) {
+    if (pose?.gripReading) recordedGripReadings ??= attachReadings(doc, () => motionCamera?.stopArchive());
+    recordedGripReadings?.show(pose?.gripReading);
+
     // Replace a stale sample, including on tracking loss. Keep the last
     // visible pose until another camera sample or game movement changes it.
     pendingCameraPose = gameReady() && shellIsPlaying(shellState) ? pose : null;
@@ -8553,6 +8558,7 @@ export function start(params = {}) {
       disposeChat?.();
       jointView?.dispose();
       motionCamera?.dispose();
+      recordedGripReadings?.dispose();
       exitLock();
       // R558: stopped before any picture, in an upright window, because no camera distance shows the whole arm: that
       // is a window too narrow for the arm, and the message says to make it wider. Any other stop keeps its own words.
@@ -12835,7 +12841,7 @@ export function start(params = {}) {
         if (cameraJoints && (manualJoints || manualRightHand)) {
           cameraJoints = {...cameraJoints};
           for (const id of manualJoints ?? []) delete cameraJoints[id];
-          if (manualRightHand) for (const id of Object.keys(rightHandTargets)) delete cameraJoints[id];
+          if (manualRightHand) for (const id of [...Object.keys(rightHandTargets), 'r_thumb_opp']) delete cameraJoints[id];
           if (manualLimb === 'leftLeg') delete cameraJoints.ankle_dorsi_L;
           if (manualLimb === 'rightLeg') delete cameraJoints.ankle_dorsi_R;
           if (!Object.keys(cameraJoints).length) cameraJoints = null;
@@ -14869,6 +14875,7 @@ export function start(params = {}) {
     disposeChat?.();
     jointView?.dispose();
     motionCamera?.dispose();
+      recordedGripReadings?.dispose();
     cancelPendingGameplay('stop');
     cancelOwnedStreams();
     phase = failed ? 'error' : 'stopped';

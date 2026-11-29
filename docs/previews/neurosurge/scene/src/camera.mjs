@@ -771,8 +771,15 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       return true;
     },
     canReplayArchive() { return !disposed && !document.hidden && !current && !take?.playing; },
+    stopArchive() {
+      if (!current && take?.playing) { take.interrupt('Replay stopped.'); returnFocus(); }
+    },
     replayTake(target, label, interval) {
-      if (prepareReplay(Boolean(target))) take.play(target, label, interval);
+      const useCaption = target?.kind === 'recorded-grip' && (!panel || panel.hidden);
+      if (prepareReplay(Boolean(target))) {
+        if (useCaption) panel.hidden = true;
+        take.play(target, label, interval);
+      }
     },
     replayTakes(steps) {
       if (prepareReplay(steps.length > 0)) take.playSteps(steps);

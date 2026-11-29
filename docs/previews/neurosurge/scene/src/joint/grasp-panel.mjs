@@ -17,6 +17,7 @@ export function bindGraspPanel(dialog, close, replay) {
     section.hidden=true;dialog.classList.remove('ns-grasp-open');iframe?.remove();iframe=null;
   }
   const studies={
+    grips:{label:'Recorded hand grips',title:'Recorded scalp and muscle signals during three grips',page:'./grips/index.html'},
     grasp:{label:'Grasp forecasts',title:'Recorded grasp signals and forecasts',page:'./grasp/index.html'},
     birdsong:{label:'Birdsong forecasts',title:'Recorded birdsong and forecasts',page:'./birdsong/index.html'},
     bends:{label:'Elbow and knee movement',title:'Recorded elbow and knee movement',page:'./movement/bends/index.html'},
@@ -41,13 +42,21 @@ export function bindGraspPanel(dialog, close, replay) {
     if(!iframe || event.source!==iframe.contentWindow || event.origin!==win.location.origin)return;
     if(event.data==='ns-close-grasp-study'){close();return;}
     if(!replay)return;
-    const expected=new URL(studies.bends.page,import.meta.url);
     let page;
-    try { page=new URL(event.source.location.href); } catch { return; }
-    if(page.origin!==expected.origin || ![expected.pathname,new URL('.',expected).pathname].includes(page.pathname))return;
+    try {page=new URL(event.source.location.href);} catch {return;}
+    const samePage=path=>{
+      const target=new URL(path,import.meta.url);
+      return page.origin===target.origin && [target.pathname,new URL('.',target).pathname].includes(page.pathname);
+    };
     const send=data=>event.source.postMessage(data,win.location.origin);
-    if(event.data==='ns-bend-player-ready')send('ns-bend-game');
-    if(event.data?.type==='ns-bend-replay')replay(event.data, message=>send({type:'ns-bend-error',message}));
+    if(samePage(studies.bends.page)){
+      if(event.data==='ns-bend-player-ready')send('ns-bend-game');
+      if(event.data?.type==='ns-bend-replay')replay(event.data,message=>send({type:'ns-bend-error',message}));
+    } else if(samePage(studies.grips.page)){
+      if(event.data==='ns-grip-player-ready')send('ns-grip-game');
+      if(event.data?.type==='ns-grip-replay' && event.data.kind==='recorded-grip')
+        replay({kind:'recorded-grip',code:event.data.code,side:event.data.side},message=>send({type:'ns-grip-error',message}));
+    }
   }
   win.addEventListener('message',message);
   return {open,reset,dispose(){reset();win.removeEventListener('message',message);style.remove();section.remove();}};
