@@ -4,6 +4,16 @@ The compact model issues 300 ms forecasts from eight 50 ms observations. The cam
 
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Simple guide](PLAYER-GUIDE.md)
 
+## Hand tracking and forecast sources
+
+Live capture accepts finite hand landmarks inside the image after a unique left or right identification at a score of at least 0.85. Each available segment contributes its supported joint controls. The wrist and palm references must be available for the controls that use them. The virtual hand has 14 directly driven rotations. Forecasting requires all 15 bend measurements, including the numerical thumb-base angle. Live observations are interpolated to eight 50 ms grid times spanning 350 ms. Gaps longer than 150 ms reset the history for that hand. Wrist-guided crops and crops located from recent motion run the hand detector again on the current image. A missing hand clears its forecast history, delayed comparisons and recent errors.
+
+Ordinary complete takes retain file version 1. Version 2 records the observed subset of hand controls at each frame. Gaps release the affected controls. The camera recorder stores tracking estimates before optional model output moves the game bodies. Full and Lite run the same code.
+
+In either edition press **C**, select the hand or hands and choose **Start camera**. Enable **Predict finger bends 0.30 s ahead** and select **Blend using recent errors**. **Use the forecast on the virtual hand** controls whether the estimate drives the player and mirror. Press **F** and type **play left blended finger forecast from recording 19** for a camera-free recorded example.
+
+The recent-error blend combines persistence, ridge regression and the personalized recurrent correction. The mean absolute errors on 44,694 eligible forecast times in five previously examined test people were 10.744°, 10.814°, 10.842° and 11.122° for the recent blend, fixed blend, previous personalized forecast and persistence respectively. The paired 95% interval for the recent blend minus the existing personalized forecast was −0.112° to −0.085°.
+
 ## Replay a hand grip
 
 Press F and enter `replay thumb and ring finger with biceps` to move the player and mirror on the recorded clock. Choose **Compare recorded hand grips** to choose the electrode that colours the virtual limb. The biceps electrode covers both heads of the upper-arm muscle. **Stop grip replay** returns control immediately. [View the three recordings](scene/src/joint/grips/index.html)
@@ -48,7 +58,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/hand-tracking-2026-11-29/NeuroSurge-Lite.zip)
 
 ## Input and movement
 

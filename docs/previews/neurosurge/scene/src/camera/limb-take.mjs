@@ -27,7 +27,10 @@ const leftFingerKeys = Object.keys(leftHandTargets);
 
 function canUseLimb(result, limb) {
   if (!result) return false;
-  if (limb === 'leftHand') return leftFingerKeys.every(key => Number.isFinite(result.leftHand?.[key]));
+  if (limb === 'leftHand' || limb === 'rightHand') {
+    if (leftFingerKeys.some(key => Number.isFinite(result[limb]?.[key]))) return true;
+    return limb === 'rightHand' && jointKeys.rightHand.every(key => Number.isFinite(result.joints?.[key]));
+  }
   if (limb === 'leftArm') {
     const arm = result.leftArm;
     const direction = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
@@ -44,8 +47,14 @@ function hasEnoughSamples(limb, counts) {
 // Keep only the game channels named here if the worker gains new outputs.
 function copyLimb(result, limb, pose) {
   if (!canUseLimb(result, limb)) return false;
-  if (limb === 'leftHand') {
-    pose.leftHand = Object.fromEntries(leftFingerKeys.map(key => [key, result.leftHand[key]]));
+  if (limb === 'leftHand' || limb === 'rightHand') {
+    const angles = leftFingerKeys.filter(key => Number.isFinite(result[limb]?.[key]));
+    if (angles.length) pose[limb] = Object.fromEntries(angles.map(key => [key, result[limb][key]]));
+    if (limb === 'rightHand') {
+      for (const key of jointKeys.rightHand) {
+        if (Number.isFinite(result.joints?.[key])) (pose.joints ??= {})[key] = result.joints[key];
+      }
+    }
     return true;
   }
   if (limb === 'leftArm') {
@@ -55,9 +64,6 @@ function copyLimb(result, limb, pose) {
   }
   const joints = pose.joints ??= {};
   for (const key of jointKeys[limb]) joints[key] = result.joints[key];
-  if (limb === 'rightHand' && leftFingerKeys.every(key => Number.isFinite(result.rightHand?.[key]))) {
-    pose.rightHand = Object.fromEntries(leftFingerKeys.map(key => [key, result.rightHand[key]]));
-  }
   return true;
 }
 
@@ -66,7 +72,7 @@ export function poseForFollow(result, selection) {
   if (!result || !choice) return null;
   const pose = {};
   for (const limb of choice.parts) copyLimb(result, limb, pose);
-  return pose.leftArm || pose.leftHand || pose.joints ? pose : null;
+  return pose.leftArm || pose.leftHand || pose.rightHand || pose.joints ? pose : null;
 }
 
 // One timestamp covers both sides of a camera frame. A missing side contributes
@@ -111,7 +117,7 @@ export function createTakeTimeline(limb, start, {includeEnd = false} = {}) {
         if (copy.leftArm || copy.rightArm) frame.armGeometry = copy;
       }
     }
-    if (pose.leftArm || pose.leftHand || pose.joints) {
+    if (pose.leftArm || pose.leftHand || pose.rightHand || pose.joints) {
       frames.push(frame);
       count++;
     } else if (frames.at(-1)?.pose) {

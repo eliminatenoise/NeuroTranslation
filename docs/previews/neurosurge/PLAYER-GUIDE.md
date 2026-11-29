@@ -4,6 +4,20 @@ Press F and choose Compare finger motion to replay a recording or its forecast o
 
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Technical guide](PLAYER-GUIDE-TECHNICAL.md)
 
+## Control the visible fingers
+
+Press **C**, choose one or both hands, then select **Start camera**. Your browser asks for permission. If a fingertip slips out of the picture, the other joint controls can keep following your hand. The tracker can inspect a smaller part of the same camera image to find your fingers again. Your view of the game stays in place.
+
+To compare a prediction with your movement, enable **Predict finger bends 0.30 s ahead**. The usual option is **Personalized forecast**. Choose **Blend using recent errors** to try the new model. Enable **Use the forecast on the virtual hand** to see it drive the player and mirror. For its first forecast, the game needs complete hand positions covering at least 0.35 seconds. It uses the positions on either side of each sample time to estimate eight equally spaced positions. A gap longer than 0.15 seconds starts a fresh history. If one hand disappears, tracking and forecasting can continue on the other. When it returns, the game collects fresh readings for that hand.
+
+To try the recorded example, press **F** and type **play left blended finger forecast from recording 19**. This moves a virtual hand using an existing recording. Live tracking starts separately with **Start camera**.
+
+The tracker needs to recognize which hand it sees. It accepts a single identification for that side with a score of at least 0.85 on a scale up to one. One hand has 14 joint controls in the game. The model also follows a fifteenth angle at the base of the thumb. All 15 measurements are needed for a forecast.
+
+**Record take** saves the joint movements the camera tracked, even when you choose to drive the virtual hand with a prediction. A complete take uses the original file format, version 1. A take with only some finger joints in a frame uses version 2. During replay, those gaps leave the missing joints available to the ordinary controls.
+
+The recorded blend learned how to combine forecasts on twelve people, then used three others to choose its settings. On five previously examined test participants, the average error was 10.74° for the blend, 10.81° with its starting weights held fixed, 10.84° for the existing personalized forecast and 11.12° for holding the last position. The same 44,694 times entered every comparison. Resampling the five people gave a 95% interval of 0.085° to 0.112° for the gain over the existing forecast.
+
 ## Replay a hand grip
 
 Press F and enter `replay thumb and ring finger with biceps` to move the player and mirror on the recorded clock. Choose **Compare recorded hand grips** to choose the electrode that colours the virtual limb. The biceps electrode covers both heads of the upper-arm muscle. **Stop grip replay** returns control immediately. [View the three recordings](scene/src/joint/grips/index.html)
@@ -48,7 +62,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/hand-tracking-2026-11-29/NeuroSurge-Lite.zip)
 
 ## Move a body part from the brain
 

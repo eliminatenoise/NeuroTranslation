@@ -12844,7 +12844,7 @@ export function start(params = {}) {
         const manualLimb = (pressedAxes.x || pressedAxes.z) ? chosenLimb() : null;
         let cameraJoints = live ? pendingCameraPose?.joints : null;
         const manualJoints = NsGrasp.LIMB_CHAIN[manualLimb]?.joints;
-        const followsRightHand = cameraJoints && Object.hasOwn(cameraJoints, 'r_index_flex');
+        const followsRightHand = cameraJoints && (pendingCameraPose?.rightHand || Object.hasOwn(cameraJoints, 'r_index_flex'));
         const manualRightHand = (followsRightHand || trackedRightHand) && (manualLimb === 'rightArm' ||
           Object.keys(rightHandTargets).some(id => Object.hasOwn(simState.activity.bodyJerk ?? {}, id)));
         if (cameraJoints && (manualJoints || manualRightHand)) {

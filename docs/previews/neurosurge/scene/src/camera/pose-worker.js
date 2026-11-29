@@ -68,7 +68,7 @@ self.onmessage = async ({ data }) => {
     } else if (data.type === 'frame') {
       const {frame, timestamp, limb, selection} = data;
       try {
-        let hands, handStatus, directFingers, missingHands = false;
+        let hands, handStatus, missingHands = false;
         const wantsHands = Object.hasOwn(handSelections, limb);
         const wait = data.waitForHand === true;
         if (wantsHands) {
@@ -81,7 +81,6 @@ self.onmessage = async ({ data }) => {
           if (handDetector && !handUnavailable) {
             try {
               hands = followHands(handDetector.detect(frame), limb, data.fingerAngles === true);
-              directFingers = hands.fingerAngles;
             }
             catch { handUnavailable = true; }
           }
@@ -101,7 +100,7 @@ self.onmessage = async ({ data }) => {
                   else {
                     const arms = poseForSelection(points, frame.width, frame.height, 'bothArms', side =>
                       limbVisible(frame, points, side, false));
-                    hands = handRecovery.recover(frame, points, arms, limb, hands);
+                    hands = handRecovery.recover(frame, points, arms, limb, hands, data.fingerAngles === true);
                   }
                 } catch {
                   disableHandAnchors();
@@ -109,10 +108,10 @@ self.onmessage = async ({ data }) => {
               }
             }
             if (hands) {
-              hands = handHistory.keep(hands, frame, limb, selection, timestamp);
+              hands = handHistory.keep(hands, frame, limb, selection, timestamp, data.fingerAngles === true);
             }
             self.postMessage({type: 'pose', result: hands?.pose ?? null, selection, timestamp,
-              limbPaths: hands?.paths, handStatus, ...(directFingers && {fingerAngles: directFingers})});
+              limbPaths: hands?.paths, handStatus, ...(hands?.fingerAngles && {fingerAngles: hands.fingerAngles, fingerSources: hands.fingerSources})});
             return;
           }
         }
@@ -132,14 +131,14 @@ self.onmessage = async ({ data }) => {
         let arms;
         if (missingHands && points) {
           arms = selectedPose('bothArms');
-          hands = handRecovery.recover(frame, points, arms, limb, hands);
+          hands = handRecovery.recover(frame, points, arms, limb, hands, data.fingerAngles === true);
         }
         if (wantsHands && hands) {
-          hands = handHistory.keep(hands, frame, limb, selection, timestamp);
+          hands = handHistory.keep(hands, frame, limb, selection, timestamp, data.fingerAngles === true);
         }
         const result = wantsHands ? hands?.pose ?? null : selectedPose(limb);
         const message = {type: 'pose', result, selection, timestamp};
-        if (directFingers) message.fingerAngles = directFingers;
+        if (hands?.fingerAngles) { message.fingerAngles = hands.fingerAngles; message.fingerSources = hands.fingerSources; }
         if (handStatus) message.handStatus = handStatus;
         if (data.limbPaths === true && result) message.limbPaths = hands ? hands.paths : observedLimbPaths(points, result);
         if (data.jointPoints === true) {

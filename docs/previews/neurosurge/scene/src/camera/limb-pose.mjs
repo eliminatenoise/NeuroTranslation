@@ -69,7 +69,7 @@ export function trackedLimbs(pose) {
     pose.leftArm && 'leftArm',
     Number.isFinite(joints?.r_elbow_flex) && 'rightArm',
     pose.leftHand && 'leftHand',
-    Number.isFinite(joints?.r_index_flex) && 'rightHand',
+    (pose.rightHand || Number.isFinite(joints?.r_index_flex)) && 'rightHand',
     Number.isFinite(joints?.knee_ext_L) && 'leftLeg',
     Number.isFinite(joints?.knee_ext_R) && 'rightLeg',
     Number.isFinite(joints?.[hipJoints.leftHip]) && 'leftHip',

@@ -22356,10 +22356,18 @@
     "technical": "technical.html",
     "independent_timing_limit": "Authors report approximately 300 ms between camera and forearm streams.",
     "demo": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/fingers/",
-    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Forecasts.zip",
+    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/hand-tracking-2026-11-29/NeuroTranslate-Finger-Forecasts.zip",
     "data": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Data.zip",
     "game_full": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html",
     "game_lite": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite",
-    "model_source": "models/finger-feedback/"
+    "model_source": "models/finger-feedback/",
+    "optional_blend": {
+      "camera_method": "recent_error_blend",
+      "trained_people": 12,
+      "development_people": 3,
+      "tested_people": 5,
+      "weights_sha256": "97b77b512b7e39499188511d044571f8feee9d3f318526e863765918a018be5d",
+      "tested_finger_error_deg": 10.744290952185239
+    }
   }
 }

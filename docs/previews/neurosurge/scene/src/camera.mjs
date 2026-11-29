@@ -45,7 +45,9 @@ function createTrackingFeedback(document) {
         if (!selected) continue;
         const following = followed.includes(limb);
         const needBend = !following && seen.includes(limb) && kneeJoints[limb];
-        let label = 'Following';
+        const count = Object.keys(accepted?.[limb] ?? {}).length;
+        let label = (limb === 'leftHand' || limb === 'rightHand') && count > 0 && count < 14
+          ? 'Following '+count+' of 14 joint controls' : 'Following';
         if (!following) {
           if (needBend) label = recorded ? 'Waiting for a bend' : 'Show a bend';
           else label = recorded ? 'No usable pose' : 'Bring into view';
@@ -584,21 +586,22 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
             const age = now - capturedAt;
             const fresh = !track.muted && age < MAX_FRAME_AGE_MS;
             const observed = fresh ? data.result : null;
-            let result = calibratedPose(session.knees, limb, observed, now);
+            const tracked = calibratedPose(session.knees, limb, observed, now);
+            let result = tracked;
             if (liveBends?.wantsPoints()) {
               if (fresh) result = liveBends.observe(capturedAt, data.xy, result);
               else liveBends.reset();
             }
             if (fingerFeedback?.wants()) {
-              if (fresh) result = fingerFeedback.observe(capturedAt, data.fingerAngles, result);
+              if (fresh) result = fingerFeedback.observe(capturedAt, data.fingerAngles, result, data.fingerSources);
               else fingerFeedback.reset();
             }
             emit(result, limb);
             preview.draw(data.limbPaths, result, ...session.frameSize);
-            if (fresh) feedback.show(choices[limb].parts, observed, result);
+            if (fresh) feedback.show(choices[limb].parts, observed, tracked);
             else feedback.clear();
-            if (take.recording && data.wrists) take.observe(result, capturedAt, false, data.wrists, data.armGeometry);
-            else take.observe(result, capturedAt);
+            if (take.recording && data.wrists) take.observe(tracked, capturedAt, false, data.wrists, data.armGeometry);
+            else take.observe(tracked, capturedAt);
             show(fresh ? handTrackingMessages[data.handStatus] ?? trackingMessage(result) : WAITING_FOR_VIDEO, true);
             if (fresh) watchFrame(session, capturedAt);
             else clearTimeout(session.watchdog);

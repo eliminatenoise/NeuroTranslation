@@ -2,6 +2,30 @@
 
 Colot and colleagues released twenty forearm recordings under CC BY 4.0. Each file contains eight surface electromyography channels, six wrist inertial channels and fifteen finger angles estimated from video. The source acquisition software selects a right-hand stream by default. Both virtual sides can replay those same fifteen angles. The released streams share a 500 Hz file clock. Video estimates are interpolated between exposures. The authors report approximately 300 ms of cross-instrument offset. The experiment preserves the deposited timing.
 
+## Fit and score the finger forecast blend
+
+The blend forecasts 15 unsigned finger bends 300 ms ahead. Three component forecasts enter each joint’s weighted mean. They are persistence, the released ridge regression and the personalized correction to the compact recurrent model. Initial weights minimize mean absolute error on up to 1,024 eligible windows from each of 12 fitting participants. The weight grid has 0.05 spacing, followed by 0.02 uniform smoothing. Three development participants selected per-joint error tracking with an eight-second memory and a 0.5° temperature. A smaller temperature gives more weight to a component with a lower recent error. Each update compares an earlier forecast with a target that has already arrived.
+
+On five withheld EMG-FK participants, mean absolute errors averaged equally across people were 10.744° for the recent-error blend, 10.814° for the fixed blend, 10.842° for the existing personalized forecast and 11.122° for persistence. All used the same 44,694 camera-eligible windows. The recent-error blend minus the existing forecast was −0.097° (paired participant-bootstrap 95% interval −0.112° to −0.085°). This was a follow-up on previously examined test participants. The blend changes the finger forecasts only. The recurrent model supplies the forearm estimate in the recorded viewer.
+
+Live capture accepts finite hand landmarks inside the image after a unique left or right identification at a score of at least 0.85. Each available segment contributes its supported joint controls. The wrist and palm references must be available for the controls that use them. The virtual hand has 14 directly driven rotations. Forecasting requires all 15 bend measurements, including the numerical thumb-base angle. Live observations are interpolated to eight 50 ms grid times spanning 350 ms. Gaps longer than 150 ms reset the history for that hand. Wrist-guided crops and crops located from recent motion run the hand detector again on the current image. A missing hand clears its forecast history, delayed comparisons and recent errors.
+
+Ordinary complete takes retain file version 1. Version 2 records the observed subset of hand controls at each frame. Gaps release the affected controls. The camera recorder stores tracking estimates before optional model output moves the game bodies. Full and Lite run the same code.
+
+In either edition press **C**, select the hand or hands and choose **Start camera**. Enable **Predict finger bends 0.30 s ahead** and select **Blend using recent errors**. **Use the forecast on the virtual hand** controls whether the estimate drives the player and mirror. Press **F** and type **play left blended finger forecast from recording 19** for a camera-free recorded example.
+
+From the model folder, point `--data` at the extracted `NeuroTranslate-Finger-Data` directory containing `recordings.json`.
+
+```sh
+python blend_forecast.py score --data NeuroTranslate-Finger-Data
+python blend_forecast.py fit --data NeuroTranslate-Finger-Data --output fitted-blend.json
+python blend_forecast.py forecast stream-example.json --config fitted-blend.json
+```
+
+The fit uses only the fitting and development partitions. Pass a list of positive values to `--memory` or `--temperature` to test a different range. The score command uses the held participants. One input file for the forecast command represents one hand. Use a separate stream for the other hand.
+
+[Original study archive](https://doi.org/10.5281/zenodo.19453843)
+
 ## Training and assessment
 
 Twelve participants supplied fitting data, three supplied development data for model selection and five formed the final test. Inputs are eight consecutive 50 ms frames. At each step the model forecasts fifteen bends in degrees and one log-relative forearm amplitude 300 ms after the last input. The voltage reference is the standard deviation of each contact during the first eight seconds. The signal target is log(1 + median relative root-mean-square amplitude). Its amplitude reference may include movement.
@@ -22,7 +46,7 @@ Colot, Simar, Cheron, Cebolla Alvarez and Bontempi supplied the finger and forea
 
 ## Fit a model from these recordings
 
-Download and extract the [viewer and model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Forecasts.zip)  and the [prepared data](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Data.zip) . Put the data folder beside the folder containing train.py. Open a terminal in the folder containing train.py. Install the required packages with python -m pip install -r requirements.txt.
+Download and extract the [viewer and model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/hand-tracking-2026-11-29/NeuroTranslate-Finger-Forecasts.zip)  and the [prepared data](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Data.zip) . Put the data folder beside the folder containing train.py. Open a terminal in the folder containing train.py. Install the required packages with python -m pip install -r requirements.txt.
 
 Run python train.py --data ../NeuroTranslate-Finger-Data --output reproduced-fit --variant recurrent --threads 8. This reads the twelve fitting participants, checks progress on the three development participants and saves the selected weights in a new folder. Then run python forecast.py --fit-dir reproduced-fit for an example and python score.py --data ../NeuroTranslate-Finger-Data --fit-dir reproduced-fit --output refit-scores.json for the five held participants. Running the scoring command without --fit-dir reproduced-fit also compares the published ridge and camera corrections. Replace the data path if you extracted it elsewhere.[Simple guide](SIMPLE.md)
 

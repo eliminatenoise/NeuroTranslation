@@ -6,6 +6,16 @@ This checkpoint predicts fifteen finger bends and a summary of the forearm elect
 
 [Simple guide](SIMPLE.md) · [Technical guide and full-size run](TECHNICAL.md) · [Download fitting and test data](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Data.zip) · [All measured results](results.json)
 
+## Forecast a stream of finger angles
+
+Run the example from the model folder. Each row contains 15 angles sampled every 50 ms for one hand. A `null` row means the hand was unavailable. The example contains a short artificial gap.
+
+```sh
+python blend_forecast.py forecast stream-example.json
+```
+
+[Simple guide](SIMPLE.md) · [Fit and score the blend](TECHNICAL.md)
+
 ## Run the supplied example
 
 Use Python 3.11 or later in an environment with NumPy, PyTorch and safetensors installed. Run these commands from the directory containing this file.

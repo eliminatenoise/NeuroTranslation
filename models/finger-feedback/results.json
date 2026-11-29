@@ -9172,5 +9172,59 @@
     0,
     0
   ],
-  "tried_internal_steps": 24
+  "tried_internal_steps": 24,
+  "recent_error_blend": {
+    "source": "https://doi.org/10.5281/zenodo.19453843",
+    "held_people": 5,
+    "scored_windows": 44694,
+    "forecast_ms": 300,
+    "angles_mae_degrees": {
+      "carry": 11.121840247580936,
+      "ridge": 12.693165844345867,
+      "attention": 11.172493654193447,
+      "learned_motion": 10.91115543910176,
+      "calibrated": 10.841782884108497,
+      "fitted_blend": 10.813809327968738,
+      "recent_error_blend": 10.744290952185239
+    },
+    "paired_differences": {
+      "fitted_blend_minus_carry": {
+        "difference": -0.3080309196121986,
+        "resample_95": [
+          -0.4593347110504912,
+          -0.06527469801738572
+        ],
+        "lower_in": 4,
+        "participants": 5
+      },
+      "fitted_blend_minus_calibrated": {
+        "difference": -0.027973556139760804,
+        "resample_95": [
+          -0.047885369356522746,
+          0.0011737296850807156
+        ],
+        "lower_in": 4,
+        "participants": 5
+      },
+      "recent_error_blend_minus_carry": {
+        "difference": -0.3775492953956949,
+        "resample_95": [
+          -0.511201087614549,
+          -0.16883343623075825
+        ],
+        "lower_in": 4,
+        "participants": 5
+      },
+      "recent_error_blend_minus_calibrated": {
+        "difference": -0.09749193192325709,
+        "resample_95": [
+          -0.11183528422022367,
+          -0.08545157511182247
+        ],
+        "lower_in": 5,
+        "participants": 5
+      }
+    },
+    "scope": "Five previously examined EMG-FK test participants, camera input. Error is averaged first within participant."
+  }
 }

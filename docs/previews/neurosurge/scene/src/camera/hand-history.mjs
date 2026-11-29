@@ -1,4 +1,4 @@
-import {followHands, handSelections} from './hand-pose.mjs';
+import {addCroppedHand, followHands, handSelections} from './hand-pose.mjs';
 
 const maxAgeMs = 200.001;
 const otherSide = {leftHand: 'rightHand', rightHand: 'leftHand'};
@@ -53,7 +53,7 @@ export function createHandHistory(load) {
     if (unavailable || !context || context.isContextLost()) disable();
   }
 
-  function keep(current, frame, limb, selection, timestamp) {
+  function keep(current, frame, limb, selection, timestamp, measureFingers = false) {
     if (!Number.isFinite(timestamp)) { clear(); return current; }
     const key = `${frame.width}/${frame.height}/${limb}/${selection}`;
     if (key !== frameKey || (end !== undefined && timestamp <= end)) clear();
@@ -76,7 +76,7 @@ export function createHandHistory(load) {
       paint ??= scratch.getContext('2d');
       for (const [hand, {wrist, side, left, top, tolerance}] of eligible) {
         paint.drawImage(frame, left, top, side, side, 0, 0, 224, 224);
-        const observation = followHands(detector.detect(scratch), hand);
+        const observation = followHands(detector.detect(scratch), hand, measureFingers);
         if (!observation.paths?.[hand]) continue;
         const absolute = ([x, y]) => [left + x * side, top + y * side];
         const path = observation.paths[hand];
@@ -85,7 +85,7 @@ export function createHandHistory(load) {
         const oppositeSample = current.paths?.[otherSide[hand]]?.[0][0];
         const other = oppositeSample ? [oppositeSample[0] * width, oppositeSample[1] * height] : candidates[otherSide[hand]]?.wrist;
         if (other && Math.hypot(best[0] - other[0], best[1] - other[1]) <= Math.hypot(best[0] - wrist[0], best[1] - wrist[1]) + 6) continue;
-        recovered[hand] = {wrist: best, pose: observation.pose, path: path.map(chain => chain.map(point => {
+        recovered[hand] = {wrist: best, observation, path: path.map(chain => chain.map(point => {
           const [x, y] = absolute(point);
           return [x / width, y / height];
         }))};
@@ -95,7 +95,7 @@ export function createHandHistory(load) {
     if (recovered.leftHand && recovered.rightHand && closeTo(recovered.leftHand.wrist, recovered.rightHand.wrist, 12)) return current;
     let result = current;
     for (const [side, value] of Object.entries(recovered)) {
-      result = {pose: {...result.pose, ...value.pose}, paths: {...result.paths, [side]: value.path}};
+      result = addCroppedHand(result, value.observation, side, value.path, 'recentCrop');
     }
     return result;
   }

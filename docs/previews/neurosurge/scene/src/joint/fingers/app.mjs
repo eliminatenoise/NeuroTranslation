@@ -1,7 +1,7 @@
 import {anatomyView,bones} from './shared.mjs';
 import {handPose,jointNames,poseMatrices} from './hand.mjs';
 import {loadModel,modes} from './model.mjs';
-import {loadCases,caseSeries,methods} from './recording.mjs';
+import {loadCases,cameraMethods,caseSeries,methods} from './recording.mjs';
 import {drawAngleTrace} from './trace.mjs';
 
 const byId=id=>document.getElementById(id);
@@ -60,8 +60,8 @@ async function start(){
   function reload(){
     stop();const mode=el.mode.value;
     let chosen=el.method.value;
-    if(!chosen||(mode!=='camera'&&['calibrated','learned_motion'].includes(chosen)))chosen=mode==='camera'?'calibrated':'attention';
-    options(el.method,Object.entries(methods).filter(([n])=>mode==='camera'||!['calibrated','learned_motion'].includes(n)),chosen);
+    if(!chosen||(mode!=='camera'&&cameraMethods.includes(chosen)))chosen=mode==='camera'?'calibrated':'attention';
+    options(el.method,Object.entries(methods).filter(([n])=>(mode==='camera'||!cameraMethods.includes(n))&&(n!=='recent_error_blend'||cases.get(Number(el.person.value)).blendSettings)),chosen);
     rows=caseSeries(model,cases.get(Number(el.person.value)),mode);el.time.max=String(rows.length-1);el.time.value='0';draw();
   }
   for(const n of ['person','mode'])el[n].addEventListener('change',reload);
