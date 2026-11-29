@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Edition finger forecasts</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><a href="index.html">Back to finger recordings</a><h1>Research Edition finger forecasts</h1>
+<p>A pass repeats the same middle layers of the model. Choose five or eight passes to compare the forecast with the camera reading 0.30 seconds later. The 60 samples come from five people at separate times.</p></header>
+<div class="controls">
+<label>Recording<select id="person"></select></label>
+<label>Input to the model<select id="mode"><option value="camera">Finger angles from video</option><option value="band">Forearm electrodes</option><option value="all">All recorded sensors</option></select></label>
+<label>Forecast to draw<select id="depth"><option value="five">Released five-pass forecast</option><option value="eight" selected>Refitted eight-pass forecast</option></select></label>
+<label>Finger joint<select id="joint"></select></label>
+</div>
+<p id="input-note"></p>
+<div class="hands">
+<figure><figcaption>Hand from the later camera reading</figcaption><canvas id="actual" tabindex="0" aria-label="Rotate the later hand pose"></canvas></figure>
+<figure><figcaption>Hand from the selected forecast</figcaption><canvas id="predicted" tabindex="0" aria-label="Rotate the forecast hand pose"></canvas></figure>
+</div>
+<div class="playback"><label for="sample">Sample within this recording</label><input id="sample" type="range" min="0" max="11" value="0" step="1"><output id="clock"></output></div>
+<div class="readings"><div><h2>Finger bend</h2><dl id="angles"></dl></div><div><h2>Forecast error</h2><dl id="errors"></dl></div></div>
+<p>Across these 60 camera-only examples, the compact model averaged 12.53° of angle error, the last recorded pose 12.88°, the eight-pass model 13.84° and the five-pass model 14.64°.</p>
+<p>The drawings use reference hand bones. Drag a drawing or use its arrow keys to rotate it. The model produced these forecasts before the viewer opened.</p>
+<footer><a href="simple.html#research-passes">Simple guide</a><a href="technical.html#research-passes">Technical guide</a><a href="credits.html">Recording and anatomy credits</a></footer>
+<p role="status" id="status">Opening the hand recordings…</p></main><script type="module" src="recurrence-view.mjs"></script></body></html>

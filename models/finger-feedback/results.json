@@ -9226,5 +9226,73 @@
       }
     },
     "scope": "Five previously examined EMG-FK test participants, camera input. Error is averaged first within participant."
+  },
+  "full_recurrence_comparison": {
+    "source": "https://doi.org/10.5281/zenodo.19453843",
+    "input_histories": 60,
+    "people": 5,
+    "published_five_and_refitted_eight": {
+      "camera": {
+        "available": 60,
+        "scored_angle_times": 60,
+        "scored_band_times": 60,
+        "mean": {
+          "five": {
+            "angle": 14.642294196372864,
+            "band": 0.30001230091623193
+          },
+          "eight": {
+            "angle": 13.836557825682394,
+            "band": 0.29692004500345015
+          }
+        }
+      },
+      "band": {
+        "available": 60,
+        "scored_angle_times": 60,
+        "scored_band_times": 60,
+        "mean": {
+          "five": {
+            "angle": 25.94089225057191,
+            "band": 0.2001662398533493
+          },
+          "eight": {
+            "angle": 24.89810555696844,
+            "band": 0.22105976111100367
+          }
+        }
+      },
+      "all": {
+        "available": 60,
+        "scored_angle_times": 60,
+        "scored_band_times": 60,
+        "mean": {
+          "five": {
+            "angle": 14.317464619531396,
+            "band": 0.20216750081047738
+          },
+          "eight": {
+            "angle": 14.419536883384316,
+            "band": 0.1978744384328214
+          }
+        }
+      }
+    },
+    "fit_people": 12,
+    "development_people": 3,
+    "passes": [
+      1,
+      3,
+      5,
+      8,
+      12
+    ],
+    "development_score_by_passes": {
+      "1": 0.6428233390396092,
+      "3": 0.6502342257474177,
+      "5": 0.6188220382908276,
+      "8": 0.6088677560737537,
+      "12": 0.6205921914483037
+    }
   }
 }

@@ -22356,7 +22356,7 @@
     "technical": "technical.html",
     "independent_timing_limit": "Authors report approximately 300 ms between camera and forearm streams.",
     "demo": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/fingers/",
-    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/hand-tracking-2026-11-29/NeuroTranslate-Finger-Forecasts.zip",
+    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-recurrence-2026-11-29/NeuroTranslate-Finger-Forecasts.zip",
     "data": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Data.zip",
     "game_full": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html",
     "game_lite": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite",
@@ -22368,6 +22368,22 @@
       "tested_people": 5,
       "weights_sha256": "97b77b512b7e39499188511d044571f8feee9d3f318526e863765918a018be5d",
       "tested_finger_error_deg": 10.744290952185239
+    },
+    "full_recurrence": {
+      "page": "recurrence.html",
+      "forecast_ms": 300,
+      "selected_depth": 8,
+      "tested_depths": [
+        1,
+        3,
+        5,
+        8,
+        12
+      ],
+      "input_histories": 60,
+      "people": 5,
+      "fitted_heads_sha256": "9e09899c85840d6660a49009886915bef9d59d9d4c4f71634290dd206b419a5a",
+      "saved_states_sha256": "802742c301cb7e4012ba2092b9a9bf686d9a89ed09a16334f034e5b4dc4a274d"
     }
   }
 }

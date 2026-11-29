@@ -2,6 +2,12 @@
 
 Colot and colleagues released twenty forearm recordings under CC BY 4.0. Each file contains eight surface electromyography channels, six wrist inertial channels and fifteen finger angles estimated from video. The source acquisition software selects a right-hand stream by default. Both virtual sides can replay those same fifteen angles. The released streams share a 500 Hz file clock. Video estimates are interpolated between exposures. The authors report approximately 300 ms of cross-instrument offset. The experiment preserves the deposited timing.
 
+## Research Edition depth and precision
+
+The publisher trained and released this checkpoint with NVFP4 experts in the first twenty decoder layers and MXFP8 experts in the last four. The Linux CPU loader expands the expert values for BF16 computation. Output heads are stored in FP32 and their least-squares fit uses float64. [Publisher model card](https://huggingface.co/thinkingmachines/TML-d24-varloop-research)
+
+[Depth comparison and reproducible commands](recurrence/TECHNICAL.md) · [Open the five- and eight-pass forecasts](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/fingers/recurrence.html)
+
 ## Fit and score the finger forecast blend
 
 The blend forecasts 15 unsigned finger bends 300 ms ahead. Three component forecasts enter each joint’s weighted mean. They are persistence, the released ridge regression and the personalized correction to the compact recurrent model. Initial weights minimize mean absolute error on up to 1,024 eligible windows from each of 12 fitting participants. The weight grid has 0.05 spacing, followed by 0.02 uniform smoothing. Three development participants selected per-joint error tracking with an eight-second memory and a 0.5° temperature. A smaller temperature gives more weight to a component with a lower recent error. Each update compares an earlier forecast with a target that has already arrived.
@@ -46,7 +52,7 @@ Colot, Simar, Cheron, Cebolla Alvarez and Bontempi supplied the finger and forea
 
 ## Fit a model from these recordings
 
-Download and extract the [viewer and model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/hand-tracking-2026-11-29/NeuroTranslate-Finger-Forecasts.zip)  and the [prepared data](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Data.zip) . Put the data folder beside the folder containing train.py. Open a terminal in the folder containing train.py. Install the required packages with python -m pip install -r requirements.txt.
+Download and extract the [viewer and model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-recurrence-2026-11-29/NeuroTranslate-Finger-Forecasts.zip)  and the [prepared data](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Data.zip) . Put the data folder beside the folder containing train.py. Open a terminal in the folder containing train.py. Install the required packages with python -m pip install -r requirements.txt.
 
 Run python train.py --data ../NeuroTranslate-Finger-Data --output reproduced-fit --variant recurrent --threads 8. This reads the twelve fitting participants, checks progress on the three development participants and saves the selected weights in a new folder. Then run python forecast.py --fit-dir reproduced-fit for an example and python score.py --data ../NeuroTranslate-Finger-Data --fit-dir reproduced-fit --output refit-scores.json for the five held participants. Running the scoring command without --fit-dir reproduced-fit also compares the published ridge and camera corrections. Replace the data path if you extracted it elsewhere.[Simple guide](SIMPLE.md)
 
@@ -58,7 +64,7 @@ Each original FIF recording can also be converted directly. Install MNE with `py
 
 ## Full-size Research Edition
 
-Download and extract the [joint research package](https://github.com/eliminatenoise/NeuroTranslation/releases/download/joint-movement-2026-11-29/NeuroTranslate-Joint-Research.zip), the [preceding recurrent grip update](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-recurrence-pilot-2026-11-29/NeuroTranslate-Grip-Recurrent-Update.zip), and the [original unquantized publisher weights](https://huggingface.co/thinkingmachines/TML-d24-varloop-research). Follow the joint package's requirements for its pinned full-model runtime. Give the program the three extracted paths.
+Download and extract the [joint research package](https://github.com/eliminatenoise/NeuroTranslation/releases/download/joint-movement-2026-11-29/NeuroTranslate-Joint-Research.zip), the [preceding recurrent grip update](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-recurrence-pilot-2026-11-29/NeuroTranslate-Grip-Recurrent-Update.zip), and the [publisher’s native mixed-precision weights](https://huggingface.co/thinkingmachines/TML-d24-varloop-research). Follow the joint package's requirements for its pinned full-model runtime. Give the program the three extracted paths.
 
 ```sh
 python research_forecast.py --joint ../NeuroTranslate-Joint-Research --grip ../NeuroTranslate-Grip-Recurrent-Update --base ../TML-d24-varloop-research

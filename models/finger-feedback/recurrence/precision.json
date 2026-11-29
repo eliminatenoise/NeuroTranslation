@@ -1,0 +1,51 @@
+{
+  "model": "thinkingmachines/TML-d24-varloop-research",
+  "publisher_revision": "657b53ba5da7baefe9ff15dca5cd25f5bd3dbaa2",
+  "shard": "model-00001-of-00001.safetensors",
+  "bytes": 19526019168,
+  "sha256": "79e60b65c4f2a2a5acdb8e3c7b6994bf00da5477f45d18027afbfad752a64595",
+  "safetensors_header_sha256": "4b1fa8297cb1a0f6484c707bef69e7f0f81d08325ccf2c5b25b86d528f64acf2",
+  "stored_tensor_counts": {
+    "F32": 154,
+    "BF16": 994,
+    "F8_E4M3": 48,
+    "U8": 48
+  },
+  "mixed_expert_layers_zero_based": {
+    "MXFP8": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "NVFP4": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "runtime_embedding_dtype": "torch.bfloat16",
+  "projection_dtype": "FP32",
+  "ridge_solve_dtype": "float64",
+  "recurrence_heads_dtype": "FP32",
+  "source_note": "The publisher describes the mixed expert formats as its training and distribution precision. The CPU Transformers loader expands those expert values. The original checkpoint also contains other weights and scale tensors.",
+  "model_card": "https://huggingface.co/thinkingmachines/TML-d24-varloop-research",
+  "license": "Apache-2.0"
+}

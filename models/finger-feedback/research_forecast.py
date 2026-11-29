@@ -17,7 +17,7 @@ def main():
     parser.add_argument("input",type=Path,nargs="?",default=HERE/"research-example.json")
     parser.add_argument("--joint",type=Path,required=True,help="Extracted NeuroTranslate-Joint-Research directory.")
     parser.add_argument("--grip",type=Path,required=True,help="Extracted NeuroTranslate-Grip-Recurrent-Update directory.")
-    parser.add_argument("--base",type=Path,required=True,help="Directory containing the original unquantized publisher weights.")
+    parser.add_argument("--base",type=Path,required=True,help="Directory containing the publisher’s native mixed-precision weights.")
     parser.add_argument("--mode",choices=("camera","band","all","each"),default="each")
     args=parser.parse_args()
     x=observation(np.load(args.input,allow_pickle=False) if args.input.suffix==".npy" else json.loads(args.input.read_text()))

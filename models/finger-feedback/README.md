@@ -6,6 +6,10 @@ This checkpoint predicts fifteen finger bends and a summary of the forearm elect
 
 [Simple guide](SIMPLE.md) · [Technical guide and full-size run](TECHNICAL.md) · [Download fitting and test data](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Data.zip) · [All measured results](results.json)
 
+## Compare the full Research Edition at different depths
+
+[Open the 3D hand comparison](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/fingers/recurrence.html) · [Fit or run the Research Edition heads](recurrence/README.md). The original five-pass runner and the optional refitted checkpoints are included in this folder.
+
 ## Forecast a stream of finger angles
 
 Run the example from the model folder. Each row contains 15 angles sampled every 50 ms for one hand. A `null` row means the hand was unavailable. The example contains a short artificial gap.

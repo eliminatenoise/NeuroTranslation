@@ -2,6 +2,12 @@
 
 Twenty people wore an eight-electrode band on the forearm and moved their fingers freely. The camera tracked one hand per person. The authors’ acquisition software selected the right hand by default. Software used points on the fingers to estimate how far each joint bent. The band recorded electrical signals at eight skin locations. The wrist device also recorded changes in acceleration and rotation.
 
+## Compare the large model's forecasts
+
+The full model can run its middle layers several times before it predicts a hand position. Its original expert weights were trained using four- and eight-bit numbers. The local loader expands them for calculation. Open a saved forecast to try the comparison with an ordinary browser.
+
+[Open the hand comparison](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/fingers/recurrence.html) · [Simple guide to fitting and running the full model](recurrence/SIMPLE.md) · [Publisher's model description](https://huggingface.co/thinkingmachines/TML-d24-varloop-research)
+
 ## Follow a finger through the recording
 
 Choose **Finger angles from video** and **Blend using recent errors** in the finger viewer. Move the time slider. One hand drawing shows the forecast and the other shows the angle recorded three tenths of a second later. Change the selected finger joint to see where the forecast missed.
@@ -76,7 +82,7 @@ Press `F` and choose **Compare finger motion**. The recording can move either vi
 
 ## Fit a model from these recordings
 
-Download and extract the [viewer and model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/hand-tracking-2026-11-29/NeuroTranslate-Finger-Forecasts.zip)  and the [prepared data](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Data.zip) . Put the data folder beside the folder containing train.py. Open a terminal in the folder containing train.py. Install the required packages with python -m pip install -r requirements.txt.
+Download and extract the [viewer and model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-recurrence-2026-11-29/NeuroTranslate-Finger-Forecasts.zip)  and the [prepared data](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Data.zip) . Put the data folder beside the folder containing train.py. Open a terminal in the folder containing train.py. Install the required packages with python -m pip install -r requirements.txt.
 
 Run python train.py --data ../NeuroTranslate-Finger-Data --output reproduced-fit --variant recurrent --threads 8. This reads the twelve fitting participants, checks progress on the three development participants and saves the selected weights in a new folder. Then run python forecast.py --fit-dir reproduced-fit for an example and python score.py --data ../NeuroTranslate-Finger-Data --fit-dir reproduced-fit --output refit-scores.json for the five held participants. Running the scoring command without --fit-dir reproduced-fit also compares the published ridge and camera corrections. Replace the data path if you extracted it elsewhere.
 
