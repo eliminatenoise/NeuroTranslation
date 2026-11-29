@@ -8489,6 +8489,8 @@ export function start(params = {}) {
     hasAvatarRig: () => Boolean(bodyRig),
     takeRecorderInstruction,
     canReplayArchive: () => Boolean(motionCamera?.canReplayArchive()),
+    openPersonalHand: side => gameReady() && shellIsPlaying(shellState) && motionCamera?.openPersonalHand(side),
+    latestPersonalReplay: (side, kind) => motionCamera?.latestPersonalReplay(side, kind),
     openGlovePractice: target => { if (gameReady() && shellIsPlaying(shellState)) motionCamera?.openGlovePractice(target); },
     openHandCue: side => { if (gameReady() && shellIsPlaying(shellState)) motionCamera?.openHandCue(side); },
     getLatestTake: () => motionCamera?.latestTake,

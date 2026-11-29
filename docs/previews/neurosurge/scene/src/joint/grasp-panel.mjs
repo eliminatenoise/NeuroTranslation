@@ -1,3 +1,4 @@
+import {validSelection} from './untimed-hand/recording.mjs';
 /** Keep the game paused while the player examines an archived recording. */
 export function bindGraspPanel(dialog, close, replay) {
   const doc=dialog.ownerDocument, win=doc.defaultView, section=doc.createElement('section');
@@ -12,7 +13,7 @@ export function bindGraspPanel(dialog, close, replay) {
   const style=doc.createElement('style');
   style.textContent='dialog.ns-grasp-open{box-sizing:border-box;width:min(96vw,1140px);max-width:96vw;max-height:93vh;padding:12px;overflow:auto} [data-grasp-study]>div{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}[data-grasp-study] h2{margin:0;font:600 1rem system-ui,sans-serif}[data-grasp-study] iframe{display:block;width:100%;height:73vh;border:0;border-radius:6px}';
   doc.head.append(style);
-  let iframe=null,motorCueView=null,gloveView=null;
+  let iframe=null,motorCueView=null,gloveView=null,continuousView=null;
   const gloveMethods=new Set(['combined','no_muscle','personal','still','motion','earlier_trial','words','overlap','family','mismatch']);
   function rememberGlove(id,horizon,method){
     if(typeof id==='string'&&/^trial-0[1-8]$/.test(id)&&[0,1,2].includes(horizon)&&gloveMethods.has(method)){
@@ -24,6 +25,7 @@ export function bindGraspPanel(dialog, close, replay) {
     section.hidden=true;dialog.classList.remove('ns-grasp-open');iframe?.remove();iframe=null;
   }
   const studies={
+    continuousHand:{label:'Finger movement and pressing force',title:'Finger movement and pressing force',page:'./untimed-hand/index.html'},
     glove:{label:'Hand instructions and finger bends',title:'Glove measurements and hand forecasts',page:'./glove/index.html'},
     cues:{label:'Scalp signals and movement cues',title:'Scalp signals and movement cues',page:'./cues/index.html'},
     paths:{label:'Wrist and ankle paths',title:'Measured movement and three-step forecasts',page:'./paths/index.html'},
@@ -47,6 +49,9 @@ export function bindGraspPanel(dialog, close, replay) {
     iframe.allow="camera 'none'; microphone 'none'; geolocation 'none'";
     iframe.referrerPolicy='no-referrer';
     const target=new URL(model.page,import.meta.url);
+    if(study==='continuousHand'&&continuousView){
+      for(const key of ['id','mode','method','bin','horizon'])target.searchParams.set(key,String(continuousView[key]));
+    }
     if(study==='glove'&&gloveView){
       target.searchParams.set('case',gloveView.id);target.searchParams.set('lead',String(gloveView.horizon));target.searchParams.set('method',gloveView.method);
     }
@@ -72,6 +77,15 @@ export function bindGraspPanel(dialog, close, replay) {
       if(event.data?.type==='ns-finger-replay'){
         const {person,side,method,mode}=event.data;
         replay({kind:'recorded-fingers',person,side,method,mode},message=>send({type:'ns-finger-error',message}));
+      }
+    } else if(samePage(studies.continuousHand.page)){
+      if(event.data==='ns-continuous-ready')send('ns-continuous-game');
+      const selected=event.data?.selection;
+      if(validSelection(selected)){
+        if(event.data.type==='ns-continuous-selection'||event.data.type==='ns-continuous-play')continuousView=selected;
+        if(event.data.type==='ns-continuous-play'&&['forecast','measurement'].includes(event.data.play)){
+          replay({...selected,kind:'continuous-hand',play:event.data.play},message=>send({type:'ns-continuous-error',message}));
+        }
       }
     } else if(samePage(studies.glove.page)){
       if(event.data==='ns-glove-ready')send('ns-glove-game');

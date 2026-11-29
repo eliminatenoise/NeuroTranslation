@@ -1,3 +1,4 @@
+import {archivedHand} from './joint/untimed-hand/recording.mjs';
 import {gloveTake,targetForCamera} from './joint/glove/recording.mjs';
 import {gripRequest,gripTake} from './joint/grips/recording.mjs';
 import {fingerRequest,fingerTake} from './joint/fingers/recording.mjs';
@@ -169,7 +170,7 @@ import {cueTake,cueHand} from './joint/cues/rehearsal.mjs';
 import {archiveTake, replayRequest} from './joint/movement/bends/recorded-motion.mjs';
 import {isTouchQuestion} from './joint/touch.mjs';
 
-export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume, getBodyMap, hasAvatarRig, getLatestTake, replayTake, replayTakes, canReplayArchive, runJointGoal, askTouch, openMovementForecast, openHandCue, openGlovePractice, takeRecorderInstruction = 'Press C to open the recorder.' }) {
+export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume, getBodyMap, hasAvatarRig, getLatestTake, replayTake, replayTakes, canReplayArchive, runJointGoal, askTouch, openMovementForecast, openHandCue, openGlovePractice, openPersonalHand, latestPersonalReplay, takeRecorderInstruction = 'Press C to open the recorder.' }) {
   const win = dialog.ownerDocument.defaultView;
   const field = dialog.querySelector('input');
   const message = dialog.querySelector('[role=status]');
@@ -213,7 +214,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
         if(canReplayArchive && !canReplayArchive())throw Error('Finish the current recording or replay first.');
         dismiss(()=>openHandCue(side));return;
       }
-      const openTake = {'glove-trajectory':gloveTake,'recorded-grip':gripTake,'recorded-fingers':fingerTake,'movement-cue':cueTake,'estimated-movement-cue':cueTake}[request.kind] ?? archiveTake;
+      const openTake = {'continuous-hand':archivedHand,'glove-trajectory':gloveTake,'recorded-grip':gripTake,'recorded-fingers':fingerTake,'movement-cue':cueTake,'estimated-movement-cue':cueTake}[request.kind] ?? archiveTake;
       const {take, label} = await openTake(request);
       if (!dialog.open || version !== searchVersion) return;
       if (canReplayArchive && !canReplayArchive()) throw new Error('The recorder is busy. Stop it before playing an archive.');
@@ -343,6 +344,30 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
 
   function submit(event) {
     event.preventDefault();
+    const direct = !event.submitter || event.submitter === form.querySelector('button[type=submit]');
+    const text = direct ? normalize(field.value) : '';
+    const capture = /^(?:forecast|predict) (?:my )?(left hand|right hand|both hands)(?: movement)?$/.exec(text);
+    const returned = /^replay (?:my )?(left|right) (?:finger|hand) (forecast|movement)$/.exec(text);
+    if (capture || returned || event.submitter?.hasAttribute('data-forecast-hand')) {
+      if (canReplayArchive && !canReplayArchive()) {
+        message.textContent='Finish the current recording or replay first.';return;
+      }
+      if (returned) {
+        try {
+          const saved=latestPersonalReplay?.(returned[1]+'Hand',returned[2]==='forecast'?'forecast':'measurement');
+          if (!saved) throw Error('Complete a hand forecast and stop the recording first.');
+          dismiss(()=>replayTake(saved.take,saved.label));
+        } catch (error) {message.textContent=error.message;field.focus();}
+      } else {
+        const side={'left hand':'leftHand','right hand':'rightHand','both hands':'bothHands'}[capture?.[1]??'right hand'];
+        if(openPersonalHand)dismiss(()=>openPersonalHand(side));
+        else message.textContent='Hand tracking is unavailable in this build.';
+      }
+      return;
+    }
+    if (event.submitter?.hasAttribute('data-continuous-hand') || ['compare continuous hand forecasts','compare finger movement and force'].includes(text)) {
+      clearSearch();stopVoice();form.hidden=true;graspStudy.open('continuousHand');return;
+    }
     if (event.submitter?.hasAttribute('data-find-body')) {
       findRecordings(true);
       return;

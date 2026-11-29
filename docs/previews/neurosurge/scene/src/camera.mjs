@@ -1,3 +1,4 @@
+import {bindPersonalHand} from './joint/untimed-hand/camera-session.mjs';
 import {bindGlovePractice} from './joint/glove/camera.mjs';
 // Opt-in control. No camera, worker, or model asset is opened during construction.
 import {bindLiveBends} from './joint/movement/bends/live-bends.mjs';
@@ -72,7 +73,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   let sourceMode = 'camera', sourceSelect, fileWrap, fileInput, videoSave, videoSaveStatus, videoTake;
   let pictureWrap, pictureFiles, pictureTimes, pictureNames, pictureSave, pictureTake;
   let limb = 'rightArm', selection = 0;
-  let take, liveBends, fingerFeedback, movementPaths, cuePractice, glovePractice;
+  let take, liveBends, fingerFeedback, movementPaths, cuePractice, glovePractice, personalHand;
   const emit = onPose || (result => onArmPose({joints: result?.joints ?? null}));
   const clearPose = () => { preview?.clear(); feedback?.clear(); emit(null); };
   function clearVideoTake() {
@@ -147,7 +148,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     liveBends?.reset();
     fingerFeedback?.reset();
     movementPaths?.reset();
-    cuePractice?.reset();glovePractice?.reset();
+    cuePractice?.reset();glovePractice?.reset();personalHand?.reset();
     take?.observe(null, expiresAt, expiresAt !== undefined);
     session.knees = {};
     clearPose();
@@ -169,7 +170,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     if (!current && !fromChooser) return;
     limb = value;
     movementPaths?.source(sourceMode, limb);
-    cuePractice?.source(sourceMode, limb);glovePractice?.source(sourceMode, limb);
+    cuePractice?.source(sourceMode, limb);glovePractice?.source(sourceMode, limb);personalHand?.source(sourceMode, limb);
     updateHandSearch();
     clearVideoTake();
     clearPictureTake();
@@ -388,8 +389,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       liveBends = bindLiveBends(document);
       fingerFeedback = bindFingerFeedback(document);
       movementPaths = bindMovementPaths(document);
-      cuePractice = bindCuePractice(document);glovePractice=bindGlovePractice(document);
-      panel.append(liveBends.element, fingerFeedback.element, movementPaths.element, cuePractice.element, glovePractice.element);
+      cuePractice = bindCuePractice(document);glovePractice=bindGlovePractice(document);personalHand=bindPersonalHand(document);
+      panel.append(liveBends.element, fingerFeedback.element, movementPaths.element, cuePractice.element, glovePractice.element, personalHand.element);
       host.appendChild(panel);
     }
     updateHandSearch();
@@ -397,7 +398,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     liveBends.source(sourceMode === 'camera');
     fingerFeedback.source(sourceMode, limb);
     movementPaths.source(sourceMode, limb);
-    cuePractice.source(sourceMode, limb);glovePractice.source(sourceMode, limb);
+    cuePractice.source(sourceMode, limb);glovePractice.source(sourceMode, limb);personalHand.source(sourceMode, limb);
     const recorded = sourceMode === 'clip';
     const pictures = sourceMode === 'stills';
     updateCameraChooser();
@@ -423,7 +424,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     liveBends?.source(false);
     fingerFeedback?.source(null, null);
     movementPaths?.source(null, null);
-    cuePractice?.source(null, null);glovePractice?.clear();
+    cuePractice?.source(null, null);glovePractice?.clear();personalHand?.stop();
     take?.interrupt('Take cancelled.');
     const session = current;
     current = null;
@@ -531,7 +532,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         const message = {type: 'frame', frame, timestamp: frameTime, limb: frameLimb,
           selection: frameSelection, limbPaths: true};
         if (liveBends?.wantsPoints()) message.jointPoints = true;
-        if (fingerFeedback?.wants() || cuePractice?.wants() || glovePractice?.wants()) message.fingerAngles = true;
+        if (fingerFeedback?.wants() || cuePractice?.wants() || glovePractice?.wants() || personalHand?.wants()) message.fingerAngles = true;
         if (captureWrists) message.captureWrists = true;
         if (searchThisFrame) message.searchHands = true;
         session.worker.postMessage(message, [frame]);
@@ -626,6 +627,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
             }
             if (cuePractice?.wants()) cuePractice.observe(capturedAt,fresh?data.fingerAngles:null);
             if (glovePractice?.wants()) glovePractice.observe(capturedAt,fresh?data.fingerAngles:null);
+            if (personalHand?.wants()) personalHand.observe(capturedAt,fresh?data.fingerAngles:null,fresh?data.limbPaths:null);
             if (fingerFeedback?.wants()) {
               if (fresh) result = fingerFeedback.observe(capturedAt, data.fingerAngles, result, data.fingerSources);
               else fingerFeedback.reset();
@@ -696,7 +698,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     session.capture = captureSource({
       kind: 'clip', video, clip: file, getLimb: () => limb, captureWrists: true,
       getHandSearch: () => searchHands.checked && Object.hasOwn(handSelections, limb),
-      getFingerAngles: () => Boolean(fingerFeedback?.wants() || cuePractice?.wants() || glovePractice?.wants()),
+      getFingerAngles: () => Boolean(fingerFeedback?.wants() || cuePractice?.wants() || glovePractice?.wants() || personalHand?.wants()),
       onStatus() { if (current === session && !video.paused) show(WAITING_FOR_CLIP_FRAME, true); },
       onReset() {
         if (current !== session) return;
@@ -716,6 +718,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         videoTake.observe(tracked, frame.t * 1000, frame.wrists, frame.armGeometry);
         if (cuePractice?.wants()) cuePractice.observe(frame.t*1000,frame.fingerAngles);
         if (glovePractice?.wants()) glovePractice.observe(frame.t*1000,frame.fingerAngles);
+        if (personalHand?.wants()) personalHand.observe(frame.t*1000,frame.fingerAngles,frame.limbPaths);
         const result = fingerFeedback?.wants() ? fingerFeedback.observe(frame.t*1000,frame.fingerAngles,tracked,frame.fingerSources) : tracked;
         emit(result, limb);
         const paths=movementPaths?.observe(frame.t*1000,frame.limbPaths,frame.w,frame.h);
@@ -808,6 +811,22 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       refreshCameras();
       select.focus({ preventScroll: true });
     },
+    openPersonalHand(side) {
+      if (disposed || current || take?.playing || !['leftHand','rightHand','bothHands'].includes(side)) return false;
+      if (sourceMode === 'stills') sourceMode = 'camera';
+      show(beforeStart(), false);
+      sourceSelect.value = sourceMode;
+      choose(side, true);
+      personalHand.source(sourceMode, side);
+      personalHand.begin();
+      refreshCameras();
+      startButton.focus({preventScroll:true});
+      return true;
+    },
+    latestPersonalReplay(side, kind) {
+      if (!personalHand) throw Error('Complete a hand forecast in the camera or local video first.');
+      return personalHand.replay(side, kind);
+    },
     openGlovePractice(target) {
       if (disposed || current || take?.playing) return false;
       if (sourceMode === 'stills') sourceMode='camera';
@@ -854,6 +873,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     dispose() {
       disposed = true;
       forget();
+      personalHand?.dispose();
       navigator.mediaDevices?.removeEventListener?.('devicechange', refreshCameras);
       window.removeEventListener('pagehide', forget);
       document.removeEventListener('visibilitychange', hide);

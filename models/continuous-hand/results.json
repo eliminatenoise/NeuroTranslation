@@ -1,0 +1,2618 @@
+{
+  "time_ms": [
+    100,
+    300,
+    600
+  ],
+  "aggregation": "Mean absolute changes on jointly finite target coordinates for each issue. Equal issues per file, equal sets of exercise files per participant, equal participants per dataset. Paired intervals resample people. The plan for DB2 used 14 new people after 20 fit and 6 development; DB1/DB5 are reanalyses.",
+  "scheduled": {
+    "1_motion": 71922,
+    "2_motion": 121410,
+    "2_force": 24480,
+    "5_motion": 18945
+  },
+  "cohorts": {
+    "1": {
+      "motion": {
+        "hold": {
+          "mean_absolute_error": [
+            0.990528754224037,
+            2.794184286365394,
+            5.0541550596841445
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_attention": {
+          "mean_absolute_error": [
+            0.7067711511940717,
+            2.310273751274786,
+            4.572811046485756
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_linear": {
+          "mean_absolute_error": [
+            0.6976522019638128,
+            2.40441411471163,
+            4.7325693407639315
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_adaptive": {
+          "mean_absolute_error": [
+            0.6429258478652156,
+            2.2428569169844286,
+            4.50118967157226
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_fixed": {
+          "mean_absolute_error": [
+            0.659955513788707,
+            2.292779107703525,
+            4.563722640680915
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_physical": {
+          "mean_absolute_error": [
+            0.6611717807245243,
+            2.340499309532549,
+            4.669125640965973
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_physical_fixed": {
+          "mean_absolute_error": [
+            0.6611717807245243,
+            2.340499309532549,
+            4.669125640965973
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_physical_adaptive": {
+          "mean_absolute_error": [
+            0.6607751431251214,
+            2.3179812950656724,
+            4.638074616815246
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_early": {
+          "mean_absolute_error": [
+            0.6477294000772821,
+            2.265945660626889,
+            4.534877128781574
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_misaligned": {
+          "mean_absolute_error": [
+            0.9902323687355674,
+            2.7887857550023027,
+            4.9871333593162195
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_model_db1": {
+          "mean_absolute_error": [
+            0.7283691775156186,
+            2.3349141953902484,
+            4.64680971612449
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_model_old": {
+          "mean_absolute_error": [
+            0.7086833065594079,
+            2.339601073820086,
+            4.599313891849962
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_model_pooled": {
+          "mean_absolute_error": [
+            0.7118043885556019,
+            2.3270558567594017,
+            4.5933327097041
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_model_more-motion": {
+          "mean_absolute_error": [
+            0.7348188425924395,
+            2.3620385290327617,
+            4.621740144666015
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_model_joint": {
+          "mean_absolute_error": [
+            0.738150932250465,
+            2.361090201139649,
+            4.633758432855474
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_model_inherited": {
+          "mean_absolute_error": [
+            0.7067711511940717,
+            2.310273751274786,
+            4.572811046485756
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body_model_autoregressive": {
+          "mean_absolute_error": [
+            0.7800743529678124,
+            2.329172368671661,
+            4.612888675249255
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_attention": {
+          "mean_absolute_error": [
+            0.7031169620489435,
+            2.3416507444538537,
+            4.621995707225523
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_linear": {
+          "mean_absolute_error": [
+            0.6909203299541028,
+            2.3884478379892964,
+            4.700044716690266
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_adaptive": {
+          "mean_absolute_error": [
+            0.6461438086798326,
+            2.263107134957928,
+            4.536143493231842
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_fixed": {
+          "mean_absolute_error": [
+            0.661790549058584,
+            2.314714302739689,
+            4.608624247318054
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_physical": {
+          "mean_absolute_error": [
+            0.6611717807245243,
+            2.340499309532549,
+            4.669125640965973
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_physical_fixed": {
+          "mean_absolute_error": [
+            0.6611717807245243,
+            2.340499309532549,
+            4.669125640965973
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_physical_adaptive": {
+          "mean_absolute_error": [
+            0.6607751431251214,
+            2.3179812950656724,
+            4.638074616815246
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_early": {
+          "mean_absolute_error": [
+            0.649924565987615,
+            2.286200695766244,
+            4.566187315383658
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_misaligned": {
+          "mean_absolute_error": [
+            0.990235614824558,
+            2.788817513509962,
+            4.988972322282201
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_model_db1": {
+          "mean_absolute_error": [
+            0.7424418838279384,
+            2.392180219417562,
+            4.692586820376843
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_model_old": {
+          "mean_absolute_error": [
+            0.7170646965928368,
+            2.3576645714362483,
+            4.6311903720370475
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_model_pooled": {
+          "mean_absolute_error": [
+            0.7224896538677967,
+            2.3433671622215804,
+            4.6283020271364235
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_model_more-motion": {
+          "mean_absolute_error": [
+            0.716636903326463,
+            2.3612210685598582,
+            4.65883930290733
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_model_joint": {
+          "mean_absolute_error": [
+            0.7292756678301044,
+            2.380083724908647,
+            4.650995454979631
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_model_inherited": {
+          "mean_absolute_error": [
+            0.7031169620489435,
+            2.3416507444538537,
+            4.621995707225523
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "middle_model_autoregressive": {
+          "mean_absolute_error": [
+            0.7453085892342054,
+            2.3492736853351,
+            4.63876350680996
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body-muscle_attention": {
+          "mean_absolute_error": [
+            0.708334319890185,
+            2.3038556376088595,
+            4.555851528230413
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "body-muscle_linear": {
+          "mean_absolute_error": [
+            0.7438792165077451,
+            2.517588384549157,
+            4.897573535702899
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_attention": {
+          "mean_absolute_error": [
+            0.708334319890185,
+            2.3038556376088595,
+            4.555851528230413
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_linear": {
+          "mean_absolute_error": [
+            0.7437021722011592,
+            2.5165373090499346,
+            4.89525743887476
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_adaptive": {
+          "mean_absolute_error": [
+            0.644085912126168,
+            2.2396097015293215,
+            4.492120935001891
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_fixed": {
+          "mean_absolute_error": [
+            0.66009416068831,
+            2.288037159406099,
+            4.552047332420164
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_physical": {
+          "mean_absolute_error": [
+            0.6611717807245243,
+            2.340499309532549,
+            4.669125640965973
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_physical_fixed": {
+          "mean_absolute_error": [
+            0.6611717807245243,
+            2.340499309532549,
+            4.669125640965973
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_physical_adaptive": {
+          "mean_absolute_error": [
+            0.6607751431251214,
+            2.3179812950656724,
+            4.638074616815246
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_early": {
+          "mean_absolute_error": [
+            0.6504828208969675,
+            2.2678110947014125,
+            4.532614520534716
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_misaligned": {
+          "mean_absolute_error": [
+            0.9902303424226332,
+            2.7890052413564743,
+            4.987304044986972
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_model_db1": {
+          "mean_absolute_error": [
+            0.7433484631465788,
+            2.3484958967582403,
+            4.611677537915634
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_model_old": {
+          "mean_absolute_error": [
+            0.7296377097034891,
+            2.3498340560258804,
+            4.597273287223528
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_model_pooled": {
+          "mean_absolute_error": [
+            0.7262674651241922,
+            2.3316554805729175,
+            4.58540572724051
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_model_more-motion": {
+          "mean_absolute_error": [
+            0.7494828127232791,
+            2.378416817485822,
+            4.634061683342124
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_model_joint": {
+          "mean_absolute_error": [
+            0.7408571817800728,
+            2.368117870873036,
+            4.622379884347852
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_model_inherited": {
+          "mean_absolute_error": [
+            0.708334319890185,
+            2.3038556376088595,
+            4.555851528230413
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_model_autoregressive": {
+          "mean_absolute_error": [
+            0.7768360666523219,
+            2.333168164672073,
+            4.607122469181506
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "muscle_attention": {
+          "mean_absolute_error": [
+            1.0312799549564855,
+            2.80809343245853,
+            5.037157653022189
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "muscle_linear": {
+          "mean_absolute_error": [
+            1.1041687958432473,
+            2.9710549991895534,
+            5.228974227779213
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "muscle-inertial_attention": {
+          "mean_absolute_error": [
+            1.0312799549564855,
+            2.80809343245853,
+            5.037157653022189
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "muscle-inertial_linear": {
+          "mean_absolute_error": [
+            1.103321320610114,
+            2.9683131032294128,
+            5.22493681775466
+          ],
+          "people": 5,
+          "scorable_300ms": 71909
+        },
+        "all_matched_earlier_muscle": {
+          "mean_absolute_error": [
+            0.7318909465152386,
+            2.3702095427535186,
+            4.64368271449001
+          ],
+          "people": 5,
+          "scorable_300ms": 71831
+        }
+      }
+    },
+    "2": {
+      "motion": {
+        "hold": {
+          "mean_absolute_error": [
+            0.9296724600842008,
+            2.5993710553526554,
+            4.679181195699465
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_attention": {
+          "mean_absolute_error": [
+            0.6804457188310405,
+            2.1845202135305297,
+            4.272972612944139
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_linear": {
+          "mean_absolute_error": [
+            0.6660076629962978,
+            2.263538074725987,
+            4.407539758709065
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_adaptive": {
+          "mean_absolute_error": [
+            0.6132178220501332,
+            2.1080567910937593,
+            4.1901534982466915
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_fixed": {
+          "mean_absolute_error": [
+            0.6304161207697053,
+            2.160323235975836,
+            4.2603873511225645
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_physical": {
+          "mean_absolute_error": [
+            0.6298110694376046,
+            2.197273050119093,
+            4.338175835642042
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_physical_fixed": {
+          "mean_absolute_error": [
+            0.6298110694376046,
+            2.197273050119093,
+            4.338175835642042
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_physical_adaptive": {
+          "mean_absolute_error": [
+            0.6288736983547797,
+            2.172013298737121,
+            4.300592026481394
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_early": {
+          "mean_absolute_error": [
+            0.6170772457165546,
+            2.124505285873588,
+            4.2210139422861275
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_misaligned": {
+          "mean_absolute_error": [
+            0.92770724248082,
+            2.593277529142603,
+            4.621570082865126
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_model_db1": {
+          "mean_absolute_error": [
+            0.7044924228804813,
+            2.20728696658789,
+            4.342103172159195
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_model_old": {
+          "mean_absolute_error": [
+            0.6771812863675637,
+            2.2013616851506668,
+            4.282809177143127
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_model_pooled": {
+          "mean_absolute_error": [
+            0.6849626392481651,
+            2.1919804560649108,
+            4.2805719526313055
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_model_more-motion": {
+          "mean_absolute_error": [
+            0.7011430687116522,
+            2.226367556324692,
+            4.30578198882479
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_model_joint": {
+          "mean_absolute_error": [
+            0.7108451175079814,
+            2.236841107908517,
+            4.339993032532751
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_model_inherited": {
+          "mean_absolute_error": [
+            0.6804457188310405,
+            2.1845202135305297,
+            4.272972612944139
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body_model_autoregressive": {
+          "mean_absolute_error": [
+            0.7466157546907443,
+            2.1972471666557847,
+            4.304089667196011
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_attention": {
+          "mean_absolute_error": [
+            0.6759684607090952,
+            2.2162365535633373,
+            4.324254846663805
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_linear": {
+          "mean_absolute_error": [
+            0.6602785082490804,
+            2.2509832874415143,
+            4.38503217921372
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_adaptive": {
+          "mean_absolute_error": [
+            0.6167786076890266,
+            2.1295190970712303,
+            4.226897630761705
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_fixed": {
+          "mean_absolute_error": [
+            0.6325549527520273,
+            2.1839902135043414,
+            4.305659856507852
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_physical": {
+          "mean_absolute_error": [
+            0.6298110694376046,
+            2.197273050119093,
+            4.338175835642042
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_physical_fixed": {
+          "mean_absolute_error": [
+            0.6298110694376046,
+            2.197273050119093,
+            4.338175835642042
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_physical_adaptive": {
+          "mean_absolute_error": [
+            0.6288736983547797,
+            2.172013298737121,
+            4.300592026481394
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_early": {
+          "mean_absolute_error": [
+            0.6203829372323219,
+            2.1415952096099278,
+            4.24824657826365
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_misaligned": {
+          "mean_absolute_error": [
+            0.9276479017446934,
+            2.5932184229789903,
+            4.6244191614356875
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_model_db1": {
+          "mean_absolute_error": [
+            0.7138322944117459,
+            2.256444928449167,
+            4.375240767865013
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_model_old": {
+          "mean_absolute_error": [
+            0.6853553459552143,
+            2.222539084522626,
+            4.324659820384032
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_model_pooled": {
+          "mean_absolute_error": [
+            0.6956861889643353,
+            2.21318830796754,
+            4.330877495066713
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_model_more-motion": {
+          "mean_absolute_error": [
+            0.6834811636182393,
+            2.226812300491655,
+            4.350130280319705
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_model_joint": {
+          "mean_absolute_error": [
+            0.7017671574378249,
+            2.2552398070441173,
+            4.356111040601364
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_model_inherited": {
+          "mean_absolute_error": [
+            0.6759684607090952,
+            2.2162365535633373,
+            4.324254846663805
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "middle_model_autoregressive": {
+          "mean_absolute_error": [
+            0.7160705267300667,
+            2.2192523831109052,
+            4.3304340325709765
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body-muscle_attention": {
+          "mean_absolute_error": [
+            0.6776489676520351,
+            2.191819492727099,
+            4.282899349808543
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "body-muscle_linear": {
+          "mean_absolute_error": [
+            0.7019912959433341,
+            2.3476071788805486,
+            4.548372083240337
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_attention": {
+          "mean_absolute_error": [
+            0.6749472496541279,
+            2.1884325419966295,
+            4.276584097129521
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_linear": {
+          "mean_absolute_error": [
+            0.7025512590783369,
+            2.35141423964516,
+            4.5622858244280895
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_adaptive": {
+          "mean_absolute_error": [
+            0.6135893626621846,
+            2.109334666911928,
+            4.19401173910389
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_fixed": {
+          "mean_absolute_error": [
+            0.6308144563063295,
+            2.1713007931528945,
+            4.2677595603029586
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_physical": {
+          "mean_absolute_error": [
+            0.6298110694376046,
+            2.197273050119093,
+            4.338175835642042
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_physical_fixed": {
+          "mean_absolute_error": [
+            0.6298110694376046,
+            2.197273050119093,
+            4.338175835642042
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_physical_adaptive": {
+          "mean_absolute_error": [
+            0.6288736983547797,
+            2.172013298737121,
+            4.300592026481394
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_early": {
+          "mean_absolute_error": [
+            0.6177741975589035,
+            2.1224455471988737,
+            4.219544205788744
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_misaligned": {
+          "mean_absolute_error": [
+            0.9277284493813507,
+            2.5930952774701086,
+            4.620082667723628
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_model_db1": {
+          "mean_absolute_error": [
+            0.7407478782262302,
+            2.3523020507792554,
+            4.472559691248381
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_model_old": {
+          "mean_absolute_error": [
+            0.7200160455585253,
+            2.264188941282657,
+            4.325215687896729
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_model_pooled": {
+          "mean_absolute_error": [
+            0.7075310271847702,
+            2.22000514892402,
+            4.304414160210765
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_model_more-motion": {
+          "mean_absolute_error": [
+            0.7282971006995392,
+            2.262283080744463,
+            4.339545254895673
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_model_joint": {
+          "mean_absolute_error": [
+            0.7110771998871064,
+            2.248341478778757,
+            4.352952956935203
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_model_inherited": {
+          "mean_absolute_error": [
+            0.6749472496541279,
+            2.1884325419966295,
+            4.276584097129521
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_model_autoregressive": {
+          "mean_absolute_error": [
+            0.7354269215416657,
+            2.2135887902227047,
+            4.31372283367405
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "muscle_attention": {
+          "mean_absolute_error": [
+            0.9764522295997837,
+            2.649862495692162,
+            4.710018723441969
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "muscle_linear": {
+          "mean_absolute_error": [
+            1.016101735096646,
+            2.749589602629055,
+            4.858923820585301
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "muscle-inertial_attention": {
+          "mean_absolute_error": [
+            0.9750253069638307,
+            2.646299279847613,
+            4.704896462301518
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "muscle-inertial_linear": {
+          "mean_absolute_error": [
+            1.0171874832800305,
+            2.7559869522188793,
+            4.876397532868394
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "inertial_attention": {
+          "mean_absolute_error": [
+            0.9756879692313729,
+            2.658039704285982,
+            4.702724432101163
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "inertial_linear": {
+          "mean_absolute_error": [
+            0.9488362806368046,
+            2.6461061693543315,
+            4.746869383958349
+          ],
+          "people": 14,
+          "scorable_300ms": 121375
+        },
+        "all_matched_earlier_muscle": {
+          "mean_absolute_error": [
+            0.6865826796791836,
+            2.2203104895159016,
+            4.319380358393265
+          ],
+          "people": 14,
+          "scorable_300ms": 121153
+        }
+      },
+      "force": {
+        "hold": {
+          "mean_absolute_error": [
+            1.2690822893601084,
+            3.1491741038068297,
+            5.684514864408144
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body_attention": {
+          "mean_absolute_error": [
+            1.0155570444255628,
+            2.5980224251755364,
+            4.9567748089773795
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body_linear": {
+          "mean_absolute_error": [
+            1.010116263688386,
+            2.6081508314691306,
+            4.939920559615453
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body_adaptive": {
+          "mean_absolute_error": [
+            0.9638122696517062,
+            2.479948800433664,
+            4.790155511029904
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body_fixed": {
+          "mean_absolute_error": [
+            1.0061370352786696,
+            2.552781403885409,
+            4.862019155012104
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body_physical": {
+          "mean_absolute_error": [
+            1.0120767756197735,
+            2.622216639593037,
+            4.931420350440598
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body_physical_fixed": {
+          "mean_absolute_error": [
+            1.0120767756197735,
+            2.593062932490647,
+            4.931420350440598
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body_physical_adaptive": {
+          "mean_absolute_error": [
+            0.9813106643939923,
+            2.535470595483887,
+            4.847401958011171
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body_early": {
+          "mean_absolute_error": [
+            0.9712903565479635,
+            2.48946159982597,
+            4.813655708130036
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body_misaligned": {
+          "mean_absolute_error": [
+            1.2611850688566695,
+            3.017003158898597,
+            5.097610864093931
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body_model_force": {
+          "mean_absolute_error": [
+            1.0086045103095969,
+            2.556124999751216,
+            4.828997571534246
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body_model_joint": {
+          "mean_absolute_error": [
+            1.0144418683417886,
+            2.6072499250277255,
+            4.957237964625433
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body_model_inherited": {
+          "mean_absolute_error": [
+            1.0155570444255628,
+            2.5980224251755364,
+            4.9567748089773795
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body_model_autoregressive": {
+          "mean_absolute_error": [
+            1.056803497961262,
+            2.633102480896283,
+            4.986509498529343
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body-muscle_attention": {
+          "mean_absolute_error": [
+            1.0208668105851448,
+            2.5845891525194267,
+            4.90771528777024
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "body-muscle_linear": {
+          "mean_absolute_error": [
+            1.0217922386468576,
+            2.7135633782240265,
+            5.35971523540781
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "all_attention": {
+          "mean_absolute_error": [
+            1.0185910435883707,
+            2.5840368169450088,
+            4.911623636146741
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "all_linear": {
+          "mean_absolute_error": [
+            1.0217405071886954,
+            2.7124614053057354,
+            5.35014779415515
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "all_adaptive": {
+          "mean_absolute_error": [
+            0.9635632844402798,
+            2.4725941649961976,
+            4.773162828864817
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "all_fixed": {
+          "mean_absolute_error": [
+            1.0036693233418839,
+            2.5439736446898453,
+            4.8337397600704
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "all_physical": {
+          "mean_absolute_error": [
+            1.0120767756197735,
+            2.622216639593037,
+            4.931420350440598
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "all_physical_fixed": {
+          "mean_absolute_error": [
+            1.0120767756197735,
+            2.593062932490647,
+            4.931420350440598
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "all_physical_adaptive": {
+          "mean_absolute_error": [
+            0.9813106643939923,
+            2.535470595483887,
+            4.847401958011171
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "all_early": {
+          "mean_absolute_error": [
+            0.9721357851103906,
+            2.490898091431688,
+            4.801144927483377
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "all_misaligned": {
+          "mean_absolute_error": [
+            1.261343604460808,
+            3.018611390174138,
+            5.1031911301175885
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "all_model_force": {
+          "mean_absolute_error": [
+            1.0041285170319756,
+            2.527810654403303,
+            4.730246143886177
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "all_model_joint": {
+          "mean_absolute_error": [
+            1.0131030664765086,
+            2.6028854162546193,
+            4.950634356588375
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "all_model_inherited": {
+          "mean_absolute_error": [
+            1.0185910435883707,
+            2.5840368169450088,
+            4.911623636146741
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "all_model_autoregressive": {
+          "mean_absolute_error": [
+            1.0391786485636065,
+            2.6184394774734616,
+            4.970904190140748
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle_attention": {
+          "mean_absolute_error": [
+            1.2696251348167953,
+            3.135102615125534,
+            5.676277390029649
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle_linear": {
+          "mean_absolute_error": [
+            1.3705382983814258,
+            3.4564538672278853,
+            6.281762910462485
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle_adaptive": {
+          "mean_absolute_error": [
+            1.2498978727654106,
+            3.106111013382285,
+            5.631045460109317
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle_fixed": {
+          "mean_absolute_error": [
+            1.258143118639557,
+            3.1290889890732636,
+            5.655482749959743
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle_physical": {
+          "mean_absolute_error": [
+            1.2690822893601084,
+            3.1491741038068297,
+            5.684514864408144
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle_physical_fixed": {
+          "mean_absolute_error": [
+            1.2690822893601084,
+            3.1491741038068297,
+            5.684514864408144
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle_physical_adaptive": {
+          "mean_absolute_error": [
+            1.2690822893601084,
+            3.1491741038068297,
+            5.684514864408144
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle_early": {
+          "mean_absolute_error": [
+            1.2617102965400104,
+            3.131790832555191,
+            5.660490857786392
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle_misaligned": {
+          "mean_absolute_error": [
+            1.2649415272613347,
+            3.1393466255134386,
+            5.670739313253632
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle_model_force": {
+          "mean_absolute_error": [
+            1.2966054602096773,
+            3.148855604678546,
+            5.665052821336519
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle_model_joint": {
+          "mean_absolute_error": [
+            1.2675852254518827,
+            3.1338905333294753,
+            5.662722201074197
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle_model_inherited": {
+          "mean_absolute_error": [
+            1.2696251348167953,
+            3.135102615125534,
+            5.676277390029649
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle_model_autoregressive": {
+          "mean_absolute_error": [
+            1.2797541183030574,
+            3.144453210641077,
+            5.66372988226199
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle-inertial_attention": {
+          "mean_absolute_error": [
+            1.2684644781580585,
+            3.1329539939903706,
+            5.673433276139943
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "muscle-inertial_linear": {
+          "mean_absolute_error": [
+            1.3707573184994077,
+            3.4551867365897215,
+            6.27026929555369
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "inertial_attention": {
+          "mean_absolute_error": [
+            1.2794900799917426,
+            3.1601214603828103,
+            5.719059290918581
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "inertial_linear": {
+          "mean_absolute_error": [
+            1.275776163820971,
+            3.16773507396061,
+            5.729724395610732
+          ],
+          "people": 14,
+          "scorable_300ms": 24463
+        },
+        "all_matched_earlier_muscle": {
+          "mean_absolute_error": [
+            1.0257122632299074,
+            2.599260962509916,
+            4.951569998556791
+          ],
+          "people": 14,
+          "scorable_300ms": 24356
+        }
+      }
+    },
+    "5": {
+      "motion": {
+        "hold": {
+          "mean_absolute_error": [
+            0.8418119948299332,
+            2.3347957644067754,
+            4.187587635395214
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_attention": {
+          "mean_absolute_error": [
+            0.6539821393562193,
+            2.029161998113079,
+            3.8876068244880195
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_linear": {
+          "mean_absolute_error": [
+            0.6351657085966064,
+            2.1197878609090557,
+            4.046108714567653
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_adaptive": {
+          "mean_absolute_error": [
+            0.5665869359224734,
+            1.919508933089894,
+            3.7764671693538565
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_fixed": {
+          "mean_absolute_error": [
+            0.5869574442450103,
+            1.9953122719821188,
+            3.856930482126743
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_physical": {
+          "mean_absolute_error": [
+            0.5773614507068988,
+            1.9891085129415746,
+            3.8731146435835195
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_physical_fixed": {
+          "mean_absolute_error": [
+            0.5773614507068988,
+            1.9891085129415746,
+            3.8731146435835195
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_physical_adaptive": {
+          "mean_absolute_error": [
+            0.5760370586018508,
+            1.9634951063279367,
+            3.844532741301313
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_early": {
+          "mean_absolute_error": [
+            0.5754107212684682,
+            1.9681358970607472,
+            3.856183460593894
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_misaligned": {
+          "mean_absolute_error": [
+            0.8412699032910362,
+            2.3300114311366,
+            4.143452124133926
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_model_db1": {
+          "mean_absolute_error": [
+            0.6807071123219138,
+            2.057410215239977,
+            3.9753911923115046
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_model_old": {
+          "mean_absolute_error": [
+            0.6583866431697347,
+            2.080086064615401,
+            3.9519217220427247
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_model_pooled": {
+          "mean_absolute_error": [
+            0.661597238348067,
+            2.0565047123187594,
+            3.9214702692244083
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_model_more-motion": {
+          "mean_absolute_error": [
+            0.6884819751052189,
+            2.106990298534076,
+            3.9689014471874913
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_model_joint": {
+          "mean_absolute_error": [
+            0.6953601114525939,
+            2.10688198153656,
+            3.9793448783762893
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_model_inherited": {
+          "mean_absolute_error": [
+            0.6539821393562193,
+            2.029161998113079,
+            3.8876068244880195
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body_model_autoregressive": {
+          "mean_absolute_error": [
+            0.7322560351761063,
+            2.0554819617302913,
+            3.927994623740358
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_attention": {
+          "mean_absolute_error": [
+            0.6337653653230616,
+            2.0368315758963877,
+            3.9062957443621125
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_linear": {
+          "mean_absolute_error": [
+            0.6189173913604923,
+            2.06939940443171,
+            3.964080071374805
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_adaptive": {
+          "mean_absolute_error": [
+            0.5689447821191306,
+            1.9324778138216838,
+            3.796437538672556
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_fixed": {
+          "mean_absolute_error": [
+            0.5870750688055388,
+            1.9994336620855497,
+            3.879529929851878
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_physical": {
+          "mean_absolute_error": [
+            0.5773614507068988,
+            1.9891085129415746,
+            3.8731146435835195
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_physical_fixed": {
+          "mean_absolute_error": [
+            0.5773614507068988,
+            1.9891085129415746,
+            3.8731146435835195
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_physical_adaptive": {
+          "mean_absolute_error": [
+            0.5760370586018508,
+            1.9634951063279367,
+            3.844532741301313
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_early": {
+          "mean_absolute_error": [
+            0.5758993975419269,
+            1.967842240964365,
+            3.8444021876897847
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_misaligned": {
+          "mean_absolute_error": [
+            0.8412397244262537,
+            2.3301190287628724,
+            4.143642090754527
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_model_db1": {
+          "mean_absolute_error": [
+            0.6778857604498044,
+            2.0837736362444765,
+            3.9722331434126334
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_model_old": {
+          "mean_absolute_error": [
+            0.6528973692730293,
+            2.063042990623601,
+            3.9387111224815823
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_model_pooled": {
+          "mean_absolute_error": [
+            0.6559843346933698,
+            2.0400397666910477,
+            3.9200396803400808
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_model_more-motion": {
+          "mean_absolute_error": [
+            0.6517319373590242,
+            2.063545102028914,
+            3.9527495662826535
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_model_joint": {
+          "mean_absolute_error": [
+            0.6681301928120251,
+            2.088688109075319,
+            3.9462194292530706
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_model_inherited": {
+          "mean_absolute_error": [
+            0.6337653653230616,
+            2.0368315758963877,
+            3.9062957443621125
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "middle_model_autoregressive": {
+          "mean_absolute_error": [
+            0.6849348833697297,
+            2.0363341835648665,
+            3.9005703459265577
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body-muscle_attention": {
+          "mean_absolute_error": [
+            0.6573179498150048,
+            2.0462328910114898,
+            3.9047909619822203
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "body-muscle_linear": {
+          "mean_absolute_error": [
+            0.6752342658352264,
+            2.225687990165149,
+            4.242164132613273
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_attention": {
+          "mean_absolute_error": [
+            0.6545423342636321,
+            2.0402489540020485,
+            3.8950436011789638
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_linear": {
+          "mean_absolute_error": [
+            0.6761356337353499,
+            2.2263833205198638,
+            4.240581763797136
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_adaptive": {
+          "mean_absolute_error": [
+            0.5680883085328826,
+            1.9208172701011632,
+            3.778457024637534
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_fixed": {
+          "mean_absolute_error": [
+            0.5885787217937917,
+            2.0122831381037996,
+            3.8688993755639496
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_physical": {
+          "mean_absolute_error": [
+            0.5773614507068988,
+            1.9891085129415746,
+            3.8731146435835195
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_physical_fixed": {
+          "mean_absolute_error": [
+            0.5773614507068988,
+            1.9891085129415746,
+            3.8731146435835195
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_physical_adaptive": {
+          "mean_absolute_error": [
+            0.5760370586018508,
+            1.9634951063279367,
+            3.844532741301313
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_early": {
+          "mean_absolute_error": [
+            0.5754195684406449,
+            1.9635057568207102,
+            3.8374494081821084
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_misaligned": {
+          "mean_absolute_error": [
+            0.8412820123608686,
+            2.3299029024510327,
+            4.143165082605726
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_model_db1": {
+          "mean_absolute_error": [
+            0.7204681949196077,
+            2.2411962463806105,
+            4.145024486480844
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_model_old": {
+          "mean_absolute_error": [
+            0.6895565927645595,
+            2.1037018139434718,
+            3.9687500952469184
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_model_pooled": {
+          "mean_absolute_error": [
+            0.6809307930827582,
+            2.091780337608715,
+            3.952791647401253
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_model_more-motion": {
+          "mean_absolute_error": [
+            0.7089166268761308,
+            2.1353756867384357,
+            3.9956827250314393
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_model_joint": {
+          "mean_absolute_error": [
+            0.7102637524970624,
+            2.130662815504949,
+            3.99280573982134
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_model_inherited": {
+          "mean_absolute_error": [
+            0.6545423342636321,
+            2.0402489540020485,
+            3.8950436011789638
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_model_autoregressive": {
+          "mean_absolute_error": [
+            0.7267580802151938,
+            2.069893847096218,
+            3.9370101150807306
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "muscle_attention": {
+          "mean_absolute_error": [
+            0.9114250485951098,
+            2.430960938511114,
+            4.266790915303325
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "muscle_linear": {
+          "mean_absolute_error": [
+            0.9744901871642676,
+            2.5896840146930833,
+            4.5137761394858655
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "muscle-inertial_attention": {
+          "mean_absolute_error": [
+            0.9082725108388398,
+            2.42448876397091,
+            4.257992943610674
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "muscle-inertial_linear": {
+          "mean_absolute_error": [
+            0.9757039073978103,
+            2.5914474639684624,
+            4.513398485370137
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "inertial_attention": {
+          "mean_absolute_error": [
+            0.8905275444445073,
+            2.3961978336795378,
+            4.2098939426721484
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "inertial_linear": {
+          "mean_absolute_error": [
+            0.862975227760638,
+            2.390065427715251,
+            4.27291431677119
+          ],
+          "people": 2,
+          "scorable_300ms": 18940
+        },
+        "all_matched_earlier_muscle": {
+          "mean_absolute_error": [
+            0.6731622561528738,
+            2.090821506276013,
+            3.955438128767933
+          ],
+          "people": 2,
+          "scorable_300ms": 18909
+        }
+      }
+    }
+  },
+  "db2_paired": {
+    "motion": {
+      "all/all_adaptive-all_fixed": {
+        "a_minus_b": -0.061966126240966694,
+        "paired_95": [
+          -0.0731412534525565,
+          -0.05118601559156673
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/all_adaptive-all_physical": {
+        "a_minus_b": -0.087938383207165,
+        "paired_95": [
+          -0.10538758866948539,
+          -0.07118297647174496
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/all_adaptive-all_physical_adaptive": {
+        "a_minus_b": -0.06267863182519325,
+        "paired_95": [
+          -0.08266175907622737,
+          -0.0426324083218992
+        ],
+        "people": 14,
+        "a_lower_for": 13
+      },
+      "all/all_adaptive-hold": {
+        "a_minus_b": -0.4900363884407281,
+        "paired_95": [
+          -0.5640199037498784,
+          -0.40991014381906593
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "last_half/all_adaptive-all_early": {
+        "a_minus_b": -0.015846906566631284,
+        "paired_95": [
+          -0.0211803487775128,
+          -0.01064724081467998
+        ],
+        "people": 14,
+        "a_lower_for": 13
+      },
+      "last_half/all_adaptive-all_misaligned": {
+        "a_minus_b": -0.3170930250575132,
+        "paired_95": [
+          -0.37816369388847243,
+          -0.2538632827481313
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/all_attention-body-muscle_attention": {
+        "a_minus_b": -0.0033869507304697794,
+        "paired_95": [
+          -0.004813038408019594,
+          -0.001997398091192962
+        ],
+        "people": 14,
+        "a_lower_for": 12
+      },
+      "all/body-muscle_attention-body_attention": {
+        "a_minus_b": 0.0072992791965696335,
+        "paired_95": [
+          0.0013792061611770478,
+          0.013429103824516392
+        ],
+        "people": 14,
+        "a_lower_for": 5
+      },
+      "earlier_muscle_available/all_attention-all_matched_earlier_muscle": {
+        "a_minus_b": -0.03419691346698169,
+        "paired_95": [
+          -0.040334841648555525,
+          -0.02813789609245456
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/body_adaptive-body_fixed": {
+        "a_minus_b": -0.05226644488207705,
+        "paired_95": [
+          -0.05987142262438176,
+          -0.04503576410579763
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/body_adaptive-body_physical_adaptive": {
+        "a_minus_b": -0.06395650764336192,
+        "paired_95": [
+          -0.08387336338454798,
+          -0.04413826546018159
+        ],
+        "people": 14,
+        "a_lower_for": 13
+      },
+      "all/body_adaptive-hold": {
+        "a_minus_b": -0.49131426425889685,
+        "paired_95": [
+          -0.5653058833499335,
+          -0.41128805897922877
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/all_model_old-all_model_db1": {
+        "a_minus_b": -0.08811310949659859,
+        "paired_95": [
+          -0.10555858542817315,
+          -0.06834830012283198
+        ],
+        "people": 14,
+        "a_lower_for": 13
+      },
+      "all/all_model_pooled-all_model_old": {
+        "a_minus_b": -0.04418379235863671,
+        "paired_95": [
+          -0.06302027389784688,
+          -0.028081128651267672
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/all_model_joint-all_model_pooled": {
+        "a_minus_b": 0.02833632985473706,
+        "paired_95": [
+          0.016962994222957644,
+          0.039012935613861946
+        ],
+        "people": 14,
+        "a_lower_for": 2
+      },
+      "all/all_model_joint-all_model_more-motion": {
+        "a_minus_b": -0.013941601965706263,
+        "paired_95": [
+          -0.024748500212154387,
+          -0.00323048310116049
+        ],
+        "people": 14,
+        "a_lower_for": 10
+      },
+      "all/all_model_inherited-all_model_joint": {
+        "a_minus_b": -0.05990893678212791,
+        "paired_95": [
+          -0.0707818728145019,
+          -0.04929996342428899
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/all_model_autoregressive-all_model_inherited": {
+        "a_minus_b": 0.025156248226075286,
+        "paired_95": [
+          0.017027750045279965,
+          0.033604177129828
+        ],
+        "people": 14,
+        "a_lower_for": 1
+      },
+      "all/middle_adaptive-middle_fixed": {
+        "a_minus_b": -0.054471116433111436,
+        "paired_95": [
+          -0.06351397011364525,
+          -0.04543178562536349
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/middle_adaptive-middle_physical": {
+        "a_minus_b": -0.06775395304786243,
+        "paired_95": [
+          -0.07990116060382957,
+          -0.05600596487585289
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/middle_adaptive-hold": {
+        "a_minus_b": -0.46985195828142556,
+        "paired_95": [
+          -0.5382301454795554,
+          -0.3961932396249354
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      }
+    },
+    "force": {
+      "all/all_adaptive-all_fixed": {
+        "a_minus_b": -0.07137947969364779,
+        "paired_95": [
+          -0.11164786880664922,
+          -0.038687550375827
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/all_adaptive-all_physical": {
+        "a_minus_b": -0.14962247459683972,
+        "paired_95": [
+          -0.2077958636128487,
+          -0.10191134269171027
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/all_adaptive-all_physical_adaptive": {
+        "a_minus_b": -0.06287643048768962,
+        "paired_95": [
+          -0.0844371942009972,
+          -0.04617903183250623
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/all_adaptive-hold": {
+        "a_minus_b": -0.676579938810632,
+        "paired_95": [
+          -0.7993444624235083,
+          -0.5512664403662656
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "last_half/all_adaptive-all_early": {
+        "a_minus_b": -0.028438552799469146,
+        "paired_95": [
+          -0.04607820100252322,
+          -0.014619097089299258
+        ],
+        "people": 14,
+        "a_lower_for": 13
+      },
+      "last_half/all_adaptive-all_misaligned": {
+        "a_minus_b": -0.6725994646622634,
+        "paired_95": [
+          -0.780638262184871,
+          -0.5654264856225254
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/all_attention-body-muscle_attention": {
+        "a_minus_b": -0.0005523355744184087,
+        "paired_95": [
+          -0.003296096636510611,
+          0.0018079560774715772
+        ],
+        "people": 14,
+        "a_lower_for": 6
+      },
+      "all/body-muscle_attention-body_attention": {
+        "a_minus_b": -0.013433272656108624,
+        "paired_95": [
+          -0.024188494299329455,
+          -0.002325073665162494
+        ],
+        "people": 14,
+        "a_lower_for": 11
+      },
+      "earlier_muscle_available/all_attention-all_matched_earlier_muscle": {
+        "a_minus_b": -0.019402640053477804,
+        "paired_95": [
+          -0.022167992264557502,
+          -0.01654004343355528
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/body_adaptive-body_fixed": {
+        "a_minus_b": -0.07283260345174544,
+        "paired_95": [
+          -0.11133784452184992,
+          -0.041496457961050635
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/body_adaptive-body_physical_adaptive": {
+        "a_minus_b": -0.055521795050222936,
+        "paired_95": [
+          -0.07625387725992852,
+          -0.0394561323427085
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/body_adaptive-hold": {
+        "a_minus_b": -0.6692253033731653,
+        "paired_95": [
+          -0.7903531109648961,
+          -0.5447113303035765
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/all_model_joint-all_model_force": {
+        "a_minus_b": 0.07507476185131559,
+        "paired_95": [
+          0.05428785059984341,
+          0.09607093279954437
+        ],
+        "people": 14,
+        "a_lower_for": 0
+      },
+      "all/muscle_adaptive-muscle_fixed": {
+        "a_minus_b": -0.022977975690979497,
+        "paired_95": [
+          -0.03329700226994657,
+          -0.013020246053257691
+        ],
+        "people": 14,
+        "a_lower_for": 14
+      },
+      "all/muscle_attention-hold": {
+        "a_minus_b": -0.01407148868129493,
+        "paired_95": [
+          -0.02569840991230866,
+          -0.0027909726167181645
+        ],
+        "people": 14,
+        "a_lower_for": 11
+      }
+    }
+  },
+  "initial_camera": {
+    "coverage": {
+      "Aria": [
+        612,
+        69,
+        65,
+        59,
+        260,
+        23
+      ],
+      "Quest3": [
+        504,
+        4,
+        4,
+        4,
+        16,
+        1
+      ]
+    },
+    "coverage_labels": [
+      "scheduled_hand_issues",
+      "issued",
+      "optically_scorable_at_300ms",
+      "spatially_matched",
+      "scored_middle_joints",
+      "also_camera_scorable"
+    ],
+    "independent_reference": {
+      "Aria": {
+        "people": 8,
+        "mae": {
+          "hold": 4.592158317565918,
+          "velocity": 25.241329193115234,
+          "linear": 33.07390213012695,
+          "attention": 16.910289764404297,
+          "fixed": 22.027572631835938,
+          "adaptive": 19.898277282714844,
+          "adaptive_physical": 22.89071273803711
+        },
+        "paired_with_hold": {}
+      },
+      "Quest3": {
+        "people": 3,
+        "mae": {
+          "hold": 6.020656585693359,
+          "velocity": 41.193546295166016,
+          "linear": 50.87065124511719,
+          "attention": 26.9228458404541,
+          "fixed": 36.046390533447266,
+          "adaptive": 24.7080078125,
+          "adaptive_physical": 33.40595245361328
+        },
+        "paired_with_hold": {}
+      }
+    }
+  },
+  "camera_confirmation": {
+    "coverage": {
+      "Aria": [
+        828,
+        226,
+        206,
+        92,
+        824,
+        184,
+        66
+      ],
+      "Quest3": [
+        756,
+        25,
+        25,
+        10,
+        100,
+        25,
+        9
+      ]
+    },
+    "coverage_labels": [
+      "scheduled",
+      "issued",
+      "optically_scorable",
+      "strict_also_scorable",
+      "joint_outcomes",
+      "spatially_matched",
+      "also_camera_scorable"
+    ],
+    "independent_reference": {
+      "Aria": {
+        "people": 8,
+        "mae": {
+          "hold": 5.298770904541016,
+          "raw_velocity": 11.304476737976074,
+          "glove_attention": 13.418286323547363,
+          "robust": 5.610856056213379,
+          "noise_network": 5.4068284034729,
+          "mixture": 5.306224822998047,
+          "feedback": 5.303518295288086
+        },
+        "paired_with_hold": {
+          "robust": {
+            "difference": 0.31208503246307373,
+            "paired_95": [
+              0.10050618648529053,
+              0.5487515926361084
+            ],
+            "better_for": 1
+          },
+          "glove_attention": {
+            "difference": 8.119515419006348,
+            "paired_95": [
+              6.043172836303711,
+              10.729198455810547
+            ],
+            "better_for": 0
+          },
+          "noise_network": {
+            "difference": 0.10805785655975342,
+            "paired_95": [
+              0.021880011260509494,
+              0.19723272323608398
+            ],
+            "better_for": 2
+          },
+          "mixture": {
+            "difference": 0.007453501224517822,
+            "paired_95": [
+              -0.014545679092407227,
+              0.034535011649131774
+            ],
+            "better_for": 4
+          },
+          "feedback": {
+            "difference": 0.004747271537780762,
+            "paired_95": [
+              -0.016808748245239258,
+              0.029671847820281982
+            ],
+            "better_for": 4
+          }
+        }
+      },
+      "Quest3": {
+        "people": 4,
+        "mae": {
+          "hold": 4.823023796081543,
+          "raw_velocity": 5.795062065124512,
+          "glove_attention": 7.17996883392334,
+          "robust": 4.964585781097412,
+          "noise_network": 4.928299903869629,
+          "mixture": 4.8770575523376465,
+          "feedback": 4.8770575523376465
+        },
+        "paired_with_hold": {
+          "robust": {
+            "difference": 0.1415613293647766,
+            "paired_95": [
+              0.036420345306396484,
+              0.24670231342315674
+            ],
+            "better_for": 0
+          },
+          "glove_attention": {
+            "difference": 2.356945037841797,
+            "paired_95": [
+              1.1988202333450317,
+              3.4995384216308594
+            ],
+            "better_for": 0
+          },
+          "noise_network": {
+            "difference": 0.10527575016021729,
+            "paired_95": [
+              0.016289353370666504,
+              0.24060487747192383
+            ],
+            "better_for": 0
+          },
+          "mixture": {
+            "difference": 0.05403399467468262,
+            "paired_95": [
+              0.00411677360534668,
+              0.10395121574401855
+            ],
+            "better_for": 0
+          },
+          "feedback": {
+            "difference": 0.05403399467468262,
+            "paired_95": [
+              0.00411677360534668,
+              0.10395121574401855
+            ],
+            "better_for": 0
+          }
+        }
+      }
+    }
+  },
+  "research_subset": {
+    "1": {
+      "rows": 40,
+      "people": 5,
+      "methods": {
+        "compact": {
+          "motion-middle": 2.277333415416069,
+          "motion-all": 2.2668248374713587
+        },
+        "local": {
+          "motion-middle": 2.3544079903978856,
+          "motion-all": 2.5774635239038615
+        },
+        "initial": {
+          "motion-middle": 2.3789546843618155,
+          "motion-all": 3.009479290700983
+        },
+        "fixed": {
+          "motion-middle": 2.1591918658268696,
+          "motion-all": 2.809251555101946
+        },
+        "updated": {
+          "motion-middle": 2.142850264321896,
+          "motion-all": 2.4509094816981816
+        }
+      }
+    },
+    "5": {
+      "rows": 16,
+      "people": 2,
+      "methods": {
+        "compact": {
+          "motion-middle": 4.656423529435415,
+          "motion-all": 4.799659396870993
+        },
+        "local": {
+          "motion-middle": 5.277957477141172,
+          "motion-all": 6.246776992629748
+        },
+        "initial": {
+          "motion-middle": 5.490335600989056,
+          "motion-all": 6.798494996968657
+        },
+        "fixed": {
+          "motion-middle": 5.322442335949745,
+          "motion-all": 6.670942125085276
+        },
+        "updated": {
+          "motion-middle": 5.153044732956914,
+          "motion-all": 5.933739267347846
+        }
+      }
+    },
+    "2": {
+      "rows": 224,
+      "people": 14,
+      "methods": {
+        "compact": {
+          "motion-middle": 2.344647570122366,
+          "motion-all": 2.3557171630506804,
+          "force-body": 2.6025022915010116,
+          "force-all": 2.5906841979428594
+        },
+        "local": {
+          "motion-middle": 2.741290852760098,
+          "motion-all": 2.8731418948986436,
+          "force-body": 3.2060744343450227,
+          "force-all": 3.129980459728922
+        },
+        "initial": {
+          "motion-middle": 2.8978258910688703,
+          "motion-all": 3.0764575280772988,
+          "force-body": 3.2646409708360724,
+          "force-all": 3.2307232426634678
+        },
+        "fixed": {
+          "motion-middle": 2.72635069509436,
+          "motion-all": 2.911025267329283,
+          "force-body": 2.8297397217801996,
+          "force-all": 2.9340200661577645
+        },
+        "updated": {
+          "motion-middle": 2.555775223181367,
+          "motion-all": 2.656998681195546,
+          "force-body": 2.737484293327379,
+          "force-all": 2.6665103988196366
+        }
+      }
+    }
+  }
+}
