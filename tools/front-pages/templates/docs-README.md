@@ -94,7 +94,7 @@ This folder is served as [eliminatenoise.github.io/NeuroTranslation](https://eli
 | [`population-motion/`](https://eliminatenoise.github.io/NeuroTranslation/population-motion/) | Step through one recorded trip and compare how far a rat moved with forecasts that use its earlier movement alone or also use firing from two brain regions. |
 | [`word-motion/`](https://eliminatenoise.github.io/NeuroTranslation/word-motion/) | Type **walk** or **run** to generate a short stride. Rotate the {{ L_len(WM_SCHEMA, 'joints', 'body points the model places') }} body points and compare them with a measured training example ([the model and its study](../models/word-motion/)). |
 | [`whole-body/`](https://eliminatenoise.github.io/NeuroTranslation/whole-body/) | Three recorded whole-body movements, a scoop, a jump and a hop, to turn in 3D. No model runs on them. |
-| [`papers/current/`](https://eliminatenoise.github.io/NeuroTranslation/papers/current/) | The four papers, to read online. |
+| [`papers/current/`](https://eliminatenoise.github.io/NeuroTranslation/papers/current/) | NeuroTranslation and Brain2Body in Technical and Simple. |
 | [`papers/language-and-observed-movement/`](https://eliminatenoise.github.io/NeuroTranslation/papers/language-and-observed-movement/language-and-movement.html) | A separate {{ pdf_pages('language') }}-page supplement on finding a recorded movement from words, with its PDF and source. |
 | `launchers/` | Desktop shortcuts to NeuroTranslator. |
 | `preview.html` | An old address. It forwards to the start page. |

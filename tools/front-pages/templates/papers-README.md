@@ -1,17 +1,16 @@
-# Two papers, each written twice
-
+# NeuroTranslation and Brain2Body
 Choose a PDF or find a study in the table below.
 
 NeuroTranslation tests how much brain and muscle recordings add to forecasts that already use recent movement. It reports all {{ n_in_papers() }} studies in the [numbered table](../benchmarks/README.md). Chapter 7 adds walking forecasts and a separate Next Neuron Prediction test on one rat recording.
 
 **Brain2Body** proposes testing what a person retains after a machine stops guiding their hand through a tune. The paper proposes three ways to connect to a body (a pad on the brain, a strip along the spine, and a suit of fine gold electrodes that prick the skin), argues for trying them first in a small marsupial, and sets out the experiment and the results that would sink it. All three interfaces remain proposals. The paper reports no experiment on skill retention.
 
-Each paper has a Technical edition, for readers who want the method, and a Simple English edition, which explains the same things in ordinary words and takes more pages to do it. Start with a Simple English edition.
+Start with Simple for a step-by-step explanation. Technical gives the methods and results in a more compact form.
 
-| | Technical | Simple English |
+| | Technical | Simple |
 | --- | --- | --- |
-| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, {{ pages(0) }} pages](current/neurotranslation-technical.pdf) | [PDF, {{ pages(1) }} pages](current/neurotranslation-explained.pdf) |
-| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, {{ pages(2) }} pages](current/brain2body-article.pdf) | [PDF, {{ pages(3) }} pages](current/brain2body-simple-english.pdf) |
+| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, {{ pages(0) }} pages](current/neurotranslation-technical.pdf) | [PDF, {{ pages(1) }} pages](current/neurotranslation-simple.pdf) |
+| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, {{ pages(2) }} pages](current/brain2body-technical.pdf) | [PDF, {{ pages(3) }} pages](current/brain2body-simple.pdf) |
 
 [Read all four online](https://eliminatenoise.github.io/NeuroTranslation/papers/current/), or [download them in one ZIP](downloads/NeuroTranslation-Brain2Body-Papers.zip) and unpack the whole folder so that the links between its files work.
 

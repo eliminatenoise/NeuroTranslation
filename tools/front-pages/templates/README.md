@@ -22,7 +22,7 @@
 
 [Try the human camera forecast](https://eliminatenoise.github.io/NeuroTranslation/camera-motion/) · [Download the camera model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroTranslate-Camera-Motion.zip) · [Read the camera benchmark](models/camera-motion/TECHNICAL.md)
 
-**NeuroSurge** · [Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/partial-hand-2026-11-29/NeuroSurge-Lite.zip) · [Player guide](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/PLAYER-GUIDE.html)
+**NeuroSurge** · [Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/hand-search-2026-11-29/NeuroSurge-Lite.zip) · [Player guide](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/PLAYER-GUIDE.html)
 
 [Download the 0.1 walking checkpoint](https://github.com/eliminatenoise/NeuroTranslation/releases/download/expanded-walking-2026-11-24/NeuroTranslate-0.1-Expanded-Walking.zip) · [0.1 setup and requirements](https://github.com/eliminatenoise/NeuroTranslation/releases/tag/expanded-walking-2026-11-24) · [All model downloads](models/#current-downloads) · [Model versions explained](models/versions/SIMPLE.md) · [Technical version guide](models/versions/TECHNICAL.md)
 
@@ -264,14 +264,13 @@ When each dataset was split, some people were set aside and their recordings lef
 
 The six pinch studies set nobody aside. Each fixed its test group in advance and scored it once.
 
-## Two papers, each written twice
+## Research papers
+Start with Simple for a step-by-step explanation. Technical gives the methods and results in a more compact form.
 
-Each paper has a Technical edition and a Simple English edition, which explains the same things in ordinary words. Start with the Simple English one.
-
-| | Technical | Simple English |
+| | Technical | Simple |
 | --- | --- | --- |
-| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, {{ pages(0) }} pages](papers/current/neurotranslation-technical.pdf) | [PDF, {{ pages(1) }} pages](papers/current/neurotranslation-explained.pdf) |
-| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, {{ pages(2) }} pages](papers/current/brain2body-article.pdf) | [PDF, {{ pages(3) }} pages](papers/current/brain2body-simple-english.pdf) |
+| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, {{ pages(0) }} pages](papers/current/neurotranslation-technical.pdf) | [PDF, {{ pages(1) }} pages](papers/current/neurotranslation-simple.pdf) |
+| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, {{ pages(2) }} pages](papers/current/brain2body-technical.pdf) | [PDF, {{ pages(3) }} pages](papers/current/brain2body-simple.pdf) |
 
 The first paper asks what a recording of brain or muscle adds once a model already knows how the body has been moving. It reports every row of the numbered table above, with the macaque study told in full, and [the papers page](papers/README.md) links each study to its place in it. The second asks what a person keeps when a machine guides their hand through a skill and then stops. It is a proposal: it reports no experiment of its own on that question. Brain2Body is also the name of the whole programme, of which NeuroTranslation is one part.
 

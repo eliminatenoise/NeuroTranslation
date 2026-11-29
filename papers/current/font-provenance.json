@@ -3,23 +3,27 @@
   "PDFs": [
     {
       "filename": "neurotranslation-technical.pdf",
-      "edition": "neurotranslation-technical",
-      "sha256": "1803d71ecdc4cb2481f92b49e006a93122fa2eb9c90aa6c068953c520b501b65"
+      "edition": "Technical",
+      "sha256": "30666ae3841147ee5dc8d50d64a22bd864b1e0f32713c00f3a15cadf71c6f297",
+      "bytes": 271793
     },
     {
-      "filename": "neurotranslation-explained.pdf",
-      "edition": "neurotranslation-explained",
-      "sha256": "7145a1f534eb032848e11d8bfd9a6bf0f30f5add8719de302fd8ad99c73334f7"
+      "filename": "neurotranslation-simple.pdf",
+      "edition": "Simple",
+      "sha256": "c07cb08d1e38a3c65143247cfc72aad8130707acbf00ba63702f7ba5f2ce0967",
+      "bytes": 286250
     },
     {
-      "filename": "brain2body-article.pdf",
-      "edition": "brain2body-article",
-      "sha256": "4e2bea9ef1b5858f3989edcb1483b172d6375b9752896cb56440e3db9d557954"
+      "filename": "brain2body-technical.pdf",
+      "edition": "Technical",
+      "sha256": "8b8421a5df3d7aee775bf6796ad59ed14a8d2c81755d6b663dd26c0a4e616a39",
+      "bytes": 136744
     },
     {
-      "filename": "brain2body-simple-english.pdf",
-      "edition": "brain2body-simple-english",
-      "sha256": "9fa8ea9926b327875255e1c2438bc03035b338606ad92350c332619985a0cacb"
+      "filename": "brain2body-simple.pdf",
+      "edition": "Simple",
+      "sha256": "130706af78e370f8334d510f0a73c9fb3a0a960f0fc1ceabfe0e0fbb1ed593f3",
+      "bytes": 145442
     }
   ],
   "font_families": [
@@ -117,7 +121,7 @@
         "unicode": "yes"
       }
     ],
-    "neurotranslation-explained.pdf": [
+    "neurotranslation-simple.pdf": [
       {
         "name": "NotoSans-Bold",
         "embedded": "yes",
@@ -167,7 +171,7 @@
         "unicode": "yes"
       }
     ],
-    "brain2body-article.pdf": [
+    "brain2body-technical.pdf": [
       {
         "name": "NotoSans-Bold",
         "embedded": "yes",
@@ -193,7 +197,7 @@
         "unicode": "yes"
       }
     ],
-    "brain2body-simple-english.pdf": [
+    "brain2body-simple.pdf": [
       {
         "name": "NotoSans-Bold",
         "embedded": "yes",

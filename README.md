@@ -275,14 +275,13 @@ When each dataset was split, some people were set aside and their recordings lef
 
 The six pinch studies set nobody aside. Each fixed its test group in advance and scored it once.
 
-## Two papers, each written twice
+## Research papers
+Start with Simple for a step-by-step explanation. Technical gives the methods and results in a more compact form.
 
-Each paper has a Technical edition and a Simple English edition, which explains the same things in ordinary words. Start with the Simple English one.
-
-| | Technical | Simple English |
+| | Technical | Simple |
 | --- | --- | --- |
-| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, 60 pages](papers/current/neurotranslation-technical.pdf) | [PDF, 67 pages](papers/current/neurotranslation-explained.pdf) |
-| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, 29 pages](papers/current/brain2body-article.pdf) | [PDF, 33 pages](papers/current/brain2body-simple-english.pdf) |
+| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, 60 pages](papers/current/neurotranslation-technical.pdf) | [PDF, 67 pages](papers/current/neurotranslation-simple.pdf) |
+| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, 29 pages](papers/current/brain2body-technical.pdf) | [PDF, 33 pages](papers/current/brain2body-simple.pdf) |
 
 The first paper asks what a recording of brain or muscle adds once a model already knows how the body has been moving. It reports every row of the numbered table above, with the macaque study told in full, and [the papers page](papers/README.md) links each study to its place in it. The second asks what a person keeps when a machine guides their hand through a skill and then stops. It is a proposal: it reports no experiment of its own on that question. Brain2Body is also the name of the whole programme, of which NeuroTranslation is one part.
 

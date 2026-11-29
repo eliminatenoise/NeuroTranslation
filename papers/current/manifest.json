@@ -23,8 +23,8 @@
       "grip_page": 58,
       "development_page": null,
       "filename": "neurotranslation-technical.pdf",
-      "sha256": "1803d71ecdc4cb2481f92b49e006a93122fa2eb9c90aa6c068953c520b501b65",
-      "bytes": 271761,
+      "sha256": "30666ae3841147ee5dc8d50d64a22bd864b1e0f32713c00f3a15cadf71c6f297",
+      "bytes": 271793,
       "pages": 60,
       "previous_pdf_sha256": "a0f4aafb47ad887cb5e724cdd697fd6f760add163a24b7da9f5e91d2d1051eae",
       "previous_pages": 60,
@@ -76,7 +76,9 @@
         "wrist-forearm-correction": 57,
         "appendix.A": 53,
         "appendix.B": 56
-      }
+      },
+      "title": "NeuroTranslation: A New Paradigm In Brain-Body Mapping.",
+      "edition": "Technical"
     },
     {
       "correction_page": 63,
@@ -88,9 +90,9 @@
       "hyser_whole_hand_page": 64,
       "grip_page": 64,
       "development_page": null,
-      "filename": "neurotranslation-explained.pdf",
-      "sha256": "7145a1f534eb032848e11d8bfd9a6bf0f30f5add8719de302fd8ad99c73334f7",
-      "bytes": 286245,
+      "filename": "neurotranslation-simple.pdf",
+      "sha256": "c07cb08d1e38a3c65143247cfc72aad8130707acbf00ba63702f7ba5f2ce0967",
+      "bytes": 286250,
       "pages": 67,
       "previous_pdf_sha256": "20ff4f5365a6154912c2c4e712bb1c48636c0f5df78146de383197ec2f734504",
       "previous_pages": 65,
@@ -142,7 +144,9 @@
         "wrist-forearm-correction": 63,
         "appendix.A": 59,
         "appendix.B": 63
-      }
+      },
+      "title": "NeuroTranslation: A New Paradigm In Brain-Body Mapping.",
+      "edition": "Simple"
     },
     {
       "correction_page": null,
@@ -154,9 +158,9 @@
       "hyser_whole_hand_page": null,
       "grip_page": null,
       "development_page": 14,
-      "filename": "brain2body-article.pdf",
-      "sha256": "4e2bea9ef1b5858f3989edcb1483b172d6375b9752896cb56440e3db9d557954",
-      "bytes": 136705,
+      "filename": "brain2body-technical.pdf",
+      "sha256": "8b8421a5df3d7aee775bf6796ad59ed14a8d2c81755d6b663dd26c0a4e616a39",
+      "bytes": 136744,
       "pages": 29,
       "previous_pdf_sha256": "77c9738a27f8bc2e7fcfda06d0a2de69ab0923820088c1d27a48c42dab49deed",
       "previous_pages": 29,
@@ -176,7 +180,9 @@
       "transfer_end_page": null,
       "carry_page": null,
       "carry_end_page": null,
-      "named_destinations": {}
+      "named_destinations": {},
+      "title": "Brain2Body: The Next Generation In Body-Brain Interfacing.",
+      "edition": "Technical"
     },
     {
       "correction_page": null,
@@ -188,8 +194,8 @@
       "hyser_whole_hand_page": null,
       "grip_page": null,
       "development_page": 17,
-      "filename": "brain2body-simple-english.pdf",
-      "sha256": "9fa8ea9926b327875255e1c2438bc03035b338606ad92350c332619985a0cacb",
+      "filename": "brain2body-simple.pdf",
+      "sha256": "130706af78e370f8334d510f0a73c9fb3a0a960f0fc1ceabfe0e0fbb1ed593f3",
       "bytes": 145442,
       "pages": 33,
       "previous_pdf_sha256": "0e761af98bcb37540314ebae1eb476c4ffd0653dd9e951f1ce0205111887de3a",
@@ -210,53 +216,55 @@
       "transfer_end_page": null,
       "carry_page": null,
       "carry_end_page": null,
-      "named_destinations": {}
+      "named_destinations": {},
+      "title": "Brain2Body: The Next Generation In Body-Brain Interfacing.",
+      "edition": "Simple"
     }
   ],
   "named_destinations_note": "Each NeuroTranslation PDF has a named destination at every study's row in its appendix B (and appendix.A, the macaque study in full, and appendix.B, the table of every study), with the page it lands on; link to <file>.pdf#nameddest=<name>. The page keys above give the page of the same row. The Brain2Body editions have no study rows, so their page keys are null; development_page there is the page of section 6, on the marsupial.",
-  "source_manifest_sha256": "4a58ae191a52a3650b0f84d955b3ef0654ce1694af4900b9f4daa7ce55029485",
+  "source_manifest_sha256": "012beebea8e9f16c4944ca93bc7dc81deb7930b015d84d765a0bf0e41ec7ec19",
   "evidence_revision_date": "2026-11-21",
   "build": "Four PDFs built offline with the Tectonic 0.17 TeX engine, SOURCE_DATE_EPOCH 1795219200 (21 November 2026, 00:00 UTC). The source ZIP holds everything but the engine and its package files; built from it, the four PDFs come out byte for byte the same.",
   "files_excluding_this_manifest": [
     {
       "path": "NOTICE.md",
-      "bytes": 16585,
-      "sha256": "9d1076dfc260a9d3e0ad75ceedf21fec6fa3f63dc803c607e7a98374cae4256e"
+      "bytes": 16569,
+      "sha256": "1aada230cea1de96c3880b54659421fa45d97fefce2d7858359cfb9eba062996"
     },
     {
       "path": "README.md",
-      "bytes": 8913,
-      "sha256": "64d12b2a69aaed81e163c7c7d63b9f1f5c65a9e2f8d3b26445027a46d3ca22ac"
+      "bytes": 8736,
+      "sha256": "9685e4a6b15eb921c1f1f2486bac508ecebfb2ea9a12e40b2640f01a56ff4813"
     },
     {
-      "path": "brain2body-article.pdf",
-      "bytes": 136705,
-      "sha256": "4e2bea9ef1b5858f3989edcb1483b172d6375b9752896cb56440e3db9d557954"
+      "path": "brain2body-technical.pdf",
+      "bytes": 136744,
+      "sha256": "8b8421a5df3d7aee775bf6796ad59ed14a8d2c81755d6b663dd26c0a4e616a39"
     },
     {
-      "path": "brain2body-simple-english.pdf",
+      "path": "brain2body-simple.pdf",
       "bytes": 145442,
-      "sha256": "9fa8ea9926b327875255e1c2438bc03035b338606ad92350c332619985a0cacb"
+      "sha256": "130706af78e370f8334d510f0a73c9fb3a0a960f0fc1ceabfe0e0fbb1ed593f3"
     },
     {
       "path": "font-provenance.json",
-      "bytes": 7812,
-      "sha256": "f48ac27e64237f6e60e1fa8c67e745f0a9affac512f493ace7128ac34a62bb20"
+      "bytes": 7821,
+      "sha256": "5b30d1fe4893a9538034fb7959361b4b30327934da04711cdc1791c337d37a01"
     },
     {
       "path": "index.html",
-      "bytes": 10962,
-      "sha256": "af5b1abf5b32e0dd2c96ef3fd57759e58fcd081cecffe7fe664d5ac95a209c28"
+      "bytes": 10719,
+      "sha256": "304027fc280d9e5900d3af33996960ce9bee74dea880a3d64bcebf0c5ddd1deb"
     },
     {
-      "path": "neurotranslation-explained.pdf",
-      "bytes": 286245,
-      "sha256": "7145a1f534eb032848e11d8bfd9a6bf0f30f5add8719de302fd8ad99c73334f7"
+      "path": "neurotranslation-simple.pdf",
+      "bytes": 286250,
+      "sha256": "c07cb08d1e38a3c65143247cfc72aad8130707acbf00ba63702f7ba5f2ce0967"
     },
     {
       "path": "neurotranslation-technical.pdf",
-      "bytes": 271761,
-      "sha256": "1803d71ecdc4cb2481f92b49e006a93122fa2eb9c90aa6c068953c520b501b65"
+      "bytes": 271793,
+      "sha256": "30666ae3841147ee5dc8d50d64a22bd864b1e0f32713c00f3a15cadf71c6f297"
     },
     {
       "path": "results/earlier-decoding.json",
@@ -484,5 +492,6 @@
       "doi": "https://doi.org/10.1038/s41597-025-05733-y"
     }
   },
-  "evidence_blocks_note": "The blocks ending in _evidence pin result files at the commits earlier editions cited, and are kept as history. This edition reads its numbers from a ledger of results whose pointers name the files as they are in the repository now; the small result files of studies without a folder are in results/."
+  "evidence_blocks_note": "The blocks ending in _evidence pin result files at the commits earlier editions cited, and are kept as history. This edition reads its numbers from a ledger of results whose pointers name the files as they are in the repository now; the small result files of studies without a folder are in results/.",
+  "edition_naming_revision": "2026-11-29"
 }
