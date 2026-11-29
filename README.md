@@ -3,6 +3,8 @@
 
 [Play NeuroSurge Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Compare finger motion](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/fingers/) · [Download the finger viewer and model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/partial-hand-2026-11-29/NeuroTranslate-Finger-Forecasts.zip)
 
+[Compare camera movement and measured touch](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/camera-contact/) · [Run or refit the model](models/camera-contact/) · [Download the offline viewer](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-contact-2026-11-30/NeuroTranslate-Camera-Contact-Viewer.zip)
+
 [Compare finger movement, grip force and bottle height](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grasp-load/) · [Run the model](models/grasp-load/) · [Download the offline viewer](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grasp-load-2026-11-30/NeuroTranslate-Grasp-Viewer.zip)
 
 [Finger movement and pressing force](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/untimed-hand/) · [Run the compact hand model](models/continuous-hand/) · [Download the offline hand viewer](https://github.com/eliminatenoise/NeuroTranslation/releases/download/continuous-hand-2026-11-30/NeuroTranslate-Continuous-Hand-Viewer.zip)
@@ -33,7 +35,7 @@
 
 [Try the human camera forecast](https://eliminatenoise.github.io/NeuroTranslation/camera-motion/) · [Download the camera model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroTranslate-Camera-Motion.zip) · [Read the camera benchmark](models/camera-motion/TECHNICAL.md)
 
-**NeuroSurge** · [Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grasp-load-2026-11-30/NeuroSurge-Lite.zip) · [Player guide](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/PLAYER-GUIDE.html)
+**NeuroSurge** · [Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-contact-2026-11-30/NeuroSurge-Lite.zip) · [Player guide](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/PLAYER-GUIDE.html)
 
 [Download the 0.1 walking checkpoint](https://github.com/eliminatenoise/NeuroTranslation/releases/download/expanded-walking-2026-11-24/NeuroTranslate-0.1-Expanded-Walking.zip) · [0.1 setup and requirements](https://github.com/eliminatenoise/NeuroTranslation/releases/tag/expanded-walking-2026-11-24) · [All model downloads](models/#current-downloads) · [Model versions explained](models/versions/SIMPLE.md) · [Technical version guide](models/versions/TECHNICAL.md)
 

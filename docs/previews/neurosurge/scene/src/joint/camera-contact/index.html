@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Camera movement and touch · NeuroTranslate</title><link rel="stylesheet" href="style.css"></head>
+<body><main><nav aria-label="Study guides"><a href="simple.html">Simple</a><a href="technical.html">Technical</a><a href="credits.html">Sources</a></nav>
+<h1>Camera movement and touch</h1>
+<p>Play a recorded grasp, follow a point in the image and check a forecast against the contact sensors worn by the volunteer.</p>
+<div class="settings"><label>Recording<select id="case"></select></label><label>Hand<select id="side"><option value="left">Left</option><option value="right">Right</option></select></label>
+<label>Forecast inputs<select id="mode"><option value="rgb">Camera image only</option><option value="movement">Movement sensors</option><option value="touch">Touch sensors</option><option value="paired">Movement and touch</option><option value="fused">Camera, movement and touch</option><option value="hold">Repeat the last touch reading</option></select></label></div>
+<div class="columns"><section><h2>Recorded video</h2><video id="video" controls muted playsinline preload="metadata" aria-label="Recorded hand and object movement"></video><div id="point"></div></section>
+<section><h2>Contact 300 ms ahead</h2><label>Time in the excerpt<select id="time"></select></label>
+<p>Choosing a time or revealing the reading pauses the video at the selected forecast time.</p><p id="explanation"></p><dl><dt>Reading at the selected time</dt><dd id="now">—</dd><dt>Forecast</dt><dd id="guess">—</dd><dt>Measured later</dt><dd id="truth">Hidden</dd></dl>
+<button id="reveal" type="button" disabled>Reveal the later sensor reading</button><p id="source"></p></section></div>
+<details id="word-flows"><summary>Word flows in this grasp</summary>
+<p><strong>Form → Function → Feature.</strong> The glove has sensors on the fingers. During a grasp, the hand presses against an object. A fingertip reading measures one part of that contact.</p>
+<p><strong>Representation → Context → Grounding.</strong> The video represents what the camera could see. The selected hand, object and time give the forecast its context. The later contact sensor reading lets you check it.</p>
+<p><strong>NeuroTranslate → NeuroReplay → NeuroTransfer.</strong> Compare an estimate with the recording, then replay the observed movement. Testing the same predictor on a different instrument measures model transfer. A claim about teaching a person a skill would require that person to perform the task after guidance ends.</p></details>
+<section><h2>Two hands in a separate PsiBot recording</h2>
+<p>These hands replay a separate four-second PsiBot recording. The slider below controls its time. The video, hand and forecast settings above apply to the Galafinger and OpenGraph recordings. Drag the model or use the arrow keys to turn it. Gold marks the left hand and blue marks the right.</p>
+<canvas id="rig" tabindex="0" aria-label="Rotate the two recorded glove mechanisms"></canvas>
+<div class="rig-controls"><label>Time in the recording <input id="rig-time" type="range" min="0" max="39" value="0" step="1"></label><output id="rig-clock" for="rig-time">0.0 s</output>
+<label>Show <select id="rig-side"><option value="both">Both hands</option><option value="left">Left hand</option><option value="right">Right hand</option></select></label>
+<a href="recorded-hands.glb" download>Download the animated 3D model</a></div>
+<p id="rig-status" role="status"></p></section><p id="status" role="status"></p>
+</main><script type="module" src="viewer.mjs"></script></body></html>

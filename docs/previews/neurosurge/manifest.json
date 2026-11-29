@@ -33,26 +33,26 @@
     },
     {
       "path": "PLAYER-GUIDE-TECHNICAL.html",
-      "bytes": 39831,
-      "sha256": "391159ebaeb629ee0ce287c4f6ec7f51599a5a86be92e95249acb8246e69936e",
+      "bytes": 40383,
+      "sha256": "7c8b55a5ebe3feaee1b2d667eecb41373fb9cf741104d35c7f8195d190dbbd62",
       "source": "Spatial motion forecast"
     },
     {
       "path": "PLAYER-GUIDE-TECHNICAL.md",
-      "bytes": 31878,
-      "sha256": "9ddd273486a30787cbe49d5fe5b5335c6c0f3b3a90d685bae3fa417ae3bdfc4a",
+      "bytes": 32365,
+      "sha256": "04f298bf640f480c9c12b3e98579dad159393c3702e8ad9c922879426ed56520",
       "source": "Spatial motion forecast"
     },
     {
       "path": "PLAYER-GUIDE.html",
-      "bytes": 49147,
-      "sha256": "6f5b9b0c0432e19de71cce6e0cb2e64251a52c8e44fe741b7ebfdaa4e56d7a33",
+      "bytes": 49721,
+      "sha256": "960fb4d7a4294a4e6e20f4d70ebbb6d9d3f52968b5c13caad2f8ba17c94dfa05",
       "source": "Spatial motion forecast"
     },
     {
       "path": "PLAYER-GUIDE.md",
-      "bytes": 39605,
-      "sha256": "f9e167ed623ee7f09c168465334f49df87ca8ad1ef843cb3b4897c12467aef18",
+      "bytes": 40114,
+      "sha256": "0fc42f95fd10a52d5fae63469aaee613b4fd4884d237c9c4658938bb45222c13",
       "source": "Spatial motion forecast"
     },
     {
@@ -63,8 +63,8 @@
     },
     {
       "path": "START.html",
-      "bytes": 5656,
-      "sha256": "557ba32446f2e3f955dbba70028181621d401411214c2ea82bea808d7bf175d7",
+      "bytes": 5660,
+      "sha256": "6fa596c08673ca3c1ce81ca1ccd3f9a1ecc1c9b3b3b9f832650acbf974c97e9b",
       "source": "Spatial motion forecast"
     },
     {
@@ -177,8 +177,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 16041,
-      "sha256": "17368b563fe31249e59db92b52190b37cff689da9946a167ad1002fab586176b",
+      "bytes": 16045,
+      "sha256": "c249d8f6f4b3287115ef37b34cee0c220d40e5099c3e843283366d8e7bc833d9",
       "source": "Spatial motion forecast"
     },
     {
@@ -225,8 +225,8 @@
     },
     {
       "path": "lite/README.md",
-      "bytes": 13215,
-      "sha256": "01e11ac1cdda75582bbc7bc29e2d56c5b37e423daa43acbb8377772000ba64f1",
+      "bytes": 13727,
+      "sha256": "a49c060b48b94aeb4315e9606153cfaab9870f769f810db0695af6f01fc65d72",
       "source": "Spatial motion forecast"
     },
     {
@@ -291,14 +291,14 @@
     },
     {
       "path": "lite/simple.html",
-      "bytes": 17122,
-      "sha256": "ea015626b972ee61ab95266e40533ac75c5cdeac9789998a69cd8f51eddae001",
+      "bytes": 17699,
+      "sha256": "297c6dc10de54b79161d4fb81e551e06a243ceca984c33f619f2b8a0d6e78fa5",
       "source": "Spatial motion forecast"
     },
     {
       "path": "lite/technical.html",
-      "bytes": 14987,
-      "sha256": "cf6fdd1b6a23a13f1d3e98418e1117f77ae75f86529310058910adceb31f1473",
+      "bytes": 15542,
+      "sha256": "8bf858677852fec3cf2e7b9472f7b5ca72b2fe41f6c60ae1f31f612cc01f337a",
       "source": "Spatial motion forecast"
     },
     {
@@ -1131,8 +1131,8 @@
     },
     {
       "path": "scene/example/preview.html",
-      "bytes": 75645,
-      "sha256": "aa835b8861b89c512a5b9a8e3f58ac993eadac94954a655df34bd09d897ef927",
+      "bytes": 75798,
+      "sha256": "094f8ab0852148c0d22cb1264b60e99e65e370dc74efcc9859a8dbd40bc1d85d",
       "source": "reviewed arm and thigh commands"
     },
     {
@@ -1761,8 +1761,8 @@
     },
     {
       "path": "scene/src/camera.mjs",
-      "bytes": 42825,
-      "sha256": "40f2958261dcaa80a0f69c533c9c41425798f159618e3b5b1466619d42ea26cf",
+      "bytes": 43438,
+      "sha256": "cf381338cb3c8d0730aea90a49d7375fe85314e46eef1d3336eeb1a8150a5f16",
       "source": "Human motion forecast update"
     },
     {
@@ -1823,6 +1823,16 @@
       "bytes": 11422,
       "sha256": "38176ecf79c8d4312a4e2fac6802c0f1e3301ab92868501574bb880747573df1",
       "source": "hosted preview update"
+    },
+    {
+      "path": "scene/src/camera/point-track.mjs",
+      "bytes": 4544,
+      "sha256": "553b2d27071af10d21f48909fc4373669fb5226a01c43174cb1ee9b2544864e9"
+    },
+    {
+      "path": "scene/src/camera/point-view.mjs",
+      "bytes": 10161,
+      "sha256": "26b90610fceef3dfa4aba433ca42ddd8865890a3ff0f23cab2e1e844ce1f149c"
     },
     {
       "path": "scene/src/camera/pose-worker.js",
@@ -2124,6 +2134,76 @@
       "bytes": 5276,
       "sha256": "768501e019580f345d99f76d3399bb46e78206c7a2cc9dd157d3dc5c957f8be4",
       "source": "reviewed Lite archive"
+    },
+    {
+      "path": "scene/src/joint/camera-contact/credits.html",
+      "bytes": 2629,
+      "sha256": "23c6a34118d011b856f406050244d5547f96e73bc80507fb0e72b8c4088ff624"
+    },
+    {
+      "path": "scene/src/joint/camera-contact/examples.json",
+      "bytes": 16789,
+      "sha256": "69ec26af0d97820a94ad1e38fafaef8d24495acdab8b782bb09425ae86a3b061"
+    },
+    {
+      "path": "scene/src/joint/camera-contact/gala-008.mp4",
+      "bytes": 27371,
+      "sha256": "73fd8ea62e29ec7417410db595ed7d671e6aae4c443cd396a604a697dbfa4128"
+    },
+    {
+      "path": "scene/src/joint/camera-contact/gala-031.mp4",
+      "bytes": 70323,
+      "sha256": "4cdb23d311460bc4930436a22e7f683572115b3a4eecff0ba76089b3a6b4a1b3"
+    },
+    {
+      "path": "scene/src/joint/camera-contact/index.html",
+      "bytes": 3694,
+      "sha256": "6b664d08c9529c0c94b2a3e1cffd324cddea10a8ef96af4b2a32485aeb3fe86b"
+    },
+    {
+      "path": "scene/src/joint/camera-contact/og-028.mp4",
+      "bytes": 24369,
+      "sha256": "8dc68dfab7585dd902e39514406749c3cebbfc1166be6b09f00904961bed3f6a"
+    },
+    {
+      "path": "scene/src/joint/camera-contact/point-track.mjs",
+      "bytes": 4544,
+      "sha256": "553b2d27071af10d21f48909fc4373669fb5226a01c43174cb1ee9b2544864e9"
+    },
+    {
+      "path": "scene/src/joint/camera-contact/point-view.mjs",
+      "bytes": 10161,
+      "sha256": "26b90610fceef3dfa4aba433ca42ddd8865890a3ff0f23cab2e1e844ce1f149c"
+    },
+    {
+      "path": "scene/src/joint/camera-contact/recorded-hands.glb",
+      "bytes": 265708,
+      "sha256": "13f62fe1230388bd678ff04b1fa31f24255f186a0dc1527d6524ce0de205b90e"
+    },
+    {
+      "path": "scene/src/joint/camera-contact/rig-view.mjs",
+      "bytes": 6224,
+      "sha256": "c2447175b7a8a4118f259731893a0c82b29c73724cc09e3afea2b31f3279a403"
+    },
+    {
+      "path": "scene/src/joint/camera-contact/simple.html",
+      "bytes": 8138,
+      "sha256": "7862cd55de3f42e271ebb2bdc05f53e1826fd89b1c2dada0fc6c9b2ab4f77b96"
+    },
+    {
+      "path": "scene/src/joint/camera-contact/style.css",
+      "bytes": 2020,
+      "sha256": "1083b32414b04b42246382846a38d337ce2ad9b13aaede05f9c74623b45c643f"
+    },
+    {
+      "path": "scene/src/joint/camera-contact/technical.html",
+      "bytes": 5655,
+      "sha256": "8e90f454e041f62bb3c01ecedfcb41ada1db50bcb18f99c0571c85e007709f12"
+    },
+    {
+      "path": "scene/src/joint/camera-contact/viewer.mjs",
+      "bytes": 5324,
+      "sha256": "e55164fec78aec386aabb48882d4f52b6398dd40232e19477f4e2d10c50f7ba3"
     },
     {
       "path": "scene/src/joint/cues/answers.json",
@@ -2544,8 +2624,8 @@
     },
     {
       "path": "scene/src/joint/grasp-panel.mjs",
-      "bytes": 9414,
-      "sha256": "4ad5b6fc0d57d9096fe2c29ac8d79350bf1304160644ca90ff2567cd42bc4338"
+      "bytes": 9567,
+      "sha256": "d12312622d09ce8e6b235a1bfad07598396693546d3e367a2a4bb2bc26c0241c"
     },
     {
       "path": "scene/src/joint/grasp/NOTICE.md",
@@ -3385,8 +3465,8 @@
     },
     {
       "path": "scene/src/ns-action-chat.mjs",
-      "bytes": 38129,
-      "sha256": "656c6b5dc0e060ae26735028bab9dbb921eec5203bd450e50d620ec6d04ece72",
+      "bytes": 38726,
+      "sha256": "3846ed673fe0a61301b7b813409e898ff273e70209161091e2948831a8895602",
       "source": "Spatial motion forecast"
     },
     {
@@ -3397,8 +3477,8 @@
     },
     {
       "path": "scene/src/ns-app.mjs",
-      "bytes": 1133433,
-      "sha256": "135dbe88adbdce3fb8256069b561d5effb884388b282bff49d12f34dbfdb1865",
+      "bytes": 1133544,
+      "sha256": "266d5bb36b962c95cb192717025c783131c32dd2183b5b1a5067777b84cdb5dc",
       "source": "Spatial motion forecast"
     },
     {
@@ -3883,8 +3963,8 @@
     },
     {
       "path": "technical.html",
-      "bytes": 13410,
-      "sha256": "76ce79b0f2a858f12c2804adff3bc1434ae8debe543e6a818997067abca64844",
+      "bytes": 13414,
+      "sha256": "aee95ecf6505ac6087f7eeba1dbf9ce83bc0ca9b7e147eee39b84670912dd36e",
       "source": "Spatial motion forecast"
     },
     {
@@ -3903,10 +3983,10 @@
   "archive_source_commit": "bad0888e0ab3e0bb7dac523e3cc59a102e935055",
   "offline_movement_preview": {
     "lead_source_commit": "e1d10292760d4aa9b9cec63071072353843f1984",
-    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/grasp-load-2026-11-30/NeuroSurge-Lite.zip",
-    "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/grasp-load-2026-11-30",
-    "sha256": "24139d98929475a580f2a5982d9892c87acb24522537f2973ac61de7058cbdd5",
-    "bytes": 40504075
+    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-contact-2026-11-30/NeuroSurge-Lite.zip",
+    "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/camera-contact-2026-11-30",
+    "sha256": "5e66e740df27e3bd1d6e6d29eade511f74b452974fddce1ff22c54b877ad1871",
+    "bytes": 40758393
   },
   "source_update": {
     "lead_revision": "879a6a296d096dc372d6e6475e659544e0f0d717",
@@ -4232,6 +4312,38 @@
     "viewer": {
       "bytes": 644375,
       "sha256": "6f38e4c0d119bdc21b92721ba260d84f45156d6511747d25b9dd9b615a13ee40"
+    }
+  },
+  "camera_contact": {
+    "version": "camera-contact-2026-11-30",
+    "study": "scene/src/joint/camera-contact/index.html",
+    "lite": {
+      "file": "NeuroSurge-Lite.zip",
+      "bytes": 40758393,
+      "sha256": "5e66e740df27e3bd1d6e6d29eade511f74b452974fddce1ff22c54b877ad1871",
+      "members": 700
+    },
+    "downloads": {
+      "NeuroSurge-Lite.zip": {
+        "bytes": 40758393,
+        "sha256": "5e66e740df27e3bd1d6e6d29eade511f74b452974fddce1ff22c54b877ad1871"
+      },
+      "NeuroTranslate-Camera-Contact.zip": {
+        "bytes": 84002803,
+        "sha256": "2f795f56befe6e2175422617b22ab6e7a46be246433f6235cff00f6ff82de8df"
+      },
+      "NeuroTranslate-Camera-Contact-Training.zip": {
+        "bytes": 66265529,
+        "sha256": "2c74b36826d7adf8d11e7dfbe43a2b1106ce746acd1f391bde19d7bd2de67f17"
+      },
+      "NeuroTranslate-Camera-Contact-Viewer.zip": {
+        "bytes": 252474,
+        "sha256": "0789a8b351b5bf750e943ee951eea8ecd713d18c4103584443259d9be31eeab8"
+      },
+      "Recorded-Glove-Hands.glb": {
+        "bytes": 913380,
+        "sha256": "1a45163bbf6f3b45878d0fb50f73dd42055b86bc19dd1f518247f331e49f99b7"
+      }
     }
   }
 }

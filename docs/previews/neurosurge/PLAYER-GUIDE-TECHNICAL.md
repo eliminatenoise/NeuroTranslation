@@ -6,6 +6,12 @@ The compact model issues 300 ms forecasts from eight 50 ms observations. The cam
 
 
 
+## Camera movement and touch
+
+F opens Compare camera and touch for recorded 300 ms contact forecasts. C → Follow an image point tracks a selected 2D patch on the active camera or video. Select it by touch, mouse or arrow keys and Enter. The readout gives displacement as a percentage of image width and height. Stop the source to replay the numeric positions. Contact measurements in the study belong to the recorded glove.
+
+[Open the recordings](scene/src/joint/camera-contact/)
+
 ## Finger movement and grip force
 
 Press F and choose Compare grasp loads. Select an object, a sensor input and a forecast time. Reveal the later fingertip forces and the change in bottle height. You can replay the movement on the matching virtual hand.
@@ -114,7 +120,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grasp-load-2026-11-30/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-contact-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Input and movement
 

@@ -171,7 +171,7 @@ import {cueTake,cueHand} from './joint/cues/rehearsal.mjs';
 import {archiveTake, replayRequest} from './joint/movement/bends/recorded-motion.mjs';
 import {isTouchQuestion} from './joint/touch.mjs';
 
-export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume, getBodyMap, hasAvatarRig, getLatestTake, replayTake, replayTakes, canReplayArchive, runJointGoal, askTouch, openMovementForecast, openHandCue, openGlovePractice, openPersonalHand, latestPersonalReplay, takeRecorderInstruction = 'Press C to open the recorder.' }) {
+export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume, getBodyMap, hasAvatarRig, getLatestTake, replayTake, replayTakes, canReplayArchive, runJointGoal, askTouch, openMovementForecast, openHandCue, openGlovePractice, openPersonalHand, openPointView, latestPersonalReplay, takeRecorderInstruction = 'Press C to open the recorder.' }) {
   const win = dialog.ownerDocument.defaultView;
   const field = dialog.querySelector('input');
   const message = dialog.querySelector('[role=status]');
@@ -347,6 +347,14 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     event.preventDefault();
     const direct = !event.submitter || event.submitter === form.querySelector('button[type=submit]');
     const text = direct ? normalize(field.value) : '';
+    if(event.submitter?.hasAttribute('data-follow-image-point')||['follow an image point','track a point in the video','replay my point trace'].includes(text)){
+      if(openPointView)dismiss(()=>openPointView(text==='replay my point trace'));
+      else message.textContent='Point tracking is unavailable in this edition.';
+      return;
+    }
+    if(event.submitter?.hasAttribute('data-camera-contact')||['compare camera and touch','open the camera and touch study'].includes(text)){
+      clearSearch();stopVoice();form.hidden=true;graspStudy.open('cameraContact');return;
+    }
     const capture = /^(?:forecast|predict) (?:my )?(left hand|right hand|both hands)(?: movement)?$/.exec(text);
     const returned = /^replay (?:my )?(left|right) (?:finger|hand) (forecast|movement)$/.exec(text);
     if (capture || returned || event.submitter?.hasAttribute('data-forecast-hand')) {

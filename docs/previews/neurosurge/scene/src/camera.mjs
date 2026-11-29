@@ -1,3 +1,4 @@
+import {createPointView} from './camera/point-view.mjs';
 import {bindPersonalHand} from './joint/untimed-hand/camera-session.mjs';
 import {bindGlovePractice} from './joint/glove/camera.mjs';
 // Opt-in control. No camera, worker, or model asset is opened during construction.
@@ -73,7 +74,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   let sourceMode = 'camera', sourceSelect, fileWrap, fileInput, videoSave, videoSaveStatus, videoTake;
   let pictureWrap, pictureFiles, pictureTimes, pictureNames, pictureSave, pictureTake;
   let limb = 'rightArm', selection = 0;
-  let take, liveBends, fingerFeedback, movementPaths, cuePractice, glovePractice, personalHand;
+  let take, liveBends, fingerFeedback, movementPaths, cuePractice, glovePractice, personalHand, pointView;
   const emit = onPose || (result => onArmPose({joints: result?.joints ?? null}));
   const clearPose = () => { preview?.clear(); feedback?.clear(); emit(null); };
   function clearVideoTake() {
@@ -145,6 +146,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     return choices[limb].motion + ' tracking.';
   }
   function resetTracking(session, expiresAt) {
+    if (expiresAt!==undefined) pointView?.reset();
     liveBends?.reset();
     fingerFeedback?.reset();
     movementPaths?.reset();
@@ -216,6 +218,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       video.playsInline = true;
       video.setAttribute('aria-label', 'Mirrored camera preview');
       preview = createCameraPreview(video);
+      pointView = createPointView(document,video);
       feedback = createTrackingFeedback(document);
       status = document.createElement('div');
       status.setAttribute('role', 'status');
@@ -380,6 +383,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       });
       panel.append(sourceLabel, label, searchLabel, cameraWrap, fileWrap, pictureWrap, preview.element, status, feedback.element,
         startButton, button, videoTakeControls, pictureSave);
+      panel.append(pointView.element);
       if (forecastButton) panel.append(forecastButton);
       take = createLimbTake({
         panel, emit, returnFocus,
@@ -399,6 +403,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     fingerFeedback.source(sourceMode, limb);
     movementPaths.source(sourceMode, limb);
     cuePractice.source(sourceMode, limb);glovePractice.source(sourceMode, limb);personalHand.source(sourceMode, limb);
+    pointView.source(sourceMode,active);
     const recorded = sourceMode === 'clip';
     const pictures = sourceMode === 'stills';
     updateCameraChooser();
@@ -790,7 +795,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   function forget() {
     if (fileInput) clearFiles();
     leave();
-    take?.clear();
+    take?.clear();pointView?.clear();
   }
   function prepareReplay(hasTarget) {
     if (disposed || document.hidden || current || (!take && !hasTarget)) return false;
@@ -810,6 +815,12 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       show(beforeStart(), false);
       refreshCameras();
       select.focus({ preventScroll: true });
+    },
+    openPointView(replay=false) {
+      if(disposed||take?.playing)return false;
+      if(current)return sourceMode!=='stills' && pointView.open(replay);
+      if(sourceMode==='stills')sourceMode='camera';
+      show(beforeStart(),false);sourceSelect.value=sourceMode;refreshCameras();return pointView.open(replay);
     },
     openPersonalHand(side) {
       if (disposed || current || take?.playing || !['leftHand','rightHand','bothHands'].includes(side)) return false;
@@ -874,7 +885,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     dispose() {
       disposed = true;
       forget();
-      personalHand?.dispose();
+      pointView?.dispose();personalHand?.dispose();
       navigator.mediaDevices?.removeEventListener?.('devicechange', refreshCameras);
       window.removeEventListener('pagehide', forget);
       document.removeEventListener('visibilitychange', hide);
