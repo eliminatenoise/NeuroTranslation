@@ -41,9 +41,25 @@ def load(method=None,weights=None):
     model.box_only=method.endswith("-box")
     return model.eval()
 
+def exact_scalar(value, allowed, name):
+    v=np.asarray(value)
+    if v.ndim!=0 or v.dtype.kind not in "iuf" or not np.isfinite(v.item()) or v.item() not in allowed:
+        raise ValueError("Unsupported scalar "+name)
+    return int(v.item())
+
+
+def read_history(path):
+    with np.load(path,allow_pickle=False) as f:
+        x=np.asarray(f["observations"])
+        if x.shape!=(8,396) or x.dtype.kind not in "iuf" or not np.isfinite(x).all():
+            raise ValueError("Supply eight complete finite 396-feature rows")
+        return x,exact_scalar(f["domain"],(0,1),"domain"),exact_scalar(f["issue_ms"],range(0,2401,100),"issue_ms")
+
+
 @torch.inference_mode()
 def forecast(model,observations,domain,issue_ms,mode):
-    if mode not in MODES or domain not in (0,1) or issue_ms not in range(0,2401,100):
+    domain=exact_scalar(domain,(0,1),"domain");issue_ms=exact_scalar(issue_ms,range(0,2401,100),"issue_ms")
+    if mode not in MODES:
         raise ValueError("Unknown source, time or signal selection")
     if domain==1 and model.box_only:raise ValueError("This checkpoint was fitted on Grasping Box alone.")
     x=np.asarray(observations,dtype=np.float32)
@@ -67,5 +83,6 @@ if __name__=="__main__":
     p.add_argument("--weights",type=Path,help="Use a separate fitted checkpoint")
     p.add_argument("--signals",choices=list(MODES),default="muscle")
     a=p.parse_args();torch.set_num_threads(1)
-    with np.load(a.input,allow_pickle=False) as f:out=forecast(load(a.method,a.weights),f["observations"],int(f["domain"]),int(f["issue_ms"]),a.signals)
+    x,d,t=read_history(a.input)
+    out=forecast(load(a.method,a.weights),x,d,t,a.signals)
     print(json.dumps(out,indent=2))

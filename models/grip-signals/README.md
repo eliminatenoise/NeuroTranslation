@@ -1,5 +1,7 @@
 # Recorded hand grips
 
+[Run the experimental recurrent muscle update](recurrent-update/README.md). Three development participants supplied the comparison.
+
 [Open the scalp, muscle and hand viewer](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grips/) · [Download the local viewer and model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-signals-2026-11-29/NeuroTranslate-Recorded-Grips.zip) · [Download the fitting data](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-signals-2026-11-29/NeuroTranslate-Grip-Training.zip)
 
 Choose a recording and press **Play**. The two switches give the real times of contact and lift completion. You can rotate the reference hand, follow an electrode or run the compact model with a different combination of earlier signals. To play the illustrated grip on the NeuroSurge player and mirror, press **F** in the game and enter `replay thumb and ring finger`.
