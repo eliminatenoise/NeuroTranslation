@@ -164,10 +164,11 @@ export function findBodyRecordings(phrase, clips) {
   }));
 }
 
+import {cueTake,cueHand} from './joint/cues/rehearsal.mjs';
 import {archiveTake, replayRequest} from './joint/movement/bends/recorded-motion.mjs';
 import {isTouchQuestion} from './joint/touch.mjs';
 
-export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume, getBodyMap, hasAvatarRig, getLatestTake, replayTake, replayTakes, canReplayArchive, runJointGoal, askTouch, openMovementForecast, takeRecorderInstruction = 'Press C to open the recorder.' }) {
+export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume, getBodyMap, hasAvatarRig, getLatestTake, replayTake, replayTakes, canReplayArchive, runJointGoal, askTouch, openMovementForecast, openHandCue, takeRecorderInstruction = 'Press C to open the recorder.' }) {
   const win = dialog.ownerDocument.defaultView;
   const field = dialog.querySelector('input');
   const message = dialog.querySelector('[role=status]');
@@ -197,7 +198,14 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     const version = searchVersion;
     try {
       if (canReplayArchive && !canReplayArchive()) throw new Error('Stop the current camera or replay before playing an archive.');
-      const openTake = {'recorded-grip':gripTake,'recorded-fingers':fingerTake}[request.kind] ?? archiveTake;
+      if(request.kind==='cue-practice'){
+        if(!openHandCue)throw Error('Hand cue practice is unavailable in this build.');
+        const side=await cueHand(request);
+        if(!dialog.open || version!==searchVersion)return;
+        if(canReplayArchive && !canReplayArchive())throw Error('Finish the current recording or replay first.');
+        dismiss(()=>openHandCue(side));return;
+      }
+      const openTake = {'recorded-grip':gripTake,'recorded-fingers':fingerTake,'movement-cue':cueTake,'estimated-movement-cue':cueTake}[request.kind] ?? archiveTake;
       const {take, label} = await openTake(request);
       if (!dialog.open || version !== searchVersion) return;
       if (canReplayArchive && !canReplayArchive()) throw new Error('The recorder is busy. Stop it before playing an archive.');
@@ -365,6 +373,9 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
       }
     }
     const fingerCommand=normalize(field.value);
+    if(event.submitter?.hasAttribute('data-motor-cues') || ['compare movement cues','show movement cues','show scalp signals','show motor cues'].includes(fingerCommand)){
+      clearSearch();stopVoice();form.hidden=true;graspStudy.open('cues');return;
+    }
     if(event.submitter?.hasAttribute('data-limb-paths') || ['compare limb paths','show wrist paths','show ankle paths','compare wrist and ankle paths'].includes(fingerCommand)){
       clearSearch();stopVoice();form.hidden=true;graspStudy.open('paths');return;
     }

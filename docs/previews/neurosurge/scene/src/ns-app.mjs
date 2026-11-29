@@ -1,4 +1,5 @@
 import {attachReadings} from './joint/grips/recording.mjs';
+import {cueCaption} from './joint/cues/rehearsal.mjs';
 import {fingerReadings} from './joint/fingers/recording.mjs';
 
 
@@ -8380,8 +8381,10 @@ export function start(params = {}) {
     cameraOpenAfterUnlock = open;
     if (!exitLock()) cameraOpenAfterUnlock = null;
   }
-  let recordedGripReadings = null, recordedFingerReadings = null;
+  let recordedGripReadings = null, recordedFingerReadings = null, virtualCueReadings = null;
   function applyTrackedPose(pose) {
+    if (pose?.cueReading) virtualCueReadings ??= cueCaption(doc, () => motionCamera?.stopArchive());
+    virtualCueReadings?.show(pose?.cueReading);
     if (pose?.fingerReading) recordedFingerReadings ??= fingerReadings(doc, () => motionCamera?.stopArchive());
     recordedFingerReadings?.show(pose?.fingerReading);
     if (pose?.gripReading) recordedGripReadings ??= attachReadings(doc, () => motionCamera?.stopArchive());
@@ -8486,6 +8489,7 @@ export function start(params = {}) {
     hasAvatarRig: () => Boolean(bodyRig),
     takeRecorderInstruction,
     canReplayArchive: () => Boolean(motionCamera?.canReplayArchive()),
+    openHandCue: side => { if (gameReady() && shellIsPlaying(shellState)) motionCamera?.openHandCue(side); },
     getLatestTake: () => motionCamera?.latestTake,
     replayTake: (take, label, interval) => { if (gameReady() && shellIsPlaying(shellState)) motionCamera?.replayTake(take, label, interval); },
     replayTakes: steps => { if (gameReady() && shellIsPlaying(shellState)) motionCamera?.replayTakes(steps); }
@@ -8568,6 +8572,7 @@ export function start(params = {}) {
       motionCamera?.dispose();
       recordedGripReadings?.dispose();
       recordedFingerReadings?.dispose();
+      virtualCueReadings?.dispose();
       exitLock();
       // R558: stopped before any picture, in an upright window, because no camera distance shows the whole arm: that
       // is a window too narrow for the arm, and the message says to make it wider. Any other stop keeps its own words.
@@ -14889,6 +14894,7 @@ export function start(params = {}) {
     motionCamera?.dispose();
       recordedGripReadings?.dispose();
       recordedFingerReadings?.dispose();
+      virtualCueReadings?.dispose();
     cancelPendingGameplay('stop');
     cancelOwnedStreams();
     phase = failed ? 'error' : 'stopped';

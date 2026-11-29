@@ -6,6 +6,12 @@ The compact model issues 300 ms forecasts from eight 50 ms observations. The cam
 
 
 
+## Scalp signals and movement cues
+
+F → Compare movement cues opens PhysioNet EEG at 1, 2 and 3 s after the cue. Recalculate from this EEG runs the fitted 22-electrode model. Play the model’s choice uses the recalculated probability. Revealing the task label enables a separate instruction-based rehearsal. Both actions animate the virtual hands or toes. The opt-in C hand exercise measures threshold crossings in camera-estimated bends and accepts a live camera or recorded video.
+
+[Open the cue study](scene/src/joint/cues/)
+
 ## Wrist and ankle paths
 
 F → Compare limb paths opens recorded 3D trajectories with separate 100, 200 and 300 ms endpoints. Show later measurements displays interval and endpoint errors in millimetres. Choose the recurrent checkpoint, fixed linear filter, continued recent velocity or held position.
@@ -90,7 +96,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/limb-paths-2026-11-30/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/scalp-movement-cues-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Input and movement
 

@@ -1,5 +1,5 @@
 /** Attention and feed-forward operations shared with the verified birdsong viewer. */
-const N=48,T=8,H=4,D=12;
+const N=48,H=4,D=12;
 const arr=n=>new Float32Array(n);
 function dense(x,weight,bias,width){
   const y=arr(width);
@@ -18,6 +18,7 @@ function gelu(v){
   return .5*v*(1+Math.sign(v)*erf);
 }
 function block(values,w,layer){
+  const T=values.length;
   const get=name=>w['blocks.'+layer+'.'+name];
   const qkv=values.map(x=>dense(layernorm(x,get('norm1.weight'),get('norm1.bias')),get('qkv.weight'),get('qkv.bias'),3*N));
   return values.map((x,t)=>{

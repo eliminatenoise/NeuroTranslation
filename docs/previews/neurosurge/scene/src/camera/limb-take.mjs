@@ -336,7 +336,7 @@ export function createLimbTake({panel, emit, onFinish, onReplay, returnFocus}) {
     const frames = take.frames;
     let next = 0;
     while (next < frames.length && frames[next].time < start) next++;
-    onReplay(take.limb);
+    if (take.kind !== 'movement-cue') onReplay(take.limb);
     const began = performance.now();
     const span = interval ? ' · ' + (Math.floor(start) / 1000) + '–' + (Math.floor(end) / 1000) + ' s' : '';
     const counter = sequence.steps.length > 1 ? 'Take ' + (sequence.index + 1) + ' of ' + sequence.steps.length + '. ' : '';

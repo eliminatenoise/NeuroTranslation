@@ -12,11 +12,12 @@ export function bindGraspPanel(dialog, close, replay) {
   const style=doc.createElement('style');
   style.textContent='dialog.ns-grasp-open{box-sizing:border-box;width:min(96vw,1140px);max-width:96vw;max-height:93vh;padding:12px;overflow:auto} [data-grasp-study]>div{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}[data-grasp-study] h2{margin:0;font:600 1rem system-ui,sans-serif}[data-grasp-study] iframe{display:block;width:100%;height:73vh;border:0;border-radius:6px}';
   doc.head.append(style);
-  let iframe=null;
+  let iframe=null,motorCueView=null;
   function reset() {
     section.hidden=true;dialog.classList.remove('ns-grasp-open');iframe?.remove();iframe=null;
   }
   const studies={
+    cues:{label:'Scalp signals and movement cues',title:'Scalp signals and movement cues',page:'./cues/index.html'},
     paths:{label:'Wrist and ankle paths',title:'Measured movement and three-step forecasts',page:'./paths/index.html'},
     fingers:{label:'Finger movement',title:'Finger bends and forearm recordings',page:'./fingers/index.html'},
     fingerRanges:{label:'Finger forecast ranges',title:'Check a forecast against a later finger angle',page:'./fingers/range.html'},
@@ -37,7 +38,9 @@ export function bindGraspPanel(dialog, close, replay) {
     iframe.title=model.title;
     iframe.allow="camera 'none'; microphone 'none'; geolocation 'none'";
     iframe.referrerPolicy='no-referrer';
-    iframe.src=new URL(model.page,import.meta.url).href;
+    const target=new URL(model.page,import.meta.url);
+    if(study==='cues'&&motorCueView){target.searchParams.set('case',motorCueView.id);target.searchParams.set('lead',String(motorCueView.lead));}
+    iframe.src=target.href;
     section.append(iframe);section.hidden=false;dialog.classList.add('ns-grasp-open');
     dialog.setAttribute('aria-labelledby',heading.id);dialog.removeAttribute('aria-describedby');
     back.focus({preventScroll:true});
@@ -59,6 +62,18 @@ export function bindGraspPanel(dialog, close, replay) {
         const {person,side,method,mode}=event.data;
         replay({kind:'recorded-fingers',person,side,method,mode},message=>send({type:'ns-finger-error',message}));
       }
+    } else if(samePage(studies.cues.page)){
+      if(event.data==='ns-motor-cue-ready')send('ns-motor-cue-game');
+      if(event.data?.type==='ns-estimated-motor-cue'){
+        const {id,lead,probability}=event.data;
+        if(typeof id==='string'&&/^excerpt-\d{2}$/.test(id)&&[1,2,3].includes(lead)){
+          motorCueView={id,lead};
+          replay({kind:'estimated-movement-cue',id,lead,probability},message=>send({type:'ns-motor-cue-error',message}));
+        }
+      }
+      if(event.data?.type==='ns-practice-motor-cue')replay({kind:'cue-practice',id:event.data.id},message=>send({type:'ns-motor-cue-error',message}));
+      if(event.data?.type==='ns-rehearse-motor-cue')
+        replay({kind:'movement-cue',id:event.data.id},message=>send({type:'ns-motor-cue-error',message}));
     } else if(samePage(studies.bends.page)){
       if(event.data==='ns-bend-player-ready')send('ns-bend-game');
       if(event.data?.type==='ns-bend-replay')replay(event.data,message=>send({type:'ns-bend-error',message}));
