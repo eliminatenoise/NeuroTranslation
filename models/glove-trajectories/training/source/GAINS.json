@@ -1,0 +1,63 @@
+{
+  "gauge_zero_based": [
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18
+  ],
+  "joint_names": [
+    "index MCP",
+    "index PIP",
+    "index DIP",
+    "middle MCP",
+    "middle PIP",
+    "middle DIP",
+    "ring MCP",
+    "ring PIP",
+    "ring DIP",
+    "little MCP",
+    "little PIP",
+    "little DIP"
+  ],
+  "published_angle_labels": [
+    "MCP2_f",
+    "PIP2",
+    "DIP2",
+    "MCP3_f",
+    "PIP3",
+    "DIP3",
+    "MCP4_f",
+    "PIP4",
+    "DIP4",
+    "MCP5_f",
+    "PIP5",
+    "DIP5"
+  ],
+  "degrees_per_gauge_count": [
+    0.9128776219999853,
+    0.9085740259999993,
+    1.0799999999999967,
+    0.9526497649999895,
+    1.0715212699999972,
+    1.8199999999999439,
+    0.9700398660000067,
+    1.5785050409999997,
+    1.9999999999999538,
+    1.0664391620000047,
+    0.8910603659999689,
+    1.2599999999999862
+  ],
+  "source": "NinaPro DB9 release, DOI 10.5281/zenodo.3480074. The author-provided mirror includes paired raw glove and calibrated angles. Gains below recover the released calculation; Table 3 in the article reports rounded coefficients and differs for the ring distal joint.",
+  "pilot": "Fitting person 1, exercise B",
+  "pilot_zip": "0250ed6aa5d61aa12b4d31221545b319b177aaf7d10aee5b88eb85cfdecf1679",
+  "member": "s_1_angles/S1_E2_A1.mat",
+  "scope": "Predict angle increments. A constant flat-hand reference cancels in differences; it is used only to show relative or separately calibrated geometry."
+}

@@ -12,11 +12,19 @@ export function bindGraspPanel(dialog, close, replay) {
   const style=doc.createElement('style');
   style.textContent='dialog.ns-grasp-open{box-sizing:border-box;width:min(96vw,1140px);max-width:96vw;max-height:93vh;padding:12px;overflow:auto} [data-grasp-study]>div{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}[data-grasp-study] h2{margin:0;font:600 1rem system-ui,sans-serif}[data-grasp-study] iframe{display:block;width:100%;height:73vh;border:0;border-radius:6px}';
   doc.head.append(style);
-  let iframe=null,motorCueView=null;
+  let iframe=null,motorCueView=null,gloveView=null;
+  const gloveMethods=new Set(['combined','no_muscle','personal','still','motion','earlier_trial','words','overlap','family','mismatch']);
+  function rememberGlove(id,horizon,method){
+    if(typeof id==='string'&&/^trial-0[1-8]$/.test(id)&&[0,1,2].includes(horizon)&&gloveMethods.has(method)){
+      gloveView={id,horizon,method};return true;
+    }
+    return false;
+  }
   function reset() {
     section.hidden=true;dialog.classList.remove('ns-grasp-open');iframe?.remove();iframe=null;
   }
   const studies={
+    glove:{label:'Hand instructions and finger bends',title:'Glove measurements and hand forecasts',page:'./glove/index.html'},
     cues:{label:'Scalp signals and movement cues',title:'Scalp signals and movement cues',page:'./cues/index.html'},
     paths:{label:'Wrist and ankle paths',title:'Measured movement and three-step forecasts',page:'./paths/index.html'},
     fingers:{label:'Finger movement',title:'Finger bends and forearm recordings',page:'./fingers/index.html'},
@@ -39,6 +47,9 @@ export function bindGraspPanel(dialog, close, replay) {
     iframe.allow="camera 'none'; microphone 'none'; geolocation 'none'";
     iframe.referrerPolicy='no-referrer';
     const target=new URL(model.page,import.meta.url);
+    if(study==='glove'&&gloveView){
+      target.searchParams.set('case',gloveView.id);target.searchParams.set('lead',String(gloveView.horizon));target.searchParams.set('method',gloveView.method);
+    }
     if(study==='cues'&&motorCueView){target.searchParams.set('case',motorCueView.id);target.searchParams.set('lead',String(motorCueView.lead));}
     iframe.src=target.href;
     section.append(iframe);section.hidden=false;dialog.classList.add('ns-grasp-open');
@@ -61,6 +72,16 @@ export function bindGraspPanel(dialog, close, replay) {
       if(event.data?.type==='ns-finger-replay'){
         const {person,side,method,mode}=event.data;
         replay({kind:'recorded-fingers',person,side,method,mode},message=>send({type:'ns-finger-error',message}));
+      }
+    } else if(samePage(studies.glove.page)){
+      if(event.data==='ns-glove-ready')send('ns-glove-game');
+      if(event.data?.type==='ns-glove-selection'){
+        rememberGlove(event.data.id,event.data.horizon,event.data.method);
+      }
+      if(event.data?.type==='ns-glove-trajectory'){
+        const {id,horizon,method}=event.data;
+        if(rememberGlove(id,horizon,event.data.forecastMethod) && (gloveMethods.has(method)||['recording','camera'].includes(method)))
+          replay({kind:method==='camera'?'glove-practice':'glove-trajectory',id,horizon,method},message=>send({type:'ns-glove-error',message}));
       }
     } else if(samePage(studies.cues.page)){
       if(event.data==='ns-motor-cue-ready')send('ns-motor-cue-game');

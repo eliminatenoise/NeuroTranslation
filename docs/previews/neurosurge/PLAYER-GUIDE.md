@@ -6,6 +6,12 @@ Press F and choose Compare finger motion to replay a recording or its forecast o
 
 
 
+## Hand instructions and finger bends
+
+Press F and choose Compare glove movement. The volunteer followed a video. Select a forecast for the fingers, then reveal how far the glove actually bent. You can play either movement on the virtual right hand. To compare your own hand, reveal the recording, select the camera comparison and start your camera or local video.
+
+[Open the glove study](scene/src/joint/glove/)
+
 ## Scalp signals and movement cues
 
 Press F and choose Compare movement cues. Read a forecast from a recorded scalp signal, then reveal the instruction the person saw. Use Play the model’s choice after recalculating to move the avatar before revealing the answer. Rehearse this cue in the game illustrates the recorded instruction. For a hand cue, Try this hand cue in C opens the camera controls. You choose when to start the camera. The camera exercise follows estimated finger bends.
@@ -104,7 +110,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/scalp-movement-cues-2026-11-30/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/glove-trajectories-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Move a body part from the brain
 

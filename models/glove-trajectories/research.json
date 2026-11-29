@@ -1,0 +1,87 @@
+{
+  "compact": "9000dc13bb5a8a6a129a5593c626ffa55f0c13919be5e009c749765239287a76",
+  "compact_passes": 4,
+  "joint_manifest": "ad642fbbfe8c0b78a334f9ddc0147adecd209540bc88642b2e669a29170299bc",
+  "initial_grip": "ca31c37fbb255bacf872831047243359f000655b2129e38519178f2ef9ef0409",
+  "selected_update": "fd4b32f29cde8c5a546d00c663311d87404bda16bced26a65fc9961758b21e8d",
+  "heads": "58af4da88f797247635ff07109cf06a261816004c5eaa7b2ab6da41fc24f97ec",
+  "trainable_parameters": 29053440,
+  "eligible_tensors": 306,
+  "selected_steps": [
+    52,
+    52
+  ],
+  "tested_steps": 64,
+  "changed_values": 24517206,
+  "precision": {
+    "all_initialized_moments_float32": true,
+    "parameters_with_initialized_moments": 306,
+    "higher_precision_weight_elements": 14370048,
+    "projection_to_native_weights_verified": true
+  },
+  "inference": "One complete history and mode per call, including token projection. A prior batched implementation produced neighbor-dependent outputs. These corrected scores keep the trained fit and previously examined assessment rows frozen.",
+  "results": {
+    "test": {
+      "rows": 40,
+      "methods": {
+        "compact": {
+          "CPE": 2.6791702666452952,
+          "CP": 2.806441527631666
+        },
+        "local": {
+          "CPE": 2.904327611412321,
+          "CP": 3.0486561953489266
+        },
+        "fixed": {
+          "CPE": 3.0371640409742087,
+          "CP": 3.177216369232961
+        },
+        "updated": {
+          "CPE": 2.8911238819360734,
+          "CP": 3.091015075147152
+        },
+        "initial": {
+          "CPE": 3.069292751806123,
+          "CP": 3.223311316860573
+        }
+      },
+      "matched_baselines": {
+        "hold": 3.218100645033077,
+        "damped_velocity": 2.560853486774223,
+        "blend_CPE": 2.594523653254977,
+        "blend_CP": 2.7041250103685472
+      }
+    },
+    "external": {
+      "rows": 80,
+      "methods": {
+        "compact": {
+          "CPE": 2.014371073893493,
+          "CP": 2.0233284457520186
+        },
+        "local": {
+          "CPE": 2.324551394280223,
+          "CP": 2.33329389787146
+        },
+        "fixed": {
+          "CPE": 2.4877704080903813,
+          "CP": 2.488877615385822
+        },
+        "updated": {
+          "CPE": 2.3749325243756174,
+          "CP": 2.345913790361512
+        },
+        "initial": {
+          "CPE": 2.5162476051421394,
+          "CP": 2.5159917989479643
+        }
+      },
+      "matched_baselines": {
+        "hold": 1.3373955275774712,
+        "damped_velocity": 1.4089590083452916,
+        "blend_CPE": 1.8143403768362034,
+        "blend_CP": 1.8215246628748165
+      }
+    }
+  }
+}

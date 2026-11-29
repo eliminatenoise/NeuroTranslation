@@ -6,6 +6,12 @@ The compact model issues 300 ms forecasts from eight 50 ms observations. The cam
 
 
 
+## Hand instructions and finger bends
+
+F opens Compare glove movement. Each retained example contains twelve calibrated joint-angle changes at 100, 300 and 600 ms. Compare archived estimates from the signal model and the text-only test, recompute the word estimate, or play the prediction and later glove samples on the virtual right hand.
+
+[Open the glove study](scene/src/joint/glove/)
+
 ## Scalp signals and movement cues
 
 F → Compare movement cues opens PhysioNet EEG at 1, 2 and 3 s after the cue. Recalculate from this EEG runs the fitted 22-electrode model. Play the model’s choice uses the recalculated probability. Revealing the task label enables a separate instruction-based rehearsal. Both actions animate the virtual hands or toes. The opt-in C hand exercise measures threshold crossings in camera-estimated bends and accepts a live camera or recorded video.
@@ -96,7 +102,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/scalp-movement-cues-2026-11-30/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/glove-trajectories-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Input and movement
 
