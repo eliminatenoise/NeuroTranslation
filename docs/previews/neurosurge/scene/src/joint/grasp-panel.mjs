@@ -1,5 +1,5 @@
 /** Keep the game paused while the player examines an archived recording. */
-export function bindGraspPanel(dialog, close) {
+export function bindGraspPanel(dialog, close, replay) {
   const doc=dialog.ownerDocument, win=doc.defaultView, section=doc.createElement('section');
   section.hidden=true;
   section.setAttribute('data-grasp-study','');
@@ -19,6 +19,7 @@ export function bindGraspPanel(dialog, close) {
   const studies={
     grasp:{label:'Grasp forecasts',title:'Recorded grasp signals and forecasts',page:'./grasp/index.html'},
     birdsong:{label:'Birdsong forecasts',title:'Recorded birdsong and forecasts',page:'./birdsong/index.html'},
+    bends:{label:'Elbow and knee movement',title:'Recorded elbow and knee movement',page:'./movement/bends/index.html'},
     phone:{label:'Knee movement',title:'Phone and optical motion',page:'./movement/phone/index.html'},
     movement:{label:'Movement forecasts',title:'Movement forecasts across recordings',page:'./movement/index.html'}
   };
@@ -37,7 +38,16 @@ export function bindGraspPanel(dialog, close) {
     back.focus({preventScroll:true});
   }
   function message(event) {
-    if(iframe && event.source===iframe.contentWindow && event.origin===win.location.origin && event.data==='ns-close-grasp-study')close();
+    if(!iframe || event.source!==iframe.contentWindow || event.origin!==win.location.origin)return;
+    if(event.data==='ns-close-grasp-study'){close();return;}
+    if(!replay)return;
+    const expected=new URL(studies.bends.page,import.meta.url);
+    let page;
+    try { page=new URL(event.source.location.href); } catch { return; }
+    if(page.origin!==expected.origin || ![expected.pathname,new URL('.',expected).pathname].includes(page.pathname))return;
+    const send=data=>event.source.postMessage(data,win.location.origin);
+    if(event.data==='ns-bend-player-ready')send('ns-bend-game');
+    if(event.data?.type==='ns-bend-replay')replay(event.data, message=>send({type:'ns-bend-error',message}));
   }
   win.addEventListener('message',message);
   return {open,reset,dispose(){reset();win.removeEventListener('message',message);style.remove();section.remove();}};

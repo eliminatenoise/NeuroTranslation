@@ -1,4 +1,5 @@
 // Opt-in control. No camera, worker, or model asset is opened during construction.
+import {bindLiveBends} from './joint/movement/bends/live-bends.mjs';
 import {createLimbTake, createTakeTimeline, createVideoTakeWindow, pictureOffsetMs, TAKE_LIMIT_MS} from './camera/limb-take.mjs';
 import {createCameraPreview} from './camera/preview.mjs';
 import {ankleNames, calibratedPose, hipJoints, kneeJoints, sideLegs, trackedLimbs, trackingChoices as choices} from './camera/limb-pose.mjs';
@@ -65,7 +66,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   let sourceMode = 'camera', sourceSelect, fileWrap, fileInput, videoSave, videoSaveStatus, videoTake;
   let pictureWrap, pictureFiles, pictureTimes, pictureNames, pictureSave, pictureTake;
   let limb = 'rightArm', selection = 0;
-  let take;
+  let take, liveBends;
   const emit = onPose || (result => onArmPose({joints: result?.joints ?? null}));
   const clearPose = () => { preview?.clear(); feedback?.clear(); emit(null); };
   function clearVideoTake() {
@@ -132,6 +133,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     return choices[limb].motion + ' tracking.';
   }
   function resetTracking(session, expiresAt) {
+    liveBends?.reset();
     take?.observe(null, expiresAt, expiresAt !== undefined);
     session.knees = {};
     clearPose();
@@ -356,9 +358,12 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         onFinish: () => stop(),
         onReplay(side) { limb = side; select.value = side; }
       });
+      liveBends = bindLiveBends(document);
+      panel.append(liveBends.element);
       host.appendChild(panel);
     }
     panel.hidden = false;
+    liveBends.source(sourceMode === 'camera');
     const recorded = sourceMode === 'clip';
     const pictures = sourceMode === 'stills';
     updateCameraChooser();
@@ -381,6 +386,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   }
 
   function stop(message) {
+    liveBends?.source(false);
     take?.interrupt('Take cancelled.');
     const session = current;
     current = null;
@@ -486,6 +492,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         session.frameSize = [frame.width, frame.height];
         const message = {type: 'frame', frame, timestamp: frameTime, limb: frameLimb,
           selection: frameSelection, limbPaths: true};
+        if (liveBends?.wantsPoints()) message.jointPoints = true;
         if (captureWrists) message.captureWrists = true;
         session.worker.postMessage(message, [frame]);
         session.workerDeadline = setTimeout(() => failed(session, 'Camera off. The local pose tracker stopped responding.'), FRAME_TIMEOUT_MS);
@@ -571,7 +578,11 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
             const age = now - capturedAt;
             const fresh = !track.muted && age < MAX_FRAME_AGE_MS;
             const observed = fresh ? data.result : null;
-            const result = calibratedPose(session.knees, limb, observed, now);
+            let result = calibratedPose(session.knees, limb, observed, now);
+            if (liveBends?.wantsPoints()) {
+              if (fresh) result = liveBends.observe(capturedAt, data.xy, result);
+              else liveBends.reset();
+            }
             emit(result, limb);
             preview.draw(data.limbPaths, result, ...session.frameSize);
             if (fresh) feedback.show(choices[limb].parts, observed, result);
@@ -759,6 +770,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       take.save(movement, choices[movement.limb].name, source);
       return true;
     },
+    canReplayArchive() { return !disposed && !document.hidden && !current && !take?.playing; },
     replayTake(target, label, interval) {
       if (prepareReplay(Boolean(target))) take.play(target, label, interval);
     },

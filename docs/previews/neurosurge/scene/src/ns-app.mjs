@@ -8472,6 +8472,7 @@ export function start(params = {}) {
     openMovementForecast,
     hasAvatarRig: () => Boolean(bodyRig),
     takeRecorderInstruction,
+    canReplayArchive: () => Boolean(motionCamera?.canReplayArchive()),
     getLatestTake: () => motionCamera?.latestTake,
     replayTake: (take, label, interval) => { if (gameReady() && shellIsPlaying(shellState)) motionCamera?.replayTake(take, label, interval); },
     replayTakes: steps => { if (gameReady() && shellIsPlaying(shellState)) motionCamera?.replayTakes(steps); }

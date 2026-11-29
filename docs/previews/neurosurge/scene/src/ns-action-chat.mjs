@@ -162,9 +162,10 @@ export function findBodyRecordings(phrase, clips) {
   }));
 }
 
+import {archiveTake, replayRequest} from './joint/movement/bends/recorded-motion.mjs';
 import {isTouchQuestion} from './joint/touch.mjs';
 
-export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume, getBodyMap, hasAvatarRig, getLatestTake, replayTake, replayTakes, runJointGoal, askTouch, openMovementForecast, takeRecorderInstruction = 'Press C to open the recorder.' }) {
+export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume, getBodyMap, hasAvatarRig, getLatestTake, replayTake, replayTakes, canReplayArchive, runJointGoal, askTouch, openMovementForecast, takeRecorderInstruction = 'Press C to open the recorder.' }) {
   const win = dialog.ownerDocument.defaultView;
   const field = dialog.querySelector('input');
   const message = dialog.querySelector('[role=status]');
@@ -188,7 +189,24 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
   let searchVersion = 0;
   const generated = bindWordMotion(dialog.querySelector('[data-word-motion]'), () => dismiss());
 
-  const graspStudy = bindGraspPanel(dialog, () => dismiss());
+  async function playArchive(request, reply) {
+    clearSearch();
+    stopVoice();
+    const version = searchVersion;
+    try {
+      if (canReplayArchive && !canReplayArchive()) throw new Error('Stop the current camera or replay before playing an archive.');
+      const {take, label} = await archiveTake(request);
+      if (!dialog.open || version !== searchVersion) return;
+      if (canReplayArchive && !canReplayArchive()) throw new Error('The recorder is busy. Stop it before playing an archive.');
+      dismiss(() => replayTake(take, label));
+    } catch (error) {
+      if (version !== searchVersion || !dialog.open) return;
+      message.textContent = error.message;
+      if (reply) reply(error.message);
+      else field.focus();
+    }
+  }
+  const graspStudy = bindGraspPanel(dialog, () => dismiss(), playArchive);
   const reachStudy = bindReachStudy(dialog.querySelector('[data-reach-study]'), getLatestTake, () => dismiss(), takeRecorderInstruction);
 
   const gripPanel = dialog.querySelector('[data-grip-preview]');
@@ -317,6 +335,11 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     }
     if (!event.submitter || event.submitter === form.querySelector('button[type=submit]')) {
       const words = field.value;
+      const archive = replayRequest(normalize(words));
+      if (archive) {
+        playArchive(archive);
+        return;
+      }
       if (openMovementForecast && /^forecast (?:movement )?in (?:3d|three dimensions)$/u.test(normalize(words))) {
         dismiss(()=>openMovementForecast(true));
         return;
@@ -336,6 +359,13 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
         else { message.textContent = localGoalHelp; field.focus(); }
         return;
       }
+    }
+    if (event.submitter?.hasAttribute('data-joint-bends') || ['compare joint bends','compare joint angles','show elbow and knee angles'].includes(normalize(field.value))) {
+      clearSearch();
+      stopVoice();
+      form.hidden = true;
+      graspStudy.open('bends');
+      return;
     }
     if (['compare knee movement','compare phone movement','phone and optical motion'].includes(normalize(field.value))) {
       clearSearch();

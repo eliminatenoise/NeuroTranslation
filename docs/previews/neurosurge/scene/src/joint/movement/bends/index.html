@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Elbow and knee replay · NeuroTranslate</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Reading"><a href="simple.html">Simple guide</a><a href="technical.html">Technical guide</a><a href="credits.html">Data and anatomy</a></nav>
+  <header><h1>Elbow and knee replay</h1><p>Choose a movement. See the bend estimated from one camera, then reveal what a separate set of tracking cameras measured.</p></header>
+  <section class="settings" aria-label="Recording and model">
+    <label>Recording<select id="clip"></select></label>
+    <label>Joint<select id="joint"><option>Left elbow</option><option>Right elbow</option><option>Left knee</option><option>Right knee</option></select></label>
+    <label>Movement estimate<select id="method"><option value="compact">Compact model · on this device</option><option value="native">Recurrent model · fitted output</option><option value="updated">Recurrent model · updated weights</option><option value="linear">Linear model</option><option value="projected">Keep the image angle</option><option value="earlier">Match an earlier repetition</option></select></label>
+  </section>
+  <div class="views">
+    <figure><figcaption>Phone landmarks <small id="view-name"></small></figcaption><canvas width="560" height="480" id="phone" aria-label="Detected points in the recorded camera view"></canvas></figure>
+    <figure><figcaption>Later body position <small>Rotatable 3D view</small></figcaption><canvas width="560" height="480" id="body" aria-label="Estimated bend on a reference body, with optional measured overlay"></canvas></figure>
+  </div>
+  <div class="readings"><dl><div><dt>Estimated bend</dt><dd id="angle-out">—</dd></div><div><dt>Measured bend</dt><dd id="measured">Hidden</dd></div><div><dt>Difference</dt><dd id="difference">—</dd></div></dl>
+    <button type="button" id="reveal" disabled>Reveal measurement</button><button type="button" id="export" disabled>Save model input</button></div>
+  <section class="playback" aria-label="Playback and view">
+    <div class="time"><button type="button" id="play" disabled>Play</button><label>Recording time <input id="time" type="range" min="0" max="59" value="0" step="1" disabled></label><output id="time-out">0.00 s</output></div>
+    <div class="appearance"><label>Rotate body <input type="range" id="rotate" min="-180" max="180" value="15" step="1"></label>
+      <label><input type="checkbox" id="bones" checked> Show reference bones</label></div>
+  </section>
+  <p id="support" role="status">Opening the recording…</p>
+  <p class="caption">The phone points show the last image used. The body view shows the later bend in the movement plane recorded by the tracking cameras. Shoulder and hip positions come from that recording. The bone shapes come from an anatomical atlas.</p>
+  <section id="game-play" hidden><h2>Replay on the player and mirror</h2>
+    <div class="settings"><label>Movement source<select id="take-method"><option value="measured">Measured movement</option><option value="compact">Compact model estimate</option><option value="native">Recurrent model · fitted output</option><option value="updated">Recurrent model · updated weights</option></select></label>
+    <label>Move<select id="limbs"><option value="armsAndKnees">All visible elbows and knees</option><option value="bothArms">Both elbows</option><option value="bothKnees">Both knees</option><option value="leftArm">Left elbow</option><option value="rightArm">Right elbow</option><option value="leftLeg">Left knee</option><option value="rightLeg">Right knee</option></select></label>
+    <button type="button" id="avatar">Play on avatar</button></div>
+    <p id="take-status" role="status"></p></section>
+  <footer><a href="simple.html">How to use the replay</a><span>NeuroTranslate 0.1</span></footer>
+</main>
+<script type="module" src="viewer.mjs"></script>
+</body>
+</html>
