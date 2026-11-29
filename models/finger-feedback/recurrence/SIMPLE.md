@@ -22,7 +22,7 @@ With video alone, running the refitted eight-pass method reduced the average ang
 
 ## How the smaller model and a simple guess did
 
-Using camera angles alone, the smaller model missed by 12.53° on average. Predicting that each finger would stay where it was missed by 12.88°. Both were closer to the later hand than the eight-pass model at 13.84° or the five-pass model at 14.64°. The table gives the same two references for every sensor setting. When a signal was unavailable, the simple rule used its average from the training recordings.
+Using camera angles alone, the smaller model missed by 12.53° on average. Predicting that each finger would stay where it was missed by 12.88°. Both were closer to the later hand than the eight-pass model at 13.84° or the five-pass model at 14.64°. The table gives the same two references for every sensor setting. When a signal was unavailable, the simple rule used a typical training value. Each person contributed the middle of their readings, and the rule used the middle of those twelve values.
 
 | Input | Compact angle error | Simple angle error | Compact forearm error | Simple forearm error |
 | --- | ---: | ---: | ---: | ---: |

@@ -18,6 +18,7 @@ export function bindGraspPanel(dialog, close, replay) {
   }
   const studies={
     fingers:{label:'Finger movement',title:'Finger bends and forearm recordings',page:'./fingers/index.html'},
+    partialFingers:{label:'Partly visible hands',title:'Finger forecasts with part of the hand out of view',page:'./fingers/partial.html'},
     grips:{label:'Recorded hand grips',title:'Recorded scalp and muscle signals during three grips',page:'./grips/index.html'},
     grasp:{label:'Grasp forecasts',title:'Recorded grasp signals and forecasts',page:'./grasp/index.html'},
     birdsong:{label:'Birdsong forecasts',title:'Recorded birdsong and forecasts',page:'./birdsong/index.html'},

@@ -4,9 +4,13 @@ The compact model issues 300 ms forecasts from eight 50 ms observations. The cam
 
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Simple guide](PLAYER-GUIDE.md)
 
+## Forecast with a partly visible hand
+
+Press F and enter “compare missing fingers” to open the recording. Press C, choose a hand and enable the finger forecast to try a camera. When only part of the hand is visible, the game holds each available bend. Choose “Try the partial-hand forecast” to compare the trained estimate. The panel shows the time remaining until each forecast is due and the recent error for the selected joint.
+
 ## Hand tracking and forecast sources
 
-Live capture accepts finite hand landmarks inside the image after a unique left or right identification at a score of at least 0.85. Each available segment contributes its supported joint controls. The wrist and palm references must be available for the controls that use them. The virtual hand has 14 directly driven rotations. Forecasting requires all 15 bend measurements, including the numerical thumb-base angle. Live observations are interpolated to eight 50 ms grid times spanning 350 ms. Gaps longer than 150 ms reset the history for that hand. Wrist-guided crops and crops located from recent motion run the hand detector again on the current image. A missing hand clears its forecast history, delayed comparisons and recent errors.
+Live capture accepts finite hand landmarks inside the image after a unique left or right identification at a score of at least 0.85. Each available segment contributes its supported joint controls. The wrist and palm references must be available for the controls that use them. The virtual hand has 14 directly driven rotations. The complete-hand methods use 15 bend measurements, including the numerical thumb-base angle. The partial-hand method uses the available measurements and marks the missing ones. Live observations are interpolated to eight 50 ms grid times spanning 350 ms. Gaps longer than 150 ms reset the history for that hand. Wrist-guided crops and crops located from recent motion run the hand detector again on the current image. A missing hand clears its forecast history, delayed comparisons and recent errors.
 
 Ordinary complete takes retain file version 1. Version 2 records the observed subset of hand controls at each frame. Gaps release the affected controls. The camera recorder stores tracking estimates before optional model output moves the game bodies. Full and Lite run the same code.
 
@@ -58,7 +62,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-recurrence-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/partial-hand-2026-11-29/NeuroSurge-Lite.zip)
 
 ## Input and movement
 

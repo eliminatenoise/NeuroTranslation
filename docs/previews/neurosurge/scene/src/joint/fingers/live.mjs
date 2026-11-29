@@ -1,14 +1,24 @@
 import {cameraRow,forecasts,loadModel,MotionCorrection,predictors} from './model.mjs';
 import {loadBlendSettings,RecentBlend} from './recent-blend.mjs';
 import {handPose,jointNames} from './hand.mjs';
+import {loadPartialModel,partialForecast,validAngles} from './partial-forecast.mjs';
 
-function interpolate(a,b,t){const f=(t-a.t)/(b.t-a.t);return a.q.map((v,i)=>v+f*(b.q[i]-v));}
-function averageError(a,b){return a.slice(0,15).reduce((s,v,i)=>s+Math.abs(v-b[i]),0)/15;}
+function interpolate(a,b,t){
+  if(Math.abs(t-a.t)<.001)return a.q;
+  if(Math.abs(t-b.t)<.001)return b.q;
+  const f=(t-a.t)/(b.t-a.t);
+  return Array.from(a.q,(v,i)=>Number.isFinite(v)&&Number.isFinite(b.q[i])?v+f*(b.q[i]-v):null);
+}
+function jointErrors(prediction,actual){
+  return Array.from({length:15},(_,i)=>Number.isFinite(prediction?.[i])&&Number.isFinite(actual[i])?Math.abs(prediction[i]-actual[i]):null);
+}
+function average(values){const seen=values.filter(Number.isFinite);return seen.length?seen.reduce((a,b)=>a+b,0)/seen.length:null;}
+const sameVisibility=(a,b)=>a&&b&&a.every((v,i)=>Number.isFinite(v)===Number.isFinite(b[i]));
 export class FingerHistory{
-  constructor(model,blendSettings=null){this.model=model;this.correction=new MotionCorrection(model.spec);this.blend=blendSettings?new RecentBlend(blendSettings):null;this.reset();}
+  constructor(model,blendSettings=null,partialModel=null){this.model=model;this.partialModel=partialModel;this.correction=new MotionCorrection(model.spec);this.blend=blendSettings?new RecentBlend(blendSettings):null;this.reset();}
   reset(){this.frames=[];this.pending=[];this.errors=[];this.lastIssue=-Infinity;this.latest=null;this.correction.reset();this.blend?.reset();}
   observe(t,q){
-    if(!Number.isFinite(t)||!cameraRow(q)){this.reset();return null;}
+    if(!Number.isFinite(t)||!validAngles(q)){this.reset();return null;}
     const before=this.frames.at(-1);
     if(before&&(t<=before.t||t-before.t>150))this.reset();
     const prev=this.frames.at(-1);
@@ -17,24 +27,36 @@ export class FingerHistory{
         const p=this.pending.shift();
         if(p.at<prev.t)continue;
         const actual=interpolate(prev,{t,q},p.at);
-        this.correction.learn(p.carry,p.features,actual);
-        if(this.blend)this.blend.observe(p.experts,actual);
-        this.errors.push({model:averageError(p.predicted,actual),hold:averageError(p.carry,actual),
-          blend:p.blended?averageError(p.blended,actual):null});
+        if(p.features&&actual.every(Number.isFinite)){
+          this.correction.learn(p.carry,p.features,actual);
+          if(this.blend)this.blend.observe(p.experts,actual);
+        }
+        const joints={model:jointErrors(p.predicted,actual),hold:jointErrors(p.carry,actual),blend:jointErrors(p.blended,actual)};
+        this.errors.push({model:average(joints.model),hold:average(joints.hold),blend:average(joints.blend),joints,partial:Boolean(p.partial),issueAt:p.at-300});
         if(this.errors.length>20)this.errors.shift();
       }
     }
     this.frames.push({t,q:Array.from(q)});while(this.frames.length>2&&this.frames[1].t<t-430)this.frames.shift();
-    if(t-this.lastIssue<199.5)return this.latest;
-    const frames=[];
+    if(t-this.lastIssue<199.5)return sameVisibility(this.latest?.observed,q)?this.latest:null;
+    const samples=[];
     for(let i=0;i<8;i++){
       const desired=t-(7-i)*50;
       if(this.frames[0].t>desired+.001)return null;
       let j=this.frames.findIndex(r=>r.t>=desired);
       if(j<0)j=this.frames.length-1;
       const v=j===0||Math.abs(this.frames[j].t-desired)<.001?this.frames[j].q:interpolate(this.frames[j-1],this.frames[j],desired);
-      frames.push(cameraRow(v));
+      if(!validAngles(v))return null;
+      samples.push(v);
     }
+    if(samples.some(row=>row.some(v=>v===null))){
+      const hold=Array.from(q);
+      const estimate=this.partialModel?partialForecast(this.partialModel,samples).selected:null;
+      const predicted=estimate?hold.map((v,i)=>v===null?null:estimate[i]):null;
+      this.latest={at:t,partial:true,predicted,hold,observed:hold,method:'partial'};
+      this.pending.push({at:t+300,partial:true,predicted,carry:hold});
+      this.lastIssue=t;return this.latest;
+    }
+    const frames=samples.map(cameraRow);
     const f=forecasts(this.model,frames,'camera'),features=predictors(frames,f.attention);
     const fixed=this.correction.apply(f.carry,features,f.attention[15],false);
     const adaptive=this.correction.apply(f.carry,features,f.attention[15]);
@@ -60,9 +82,14 @@ export function bindFingerFeedback(doc){
   method.add(new Option('Personalized forecast','model'));
   method.add(new Option('Blend using recent errors','blend'));
   method.options[1].disabled=true;
+  const partialLabel=doc.createElement('label'),partialChoice=doc.createElement('select');
+  partialLabel.append('When part of the hand is missing ',partialChoice);
+  partialChoice.add(new Option('Hold the last visible bends','hold'));
+  partialChoice.add(new Option('Try the partial-hand forecast','model'));
+  partialChoice.options[1].disabled=true;
   const status=doc.createElement('output');status.style.cssText='display:block;max-width:29rem;line-height:1.4';
-  controls.append(pick,method,drive.label,status);controls.hidden=true;box.append(legend,toggle.label,controls);
-  let model=null,blendSettings=null,epoch=0,selection=null;
+  controls.append(pick,method,partialLabel,drive.label,status);controls.hidden=true;box.append(legend,toggle.label,controls);
+  let model=null,blendSettings=null,partialModel=null,epoch=0,selection=null;
   const streams=new Map();
   const sides=[['leftHand','Left'],['rightHand','Right']];
   const activeParts=()=>sides.filter(([part])=>selection==='bothHands'||selection===part);
@@ -77,9 +104,11 @@ export function bindFingerFeedback(doc){
     const id=++epoch;controls.hidden=!toggle.input.checked;drive.input.checked=false;reset();
     if(!toggle.input.checked)return;
     try{
-      const [m,weights]=await Promise.all([loadModel(),loadBlendSettings().catch(()=>null)]);
+      const [m,weights,partial]=await Promise.all([loadModel(),loadBlendSettings().catch(()=>null),loadPartialModel().catch(()=>null)]);
       if(id===epoch&&toggle.input.checked){
         model=m;blendSettings=weights;method.options[1].disabled=!weights;
+        partialModel=partial;partialChoice.options[1].disabled=!partial;
+        if(!partial)partialChoice.value='hold';
         if(!weights)method.value='model';
         reset();
       }
@@ -103,28 +132,39 @@ export function bindFingerFeedback(doc){
         streams.delete(part);
         const count=Object.keys(basis??{}).length;
         box.dataset[part]=count?'partial':'missing';
-        lines.push(count ? name+' hand · '+count+' of 14 joint controls tracked. Show all five fingers to forecast.'
+        lines.push(count ? name+' hand · '+count+' of 14 joint controls tracked. Keep your wrist and a finger joint in view to start the forecast.'
                          : name+' hand · bring your wrist and fingers into view.');
         continue;
       }
-      if(!streams.has(part))streams.set(part,new FingerHistory(model,blendSettings));
+      if(!streams.has(part))streams.set(part,new FingerHistory(model,blendSettings,partialModel));
       const history=streams.get(part),sample=history.observe(t,q);
       if(!sample){
         box.dataset[part]='collecting';
-        lines.push(name+' hand · collecting finger positions for the first forecast.');
+        lines.push(name+' hand · '+q.filter(Number.isFinite).length+' of 15 bends visible. Collecting positions for the next forecast.');
         continue;
       }
       ready++;
       const side=name.toLowerCase(),index=Number(pick.value),err=history.errors;
-      const useBlend=method.value==='blend'&&sample.blended;
-      const predicted=useBlend?sample.blended:sample.predicted;
+      const useBlend=!sample.partial&&method.value==='blend'&&sample.blended;
+      const useHold=sample.partial&&(partialChoice.value==='hold'||!sample.predicted);
+      const predicted=useHold?sample.hold:useBlend?sample.blended:sample.predicted;
       const cropped=sources?.[part]==='recentCrop'||sources?.[part]==='wristCrop';
-      box.dataset[part]=cropped?'crop':'full';
-      let text=name+' '+jointNames[index].toLowerCase()+' · '+q[index].toFixed(0)+'° now · '+predicted[index].toFixed(0)+'° forecast';
+      box.dataset[part]=sample.partial?'partial':cropped?'crop':'full';
+      const remaining=Math.max(0,(sample.at+300-t)/1000);
+      let text=name+' '+jointNames[index].toLowerCase()+' · ';
+      if(Number.isFinite(q[index])&&Number.isFinite(predicted[index])){
+        text+=q[index].toFixed(0)+'° now · '+predicted[index].toFixed(0)+'° forecast in '+remaining.toFixed(2)+' s';
+      }else{text+='out of view';}
+      if(sample.partial){
+        const count=q.filter(Number.isFinite).length;
+        text+=count===15?' · all bends visible again after a gap':' · '+count+' of 15 bends visible';
+        text+=' · '+(useHold?'holding the last visible bends':'partial-hand model');
+      }
       if(cropped)text+=' · tracked in a close crop of the camera image';
-      if(err.length){
-        const avg=k=>err.reduce((s,v)=>s+v[k],0)/err.length;
-        text+=' · recent error '+avg(useBlend?'blend':'model').toFixed(1)+'° (hold '+avg('hold').toFixed(1)+'°)';
+      if(err.length&&Number.isFinite(q[index])){
+        const key=useHold?'hold':useBlend?'blend':'model';
+        const matched=err.filter(r=>r.partial===Boolean(sample.partial)&&Number.isFinite(r.joints[key][index])&&Number.isFinite(r.joints.hold[index]));
+        if(matched.length)text+=' · recent error for this joint '+average(matched.map(r=>r.joints[key][index])).toFixed(1)+'° (hold '+average(matched.map(r=>r.joints.hold[index])).toFixed(1)+'°)';
       }
       lines.push(text);
       if(drive.input.checked){

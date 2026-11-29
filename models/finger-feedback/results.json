@@ -9294,5 +9294,18 @@
       "8": 0.6088677560737537,
       "12": 0.6205921914483037
     }
+  },
+  "partial_hand": {
+    "scope": "Fifteen camera bends with explicit missing-joint inputs; 300 ms ahead.",
+    "model": "models/finger-feedback/partial/",
+    "viewer": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/fingers/partial.html",
+    "visible_error_degrees": {
+      "last": 11.378002069863914,
+      "joint_linear": 13.641153321381925,
+      "cross_joint_linear": 13.497412278742956,
+      "masked_attention": 10.710555736043059,
+      "selected": 10.58186098419156
+    },
+    "partial_default": "last"
   }
 }

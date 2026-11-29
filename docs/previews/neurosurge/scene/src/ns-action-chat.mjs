@@ -364,11 +364,13 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
         return;
       }
     }
-    if (event.submitter?.hasAttribute('data-finger-forecasts') || ['show finger forecasts','compare finger motion'].includes(normalize(field.value))) {
+    const fingerCommand=normalize(field.value);
+    const partialFingers=['compare missing fingers','show partial finger forecasts'].includes(fingerCommand);
+    if (partialFingers || event.submitter?.hasAttribute('data-finger-forecasts') || ['show finger forecasts','compare finger motion'].includes(fingerCommand)) {
       clearSearch();
       stopVoice();
       form.hidden = true;
-      graspStudy.open('fingers');
+      graspStudy.open(partialFingers?'partialFingers':'fingers');
       return;
     }
     if (event.submitter?.hasAttribute('data-recorded-grips') || ['show recorded grips','compare grip signals'].includes(normalize(field.value))) {

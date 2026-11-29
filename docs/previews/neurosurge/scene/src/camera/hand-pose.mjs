@@ -1,4 +1,4 @@
-import {fingerBends} from '../joint/fingers/hand.mjs';
+import {visibleFingerBends} from '../joint/fingers/hand.mjs';
 
 const digits = [['index', 5], ['middle', 9], ['ring', 13], ['little', 17]];
 const palmChains = [[0, 1, 2, 3, 4], ...digits.map(([, start]) => [0, start, start + 1, start + 2, start + 3])];
@@ -122,7 +122,7 @@ export function followHands(result, selection, measureFingers = false) {
     Object.assign(pose, joints);
     if (measureFingers) {
       fingerSources[part] = 'fullFrame';
-      const angles = usable.every(Boolean) && fingerBends(points);
+      const angles = visibleFingerBends(points, usable);
       if (angles) fingerAngles[part] = angles;
     }
     paths[part] = visiblePaths(image, usable);

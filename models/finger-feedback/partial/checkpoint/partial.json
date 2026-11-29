@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "horizon_ms": 300,
+  "spacing_ms": 50,
+  "frames": 8,
+  "angles": 15,
+  "loops": 2,
+  "methods": [
+    "last",
+    "joint_linear",
+    "cross_joint_linear",
+    "masked_attention"
+  ],
+  "weights": [
+    0.25,
+    0.0,
+    0.0,
+    0.75
+  ],
+  "finger_model_sha256": "4460d010b10e6a4f7612aecf7cb55182120d96928beb13e2d7689f30655fb09e",
+  "masked_sha256": "124f337188eec793da23ba6010abea2fbbdf3ef9465119d01b7b8ec6ab146fc5",
+  "linear_sha256": "0b8b5c33ea746e024f2a0202347899d6b2a1709201c642461e5ad62efc0c2b69",
+  "trainable_parameters": 42880
+}

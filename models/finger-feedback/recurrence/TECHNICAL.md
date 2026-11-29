@@ -20,7 +20,7 @@ The angle improvement with video or electrodes alone did not extend to the all-s
 
 ## Reference methods and paired uncertainty
 
-The compact attention model and simple rule used the identical 60 forecast times. The simple rule carries forward the latest observation of each available target and uses the fitting-set mean for an unavailable target. On camera input, both references had lower angle error than either full configuration.
+The compact attention model and simple rule used the identical 60 forecast times. The simple rule carries forward the latest observation of each available target and uses the median of the fitting participants’ individual medians for an unavailable target. On camera input, both references had lower angle error than either full configuration.
 
 | Input | Compact angle error | Simple angle error | Compact forearm error | Simple forearm error |
 | --- | ---: | ---: | ---: | ---: |

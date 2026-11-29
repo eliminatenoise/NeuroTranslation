@@ -1,5 +1,7 @@
 # NeuroTranslate 0.1 finger and forearm forecasts
 
+[Forecast when part of the hand is out of view](partial/README.md)
+
 This checkpoint predicts fifteen finger bends and a summary of the forearm electrical signal 300 milliseconds ahead. It takes eight consecutive observations spaced 50 milliseconds apart.
 
 [See the finger recordings](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/fingers/) · [Open the original data](https://doi.org/10.5281/zenodo.19453843)

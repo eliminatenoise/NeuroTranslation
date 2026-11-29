@@ -70,11 +70,13 @@
       "mean_reference_error": {
         "angle": {
           "compact": 12.529026320709121,
-          "last_or_training_mean": 12.879124052259655
+          "last_or_training_mean": 12.879124052259655,
+          "last_or_training_median": 12.879124052259655
         },
         "band": {
           "compact": 0.26241097450256345,
-          "last_or_training_mean": 0.27610766142606735
+          "last_or_training_mean": 0.27610766142606735,
+          "last_or_training_median": 0.27610766142606735
         }
       },
       "eight_minus_five": {
@@ -102,11 +104,13 @@
       "mean_reference_error": {
         "angle": {
           "compact": 21.386062196095782,
-          "last_or_training_mean": 20.523772354125974
+          "last_or_training_mean": 20.523772354125974,
+          "last_or_training_median": 20.523772354125974
         },
         "band": {
           "compact": 0.1809310692052047,
-          "last_or_training_mean": 0.15658518945177397
+          "last_or_training_mean": 0.15658518945177397,
+          "last_or_training_median": 0.15658518945177397
         }
       },
       "eight_minus_five": {
@@ -134,11 +138,13 @@
       "mean_reference_error": {
         "angle": {
           "compact": 12.449058771133423,
-          "last_or_training_mean": 12.879124052259655
+          "last_or_training_mean": 12.879124052259655,
+          "last_or_training_median": 12.879124052259655
         },
         "band": {
           "compact": 0.1729020742078622,
-          "last_or_training_mean": 0.15658518945177397
+          "last_or_training_mean": 0.15658518945177397,
+          "last_or_training_median": 0.15658518945177397
         }
       },
       "eight_minus_five": {
@@ -164,5 +170,8 @@
     }
   },
   "paired_uncertainty": "Percentile interval across all 3,125 resamples of five paired participant means with replacement. Each person has twelve matched histories. The five participants were previously examined.",
-  "reference_rule": "Carry the last observed target forward if that target is an input. Use its fitting-set mean if that target is absent."
+  "reference_rule": "Carry the last observed target forward if it was available. Otherwise use the median of the fitting participants’ individual medians for that target.",
+  "field_aliases": {
+    "last_or_training_mean": "Historical field name for last_or_training_median. Both store the same measured error and used the participant-balanced median."
+  }
 }

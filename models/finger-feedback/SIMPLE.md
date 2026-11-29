@@ -1,5 +1,7 @@
 # Reading a finger forecast
 
+[Forecast when part of the hand is out of view](partial/SIMPLE.md)
+
 Twenty people wore an eight-electrode band on the forearm and moved their fingers freely. The camera tracked one hand per person. The authors’ acquisition software selected the right hand by default. Software used points on the fingers to estimate how far each joint bent. The band recorded electrical signals at eight skin locations. The wrist device also recorded changes in acceleration and rotation.
 
 ## Compare the large model's forecasts
@@ -22,11 +24,11 @@ The gain over the existing personalized forecast averaged 0.097°. To estimate h
 
 Press **C**, choose one or both hands, then select **Start camera**. Your browser asks for permission. If a fingertip slips out of the picture, the other joint controls can keep following your hand. The tracker can inspect a smaller part of the same camera image to find your fingers again. Your view of the game stays in place.
 
-To compare a prediction with your movement, enable **Predict finger bends 0.30 s ahead**. The usual option is **Personalized forecast**. Choose **Blend using recent errors** to try the new model. Enable **Use the forecast on the virtual hand** to see it drive the player and mirror. For its first forecast, the game needs complete hand positions covering at least 0.35 seconds. It uses the positions on either side of each sample time to estimate eight equally spaced positions. A gap longer than 0.15 seconds starts a fresh history. If one hand disappears, tracking and forecasting can continue on the other. When it returns, the game collects fresh readings for that hand.
+To compare a prediction with your movement, enable **Predict finger bends 0.30 s ahead**. The usual option is **Personalized forecast**. Choose **Blend using recent errors** to try the new model. Enable **Use the forecast on the virtual hand** to see it drive the player and mirror. The game needs observations spanning at least 0.35 seconds for its first forecast. Visible joints can continue through a partial view. It uses the positions on either side of each sample time to estimate eight equally spaced positions. A gap longer than 0.15 seconds starts a fresh history. If one hand disappears, tracking and forecasting can continue on the other. When it returns, the game collects fresh readings for that hand.
 
 To try the recorded example, press **F** and type **play left blended finger forecast from recording 19**. This moves a virtual hand using an existing recording. Live tracking starts separately with **Start camera**.
 
-The tracker needs to recognize which hand it sees. It accepts a single identification for that side with a score of at least 0.85 on a scale up to one. One hand has 14 joint controls in the game. The model also follows a fifteenth angle at the base of the thumb. All 15 measurements are needed for a forecast.
+The tracker needs to recognize which hand it sees. It accepts a single identification for that side with a score of at least 0.85 on a scale up to one. One hand has 14 joint controls in the game. The model also follows a fifteenth angle at the base of the thumb. The complete-hand method uses all 15 bends. For a partly visible hand, the panel offers holding or the trained partial-hand model.
 
 **Record take** saves the joint movements the camera tracked, even when you choose to drive the virtual hand with a prediction. A complete take uses the original file format, version 1. A take with only some finger joints in a frame uses version 2. During replay, those gaps leave the missing joints available to the ordinary controls.
 
@@ -82,7 +84,7 @@ Press `F` and choose **Compare finger motion**. The recording can move either vi
 
 ## Fit a model from these recordings
 
-Download and extract the [viewer and model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-recurrence-2026-11-29/NeuroTranslate-Finger-Forecasts.zip)  and the [prepared data](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Data.zip) . Put the data folder beside the folder containing train.py. Open a terminal in the folder containing train.py. Install the required packages with python -m pip install -r requirements.txt.
+Download and extract the [viewer and model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/partial-hand-2026-11-29/NeuroTranslate-Finger-Forecasts.zip)  and the [prepared data](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Data.zip) . Put the data folder beside the folder containing train.py. Open a terminal in the folder containing train.py. Install the required packages with python -m pip install -r requirements.txt.
 
 Run python train.py --data ../NeuroTranslate-Finger-Data --output reproduced-fit --variant recurrent --threads 8. This reads the twelve fitting participants, checks progress on the three development participants and saves the selected weights in a new folder. Then run python forecast.py --fit-dir reproduced-fit for an example and python score.py --data ../NeuroTranslate-Finger-Data --fit-dir reproduced-fit --output refit-scores.json for the five held participants. Running the scoring command without --fit-dir reproduced-fit also compares the published ridge and camera corrections. Replace the data path if you extracted it elsewhere.
 

@@ -10,23 +10,42 @@ function bend(a,b,c){
   const cross=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
   return Math.atan2(Math.hypot(...cross),dot)*180/Math.PI;
 }
+export function visibleFingerBends(points,usable){
+  if(!Array.isArray(points)||points.length!==21||usable?.length!==21||!usable[0])return null;
+  const at=i=>usable[i]&&points[i]&&[points[i].x,points[i].y,points[i].z].every(Number.isFinite)?points[i]:null;
+  const angle=(a,b,c)=>{
+    if(!a||!b||!c)return null;
+    const value=bend(a,b,c);
+    return Number.isFinite(value)?value:null;
+  };
+  const base=[0,1,5,9,13,17];
+  const centre=base.every(i=>at(i))?{}:null;
+  if(centre)for(const k of ['x','y','z'])centre[k]=base.reduce((sum,i)=>sum+points[i][k],0)/base.length;
+  const values=[angle(at(0),at(1),at(2)),angle(at(1),at(2),at(3)),angle(at(2),at(3),at(4))];
+  for(const i of [5,9,13,17])values.push(angle(centre,at(i),at(i+1)),angle(at(i),at(i+1),at(i+2)),angle(at(i+1),at(i+2),at(i+3)));
+  return values.some(Number.isFinite)?values:null;
+}
 export function fingerBends(points){
-  if(!Array.isArray(points)||points.length!==21||points.some(p=>!p||![p.x,p.y,p.z].every(Number.isFinite)))return null;
-  const base=[0,1,5,9,13,17],centre={};
-  for(const k of ['x','y','z'])centre[k]=base.reduce((sum,i)=>sum+points[i][k],0)/base.length;
-  const v=[bend(points[0],points[1],points[2]),bend(points[1],points[2],points[3]),bend(points[2],points[3],points[4])];
-  for(const i of [5,9,13,17])v.push(bend(centre,points[i],points[i+1]),bend(points[i],points[i+1],points[i+2]),bend(points[i+1],points[i+2],points[i+3]));
-  return v.every(Number.isFinite)?v:null;
+  const values=visibleFingerBends(points,Array(21).fill(true));
+  return values?.every(Number.isFinite)?values:null;
 }
 export function handPose(angles,reference,side,observed=null,measured=null){
   const delta=Boolean(observed&&measured);
-  const read=(id,k,lo,hi,base=false)=>clamp(delta?observed[id]+angles[k]-measured[k]:angles[k]-(base?reference[k]:0),lo,hi);
-  const hand={thumb_mcp_flex:read('thumb_mcp_flex',1,-10,55),thumb_ip_flex:read('thumb_ip_flex',2,-20,70)};
-  const joints={r_grasp:0,r_open:0,r_thumb_flex:clamp((.56*hand.thumb_mcp_flex+.9*hand.thumb_ip_flex)/(.56**2+.9**2),-20,90)};
-  for(const [i,f] of digits.entries()){
-    const values=ends.map((e,j)=>{const id=f+'_'+e+'_flex';return hand[id]=read(id,3+3*i+j,j===0?-10:0,[90,105,75][j],j===0);});
-    joints['r_'+f+'_flex']=clamp((values[0]+1.16*values[1]+.95*values[2])/(1+1.16**2+.95**2),-30,90);
+  const hand=delta?{...observed}:{},joints={};
+  function set(id,k,lo,hi,base=false){
+    if(!Number.isFinite(angles[k])||(delta&&(!Number.isFinite(measured[k])||!Number.isFinite(observed[id]))))return;
+    hand[id]=clamp(delta?observed[id]+angles[k]-measured[k]:angles[k]-(base?reference[k]:0),lo,hi);
   }
+  set('thumb_mcp_flex',1,-10,55);set('thumb_ip_flex',2,-20,70);
+  if([hand.thumb_mcp_flex,hand.thumb_ip_flex].every(Number.isFinite))
+    joints.r_thumb_flex=clamp((.56*hand.thumb_mcp_flex+.9*hand.thumb_ip_flex)/(.56**2+.9**2),-20,90);
+  for(const [i,f] of digits.entries()){
+    ends.forEach((e,j)=>set(f+'_'+e+'_flex',3+3*i+j,j===0?-10:0,[90,105,75][j],j===0));
+    const values=ends.map(e=>hand[f+'_'+e+'_flex']);
+    if(values.every(Number.isFinite))
+      joints['r_'+f+'_flex']=clamp((values[0]+1.16*values[1]+.95*values[2])/(1+1.16**2+.95**2),-30,90);
+  }
+  if(Object.keys(hand).length===14)Object.assign(joints,{r_grasp:0,r_open:0});
   return side==='left'?{leftHand:hand}:{joints,rightHand:hand};
 }
 const identity=()=>Float32Array.of(1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1);

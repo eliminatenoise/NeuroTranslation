@@ -115,11 +115,12 @@ export function anatomyView(canvas,view,meta,buffer,poses,locations){
     const centre=view==='head'?[0,1536,80]:[-267,-732,-151];
     gl.uniform3fv(u.centre,centre);
     for(const o of parts){
+      if(state.hiddenSegments?.has(o.segment))continue;
       const i=((code*(meta.steps+1)+step)*hand.length+o.joint)*16;
       const m=view==='head'?fromSource:remap(poses.subarray(i,i+16));
       gl.uniformMatrix4fv(u.bone,false,m);
       const active=view==='hand' && (row.code==='WH'||o.name.includes('thumb')||o.name.includes(row.code==='UG'?'ring finger':'index finger'));
-      gl.uniform3fv(u.colour,view==='head'?[.64,.70,.70]:active?[.95,.74,.44]:[.75,.78,.73]);
+      gl.uniform3fv(u.colour,state.estimatedSegments?.has(o.segment)?[.44,.70,.86]:view==='head'?[.64,.70,.70]:active?[.95,.74,.44]:[.75,.78,.73]);
       gl.bindVertexArray(o.vao);gl.drawElements(gl.TRIANGLES,o.faces*3,gl.UNSIGNED_SHORT,0);
     }
     if(view==='head'){
