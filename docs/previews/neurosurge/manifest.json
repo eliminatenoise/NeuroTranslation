@@ -33,26 +33,26 @@
     },
     {
       "path": "PLAYER-GUIDE-TECHNICAL.html",
-      "bytes": 33944,
-      "sha256": "cba8ef05752dbcb1ff87f8e5a73e932fb4aa48dc0cbc1fa66b9d51624d45dd4e",
+      "bytes": 34974,
+      "sha256": "1200fb3c1473334bfd0582a339fd266acddbde86bb23211e81c1ddfa61fd5214",
       "source": "Spatial motion forecast"
     },
     {
       "path": "PLAYER-GUIDE-TECHNICAL.md",
-      "bytes": 26447,
-      "sha256": "824ccb6a0534660d561394e1ee1a5013fbba7b51ab6e0e962d722405d1f4cd77",
+      "bytes": 27432,
+      "sha256": "8819073780ee9436a5c4a68ae535f6ed63385e5b7be6cbf1d9d87191ee06c955",
       "source": "Spatial motion forecast"
     },
     {
       "path": "PLAYER-GUIDE.html",
-      "bytes": 42520,
-      "sha256": "f2030e19278f6e82a19ed87df66ab56ff7d1c6c34f21a61e876ee12eee95b89d",
+      "bytes": 43629,
+      "sha256": "ad119723c27a23a928d718446373b69aecd1064b593d90e8b46e797ff4570887",
       "source": "Spatial motion forecast"
     },
     {
       "path": "PLAYER-GUIDE.md",
-      "bytes": 33444,
-      "sha256": "95686883509a4f536190014bcc01da7cd65d943fdf0951e4b413a3ea3bc2b611",
+      "bytes": 34508,
+      "sha256": "40c9123118ce830e8263cbedc41ce33da21d83266dd99f0a860efb41c57fbc38",
       "source": "Spatial motion forecast"
     },
     {
@@ -63,8 +63,8 @@
     },
     {
       "path": "START.html",
-      "bytes": 5658,
-      "sha256": "b6b07c880eea88f200b574f1b86ee35dd1e2aa4bfd923fa007141a0dbfba9277",
+      "bytes": 5657,
+      "sha256": "03b3ca492dec224fabd557a312ca22622c23dcc1d7d151866395eb30eed2f80f",
       "source": "Spatial motion forecast"
     },
     {
@@ -135,8 +135,8 @@
     },
     {
       "path": "assets/player-guides/CAMERA-GUIDE.txt",
-      "bytes": 17389,
-      "sha256": "d5a96dd61d4d2f2dcd4493b59fe7d9659c3fcb5752953626b97777a29f3255bb",
+      "bytes": 18453,
+      "sha256": "e93f8aa15562dadf376545022048e0f750324d5337e72cf02c3456dc7db7c270",
       "source": "Shared side-view arm tracking preview"
     },
     {
@@ -147,8 +147,8 @@
     },
     {
       "path": "assets/player-guides/PLAYER-GUIDE.txt",
-      "bytes": 38130,
-      "sha256": "2b9561891fc7148c021d48d36440b7547c8c57ae6934ef535a5da2f6ed5a375b",
+      "bytes": 39194,
+      "sha256": "32c634d8a29195a13f77b3c5985881cdbd1ab602d6b2581fbbb6073e1d053bd4",
       "source": "reviewed Lite archive"
     },
     {
@@ -177,8 +177,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 16043,
-      "sha256": "0ae5c669d9196e7c56451ea741f9a484533046e823ce759255c0833216b08aad",
+      "bytes": 16042,
+      "sha256": "36cda76deba562f51a2c201b141124a91003bf1d359378c0dcd44921753bdd49",
       "source": "Spatial motion forecast"
     },
     {
@@ -225,8 +225,8 @@
     },
     {
       "path": "lite/README.md",
-      "bytes": 7039,
-      "sha256": "5c52b5c1d5768e79114ffde6629a19bb1cc7a03b8452286a6fa3657cccbdf8c2",
+      "bytes": 8103,
+      "sha256": "8961f048f1eccc54ee0d8747eb3c8ab4d2b2502659c4122097134ad75ba45102",
       "source": "Spatial motion forecast"
     },
     {
@@ -291,14 +291,14 @@
     },
     {
       "path": "lite/simple.html",
-      "bytes": 10480,
-      "sha256": "449bb7bcb496a34812ee307b8ed716ad83cde1b7ad46371a61ddedb0ab074a08",
+      "bytes": 11589,
+      "sha256": "56904a3efec63b5cf1c3b6ba3905689d1bc65136f0c880ebe1b3609c95b87aeb",
       "source": "Spatial motion forecast"
     },
     {
       "path": "lite/technical.html",
-      "bytes": 9085,
-      "sha256": "b53c512f5ccbbc8ee58c83a4f91a394ac97b7af77eba53551bffaed948d72301",
+      "bytes": 10115,
+      "sha256": "05a84dc4fe5cb0dfbef1450f9815854347e0b18ac4e18d8341a2836aad166e86",
       "source": "Spatial motion forecast"
     },
     {
@@ -1761,8 +1761,8 @@
     },
     {
       "path": "scene/src/camera.mjs",
-      "bytes": 37914,
-      "sha256": "7094deabb16abef1bb07f8cb20f559b2348bfa33f49a22f4a8895238970f93ad",
+      "bytes": 38973,
+      "sha256": "b8936e22860196dc507e020d4e32da6a74453c102f5bcc10da1817a10f339ba2",
       "source": "Human motion forecast update"
     },
     {
@@ -1796,6 +1796,11 @@
       "source": "Camera wrist recovery update"
     },
     {
+      "path": "scene/src/camera/hand-search.mjs",
+      "bytes": 4673,
+      "sha256": "b3ade562eb597b8448d435c9e01f9e9c0683aba601b9116502e9ccab36c3d6ec"
+    },
+    {
       "path": "scene/src/camera/limb-evidence.mjs",
       "bytes": 3948,
       "sha256": "97323a10e7fbfd71331514d5a7c7e054e9d17882a8de2f52b93a86d61c3e6a07",
@@ -1821,8 +1826,8 @@
     },
     {
       "path": "scene/src/camera/pose-worker.js",
-      "bytes": 9618,
-      "sha256": "02faaa3a140785ee06afb81ad530887d7349adc91f294d2a67ba8508d61d90c9",
+      "bytes": 10081,
+      "sha256": "84b3edb1a91e2a9fcf169fa8faed2e0f74f520d1da1bfac173b048cec9c7f84e",
       "source": "Spatial motion forecast"
     },
     {
@@ -2168,8 +2173,8 @@
     },
     {
       "path": "scene/src/joint/fingers/live.mjs",
-      "sha256": "8a5914f3ab31236fb1409e262b118482069e872f938d3d8b9556e091742a73bf",
-      "bytes": 10658
+      "sha256": "0dc3b1f4b6bbf79f706ebe183c1f2c37105452842bcf8c1912a648211bd08126",
+      "bytes": 10705
     },
     {
       "path": "scene/src/joint/fingers/model.json",
@@ -2436,8 +2441,8 @@
     },
     {
       "path": "scene/src/joint/media.mjs",
-      "bytes": 8635,
-      "sha256": "16399b6c6280728b617843887d6352b7db96be2f2576fad6b67ac8f18a6dce23",
+      "bytes": 8744,
+      "sha256": "6e934ff5e57d906bc2c772f415cc36f75f48a55a4c10490a0f70e7cab58c64a8",
       "source": "Spatial motion forecast"
     },
     {
@@ -3478,8 +3483,8 @@
     },
     {
       "path": "technical.html",
-      "bytes": 13412,
-      "sha256": "f46611c05dd62bd8766c27cd1b42388b89ed71954cfe95997cb147593ff6fd1b",
+      "bytes": 13411,
+      "sha256": "5a037857f42d94ef4e9888e23e23e62b10062aef9c85e129de0a1938c6bfe668",
       "source": "Spatial motion forecast"
     },
     {
@@ -3712,5 +3717,16 @@
       },
       "partial_default": "last"
     }
+  },
+  "optional_hand_search": {
+    "source": "https://facebookresearch.github.io/hot3d/",
+    "release": "hand-search-2026-11-29",
+    "lite_archive": {
+      "file": "NeuroSurge-Lite.zip",
+      "bytes": 37904888,
+      "sha256": "379728c967f5ee0b4b41fb1bcb78fbc4848c4fc53a8849831fa18dc5248460f2",
+      "members": 604
+    },
+    "device_scope": "Experimental option tested on colour and monochrome egocentric recordings. Extra image search starts off."
   }
 }

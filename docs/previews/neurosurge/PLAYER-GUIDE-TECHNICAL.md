@@ -4,6 +4,13 @@ The compact model issues 300 ms forecasts from eight 50 ms observations. The cam
 
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Simple guide](PLAYER-GUIDE.md)
 
+
+## Finding a hand the camera missed
+
+Select a hand in the live camera or recorded-video controls. Enable “Search smaller image regions for missing hands” to run up to two additional detector passes on a frame. The tracker must locate the same wrist in a second frame before adding the estimate. It searches copies of the camera image inside the tracker. Both games keep the player’s chosen view.
+
+In 48 held clips from ten HOT3D participants handling objects, the search retained all 1,791 original estimates. It added 161 hand-frames. Independent optical references placed 152 on the expected side, five on the wrong side and four too close to call. The colour device accounted for all five wrong assignments. Median processing time per clip increased by 45% on the test computer. The optical reference establishes side and position. A reported bend can still be an estimate of a hidden joint. [HOT3D recordings and reference system](https://facebookresearch.github.io/hot3d/)
+
 ## Forecast with a partly visible hand
 
 Press F and enter “compare missing fingers” to open the recording. Press C, choose a hand and enable the finger forecast to try a camera. When only part of the hand is visible, the game holds each available bend. Choose “Try the partial-hand forecast” to compare the trained estimate. The panel shows the time remaining until each forecast is due and the recent error for the selected joint.
@@ -62,7 +69,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/partial-hand-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/hand-search-2026-11-29/NeuroSurge-Lite.zip)
 
 ## Input and movement
 

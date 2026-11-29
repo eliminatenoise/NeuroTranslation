@@ -84,7 +84,7 @@ export function bindFingerFeedback(doc){
   method.options[1].disabled=true;
   const partialLabel=doc.createElement('label'),partialChoice=doc.createElement('select');
   partialLabel.append('When part of the hand is missing ',partialChoice);
-  partialChoice.add(new Option('Hold the last visible bends','hold'));
+  partialChoice.add(new Option('Hold the last estimated bends','hold'));
   partialChoice.add(new Option('Try the partial-hand forecast','model'));
   partialChoice.options[1].disabled=true;
   const status=doc.createElement('output');status.style.cssText='display:block;max-width:29rem;line-height:1.4';
@@ -140,7 +140,7 @@ export function bindFingerFeedback(doc){
       const history=streams.get(part),sample=history.observe(t,q);
       if(!sample){
         box.dataset[part]='collecting';
-        lines.push(name+' hand · '+q.filter(Number.isFinite).length+' of 15 bends visible. Collecting positions for the next forecast.');
+        lines.push(name+' hand · '+q.filter(Number.isFinite).length+' of 15 bend estimates available. Collecting positions for the next forecast.');
         continue;
       }
       ready++;
@@ -148,17 +148,17 @@ export function bindFingerFeedback(doc){
       const useBlend=!sample.partial&&method.value==='blend'&&sample.blended;
       const useHold=sample.partial&&(partialChoice.value==='hold'||!sample.predicted);
       const predicted=useHold?sample.hold:useBlend?sample.blended:sample.predicted;
-      const cropped=sources?.[part]==='recentCrop'||sources?.[part]==='wristCrop';
+      const cropped=['recentCrop','wristCrop','imageSearch'].includes(sources?.[part]);
       box.dataset[part]=sample.partial?'partial':cropped?'crop':'full';
       const remaining=Math.max(0,(sample.at+300-t)/1000);
       let text=name+' '+jointNames[index].toLowerCase()+' · ';
       if(Number.isFinite(q[index])&&Number.isFinite(predicted[index])){
         text+=q[index].toFixed(0)+'° now · '+predicted[index].toFixed(0)+'° forecast in '+remaining.toFixed(2)+' s';
-      }else{text+='out of view';}
+      }else{text+='no bend estimate';}
       if(sample.partial){
         const count=q.filter(Number.isFinite).length;
-        text+=count===15?' · all bends visible again after a gap':' · '+count+' of 15 bends visible';
-        text+=' · '+(useHold?'holding the last visible bends':'partial-hand model');
+        text+=count===15?' · all bend estimates available again after a gap':' · '+count+' of 15 bend estimates available';
+        text+=' · '+(useHold?'holding the last estimated bends':'partial-hand model');
       }
       if(cropped)text+=' · tracked in a close crop of the camera image';
       if(err.length&&Number.isFinite(q[index])){

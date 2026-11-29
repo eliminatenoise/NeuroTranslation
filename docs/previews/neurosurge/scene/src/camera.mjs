@@ -64,7 +64,7 @@ function createTrackingFeedback(document) {
 
 export function createCameraCapture({ onPose, onArmPose, openForecast, returnFocus = () => {}, host = document.body }) {
   let current = null, panel, video, preview, feedback, status, startButton, button, select, disposed = false;
-  let forecastButton;
+  let forecastButton, searchLabel, searchHands;
   let cameraWrap, cameraSelect, cameraListRequest = 0;
   let sourceMode = 'camera', sourceSelect, fileWrap, fileInput, videoSave, videoSaveStatus, videoTake;
   let pictureWrap, pictureFiles, pictureTimes, pictureNames, pictureSave, pictureTake;
@@ -92,6 +92,11 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   }
   const framing = () => choices[limb].frame + (kneeJoints[limb]?.length === 1 &&
     !current?.knees[kneeJoints[limb][0]]?.ready ? ' First show a clear bend.' : '');
+  function updateHandSearch() {
+    if (!searchLabel) return;
+    searchLabel.hidden = sourceMode === 'stills' || !Object.hasOwn(handSelections, limb);
+    if (searchLabel.hidden) searchHands.checked = false;
+  }
   function beforeStart() {
     if (sourceMode === 'stills') return 'Choose two or more pictures and set their times, then select Track pictures.';
     if (sourceMode === 'clip') return 'Choose a video file, then select Play video. The file stays on this device.';
@@ -158,6 +163,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     take?.interrupt('Take cancelled on limb change.');
     if (!current && !fromChooser) return;
     limb = value;
+    updateHandSearch();
     clearVideoTake();
     clearPictureTake();
     selection++;
@@ -325,6 +331,16 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         if (sendFocusBack) returnFocus();
       });
       label.append(select);
+      searchLabel = document.createElement('label');
+      searchLabel.style.cssText = 'margin:4px 0';
+      searchHands = document.createElement('input');
+      searchHands.type = 'checkbox';
+      searchLabel.append(searchHands, ' Search smaller image regions for missing hands (slower)');
+      searchHands.addEventListener('change', () => {
+        selection++;
+        if (current?.kind === 'clip') current.capture?.reset('Hand search changed.');
+        else if (current?.stream) resetTracking(current);
+      });
       const videoTakeControls = document.createElement('div');
       videoSaveStatus = document.createElement('div');
       videoSaveStatus.setAttribute('role', 'status');
@@ -354,7 +370,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         show('Picture take saved. Press F and type “replay my take”.', false);
         returnFocus();
       });
-      panel.append(sourceLabel, label, cameraWrap, fileWrap, pictureWrap, preview.element, status, feedback.element,
+      panel.append(sourceLabel, label, searchLabel, cameraWrap, fileWrap, pictureWrap, preview.element, status, feedback.element,
         startButton, button, videoTakeControls, pictureSave);
       if (forecastButton) panel.append(forecastButton);
       take = createLimbTake({
@@ -367,6 +383,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       panel.append(liveBends.element, fingerFeedback.element);
       host.appendChild(panel);
     }
+    updateHandSearch();
     panel.hidden = false;
     liveBends.source(sourceMode === 'camera');
     fingerFeedback.source(sourceMode, limb);
@@ -484,6 +501,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       const scale = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight));
       // Bind the grab to its consent interval and side before bitmap creation yields.
       const frameTime = performance.now(), frameLimb = limb, frameSelection = selection;
+      const searchThisFrame = searchHands.checked && Object.hasOwn(handSelections, frameLimb);
       const captureWrists = take?.recording && (frameLimb === 'rightArm' || frameLimb === 'leftArm' ||
         frameLimb === 'bothArms' || frameLimb === 'armsAndKnees');
       session.lastFrameAt = frameTime;
@@ -502,6 +520,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         if (liveBends?.wantsPoints()) message.jointPoints = true;
         if (fingerFeedback?.wants()) message.fingerAngles = true;
         if (captureWrists) message.captureWrists = true;
+        if (searchThisFrame) message.searchHands = true;
         session.worker.postMessage(message, [frame]);
         session.workerDeadline = setTimeout(() => failed(session, 'Camera off. The local pose tracker stopped responding.'), FRAME_TIMEOUT_MS);
       } catch (error) {
@@ -660,6 +679,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     video.addEventListener('timeupdate', session.timeupdate);
     session.capture = captureSource({
       kind: 'clip', video, clip: file, getLimb: () => limb, captureWrists: true,
+      getHandSearch: () => searchHands.checked && Object.hasOwn(handSelections, limb),
       onStatus() { if (current === session && !video.paused) show(WAITING_FOR_CLIP_FRAME, true); },
       onReset() {
         if (current !== session) return;

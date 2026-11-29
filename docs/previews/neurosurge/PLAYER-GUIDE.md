@@ -4,6 +4,13 @@ Press F and choose Compare finger motion to replay a recording or its forecast o
 
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Technical guide](PLAYER-GUIDE-TECHNICAL.md)
 
+
+## Finding a hand the camera missed
+
+Press C, choose Live camera or Recorded video, then choose one or both hands. Select Start camera or Play video. If the tracker loses a hand, you can turn on “Search smaller image regions for missing hands” while you play. The game checks smaller areas inside the same picture. It checks the next frame before accepting a new hand estimate. This takes extra time. Your view of the game keeps the framing you chose.
+
+We tested 48 clips of ten people handling objects. Count one hand in one frame as one estimate. The search kept all 1,791 estimates the game already had and added 161. A separate motion-capture system placed 152 of the additions on the expected hand. Five were on the wrong hand, all from the colour camera. Four were too uncertain to classify. On the test computer a typical clip took 45% longer to process, using the median across clips. An object can still hide a finger even when the game shows a bend estimate for it. [HOT3D recordings and reference system](https://facebookresearch.github.io/hot3d/)
+
 ## Forecast with a partly visible hand
 
 Press F and enter “compare missing fingers” to open the recording. Press C, choose a hand and enable the finger forecast to try a camera. When only part of the hand is visible, the game holds each available bend. Choose “Try the partial-hand forecast” to compare the trained estimate. The panel shows the time remaining until each forecast is due and the recent error for the selected joint.
@@ -66,7 +73,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/partial-hand-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/hand-search-2026-11-29/NeuroSurge-Lite.zip)
 
 ## Move a body part from the brain
 

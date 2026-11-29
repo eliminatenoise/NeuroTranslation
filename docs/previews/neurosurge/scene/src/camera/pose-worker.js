@@ -4,6 +4,7 @@ let poseForSelection, observedWrists, observedArmGeometry, observedLimbPaths, li
 let handDetector, loadHandDetector, followHands, handSelections;
 let startingHandDetector, handUnavailable = false;
 let handRecovery, handHistory, loadHandAnchors, startingHandAnchors, handAnchors;
+let handSearch;
 let anchorsUnavailable = false;
 let runningMode = 'VIDEO';
 
@@ -22,6 +23,7 @@ self.onmessage = async ({ data }) => {
       ({ followHands, handSelections } = await import('./hand-pose.mjs'));
       const {createHandRecovery} = await import('./hand-recovery.mjs');
       const {createHandHistory} = await import('./hand-history.mjs');
+      const {createHandSearch} = await import('./hand-search.mjs');
       const {createLimbEvidence} = await import('./limb-evidence.mjs');
       limbVisible = createLimbEvidence();
       const asset = path => new URL(path, self.location.href).href;
@@ -46,6 +48,7 @@ self.onmessage = async ({ data }) => {
       const loadOptionalHandDetector = canvas => loadHand('GPU', canvas);
       handRecovery = createHandRecovery(loadOptionalHandDetector);
       handHistory = createHandHistory(loadOptionalHandDetector);
+      handSearch = createHandSearch();
       const loadPose = (mode, delegate = 'CPU', canvas) => PoseLandmarker.createFromOptions(fileset, {
         baseOptions: { modelAssetPath: asset('vendor/pose_landmarker_lite.task'), delegate }, canvas,
         runningMode: mode, numPoses: 1, outputSegmentationMasks: false,
@@ -70,6 +73,7 @@ self.onmessage = async ({ data }) => {
       try {
         let hands, handStatus, missingHands = false;
         const wantsHands = Object.hasOwn(handSelections, limb);
+      if (!wantsHands || !data.searchHands) handSearch.reset();
         const wait = data.waitForHand === true;
         if (wantsHands) {
           // The optional model must not delay a later arm or leg selection.
@@ -109,6 +113,7 @@ self.onmessage = async ({ data }) => {
             }
             if (hands) {
               hands = handHistory.keep(hands, frame, limb, selection, timestamp, data.fingerAngles === true);
+              if (data.searchHands) hands = handSearch.search(hands,frame,limb,selection,timestamp,handDetector,data.fingerAngles === true);
             }
             self.postMessage({type: 'pose', result: hands?.pose ?? null, selection, timestamp,
               limbPaths: hands?.paths, handStatus, ...(hands?.fingerAngles && {fingerAngles: hands.fingerAngles, fingerSources: hands.fingerSources})});
@@ -135,6 +140,7 @@ self.onmessage = async ({ data }) => {
         }
         if (wantsHands && hands) {
           hands = handHistory.keep(hands, frame, limb, selection, timestamp, data.fingerAngles === true);
+        if (data.searchHands) hands = handSearch.search(hands,frame,limb,selection,timestamp,handDetector,data.fingerAngles === true);
         }
         const result = wantsHands ? hands?.pose ?? null : selectedPose(limb);
         const message = {type: 'pose', result, selection, timestamp};
