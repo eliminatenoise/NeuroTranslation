@@ -4,7 +4,7 @@
 
 ## Replay a hand grip
 
-Press F and enter `replay thumb and ring finger` to move the player and mirror on the recorded clock. Choose **Compare recorded hand grips** to follow the scalp and muscle readings. **Stop grip replay** returns control immediately. [View the three recordings](scene/src/joint/grips/index.html)
+Press F and enter `replay thumb and ring finger with biceps` to move the player and mirror on the recorded clock. Choose **Compare recorded hand grips** to choose the electrode that colours the virtual limb. The biceps electrode covers both heads of the upper-arm muscle. **Stop grip replay** returns control immediately. [View the three recordings](scene/src/joint/grips/index.html)
 
 ## Replay a recorded movement
 
@@ -46,7 +46,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-signals-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-muscle-atlas-2026-11-29/NeuroSurge-Lite.zip)
 
 ## Input and movement
 

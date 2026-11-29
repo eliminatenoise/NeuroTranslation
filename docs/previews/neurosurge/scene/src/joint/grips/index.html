@@ -3,7 +3,7 @@
 <title>Recorded grips · NeuroTranslate</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
 <header><div><p class="project">NeuroTranslate</p><h1>Recorded hand grips</h1>
-<p class="intro">Choose a grip and press Play. Follow one person’s scalp and muscle readings from the go cue to the moment the object reaches the top of the rail.</p></div>
+<p class="intro">Choose a grip and press Play. Follow the scalp electrodes, the hand and a selected muscle from the go cue until the object reaches the top of the rail.</p></div>
 <nav aria-label="Guides"><a href="simple.html">Simple guide</a><a href="technical.html">Technical guide</a></nav></header>
 <fieldset class="controls"><label>Grip recording<select id="trial" data-ready disabled></select></label>
 <label>Illustrated hand<select id="side" data-ready disabled><option value="recorded">As recorded</option><option value="left">Left</option><option value="right">Right</option></select></label>
@@ -12,16 +12,22 @@
   <figure><figcaption><h2>Scalp electrodes</h2><span>Recorded voltage</span></figcaption><canvas id="head" tabindex="0" aria-label="Rotatable reference skull with 62 scalp electrodes"></canvas>
     <p class="key"><i class="minus"></i> Negative <i class="zero"></i> At baseline <i class="plus"></i> Positive</p></figure>
   <figure><figcaption><h2 id="hand-title">Hand illustration</h2><span>Reference anatomy</span></figcaption><canvas id="hand" tabindex="0" aria-label="Rotatable reference finger bones illustrating the selected grip"></canvas>
-    <p class="key">Gold bones participate in the illustrated grip. Drag either view or use its arrow keys to rotate.</p></figure>
+    <p class="key">Gold bones participate in the illustrated grip. Drag a view or use its arrow keys to rotate.</p></figure>
+  <figure><figcaption><h2>Upper-limb muscles</h2><span id="atlas-side"></span></figcaption><canvas id="arm-map" tabindex="0" aria-label="Rotatable arm and hand showing the selected muscle signal"></canvas>
+    <p class="key">A larger signal gives the selected muscle a warmer colour. The surrounding anatomy stays grey.</p></figure>
 </div>
 <p id="graphics" hidden>3D graphics are unavailable in this browser. The recordings, model and timeline are available below.</p>
 <section class="timeline" aria-label="Recording playback"><button id="play" data-ready disabled type="button">Play</button>
 <label class="range">Time after the go cue<input id="time" data-ready disabled type="range" min="0" max="63" value="7" step="1"></label><output id="clock">0.00 s</output>
 <strong id="phase">Go cue</strong></section>
 <div class="marks"><button id="to-cue" data-ready disabled>Go cue</button><button id="to-touch" data-ready disabled>First contact</button><button id="to-top" data-ready disabled>Top of rail</button><span id="record"></span></div>
+<section class="muscle-controls" aria-labelledby="muscle-selection"><h2 id="muscle-selection">Muscle reading</h2>
+<div class="controls"><label>Muscle electrode<select id="muscle" data-ready disabled></select></label>
+<label>Show on the arm<select id="atlas-source" data-ready disabled><option value="now">Recording now</option><option value="forecast">Compact model forecast</option><option value="linear">Muscle-only linear model at 1.20 s</option><option value="carry">Last reading at 1.20 s</option><option value="blend">Last reading + scalp-and-muscle linear model at 1.20 s</option><option value="readout">Research model · output fit at 1.20 s</option><option value="recurrent">Research model · recurrent update at 1.20 s</option><option value="later">Reveal later recording</option></select></label>
+<output id="atlas-value"></output></div><p id="atlas-detail"></p><p id="atlas-clock"></p></section>
 <section id="charts"><h2>Electrical recordings</h2><div class="traces">
 <div><label>Scalp electrode<select id="scalp" data-ready disabled></select></label><output id="scalp-val"></output><canvas id="scalp-trace" aria-label="Scalp voltage over time"></canvas></div>
-<div><label>Muscle electrode<select id="muscle" data-ready disabled></select></label><output id="emg-val"></output><canvas id="emg-trace" aria-label="Muscle activity over time"></canvas></div></div>
+<div><strong id="emg-name">Muscle electrode</strong><output id="emg-val"></output><canvas id="emg-trace" aria-label="Muscle activity over time"></canvas></div></div>
 <p>Each value covers the preceding 50 milliseconds. The scalp reading is signed. The muscle reading measures signal size. Both use the same electrode’s quiet period as a reference.</p></section>
 <section class="model"><h2>Forecast the next 0.2 seconds</h2>
 <div class="controls"><label>Model input<select id="signals" data-ready disabled><option value="muscle">Muscles</option><option value="scalp">Scalp</option><option value="scalp-muscle">Scalp and muscles</option><option value="eyes">Eye electrodes</option></select></label>
@@ -31,6 +37,10 @@
 <h3>Inferred grip</h3><dl class="classes"><div><dt>Thumb and index</dt><dd id="pg">—</dd></div><div><dt>Thumb and ring</dt><dd id="ug">—</dd></div><div><dt>Whole hand</dt><dd id="wh">—</dd></div></dl>
 <h3>Later muscle signal</h3><p>Model <strong id="muscle-pred">—</strong> &nbsp; Recording <strong id="muscle-actual">Hidden</strong> &nbsp; <label><input type="checkbox" id="reveal" data-ready disabled> Reveal measurement</label></p>
 <p>The two numbers use log(1 + RMS relative to baseline). RMS is the average signal size after squaring the samples and taking the square root.</p></div></section>
+<section class="muscle-controls" aria-labelledby="fixed-title"><h2 id="fixed-title">Six forecasts for the same muscle</h2>
+<p>These six values were calculated in advance from observations ending at 1.20 s. They predict the signal at 1.40 s in multiples of the resting signal. The compact model above also runs in your browser when you change its inputs.</p>
+<dl class="classes fixed-models"><div><dt>Muscle-only linear model</dt><dd id="fixed-linear">—</dd></div><div><dt>Last reading</dt><dd id="fixed-carry">—</dd></div><div><dt>Last reading + scalp-and-muscle linear model</dt><dd id="fixed-blend">—</dd></div><div><dt>Compact</dt><dd id="fixed-compact">—</dd></div><div><dt>Research · output fit</dt><dd id="fixed-readout">—</dd></div><div><dt>Research · recurrent update</dt><dd id="fixed-recurrent">—</dd></div></dl>
+<p><button id="fixed-reveal" type="button" data-ready disabled>Show recording at 1.40 s</button> <output id="fixed-actual"></output></p></section>
 <footer><p>Finger angles come from the virtual hand. The experiment measured scalp and muscle signals, object contact and arrival at the top of the rail.</p>
 <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13287487/">Lomele and colleagues</a> · <a href="https://doi.org/10.17605/OSF.IO/RSV4Z">Grasping Box data</a> · <a href="credits.html">Sources and licences</a></p></footer>
 <p id="status" role="status">Opening the recordings…</p></main><script type="module" src="app.mjs"></script></body></html>

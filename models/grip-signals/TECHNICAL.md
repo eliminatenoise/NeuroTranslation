@@ -1,5 +1,19 @@
 # Grip signals and event forecasts
 
+[Seven-person muscle forecast comparison](held-muscle/SIMPLE.md). The fixed checkpoint was evaluated on 1,302 trials, with mean error 0.3288 for the recurrent update, 0.3335 for compact and 0.3096 for the last reading.
+
+
+
+## Read a muscle on the virtual arm
+
+Thirteen Grasping Box surface EMG channels have synchronized 50 ms amplitude measurements. Twelve channel names map to 19 BodyParts3D muscle elements per side. The reference view contains 48 elements in total, including nearby muscles and bones. It reflects the left reference for right-side display. The game colours separately identified left or right meshes using each element’s source name and identifier. Its reflected body uses the same displayed limb.
+
+For each electrode, subtract its pre-cue mean, divide by its pre-cue standard deviation, then take the root mean square (RMS) across the 50 ms bin. The quiet interval extends from 1.50 to 0.75 s before the go cue. The compact model predicts log(1 + relative RMS) at 100 ms issue intervals from 0 to 2.40 s. The arm converts a prediction x to exp(max(0, x)) − 1 and displays it for the 50 ms window ending 200 ms after issue. The recorded future uses the same conversion. Only the interactive compact panel’s Later muscle signal values use the logarithmic scale. The six fixed numerical forecasts and the arm view show multiples of resting RMS.
+
+The colour scale uses log(1 + relative RMS) / log(7), capped at one for display. An electrode supplies one trace even where two or three named anatomical components share it. FDI is the first dorsal interosseous. Its source atlas geometry groups multiple dorsal interossei, so FDI has no individual colour assignment. The recordings provide electrical activity. Force, shortening and pathway direction require additional measurements. The virtual finger angles illustrate the grip category.
+
+The fixed comparison includes the last reading, a muscle-only linear forecast, the released compact model, the five-pass research model with refitted output weights, the step-16 update to the research model and its output, and a blend of the last reading (75%) with a separate linear model fitted to scalp and muscle signals (25%) in these three recordings. The blend weights were selected on 36 trials from three development participants. Both terms are in log(1 + relative RMS) before weighting, and exp(x) − 1 converts the blended result for display. A missing last reading takes the corresponding muscle’s fitting-set mean for the issue time and laboratory. All six forecasts use the same trial and cutoff. The persistence rule uses the last muscle bin. The muscle-only linear model uses eight bins of muscle features. The compact and research models use eight bins of scalp and muscle features. Selecting another input in the compact model panel changes the interactive forecast. The fixed comparison keeps the recorded source file, trial and method-specific inputs fixed.
+
 NeuroTranslate uses eight 50 ms observation bins to issue a forecast every 100 ms, from the go cue to 2.4 s. Event heads estimate first contact and the study's lift event in the next 200 ms, conditional on that event still being ahead. Grasping Box records arrival at maximum travel. WAY records lift-off from support. Each laboratory has its own elapsed-time baseline. [Open the viewer](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grips/)
 
 ## Data and model
@@ -25,3 +39,7 @@ At 1.2 s, balanced Grasping Box category accuracy was 0.5778 for muscle, 0.3354 
 For WAY, the compact model with mechanical history gave 9.79 mm mean wrist displacement-vector error and 0.530 N mean absolute grip-force error. Zero wrist displacement gave 25.29 mm. Repeating the last force gave 0.546 N. With all supported sensors the model gave 12.25 mm and 0.604 N. Each domain summary weights its participants equally.
 
 The original recurrent Research Edition was evaluated singly on 18 trials per final participant at 1.20 s. An output fitted to its frozen five-pass representation gave 0.3754 later-muscle mean absolute error in log-baseline units. The compact model gave 0.3510 on those same 126 trials. One, three, five and seven passes were compared on development. The comparison changes the output fit and retains the original full backbone weights. [Simple guide](SIMPLE.md) · [Sources](NOTICE.md)
+
+## Reproduce the six forecasts
+
+In the extracted NeuroTranslate-Recorded-Grips folder, run `python model/export_grip_history.py www/grips UG thumb-ring.npz`, then `python model/forecast_blend.py thumb-ring.npz`. The first command saves the eight observations for the thumb–ring trial. The second prints the blend, the last-reading forecast and the muscle-only linear forecast for each recorded muscle. Install the Python packages listed in model/requirements.txt first. To reproduce the two full-model forecasts, use the recurrent checkpoint’s run_update.py with the same thumb-ring.npz, the joint checkpoint directory and the original research weights. The checkpoint guide gives the installation steps. [Recurrent checkpoint guide](recurrent-update/README.md)

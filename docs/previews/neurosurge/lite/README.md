@@ -1,6 +1,6 @@
 # NeuroSurge Lite
 
-[Play Lite](../scene/example/preview.html?edition=lite) · [Download the offline preview](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-signals-2026-11-29/NeuroSurge-Lite.zip) · [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Technical guide](technical.html) · [Simple guide](simple.html)
+[Play Lite](../scene/example/preview.html?edition=lite) · [Download the offline preview](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-muscle-atlas-2026-11-29/NeuroSurge-Lite.zip) · [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Technical guide](technical.html) · [Simple guide](simple.html)
 
 Both editions use the same game, 3D shapes and controls. Lite compresses the mesh packs without changing their decoded bytes. The five packs, index and body rig use 4,999,707 bytes in Lite and 5,995,969 bytes in Full. When the browser needs the local 142,385-byte Brotli module, the Lite total for those assets and the module is 5,142,092 bytes.
 
@@ -10,7 +10,7 @@ The mesh records, source hashes, source file lengths, comments, object IDs, posi
 
 ## Replay a hand grip
 
-Press F and enter `replay thumb and ring finger` to move the player and mirror on the recorded clock. Choose **Compare recorded hand grips** to follow the scalp and muscle readings. **Stop grip replay** returns control immediately. [View the three recordings](../scene/src/joint/grips/index.html)
+Press F and enter `replay thumb and ring finger with biceps` to move the player and mirror on the recorded clock. Choose **Compare recorded hand grips** to choose the electrode that colours the virtual limb. The biceps electrode covers both heads of the upper-arm muscle. **Stop grip replay** returns control immediately. [View the three recordings](../scene/src/joint/grips/index.html)
 
 ## Replay a recorded movement
 

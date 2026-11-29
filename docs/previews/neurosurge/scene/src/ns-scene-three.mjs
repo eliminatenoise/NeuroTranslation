@@ -10074,10 +10074,37 @@ export function createScene({
   };
   /** The left game arm's muscle (and its mirror twin) from its last drive and its owning area (else the left forearm
    * area, the palm turn of the Space key). */
+  const recordedElements=new Set();
+  let recordedLevel=0;
+  const recordedAmber=new THREE.Color(0xf68a39);
+  function tintRecorded(mat,id){
+    if(recordedElements.has(id)&&mat?.color)mat.color.lerp(recordedAmber,.16+.76*recordedLevel);
+  }
+  function setRecordedMuscle(elementIds,amplitude){
+    if(!recordedElements.size&&!elementIds?.length)return {own:0,mirror:0};
+    const changed=new Set(recordedElements);
+    recordedElements.clear();
+    if(Array.isArray(elementIds)&&Number.isFinite(amplitude)){
+      for(const id of elementIds){recordedElements.add(id);changed.add(id);}
+      recordedLevel=Math.min(1,Math.log1p(Math.max(0,amplitude))/Math.log(7));
+    }
+    let own=0,mirror=0;
+    const count=r=>{if(recordedElements.has(r.id)){own++;if(r.mirror)mirror++;}};
+    for(const m of muscles)if(changed.has(m.id)){shadeArmMuscle(m);count(m);}
+    for(const id of changed){
+      const b=bodyById.get(id);
+      if(b?.kind==='muscle'){shadeBodyMuscle(b);count(b);}
+    }
+    return {own,mirror};
+  }
   function shadeArmMuscle(m) {
     const t = Number.isFinite(m.lastT) ? m.lastT : baselineDrive, id = m.owner || ARM_FALLBACK_AREA, h = m.ownerHint === true;
     shadeMuscle(m.mat, t, id, h);
     if (m.mirror) shadeMuscle(shadeMatOf(m.mirror), t, id, h);
+    if(recordedElements.has(m.id)){
+      tintRecorded(m.mat,m.id);
+      if(m.mirror)tintRecorded(shadeMatOf(m.mirror),m.id);
+    }
   }
   /** A body muscle (and its mirror and in-place twins) from its last drive and its owning area (else ns-colors
    * bodyPartArea of its part and side). */
@@ -10086,6 +10113,11 @@ export function createScene({
     shadeMuscle(b.material, t, id, h);
     if (b.mirror) shadeMuscle(shadeMatOf(b.mirror), t, id, h);
     if (b.inPlace && b.kind === 'muscle') shadeMuscle(shadeMatOf(b.inPlace), t, id, h);
+    if(recordedElements.has(b.id)){
+      tintRecorded(b.material,b.id);
+      if(b.mirror)tintRecorded(shadeMatOf(b.mirror),b.id);
+      if(b.inPlace)tintRecorded(shadeMatOf(b.inPlace),b.id);
+    }
   }
 
   /** Drive the strip's simulated field from the given action display drives ({ actionId: 0..1 } or a Map). With the
@@ -17011,6 +17043,7 @@ export function createScene({
     appliedHandPose,
     appliedHandRenderState,
     foregroundSurfaceTrace,
+    setRecordedMuscle,
     updateMuscles,
     updateStrip,
     highlightMarker,

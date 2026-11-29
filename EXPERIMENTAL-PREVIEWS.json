@@ -22316,11 +22316,27 @@
   "recorded_hand_grips": {
     "viewer": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grips/",
     "model": "models/grip-signals",
-    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-signals-2026-11-29/NeuroTranslate-Recorded-Grips.zip",
+    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-muscle-atlas-2026-11-29/NeuroTranslate-Recorded-Grips.zip",
     "training": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-signals-2026-11-29/NeuroTranslate-Grip-Training.zip",
     "research": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-signals-2026-11-29/NeuroTranslate-Grip-Research.zip",
     "game_command": "replay thumb and ring finger",
     "held_grasping_box_people": 4,
-    "held_way_people": 3
+    "held_way_people": 3,
+    "muscle_display": {
+      "electrodes": 13,
+      "anatomically_mapped_electrodes": 12,
+      "reference_elements": 48,
+      "named_muscle_elements_per_side": 19,
+      "numeric_only": [
+        "FDI"
+      ],
+      "surface_sha256": "ad14cf953b573b0af01d3d8ef0732ce3d3c049b67756a0cf6fbf5230056d8e69",
+      "source_anatomy": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+      "recordings": "https://doi.org/10.17605/OSF.IO/RSV4Z",
+      "game_command": "replay whole hand with biceps",
+      "matched_forecasts": "muscle-forecasts.json",
+      "forecast_issue_ms": 1200,
+      "forecast_window_end_ms": 1400
+    }
   }
 }

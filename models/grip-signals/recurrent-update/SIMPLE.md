@@ -1,5 +1,8 @@
 # Running the experimental muscle forecast
 
+[Read the subsequent seven-person evaluation](../held-muscle/SIMPLE.md). On 1,302 trials the updated model averaged 0.3288 absolute error and compact averaged 0.3335. The development comparison below covers the earlier selection group.
+
+
 The input is a short recording of someone grasping an object. The output estimates how large each recorded muscle’s electrical signal will be a fifth of a second later. The package lets you run the same example through three versions. [Download the complete package](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-recurrence-pilot-2026-11-29/NeuroTranslate-Grip-Recurrent-Update.zip)
 
 ## Start with the two examples
@@ -15,7 +18,7 @@ The compact model reads scalp and muscle signals. In the WAY example it can also
 
 We used 156 trials from 13 people for training. Three other people supplied 12 trials each to choose the update and another 12 each to compare it. All 156 fitting trials helped set the starting output. At each of the 16 selected training steps, one trial from each laboratory drove the internal weight changes, for 32 trial presentations. The second group of 36 development trials contains different trials from the same three people and can repeat the same actions. This pool had already been used to choose the compact model. The updated model scored 0.2761 average error, the compact model 0.2815 and the larger model with only its output fitted 0.2842. Lower is better. Two people had lower errors with the update than with the compact model. One had a slightly higher error.
 
-These numbers use the logarithm of one plus the size of a muscle signal relative to its quiet level. First we take the average for each measured muscle and each person, then give the two laboratories equal weight. The 1.9% reduction relative to the compact model describes these development trials. Transfer to new people remains an open test. The seven-person grip release reports a different comparison with an earlier version of the full model. [Original grip study](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grips/)
+These numbers use the logarithm of one plus the size of a muscle signal relative to its quiet level. First we take the average for each measured muscle and each person, then give the two laboratories equal weight. The 1.9% reduction relative to the compact model describes these development trials. The later seven-person evaluation directly tested this update. The original grip release compared an earlier version of the large model. [Original grip study](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grips/)
 
 The included operating-system launcher opens the earlier recorded-grip viewer. Its browser predictions use the compact model. Use the Python command above for the updated recurrent weights. [Technical reading](TECHNICAL.md)
 

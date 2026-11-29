@@ -1,5 +1,8 @@
 # Recurrent muscle checkpoint
 
+[Read the subsequent seven-person evaluation](../held-muscle/SIMPLE.md). On 1,302 trials the updated model averaged 0.3288 absolute error and compact averaged 0.3335. The development comparison below covers the earlier selection group.
+
+
 The forecast is issued at 1,200 ms and uses eight historical 50 ms bins. The target is log(1 + RMS relative to pre-cue baseline) over the final 50 ms of a 200 ms horizon. Grasping Box uses scalp and muscle history. WAY adds its earlier mechanical recordings. All compared forecasts have a lower amplitude bound of zero.
 
 The five-pass original Research backbone starts from the published joint movement adaptation. The input projection, physiological observation output, sensor and time projections, query, selected original recurrence and normalization weights total 29,053,440 trainable forward values. A one-eighth residual readout initializes both update arms. Two-source steps use one recording per native forward and matching data for the output-only control. The selected update changed 22,685,879 original native values. Released BF16 forward weights used FP32 master weights and optimizer moments. All 306 selected tensors and both output heads matched the saved step-16 checkpoint upon reproduction.

@@ -55,7 +55,7 @@ export function bindGraspPanel(dialog, close, replay) {
     } else if(samePage(studies.grips.page)){
       if(event.data==='ns-grip-player-ready')send('ns-grip-game');
       if(event.data?.type==='ns-grip-replay' && event.data.kind==='recorded-grip')
-        replay({kind:'recorded-grip',code:event.data.code,side:event.data.side},message=>send({type:'ns-grip-error',message}));
+        replay({kind:'recorded-grip',code:event.data.code,side:event.data.side,channel:event.data.channel},message=>send({type:'ns-grip-error',message}));
     }
   }
   win.addEventListener('message',message);

@@ -1,5 +1,21 @@
 # Reading a hand grip
 
+[Seven-person muscle forecast comparison](held-muscle/SIMPLE.md). The fixed checkpoint was evaluated on 1,302 trials, with mean error 0.3288 for the recurrent update, 0.3335 for compact and 0.3096 for the last reading.
+
+
+
+## Read a muscle on the virtual arm
+
+A sensor on the skin picked up electrical signals from each named muscle. Choose Biceps under Muscle electrode, then press Play. Watch the front of the upper arm and the number beside Muscle reading. Two times the resting signal means that the signal in those 50 milliseconds was twice its usual size before the go light.
+
+Choose Compact model forecast to see its estimate for the next fifth of a second. The line under the number gives the time when the model made the estimate and the time it predicts. Choose Reveal later recording to see what the electrode actually measured for that forecast. The colour reaches its deepest orange at six times the resting signal. The number can go higher.
+
+For one instant you can compare six ways to forecast the same recording. Choose either research model under Show on the arm. The clock moves to 1.20 seconds after the light. All six methods predict the muscle signal at 1.40 seconds. The six numbers in the comparison were calculated in advance. Above them, a separate compact model runs in your browser when you change its inputs. One research version learned how to read the large model’s output. The other also changed weights inside that model. The blend compresses the signal sizes with a logarithm, then combines three parts of the last reading with one part of a linear forecast that uses both scalp and muscle electrodes. It converts the result back to multiples of the resting signal for display. Two further forecasts use the muscles alone. One holds the last reading steady. The other uses a linear model fitted to the recent muscle readings. Use Show recording at 1.40 s to see how close they came.
+
+The same electrode can cover several parts of one muscle. Choosing Biceps colours its two heads together. Choosing First dorsal interosseous gives you a number. The atlas combines this hand muscle with its neighbours, so they stay grey. The shape comes from a separate reference body. The recordings give the size of the electrical signal. They cannot tell us exactly how much force the person applied.
+
+In NeuroSurge, press F and enter “replay whole hand with biceps”. The player and mirror replay the grip and show the current reading on the selected muscle. To choose from all 13 electrodes, enter “show recorded grips”, select a muscle and press Replay on player and mirror. The source hand stays in the caption when you choose a different virtual hand. Use Stop grip replay to take control again.
+
 Choose a grip and press **Play**. A person saw a light, reached for a target and pulled it a short way up a rail. This viewer places the readings from that one action on a common clock. The three examples come from three people whose recordings were kept for testing. [Open the viewer](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grips/)
 
 ## Follow the two switches

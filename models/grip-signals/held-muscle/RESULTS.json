@@ -1,0 +1,896 @@
+{
+  "task": "Forecast the size of a later muscle electrical signal",
+  "issue_ms": 1200,
+  "window_start_ms": 1350,
+  "window_end_ms": 1400,
+  "sources": {
+    "Grasping Box": "https://doi.org/10.17605/OSF.IO/RSV4Z",
+    "WAY": "https://doi.org/10.6084/m9.figshare.988376"
+  },
+  "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/grip-recurrence-pilot-2026-11-29",
+  "model_archive_sha256": "f2437704f4edf020fb10a6b4fa1b330c500f1768ca4982ce93d8c6c7a144ccab",
+  "forecast_packet_sha256": "aa9e4c83e69f6bdc00f800f872d27e476eaeb654bd8ef45d65ee1ead6a08ce7d",
+  "split": "Four Grasping Box people and three WAY people held out of the grip-specific fit. Earlier comparisons used these sources and some of the same trials.",
+  "units": "Absolute error in log(1 + relative RMS). Give equal weight to the two labs, then to each person and measured channel.",
+  "comparison": {
+    "all": {
+      "trials": 1302,
+      "available_outcome_cells": 8400,
+      "persistence_fallback_cells": 0,
+      "balanced_mae": {
+        "compact": 0.333546085633829,
+        "readout": 0.3304681468404387,
+        "recurrent": 0.3287978134535028,
+        "clock": 0.4658832222628647,
+        "persistence_with_clock_fallback": 0.30964343254095694,
+        "linear_muscle_only": 0.2961878474643607,
+        "linear_matched_inputs": 0.3157635943202507
+      },
+      "by_lab": {
+        "0": {
+          "compact": 0.36881700724395167,
+          "readout": 0.37019969680720677,
+          "recurrent": 0.3722681687906002,
+          "clock": 0.5561941364668628,
+          "persistence_with_clock_fallback": 0.3739839171863392,
+          "linear_muscle_only": 0.35174878926899955,
+          "linear_matched_inputs": 0.38683207701000144
+        },
+        "1": {
+          "compact": 0.2982751640237063,
+          "readout": 0.29073659687367065,
+          "recurrent": 0.2853274581164054,
+          "clock": 0.37557230805886666,
+          "persistence_with_clock_fallback": 0.24530294789557464,
+          "linear_muscle_only": 0.2406269056597219,
+          "linear_matched_inputs": 0.24469511163049995
+        }
+      },
+      "people": {
+        "0/6": {
+          "trials": 90,
+          "recorded_channel_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "measured_cells": 1170,
+          "mae": {
+            "compact": 0.3601469154796029,
+            "readout": 0.3605352486555393,
+            "recurrent": 0.3616175369574473,
+            "clock": 0.5581225209256523,
+            "persistence_with_clock_fallback": 0.3836657281869498,
+            "linear_muscle_only": 0.3632239261371458,
+            "linear_matched_inputs": 0.38569801822941524
+          }
+        },
+        "0/12": {
+          "trials": 120,
+          "recorded_channel_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "measured_cells": 1560,
+          "mae": {
+            "compact": 0.3431501816480588,
+            "readout": 0.34837310807063027,
+            "recurrent": 0.35116058200215683,
+            "clock": 0.561695720981329,
+            "persistence_with_clock_fallback": 0.32815231635020325,
+            "linear_muscle_only": 0.3126180237302414,
+            "linear_matched_inputs": 0.3937648266553879
+          }
+        },
+        "0/13": {
+          "trials": 120,
+          "recorded_channel_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "measured_cells": 1560,
+          "mae": {
+            "compact": 0.358791427142345,
+            "readout": 0.35806732928523655,
+            "recurrent": 0.3598601687221955,
+            "clock": 0.5984534210501573,
+            "persistence_with_clock_fallback": 0.4006725301918311,
+            "linear_muscle_only": 0.3778168980700848,
+            "linear_matched_inputs": 0.3870586928457786
+          }
+        },
+        "0/14": {
+          "trials": 90,
+          "recorded_channel_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "measured_cells": 1170,
+          "mae": {
+            "compact": 0.41317950470579995,
+            "readout": 0.41382310121742083,
+            "recurrent": 0.4164343874806012,
+            "clock": 0.5065048829103127,
+            "persistence_with_clock_fallback": 0.3834450940163727,
+            "linear_muscle_only": 0.35333630913852626,
+            "linear_matched_inputs": 0.3808067703094239
+          }
+        },
+        "1/3": {
+          "trials": 294,
+          "recorded_channel_indices": [
+            0,
+            5,
+            10,
+            13
+          ],
+          "measured_cells": 1176,
+          "mae": {
+            "compact": 0.38464501228969117,
+            "readout": 0.3622302645880754,
+            "recurrent": 0.3485972300222536,
+            "clock": 0.3947529966632525,
+            "persistence_with_clock_fallback": 0.29034571311607654,
+            "linear_muscle_only": 0.2692825231371688,
+            "linear_matched_inputs": 0.32158914902786007
+          }
+        },
+        "1/8": {
+          "trials": 294,
+          "recorded_channel_indices": [
+            5,
+            13,
+            14
+          ],
+          "measured_cells": 882,
+          "mae": {
+            "compact": 0.23390536207933818,
+            "readout": 0.23493610793838696,
+            "recurrent": 0.23652475611084986,
+            "clock": 0.3627122204049644,
+            "persistence_with_clock_fallback": 0.2231574925063959,
+            "linear_muscle_only": 0.23017729556952474,
+            "linear_matched_inputs": 0.21470079919040339
+          }
+        },
+        "1/10": {
+          "trials": 294,
+          "recorded_channel_indices": [
+            10,
+            13,
+            14
+          ],
+          "measured_cells": 882,
+          "mae": {
+            "compact": 0.27627511770208946,
+            "readout": 0.2750434180945496,
+            "recurrent": 0.27086038821611275,
+            "clock": 0.369251707108383,
+            "persistence_with_clock_fallback": 0.22240563806425148,
+            "linear_muscle_only": 0.22242089827247216,
+            "linear_matched_inputs": 0.19779538667323637
+          }
+        }
+      },
+      "recurrent_minus_comparator": {
+        "compact": {
+          "mae_difference": -0.004748272180326166,
+          "lower_mae_people": 2,
+          "paired_person_resample_95pct": [
+            -0.016075277698274902,
+            0.002985042801830866
+          ]
+        },
+        "readout": {
+          "mae_difference": -0.0016703333869358822,
+          "lower_mae_people": 2,
+          "paired_person_resample_95pct": [
+            -0.0056934623993327785,
+            0.00172625422465051
+          ]
+        },
+        "clock": {
+          "mae_difference": -0.13708540880936193,
+          "lower_mae_people": 7,
+          "paired_person_resample_95pct": [
+            -0.1672358749049347,
+            -0.10173655609131906
+          ]
+        },
+        "persistence_with_clock_fallback": {
+          "mae_difference": 0.01915438091254588,
+          "lower_mae_people": 2,
+          "paired_person_resample_95pct": [
+            0.0007947237910796243,
+            0.03650690184252961
+          ]
+        },
+        "linear_muscle_only": {
+          "mae_difference": 0.03260996598914207,
+          "lower_mae_people": 2,
+          "paired_person_resample_95pct": [
+            0.0103169073039366,
+            0.054935661634794464
+          ]
+        },
+        "linear_matched_inputs": {
+          "mae_difference": 0.013034219133252131,
+          "lower_mae_people": 3,
+          "paired_person_resample_95pct": [
+            -0.004895182342085339,
+            0.031743131321493395
+          ]
+        }
+      }
+    },
+    "earlier_subset": {
+      "trials": 126,
+      "available_outcome_cells": 1116,
+      "persistence_fallback_cells": 0,
+      "balanced_mae": {
+        "compact": 0.35100992146086973,
+        "readout": 0.3499454375832268,
+        "recurrent": 0.34821837380482457,
+        "clock": 0.46516977133121473,
+        "persistence_with_clock_fallback": 0.3228914803628087,
+        "linear_muscle_only": 0.31364335499151985,
+        "linear_matched_inputs": 0.32444046653545366
+      },
+      "by_lab": {
+        "0": {
+          "compact": 0.3939562159884944,
+          "readout": 0.3976499379540865,
+          "recurrent": 0.3994585331529379,
+          "clock": 0.5618093993801336,
+          "persistence_with_clock_fallback": 0.39028391659132433,
+          "linear_muscle_only": 0.3733872841629717,
+          "linear_matched_inputs": 0.40551648518213856
+        },
+        "1": {
+          "compact": 0.308063626933245,
+          "readout": 0.3022409372123671,
+          "recurrent": 0.29697821445671124,
+          "clock": 0.3685301432822958,
+          "persistence_with_clock_fallback": 0.2554990441342931,
+          "linear_muscle_only": 0.253899425820068,
+          "linear_matched_inputs": 0.24336444788876876
+        }
+      },
+      "people": {
+        "0/6": {
+          "trials": 18,
+          "recorded_channel_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "measured_cells": 234,
+          "mae": {
+            "compact": 0.40089344761819923,
+            "readout": 0.4008998789338984,
+            "recurrent": 0.40086726474965734,
+            "clock": 0.5836826779394068,
+            "persistence_with_clock_fallback": 0.4219256025603694,
+            "linear_muscle_only": 0.4129027658038669,
+            "linear_matched_inputs": 0.424835639122205
+          }
+        },
+        "0/12": {
+          "trials": 18,
+          "recorded_channel_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "measured_cells": 234,
+          "mae": {
+            "compact": 0.3638328275619409,
+            "readout": 0.37466665975049007,
+            "recurrent": 0.3782349745941977,
+            "clock": 0.5702503771863431,
+            "persistence_with_clock_fallback": 0.3614389445537176,
+            "linear_muscle_only": 0.34568619218646973,
+            "linear_matched_inputs": 0.42225868223059887
+          }
+        },
+        "0/13": {
+          "trials": 18,
+          "recorded_channel_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "measured_cells": 234,
+          "mae": {
+            "compact": 0.3346737464014282,
+            "readout": 0.33673954532187206,
+            "recurrent": 0.33884627429338604,
+            "clock": 0.5838807059658898,
+            "persistence_with_clock_fallback": 0.37513152057798493,
+            "linear_muscle_only": 0.3537176594010786,
+            "linear_matched_inputs": 0.35948972098338294
+          }
+        },
+        "0/14": {
+          "trials": 18,
+          "recorded_channel_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "measured_cells": 234,
+          "mae": {
+            "compact": 0.4764248423724093,
+            "readout": 0.4782936678100856,
+            "recurrent": 0.4798856189745105,
+            "clock": 0.5094238364288949,
+            "persistence_with_clock_fallback": 0.40263959867322546,
+            "linear_muscle_only": 0.38124251926047165,
+            "linear_matched_inputs": 0.4154818983923675
+          }
+        },
+        "1/3": {
+          "trials": 18,
+          "recorded_channel_indices": [
+            0,
+            5,
+            10,
+            13
+          ],
+          "measured_cells": 72,
+          "mae": {
+            "compact": 0.415043363140689,
+            "readout": 0.3984125637345844,
+            "recurrent": 0.38230302764309776,
+            "clock": 0.40732526696390575,
+            "persistence_with_clock_fallback": 0.2948421869013045,
+            "linear_muscle_only": 0.27658024761411876,
+            "linear_matched_inputs": 0.3070193413231108
+          }
+        },
+        "1/8": {
+          "trials": 18,
+          "recorded_channel_indices": [
+            5,
+            13,
+            14
+          ],
+          "measured_cells": 54,
+          "mae": {
+            "compact": 0.2067694559141442,
+            "readout": 0.20935512748029494,
+            "recurrent": 0.2123803275602835,
+            "clock": 0.35447010839426957,
+            "persistence_with_clock_fallback": 0.20983140612090076,
+            "linear_muscle_only": 0.22585004402531517,
+            "linear_matched_inputs": 0.19917842055912371
+          }
+        },
+        "1/10": {
+          "trials": 18,
+          "recorded_channel_indices": [
+            10,
+            13,
+            14
+          ],
+          "measured_cells": 54,
+          "mae": {
+            "compact": 0.30237806174490184,
+            "readout": 0.298955120422222,
+            "recurrent": 0.29625128816675256,
+            "clock": 0.34379505448871184,
+            "persistence_with_clock_fallback": 0.261823539380674,
+            "linear_muscle_only": 0.25926798582077026,
+            "linear_matched_inputs": 0.22389558178407176
+          }
+        }
+      },
+      "recurrent_minus_comparator": {
+        "compact": {
+          "mae_difference": -0.0027915476560451333,
+          "lower_mae_people": 3,
+          "paired_person_resample_95pct": [
+            -0.013183139232743502,
+            0.005556594405291389
+          ]
+        },
+        "readout": {
+          "mae_difference": -0.0017270637784022394,
+          "lower_mae_people": 3,
+          "paired_person_resample_95pct": [
+            -0.00696777221229343,
+            0.0022138269708367117
+          ]
+        },
+        "clock": {
+          "mae_difference": -0.1169513975263901,
+          "lower_mae_people": 7,
+          "paired_person_resample_95pct": [
+            -0.16339968122251802,
+            -0.06935311515496266
+          ]
+        },
+        "persistence_with_clock_fallback": {
+          "mae_difference": 0.025326893442015868,
+          "lower_mae_people": 2,
+          "paired_person_resample_95pct": [
+            -0.00243515952190442,
+            0.0558368845436818
+          ]
+        },
+        "linear_muscle_only": {
+          "mae_difference": 0.034575018813304687,
+          "lower_mae_people": 3,
+          "paired_person_resample_95pct": [
+            0.0007277308297250554,
+            0.07100799098055449
+          ]
+        },
+        "linear_matched_inputs": {
+          "mae_difference": 0.02377790726937091,
+          "lower_mae_people": 3,
+          "paired_person_resample_95pct": [
+            -0.00012248447775163943,
+            0.048377847666025264
+          ]
+        }
+      }
+    },
+    "additional_trials": {
+      "trials": 1176,
+      "available_outcome_cells": 7284,
+      "persistence_fallback_cells": 0,
+      "balanced_mae": {
+        "compact": 0.33005292352156346,
+        "readout": 0.3267073664116894,
+        "recurrent": 0.3250748050487099,
+        "clock": 0.46535563716546796,
+        "persistence_with_clock_fallback": 0.3073446425635767,
+        "linear_muscle_only": 0.2931326710485948,
+        "linear_matched_inputs": 0.3134799352771223
+      },
+      "by_lab": {
+        "0": {
+          "compact": 0.3624690610352602,
+          "readout": 0.36342841901527523,
+          "recurrent": 0.3655819839162517,
+          "clock": 0.5546796946562059,
+          "persistence_with_clock_fallback": 0.37005130002975595,
+          "linear_muscle_only": 0.34650403557835985,
+          "linear_matched_inputs": 0.38217797650580565
+        },
+        "1": {
+          "compact": 0.29763678600786675,
+          "readout": 0.2899863138081035,
+          "recurrent": 0.2845676261811681,
+          "clock": 0.37603157967473,
+          "persistence_with_clock_fallback": 0.2446379850973974,
+          "linear_muscle_only": 0.2397613065188298,
+          "linear_matched_inputs": 0.24478189404843895
+        }
+      },
+      "people": {
+        "0/6": {
+          "trials": 72,
+          "recorded_channel_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "measured_cells": 936,
+          "mae": {
+            "compact": 0.349960282444954,
+            "readout": 0.35044409108594954,
+            "recurrent": 0.35180510500939477,
+            "clock": 0.5517324816722137,
+            "persistence_with_clock_fallback": 0.37410075959359484,
+            "linear_muscle_only": 0.35080421622046554,
+            "linear_matched_inputs": 0.3759136130062179
+          }
+        },
+        "0/12": {
+          "trials": 102,
+          "recorded_channel_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "measured_cells": 1326,
+          "mae": {
+            "compact": 0.33950030295737366,
+            "readout": 0.34373306953889027,
+            "recurrent": 0.3463827480153261,
+            "clock": 0.5601860757686794,
+            "persistence_with_clock_fallback": 0.32227820549075964,
+            "linear_muscle_only": 0.3067824645909069,
+            "linear_matched_inputs": 0.38873649920093895
+          }
+        },
+        "0/13": {
+          "trials": 102,
+          "recorded_channel_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "measured_cells": 1326,
+          "mae": {
+            "compact": 0.36304748844956564,
+            "readout": 0.36183105586700665,
+            "recurrent": 0.3635685030331619,
+            "clock": 0.6010250766532633,
+            "persistence_with_clock_fallback": 0.40517976718250986,
+            "linear_muscle_only": 0.38206970489402703,
+            "linear_matched_inputs": 0.3919238055273778
+          }
+        },
+        "0/14": {
+          "trials": 72,
+          "recorded_channel_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "measured_cells": 936,
+          "mae": {
+            "compact": 0.39736817028914767,
+            "readout": 0.39770545956925446,
+            "recurrent": 0.40057157960712403,
+            "clock": 0.5057751445306672,
+            "persistence_with_clock_fallback": 0.3786464678521594,
+            "linear_muscle_only": 0.34635975660803986,
+            "linear_matched_inputs": 0.3721379882886878
+          }
+        },
+        "1/3": {
+          "trials": 276,
+          "recorded_channel_indices": [
+            0,
+            5,
+            10,
+            13
+          ],
+          "measured_cells": 1104,
+          "mae": {
+            "compact": 0.3826625111472347,
+            "readout": 0.3598705494263466,
+            "recurrent": 0.3463990258295899,
+            "clock": 0.39393306599147077,
+            "persistence_with_clock_fallback": 0.2900524648257356,
+            "linear_muscle_only": 0.26880658458432427,
+            "linear_matched_inputs": 0.3225393538781698
+          }
+        },
+        "1/8": {
+          "trials": 276,
+          "recorded_channel_indices": [
+            5,
+            13,
+            14
+          ],
+          "measured_cells": 828,
+          "mae": {
+            "compact": 0.23567509509011167,
+            "readout": 0.23660443275087126,
+            "recurrent": 0.238099392755452,
+            "clock": 0.36324974944914024,
+            "persistence_with_clock_fallback": 0.22402658509675435,
+            "linear_muscle_only": 0.2304595076267558,
+            "linear_matched_inputs": 0.21571312823157382
+          }
+        },
+        "1/10": {
+          "trials": 276,
+          "recorded_channel_indices": [
+            10,
+            13,
+            14
+          ],
+          "measured_cells": 828,
+          "mae": {
+            "compact": 0.2745727517862539,
+            "readout": 0.27348395924709273,
+            "recurrent": 0.26920445995846237,
+            "clock": 0.37091192358357894,
+            "persistence_with_clock_fallback": 0.21983490536970218,
+            "linear_muscle_only": 0.22001782734540928,
+            "linear_matched_inputs": 0.1960932000355732
+          }
+        }
+      },
+      "recurrent_minus_comparator": {
+        "compact": {
+          "mae_difference": -0.0049781184728535975,
+          "lower_mae_people": 2,
+          "paired_person_resample_95pct": [
+            -0.016405457874134714,
+            0.0026031342755603315
+          ]
+        },
+        "readout": {
+          "mae_difference": -0.0016325613629794822,
+          "lower_mae_people": 2,
+          "paired_person_resample_95pct": [
+            -0.0055848699973721355,
+            0.0017501531022606348
+          ]
+        },
+        "clock": {
+          "mae_difference": -0.14028083211675804,
+          "lower_mae_people": 7,
+          "paired_person_resample_95pct": [
+            -0.16852634911210235,
+            -0.10800158071751684
+          ]
+        },
+        "persistence_with_clock_fallback": {
+          "mae_difference": 0.017730162485133243,
+          "lower_mae_people": 2,
+          "paired_person_resample_95pct": [
+            0.00032803874392456876,
+            0.03317992620668428
+          ]
+        },
+        "linear_muscle_only": {
+          "mae_difference": 0.031942134000115086,
+          "lower_mae_people": 1,
+          "paired_person_resample_95pct": [
+            0.01092115540206974,
+            0.05278064435110448
+          ]
+        },
+        "linear_matched_inputs": {
+          "mae_difference": 0.011594869771587617,
+          "lower_mae_people": 3,
+          "paired_person_resample_95pct": [
+            -0.005462146036663352,
+            0.030538289065266337
+          ]
+        }
+      }
+    }
+  },
+  "blend": {
+    "weights": {
+      "persistence_with_clock_fallback": 0.75,
+      "linear_matched_inputs": 0.25,
+      "compact": 0.0,
+      "recurrent": 0.0
+    },
+    "trials": 1302,
+    "score": {
+      "compact": 0.333546085633829,
+      "readout": 0.3304681468404387,
+      "recurrent": 0.3287978134535028,
+      "clock": 0.4658832222628647,
+      "persistence_with_clock_fallback": 0.30964343254095694,
+      "linear_muscle_only": 0.2961878474643607,
+      "linear_matched_inputs": 0.3157635943202507,
+      "development_blend": 0.2982614463286826
+    },
+    "by_lab": {
+      "0": {
+        "compact": 0.36881700724395167,
+        "readout": 0.37019969680720677,
+        "recurrent": 0.3722681687906002,
+        "clock": 0.5561941364668628,
+        "persistence_with_clock_fallback": 0.3739839171863392,
+        "linear_muscle_only": 0.35174878926899955,
+        "linear_matched_inputs": 0.38683207701000144,
+        "development_blend": 0.3590408115448733
+      },
+      "1": {
+        "compact": 0.2982751640237063,
+        "readout": 0.29073659687367065,
+        "recurrent": 0.2853274581164054,
+        "clock": 0.37557230805886666,
+        "persistence_with_clock_fallback": 0.24530294789557464,
+        "linear_muscle_only": 0.2406269056597219,
+        "linear_matched_inputs": 0.24469511163049995,
+        "development_blend": 0.23748208111249194
+      }
+    },
+    "comparisons": {
+      "persistence_with_clock_fallback": {
+        "mae_difference": -0.011381986212274302,
+        "lower_mae_people": 7,
+        "paired_person_resample_95pct": [
+          -0.017478478581385928,
+          -0.005285493843162674
+        ]
+      },
+      "linear_matched_inputs": {
+        "mae_difference": -0.017502147991568053,
+        "lower_mae_people": 5,
+        "paired_person_resample_95pct": [
+          -0.03230267846900536,
+          -0.004050243246307933
+        ]
+      },
+      "compact": {
+        "mae_difference": -0.035284639305146345,
+        "lower_mae_people": 5,
+        "paired_person_resample_95pct": [
+          -0.05482435364591215,
+          -0.014384901327351193
+        ]
+      },
+      "recurrent": {
+        "mae_difference": -0.030536367124820184,
+        "lower_mae_people": 5,
+        "paired_person_resample_95pct": [
+          -0.04569752018407475,
+          -0.014571876106858492
+        ]
+      }
+    }
+  },
+  "blend_selection": {
+    "development_trials": 36,
+    "people": 3,
+    "leave_one_person_out": [
+      {
+        "held": [
+          0,
+          2
+        ],
+        "weights": [
+          0.75,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "mae": 0.3794041545345233
+      },
+      {
+        "held": [
+          0,
+          9
+        ],
+        "weights": [
+          0.5,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "mae": 0.25941199462154896
+      },
+      {
+        "held": [
+          1,
+          12
+        ],
+        "weights": [
+          0.0,
+          0.25,
+          0.0,
+          0.75
+        ],
+        "mae": 0.2547739959569042
+      }
+    ]
+  }
+}

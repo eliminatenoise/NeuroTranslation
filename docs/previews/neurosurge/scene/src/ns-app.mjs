@@ -8382,7 +8382,11 @@ export function start(params = {}) {
   let recordedGripReadings = null;
   function applyTrackedPose(pose) {
     if (pose?.gripReading) recordedGripReadings ??= attachReadings(doc, () => motionCamera?.stopArchive());
-    recordedGripReadings?.show(pose?.gripReading);
+    if(recordedGripReadings){
+      const reading=pose?.gripReading;
+      const painted=callScene('setRecordedMuscle',reading?.elementIds,reading?.amplitude);
+      recordedGripReadings.show(reading,painted);
+    }
 
     // Replace a stale sample, including on tracking loss. Keep the last
     // visible pose until another camera sample or game movement changes it.
@@ -15006,6 +15010,10 @@ export function start(params = {}) {
       const info = objects.renderer && objects.renderer.info ? objects.renderer.info : null;
       sceneInfo = {
         contextLost: scene.contextLost === true,
+        ...(Array.isArray(options.gripMuscleIds)?{gripMuscleColours:
+          [...(objects.muscles??[]),...(objects.body??[])].filter(r=>options.gripMuscleIds.includes(r.id)&&(r.mat||r.kind==='muscle'))
+            .map(r=>({id:r.id,own:(r.mat??r.material).color.toArray(),
+              mirror:(r.mirror?.userData?.nsShade??r.mirror?.material)?.color?.toArray()??null}))}:{}),
         // R558: inspect({ mirrorCheck: true }) adds the mirror body's vertex-level check (a few tens of ms; QA only).
         mirror: (() => { try { return mirrorWired && sceneFn('mirrorState') ? callScene('mirrorState', { check: Boolean(options && options.mirrorCheck === true) }) : null; } catch (err) { return { error: errorText(err) }; } })(),
         // R558 (performance): the last drawn frame's glow state; the audit of the muscles that share a material is
