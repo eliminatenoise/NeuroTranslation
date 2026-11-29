@@ -16,7 +16,7 @@ export function readKeyframes(files, times, {minimum=1} = {}) {
   return rows;
 }
 export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,jointPoints=!getLimb,captureWrists=false,
-  waitForFinalFrame=false,getHandSearch,getSpatialPoints,getBodyRevision,getForecastRevision,onFrame,onReset,onStatus,onError,onEnd}) {
+  waitForFinalFrame=false,getHandSearch,getFingerAngles,getSpatialPoints,getBodyRevision,getForecastRevision,onFrame,onReset,onStatus,onError,onEnd}) {
   const limbPaths = Boolean(getLimb) && !jointPoints;
   let closed=false, epoch=0, id=0, busy=false, callback, stream, objectURL, worker, timer, silence, finish;
   let endPending=false;
@@ -70,6 +70,7 @@ export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,
     const gen=epoch, grabbed=performance.now(), scale=Math.min(1,640/Math.max(w,h));
     const limb = getLimb ? getLimb() : followKnees ? 'armsAndKnees' : 'bothArms';
     const searchHands = getHandSearch?.() === true;
+    const fingerAngles = getFingerAngles?.() === true;
     const bodyRevision = getBodyRevision?.();
     const forecastRevision = getForecastRevision?.();
     busy=true;
@@ -80,7 +81,7 @@ export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,
       if(closed || gen!==epoch) {frame.close();return;}
       // Hand recovery expires on elapsed media time even when the browser skips frames.
       const result=await callWorker({type:'frame',frame,timestamp,limb,selection:gen,
-        jointPoints,limbPaths,...(searchHands ? {searchHands:true} : {}),spatialPoints:getSpatialPoints?.() === true,independent:true,waitForHand:kind==='stills',...(captureWrists ? {captureWrists:true} : {})},[frame]);
+        jointPoints,limbPaths,...(searchHands ? {searchHands:true} : {}),...(fingerAngles ? {fingerAngles:true} : {}),spatialPoints:getSpatialPoints?.() === true,independent:true,waitForHand:kind==='stills',...(captureWrists ? {captureWrists:true} : {})},[frame]);
       if (closed || gen!==epoch) return;
       if (kind==='camera' && performance.now()-grabbed>350) {
         reset('Camera processing lag. Waiting for a current frame.');return;
@@ -91,6 +92,7 @@ export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,
       }
       onFrame({id:sequence,t,xy:result.xy,...(result.xyz ? {xyz:result.xyz} : {}),pose:result.result,w:buffer.width,h:buffer.height,bitmap:buffer,
         ...(result.handStatus ? {handStatus:result.handStatus} : {}),
+        ...(fingerAngles ? {fingerAngles:result.fingerAngles,fingerSources:result.fingerSources} : {}),
         ...(getBodyRevision ? {bodyRevision} : {}),
         ...(getForecastRevision ? {forecastRevision} : {}),
         ...(limbPaths ? {limbPaths:result.limbPaths} : {}),

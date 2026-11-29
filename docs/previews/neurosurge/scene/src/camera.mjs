@@ -680,6 +680,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     session.capture = captureSource({
       kind: 'clip', video, clip: file, getLimb: () => limb, captureWrists: true,
       getHandSearch: () => searchHands.checked && Object.hasOwn(handSelections, limb),
+      getFingerAngles: () => Boolean(fingerFeedback?.wants()),
       onStatus() { if (current === session && !video.paused) show(WAITING_FOR_CLIP_FRAME, true); },
       onReset() {
         if (current !== session) return;
@@ -694,12 +695,13 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
           show(WAITING_FOR_CLIP_FRAME, true);
           return;
         }
-        const result = calibratedPose(session.knees, limb, frame.pose, frame.t * 1000);
+        const tracked = calibratedPose(session.knees, limb, frame.pose, frame.t * 1000);
         videoTake ??= createVideoTakeWindow(limb, MAX_FRAME_AGE_MS);
-        videoTake.observe(result, frame.t * 1000, frame.wrists, frame.armGeometry);
+        videoTake.observe(tracked, frame.t * 1000, frame.wrists, frame.armGeometry);
+        const result = fingerFeedback?.wants() ? fingerFeedback.observe(frame.t*1000,frame.fingerAngles,tracked,frame.fingerSources) : tracked;
         emit(result, limb);
         preview.draw(frame.limbPaths, result, frame.w, frame.h);
-        feedback.show(choices[limb].parts, frame.pose, result, true);
+        feedback.show(choices[limb].parts, frame.pose, tracked, true);
         show(handTrackingMessages[frame.handStatus] ??
           (result ? 'Following the selected limb in the video.' : 'No usable pose in this frame.'), true);
         session.lastFrameAt = performance.now();

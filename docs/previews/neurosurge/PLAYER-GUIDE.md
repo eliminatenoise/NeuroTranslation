@@ -5,6 +5,23 @@ Press F and choose Compare finger motion to replay a recording or its forecast o
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Technical guide](PLAYER-GUIDE-TECHNICAL.md)
 
 
+
+## Finger forecast ranges
+
+Press F and choose Compare hand ranges to try a recording. Choose a finger joint, reveal the later angle, then advance one forecast. The five excerpts open directly in the game.
+
+For your own movement, press C, choose a hand or both hands, and start the camera or play a local video. Turn on “Predict finger bends 0.30 s ahead” and “Show the range for a camera estimate”. Choose a middle joint, a fingertip or the thumb knuckle. Hold the whole hand in view. The range has its own forecast once a second. The optional virtual-hand control follows the method selected above it.
+
+The model uses eight earlier camera readings to predict a bend three tenths of a second ahead. After four checked predictions for that joint, the range can use the hand’s recent errors. Losing the whole hand clears those checks. A pause or seek in a video starts a fresh history. Saved takes contain the tracked movement.
+
+The range aims to contain eight of ten later camera estimates. In a test of people handling objects, 58 of 480 scheduled hand forecasts had enough camera history. Eight of the ten people contributed a forecast. A separate optical system could check all 58. The game camera could also check 44 of them.
+
+On the same 44 forecasts, the range contained the later camera estimate about 78 times in 100 and the independent optical estimate about 60 times in 100. The predicted angle missed by about 10° against the game camera and 23° against the optical system. Across all 58 forecasts the optical estimate fell inside about 58 times in 100. Only one forecast came after four earlier checks, too few to tell how reliably the range adapts in these short clips.
+
+The average coverage difference across the eight people was about 18 percentage points. Repeatedly sampling those people gave a 95% interval from 7 to 28 points lower against the optical tracker. The figures describe this group of recordings. The on-screen range estimates what the camera will report for one bend.
+
+[HOT3D recordings and optical tracking](https://facebookresearch.github.io/hot3d/) · [EMG-Finger-Kinematics recordings](https://doi.org/10.5281/zenodo.19453843)
+
 ## Finding a hand the camera missed
 
 Press C, choose Live camera or Recorded video, then choose one or both hands. Select Start camera or Play video. If the tracker loses a hand, you can turn on “Search smaller image regions for missing hands” while you play. The game checks smaller areas inside the same picture. It checks the next frame before accepting a new hand estimate. This takes extra time. Your view of the game keeps the framing you chose.
@@ -73,7 +90,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/hand-search-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-range-2026-11-29/NeuroSurge-Lite.zip)
 
 ## Move a body part from the brain
 

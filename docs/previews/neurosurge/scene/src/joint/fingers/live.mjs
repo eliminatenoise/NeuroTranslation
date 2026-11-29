@@ -2,6 +2,7 @@ import {cameraRow,forecasts,loadModel,MotionCorrection,predictors} from './model
 import {loadBlendSettings,RecentBlend} from './recent-blend.mjs';
 import {handPose,jointNames} from './hand.mjs';
 import {loadPartialModel,partialForecast,validAngles} from './partial-forecast.mjs';
+import {CameraRange,loadRangeCalibration} from './range.mjs';
 
 function interpolate(a,b,t){
   if(Math.abs(t-a.t)<.001)return a.q;
@@ -88,26 +89,35 @@ export function bindFingerFeedback(doc){
   partialChoice.add(new Option('Try the partial-hand forecast','model'));
   partialChoice.options[1].disabled=true;
   const status=doc.createElement('output');status.style.cssText='display:block;max-width:29rem;line-height:1.4';
-  controls.append(pick,method,partialLabel,drive.label,status);controls.hidden=true;box.append(legend,toggle.label,controls);
+  const rangeChoice=choice('Show the range for a camera estimate');
+  rangeChoice.input.disabled=true;
+  const rangeStatus=doc.createElement('output');
+  rangeStatus.className='ns-camera-range';rangeStatus.hidden=true;
+  controls.append(pick,method,partialLabel,drive.label,status,rangeChoice.label,rangeStatus);controls.hidden=true;box.append(legend,toggle.label,controls);
   let model=null,blendSettings=null,partialModel=null,epoch=0,selection=null;
-  const streams=new Map();
+  let rangeSettings=null,inputSource=null;
+  const streams=new Map(),ranges=new Map();
   const sides=[['leftHand','Left'],['rightHand','Right']];
   const activeParts=()=>sides.filter(([part])=>selection==='bothHands'||selection===part);
   function reset(){
     streams.clear();
+    ranges.clear();
+    rangeStatus.textContent='';delete rangeStatus.dataset.issued;
     box.dataset.forecastHands='0';
     box.dataset.matured='0';
     for(const [part] of sides) delete box.dataset[part];
     if(toggle.input.checked)status.textContent='Show your hand for a moment to start the forecast.';
   }
   toggle.input.onchange=async()=>{
-    const id=++epoch;controls.hidden=!toggle.input.checked;drive.input.checked=false;reset();
+    const id=++epoch;controls.hidden=!toggle.input.checked;drive.input.checked=false;
+    rangeChoice.input.checked=false;rangeStatus.hidden=true;reset();
     if(!toggle.input.checked)return;
     try{
-      const [m,weights,partial]=await Promise.all([loadModel(),loadBlendSettings().catch(()=>null),loadPartialModel().catch(()=>null)]);
+      const [m,weights,partial,settings]=await Promise.all([loadModel(),loadBlendSettings().catch(()=>null),loadPartialModel().catch(()=>null),loadRangeCalibration().catch(()=>null)]);
       if(id===epoch&&toggle.input.checked){
         model=m;blendSettings=weights;method.options[1].disabled=!weights;
         partialModel=partial;partialChoice.options[1].disabled=!partial;
+        rangeSettings=settings;rangeChoice.input.disabled=!settings;
         if(!partial)partialChoice.value='hold';
         if(!weights)method.value='model';
         reset();
@@ -115,15 +125,44 @@ export function bindFingerFeedback(doc){
     }
     catch(e){if(id===epoch)status.textContent='The finger model could not open. Turn the forecast off and on to retry.';}
   };
+  rangeChoice.input.onchange=()=>{
+    ranges.clear();delete rangeStatus.dataset.issued;
+    rangeStatus.hidden=!rangeChoice.input.checked;
+    rangeStatus.textContent=rangeChoice.input.checked?'Waiting for a complete hand.':'';
+  };
   const wants=()=>!box.hidden&&toggle.input.checked;
   function source(source,chosen){
-    if(chosen!==selection){selection=chosen;reset();}
-    const visible=source==='camera'&&['leftHand','rightHand','bothHands'].includes(selection);
-    if(!visible){toggle.input.checked=false;drive.input.checked=false;controls.hidden=true;epoch++;reset();}
+    if(chosen!==selection || source!==inputSource){selection=chosen;inputSource=source;reset();}
+    const visible=(source==='camera'||source==='clip')&&['leftHand','rightHand','bothHands'].includes(selection);
+    if(!visible){toggle.input.checked=false;drive.input.checked=false;rangeChoice.input.checked=false;rangeStatus.hidden=true;controls.hidden=true;epoch++;reset();}
     box.hidden=!visible;
+  }
+  function showRanges(t,measurements,pose){
+    if(!rangeChoice.input.checked || !rangeSettings)return;
+    const index=Number(pick.value),j=rangeSettings.joints.indexOf(index),lines=[];
+    let issued=0;
+    for(const [part,name] of activeParts()){
+      if(!ranges.has(part))ranges.set(part,new CameraRange(model,rangeSettings));
+      const range=ranges.get(part),q=pose?.[part]?measurements?.[part]:null;
+      range.observe(t,q);
+      const forecast=range.latest;
+      if(j<0)continue;
+      if(!forecast || !Number.isFinite(q?.[index]) || t-forecast.issue>range.period+1){
+        lines.push(name+' hand · waiting for a complete tracking history.');
+        continue;
+      }
+      issued++;
+      const [lo,hi]=forecast.adaptive[j],ago=(t-forecast.issue)/1000;
+      lines.push(name+' '+jointNames[index].toLowerCase()+' · camera-range forecast '+forecast.point[j].toFixed(1)+'°'+
+        ' · range '+lo.toFixed(1)+'° to '+hi.toFixed(1)+'° · '+forecast.counts[j]+' earlier checks'+
+        ' · issued '+ago.toFixed(2)+' s ago for a bend 0.30 s later.');
+    }
+    rangeStatus.dataset.issued=String(issued);
+    rangeStatus.textContent=j<0?'Choose a middle joint, fingertip or thumb knuckle to see its range.':lines.join(' / ');
   }
   function observe(t,measurements,pose,sources={}){
     if(!wants()||!model)return pose;
+    showRanges(t,measurements,pose);
     let updated=pose, ready=0;
     const lines=[];
     for(const [part,name] of activeParts()){

@@ -5,6 +5,19 @@ The compact model issues 300 ms forecasts from eight 50 ms observations. The cam
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Simple guide](PLAYER-GUIDE.md)
 
 
+
+## Finger forecast ranges
+
+Press F and enter “compare hand ranges” for the recorded example. Press C for a live camera or local video, select a hand, enable the finger forecast and then “Show the range for a camera estimate”. The compact model uses eight 50 ms samples. The centre is the current angle plus 25% of its predicted change at 300 ms. The separate virtual-hand drive uses its selected forecast method.
+
+The range is issued once per second for ten middle or distal joints, including the thumb knuckle. Its initial joint-specific radius uses errors from three EMG-FK development participants. From the fourth returned angle onwards, the empirical 80th percentile uses eight development quantiles and up to 24 recent absolute camera errors. Outcomes enter only after their timestamp. A tracking gap above 150 ms, complete hand loss, source change or video seek clears the history. Video uses its media clock. Takes use the tracked observations.
+
+On the previously held HOT3D head-mounted object-handling clips, the complete-hand history admitted 58 of 480 scheduled issues across eight of ten people. All 58 had an independent optical target. On the 44 with both later estimates, equal-participant mean coverage was 78.1% against the game camera and 60.3% against optical tracking, at a mean interval width of 37.3°. Mean absolute point error was 9.85° and 22.59° respectively.
+
+The optical-minus-camera coverage difference was −17.8 percentage points (paired participant bootstrap 95% interval −28.1 to −6.6). Across all 58 optical targets coverage was 58.5%. One forecast from one participant accumulated four returns. These short clips provide little evidence about adaptation at the one-second cadence.
+
+[HOT3D recordings and optical tracking](https://facebookresearch.github.io/hot3d/) · [EMG-Finger-Kinematics recordings](https://doi.org/10.5281/zenodo.19453843)
+
 ## Finding a hand the camera missed
 
 Select a hand in the live camera or recorded-video controls. Enable “Search smaller image regions for missing hands” to run up to two additional detector passes on a frame. The tracker must locate the same wrist in a second frame before adding the estimate. It searches copies of the camera image inside the tracker. Both games keep the player’s chosen view.
@@ -69,7 +82,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/hand-search-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-range-2026-11-29/NeuroSurge-Lite.zip)
 
 ## Input and movement
 

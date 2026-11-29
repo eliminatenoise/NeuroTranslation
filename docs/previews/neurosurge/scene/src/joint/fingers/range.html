@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Finger forecast ranges · NeuroSurge</title><link rel="stylesheet" href="style.css"><style>.flow-picks,.flow-actions{display:flex;flex-wrap:wrap;gap:.5rem 1rem}.flow-readings{display:grid;grid-template-columns:minmax(0,2fr) minmax(6rem,1fr);gap:.25rem}.flow-readings dd{margin:0}.flow-controls[hidden]{display:none}</style></head><body><main><h1>Finger forecast ranges</h1><p>Choose a finger joint, reveal its later camera angle, then advance one forecast. This example uses five recorded excerpts.</p><details id="recorded-feedback" open><summary>Recorded hand movements</summary><div class="flow-controls" data-flow="controls" hidden>
+<div class="flow-picks"><label>Recording <select data-flow="recording"></select></label>
+<label>Finger joint <select data-flow="joint"></select></label></div>
+<p data-flow="clock"></p>
+<dl class="flow-readings">
+<dt>Earlier outcomes available</dt><dd data-flow="count"></dd>
+<dt>Starting camera angle</dt><dd data-flow="angle"></dd>
+<dt>Predicted angle 0.30 seconds later</dt><dd data-flow="point"></dd>
+<dt>Range from the development recordings</dt><dd data-flow="fixed"></dd>
+<dt>Range using earlier errors on this hand</dt><dd data-flow="adaptive"></dd></dl>
+<div class="flow-actions"><button type="button" data-flow="back">Previous forecast</button>
+<button type="button" data-flow="reveal">Reveal later angle</button>
+<button type="button" data-flow="next">Next forecast</button></div>
+<p data-flow="actual" role="status" hidden></p></div>
+<p data-flow="status" role="status"></p>
+<noscript><p>Enable JavaScript to step through the recordings. The guide below gives the measured comparison.</p></noscript></details><h2>Checking the camera</h2><p>The range aims to contain eight of ten later camera estimates. In a test of people handling objects, 58 of 480 scheduled hand forecasts had enough camera history. Eight of the ten people contributed a forecast. A separate optical system could check all 58. The game camera could also check 44 of them.</p><p>On the same 44 forecasts, the range contained the later camera estimate about 78 times in 100 and the independent optical estimate about 60 times in 100. The predicted angle missed by about 10° against the game camera and 23° against the optical system. Across all 58 forecasts the optical estimate fell inside about 58 times in 100. Only one forecast came after four earlier checks, too few to tell how reliably the range adapts in these short clips.</p><p>The average coverage difference across the eight people was about 18 percentage points. Repeatedly sampling those people gave a 95% interval from 7 to 28 points lower against the optical tracker. The figures describe this group of recordings. The on-screen range estimates what the camera will report for one bend.</p><p><a href="credits.html">Recording credits</a> · <a href="https://facebookresearch.github.io/hot3d/">HOT3D optical tracking</a></p><p><a href="../../../../PLAYER-GUIDE.html#camera-ranges">Simple</a> · <a href="../../../../PLAYER-GUIDE-TECHNICAL.html#camera-ranges">Technical</a> · <a href="index.html">Rotate the recorded hand</a></p></main><script type="module" src="word-flow.mjs"></script></body></html>

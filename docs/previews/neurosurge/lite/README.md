@@ -2,7 +2,7 @@
 
 Press F and choose Compare finger motion to replay a recording or its forecast on either virtual hand. Press C, choose a hand, then select Start camera. Enable Predict finger bends 0.30 s ahead to check predictions against later camera frames. [Open the finger viewer](../scene/src/joint/fingers/index.html).
 
-[Play Lite](../scene/example/preview.html?edition=lite) · [Download the offline preview](https://github.com/eliminatenoise/NeuroTranslation/releases/download/hand-search-2026-11-29/NeuroSurge-Lite.zip) · [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Technical guide](technical.html) · [Simple guide](simple.html)
+[Play Lite](../scene/example/preview.html?edition=lite) · [Download the offline preview](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-range-2026-11-29/NeuroSurge-Lite.zip) · [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Technical guide](technical.html) · [Simple guide](simple.html)
 
 Both editions use the same game, 3D shapes and controls. Lite compresses the mesh packs without changing their decoded bytes. The five packs, index and body rig use 4,999,707 bytes in Lite and 5,995,969 bytes in Full. When the browser needs the local 142,385-byte Brotli module, the Lite total for those assets and the module is 5,142,092 bytes.
 
@@ -10,6 +10,23 @@ To play offline, extract **NeuroSurge-Lite.zip**. It includes the game and one s
 
 The mesh records, source hashes, source file lengths, comments, object IDs, positions, triangles and rig bytes are identical to Full after decoding. Run `node tools/build-lite-packs.mjs --check` from the repository to rebuild the encoding and compare it with the stored files. The checked build uses Node.js 26.8.2 with Brotli 1.2.0. The [asset attribution index](../ASSET-ATTRIBUTION-INDEX.md), [credits and licences](../CREDITS-AND-LICENCES.md) and [decoder licences](BROTLI-THIRD-PARTY.txt) identify the original work.
 
+
+
+## Finger forecast ranges
+
+Press F and choose Compare hand ranges to try a recording. Choose a finger joint, reveal the later angle, then advance one forecast. The five excerpts open directly in the game.
+
+For your own movement, press C, choose a hand or both hands, and start the camera or play a local video. Turn on “Predict finger bends 0.30 s ahead” and “Show the range for a camera estimate”. Choose a middle joint, a fingertip or the thumb knuckle. Hold the whole hand in view. The range has its own forecast once a second. The optional virtual-hand control follows the method selected above it.
+
+The model uses eight earlier camera readings to predict a bend three tenths of a second ahead. After four checked predictions for that joint, the range can use the hand’s recent errors. Losing the whole hand clears those checks. A pause or seek in a video starts a fresh history. Saved takes contain the tracked movement.
+
+The range aims to contain eight of ten later camera estimates. In a test of people handling objects, 58 of 480 scheduled hand forecasts had enough camera history. Eight of the ten people contributed a forecast. A separate optical system could check all 58. The game camera could also check 44 of them.
+
+On the same 44 forecasts, the range contained the later camera estimate about 78 times in 100 and the independent optical estimate about 60 times in 100. The predicted angle missed by about 10° against the game camera and 23° against the optical system. Across all 58 forecasts the optical estimate fell inside about 58 times in 100. Only one forecast came after four earlier checks, too few to tell how reliably the range adapts in these short clips.
+
+The average coverage difference across the eight people was about 18 percentage points. Repeatedly sampling those people gave a 95% interval from 7 to 28 points lower against the optical tracker. The figures describe this group of recordings. The on-screen range estimates what the camera will report for one bend.
+
+[HOT3D recordings and optical tracking](https://facebookresearch.github.io/hot3d/) · [EMG-Finger-Kinematics recordings](https://doi.org/10.5281/zenodo.19453843)
 
 ## Finding a hand the camera missed
 

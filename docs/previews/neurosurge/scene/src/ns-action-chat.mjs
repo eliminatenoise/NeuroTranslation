@@ -366,11 +366,12 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     }
     const fingerCommand=normalize(field.value);
     const partialFingers=['compare missing fingers','show partial finger forecasts'].includes(fingerCommand);
-    if (partialFingers || event.submitter?.hasAttribute('data-finger-forecasts') || ['show finger forecasts','compare finger motion'].includes(fingerCommand)) {
+    const fingerRanges=event.submitter?.hasAttribute('data-finger-ranges') || ['compare hand ranges','compare finger ranges','show hand forecast ranges'].includes(fingerCommand);
+    if (fingerRanges || partialFingers || event.submitter?.hasAttribute('data-finger-forecasts') || ['show finger forecasts','compare finger motion'].includes(fingerCommand)) {
       clearSearch();
       stopVoice();
       form.hidden = true;
-      graspStudy.open(partialFingers?'partialFingers':'fingers');
+      graspStudy.open(fingerRanges?'fingerRanges':partialFingers?'partialFingers':'fingers');
       return;
     }
     if (event.submitter?.hasAttribute('data-recorded-grips') || ['show recorded grips','compare grip signals'].includes(normalize(field.value))) {
