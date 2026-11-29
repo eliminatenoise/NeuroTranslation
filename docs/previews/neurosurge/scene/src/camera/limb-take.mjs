@@ -55,6 +55,9 @@ function copyLimb(result, limb, pose) {
   }
   const joints = pose.joints ??= {};
   for (const key of jointKeys[limb]) joints[key] = result.joints[key];
+  if (limb === 'rightHand' && leftFingerKeys.every(key => Number.isFinite(result.rightHand?.[key]))) {
+    pose.rightHand = Object.fromEntries(leftFingerKeys.map(key => [key, result.rightHand[key]]));
+  }
   return true;
 }
 
@@ -187,9 +190,10 @@ export function betweenPictures(from, to, fraction, limb) {
       result.joints[key] = Number.isFinite(next) ? blend(value, next) : value;
     }
   }
-  if (from.leftHand) {
-    result.leftHand = Object.fromEntries(Object.entries(from.leftHand).map(([key, value]) => {
-      const next = to.leftHand?.[key];
+  for (const side of ['leftHand', 'rightHand']) {
+    if (!from[side]) continue;
+    result[side] = Object.fromEntries(Object.entries(from[side]).map(([key, value]) => {
+      const next = to[side]?.[key];
       return [key, Number.isFinite(next) ? blend(value, next) : value];
     }));
   }

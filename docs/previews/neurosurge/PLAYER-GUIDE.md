@@ -1,5 +1,7 @@
 # NeuroSurge player guide (simple)
 
+Press F and choose Compare finger motion to replay a recording or its forecast on either virtual hand. Press C, choose a hand, then select Start camera. Enable Predict finger bends 0.30 s ahead to check predictions against later camera frames. [Open the finger viewer](scene/src/joint/fingers/index.html).
+
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Technical guide](PLAYER-GUIDE-TECHNICAL.md)
 
 ## Replay a hand grip
@@ -46,7 +48,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-muscle-atlas-2026-11-29/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroSurge-Lite.zip)
 
 ## Move a body part from the brain
 

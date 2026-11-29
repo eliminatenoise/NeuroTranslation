@@ -17,6 +17,7 @@ export function bindGraspPanel(dialog, close, replay) {
     section.hidden=true;dialog.classList.remove('ns-grasp-open');iframe?.remove();iframe=null;
   }
   const studies={
+    fingers:{label:'Finger movement',title:'Finger bends and forearm recordings',page:'./fingers/index.html'},
     grips:{label:'Recorded hand grips',title:'Recorded scalp and muscle signals during three grips',page:'./grips/index.html'},
     grasp:{label:'Grasp forecasts',title:'Recorded grasp signals and forecasts',page:'./grasp/index.html'},
     birdsong:{label:'Birdsong forecasts',title:'Recorded birdsong and forecasts',page:'./birdsong/index.html'},
@@ -49,7 +50,13 @@ export function bindGraspPanel(dialog, close, replay) {
       return page.origin===target.origin && [target.pathname,new URL('.',target).pathname].includes(page.pathname);
     };
     const send=data=>event.source.postMessage(data,win.location.origin);
-    if(samePage(studies.bends.page)){
+    if(samePage(studies.fingers.page)){
+      if(event.data==='ns-finger-player-ready')send('ns-finger-game');
+      if(event.data?.type==='ns-finger-replay'){
+        const {person,side,method,mode}=event.data;
+        replay({kind:'recorded-fingers',person,side,method,mode},message=>send({type:'ns-finger-error',message}));
+      }
+    } else if(samePage(studies.bends.page)){
       if(event.data==='ns-bend-player-ready')send('ns-bend-game');
       if(event.data?.type==='ns-bend-replay')replay(event.data,message=>send({type:'ns-bend-error',message}));
     } else if(samePage(studies.grips.page)){

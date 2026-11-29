@@ -58,17 +58,19 @@ function direction(value, fromSide) {
 }
 
 function readPose(value, parts, counts, fromSide) {
-  fields(value, [], ['leftArm', 'leftHand', 'joints'], 'pose');
+  fields(value, [], ['leftArm', 'leftHand', 'rightHand', 'joints'], 'pose');
   const pose = {};
-  if (Object.hasOwn(value, 'leftHand')) {
-    requireValue(parts.includes('leftHand'), 'left fingers selection');
-    fields(value.leftHand, Object.keys(leftHandTargets), [], 'left finger angles');
-    pose.leftHand = {};
+  for (const side of ['leftHand', 'rightHand']) {
+    if (!Object.hasOwn(value, side)) continue;
+    requireValue(parts.includes(side), 'finger selection');
+    if (side === 'rightHand') requireValue(Object.hasOwn(value.joints ?? {}, 'r_index_flex'), 'right finger controls');
+    fields(value[side], Object.keys(leftHandTargets), [], 'finger angles');
+    pose[side] = {};
     for (const [joint, [min, max]] of Object.entries(leftHandTargets)) {
-      requireValue(inRange(value.leftHand[joint], min, max), 'left finger angle');
-      pose.leftHand[joint] = value.leftHand[joint];
+      requireValue(inRange(value[side][joint], min, max), 'finger angle');
+      pose[side][joint] = value[side][joint];
     }
-    counts[parts.indexOf('leftHand')]++;
+    if (side === 'leftHand') counts[parts.indexOf(side)]++;
   }
   if (Object.hasOwn(value, 'leftArm')) {
     requireValue(parts.includes('leftArm'), 'left arm selection');

@@ -1,4 +1,5 @@
 import {attachReadings} from './joint/grips/recording.mjs';
+import {fingerReadings} from './joint/fingers/recording.mjs';
 
 
 
@@ -7022,7 +7023,7 @@ export function start(params = {}) {
     if (sequenceStatus && sequenceStatus.textContent !== message) sequenceStatus.textContent = message;
   }
   let readJointRig = null, lastDrawSeconds = 0;
-  let jointView = null, motionCamera = null, pendingCameraPose = null, trackedJoints = null, trackedLeftArm = null, trackedLeftHand = null;
+  let jointView = null, motionCamera = null, pendingCameraPose = null, trackedJoints = null, trackedLeftArm = null, trackedLeftHand = null, trackedRightHand = null;
   let cameraOpenAfterUnlock = null;
   let dialogResumeAfterUnlock = null;
   let tick = null, controlsApi = null, cs = null, sim = null, simState = null;
@@ -8379,8 +8380,10 @@ export function start(params = {}) {
     cameraOpenAfterUnlock = open;
     if (!exitLock()) cameraOpenAfterUnlock = null;
   }
-  let recordedGripReadings = null;
+  let recordedGripReadings = null, recordedFingerReadings = null;
   function applyTrackedPose(pose) {
+    if (pose?.fingerReading) recordedFingerReadings ??= fingerReadings(doc, () => motionCamera?.stopArchive());
+    recordedFingerReadings?.show(pose?.fingerReading);
     if (pose?.gripReading) recordedGripReadings ??= attachReadings(doc, () => motionCamera?.stopArchive());
     if(recordedGripReadings){
       const reading=pose?.gripReading;
@@ -8395,6 +8398,7 @@ export function start(params = {}) {
     // Pose events are consumed once, but the left arm needs its bearing on every frame.
     trackedLeftArm = pendingCameraPose?.leftArm ?? null;
     trackedLeftHand = pendingCameraPose?.leftHand ?? null;
+    trackedRightHand = pendingCameraPose?.rightHand ?? null;
   }
   function movementMirror() {
     jointView ??= bindJointView({
@@ -8563,6 +8567,7 @@ export function start(params = {}) {
       jointView?.dispose();
       motionCamera?.dispose();
       recordedGripReadings?.dispose();
+      recordedFingerReadings?.dispose();
       exitLock();
       // R558: stopped before any picture, in an upright window, because no camera distance shows the whole arm: that
       // is a window too narrow for the arm, and the message says to make it wider. Any other stop keeps its own words.
@@ -12840,7 +12845,7 @@ export function start(params = {}) {
         let cameraJoints = live ? pendingCameraPose?.joints : null;
         const manualJoints = NsGrasp.LIMB_CHAIN[manualLimb]?.joints;
         const followsRightHand = cameraJoints && Object.hasOwn(cameraJoints, 'r_index_flex');
-        const manualRightHand = followsRightHand && (manualLimb === 'rightArm' ||
+        const manualRightHand = (followsRightHand || trackedRightHand) && (manualLimb === 'rightArm' ||
           Object.keys(rightHandTargets).some(id => Object.hasOwn(simState.activity.bodyJerk ?? {}, id)));
         if (cameraJoints && (manualJoints || manualRightHand)) {
           cameraJoints = {...cameraJoints};
@@ -12852,6 +12857,7 @@ export function start(params = {}) {
         }
         const cameraArm = live && manualLimb !== 'leftArm' ? trackedLeftArm : null;
         const cameraHand = live && manualLimb !== 'leftArm' ? trackedLeftHand : null;
+        const cameraRightHand = live && !manualRightHand ? trackedRightHand : null;
         pendingCameraPose = null;
         if (cameraJoints || cameraArm) {
           const placement = { type: 'limbPose', joints: cameraJoints || {}, at: followsRightHand ? 0 : timing.dt,
@@ -14099,7 +14105,8 @@ export function start(params = {}) {
             }
           }
           const fittedBodyChanged = !BodyArmBridge.sameFittedBodyBridge(previousBodyArmBridge, bodyArmBridge);
-          const key = `${JSON.stringify(targets)}|${bodyLayers ? amount : '-'}|${JSON.stringify(armFollow)}|${headShown ? JSON.stringify(headPoseOptions(headShown)) : '-'}`;
+          const poseOptionsKey = `${bodyLayers ? amount : '-'}|${JSON.stringify(armFollow)}|${headShown ? JSON.stringify(headPoseOptions(headShown)) : '-'}|${JSON.stringify(cameraRightHand)}`;
+          const key = `${JSON.stringify(targets)}|${poseOptionsKey}`;
           // ns-body bodyMuscleDrives(active, { rig }): the rig carries the face packet's names (D20); the shoulder turners of the
           // palm turn are max-merged in.
 
@@ -14127,12 +14134,13 @@ export function start(params = {}) {
           frameTimer.mark('other');
           const guarded = key !== bodyKey || fittedBodyChanged ? guardBodyPose(bodyPosed, targets, now) : null;
           frameTimer.mark('guard');
-          const drawnKey = guarded ? `${JSON.stringify(guarded.targets)}|${bodyLayers ? amount : '-'}|${JSON.stringify(armFollow)}|${headShown ? JSON.stringify(headPoseOptions(headShown)) : '-'}` : null;
+          const drawnKey = guarded ? `${JSON.stringify(guarded.targets)}|${poseOptionsKey}` : null;
           if (guarded && (drawnKey !== bodyDrawnKey || fittedBodyChanged)) {
             bodyKey = guarded.targets === targets ? key : null;
             bodyDrawnKey = drawnKey;
             bodyDriveKey = dkey;
             const po = bodyBaked ? { anchor: bodyAnchor, baked: bodyBaked, ...(bodyLayers ? { layers: bodyLayers, layerAmount: amount } : {}), ...(armFollow ? { armFollow } : {}) } : { anchor: bodyAnchor };
+            if (cameraRightHand) po.rightHand = cameraRightHand;
             if (bodyArmBridge) po.external = bodyArmBridge.external; // R173: raw pre-keep matrices; ns-body applies K once.
             // R558 (HEAD_LOOK): the eye camera now rides on the head, so a trunk bend (held, or a steep look) bends from the
             // pelvis, which stays on the ground with the legs; the view goes with the head. (The latch's earlier holdChest
@@ -14880,6 +14888,7 @@ export function start(params = {}) {
     jointView?.dispose();
     motionCamera?.dispose();
       recordedGripReadings?.dispose();
+      recordedFingerReadings?.dispose();
     cancelPendingGameplay('stop');
     cancelOwnedStreams();
     phase = failed ? 'error' : 'stopped';

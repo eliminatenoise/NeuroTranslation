@@ -1,4 +1,5 @@
 import {gripRequest,gripTake} from './joint/grips/recording.mjs';
+import {fingerRequest,fingerTake} from './joint/fingers/recording.mjs';
 import {bindGraspPanel} from './joint/grasp-panel.mjs';
 import {parseGoal} from './joint/landmark.mjs';
 import {bindGripPreview, gripCommand} from './grip-preview/panel.mjs';
@@ -196,7 +197,8 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     const version = searchVersion;
     try {
       if (canReplayArchive && !canReplayArchive()) throw new Error('Stop the current camera or replay before playing an archive.');
-      const {take, label} = await (request.kind === 'recorded-grip' ? gripTake(request) : archiveTake(request));
+      const openTake = {'recorded-grip':gripTake,'recorded-fingers':fingerTake}[request.kind] ?? archiveTake;
+      const {take, label} = await openTake(request);
       if (!dialog.open || version !== searchVersion) return;
       if (canReplayArchive && !canReplayArchive()) throw new Error('The recorder is busy. Stop it before playing an archive.');
       dismiss(() => replayTake(take, label));
@@ -336,7 +338,8 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     }
     if (!event.submitter || event.submitter === form.querySelector('button[type=submit]')) {
       const words = field.value;
-      const archive = gripRequest(normalize(words)) || replayRequest(normalize(words));
+      const command = normalize(words);
+      const archive = fingerRequest(command) || gripRequest(command) || replayRequest(command);
       if (archive) {
         playArchive(archive);
         return;
@@ -360,6 +363,13 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
         else { message.textContent = localGoalHelp; field.focus(); }
         return;
       }
+    }
+    if (event.submitter?.hasAttribute('data-finger-forecasts') || ['show finger forecasts','compare finger motion'].includes(normalize(field.value))) {
+      clearSearch();
+      stopVoice();
+      form.hidden = true;
+      graspStudy.open('fingers');
+      return;
     }
     if (event.submitter?.hasAttribute('data-recorded-grips') || ['show recorded grips','compare grip signals'].includes(normalize(field.value))) {
       clearSearch();

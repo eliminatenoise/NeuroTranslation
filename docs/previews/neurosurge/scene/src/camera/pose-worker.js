@@ -68,7 +68,7 @@ self.onmessage = async ({ data }) => {
     } else if (data.type === 'frame') {
       const {frame, timestamp, limb, selection} = data;
       try {
-        let hands, handStatus, missingHands = false;
+        let hands, handStatus, directFingers, missingHands = false;
         const wantsHands = Object.hasOwn(handSelections, limb);
         const wait = data.waitForHand === true;
         if (wantsHands) {
@@ -79,7 +79,10 @@ self.onmessage = async ({ data }) => {
           // A finite picture sequence needs its tracker before the first sample.
           if (wait) await startingHandDetector;
           if (handDetector && !handUnavailable) {
-            try { hands = followHands(handDetector.detect(frame), limb); }
+            try {
+              hands = followHands(handDetector.detect(frame), limb, data.fingerAngles === true);
+              directFingers = hands.fingerAngles;
+            }
             catch { handUnavailable = true; }
           }
           handStatus = handUnavailable ? 'unavailable' : !handDetector ? 'loading' : undefined;
@@ -109,7 +112,7 @@ self.onmessage = async ({ data }) => {
               hands = handHistory.keep(hands, frame, limb, selection, timestamp);
             }
             self.postMessage({type: 'pose', result: hands?.pose ?? null, selection, timestamp,
-              limbPaths: hands?.paths, handStatus});
+              limbPaths: hands?.paths, handStatus, ...(directFingers && {fingerAngles: directFingers})});
             return;
           }
         }
@@ -136,6 +139,7 @@ self.onmessage = async ({ data }) => {
         }
         const result = wantsHands ? hands?.pose ?? null : selectedPose(limb);
         const message = {type: 'pose', result, selection, timestamp};
+        if (directFingers) message.fingerAngles = directFingers;
         if (handStatus) message.handStatus = handStatus;
         if (data.limbPaths === true && result) message.limbPaths = hands ? hands.paths : observedLimbPaths(points, result);
         if (data.jointPoints === true) {

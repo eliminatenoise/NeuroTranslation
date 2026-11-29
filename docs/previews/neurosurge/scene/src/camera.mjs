@@ -1,5 +1,6 @@
 // Opt-in control. No camera, worker, or model asset is opened during construction.
 import {bindLiveBends} from './joint/movement/bends/live-bends.mjs';
+import {bindFingerFeedback} from './joint/fingers/live.mjs';
 import {createLimbTake, createTakeTimeline, createVideoTakeWindow, pictureOffsetMs, TAKE_LIMIT_MS} from './camera/limb-take.mjs';
 import {createCameraPreview} from './camera/preview.mjs';
 import {ankleNames, calibratedPose, hipJoints, kneeJoints, sideLegs, trackedLimbs, trackingChoices as choices} from './camera/limb-pose.mjs';
@@ -66,7 +67,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   let sourceMode = 'camera', sourceSelect, fileWrap, fileInput, videoSave, videoSaveStatus, videoTake;
   let pictureWrap, pictureFiles, pictureTimes, pictureNames, pictureSave, pictureTake;
   let limb = 'rightArm', selection = 0;
-  let take, liveBends;
+  let take, liveBends, fingerFeedback;
   const emit = onPose || (result => onArmPose({joints: result?.joints ?? null}));
   const clearPose = () => { preview?.clear(); feedback?.clear(); emit(null); };
   function clearVideoTake() {
@@ -134,6 +135,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   }
   function resetTracking(session, expiresAt) {
     liveBends?.reset();
+    fingerFeedback?.reset();
     take?.observe(null, expiresAt, expiresAt !== undefined);
     session.knees = {};
     clearPose();
@@ -359,11 +361,13 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         onReplay(side) { limb = side; select.value = side; }
       });
       liveBends = bindLiveBends(document);
-      panel.append(liveBends.element);
+      fingerFeedback = bindFingerFeedback(document);
+      panel.append(liveBends.element, fingerFeedback.element);
       host.appendChild(panel);
     }
     panel.hidden = false;
     liveBends.source(sourceMode === 'camera');
+    fingerFeedback.source(sourceMode, limb);
     const recorded = sourceMode === 'clip';
     const pictures = sourceMode === 'stills';
     updateCameraChooser();
@@ -387,6 +391,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
 
   function stop(message) {
     liveBends?.source(false);
+    fingerFeedback?.source(null, null);
     take?.interrupt('Take cancelled.');
     const session = current;
     current = null;
@@ -493,6 +498,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         const message = {type: 'frame', frame, timestamp: frameTime, limb: frameLimb,
           selection: frameSelection, limbPaths: true};
         if (liveBends?.wantsPoints()) message.jointPoints = true;
+        if (fingerFeedback?.wants()) message.fingerAngles = true;
         if (captureWrists) message.captureWrists = true;
         session.worker.postMessage(message, [frame]);
         session.workerDeadline = setTimeout(() => failed(session, 'Camera off. The local pose tracker stopped responding.'), FRAME_TIMEOUT_MS);
@@ -582,6 +588,10 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
             if (liveBends?.wantsPoints()) {
               if (fresh) result = liveBends.observe(capturedAt, data.xy, result);
               else liveBends.reset();
+            }
+            if (fingerFeedback?.wants()) {
+              if (fresh) result = fingerFeedback.observe(capturedAt, data.fingerAngles, result);
+              else fingerFeedback.reset();
             }
             emit(result, limb);
             preview.draw(data.limbPaths, result, ...session.frameSize);
@@ -775,7 +785,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       if (!current && take?.playing) { take.interrupt('Replay stopped.'); returnFocus(); }
     },
     replayTake(target, label, interval) {
-      const useCaption = target?.kind === 'recorded-grip' && (!panel || panel.hidden);
+      const useCaption = ['recorded-grip', 'recorded-fingers'].includes(target?.kind) && (!panel || panel.hidden);
       if (prepareReplay(Boolean(target))) {
         if (useCaption) panel.hidden = true;
         take.play(target, label, interval);

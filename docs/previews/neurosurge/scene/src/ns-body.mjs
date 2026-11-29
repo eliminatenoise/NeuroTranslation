@@ -2181,7 +2181,7 @@ function legTurnGeometry(rig) {
   LEG_GEO.set(rig, g);
   return g;
 }
-function localMatrices(rig, A, limbTurn = null) {
+function localMatrices(rig, A, limbTurn = null, rightHand = null) {
   const J = rig.pivots, out = {};
   const rot = (jid, axis, deg) => (J[jid] && J[jid].axes[axis] && deg ? m4RotAbout(J[jid].axes[axis], deg, J[jid].point) : m4I());
   const sh = BODY_JOINT_SHARES;
@@ -2293,17 +2293,22 @@ function localMatrices(rig, A, limbTurn = null) {
   // own id, so the right hand bends each finger and the thumb on its own, like the left game hand.
   const whole = A.r_grasp - A.r_open;
   const share = (net, [f, e, lo, hi]) => clamp(net >= 0 ? f * net : e * net, lo, hi);
+  const fingerAngle = (name, net, limits) => {
+    const value = rightHand?.[name];
+    return Number.isFinite(value) ? clamp(value, limits[2], limits[3]) : share(net, limits);
+  };
   const T = sh.thumb, F = sh.finger;
   const thumbNet = whole + A.r_thumb_flex;
   out.r_thumb_mc = rot('r_thumb_cmc', 'flex', clamp(share(whole, T.cmc) + A.r_thumb_opp, T.cmc[2], T.cmc[3]));
-  out.r_thumb_pp = rot('r_thumb_mcp', 'flex', share(thumbNet, T.mcp));
-  out.r_thumb_dp = rot('r_thumb_ip', 'flex', share(thumbNet, T.ip));
+  out.r_thumb_pp = rot('r_thumb_mcp', 'flex', fingerAngle('thumb_mcp_flex', thumbNet, T.mcp));
+  out.r_thumb_dp = rot('r_thumb_ip', 'flex', fingerAngle('thumb_ip_flex', thumbNet, T.ip));
   for (const f of FINGERS) {
     const net = whole + A[`r_${f}_flex`];
     const spread = sh.spread[f] * A.r_finger_spread;
-    out[`r_${f}_pp`] = spread ? m4Mul(rot(`r_${f}_mcp`, 'flex', share(net, F.mcp)), rot(`r_${f}_mcp`, 'abd', spread)) : rot(`r_${f}_mcp`, 'flex', share(net, F.mcp));
-    out[`r_${f}_mp`] = rot(`r_${f}_pip`, 'flex', share(net, F.pip));
-    out[`r_${f}_dp`] = rot(`r_${f}_dip`, 'flex', share(net, F.dip));
+    const base = rot(`r_${f}_mcp`, 'flex', fingerAngle(`${f}_mcp_flex`, net, F.mcp));
+    out[`r_${f}_pp`] = spread ? m4Mul(base, rot(`r_${f}_mcp`, 'abd', spread)) : base;
+    out[`r_${f}_mp`] = rot(`r_${f}_pip`, 'flex', fingerAngle(`${f}_pip_flex`, net, F.pip));
+    out[`r_${f}_dp`] = rot(`r_${f}_dip`, 'flex', fingerAngle(`${f}_dip_flex`, net, F.dip));
   }
   out.l_girdle = m4I();
   out.l_upperarm = m4I();
@@ -2666,7 +2671,7 @@ function linkedWorld(rig, links, world) {
 
 /** World (rest -> posed, Float64) matrix of every segment for clamped targets, anchor and external matrices. */
 function worldSegments(rig, applied, options) {
-  const local = localMatrices(rig, applied, checkLimbTurn(options.limbTurn));
+  const local = localMatrices(rig, applied, checkLimbTurn(options.limbTurn), options.rightHand);
   // R558 (latch): options.holdChest keeps the chest where it is while the trunk bends, so the head (the eye camera)
   // and both arm roots stay put and the bend is taken up below the chest: the pelvis and the legs swing instead.
   const hold = options.holdChest === true && (applied.trunk_flex || applied.trunk_side || applied.trunk_rot) ? m4RigidInv(SPINE_STAGES.reduce((m, r) => m4Mul(m, local[r[0]]), m4I())) : null;

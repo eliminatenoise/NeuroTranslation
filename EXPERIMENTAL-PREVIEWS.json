@@ -22338,5 +22338,28 @@
       "forecast_issue_ms": 1200,
       "forecast_window_end_ms": 1400
     }
+  },
+  "finger_feedback": {
+    "people": 20,
+    "held_people": 5,
+    "forecast_ms": 300,
+    "joints": 15,
+    "band_positions": 8,
+    "source": "https://doi.org/10.5281/zenodo.19453843",
+    "observations": "Video-estimated bends, surface electrical amplitude and inertial signals",
+    "stage": "finger-feedback/",
+    "portable_model": "models/finger-feedback",
+    "compact_parameters": 42160,
+    "model_sha256": "4460d010b10e6a4f7612aecf7cb55182120d96928beb13e2d7689f30655fb09e",
+    "examples_sha256": "7d6956cd8267d74465741095d1f078a1e39ef9fd1dfbdb19e0df2124a523541f",
+    "simple": "simple.html",
+    "technical": "technical.html",
+    "independent_timing_limit": "Authors report approximately 300 ms between camera and forearm streams.",
+    "demo": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/fingers/",
+    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Forecasts.zip",
+    "data": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Data.zip",
+    "game_full": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html",
+    "game_lite": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite",
+    "model_source": "models/finger-feedback/"
   }
 }
