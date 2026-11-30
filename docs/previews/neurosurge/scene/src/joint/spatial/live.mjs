@@ -1,12 +1,15 @@
 import {forecastPose,hipCentred,names,visible} from './model.mjs';
 import {drawPose} from './draw.mjs';
+import {describeLiveForecast,liveForecastWindow} from '../live-clock.mjs';
 const detector=[11,12,13,14,15,16,23,24,25,26,27,28];
 const fmt=v=>Math.hypot(...v).toFixed(0);
 export function bindSpatial(details){
   const canvas=details.querySelector('canvas'),value=details.querySelector('[data-spatial-value]'),score=details.querySelector('[data-spatial-score]');
-  let rows=[],pending=null,angle=0,shown=null,last=-Infinity;
-  const paint=()=>drawPose(canvas,shown?{...shown,angle,scale:.13,cameraAxes:true}:undefined);
+  let rows=[],pending=null,angle=0,shown=null,last=-Infinity,markerTimer;
+  const paint=()=>drawPose(canvas,shown?{...shown,angle,scale:.13,cameraAxes:true,
+    forecast:shown.deadline===undefined || performance.now()<shown.deadline ? shown.forecast : undefined}:undefined);
   function clear(){
+    clearTimeout(markerTimer);
     rows=[];pending=null;shown=null;last=-Infinity;
     delete details.dataset.spatialCheckpoint;
     value.textContent='Waiting for five camera frames with visible hips and a selected point.';score.textContent='';paint();
@@ -43,7 +46,13 @@ export function bindSpatial(details){
     details.dataset.spatialMethod=method.value;
     if(method.value==='model')details.dataset.spatialCheckpoint=out.checkpoint;else delete details.dataset.spatialCheckpoint;
     pending={j,due:r.t+.12,forecast:chosen.position};
-    shown={current:r.xyz,forecast:out.joints.map(v=>v.position),selected:j};paint();
+    const live=liveForecastWindow(frame.liveClock,.12);
+    const beforeTarget=!live || live.remaining>0;
+    if (live) value.textContent+=' '+describeLiveForecast(live,beforeTarget);
+    clearTimeout(markerTimer);
+    shown={current:r.xyz,forecast:beforeTarget ? out.joints.map(v=>v.position) : undefined,selected:j,deadline:live?.deadline};
+    if (live && beforeTarget) markerTimer=setTimeout(paint,Math.ceil(live.remaining));
+    paint();
   }
   clear();return {add,clear};
 }

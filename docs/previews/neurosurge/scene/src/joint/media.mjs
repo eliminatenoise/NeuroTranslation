@@ -1,4 +1,6 @@
 // One local tracker and one transferred bitmap per active source.
+import {cameraImageClock} from './live-clock.mjs';
+
 export const MAX_LOCAL_VIDEO_BYTES = 512 * 1024 * 1024;
 
 export function readKeyframes(files, times, {minimum=1} = {}) {
@@ -64,10 +66,11 @@ export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,
       try {worker.postMessage(data,transfers);} catch(error) {transfers.forEach(f=>f.close());finish(error);}
     });
   }
-  async function track(source,w,h,t,sequence) {
+  async function track(source,w,h,t,sequence,captureTime) {
     const timestamp = t * 1000;
     if (!w || !h || !Number.isFinite(timestamp) || busy || closed) return;
     const gen=epoch, grabbed=performance.now(), scale=Math.min(1,640/Math.max(w,h));
+    const liveClock = kind==='camera' ? cameraImageClock(grabbed, captureTime) : null;
     const limb = getLimb ? getLimb() : followKnees ? 'armsAndKnees' : 'bothArms';
     const searchHands = getHandSearch?.() === true;
     const fingerAngles = getFingerAngles?.() === true;
@@ -91,6 +94,7 @@ export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,
         silence=setTimeout(()=>{if(!closed)reset('Camera frame gap. Waiting for fresh observations.');},400);
       }
       onFrame({id:sequence,t,xy:result.xy,...(result.xyz ? {xyz:result.xyz} : {}),pose:result.result,w:buffer.width,h:buffer.height,bitmap:buffer,
+        ...(liveClock ? {liveClock} : {}),
         ...(result.handStatus ? {handStatus:result.handStatus} : {}),
         ...(fingerAngles ? {fingerAngles:result.fingerAngles,fingerSources:result.fingerSources} : {}),
         ...(getBodyRevision ? {bodyRevision} : {}),
@@ -112,7 +116,7 @@ export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,
       schedule();
       if (!busy && !video.seeking && !(limbPaths && video.paused) && !stream?.getVideoTracks()[0]?.muted) {
         // mediaTime is the presentation timestamp of this decoded image.
-        track(video,video.videoWidth,video.videoHeight,meta.mediaTime,meta.presentedFrames).catch(fail);
+        track(video,video.videoWidth,video.videoHeight,meta.mediaTime,meta.presentedFrames,meta.captureTime).catch(fail);
       }
     });
   }

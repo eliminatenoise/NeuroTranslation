@@ -144,7 +144,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-english-voice-2026-12-01/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-live-forecast-timing-2026-12-01/NeuroSurge-Lite.zip)
 
 ## Move a body part from the brain
 
@@ -225,6 +225,10 @@ Choose **Open Command box** after saving, or return to the game and press **F**.
 The Movement mirror uses the five most recent pictures to forecast where a point will be 0.12 seconds later. “Forecast from frame 5” means the fifth picture was the last one used for that prediction. The score uses the point found in the image closest to the target time, up to 0.04 seconds either side. It measures the difference in pixels, the small units that make up the picture. The second score uses the same later point and guesses that the tracked point stays at its most recent position.
 
 The score says when the tracker finished processing the matching image before the model replied. It still uses the same match. If the tracker finds no matching point, the score says it is unavailable. A virtual movement is scored against a simulated point. Switching points, seeking a clip, or losing track starts a fresh comparison.
+
+For live camera forecasts, look below the image for **Ready … ms before target**. The number shows how much of the 120 milliseconds remained when the forecast was ready. The amber ring in the picture and the green forecast rings in the 3D view clear when the browser next redraws at or after the target. If the forecast misses that time, you can still read the result and compare it with a later image.
+
+**Camera timestamp** means the browser supplied an estimate of when the image was taken. **Tracker input time** means the clock starts when the game takes the image for tracking. Then the result leaves out earlier camera delay. Videos and still pictures use their own times so you can examine a forecast after it would have happened.
 
 The recorder checks one picture at a time. When the browser reports new pictures, the game waits at least one twentieth of a second between grabs. On older browsers it waits about nine hundredths of a second after each check before looking again.
 
