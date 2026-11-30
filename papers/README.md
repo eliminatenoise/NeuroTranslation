@@ -11,7 +11,7 @@ Start with Simple for a step-by-step explanation. Technical gives the methods an
 | | Technical | Simple |
 | --- | --- | --- |
 | *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, 60 pages](current/neurotranslation-technical.pdf) | [PDF, 67 pages](current/neurotranslation-simple.pdf) |
-| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, 29 pages](current/brain2body-technical.pdf) | [PDF, 33 pages](current/brain2body-simple.pdf) |
+| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, 31 pages](current/brain2body-technical.pdf) | [PDF, 35 pages](current/brain2body-simple.pdf) |
 
 [Read all four online](https://eliminatenoise.github.io/NeuroTranslation/papers/current/), or [download them in one ZIP](downloads/NeuroTranslation-Brain2Body-Papers.zip) and unpack the whole folder so that the links between its files work.
 

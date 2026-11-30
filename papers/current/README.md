@@ -9,7 +9,7 @@ Start with Simple for a step-by-step explanation. Technical gives the methods an
 | | Technical | Simple |
 | --- | --- | --- |
 | NeuroTranslation | [PDF, 60 pages](neurotranslation-technical.pdf) | [PDF, 67 pages](neurotranslation-simple.pdf) |
-| Brain2Body | [PDF, 29 pages](brain2body-technical.pdf) | [PDF, 33 pages](brain2body-simple.pdf) |
+| Brain2Body | [PDF, 31 pages](brain2body-technical.pdf) | [PDF, 35 pages](brain2body-simple.pdf) |
 
 These papers are working drafts. Project reviewers checked the results against their sources and read the current text for clarity. They have not been peer reviewed.
 
