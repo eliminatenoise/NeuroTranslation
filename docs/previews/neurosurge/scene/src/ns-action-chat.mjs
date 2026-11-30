@@ -229,6 +229,7 @@ export function findBodyRecordings(phrase, clips) {
 import {cueTake,cueHand} from './joint/cues/rehearsal.mjs';
 import {archiveTake, replayRequest} from './joint/movement/bends/recorded-motion.mjs';
 import {isTouchQuestion} from './joint/touch.mjs';
+import {bindLocalVoice} from './ns-local-voice.mjs';
 
 export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume, getBodyMap, hasAvatarRig, getLatestTake, replayTake, replayTakes, canReplayArchive, runJointGoal, askTouch, openMovementForecast, openHandCue, openGlovePractice, openPersonalHand, openPointView, latestPersonalReplay, takeRecorderInstruction = 'Press C to open the recorder.' }) {
   const win = dialog.ownerDocument.defaultView;
@@ -239,17 +240,12 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
   const results = dialog.querySelector('[data-body-results]');
   const speak = dialog.querySelector('[data-speak]');
   const close = dialog.querySelector('[data-close]');
-  const Recognition = win.SpeechRecognition || win.webkitSpeechRecognition;
-  const localSpeech = Boolean(Recognition && 'processLocally' in Recognition.prototype);
-  const unavailable = 'Voice is unavailable on this device. Type your movement.';
-  const stoppedMessage = 'Dictation stopped. Type your movement or try again.';
   const localGoalHelp = 'Open the NeuroTranslate launcher to check a movement goal.';
   const localTouchHelp = 'This forecast uses the local fingertip touch launcher. Open that launcher to run it.';
   for (const tip of dialog.querySelectorAll('[data-checkpoint-required]')) tip.hidden = !runJointGoal;
   const localModelLink = dialog.querySelector('[data-start-local-model]');
   if (localModelLink) localModelLink.hidden = Boolean(askTouch);
   const named = bindNamedTakes(dialog.querySelector('[data-named-takes]'), getLatestTake);
-  let recognition = null;
   let manifestRequest;
   let searchVersion = 0;
   const generated = bindWordMotion(dialog.querySelector('[data-word-motion]'), () => dismiss());
@@ -339,15 +335,15 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     }
   }
 
-  function stopVoice() {
-    if (!recognition) return;
-    const active = recognition;
-    recognition = null;
-    active.onresult = active.onend = active.onerror = null;
-    try { active.abort(); } catch { /* already ended */ }
-    speak.disabled = !localSpeech;
-    if (message.textContent === 'Listening…') message.textContent = stoppedMessage;
-  }
+  const voice = bindLocalVoice({
+    dialog, field, button:speak, help:dialog.querySelector('[data-voice-help]'), status:message,
+    onListen:clearSearch,
+    onTranscript(transcript) {
+      clearSearch();
+      field.value = transcript;
+    },
+  });
+  const stopVoice = voice.stop;
 
   function open() {
     if (dialog.open || !canOpen()) return;
@@ -356,14 +352,14 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     dialog.showModal();
     clearSearch();
     field.value = '';
-    message.textContent = localSpeech ? '' : unavailable;
-    speak.disabled = !localSpeech;
+    message.textContent = '';
+    voice.open();
     field.focus();
   }
 
   function dismiss(action = null, returnToGame = true) {
     if (!dialog.open) return;
-    stopVoice();
+    voice.close();
     clearSearch();
     dialog.close();
     generated.reset();
@@ -808,52 +804,6 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     openPanel('ns-open-spatial-replay', {bubbles:true, detail:{clipId}});
   }
 
-  function dictate() {
-    if (!dialog.open || recognition || !localSpeech) return;
-    clearSearch();
-    try {
-      const active = new Recognition();
-      active.processLocally = true;
-      if (active.processLocally !== true) throw new Error('On-device speech unavailable');
-      active.lang = 'en-US';
-      active.continuous = false;
-      active.interimResults = false;
-      active.onresult = event => {
-        if (recognition !== active || !dialog.open) return;
-        const transcript = event.results[0]?.[0]?.transcript;
-        if (typeof transcript !== 'string' || !transcript.trim()) return;
-        clearSearch();
-        field.value = transcript;
-        message.textContent = 'Check the words, then move or find a recording.';
-        field.focus();
-      };
-      active.onerror = event => {
-        if (recognition !== active) return;
-        const reasons = {
-          'not-allowed': 'Microphone permission was denied. Type your movement.',
-          'service-not-allowed': 'On-device dictation is unavailable. Type your movement.',
-          'language-not-supported': 'English dictation is unavailable on this device. Type your movement.',
-          'no-speech': 'No words heard. Type or try again.'
-        };
-        message.textContent = reasons[event.error] || stoppedMessage;
-      };
-      active.onend = () => {
-        if (recognition !== active) return;
-        recognition = null;
-        speak.disabled = false;
-        if (message.textContent === 'Listening…') message.textContent = 'No words heard. Type or try again.';
-      };
-      recognition = active;
-      speak.disabled = true;
-      message.textContent = 'Listening…';
-      field.focus({ preventScroll: true });
-      active.start();
-    } catch {
-      stopVoice();
-      message.textContent = unavailable;
-    }
-  }
-
   const listeners = [];
   function on(target, type, fn, capture = false) {
     target.addEventListener(type, fn, capture);
@@ -899,7 +849,6 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     const button = event.target.closest('button[data-clip-id]');
     if (button && results.contains(button)) openRecording(button.dataset.clipId);
   });
-  on(speak, 'click', dictate);
   on(dialog, 'cancel', e => { e.preventDefault(); dismiss(); });
   // Editing keys keep their ordinary browser behavior and never reach game handlers on window.
   for (const type of ['keydown', 'keyup']) on(dialog, type, e => e.stopPropagation());
@@ -919,6 +868,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
   return () => {
     dismiss(null, false);
     forgetNames();
+    voice.dispose();
     named.dispose();
     generated.dispose();
     reachStudy.dispose();

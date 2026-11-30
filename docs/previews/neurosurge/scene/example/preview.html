@@ -77,9 +77,10 @@
       <button type="button" data-command-example="point both feet down">Point both feet down</button>
     </div>
     <p role="status"></p>
+    <p id="ns-voice-help" data-voice-help aria-live="polite" hidden></p>
     <menu>
       <button type="submit">Move</button>
-      <button type="button" data-speak>Use voice</button>
+      <button type="button" data-speak aria-describedby="ns-voice-help">Use voice</button>
       <button type="button" data-close>Cancel</button>
       <button type="submit" data-find-body>Find body recording</button>
       <button type="submit" data-find-hand>Find hand recording</button>

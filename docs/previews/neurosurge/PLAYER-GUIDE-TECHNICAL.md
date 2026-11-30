@@ -136,7 +136,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-cursor-and-activity-2026-11-30/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-english-voice-2026-12-01/NeuroSurge-Lite.zip)
 
 ## Input and movement
 
@@ -168,7 +168,8 @@ During play, **F** and **C** work on the game canvas and toolbar buttons. Text f
 
 In the motion recorder, choose **Left arm from the side** or **Right arm from the side** for forward or backward arm movement. Face sideways with the chosen arm nearer the lens. The local tracker checks the face direction, torso width, landmark visibility and image detail. It measures elbow bend and the direction of the upper arm relative to the shoulder-to-hip line in the image. The virtual right shoulder uses a target from −60° to 180°, with 0° pointing down. The virtual left arm uses the upper-arm and wrist directions in the same picture plane. Live capture, video and timed pictures use the same estimate. Press **F** and enter **replay my take** or **replay my left arm take** after saving. The left comparison shows the signed image angle. Its rate uses the shorter turn across the overhead boundary. The right comparison shows the avatar target. The wrist-path study uses front-view arm takes.
 
-- **F** opens the Command box. Select an example, type an instruction or use **Use voice** where on-device dictation is available. Choose **Move** or press **Enter** to submit.
+- **F** opens the Command box. Fill the field with an example or type an instruction. Choose **Move** or press **Enter** to submit.
+- If offered, select **Set up English voice**. The browser may download US English speech files for its local recognizer. **Check voice again** repeats the readiness check. **Use voice** requests local dictation and may prompt for microphone access. Review or edit the resulting text and submit with **Move** or **Enter**. You can type during setup or when local recognition is unavailable.
 - **Both** applies a supported movement to the left and right joints. Enter `point both feet down`. You can also name an individual finger, thumb, big toe or the group of small toes on one foot.
 - **While** starts compatible joint movements in the same simulation update. Enter `raise both arms while bending both knees`. The player and mirror use the same joint commands, and the selected motor-strip regions light up. If two movements use the same joint control, use **then**.
 - **Then** joins up to four steps in order. A later step waits for the preceding movements to end. A new command or a direct movement input ends the queued sequence.
