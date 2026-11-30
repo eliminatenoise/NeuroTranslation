@@ -126,7 +126,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/pressure-pad-2026-11-30/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-controller-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Input and movement
 
@@ -150,7 +150,7 @@ Touch arrows use the same movement axes as WASD. The selected limb is shown in t
 
 For a controller with the browser’s standard mapping, the left stick moves the selected limb and the right stick aims. Each stick ignores values within 20% of its centre. Use the bumpers to choose a limb, the direction pad left or right to step between motor areas, and up or down to change the vertical aim. A activates the area under the aiming mark. The right trigger grips until released. Y switches views. X opens the Command box. The View or Back button opens the recorder, while Start pauses or resumes. B closes a panel or pauses play. Press the left stick to open or close the electrical map.
 
-Return both sticks to centre and release the buttons after switching between a panel and play or after bringing the game back into focus. On the touch panel, **Command** opens the Command box and **Recorder** opens motion capture. Video requires a separate **Start camera** action.
+After a controller reconnects or another takes its place, the game waits for both sticks to return to centre and all buttons to be released. Do the same when returning from a panel or bringing the game back into focus. On the touch panel, **Command** opens the Command box and **Recorder** opens motion capture. Video requires a separate **Start camera** action.
 
 ## Command box and camera
 

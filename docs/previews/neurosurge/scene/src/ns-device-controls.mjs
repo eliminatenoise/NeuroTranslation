@@ -32,7 +32,7 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
   const pointers = new Map();
   let lookContact = null;
   let touchAxes = REST, padAxes = REST, padGrip = false, grip = false;
-  let index = null, armed = false, previous = [], previousTime = null, padUsedGrip = false;
+  let activePad = null, armed = false, previous = [], previousTime = null, padUsedGrip = false;
   let getPads = typeof view.navigator?.getGamepads === 'function' ? () => view.navigator.getGamepads() : null;
   const gripButton = panel?.querySelector('[data-hold="grip"]');
 
@@ -66,6 +66,22 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
     padAxes = REST;
     padGrip = false;
     padUsedGrip = false;
+  }
+
+  function matchesPad(pad) {
+    return Boolean(pad && activePad && activePad.index === pad.index && activePad.id === pad.id);
+  }
+
+  function forgetPad() {
+    if (padUsedGrip) perform('cancel');
+    resetPad();
+    activePad = null;
+  }
+
+  if (getPads) {
+    listen(view, 'gamepaddisconnected', event => {
+      if (matchesPad(event.gamepad)) forgetPad();
+    });
   }
 
   function cancel() {
@@ -144,11 +160,10 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
     let pad;
     try { pad = Array.from(getPads()).find(device => device?.connected && device.mapping === 'standard'); }
     catch { getPads = null; }
-    const changedPad = (pad?.index ?? null) !== index;
+    const changedPad = pad ? !matchesPad(pad) : activePad !== null;
     if (changedPad) {
-      if (padUsedGrip) perform('cancel');
-      resetPad();
-      index = pad?.index ?? null;
+      forgetPad();
+      if (pad) activePad = {index: pad.index, id: pad.id};
     }
     if (!pad) return;
     const buttons = pad.buttons.map(button => button.pressed || button.value >= 0.55);
@@ -189,7 +204,7 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
     poll,
     cancel,
     readback() {
-      return {mode: previousMode, controllerConnected: index !== null, controllerReady: armed, touchShown: Boolean(panel && !panel.hidden)};
+      return {mode: previousMode, controllerConnected: activePad !== null, controllerReady: armed, touchShown: Boolean(panel && !panel.hidden)};
     },
     axes(keys) {
       if (touchAxes === REST && padAxes === REST) return keys;
