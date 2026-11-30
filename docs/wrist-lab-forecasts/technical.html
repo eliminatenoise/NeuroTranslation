@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wrist torque forecasts · Technical</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="guide">
+    <header class="intro">
+      <nav aria-label="Viewer and guide editions"><a href="index.html">Open the comparison</a><a href="simple.html">Simple</a></nav>
+      <h1>Wrist torque forecasts</h1>
+      <p>Technical</p>
+    </header>
+    <section class="panel">
+      <h2>Inputs, endpoints and groups</h2>
+      <p>The BHaM dynamometer records wrist-task torque. The Börner rig records handle torque and angle. The selected Börner trials are solo controls with zero logged spring command. The recorded clock determines valid within-trial windows.</p>
+      <p>Each issue uses eight earlier angle and torque positions at nominal 50 ms spacing, ending at 0 ms. Omit one to four trailing torque positions and retain the angle history. Forecast measured torque at +100, +300 and +600 ms. Both tasks use five-sample torque averages ending at each selected timestamp.</p>
+      <p>Example curves give fitting groups equal weight. Each window’s direction uses the sign of the last minus the first angle, with ties excluded. Angle excursions use the latest angle as zero and are divided by the largest absolute excursion within the window. Group units are people for BHaM and whole pairs for Börner. Example distance subtracts the measured mean from the forecast mean and takes the magnitude. Development error takes the absolute difference for each window before averaging, with equal weight per development group. It covers both directions at the selected omission and lead and uses N·m.</p>
+    </section>
+    <section class="panel">
+      <h2>Model comparisons</h2>
+      <p>Repeat the last observed torque or advance the most recent observed torque slope at 0.25 strength. The one-lab models each fit one acquisition source. The shared model trains the same temporal attention block and the same input and output layers on both. The model with separate input and output layers retains one shared temporal block. The fitted models use matched source draws and predict a signed change from the latest observed torque.</p>
+      <p>For all four omission lengths averaged at 300 ms, one-lab fits had lower development error than fully shared fitting at both sites. Separate mappings narrowed the difference. The result applies to these two acquisition settings. A separate reserve remains available for later evaluation. The export uses fitting curves and separate development summaries to replay precomputed forecasts.</p>
+    </section>
+    <section class="panel">
+      <h2>Offline use</h2>
+      <p>Extract the full bundle and open <strong>index.html</strong> or run the matching launcher. Select setup, angle direction, torque omission and lead. Reveal the later measurement to see its difference from each displayed example forecast. The table separates fitting-example averages and development-set errors. <a href="https://eliminatenoise.github.io/NeuroTranslation/wrist-lab-forecasts/NeuroTranslate-Wrist-Lab-Forecasts.zip">Download ZIP</a></p>
+    </section>
+    <section class="panel" id="sources">
+      <h2>Dataset credits</h2>
+      <p>Díaz and colleagues, <em>BHaM: Biomechanics Hand Modeling Dataset</em>, version 6. The example curves are adapted from equal-weight aggregates of the recorded fitting windows. <a href="https://doi.org/10.34740/kaggle/ds/7895310">Dataset</a> · <a href="https://doi.org/10.1038/s41597-026-06939-4">Study</a></p>
+      <p>Cheng, Börner, Carboni and colleagues, <em>Physically interacting humans regulate muscle coactivation to improve visuo-haptic perception</em>, Figshare version 1. The example curves are adapted from equal-weight aggregates of the final solo controls. <a href="https://doi.org/10.6084/m9.figshare.21750335.v1">Dataset</a> · <a href="https://doi.org/10.1152/jn.00420.2022">Study</a></p>
+      <p>Both datasets and the derived measurement aggregates follow <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. Project viewer code is CC0. See the dataset versions, aggregation steps and data-file checksum. <a href="source.json">Source record</a></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wrist torque forecasts · Simple</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="guide">
+    <header class="intro">
+      <nav aria-label="Viewer and guide editions"><a href="index.html">Open the comparison</a><a href="technical.html">Technical</a></nav>
+      <h1>Wrist torque forecasts</h1>
+      <p>Simple</p>
+    </header>
+    <section class="panel">
+      <h2>Compare a forecast with a measurement</h2>
+      <ol>
+        <li>Choose a lab. BHaM used a machine that guided the wrist while measuring its turning force. In the Börner study, people turned a handle to follow a target on a screen. A sensor measured the turning force at the handle.</li>
+        <li>Choose an increasing or decreasing recorded angle. The first and last angle readings set the direction on the lab’s own scale. The examples use windows where those two readings differ.</li>
+        <li>Choose 50, 100, 150 or 200 milliseconds of the newest torque readings to leave out. A millisecond is one thousandth of a second. The models still have the earlier torque readings and the wrist angle up to time zero. Time zero is when they forecast.</li>
+        <li>Pick 100, 300 or 600 milliseconds ahead. Use <strong>Show measured outcome</strong> to compare the forecasts with the value the lab later recorded.</li>
+      </ol>
+      <p>Torque is the turning effect of a force. Think of pushing on the end of a wrench. The further your hand is from the bolt, the greater the torque from the same push. The lab recordings here report torque in newton-metres (N·m).</p>
+      <p>Each example uses eight earlier times. The times are spaced about 50 milliseconds apart. The torque at each selected time averages five successive sensor readings ending at that time. The Börner examples come from the final solo trials, when the rig logged zero torque from its programmed spring.</p>
+    </section>
+    <section class="panel">
+      <h2>What each forecast uses</h2>
+      <ul>
+        <li><strong>Repeat last reading</strong> carries forward the most recent torque reading that was available.</li>
+        <li><strong>Damped torque trend</strong> uses the change between the last two available torque readings and continues it at one quarter of its strength.</li>
+        <li><strong>One lab</strong> uses a model trained on recordings from the selected lab.</li>
+        <li><strong>Both labs</strong> uses a model trained on recordings from both labs with the same input and output layers.</li>
+        <li><strong>Both labs, separate inputs and outputs</strong> uses one shared part to look through the earlier readings. Each lab has its own layers for bringing readings into the model and turning its output into a torque forecast.</li>
+      </ul>
+      <p>The models learn how far to move their forecast away from the last torque reading they saw. Where two models both trained on recordings from the same lab, they used the same draws from that lab. This lets the comparison examine what changes when recordings from the other lab are added.</p>
+    </section>
+    <section class="panel">
+      <h2>Example and development scores</h2>
+      <p>The example brings together windows from people or pairs whose recordings were available for training. It gives each group the same weight. To compare the shape of each movement, the angle plot puts the angle at time zero at zero on the chart. It scales the earlier angles by the largest change within that window. The torque plot keeps the physical unit.</p>
+      <p>The example column compares an average forecast with an average measurement. Errors in different directions can cancel in those averages. The development column measures the absolute error for each forecast before averaging across a separate set of people or pairs. Each person or pair again receives the same weight. Use that column to compare models. It covers both directions even when you show just one example direction.</p>
+      <p>In the earlier comparison at 300 ms, the one-lab fits had lower average development error than the fully shared fit at both sites when all four amounts of missing data were averaged. The model with separate input and output layers narrowed the difference. The result applies to these two acquisition settings. A separate reserve remains available for later evaluation.</p>
+    </section>
+    <section class="panel">
+      <h2>Use the viewer offline</h2>
+      <p>Download and extract the complete ZIP. Open <strong>index.html</strong> or use the launcher for your computer. The complete bundle runs offline in a browser using saved forecasts. <a href="https://eliminatenoise.github.io/NeuroTranslation/wrist-lab-forecasts/NeuroTranslate-Wrist-Lab-Forecasts.zip">Download ZIP</a></p>
+      <p>The original datasets are available under CC BY 4.0. <a href="https://doi.org/10.34740/kaggle/ds/7895310">BHaM dataset</a> · <a href="https://doi.org/10.6084/m9.figshare.21750335.v1">Börner dataset</a> · <a href="technical.html#sources">Attribution and methods</a></p>
+    </section>
+  </main>
+</body>
+</html>

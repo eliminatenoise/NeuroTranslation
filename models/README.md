@@ -39,6 +39,8 @@ The walking force models use past muscle and force readings to look 100 millisec
 
 ## Study readers
 
+- Use [Wrist torque forecasts](https://eliminatenoise.github.io/NeuroTranslation/wrist-lab-forecasts/) to compare five methods on matching recorded cases within each of two labs. Choose how many readings to leave out, then reveal the later torque. [Download the offline viewer](https://eliminatenoise.github.io/NeuroTranslation/wrist-lab-forecasts/NeuroTranslate-Wrist-Lab-Forecasts.zip).
+
 [Zebrafish tail-angle forecasts across 12 recordings](https://eliminatenoise.github.io/NeuroTranslation/optic-flow-recordings/) · [Model and reports (ZIP)](optic-flow-recordings/Optic-Flow-Recordings.zip). Run seven forecasts with the fitted models and read both editions.
 
 [Optic-flow tail-variation forecast](https://eliminatenoise.github.io/NeuroTranslation/optic-flow-tail-variation/) · [Offline reader](optic-flow-tail-variation/Optic-Flow-Tail-Variation.zip). Compare four forecasts of the spread of tail angles in the next 100 milliseconds using one zebrafish recording.
