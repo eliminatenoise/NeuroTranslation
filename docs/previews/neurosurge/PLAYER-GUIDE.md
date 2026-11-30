@@ -134,7 +134,7 @@ Press **C** and choose **Forecast a tracked point** in the idle live-camera reco
 
 ## Play with the keyboard
 
-Choose **Play Full** or **Play Lite**. Both let you explore the same virtual body. Lite compresses the same body shapes into smaller downloads. To play without an internet connection, extract the Lite ZIP, install Node.js 18 or later, and open the launcher for your computer inside the **lite** folder.
+Choose **Play Full** or **Play Lite**. Both let you explore the same virtual body. Lite compresses the same body shapes into smaller downloads. Extract the Full or Lite ZIP and install Node.js 18 or later. Open the launcher for your computer in `full` for Full or `lite` for Lite.
 
 Select **Resume** if the pause menu is open. Press **Enter** to advance through the opening instructions. With the picture selected, press **Right Arrow** to aim at the next coloured area of the brain. **Left Arrow** steps in the other direction. Read the body-part name at the aiming mark and watch that part of the virtual body move.
 
@@ -144,7 +144,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-controller-disconnect-2026-12-01/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-controller-grip/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-controller-grip/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
@@ -175,7 +175,7 @@ Press and drag on a limb to move the joint you pressed on. Press **Space** to gr
 
 **Touchscreen.** Tap a limb chip to choose which part you move. Hold an arrow on the left side of the screen to move that limb. Drag **Look** or swipe across an empty part of the scene to look around. Tap a coloured area on the brain to activate it. You can also use **Previous motor area** and **Next motor area** to find the one you want, then tap **Activate**. Hold **Grip** to take hold and lift your finger to let go. **View** switches the way you look at the scene. Use **Touch controls** to hide or show the buttons.
 
-**Controller.** Connect a controller your browser recognises, press a button to wake it and release it before playing. The left stick moves the selected limb and the right stick looks around. The left and right bumpers choose a limb. The direction pad moves between motor areas or changes the vertical aim. A activates the area you are aiming at, and the right trigger grips while held. Y switches views. X opens the Command box and the View or Back button opens the motion recorder. Start pauses or resumes. B closes an open panel or brings up the pause screen. Press the left stick in to open or close the electrical map. The game ignores movement within the first fifth of either stick’s range from the centre. When you reconnect a controller or switch to another one, let both sticks spring back to the middle and take your fingers off the buttons. You can then move again. Do this after closing a panel or returning to the game too.
+**Controller.** Connect a controller your browser recognises, press a button to wake it and release it before playing. The left stick moves the selected limb and the right stick looks around. The left and right bumpers choose a limb. The direction pad moves between motor areas or changes the vertical aim. A activates the area you are aiming at, and the right trigger grips while held. Y switches views. X opens the Command box and the View or Back button opens the motion recorder. Start pauses or resumes. B closes an open panel or brings up the pause screen. Press the left stick in to open or close the electrical map. The game ignores movement within the first fifth of either stick’s range from the centre. When you reconnect a controller or switch to another one, let both sticks spring back to the middle and take your fingers off the buttons. You can then move again. Do this after closing a panel or returning to the game too. If you unplug a controller while holding its trigger, the game releases that grip. If you are still holding Space or the touch Grip control, the game keeps holding. You can keep looking and moving with the other controls.
 
 Tap **Command** to enter a movement or **Recorder** to follow your movement. Choose **Start camera** in the recorder when you are ready.
 

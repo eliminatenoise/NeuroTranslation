@@ -7029,7 +7029,7 @@ export function start(params = {}) {
   let cameraOpenAfterUnlock = null;
   let dialogResumeAfterUnlock = null;
   let tick = null, controlsApi = null, cs = null, sim = null, simState = null;
-  let deviceInputs = null, deviceOwnsSpace = false;
+  let deviceInputs = null;
   const frameTimer = createFrameTimer(); // 18 November 2026 (performance): frame time by part (ns-perf; inspect().perf)
   /* 19 November 2026 (performance): what is under the crosshair (targetsAt: a ray against every drawn mesh, 2 to 6 ms)
    * was asked on every frame. While nothing is pressed, held, carried or reached for and no input event arrived, the
@@ -7857,7 +7857,6 @@ export function start(params = {}) {
    * and the simulation clock are kept. waitingRecords: the overflow count when the cause is an overfull queue. */
   function cancelPendingGameplay(reason, waitingRecords = null) {
     deviceInputs?.cancel();
-    deviceOwnsSpace = false;
     cameraOpenAfterUnlock = null;
     dialogResumeAfterUnlock = null;
     endActionSequence();
@@ -9028,11 +9027,23 @@ export function start(params = {}) {
       if (playerCamera) cs = base.setPitchLimits(cs, { minDeg: -89, maxDeg: 89 });
       // Shell gating: DOM key presses, clicks and look drive the game only while it is playing (key releases and focus
       // loss always apply, so nothing can stick); look deltas use the persisted sensitivity and invert-Y.
+      // Keyboard Space and the combined touch/controller grip drive one physical hold.
+      const gripSources = new Set();
+      let gripStartedByDevice = false;
       const gated = Object.freeze({
         ...base,
 
         keyDown: (s, code, t, o) => {
           if (!shellIsPlaying(shellState)) return s;
+          if (code === 'Space') {
+            const byDevice = o?.directGrip === true;
+            // A blur, pause or other safety release also starts a new grip epoch.
+            if (!s.keys.Space) {
+              gripSources.clear();
+              gripStartedByDevice = byDevice;
+            }
+            gripSources.add(byDevice ? 'device' : 'keyboard');
+          }
           const next = base.keyDown(s, code, t, o);
           if (code !== 'Space' || !appliedSize || next.events.length === s.events.length) return next;
           const event = next.events.at(-1);
@@ -9047,8 +9058,13 @@ export function start(params = {}) {
           const brainAnchor = picked?.target === 'brain' ? brainPointLocal(picked.pick.pointWorldM) : null;
           return { ...next, events: [...next.events.slice(0, -1), { ...event, graspPick: { picked, brainAnchor } }] };
         },
-        keyUp: (s, code, t, o) => code === 'Space' && deviceOwnsSpace && !o?.releaseGrip
-          ? s : base.keyUp(s, code, t, o),
+        keyUp: (s, code, t, o) => {
+          if (code !== 'Space' || !s.keys.Space) return base.keyUp(s, code, t, o);
+          gripSources.delete(o?.releaseGrip ? 'device' : 'keyboard');
+          if (gripSources.size) return s;
+          // A trigger hold finishes with release, even if a keyboard press took it over.
+          return base.keyUp(s, code, t, gripStartedByDevice ? { ...o, releaseGrip: true } : o);
+        },
         // A press behind an overlay is not recorded either (an arrow consumer must not see it after the resume).
         buttonDown: (s, t, o) => (shellIsPlaying(shellState) ? base.buttonDown(s, t, o) : s),
         click: (s, t, o) => (shellIsPlaying(shellState) ? base.click(s, t, o) : s),
@@ -9140,17 +9156,16 @@ export function start(params = {}) {
               return;
             }
             if (!shellIsPlaying(shellState)) return;
-            manualOverride();
+            if (action !== 'grip' || value) manualOverride();
             if (action === 'look') cs = gated.pointerMove(base.pointerLeave(cs), value[0], value[1], at);
             if (action === 'up' || action === 'down') cs = gated.lookKey(base.pointerLeave(cs), action === 'up' ? 1 : -1, at);
             if (action === 'previous' || action === 'next') cs = gated.areaKey(base.pointerLeave(cs), action === 'next' ? 1 : -1, at);
             if (action === 'activate') cs = gated.click(base.tap(base.pointerLeave(cs), at), at);
             if (action === 'grip') {
-              if (value && !cs.keys.Space) {
-                deviceOwnsSpace = true;
-                cs = gated.keyDown(base.pointerLeave(cs), 'Space', at, {directGrip: true});
-              } else if (!value && deviceOwnsSpace) {
-                deviceOwnsSpace = false;
+              if (value) {
+                const input = cs.keys.Space ? cs : base.pointerLeave(cs);
+                cs = gated.keyDown(input, 'Space', at, {directGrip: true});
+              } else {
                 cs = gated.keyUp(cs, 'Space', at, {releaseGrip: true});
               }
             }

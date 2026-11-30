@@ -72,10 +72,10 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
   }
 
   function forgetPad() {
-    // A released trigger no longer owns the current mouse, keyboard or touch gesture.
-    if (padGrip) perform('cancel');
     resetPad();
     activePad = null;
+    // Release only the controller's share of grip. A touch contact may still own it.
+    syncGrip();
   }
 
   if (getPads) {
