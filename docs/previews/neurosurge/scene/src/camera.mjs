@@ -146,6 +146,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     return choices[limb].motion + ' tracking.';
   }
   function resetTracking(session, expiresAt) {
+    clearTimeout(session.watchdog);
+    session.poseExpiresAt = undefined;
     if (expiresAt!==undefined) pointView?.reset();
     liveBends?.reset();
     fingerFeedback?.reset();
@@ -158,8 +160,9 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   function watchFrame(session, capturedAt) {
     clearTimeout(session.watchdog);
     const expiresAt = capturedAt + MAX_FRAME_AGE_MS;
+    session.poseExpiresAt = expiresAt;
     session.watchdog = setTimeout(() => {
-      if (current !== session) return;
+      if (current !== session || session.poseExpiresAt !== expiresAt) return;
       const waiting = session.lastFrameAt === capturedAt;
       resetTracking(session, expiresAt);
       if (session.kind === 'clip') show(WAITING_FOR_CLIP_FRAME, true);
@@ -619,35 +622,31 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
           // A selection can change (and change back) while inference is in flight.
           const capturedAt = session.frameTime;
           session.frameTime = null;
-          if (data.selection === selection) {
-            const now = performance.now();
-            const age = now - capturedAt;
-            const fresh = !track.muted && age < MAX_FRAME_AGE_MS;
-            const observed = fresh ? data.result : null;
-            const tracked = calibratedPose(session.knees, limb, observed, now);
-            let result = tracked;
-            if (liveBends?.wantsPoints()) {
-              if (fresh) result = liveBends.observe(capturedAt, data.xy, result);
-              else liveBends.reset();
-            }
-            if (cuePractice?.wants()) cuePractice.observe(capturedAt,fresh?data.fingerAngles:null);
-            if (glovePractice?.wants()) glovePractice.observe(capturedAt,fresh?data.fingerAngles:null);
-            if (personalHand?.wants()) personalHand.observe(capturedAt,fresh?data.fingerAngles:null,fresh?data.limbPaths:null);
-            if (fingerFeedback?.wants()) {
-              if (fresh) result = fingerFeedback.observe(capturedAt, data.fingerAngles, result, data.fingerSources);
-              else fingerFeedback.reset();
-            }
-            emit(result, limb);
-            const paths=movementPaths?.observe(capturedAt,fresh?data.limbPaths:null,...session.frameSize);
-            preview.draw(data.limbPaths, result, ...session.frameSize,paths);
-            if (fresh) feedback.show(choices[limb].parts, observed, tracked);
-            else feedback.clear();
-            if (take.recording && data.wrists) take.observe(tracked, capturedAt, false, data.wrists, data.armGeometry);
-            else take.observe(tracked, capturedAt);
-            show(fresh ? handTrackingMessages[data.handStatus] ?? trackingMessage(result) : WAITING_FOR_VIDEO, true);
-            if (fresh) watchFrame(session, capturedAt);
-            else clearTimeout(session.watchdog);
+          if (data.selection !== selection) return waitForFrame(session);
+          const now = performance.now();
+          if (track.muted || now - capturedAt >= MAX_FRAME_AGE_MS) {
+            // An expired reply cannot supply an observation on the capture clock.
+            if (track.muted) resetTracking(session);
+            else if (session.poseExpiresAt !== undefined) resetTracking(session, session.poseExpiresAt);
+            show(WAITING_FOR_VIDEO, true);
+            return waitForFrame(session);
           }
+          const observed = data.result;
+          const tracked = calibratedPose(session.knees, limb, observed, now);
+          let result = tracked;
+          if (liveBends?.wantsPoints()) result = liveBends.observe(capturedAt, data.xy, result);
+          if (cuePractice?.wants()) cuePractice.observe(capturedAt, data.fingerAngles);
+          if (glovePractice?.wants()) glovePractice.observe(capturedAt, data.fingerAngles);
+          if (personalHand?.wants()) personalHand.observe(capturedAt, data.fingerAngles, data.limbPaths);
+          if (fingerFeedback?.wants()) result = fingerFeedback.observe(capturedAt, data.fingerAngles, result, data.fingerSources);
+          emit(result, limb);
+          const paths = movementPaths?.observe(capturedAt, data.limbPaths, ...session.frameSize);
+          preview.draw(data.limbPaths, result, ...session.frameSize, paths);
+          feedback.show(choices[limb].parts, observed, tracked);
+          if (take.recording && data.wrists) take.observe(tracked, capturedAt, false, data.wrists, data.armGeometry);
+          else take.observe(tracked, capturedAt);
+          show(handTrackingMessages[data.handStatus] ?? trackingMessage(result), true);
+          watchFrame(session, capturedAt);
           waitForFrame(session);
         }
       };
@@ -707,7 +706,6 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       onStatus() { if (current === session && !video.paused) show(WAITING_FOR_CLIP_FRAME, true); },
       onReset() {
         if (current !== session) return;
-        clearTimeout(session.watchdog);
         resetTracking(session);
         show(video.paused ? 'Video paused. Press Play to continue.' : WAITING_FOR_CLIP_FRAME, true);
       },

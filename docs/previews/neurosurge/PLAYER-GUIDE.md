@@ -66,6 +66,10 @@ The average coverage difference across the eight people was about 18 percentage 
 
 [HOT3D recordings and optical tracking](https://facebookresearch.github.io/hot3d/) · [EMG-Finger-Kinematics recordings](https://doi.org/10.5281/zenodo.19453843)
 
+## Replay a camera take
+
+Press C, choose Right arm and select Start camera. Select Record take and move the arm while the game shows it following you. Select Finish take, then press F, type ‘replay my right arm take’ and press Enter. When a tracked pose expires while waiting for the next result, the game lets go 1.2 seconds after the camera captured that pose. Replay keeps that release time even if an old result arrives later. A result that arrives while the frame is still fresh keeps the time when the camera captured it.
+
 ## Finding a hand the camera missed
 
 Press C, choose Live camera or Recorded video, then choose one or both hands. Select Start camera or Play video. If the tracker loses a hand, you can turn on “Search smaller image regions for missing hands” while you play. The game checks smaller areas inside the same picture. It checks the next frame before accepting a new hand estimate. This takes extra time. Your view of the game keeps the framing you chose.
@@ -134,7 +138,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-controller-2026-11-30/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-replay-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Move a body part from the brain
 

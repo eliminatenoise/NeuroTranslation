@@ -62,6 +62,10 @@ The optical-minus-camera coverage difference was −17.8 percentage points (pair
 
 [HOT3D recordings and optical tracking](https://facebookresearch.github.io/hot3d/) · [EMG-Finger-Kinematics recordings](https://doi.org/10.5281/zenodo.19453843)
 
+## Replay a camera take
+
+Press C, choose Right arm and select Start camera. Select Record take and then Finish take. Press F, type ‘replay my right arm take’ and press Enter. While waiting for a new result, a pose expires at its capture time plus 1,200 ms. The saved take keeps that expiry when an overdue result arrives before or after the expiry callback. Accepted frames keep their original capture timestamps.
+
 ## Finding a hand the camera missed
 
 Select a hand in the live camera or recorded-video controls. Enable “Search smaller image regions for missing hands” to run up to two additional detector passes on a frame. The tracker must locate the same wrist in a second frame before adding the estimate. It searches copies of the camera image inside the tracker. Both games keep the player’s chosen view.
@@ -126,7 +130,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-controller-2026-11-30/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-replay-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Input and movement
 
