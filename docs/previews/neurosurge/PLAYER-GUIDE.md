@@ -144,7 +144,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-live-forecast-timing-2026-12-01/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-controller-disconnect-2026-12-01/NeuroSurge-Lite.zip)
 
 ## Move a body part from the brain
 

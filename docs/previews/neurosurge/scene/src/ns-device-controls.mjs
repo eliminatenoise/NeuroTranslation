@@ -32,7 +32,7 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
   const pointers = new Map();
   let lookContact = null;
   let touchAxes = REST, padAxes = REST, padGrip = false, grip = false;
-  let activePad = null, armed = false, previous = [], previousTime = null, padUsedGrip = false;
+  let activePad = null, armed = false, previous = [], previousTime = null;
   let getPads = typeof view.navigator?.getGamepads === 'function' ? () => view.navigator.getGamepads() : null;
   const gripButton = panel?.querySelector('[data-hold="grip"]');
 
@@ -65,7 +65,6 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
     previousTime = null;
     padAxes = REST;
     padGrip = false;
-    padUsedGrip = false;
   }
 
   function matchesPad(pad) {
@@ -73,7 +72,8 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
   }
 
   function forgetPad() {
-    if (padUsedGrip) perform('cancel');
+    // A released trigger no longer owns the current mouse, keyboard or touch gesture.
+    if (padGrip) perform('cancel');
     resetPad();
     activePad = null;
   }
@@ -194,7 +194,6 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
         if (pressed(action)) perform(action);
       }
       padGrip = buttons[BUTTON.grip] === true;
-      if (padGrip) padUsedGrip = true;
       syncGrip();
     }
     previous = buttons;
