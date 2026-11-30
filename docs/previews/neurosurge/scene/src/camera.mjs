@@ -789,6 +789,9 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   }
 
   function leave() { if (current || take?.playing) stop(); }
+  function stopUnfocusedCamera() {
+    if (current?.kind === 'camera') stop();
+  }
   function hide() { if (document.hidden) { clearVideoTake(); clearPictureTake(); leave(); } }
   function forget() {
     if (fileInput) clearFiles();
@@ -804,6 +807,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     }
     return true;
   }
+  window.addEventListener('blur', stopUnfocusedCamera);
   window.addEventListener('pagehide', forget);
   document.addEventListener('visibilitychange', hide);
   return {
@@ -885,6 +889,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       forget();
       pointView?.dispose();personalHand?.dispose();
       navigator.mediaDevices?.removeEventListener?.('devicechange', refreshCameras);
+      window.removeEventListener('blur', stopUnfocusedCamera);
       window.removeEventListener('pagehide', forget);
       document.removeEventListener('visibilitychange', hide);
       panel?.remove();
