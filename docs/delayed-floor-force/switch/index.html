@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="weights.js"></script>
   <script defer src="runtime.js"></script>
+  <script defer src="blend.js"></script>
   <script defer src="examples.js"></script>
   <script defer src="view.js"></script>
 </head>
@@ -79,6 +80,13 @@
           <p class="method" id="forecast-method"></p>
           <p id="forecast-error" class="error" hidden></p>
         </div>
+        <section class="blend" aria-labelledby="blend-title" aria-describedby="blend-description">
+          <div class="blend-heading">
+            <h3 id="blend-title">Force Switch blend</h3>
+            <p><span id="blend-value">—</span> <span class="unit">N·s</span></p>
+          </div>
+          <p id="blend-description">When the trained model runs, the blend takes 95% of its forecast and 5% of the recent trend. Both values match when all eight readings are available or when the switch holds the last reading steady.</p>
+        </section>
         <dl class="comparators" aria-label="Simple forecasts">
           <div><dt>Hold steady</dt><dd><span id="hold-value">—</span> N·s <span id="hold-error" class="error" hidden></span></dd></div>
           <div><dt>Recent trend</dt><dd><span id="trend-value">—</span> N·s <span id="trend-error" class="error" hidden></span></dd></div>
@@ -93,6 +101,7 @@
 
     <footer class="sources">
       <p>The forecast gives the accumulated force, or impulse, in newton-seconds. The <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/delayed-floor-force/treadmill-switch">treadmill comparison</a> covers 41 people and both force conditions.</p>
+      <p>In a separate <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/delayed-floor-force/gaitrec">GaitRec benchmark</a> with an 80 ms gap, the average absolute error across people fell from 14.6071 to 14.1542 N·s. The test used 58,462 windows from 670 people with a foot on the force plate. The blend reduced error for 533 people. It added a little error when the earlier force was falling.</p>
       <p>Recorded examples are from Fukuchi, Fukuchi and Duarte. <a href="https://doi.org/10.6084/m9.figshare.5722711.v2">Dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="example-sources.json">Recording details</a></p>
     </footer>
   </main>

@@ -17,5 +17,16 @@
     "maximum_error_N_s": 1.52587890625e-05,
     "maximum_simple_error_N_s": 0
   },
-  "calculation_scope": "Compare forecasts to the same published Python checkpoint on both tested input modes. Example measurements are from the linked treadmill data and kept separate from forecast input."
+  "calculation_scope": "Compare forecasts to the same published Python checkpoint on both tested input modes. Example measurements are from the linked treadmill data and kept separate from forecast input.",
+  "force_switch_blend": {
+    "code": "blend.js",
+    "scope": "Uses the same stored FP32 forecast and unchanged hold and trend controls.",
+    "mix_only_when": "80 ms gap and the most recent visible average is at least 20 N.",
+    "mix_weights": {
+      "mixed_attention": 0.95,
+      "recent_trend": 0.05
+    },
+    "unchanged_when": "The complete-history and quiet branches return the original switch forecast.",
+    "held_result": "https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/delayed-floor-force/gaitrec"
+  }
 }

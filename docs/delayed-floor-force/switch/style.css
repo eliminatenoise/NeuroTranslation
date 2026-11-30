@@ -113,6 +113,11 @@ th,td { padding: .36rem .2rem; text-align: left; border-bottom: 1px solid var(--
 }
 .unit { color: #c0ddd0; font-size: 1rem; font-weight: 520; letter-spacing: 0; }
 .method { color: #a4e9c4; font-weight: 680; }
+.blend { margin-top: 1rem; padding: .74rem .84rem; border-radius: .48rem; background: #20483d; }
+.blend-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem .7rem; }
+.blend-heading h3 { margin: 0; font-size: .92rem; font-weight: 660; }
+.blend-heading p { font-size: 1.14rem; font-weight: 630; font-variant-numeric: tabular-nums; }
+#blend-description { margin-top: .38rem; color: #d6e8dd; font-size: .82rem; }
 .comparators { display: grid; gap: .75rem; margin: 1rem 0; font-variant-numeric: tabular-nums; }
 .comparators div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem .7rem; align-items: baseline; }
 .comparators dd { margin: 0; font-weight: 630; }

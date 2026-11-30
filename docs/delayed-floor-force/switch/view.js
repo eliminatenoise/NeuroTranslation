@@ -3,8 +3,9 @@
 
   const byId = id => document.getElementById(id);
   const model = globalThis.NeuroTranslateForce;
+  const blend = globalThis.NeuroTranslateForceBlend;
   const examples = globalThis.NeuroTranslateForceExamples;
-  if (typeof model?.predict !== 'function' || !Array.isArray(examples) || !examples.length) {
+  if (typeof model?.predict !== 'function' || typeof blend !== 'function' || !Array.isArray(examples) || !examples.length) {
     byId('load-error').hidden = false;
     return;
   }
@@ -25,6 +26,7 @@
     reveal: byId('reveal'),
     status: byId('forecast-status'),
     method: byId('forecast-method'),
+    blendValue: byId('blend-value'),
   };
   const outputs = [
     {key:'forecast_N_s', value:byId('forecast-value'), error:byId('forecast-error')},
@@ -201,9 +203,11 @@
 
   function displayResult(result,message) {
     state.result = result;
+    const blendValue = result ? format(blend(result)) : '—';
     for (const item of outputs) item.value.textContent = result ? format(result[item.key]) : '—';
+    elements.blendValue.textContent = blendValue;
     elements.method.textContent = result ? methods[result.method] : '';
-    elements.status.textContent = message;
+    elements.status.textContent = result ? message+' The Force Switch blend is '+blendValue+' N·s.' : message;
     showMeasurement();
   }
 
