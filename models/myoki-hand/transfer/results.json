@@ -1,0 +1,635 @@
+{
+  "lead_ms": 300,
+  "maximum_observed_target_slip_ms": 10.000384000000281,
+  "unit": "degrees in the source-reported joint coordinates",
+  "fresh_source_fitting_people_in_the_pooled_arm": 5,
+  "selection_people": 2,
+  "evaluation_people": 3,
+  "raw_source_recordings_per_evaluated_instrument": 48,
+  "promotion_threshold_gain_deg": 0.25,
+  "qualified_learned_transfer_candidates": [],
+  "frozen_comparison": {
+    "glove-five": {
+      "people": 3,
+      "trials": 48,
+      "scored_trials": 48,
+      "scheduled": 28957,
+      "issued": 28957,
+      "scored": 28813,
+      "mean_deg": {
+        "hold": 1.5730915552652247,
+        "damped_trend": 0.6163945850812009,
+        "as_reported": 2.147643855189242,
+        "current_pose_anchor": 1.9164679506208024,
+        "limited_development_selection": 0.6163945850812009
+      },
+      "per_joint_deg": {
+        "hold": {
+          "thumb": 1.3022388928375503,
+          "index": 1.647927993066114,
+          "middle": 1.711538533678216,
+          "ring": 1.7652545685660435,
+          "little": 1.4384977881782006
+        },
+        "damped_trend": {
+          "thumb": 0.48131421034431127,
+          "index": 0.6579548278367547,
+          "middle": 0.6830884068140376,
+          "ring": 0.6996466789548541,
+          "little": 0.5599688014560468
+        },
+        "as_reported": {
+          "thumb": 3.0959759003355156,
+          "index": 1.693903051603904,
+          "middle": 2.043032074338925,
+          "ring": 2.138072388354279,
+          "little": 1.767235861313586
+        },
+        "current_pose_anchor": {
+          "thumb": 1.2937533071656013,
+          "index": 1.60931676459719,
+          "middle": 2.05808027363117,
+          "ring": 2.382716353693871,
+          "little": 2.238473054016182
+        },
+        "limited_development_selection": {
+          "thumb": 0.48131421034431127,
+          "index": 0.6579548278367547,
+          "middle": 0.6830884068140376,
+          "ring": 0.6996466789548541,
+          "little": 0.5599688014560468
+        }
+      },
+      "comparisons": {
+        "as_reported": {
+          "hold": {
+            "mean_deg": -0.5745522999240172,
+            "paired_95_pct_deg": [
+              -0.6164181237619868,
+              -0.5229909487206685
+            ],
+            "people_improved": 0
+          },
+          "damped_trend": {
+            "mean_deg": -1.5312492701080413,
+            "paired_95_pct_deg": [
+              -1.644483751015488,
+              -1.4299903667590856
+            ],
+            "people_improved": 0
+          }
+        },
+        "current_pose_anchor": {
+          "hold": {
+            "mean_deg": -0.34337639535557796,
+            "paired_95_pct_deg": [
+              -0.3778429870419979,
+              -0.29483817998516515
+            ],
+            "people_improved": 0
+          },
+          "damped_trend": {
+            "mean_deg": -1.3000733655396017,
+            "paired_95_pct_deg": [
+              -1.4163309822799846,
+              -1.2235855265116873
+            ],
+            "people_improved": 0
+          }
+        },
+        "limited_development_selection": {
+          "hold": {
+            "mean_deg": 0.9566969701840238,
+            "paired_95_pct_deg": [
+              0.8457425394696894,
+              1.121492802294819
+            ],
+            "people_improved": 3
+          },
+          "damped_trend": {
+            "mean_deg": 0.0,
+            "paired_95_pct_deg": [
+              0.0,
+              0.0
+            ],
+            "people_improved": 0
+          }
+        }
+      }
+    },
+    "glove-four": {
+      "people": 3,
+      "trials": 48,
+      "scored_trials": 48,
+      "scheduled": 28957,
+      "issued": 28957,
+      "scored": 28813,
+      "mean_deg": {
+        "hold": 1.6408047208721435,
+        "damped_trend": 0.6501646787654233,
+        "as_reported": 2.324216471983647,
+        "current_pose_anchor": 2.066094614049186,
+        "limited_development_selection": 0.6501646787654233
+      },
+      "per_joint_deg": {
+        "hold": {
+          "index": 1.647927993066114,
+          "middle": 1.711538533678216,
+          "ring": 1.7652545685660435,
+          "little": 1.4384977881782006
+        },
+        "damped_trend": {
+          "index": 0.6579548278367547,
+          "middle": 0.6830884068140376,
+          "ring": 0.6996466789548541,
+          "little": 0.5599688014560468
+        },
+        "as_reported": {
+          "index": 1.8152360027617165,
+          "middle": 2.2303418811671896,
+          "ring": 2.572080558570682,
+          "little": 2.679207445435002
+        },
+        "current_pose_anchor": {
+          "index": 1.5919058260412686,
+          "middle": 2.055776788848585,
+          "ring": 2.380320664208961,
+          "little": 2.2363751770979285
+        },
+        "limited_development_selection": {
+          "index": 0.6579548278367547,
+          "middle": 0.6830884068140376,
+          "ring": 0.6996466789548541,
+          "little": 0.5599688014560468
+        }
+      },
+      "comparisons": {
+        "as_reported": {
+          "hold": {
+            "mean_deg": -0.683411751111504,
+            "paired_95_pct_deg": [
+              -0.9143646235073684,
+              -0.5306824708026592
+            ],
+            "people_improved": 0
+          },
+          "damped_trend": {
+            "mean_deg": -1.6740517932182242,
+            "paired_95_pct_deg": [
+              -1.84134879018148,
+              -1.4201217983025358
+            ],
+            "people_improved": 0
+          }
+        },
+        "current_pose_anchor": {
+          "hold": {
+            "mean_deg": -0.4252898931770423,
+            "paired_95_pct_deg": [
+              -0.4681457084926568,
+              -0.3607871021675204
+            ],
+            "people_improved": 0
+          },
+          "damped_trend": {
+            "mean_deg": -1.4159299352837624,
+            "paired_95_pct_deg": [
+              -1.516283734313693,
+              -1.357585035992533
+            ],
+            "people_improved": 0
+          }
+        },
+        "limited_development_selection": {
+          "hold": {
+            "mean_deg": 0.9906400421067202,
+            "paired_95_pct_deg": [
+              0.8894393274998763,
+              1.1554966321461726
+            ],
+            "people_improved": 3
+          },
+          "damped_trend": {
+            "mean_deg": 0.0,
+            "paired_95_pct_deg": [
+              0.0,
+              0.0
+            ],
+            "people_improved": 0
+          }
+        }
+      }
+    },
+    "vicon-four": {
+      "people": 3,
+      "trials": 48,
+      "scored_trials": 48,
+      "scheduled": 28957,
+      "issued": 28916,
+      "scored": 28772,
+      "mean_deg": {
+        "hold": 2.2027710249673462,
+        "damped_trend": 1.9658249174700124,
+        "as_reported": 2.8659992743330633,
+        "current_pose_anchor": 2.561462109231369,
+        "limited_development_selection": 1.9658249174700124
+      },
+      "per_joint_deg": {
+        "hold": {
+          "index": 2.2631313278795386,
+          "middle": 2.2537408521198614,
+          "ring": 2.3100781138409707,
+          "little": 1.9841338060290166
+        },
+        "damped_trend": {
+          "index": 1.9715658184000373,
+          "middle": 1.9922124534156656,
+          "ring": 2.0567415277445273,
+          "little": 1.84277987031982
+        },
+        "as_reported": {
+          "index": 2.480589332983198,
+          "middle": 2.77019976068627,
+          "ring": 3.0860446222949016,
+          "little": 3.1271633813678843
+        },
+        "current_pose_anchor": {
+          "index": 2.219053095607766,
+          "middle": 2.537033444053996,
+          "ring": 2.8245236471869895,
+          "little": 2.665238250076724
+        },
+        "limited_development_selection": {
+          "index": 1.9715658184000373,
+          "middle": 1.9922124534156656,
+          "ring": 2.0567415277445273,
+          "little": 1.84277987031982
+        }
+      },
+      "comparisons": {
+        "as_reported": {
+          "hold": {
+            "mean_deg": -0.6632282493657171,
+            "paired_95_pct_deg": [
+              -0.8294488033205458,
+              -0.5178484007783624
+            ],
+            "people_improved": 0
+          },
+          "damped_trend": {
+            "mean_deg": -0.9001743568630513,
+            "paired_95_pct_deg": [
+              -0.9987273892633342,
+              -0.781431550008981
+            ],
+            "people_improved": 0
+          }
+        },
+        "current_pose_anchor": {
+          "hold": {
+            "mean_deg": -0.3586910842640223,
+            "paired_95_pct_deg": [
+              -0.3654620574277736,
+              -0.3451630935378813
+            ],
+            "people_improved": 0
+          },
+          "damped_trend": {
+            "mean_deg": -0.5956371917613564,
+            "paired_95_pct_deg": [
+              -0.6290452066583923,
+              -0.5347266877692003
+            ],
+            "people_improved": 0
+          }
+        },
+        "limited_development_selection": {
+          "hold": {
+            "mean_deg": 0.2369461074973341,
+            "paired_95_pct_deg": [
+              0.16927858594278833,
+              0.2779765873185953
+            ],
+            "people_improved": 3
+          },
+          "damped_trend": {
+            "mean_deg": 0.0,
+            "paired_95_pct_deg": [
+              0.0,
+              0.0
+            ],
+            "people_improved": 0
+          }
+        }
+      }
+    }
+  },
+  "further_training": {
+    "glove-five": {
+      "people": 3,
+      "scored": 28813,
+      "mean_deg": {
+        "myoki_only": 0.6163945850812009,
+        "pooled": 0.599715342792437
+      },
+      "comparisons": {
+        "myoki_only": {
+          "hold": {
+            "mean_deg": 0.9566969701840238,
+            "paired_95_pct_deg": [
+              0.8457425394696892,
+              1.121492802294819
+            ],
+            "people_improved": 3
+          },
+          "damped_trend": {
+            "mean_deg": -5.551115123125783e-17,
+            "paired_95_pct_deg": [
+              -1.1102230246251565e-16,
+              5.551115123125783e-17
+            ],
+            "people_improved": 1
+          }
+        },
+        "pooled": {
+          "hold": {
+            "mean_deg": 0.9733762124727878,
+            "paired_95_pct_deg": [
+              0.8625688741747486,
+              1.1461804245933254
+            ],
+            "people_improved": 3
+          },
+          "damped_trend": {
+            "mean_deg": 0.016679242288763958,
+            "paired_95_pct_deg": [
+              0.00852376986272635,
+              0.024687622298506295
+            ],
+            "people_improved": 3
+          }
+        }
+      },
+      "pooled_against_myoki": {
+        "mean_deg": 0.016679242288764013,
+        "paired_95_pct_deg": [
+          0.008523769862726294,
+          0.024687622298506406
+        ],
+        "people_improved": 3
+      },
+      "qualified": {
+        "myoki_only": false,
+        "pooled": false
+      }
+    },
+    "glove-four": {
+      "people": 3,
+      "scored": 28813,
+      "mean_deg": {
+        "myoki_only": 0.6490734989915815,
+        "pooled": 0.6258583092688678
+      },
+      "comparisons": {
+        "myoki_only": {
+          "hold": {
+            "mean_deg": 0.991731221880562,
+            "paired_95_pct_deg": [
+              0.8906751253284209,
+              1.1575102421455128
+            ],
+            "people_improved": 3
+          },
+          "damped_trend": {
+            "mean_deg": 0.0010911797738418032,
+            "paired_95_pct_deg": [
+              2.413149364066669e-05,
+              0.0020136099993401935
+            ],
+            "people_improved": 3
+          }
+        },
+        "pooled": {
+          "hold": {
+            "mean_deg": 1.0149464116032758,
+            "paired_95_pct_deg": [
+              0.9138858707242606,
+              1.1898848358779206
+            ],
+            "people_improved": 3
+          },
+          "damped_trend": {
+            "mean_deg": 0.024306369496555513,
+            "paired_95_pct_deg": [
+              0.014084361533534318,
+              0.034388203731748
+            ],
+            "people_improved": 3
+          }
+        }
+      },
+      "pooled_against_myoki": {
+        "mean_deg": 0.02321518972271371,
+        "paired_95_pct_deg": [
+          0.01406023003989365,
+          0.03237459373240781
+        ],
+        "people_improved": 3
+      },
+      "qualified": {
+        "myoki_only": false,
+        "pooled": false
+      }
+    },
+    "vicon-four": {
+      "people": 3,
+      "scored": 28772,
+      "mean_deg": {
+        "myoki_only": 1.9622128713752893,
+        "pooled": 1.9637157242077048
+      },
+      "comparisons": {
+        "myoki_only": {
+          "hold": {
+            "mean_deg": 0.2405581535920572,
+            "paired_95_pct_deg": [
+              0.16944291426988878,
+              0.28290722392419587
+            ],
+            "people_improved": 3
+          },
+          "damped_trend": {
+            "mean_deg": 0.003612046094723098,
+            "paired_95_pct_deg": [
+              0.0001643283271004492,
+              0.005741173351468287
+            ],
+            "people_improved": 3
+          }
+        },
+        "pooled": {
+          "hold": {
+            "mean_deg": 0.23905530075964165,
+            "paired_95_pct_deg": [
+              0.17013292179956374,
+              0.2816649630024948
+            ],
+            "people_improved": 3
+          },
+          "damped_trend": {
+            "mean_deg": 0.002109193262307555,
+            "paired_95_pct_deg": [
+              0.0008543358567754122,
+              0.0036883756838994586
+            ],
+            "people_improved": 3
+          }
+        }
+      },
+      "pooled_against_myoki": {
+        "mean_deg": -0.0015028528324155428,
+        "paired_95_pct_deg": [
+          -0.003956305105220492,
+          0.000690007529674963
+        ],
+        "people_improved": 1
+      },
+      "qualified": {
+        "myoki_only": false,
+        "pooled": false
+      }
+    }
+  },
+  "recent_movement_analysis": {
+    "glove-five": {
+      "observed_motion": {
+        "people": 3,
+        "scored": 3671,
+        "mean_deg": {
+          "hold": 3.987718072428373,
+          "damped_trend": 0.933996023928489,
+          "as_reported": 4.239586255315062,
+          "current_pose_anchor": 3.9508840802819445,
+          "myoki_only": 0.933996023928489,
+          "pooled": 0.9023294892382193
+        }
+      },
+      "nearly_still": {
+        "people": 3,
+        "scored": 25142,
+        "mean_deg": {
+          "hold": 1.1808679069273509,
+          "damped_trend": 0.5849508320932549,
+          "as_reported": 1.7776472707905968,
+          "current_pose_anchor": 1.5878091577031543,
+          "myoki_only": 0.5849508320932549,
+          "pooled": 0.57025033354179
+        }
+      }
+    },
+    "glove-four": {
+      "observed_motion": {
+        "people": 3,
+        "scored": 2724,
+        "mean_deg": {
+          "hold": 4.608471786676829,
+          "damped_trend": 1.0110516852490299,
+          "as_reported": 4.873259958324614,
+          "current_pose_anchor": 4.404721293721527,
+          "myoki_only": 1.0115329743103978,
+          "pooled": 0.9604191207028405
+        }
+      },
+      "nearly_still": {
+        "people": 3,
+        "scored": 26089,
+        "mean_deg": {
+          "hold": 1.2255940191884973,
+          "damped_trend": 0.6135040507117154,
+          "as_reported": 2.0261446890270567,
+          "current_pose_anchor": 1.730315928369752,
+          "myoki_only": 0.6124251532132682,
+          "pooled": 0.5937346709566911
+        }
+      }
+    },
+    "vicon-four": {
+      "observed_motion": {
+        "people": 3,
+        "scored": 5783,
+        "mean_deg": {
+          "hold": 3.8644954803954987,
+          "damped_trend": 3.242919483688967,
+          "as_reported": 4.170324957609194,
+          "current_pose_anchor": 3.8567727599922486,
+          "myoki_only": 3.236516999330655,
+          "pooled": 3.2362076260982158
+        }
+      },
+      "nearly_still": {
+        "people": 3,
+        "scored": 22989,
+        "mean_deg": {
+          "hold": 1.6070986797279707,
+          "damped_trend": 1.6008083606522236,
+          "as_reported": 2.3770137333238037,
+          "current_pose_anchor": 2.064730983412901,
+          "myoki_only": 1.6007297565425962,
+          "pooled": 1.6002449312996605
+        }
+      }
+    }
+  },
+  "selected_on_development": {
+    "frozen_model_blends": {
+      "glove-five": {
+        "neural_method": "as_reported",
+        "neural_weight": 0.0,
+        "trend_weight": 1.0,
+        "mae_deg": 0.44073306253188715
+      },
+      "glove-four": {
+        "neural_method": "as_reported",
+        "neural_weight": 0.0,
+        "trend_weight": 1.0,
+        "mae_deg": 0.4559157000100463
+      },
+      "vicon-four": {
+        "neural_method": "as_reported",
+        "neural_weight": 0.0,
+        "trend_weight": 0.5,
+        "mae_deg": 1.546014166350164
+      }
+    },
+    "further_trained_corrections": {
+      "myoki_only": {
+        "glove-five": {
+          "multiplier": 0,
+          "development_mae_deg": 0.4407330622792138
+        },
+        "glove-four": {
+          "multiplier": 0.125,
+          "development_mae_deg": 0.4557338834966319
+        },
+        "vicon-four": {
+          "multiplier": 0.25,
+          "development_mae_deg": 1.5445557533933612
+        }
+      },
+      "pooled": {
+        "glove-five": {
+          "multiplier": 1,
+          "development_mae_deg": 0.43447097300742604
+        },
+        "glove-four": {
+          "multiplier": 1,
+          "development_mae_deg": 0.44316193912839413
+        },
+        "vicon-four": {
+          "multiplier": 0.125,
+          "development_mae_deg": 1.5459631348438814
+        }
+      }
+    }
+  }
+}
