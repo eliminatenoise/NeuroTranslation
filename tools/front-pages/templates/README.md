@@ -2,6 +2,8 @@
 
 [Play NeuroSurge Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Touch and controller controls](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/PLAYER-GUIDE.html#touch-and-controller) · [Compare finger motion](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/fingers/) · [Download the finger viewer and model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/partial-hand-2026-11-29/NeuroTranslate-Finger-Forecasts.zip)
 
+[Forecast hand movement in daily tasks](models/myoki-hand/) · [Download both checkpoints](https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/models/myoki-hand.zip) · [See the test results](models/myoki-hand/TECHNICAL.md)
+
 [Compare pad pressure from two camera views](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/pressure-pad/) · [Run or train the model](models/pressure-pad/) · [Download the offline study](https://github.com/eliminatenoise/NeuroTranslation/releases/download/pressure-pad-2026-11-30/NeuroTranslate-Pressure-Pad-Viewer.zip)
 
 [Compare camera movement and measured touch](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/camera-contact/) · [Run or refit the model](models/camera-contact/) · [Download the offline viewer](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-contact-2026-11-30/NeuroTranslate-Camera-Contact-Viewer.zip)

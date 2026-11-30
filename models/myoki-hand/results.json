@@ -1,0 +1,376 @@
+{
+  "lead_ms": 300,
+  "mean_error_unit": "degree",
+  "dataset": "10.6084/m9.figshare.28696778.v1",
+  "familiar": {
+    "people": 9,
+    "trials": 36,
+    "scheduled": 867,
+    "issued": 867,
+    "scored": 759,
+    "people_per_task": {
+      "7": 9,
+      "8": 9,
+      "24": 9,
+      "25": 9
+    },
+    "mean_deg": {
+      "hold": 6.804373535845015,
+      "trend": 7.954562385876973,
+      "core-motion": 6.606980873478784,
+      "core-muscle": 6.616965154806773,
+      "narrow-motion": 6.4429516196250916,
+      "narrow-muscle": 6.542790366543664,
+      "wide-motion": 6.596722033288744,
+      "wide-muscle": 6.774934093157451,
+      "narrow-motion-calibrated": 6.4429516196250916,
+      "narrow-muscle-calibrated": 6.542790366543664,
+      "wide-motion-calibrated": 6.596722033288744,
+      "wide-muscle-calibrated": 6.774934093157451
+    },
+    "contrasts": {
+      "motion": {
+        "breadth_at_matched_added_volume": {
+          "mean_deg": -0.1537704136636522,
+          "paired_95_pct_deg": [
+            -0.33835699492030674,
+            0.03913812720113328
+          ],
+          "people_improved": 3
+        },
+        "same_task_added_volume": {
+          "mean_deg": 0.16402925385369194,
+          "paired_95_pct_deg": [
+            -0.08794262011845906,
+            0.44511408938301933
+          ],
+          "people_improved": 6
+        },
+        "wide_added_volume_and_breadth": {
+          "mean_deg": 0.01025884019003974,
+          "paired_95_pct_deg": [
+            -0.2631634738710191,
+            0.3623200222849843
+          ],
+          "people_improved": 3
+        },
+        "wide_against_holding": {
+          "mean_deg": 0.20765150255627102,
+          "paired_95_pct_deg": [
+            -0.03967412097586525,
+            0.4450208452012803
+          ],
+          "people_improved": 6
+        },
+        "wide_calibrated_against_holding": {
+          "mean_deg": 0.20765150255627102,
+          "paired_95_pct_deg": [
+            -0.03967412097586525,
+            0.4450208452012803
+          ],
+          "people_improved": 6
+        }
+      },
+      "muscle": {
+        "breadth_at_matched_added_volume": {
+          "mean_deg": -0.2321437266137865,
+          "paired_95_pct_deg": [
+            -0.5011006603638332,
+            0.03564301878213882
+          ],
+          "people_improved": 2
+        },
+        "same_task_added_volume": {
+          "mean_deg": 0.074174788263109,
+          "paired_95_pct_deg": [
+            -0.3067644602722592,
+            0.3899568292829725
+          ],
+          "people_improved": 6
+        },
+        "wide_added_volume_and_breadth": {
+          "mean_deg": -0.1579689383506775,
+          "paired_95_pct_deg": [
+            -0.5106643004549875,
+            0.13562317755487222
+          ],
+          "people_improved": 4
+        },
+        "wide_against_holding": {
+          "mean_deg": 0.029439442687564425,
+          "paired_95_pct_deg": [
+            -0.4694472683800591,
+            0.39831472420030156
+          ],
+          "people_improved": 6
+        },
+        "wide_calibrated_against_holding": {
+          "mean_deg": 0.029439442687564425,
+          "paired_95_pct_deg": [
+            -0.4694472683800591,
+            0.39831472420030156
+          ],
+          "people_improved": 6
+        }
+      }
+    }
+  },
+  "unfamiliar": {
+    "people": 9,
+    "trials": 90,
+    "scheduled": 8276,
+    "issued": 8185,
+    "scored": 7902,
+    "people_per_task": {
+      "47": 9,
+      "48": 9,
+      "52": 9,
+      "53": 9,
+      "62": 9
+    },
+    "mean_deg": {
+      "hold": 7.7979085505008685,
+      "trend": 9.091925380627314,
+      "core-motion": 8.404450194040935,
+      "core-muscle": 8.438762162791358,
+      "narrow-motion": 7.845905016528235,
+      "narrow-muscle": 8.507787023650275,
+      "wide-motion": 7.187043176094692,
+      "wide-muscle": 7.729529475503499,
+      "narrow-motion-calibrated": 7.845905016528235,
+      "narrow-muscle-calibrated": 8.507787023650275,
+      "wide-motion-calibrated": 7.187043176094692,
+      "wide-muscle-calibrated": 7.729529475503499
+    },
+    "contrasts": {
+      "motion": {
+        "breadth_at_matched_added_volume": {
+          "mean_deg": 0.6588618404335447,
+          "paired_95_pct_deg": [
+            0.3867146365675669,
+            1.0148977211945585
+          ],
+          "people_improved": 9
+        },
+        "same_task_added_volume": {
+          "mean_deg": 0.5585451775126987,
+          "paired_95_pct_deg": [
+            0.21227388514412757,
+            0.9574711383382482
+          ],
+          "people_improved": 8
+        },
+        "wide_added_volume_and_breadth": {
+          "mean_deg": 1.2174070179462435,
+          "paired_95_pct_deg": [
+            0.759402035209868,
+            1.7073902341889011
+          ],
+          "people_improved": 9
+        },
+        "wide_against_holding": {
+          "mean_deg": 0.6108653744061786,
+          "paired_95_pct_deg": [
+            0.17695119248496147,
+            1.0452480746640096
+          ],
+          "people_improved": 7
+        },
+        "wide_calibrated_against_holding": {
+          "mean_deg": 0.6108653744061786,
+          "paired_95_pct_deg": [
+            0.17695119248496147,
+            1.0452480746640096
+          ],
+          "people_improved": 7
+        }
+      },
+      "muscle": {
+        "breadth_at_matched_added_volume": {
+          "mean_deg": 0.7782575481467775,
+          "paired_95_pct_deg": [
+            0.47311154425144214,
+            1.1050559337437147
+          ],
+          "people_improved": 9
+        },
+        "same_task_added_volume": {
+          "mean_deg": -0.06902486085891704,
+          "paired_95_pct_deg": [
+            -0.31185731159316116,
+            0.1609787437319754
+          ],
+          "people_improved": 4
+        },
+        "wide_added_volume_and_breadth": {
+          "mean_deg": 0.7092326872878605,
+          "paired_95_pct_deg": [
+            0.4173086351818507,
+            1.0153499918844964
+          ],
+          "people_improved": 8
+        },
+        "wide_against_holding": {
+          "mean_deg": 0.06837907499737171,
+          "paired_95_pct_deg": [
+            -0.6696979287763437,
+            0.8236006079117447
+          ],
+          "people_improved": 5
+        },
+        "wide_calibrated_against_holding": {
+          "mean_deg": 0.06837907499737171,
+          "paired_95_pct_deg": [
+            -0.6696979287763437,
+            0.8236006079117447
+          ],
+          "people_improved": 5
+        }
+      }
+    }
+  },
+  "balanced_families": {
+    "people": 9,
+    "trials": 90,
+    "scheduled": 8276,
+    "issued": 8185,
+    "scored": 7902,
+    "people_per_task": {
+      "47": 9,
+      "48": 9,
+      "52": 9,
+      "53": 9,
+      "62": 9
+    },
+    "mean_deg": {
+      "hold": 6.72974776338648,
+      "trend": 7.8048101840195825,
+      "core-motion": 7.553573230902354,
+      "core-muscle": 7.717080650506195,
+      "narrow-motion": 7.032605049786744,
+      "narrow-muscle": 7.673568372373229,
+      "wide-motion": 6.368188323798003,
+      "wide-muscle": 6.862837079498503,
+      "narrow-motion-calibrated": 7.032605049786744,
+      "narrow-muscle-calibrated": 7.673568372373229,
+      "wide-motion-calibrated": 6.368188323798003,
+      "wide-muscle-calibrated": 6.862837079498503
+    },
+    "contrasts": {
+      "motion": {
+        "breadth_at_matched_added_volume": {
+          "mean_deg": 0.6644167259887412,
+          "paired_95_pct_deg": [
+            0.41489153794116446,
+            0.941010951775092
+          ],
+          "people_improved": 9
+        },
+        "same_task_added_volume": {
+          "mean_deg": 0.5209681811156099,
+          "paired_95_pct_deg": [
+            0.21094133015032185,
+            0.8611179052679631
+          ],
+          "people_improved": 8
+        },
+        "wide_added_volume_and_breadth": {
+          "mean_deg": 1.1853849071043512,
+          "paired_95_pct_deg": [
+            0.800507991374643,
+            1.5999327257827478
+          ],
+          "people_improved": 9
+        },
+        "wide_against_holding": {
+          "mean_deg": 0.36155943958847625,
+          "paired_95_pct_deg": [
+            -0.07093772626033505,
+            0.7668725533893817
+          ],
+          "people_improved": 7
+        },
+        "wide_calibrated_against_holding": {
+          "mean_deg": 0.36155943958847625,
+          "paired_95_pct_deg": [
+            -0.07093772626033505,
+            0.7668725533893817
+          ],
+          "people_improved": 7
+        }
+      },
+      "muscle": {
+        "breadth_at_matched_added_volume": {
+          "mean_deg": 0.8107312928747247,
+          "paired_95_pct_deg": [
+            0.3995663195020622,
+            1.262751700701537
+          ],
+          "people_improved": 8
+        },
+        "same_task_added_volume": {
+          "mean_deg": 0.043512278132968575,
+          "paired_95_pct_deg": [
+            -0.26871396463226377,
+            0.32805479345498284
+          ],
+          "people_improved": 4
+        },
+        "wide_added_volume_and_breadth": {
+          "mean_deg": 0.8542435710076933,
+          "paired_95_pct_deg": [
+            0.5050229448963095,
+            1.209710438494329
+          ],
+          "people_improved": 8
+        },
+        "wide_against_holding": {
+          "mean_deg": -0.13308931611202382,
+          "paired_95_pct_deg": [
+            -0.8559641838901576,
+            0.5935174190059859
+          ],
+          "people_improved": 4
+        },
+        "wide_calibrated_against_holding": {
+          "mean_deg": -0.13308931611202382,
+          "paired_95_pct_deg": [
+            -0.8559641838901576,
+            0.5935174190059859
+          ],
+          "people_improved": 4
+        }
+      }
+    }
+  },
+  "extra_unfamiliar_error_from_adding_emg_deg": {
+    "mean_deg": 0.5424862994088069,
+    "paired_95_pct_deg": [
+      0.14216880930794662,
+      1.0056119888689783
+    ],
+    "people_improved": 7
+  },
+  "research_gate": {
+    "motion": {
+      "pass": true,
+      "criteria": {
+        "covered_held_people": true,
+        "breadth_improvement": true,
+        "better_than_holding": true,
+        "family_direction_agrees": true,
+        "preserved_familiar_mean": true
+      }
+    },
+    "muscle": {
+      "pass": true,
+      "criteria": {
+        "covered_held_people": true,
+        "breadth_improvement": true,
+        "better_than_holding": true,
+        "family_direction_agrees": true,
+        "preserved_familiar_mean": true
+      }
+    }
+  }
+}

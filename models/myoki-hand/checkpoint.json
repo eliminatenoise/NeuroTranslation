@@ -1,0 +1,61 @@
+{
+  "version": "0.1",
+  "checkpoint": "myoki-hand-2026-11-30",
+  "horizon_ms": 300,
+  "precision": "float32",
+  "parameters_per_model": 14565,
+  "seed_ensemble_size": 3,
+  "default_mode": "pose",
+  "model_channels": [
+    2,
+    5,
+    7,
+    10,
+    13
+  ],
+  "fit_people": 20,
+  "selection_people": 6,
+  "evaluation_people": 9,
+  "fit_windows": 9498,
+  "retained_windows": 5122,
+  "added_windows": 4376,
+  "task_count": 16,
+  "updates_per_seed": 1200,
+  "models": {
+    "pose": [
+      {
+        "seed": 613117,
+        "step": 600,
+        "passes": 2
+      },
+      {
+        "seed": 613118,
+        "step": 1200,
+        "passes": 1
+      },
+      {
+        "seed": 613119,
+        "step": 1000,
+        "passes": 2
+      }
+    ],
+    "pose-emg": [
+      {
+        "seed": 613117,
+        "step": 1200,
+        "passes": 2
+      },
+      {
+        "seed": 613118,
+        "step": 800,
+        "passes": 1
+      },
+      {
+        "seed": 613119,
+        "step": 1000,
+        "passes": 2
+      }
+    ]
+  },
+  "weights_sha256": "69901839c6d781234289cf2003b27fc31ef13f1662a110ac693b2a375d485d7e"
+}
