@@ -1,3 +1,4 @@
+import {targetControls} from './target.mjs';
 import {fromCanvas,followPoint,profiles} from './point-track.mjs';
 
 /** An optional image measurement. It shares an already authorized video element. */
@@ -13,7 +14,8 @@ export function createPointView(doc,video) {
   const status=doc.createElement('p');status.setAttribute('role','status');
   const replayButton=doc.createElement('button'),clearButton=doc.createElement('button');
   replayButton.type=clearButton.type='button';replayButton.textContent='Replay point trace';clearButton.textContent='Clear trace';
-  box.append(help,canvas,output,status,replayButton,clearButton);
+  const target=targetControls(doc,()=>draw());
+  box.append(help,canvas,output,status,replayButton,clearButton,target.element);
   const work=doc.createElement('canvas'),paint=work.getContext('2d',{willReadFrequently:true}),screen=canvas.getContext('2d');
   let kind=null,running=false,callback=null,raf=null,playback=null,previous=null,latestTime=null,previousTime=null;
   let selected=null,seed=null,trace=[],cursor=[.5,.5],aiming=false,mirror=false,traceMirror=false,lastStatus='';
@@ -38,7 +40,7 @@ export function createPointView(doc,video) {
   function draw(){
     if(!screen||!previous)return;
     screen.save();if(mirror){screen.translate(canvas.width,0);screen.scale(-1,1);}
-    screen.drawImage(work,0,0);screen.restore();
+    screen.drawImage(work,0,0);screen.restore();target.draw(screen,canvas);
     if(selected&&trace.length){
       path(trace.slice(-40),mirror);const p=trace.at(-1);crosshair(mirror?1-p.x:p.x,p.y,'#ffce6a');
       if(aiming)crosshair(cursor[0],cursor[1],'#fff');
@@ -50,7 +52,7 @@ export function createPointView(doc,video) {
     output.textContent='From the starting point, horizontal '+show(dx)+' of image width, vertical '+show(dy)+' of image height. Positive vertical is down.';
   }
   function reset(reason='Choose a point again on a fresh frame.'){
-    const hadPoint=!!selected;previous=null;previousTime=null;latestTime=null;selected=null;seed=null;
+    target.interrupt();const hadPoint=!!selected;previous=null;previousTime=null;latestTime=null;selected=null;seed=null;
     if(hadPoint){output.textContent='';message(reason);}
     if(paint)paint.clearRect(0,0,work.width,work.height);
     blank();readyControls();
@@ -80,10 +82,10 @@ export function createPointView(doc,video) {
       const current=fromCanvas(paint.getImageData(0,0,w,h).data,w,h);
       if(selected&&previous){
         const next=followPoint(previous,current,selected,profiles.wide);
-        if(!next){selected=null;seed=null;output.textContent='';message('Tracking lost. Select the spot again when it is visible.');}
+        if(!next){target.interrupt();selected=null;seed=null;output.textContent='';message('Tracking lost. Select the spot again when it is visible.');}
         else{
           selected=next;const point={x:(next.x+.5)/w,y:(next.y+.5)/h,time:t};
-          trace.push(point);offset(point,seed);message('Following the selected image point.');
+          trace.push(point);target.observe(mirror?1-point.x:point.x,point.y,t);offset(point,seed);message('Following the selected image point.');
         }
       }else if(!trace.length)message('Select a point on the video or place it with the keyboard.');
       previous=current;previousTime=t;draw();readyControls();
@@ -95,7 +97,7 @@ export function createPointView(doc,video) {
     const x=mirror?1-cursor[0]:cursor[0],y=cursor[1],w=work.width,h=work.height;
     if(x*w<6||x*w>=w-6||y*h<6||y*h>=h-6){message('Choose a spot farther inside the image.');return;}
     stopReplay();aiming=false;traceMirror=mirror;selected={x:x*w-.5,y:y*h-.5};seed={x,y,time:previousTime};
-    trace=[seed];offset(seed,seed);draw();readyControls();message('Point selected. Following the next frame.');
+    target.interrupt();trace=[seed];offset(seed,seed);draw();readyControls();message('Point selected. Following the next frame.');
   }
   canvas.addEventListener('pointerdown',e=>{
     if(e.button!==0)return;const r=canvas.getBoundingClientRect();
@@ -121,7 +123,7 @@ export function createPointView(doc,video) {
     message('Replaying the recorded point positions.');playback=win.requestAnimationFrame(step);return true;
   }
   function clear(){
-    stopReplay();trace=[];seed=null;selected=null;output.textContent='';readyControls();blank();
+    target.clear();stopReplay();trace=[];seed=null;selected=null;output.textContent='';readyControls();blank();
     message(running?'Select a new point.':'Start a camera or local video to follow an image point.');
     if(previous)draw();
   }
@@ -143,7 +145,7 @@ export function createPointView(doc,video) {
       if(!running&&paint)paint.clearRect(0,0,work.width,work.height);
     }
     readyControls();schedule();
-  },open(wantReplay=false){box.open=true;summary.focus({preventScroll:true});if(wantReplay)return replay();schedule();return true;},
+  },open(wantReplay=false){box.open=true;summary.focus({preventScroll:true});if(wantReplay===true)return replay();if(wantReplay==='target')target.open();schedule();return true;},
     reset:interrupt,clear,dispose(){cancel();stopReplay();previous=null;trace=[];blank();if(paint)paint.clearRect(0,0,work.width,work.height);
       for(const type of ['seeking','pause','emptied'])video.removeEventListener(type,interrupt);
       doc.removeEventListener('visibilitychange',visibility);video.removeEventListener('playing',resume);}};

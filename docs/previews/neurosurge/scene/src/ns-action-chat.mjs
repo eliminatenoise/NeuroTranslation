@@ -14,6 +14,7 @@ import {bindNamedTakes, namedReplayRequest, namedIntervalRequest, resolveTakeInt
 import { actionFor } from './word-motion/inference.mjs';
 import { bindWordMotion } from './word-motion/player.mjs';
 import { isPanelShortcut } from './ns-controls.mjs';
+import { combinedMovementIssue } from './ns-actions.mjs';
 
 // Each phrase addresses one existing movement on the virtual body. Never discard
 // negative words, multiple actions or the arm/leg side to force a match.
@@ -41,9 +42,27 @@ const movementPhrases = [
   ['wrist', ['straighten', 'extend'], 'wrist_extension', 'lh_r_wrist_ext'],
   ['knee', ['bend', 'flex'], 'rh_knee_flex', 'lh_knee_flex'],
   ['knee', ['straighten', 'extend'], 'rh_knee_extend', 'lh_knee_extend'],
+  ['foot up', ['pull'], 'rh_ankle_dorsiflex', 'lh_ankle_dorsiflex'],
+  ['foot down', ['point'], 'rh_ankle_plantarflex', 'lh_ankle_plantarflex'],
+  ['sole inward', ['turn'], 'rh_ankle_invert', 'lh_ankle_invert'],
+  ['sole outward', ['turn'], 'rh_ankle_evert', 'lh_ankle_evert'],
+  ['big toe', ['curl', 'bend'], 'rh_big_toe_curl', 'lh_big_toe_curl'],
+  ['big toe', ['lift', 'raise'], 'rh_big_toe_lift', 'lh_big_toe_lift'],
+  ['small toes', ['curl', 'bend'], 'rh_toes_curl', 'lh_toes_curl'],
+  ['small toes', ['lift', 'raise'], 'rh_toes_lift', 'lh_toes_lift'],
   ['hand', ['open'], 'open_hand', 'lh_r_open', 'open'],
   ['hand', ['close'], 'grasp_close', 'lh_r_grasp', 'close'],
   ['fingers', ['spread'], 'spread_fingers', 'lh_r_spread'],
+  ['index finger', ['bend', 'flex'], 'index_flexion', 'lh_r_index_flex'],
+  ['index finger', ['straighten', 'extend'], 'index_extension', 'lh_r_index_extend'],
+  ['middle finger', ['bend', 'flex'], 'middle_flexion', 'lh_r_middle_flex'],
+  ['middle finger', ['straighten', 'extend'], 'middle_extension', 'lh_r_middle_extend'],
+  ['ring finger', ['bend', 'flex'], 'ring_flexion', 'lh_r_ring_flex'],
+  ['ring finger', ['straighten', 'extend'], 'ring_extension', 'lh_r_ring_extend'],
+  ['little finger', ['bend', 'flex'], 'little_flexion', 'lh_r_little_flex'],
+  ['little finger', ['straighten', 'extend'], 'little_extension', 'lh_r_little_extend'],
+  ['thumb', ['bend', 'flex'], 'thumb_mcp_flexion', 'lh_r_thumb_flex'],
+  ['thumb', ['straighten', 'extend'], 'thumb_mcp_extension', 'lh_r_thumb_extend'],
   ['arm', ['raise', 'lift'], 'shoulder_flexion', 'lh_r_shoulder_flex'],
   ['arm forward', ['raise', 'lift'], 'shoulder_flexion', 'lh_r_shoulder_flex'],
   ['arm', ['lower'], 'shoulder_extension', 'lh_r_shoulder_extend'],
@@ -63,14 +82,28 @@ const movementPhrases = [
   ['hip', ['flex'], 'rh_hip_flex', 'lh_hip_flex'],
   ['hip', ['extend'], 'rh_hip_extend', 'lh_hip_extend'],
 ];
+const pairedParts = [
+  ['index finger', 'index fingers'], ['middle finger', 'middle fingers'],
+  ['ring finger', 'ring fingers'], ['little finger', 'little fingers'], ['big toe', 'big toes'],
+  ['elbow', 'elbows'], ['forearm', 'forearms'], ['wrist', 'wrists'], ['knee', 'knees'],
+  ['foot', 'feet'], ['sole', 'soles'], ['hand', 'hands'], ['thumb', 'thumbs'],
+  ['arm', 'arms'], ['shoulder', 'shoulders'], ['thigh', 'thighs'], ['leg', 'legs'],
+  ['hip', 'hips'], ['palm', 'palms'],
+];
 const phrases = new Map();
 const phrasesMissingSide = new Map();
+const pairedPhrases = new Map();
 function addSidedPhrase(prefix, suffix, left, right) {
   const choices = [`${prefix}left ${suffix}`, `${prefix}right ${suffix}`];
   phrases.set(choices[0], left);
   phrases.set(choices[1], right);
+  const pair = pairedParts.find(([part]) => suffix === part || suffix.startsWith(part + ' '));
   for (const determiner of ['', 'my ', 'your ', 'the ']) {
     phrasesMissingSide.set(prefix + determiner + suffix, choices);
+    if (pair) {
+      const [singular, plural] = pair;
+      pairedPhrases.set(prefix + 'both ' + determiner + plural + suffix.slice(singular.length), choices);
+    }
   }
 }
 
@@ -99,19 +132,45 @@ function sideCompletions(command, bodyMap) {
   return choices?.every(phrase => resolveAction(phrase, bodyMap)) ? choices : null;
 }
 
-// Resolve the whole instruction against the same side-specific map before resuming play.
+const continuingVerbs = {
+  bending: 'bend', flexing: 'flex', straightening: 'straighten', extending: 'extend',
+  pronating: 'pronate', supinating: 'supinate', opening: 'open', closing: 'close',
+  spreading: 'spread', raising: 'raise', lifting: 'lift', lowering: 'lower',
+  swinging: 'swing', moving: 'move', bringing: 'bring', turning: 'turn',
+  pulling: 'pull', pointing: 'point', curling: 'curl'
+};
+
+// Resolve every movement before resuming play. A step may contain several movements.
 export function resolveActionSequence(phrase, bodyMap) {
-  if (typeof phrase !== 'string' || !/\bthen\b/i.test(phrase)) return null;
-  if (phrase.length > 500) return {error: 'Use up to four short movements, joined by “then”.'};
+  if (typeof phrase !== 'string' || (!/\b(?:then|while)\b/i.test(phrase) && !pairedPhrases.has(normalize(phrase)))) return null;
+  if (phrase.length > 500) return {error: 'Shorten the instruction to 500 characters.'};
   const clauses = phrase.split(/\s*,?\s*\b(?:and\s+)?then\b\s*/i);
   if (clauses.length > 4) {
-    return {error: 'Use up to four movements, joined by “then”.'};
+    return {error: 'Use up to four steps, joined by “then”.'};
   }
   const steps = [];
   for (const clause of clauses) {
-    const action = resolveAction(clause, bodyMap);
-    if (!action) return {error: `Step ${steps.length + 1} needs one supported movement and a side. No steps started.`};
-    steps.push({action, label: normalize(clause)});
+    const parts = clause.split(/\s*,?\s*\bwhile\b\s*/i);
+    const actions = parts.flatMap((part, index) => {
+      const command = normalize(part);
+      const movement = index === 0 ? command : command.replace(/^[a-z]+\b/, verb =>
+        Object.hasOwn(continuingVerbs, verb) ? continuingVerbs[verb] : verb
+      );
+      return (pairedPhrases.get(movement) ?? [movement]).map(text => resolveAction(text, bodyMap));
+    });
+    if (actions.some(action => action === null)) {
+      const subject = clauses.length === 1 ? 'Each movement' : `Each movement in step ${steps.length + 1}`;
+      return {error: `${subject} needs a supported action. Specify left, right or both.`};
+    }
+    const label = normalize(clause);
+    if (actions.length === 1) {
+      steps.push({action: actions[0], label});
+      continue;
+    }
+    const issue = combinedMovementIssue(actions, id => bodyMap.regions.find(region => region.id === id));
+    if (issue === 'overlap') return {error: 'These movements share a joint control. Use “then” to move in order.'};
+    if (issue) return {error: 'Choose a different combination or use “then” to move in order.'};
+    steps.push({actions, label});
   }
   return {steps};
 }
@@ -347,6 +406,14 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     event.preventDefault();
     const direct = !event.submitter || event.submitter === form.querySelector('button[type=submit]');
     const text = direct ? normalize(field.value) : '';
+    if(event.submitter?.hasAttribute('data-screen-target')||['touch a screen target','press a virtual pad','practise a screen target'].includes(text)){
+      if(openPointView)dismiss(()=>openPointView('target'));
+      else message.textContent='Point tracking is unavailable in this edition.';
+      return;
+    }
+    if(event.submitter?.hasAttribute('data-pressure-pad')||['compare pad pressure','open the pressure pad study'].includes(text)){
+      clearSearch();stopVoice();form.hidden=true;graspStudy.open('pressurePad');return;
+    }
     if(event.submitter?.hasAttribute('data-follow-image-point')||['follow an image point','track a point in the video','replay my point trace'].includes(text)){
       if(openPointView)dismiss(()=>openPointView(text==='replay my point trace'));
       else message.textContent='Point tracking is unavailable in this edition.';
@@ -636,7 +703,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     const sequence = resolveActionSequence(field.value, bodyMap);
     if (sequence?.steps) {
       if (!hasAvatarRig()) {
-        message.textContent = 'The full avatar must be loaded before a sequence can start.';
+        message.textContent = 'Wait for the avatar to finish loading.';
         field.focus();
         return;
       }
@@ -646,8 +713,9 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     // Keep free catalogue searches such as “scooping then lifting”. A typed
     // limb or device instruction never falls through to a recording request.
     const armOrThighCommand = /\b(?:raise|lift|lower|swing|move|bring|turn|flex|extend)\s+(?:(?:my|your|the|left|right)\s+){0,2}(?:arms?|legs?|thighs?|hips?|shoulders?)\b/.test(command);
-    const limbOrControl = armOrThighCommand ||
-      /\b(?:elbows?|forearms?|palms?|pronat(?:e|ion)|supinat(?:e|ion)|wrists?|knees?|hands?|fingers?|camera|microphone|take|generate|recorded|record)\b/.test(command);
+    const footCommand = /^(?:point|pull|turn|curl|bend|lift|raise)\b.*\b(?:foot|feet|soles?|ankles?|toes?)\b/.test(command);
+    const limbOrControl = armOrThighCommand || footCommand ||
+      /\b(?:elbows?|forearms?|palms?|pronat(?:e|ion)|supinat(?:e|ion)|wrists?|knees?|hands?|fingers?|thumbs?|camera|microphone|take|generate|recorded|record)\b/.test(command);
     if (sequence && (limbOrControl || !catalogueWords(command).some(word => movements.has(word)))) {
       clearSearch();
       message.textContent = sequence.error;
@@ -726,7 +794,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
       }
       if (limbOrControl) {
         clearSearch();
-        message.textContent = 'Try one movement with a side, such as “bend my right knee”. Join steps with “then”.';
+        message.textContent = 'Try “bend my right knee” or “bend both knees”. Join steps with “then”.';
         field.focus();
         return;
       }
@@ -806,12 +874,26 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     message.textContent = 'Press Enter or choose Move.';
     field.focus();
   });
+  const examples = form.querySelector('[data-command-examples]');
+  if (examples) on(examples, 'click', event => {
+    const button = event.target.closest('button[data-command-example]');
+    if (!button) return;
+    stopVoice();
+    clearSearch();
+    field.value = button.dataset.commandExample;
+    message.textContent = 'Press Enter or choose Move.';
+    field.focus();
+    field.setSelectionRange(0, 0);
+    field.scrollLeft = 0;
+  });
   on(field, 'input', () => {
     // A typed edit owns the draft, even if the browser still has a voice result queued.
     stopVoice();
     clearSearch();
     const steps = resolveActionSequence(field.value, getBodyMap())?.steps;
-    message.textContent = steps ? steps.map(({label}, i) => `${i + 1}. ${label}`).join(' → ') : '';
+    message.textContent = steps?.length === 1
+      ? steps[0].label
+      : steps ? steps.map(({label}, i) => `${i + 1}. ${label}`).join(' → ') : '';
   });
   on(results, 'click', event => {
     const button = event.target.closest('button[data-clip-id]');

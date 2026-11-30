@@ -26,6 +26,8 @@
   <button type="button" class="ns-chat-open" id="ns-original-camera" hidden>Record a limb take</button>
   · <button type="button" class="ns-chat-open" id="ns-forecast-open" hidden disabled>Movement forecast</button>
   · <button type="button" class="ns-chat-open" id="ns-activity-open" aria-haspopup="dialog" disabled>Recorded activity and forecasts</button>
+  · <button type="button" class="ns-chat-open" id="ns-device-toggle" aria-expanded="false" aria-controls="ns-device-touch">Touch controls</button>
+  · <a href="../../PLAYER-GUIDE.html#touch-and-controller">Controller controls</a>
   <span id="ns-sequence-status" role="status"></span>
 </aside>
 <main id="ns-app" class="ns-app" data-ns-read="read"
@@ -38,6 +40,25 @@
           aria-describedby="ns-game-keys"></canvas>
   <p id="ns-game-keys" class="ns-sr-only">Press F to open the Command box. Type a movement or ask for recorded brain activity. <span id="ns-camera-key-help">Press C to open the recorder. Choose Live camera, Recorded video or Timed pictures.</span> Press M for the simulated electrical map. Press Escape for controls and settings.</p>
   <div id="ns-hud" class="ns-hud-root"></div>
+  <div id="ns-device-touch" class="ns-device-touch" role="group" aria-label="Touch controls" hidden>
+    <div class="ns-device-motion" role="group" aria-label="Move the selected limb">
+      <button type="button" data-hold="forward" aria-label="Move forward">↑</button>
+      <button type="button" data-hold="left" aria-label="Move left">←</button>
+      <button type="button" data-hold="back" aria-label="Move back">↓</button>
+      <button type="button" data-hold="right" aria-label="Move right">→</button>
+    </div>
+    <div class="ns-device-actions" role="group" aria-label="Game actions">
+      <button type="button" data-look-pad aria-label="Drag to look around">Look</button>
+      <button type="button" data-control="previous" aria-label="Previous motor area">‹</button>
+      <button type="button" data-control="next" aria-label="Next motor area">›</button>
+      <button type="button" data-control="activate">Activate</button>
+      <button type="button" data-hold="grip" aria-pressed="false">Grip</button>
+      <button type="button" data-control="view">View</button>
+      <button type="button" data-control="pause">Pause</button>
+      <button type="button" data-control="command">Command</button>
+      <button type="button" data-control="camera">Recorder</button>
+    </div>
+  </div>
   <div id="ns-shell-root" class="ns-shell-root"></div>
   <noscript><p class="ns-fatal">This game needs JavaScript and 3D graphics (WebGL) to run.</p></noscript>
 </main>
@@ -50,8 +71,15 @@
       <button type="button" data-command-side="0">Left</button>
       <button type="button" data-command-side="1">Right</button>
     </div>
+    <div data-command-examples role="group" aria-label="Fill the box with an example movement">
+      <button type="button" data-command-example="raise both arms while bending both knees">Raise both arms while bending both knees</button>
+      <button type="button" data-command-example="point both feet down">Point both feet down</button>
+    </div>
+    <p role="status"></p>
     <menu>
       <button type="submit">Move</button>
+      <button type="button" data-speak>Use voice</button>
+      <button type="button" data-close>Cancel</button>
       <button type="submit" data-find-body>Find body recording</button>
       <button type="submit" data-find-hand>Find hand recording</button>
       <button type="submit" data-grip-command>Preview grip</button>
@@ -59,7 +87,7 @@
       <button type="submit" data-recorded-grips>Compare recorded hand grips</button>
       <button type="submit" data-finger-forecasts>Compare finger motion</button>
       <button type="submit" data-finger-ranges>Compare hand ranges</button>
-      <button type="submit" data-follow-image-point>Follow an image point</button> <button type="submit" data-camera-contact>Compare camera and touch</button> <button type="submit" data-grasp-load>Compare grasp loads</button> <button type="submit" data-continuous-hand>Compare finger movement and force</button> <button type="submit" data-forecast-hand>Forecast my right hand</button>
+      <button type="submit" data-screen-target>Touch a screen target</button> <button type="submit" data-pressure-pad>Compare pad pressure</button> <button type="submit" data-follow-image-point>Follow an image point</button> <button type="submit" data-camera-contact>Compare camera and touch</button> <button type="submit" data-grasp-load>Compare grasp loads</button> <button type="submit" data-continuous-hand>Compare finger movement and force</button> <button type="submit" data-forecast-hand>Forecast my right hand</button>
       <button type="submit" data-glove-trajectories>Compare glove movement</button> <button type="submit" data-motor-cues>Compare movement cues</button>
       <button type="submit" data-limb-paths>Compare limb paths</button>
       <button type="submit" data-joint-bends>Replay elbow and knee movement</button>
@@ -67,13 +95,10 @@
       <button type="submit" data-birdsong>Show birdsong</button>
       <button type="submit" data-grasp-signals>Show grasp signals</button>
       <button type="submit" data-match-reach>Match my arm reach</button>
-      <button type="button" data-speak>Use voice</button>
-      <button type="button" data-close>Cancel</button>
     </menu>
-    <p role="status"></p>
     <div data-body-results role="group" aria-label="Matching whole-body recordings" hidden></div>
     <details><summary>Command examples</summary>
-      <p>Try “bend my right elbow” or “turn my left palm down”. You can also bend either knee, straighten a wrist, open a hand, or spread your fingers. To combine movements, type “bend my left elbow then straighten my left elbow”. You can join up to four movements. A new command or a movement key stops the remaining steps.</p>
+      <p>Type “bend my left index finger”, “curl my right big toe” or “turn my left palm down”. Use “both” for the same movement on both sides. Use “while” to move different parts together and “then” to move in order. You can join up to four steps. A new command or a movement key stops the remaining steps.</p>
       <p>For the shoulder or hip, try “raise my right arm” or “lift my left thigh”. You can also say “swing my right arm out to the side”, “swing my left thigh down and back” or “turn my left thigh outward”.</p>
       <p>To see a lab recording, enter “jump forward” and choose a title. For the printer task, enter a hand movement and select <strong>Find hand recording</strong>. Enter “forecast a reach and its sensory feedback” to see a recorded reach and the nerve signals that followed.</p>
       <p data-checkpoint-required hidden>Enter “forecast a tracked point” to use NeuroTranslate with a camera, video or timed pictures. Enter “raise my right hand above my shoulder” to test a goal with the game body. NeuroTranslate forecasts where the virtual wrist will be.</p>

@@ -892,6 +892,34 @@ export const JOINT_CONFLICTS = Object.freeze({
   r_shoulder_abd: Object.freeze(['r_shoulder_flex'])
 });
 
+function commandJoints(region, action) {
+  if (!region.isLeftArm) {
+    return Object.keys(action.joints || {}).flatMap(joint => [joint, ...(JOINT_CONFLICTS[joint] || [])]);
+  }
+  if (ROTATION_ACTION_IDS.includes(action.armActionId)) return ['left_forearm_turn'];
+  const target = ACTION_TARGETS[action.armActionId];
+  if (!target) return [];
+  const joints = Object.keys(target.joints).filter(joint => !target.synergy.includes(joint));
+  if (target.elbowFlexDeg) joints.push('left_elbow_bend');
+  if (target.shoulderLiftDeg || target.shoulderOutDeg) joints.push('left_shoulder_swing');
+  return joints;
+}
+
+// A combined command is checked as a unit against the actuator targets.
+export function combinedMovementIssue(movements, findRegion) {
+  const occupied = new Set();
+  for (const move of movements) {
+    const region = findRegion(move?.regionId);
+    const action = region?.actions.find(item => item.id === move?.actionId);
+    if (!action) return 'unavailable';
+    const joints = commandJoints(region, action);
+    if (!joints.length) return 'unavailable';
+    if (joints.some(joint => occupied.has(joint))) return 'overlap';
+    for (const joint of joints) occupied.add(joint);
+  }
+  return null;
+}
+
 
 
 
@@ -2023,6 +2051,7 @@ export function createActivity({
       pulseRegion: null,       // region of the active pulse
       pulseBody: null,         // body action key of the active pulse (non-left-arm region)
       pulseRotation: null,     // 'pronation' | 'supination' of the active pulse (left-arm rotation region action)
+      companionPulses: [],     // other movements that started on the same simulation tick
       keyDisplay: zeroMap(KEY_DISPLAY_IDS),   // Space-only display envelope (lights every left-arm region listing it)
       regionDisplay: zeroMap(REGION_IDS),     // own pulse envelope per region
       regionActivity: zeroMap(REGION_IDS),    // DISPLAY per region: own pulse + left-arm key channels (derived)
@@ -2117,6 +2146,8 @@ export function createActivity({
       && (s.gazeArrow === null || ORBIT_DIRS.includes(s.gazeArrow))
       && typeof s.seedNextGaze === 'boolean'
       && regionOrNull(s.pulseRegion) && bodyKeyOrNull(s.pulseBody) && rotOrNull(s.pulseRotation)
+      && (s.companionPulses === undefined || (Array.isArray(s.companionPulses) &&
+        s.companionPulses.every(hit => hit !== null && isHit(hit))))
       && unitMap(s.keyDisplay, KEY_DISPLAY_IDS)
       && unitMap(s.regionDisplay, REGION_IDS) && unitMap(s.regionActivity, REGION_IDS)
       && isCounts(s.activatedRegions)
@@ -2191,6 +2222,7 @@ export function createActivity({
       pulseRegion: s.pulseRegion,
       pulseBody: s.pulseBody,
       pulseRotation: s.pulseRotation,
+      companionPulses: (s.companionPulses || []).map(hit => ({ ...hit })),
       keyDisplay: pick(s.keyDisplay, KEY_DISPLAY_IDS),
       regionDisplay: pick(s.regionDisplay, REGION_IDS),
       regionActivity: pick(s.regionActivity, REGION_IDS),
@@ -2251,6 +2283,9 @@ export function createActivity({
   function commandTargets(s, at) {
     const T = zeroMap(ACTION_IDS);
     if (s.pulseAction !== null && at < s.pulseRemaining) T[s.pulseAction] = armOnly && s.pulseLook ? armLevel : 1; // S4: a look's hint
+    if (at < s.pulseRemaining) for (const hit of s.companionPulses) {
+      if (hit.armAction !== null) T[hit.armAction] = 1;
+    }
     if (s.graspHold) T.grasp_close = 1;
     if (at < s.openRemaining) T.open_hand = 1;
     if (at < s.relaxRemaining) T.relax_release = 1;
@@ -2264,7 +2299,7 @@ export function createActivity({
   function poseTargets(s, at) {
     const T = zeroMap(ACTION_IDS);
     if (at < s.openRemaining) T.open_hand = 1;
-    if (at < s.relaxRemaining || (s.pulseAction === 'relax_release' && at < s.pulseRemaining && !(armOnly && s.pulseLook))) T.relax_release = 1;
+    if (at < s.relaxRemaining || (armPulsed(s, 'relax_release') && at < s.pulseRemaining && !(armOnly && s.pulseLook))) T.relax_release = 1;
     if (s.graspHold) { for (const id of SPACE_COMPETING) T[id] = 0; T.grasp_close = 1; }
     return T;
   }
@@ -2374,12 +2409,14 @@ export function createActivity({
 
 
   const pulseFade = s => (s.pulseMove === true ? lightFadeS : displayFadeSeconds);
+  const armPulsed = (s, id) => s.pulseAction === id ||
+    (s.companionPulses.length > 0 && s.companionPulses.some(hit => hit.armAction === id));
 
   /** Display ceiling of action `id` at offset b1 for the commands active from offset b0 (1 when none is timed). */
   function displayCeiling(s, id, b0, b1) {
     if (id === 'grasp_close' && s.graspHold) return 1; // a grip still held has no deadline
     let c = -1;
-    if (s.pulseAction === id && b0 < s.pulseRemaining) c = Math.max(c, fadeCeiling(s.pulseRemaining - b1, pulseFade(s)));
+    if (armPulsed(s, id) && b0 < s.pulseRemaining) c = Math.max(c, fadeCeiling(s.pulseRemaining - b1, pulseFade(s)));
     if (id === 'open_hand' && b0 < s.openRemaining) c = Math.max(c, fadeCeiling(s.openRemaining - b1));
     if (id === 'relax_release' && b0 < s.relaxRemaining) c = Math.max(c, fadeCeiling(s.relaxRemaining - b1));
     return c < 0 ? 1 : c;
@@ -2412,8 +2449,26 @@ export function createActivity({
     s.pulseRegion = null;
     s.pulseBody = null;
     s.pulseRotation = null;
+    s.companionPulses = [];
     s.pulseRemaining = 0;
     s.pulseMove = false;
+  }
+
+  function setPulseHit(s, hit) {
+    s.pulseAction = hit.armAction;
+    s.pulseRegion = hit.regionId;
+    s.pulseBody = hit.bodyKey;
+    s.pulseRotation = hit.rotation;
+  }
+
+  function cancelArmPulses(s, actions) {
+    if (s.companionPulses.length) {
+      s.companionPulses = s.companionPulses.filter(hit => !actions.includes(hit.armAction));
+    }
+    if (!actions.includes(s.pulseAction)) return;
+    const keep = s.companionPulses.pop();
+    if (keep) setPulseHit(s, keep);
+    else cancelPulse(s);
   }
 
   /** True when `hit` (an area under the crosshair, a tapped muscle's area) has a movement: a body action, a game-arm
@@ -2489,10 +2544,8 @@ export function createActivity({
       s.lastSuppressed = { actionId: hit.armAction, source, t: s.t };
       return false;
     }
-    s.pulseAction = hit.armAction;
-    s.pulseRegion = hit.regionId;
-    s.pulseBody = hit.bodyKey;
-    s.pulseRotation = hit.rotation;
+    setPulseHit(s, hit);
+    s.companionPulses = [];
     s.pulseRemaining = pulseSeconds;
     s.pulseMove = false;
     s.pulseSeq += 1;          // each start is a distinct pulse
@@ -2741,12 +2794,12 @@ export function createActivity({
       s.graspHold = true;
       s.openRemaining = 0;
       s.relaxRemaining = 0;
-      if (s.pulseAction !== null && SPACE_COMPETING.includes(s.pulseAction)) cancelPulse(s);
+      cancelArmPulses(s, SPACE_COMPETING);
     } else if (s.graspHold) {
       s.graspHold = false;
       s.relaxRemaining = 0;
       s.openRemaining = openOnRelease ? spaceOpenSeconds : 0;
-      if (s.pulseAction !== null && DIGIT_FLEXING.includes(s.pulseAction)) cancelPulse(s);
+      cancelArmPulses(s, DIGIT_FLEXING);
     }
   }
 
@@ -2907,6 +2960,20 @@ export function createActivity({
           : resolveGaze({ kind: 'region', regionId: r.id, actionId: ev.actionId === undefined ? null : ev.actionId }).hit;
 
         if (hit !== null) startPulse(s, ev.isolateForearm === true ? { ...hit, isolateForearm: true } : hit, 'click', at, collect);
+        return;
+      }
+      case 'muscleGroup': {
+        if (s.paused || !Array.isArray(ev.movements) || ev.movements.length < 2) return;
+        if (combinedMovementIssue(ev.movements, id => binding.regions.get(id))) return;
+        const hits = ev.movements.map(move => ({
+          ...resolveGaze({kind: 'region', regionId: move.regionId, actionId: move.actionId}).hit,
+          isolateForearm: move.isolateForearm === true
+        }));
+        if (hits.some(hit => !hitMoves(hit)
+          || (hit.bodyKey !== null && !ENDS.has(hit.bodyKey))
+          || (s.graspHold && SPACE_COMPETING.includes(hit.armAction)))) return;
+        for (const hit of hits) startPulse(s, hit, 'click', at, collect);
+        s.companionPulses = hits.slice(0, -1);
         return;
       }
       case 'muscleRelease':
@@ -3114,12 +3181,14 @@ export function createActivity({
       const pc = pulseOn ? fadeCeiling(s.pulseRemaining - b1, pulseFade(s)) : 1;
       // 18 Nov (S4, LOOK_ARMS): a look's pulse lights its key at full, its muscles at the hint level, and moves nothing.
       const armed = armOnly && s.pulseLook === true;
+      const companions = s.companionPulses;
+      const grouped = pulseOn && companions.length > 0;
       for (const r of REGION_IDS) {
-        const on = pulseOn && s.pulseRegion === r;
+        const on = (pulseOn && s.pulseRegion === r) || (grouped && companions.some(hit => hit.regionId === r));
         s.regionDisplay[r] = envelope(s.regionDisplay[r], on ? 1 : 0, seg, on ? pc : 1);
       }
       for (const k of BODY_KEYS) {
-        const on = pulseOn && s.pulseBody === k;
+        const on = (pulseOn && s.pulseBody === k) || (grouped && companions.some(hit => hit.bodyKey === k));
         s.bodyDrive[k] = approach(s.bodyDrive[k], on && !armed ? 1 : 0, seg, riseTau, decayTau);
         s.bodyDisplay[k] = envelope(s.bodyDisplay[k], on ? (armed ? armLevel : 1) : 0, seg, on ? pc : 1);
       }
@@ -3151,9 +3220,10 @@ export function createActivity({
       }
       const rotOn = s.rotation.channel !== null && b0 < s.rotation.remaining;
       const rc = rotOn ? fadeCeiling(s.rotation.remaining - b1) : 1;
+      const rotationPulse = s.pulseRotation ?? (grouped ? companions.find(hit => hit.rotation)?.rotation : null) ?? null;
       for (const c of ROTATION_ACTION_IDS) {
         const key = rotOn && s.rotation.channel === c;
-        const pul = pulseOn && s.pulseRotation === c;
+        const pul = pulseOn && rotationPulse === c;
         s.rotationKeyDisplay[c] = envelope(s.rotationKeyDisplay[c], key ? 1 : 0, seg, key ? rc : 1);
         const ceil = key || pul ? Math.max(key ? rc : 0, pul ? pc : 0) : 1;
         s.rotationDisplay[c] = envelope(s.rotationDisplay[c], key ? 1 : pul ? (armed ? armLevel : 1) : 0, seg, ceil);
@@ -3163,13 +3233,13 @@ export function createActivity({
       // (21 November 2026, SEEMOVE: and for the hold after it, rotation.move)
       const turn = Array.isArray(s.rotation.move) && b0 < s.rotation.move[1] ? s.rotation.move : null;
       const goal = turn && !armed ? turn[0]
-        : pulseOn && !armed && s.pulseMove === true && s.pulseRotation !== null ? (s.pulseRotation === 'supination' ? 1 : 0)
+        : pulseOn && !armed && s.pulseMove === true && rotationPulse !== null ? (rotationPulse === 'supination' ? 1 : 0)
         : isFiniteNumber(s.rotation.hold) ? s.rotation.hold : rotValue(s.rotationState);
       // R3-arm: critically damped ease (smooth start, ~0.30 s settle with the default poseTau); see stepRotationEase.
       const eased = stepRotationEase(s.rotation.value, s.rotation.speed, goal, seg, rotationTau);
       s.rotation.value = eased.value;
       s.rotation.speed = eased.speed;
-      if (!turn && !(pulseOn && s.pulseRotation) && isFiniteNumber(s.rotation.axialAnchor) &&
+      if (!turn && !(pulseOn && rotationPulse) && isFiniteNumber(s.rotation.axialAnchor) &&
           Math.abs(eased.value - s.rotation.axialAnchor) < 0.0001 && Math.abs(eased.speed) < 0.001) {
         s.rotation.value = s.rotation.axialAnchor;
         s.rotation.speed = 0;

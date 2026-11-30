@@ -2,7 +2,7 @@
 
 Press F and choose Compare finger motion to replay a recording or its forecast on either virtual hand. Press C, choose a hand, then select Start camera. Enable Predict finger bends 0.30 s ahead to check predictions against later camera frames. [Open the finger viewer](../scene/src/joint/fingers/index.html).
 
-[Play Lite](../scene/example/preview.html?edition=lite) · [Download the offline preview](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-contact-2026-11-30/NeuroSurge-Lite.zip) · [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Technical guide](technical.html) · [Simple guide](simple.html)
+[Play Lite](../scene/example/preview.html?edition=lite) · [Download the offline preview](https://github.com/eliminatenoise/NeuroTranslation/releases/download/pressure-pad-2026-11-30/NeuroSurge-Lite.zip) · [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Technical guide](technical.html) · [Simple guide](simple.html)
 
 Both editions use the same game, 3D shapes and controls. Lite compresses the mesh packs without changing their decoded bytes. The five packs, index and body rig use 4,999,707 bytes in Lite and 5,995,969 bytes in Full. When the browser needs the local 142,385-byte Brotli module, the Lite total for those assets and the module is 5,142,092 bytes.
 
@@ -11,6 +11,12 @@ To play offline, extract **NeuroSurge-Lite.zip**. It includes the game and one s
 The mesh records, source hashes, source file lengths, comments, object IDs, positions, triangles and rig bytes are identical to Full after decoding. Run `node tools/build-lite-packs.mjs --check` from the repository to rebuild the encoding and compare it with the stored files. The checked build uses Node.js 26.8.2 with Brotli 1.2.0. The [asset attribution index](../ASSET-ATTRIBUTION-INDEX.md), [credits and licences](../CREDITS-AND-LICENCES.md) and [decoder licences](BROTLI-THIRD-PARTY.txt) identify the original work.
 
 
+
+## Touch a screen target and compare pad pressure
+
+Press F and choose Touch a screen target. Start a camera or play a local video, then select a spot with a clear edge outside the ring. Move it into the ring and keep it there for at least 150 milliseconds. A hit counts once. Move the spot outside before trying again. A saved replay shows the path with hit scoring off. The number of hits describes movement on your screen. To see how hard someone actually pressed, press F and choose Compare pad pressure. Choose a recorded action and camera, then reveal the later pad measurement.
+
+[Open the pressure-pad recordings](../scene/src/joint/pressure-pad/)
 
 ## Camera movement and touch
 

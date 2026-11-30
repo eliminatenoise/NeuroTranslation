@@ -70,6 +70,7 @@ import {movementMirrorBackend} from './joint/route.mjs';
 import { createCameraCapture } from './camera.mjs';
 import { rightHandTargets } from './camera/hand-pose.mjs';
 import { createControls, bindDom, CONTROL_CODES, MOVE_CODES, moveKeyNumber, AREA_CODES, areaKeyDir, LOOK_CODES, isPanelShortcut } from './ns-controls.mjs';
+import { bindDeviceControls } from './ns-device-controls.mjs';
 import { walkQuietStep, walkUiEvent, AREA_WALK_QUIET, bindFocusRing } from './ns-look-calm.mjs'; // 22 November 2026 (LOOK2)
 import {
   loadAssets, validateManifest, boneInputs, compartmentDirections, SEGMENT_OF, MUSCLE_OF, BRAIN, ATTRIBUTION,
@@ -2806,8 +2807,8 @@ export function normalizeGaze(g, bodyMap = null) {
 
 
 // 18 Nov (SMALL, M3): 'muscleRelease' ends a held number key's movement (ns-actions MOVE_HOLD).
-export const CONTROL_EVENT_TYPES = Object.freeze(['space', 'grasp', 'grip', 'turn', 'click', 'muscle', 'muscleRelease', 'limbPose', 'limbPlace']);
-const CONTROL_EVENT_HELP = 'control events are { type: "grasp", down, target? }, { type: "grip", on }, { type: "turn", phase }, { type: "click" }, { type: "muscle", regionId }, { type: "muscleRelease", regionId, actionId, tap }, { type: "limbPose", joints }, { type: "limbPlace", joints } or the legacy { type: "space", down }';
+export const CONTROL_EVENT_TYPES = Object.freeze(['space', 'grasp', 'grip', 'turn', 'click', 'muscle', 'muscleGroup', 'muscleRelease', 'limbPose', 'limbPlace']);
+const CONTROL_EVENT_HELP = 'control events are { type: "grasp", down, target? }, { type: "grip", on }, { type: "turn", phase }, { type: "click" }, { type: "muscle", regionId }, { type: "muscleGroup", movements }, { type: "muscleRelease", regionId, actionId, tap }, { type: "limbPose", joints }, { type: "limbPlace", joints } or the legacy { type: "space", down }';
 
 
 const isTurnEvent = ev => Boolean(ev) && (ev.type === 'turn' || ev.type === 'space');
@@ -3970,7 +3971,7 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
     const attachmentFrame = referenceFrameForLook(look, displayViewport.head || null);
     // R396 reach prediction + R404 known activity preview, before the selected camera is used for ANY picking.
     // A deep JSON copy isolates every nested activity record (including brainGrab/placement/rotation/timers).
-    // Only already-drained Space events are known here: never invent a gaze/click/orbit result before camera selection.
+    // Only already-drained inputs are known here. Gaze, clicks and orbit picks depend on the selected camera.
     const knownAxes = displayViewport.commandAxes || { x: 0, z: 0 };
     const commandEvents = displayViewport.commandEvents || [];
     if (!gatedStep || !Array.isArray(commandEvents)) fail('app_input', 'whole-arm activity preview needs gated activity and a copied command event array');
@@ -3981,7 +3982,7 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
 
     const knownSpaceEvents = copyJson(commandEvents.filter(isTurnEvent));
 
-    const knownGripEvents = copyJson(commandEvents.filter(ev => ev.type === 'grip'));
+    const knownMovementEvents = copyJson(commandEvents.filter(ev => ev.type === 'grip' || ev.type === 'muscleGroup'));
     const commandDt = displayViewport.commandDt;
     const wall = Number.isFinite(commandDt) && commandDt > 0 ? commandDt : 0, h = Math.min(wall, MAX_FRAME_DT);
     const rr = state.reachRates || { depth: 0, x: 0 };
@@ -3992,7 +3993,7 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
       actionId: oldGaze.actionId, ...(oldGaze.regionId !== null ? { regionId: oldGaze.regionId } : {}),
       ...(oldGaze.u !== null ? { u: oldGaze.u } : {}), yaw: previewLook.yaw, pitch: previewLook.pitch,
       at: Math.min(displayViewport.gazeAt === undefined ? wall : displayViewport.gazeAt, wall), seed: true } : null;
-    const preview = activity.stepGated(copyJson(state.activity), [...(knownGaze ? [knownGaze] : []), ...knownSpaceEvents, ...knownGripEvents,
+    const preview = activity.stepGated(copyJson(state.activity), [...(knownGaze ? [knownGaze] : []), ...knownSpaceEvents, ...knownMovementEvents,
       { type: 'reach', axes: { ...knownAxes }, depthRate: rr.depth, xRate: rr.x }], wall).state;
     const previewDrives = activity.drives(preview);
     const rotationState = typeof preview.rotationState === 'string' ? preview.rotationState : stepRotationFallback(state.rotation, knownSpaceEvents, state.t).rotation;
@@ -7028,6 +7029,7 @@ export function start(params = {}) {
   let cameraOpenAfterUnlock = null;
   let dialogResumeAfterUnlock = null;
   let tick = null, controlsApi = null, cs = null, sim = null, simState = null;
+  let deviceInputs = null, deviceOwnsSpace = false;
   const frameTimer = createFrameTimer(); // 18 November 2026 (performance): frame time by part (ns-perf; inspect().perf)
   /* 19 November 2026 (performance): what is under the crosshair (targetsAt: a ray against every drawn mesh, 2 to 6 ms)
    * was asked on every frame. While nothing is pressed, held, carried or reached for and no input event arrived, the
@@ -7854,6 +7856,8 @@ export function start(params = {}) {
    * stamped at the observation time take their place (ns-input-epoch EPOCH_RELEASES). Saved placements, poses, latches
    * and the simulation clock are kept. waitingRecords: the overflow count when the cause is an overfull queue. */
   function cancelPendingGameplay(reason, waitingRecords = null) {
+    deviceInputs?.cancel();
+    deviceOwnsSpace = false;
     cameraOpenAfterUnlock = null;
     dialogResumeAfterUnlock = null;
     endActionSequence();
@@ -8568,6 +8572,7 @@ export function start(params = {}) {
     if (raf && typeof view.cancelAnimationFrame === 'function') view.cancelAnimationFrame(raf);
     raf = 0;
     if (unbind) { unbind(); unbind = null; }
+    deviceInputs?.dispose();
     if (unRing) { unRing(); unRing = null; }
     if (!stopped) {
       disposeActivity?.();
@@ -8617,7 +8622,9 @@ export function start(params = {}) {
     raf = 0;
     if (stopped || failed || !tick || holds.size > 0) return;
     try {
-      tick(perf ? perf.now() : ts, false);
+      const now = perf ? perf.now() : ts;
+      deviceInputs?.poll(now);
+      tick(now, false);
     } catch (err) {
       fatal(err);
       return;
@@ -9020,6 +9027,8 @@ export function start(params = {}) {
           const brainAnchor = picked?.target === 'brain' ? brainPointLocal(picked.pick.pointWorldM) : null;
           return { ...next, events: [...next.events.slice(0, -1), { ...event, graspPick: { picked, brainAnchor } }] };
         },
+        keyUp: (s, code, t, o) => code === 'Space' && deviceOwnsSpace && !o?.releaseGrip
+          ? s : base.keyUp(s, code, t, o),
         // A press behind an overlay is not recorded either (an arrow consumer must not see it after the resume).
         buttonDown: (s, t, o) => (shellIsPlaying(shellState) ? base.buttonDown(s, t, o) : s),
         click: (s, t, o) => (shellIsPlaying(shellState) ? base.click(s, t, o) : s),
@@ -9079,6 +9088,66 @@ export function start(params = {}) {
         } };
       if (lookNative) { bindOptions.sensitivity = settings.lookSensitivity; bindOptions.invertY = settings.invertY; }
       unbind = bindDom(canvas, gated, () => cs, s => { cs = s; }, bindOptions);
+      const touchPanel = doc.getElementById?.('ns-device-touch');
+      const touchToggle = doc.getElementById?.('ns-device-toggle');
+      if (touchPanel) {
+        const scope = () => {
+          if (!gameReady() || doc.hidden || (typeof doc.hasFocus === 'function' && !doc.hasFocus())) return 'inactive';
+          if (motionCamera?.visible || jointView?.visible || doc.querySelector('dialog[open]')) return 'panel';
+          return shellIsPlaying(shellState) ? 'game' : 'menu';
+        };
+        deviceInputs = bindDeviceControls({
+          view, panel: touchPanel, toggle: touchToggle, scope,
+          perform(action, value) {
+            const at = clockMs();
+            if (action === 'cancel') {
+              cancelPendingGameplay('device-input');
+              return;
+            }
+            if (action === 'back' && scope() === 'panel') {
+              if (motionCamera?.visible) motionCamera.close();
+              else if (jointView?.visible) jointView.close();
+              else {
+                const dialog = [...doc.querySelectorAll('dialog[open]')].at(-1);
+                if (dialog?.dispatchEvent(new view.Event('cancel', {cancelable: true}))) dialog.close();
+              }
+              return;
+            }
+            if (action === 'pause' || action === 'back') {
+              const playing = shellIsPlaying(shellState);
+              dispatch({type: playing ? 'pause' : 'playUnlocked'});
+              if (playing) exitLock();
+              return;
+            }
+            if (!shellIsPlaying(shellState)) return;
+            manualOverride();
+            if (action === 'look') cs = gated.pointerMove(base.pointerLeave(cs), value[0], value[1], at);
+            if (action === 'up' || action === 'down') cs = gated.lookKey(base.pointerLeave(cs), action === 'up' ? 1 : -1, at);
+            if (action === 'previous' || action === 'next') cs = gated.areaKey(base.pointerLeave(cs), action === 'next' ? 1 : -1, at);
+            if (action === 'activate') cs = gated.click(base.tap(base.pointerLeave(cs), at), at);
+            if (action === 'grip') {
+              if (value && !cs.keys.Space) {
+                deviceOwnsSpace = true;
+                cs = gated.keyDown(base.pointerLeave(cs), 'Space', at, {directGrip: true});
+              } else if (!value && deviceOwnsSpace) {
+                deviceOwnsSpace = false;
+                cs = gated.keyUp(cs, 'Space', at, {releaseGrip: true});
+              }
+            }
+            if (action === 'previousLimb' || action === 'nextLimb') {
+              const choices = hudRoot.querySelectorAll('.ns-limbs-chip');
+              const selected = Array.from(choices).findIndex(button => button.getAttribute('aria-current') === 'true');
+              const offset = action === 'nextLimb' ? 1 : -1;
+              choices[(selected + offset + choices.length) % choices.length]?.click();
+            }
+            if (action === 'view') cs = gated.toggleView(cs, at);
+            if (action === 'map') toggleEmap();
+            if (action === 'command') chatOpen?.click();
+            if (action === 'camera') cameraOpen?.click();
+          },
+        });
+        controlsApi = Object.freeze({ ...base, axes: state => deviceInputs.axes(base.axes(state)) });
+      }
       // 22 November 2026 (LOOK2, ns-look-calm FOCUS_RING): the canvas's focus ring only for keyboard players
       if (unRing) unRing();
       unRing = bindFocusRing(view);
@@ -12640,8 +12709,12 @@ export function start(params = {}) {
               // These entries last through contraction AND return. Offer one step
               // to this frame. A refused frame consumes neither the step nor its clock.
               sequenceStep = steps[next];
-              if (sequenceStep) timing.events.push({...sequenceStep.action, at: timing.dt});
-              else endActionSequence();
+              if (sequenceStep) {
+                const event = sequenceStep.actions
+                  ? {type: 'muscleGroup', movements: sequenceStep.actions}
+                  : sequenceStep.action;
+                timing.events.push({...event, at: timing.dt});
+              } else endActionSequence();
             }
           }
           if (fixed === true && qaLookPending) timing = { ...timing, gazeAt: 0 };
@@ -13654,14 +13727,24 @@ export function start(params = {}) {
         simState = step.state;
         if (sequenceStep && actionSequence) {
           const activity = simState.activity;
-          const {regionId, actionId} = sequenceStep.action;
-          if (activity.moveSeq > prevSim.activity.moveSeq && activity.lastMove?.actionId === actionId &&
-              activity.lastMove.regionId === regionId) {
+          const movements = sequenceStep.actions;
+          const last = movements ? movements.at(-1) : sequenceStep.action;
+          const marks = movements ? step.out.marks.slice(-movements.length) : [];
+          const groupStarted = !movements || (marks.length === movements.length &&
+            marks.every((mark, index) => mark.source === 'click' && mark.at === timing.dt &&
+              mark.regionId === movements[index].regionId &&
+              (mark.bodyActionId ?? mark.actionId) === movements[index].actionId));
+          if (activity.moveSeq >= prevSim.activity.moveSeq + (movements?.length ?? 1) && groupStarted &&
+              activity.lastMove?.actionId === last.actionId && activity.lastMove.regionId === last.regionId) {
             actionSequence.next++;
             actionSequence.moveSeq = activity.moveSeq;
-            if (sequenceStatus) sequenceStatus.textContent = `Step ${actionSequence.next} of ${actionSequence.steps.length} · ${sequenceStep.label}`;
+            if (sequenceStatus) sequenceStatus.textContent = actionSequence.steps.length === 1
+              ? sequenceStep.label
+              : `Step ${actionSequence.next} of ${actionSequence.steps.length} · ${sequenceStep.label}`;
           } else {
-            endActionSequence('This movement could not start. The sequence stopped.');
+            endActionSequence(movements
+              ? 'Try a different combination or use “then” to move in order.'
+              : 'The sequence stopped at this movement. Try a different movement.');
           }
         }
         const out = step.out;
@@ -14905,6 +14988,7 @@ export function start(params = {}) {
     if (raf && typeof view.cancelAnimationFrame === 'function') view.cancelAnimationFrame(raf);
     raf = 0;
     if (unbind) { unbind(); unbind = null; }
+    deviceInputs?.dispose();
     if (unRing) { unRing(); unRing = null; }
     for (const [obj, type, fn, opts] of pageListeners.splice(0)) obj.removeEventListener(type, fn, opts);
     exitLock();
@@ -15069,6 +15153,8 @@ export function start(params = {}) {
         // 22 November 2026 (UI3): inspect({ perfRecent: n }) adds the last n frames, part by part (ns-perf recent)
         ...(options && Number.isInteger(options.perfRecent) && options.perfRecent > 0 ? { recent: frameTimer.recent(options.perfRecent) } : {}) },
       state: current.state, controls: current.controls,
+      axes: controlsApi && cs ? controlsApi.axes(cs) : null,
+      deviceInput: deviceInputs?.readback() ?? null,
       // Input epochs: how often pending input was cancelled at a boundary, why, and what the last one dropped.
       inputCancellation: plainCopy(inputCancellation),
       areaStep: areaStepLast ? plainCopy(areaStepLast) : null,

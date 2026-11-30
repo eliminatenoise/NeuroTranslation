@@ -6,6 +6,12 @@ The compact model issues 300 ms forecasts from eight 50 ms observations. The cam
 
 
 
+## Touch a screen target and compare pad pressure
+
+F → Touch a screen target opens the opt-in point tracker with an adjustable virtual target. An observed point must enter from outside and stay for at least 150 ms. A tracking gap or a hidden page interrupts the attempt. Replaying a trace adds no hits. F → Compare pad pressure opens recorded camera and pad forecasts using four elapsed 3 Hz observations. The camera layout and the later sensor map belong to the selected physical trial.
+
+[Open the pressure-pad recordings](scene/src/joint/pressure-pad/)
+
 ## Camera movement and touch
 
 F opens Compare camera and touch for recorded 300 ms contact forecasts. C → Follow an image point tracks a selected 2D patch on the active camera or video. Select it by touch, mouse or arrow keys and Enter. The readout gives displacement as a percentage of image width and height. Stop the source to replay the numeric positions. Contact measurements in the study belong to the recorded glove.
@@ -120,7 +126,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-contact-2026-11-30/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/pressure-pad-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Input and movement
 
@@ -138,13 +144,24 @@ When the scene is out of view, the recovery hint offers drag, arrow-key aiming a
 
 Extra sharing parameters leave the selected edition intact. An unrecognized edition opens the address error panel. It offers the default game address through **Start the game**. Camera drag suppresses motor-area activation by the aiming mark. With the information visible, the ring in the limb drag step appears when a press at its centre can select the chosen limb. The view recovery message is available at every information level.
 
+## Touch and controller controls
+
+Touch arrows use the same movement axes as WASD. The selected limb is shown in the limb chips. Drag **Look** or an empty part of the canvas to aim. Tap a motor area or use the area arrows and **Activate**. Holding **Grip** takes hold at the centre of the view. Lifting the finger releases it. **View** changes the view mode and **Pause** opens the game menu.
+
+For a controller with the browser’s standard mapping, the left stick moves the selected limb and the right stick aims. Each stick ignores values within 20% of its centre. Use the bumpers to choose a limb, the direction pad left or right to step between motor areas, and up or down to change the vertical aim. A activates the area under the aiming mark. The right trigger grips until released. Y switches views. X opens the Command box. The View or Back button opens the recorder, while Start pauses or resumes. B closes a panel or pauses play. Press the left stick to open or close the electrical map.
+
+Return both sticks to centre and release the buttons after switching between a panel and play or after bringing the game back into focus. On the touch panel, **Command** opens the Command box and **Recorder** opens motion capture. Video requires a separate **Start camera** action.
+
 ## Command box and camera
 
 During play, **F** and **C** work on the game canvas and toolbar buttons. Text fields, selectors, links and other dialogs keep their keyboard controls. **Escape** dismisses the Command box or recorder and returns focus to the canvas.
 
 In the motion recorder, choose **Left arm from the side** or **Right arm from the side** for forward or backward arm movement. Face sideways with the chosen arm nearer the lens. The local tracker checks the face direction, torso width, landmark visibility and image detail. It measures elbow bend and the direction of the upper arm relative to the shoulder-to-hip line in the image. The virtual right shoulder uses a target from −60° to 180°, with 0° pointing down. The virtual left arm uses the upper-arm and wrist directions in the same picture plane. Live capture, video and timed pictures use the same estimate. Press **F** and enter **replay my take** or **replay my left arm take** after saving. The left comparison shows the signed image angle. Its rate uses the shorter turn across the overhead boundary. The right comparison shows the avatar target. The wrist-path study uses front-view arm takes.
 
-- **F** opens the Command box. Enter a supported movement or a sequence of up to four movements joined by `then`. Choose **Move** or press **Enter**. Where supported, **Use voice** fills the field through on-device dictation. A new command or a direct movement input ends the queued sequence.
+- **F** opens the Command box. Select an example, type an instruction or use **Use voice** where on-device dictation is available. Choose **Move** or press **Enter** to submit.
+- **Both** applies a supported movement to the left and right joints. Enter `point both feet down`. You can also name an individual finger, thumb, big toe or the group of small toes on one foot.
+- **While** starts compatible joint movements in the same simulation update. Enter `raise both arms while bending both knees`. The player and mirror use the same joint commands, and the selected motor-strip regions light up. If two movements use the same joint control, use **then**.
+- **Then** joins up to four steps in order. A later step waits for the preceding movements to end. A new command or a direct movement input ends the queued sequence.
 - **C** opens the motion recorder in the hosted Full and Lite game. **Movement forecast** opens the Movement mirror. You can also open it in the **F** Command box with “forecast a tracked point”. In the motion recorder, the **Follow** chooser is available before **Start camera**. Arrow-key changes leave focus in the chooser. Before capture, **Tab** moves to **Start camera**, which requests video only. The local tracker estimates arm and knee positions and drives the selected joints while the player controls the view. Use **Stop** in the Movement mirror or **Stop camera** in the recorder to release video. **Close** or **Escape** closes the Movement mirror.
 - In the game’s Movement mirror, **Body follows** selects the body targets and **Point to forecast** selects the image point to predict 120 ms ahead. The default is both arms and knees. The recorder’s single-arm, knee, pair, side-arm, hip and whole-leg choices are available. For a side view, face sideways with the selected limb nearer the camera. Keep the required body points and forecast point visible. Across camera, local video and timestamped images, a side-view knee needs two consecutive accepted bends of at least 45°. Other available targets can follow while it waits.
 - Each picture supplies both joint estimates and forecast coordinates. Wrist coordinates retain the same visibility and image-detail checks across body choices. Open **Controls** in compact view. Changing **Body follows** preserves the forecast history. Switching between front and side choices releases the old pose until a fresh picture is ready. Changing **Point to forecast** starts a fresh forecast window while body following continues. **Forecast only** returns body control to the player. Video pause, seek or end and the end of a picture sequence release the tracked joints. The point forecast can continue when tracking supplies too few joint readings to save the take. A side-leg take needs two accepted samples of the same joint. **Save take** retains the readable targets and timing for playback from **F** with the camera off.

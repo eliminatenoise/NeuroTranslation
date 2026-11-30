@@ -435,10 +435,10 @@ export function createControls({
   }
 
   /** Space went up at timeMs. Returns { space, out } (see SPACE_GESTURE). */
-  function spaceRelease(sp, timeMs) {
+  function spaceRelease(sp, timeMs, releaseGrip = false) {
     const t = finiteOrNull(timeMs), out = [];
     // A press of unknown length counts as a hold (it lets go and starts no double tap).
-    const tap = t !== null && sp.downMs !== null && t >= sp.downMs && t - sp.downMs < SPACE_GESTURE.tapMaxMs;
+    const tap = !releaseGrip && t !== null && sp.downMs !== null && t >= sp.downMs && t - sp.downMs < SPACE_GESTURE.tapMaxMs;
     const up = { ...sp, role: null, behind: false };
     switch (sp.role) {
       case 'grasp':
@@ -467,7 +467,8 @@ export function createControls({
     if (!isControlCode(code) || state.keys[code]) return state;
     const keys = { ...state.keys, [code]: true };
     if (code !== 'Space') return { ...state, keys };
-    const r = spacePress(spaceOf(state), timeMs, Boolean(opts && opts.behind === true));
+    const space = spaceOf(state);
+    const r = spacePress(opts?.directGrip ? { ...space, tapMs: null } : space, timeMs, opts?.behind === true);
     const p = opts?.pointer;
     const aim = p && Number.isFinite(p.x) && Number.isFinite(p.y) ? { x: p.x, y: p.y } : null;
     const events = r.out.map(ev => stamp(aim && ev.type === 'grasp' && ev.down === true ? { ...ev, aim } : ev, timeMs));
@@ -482,11 +483,11 @@ export function createControls({
   }
 
   /** Release a control key. Releasing a key that is not held does nothing. */
-  function keyUp(state, code, timeMs) {
+  function keyUp(state, code, timeMs, opts = {}) {
     if (!isControlCode(code) || !state.keys[code]) return state;
     const keys = { ...state.keys, [code]: false };
     if (code !== 'Space') return { ...state, keys };
-    const r = spaceRelease(spaceOf(state), timeMs);
+    const r = spaceRelease(spaceOf(state), timeMs, opts?.releaseGrip === true);
     return { ...state, keys, space: r.space, events: r.out.length ? [...state.events, ...r.out.map(ev => stamp(ev, timeMs))] : state.events };
   }
 
@@ -1555,7 +1556,7 @@ export function bindDom(target, controls, getState, setState, options = {}) {
     return finger !== null || e.sourceCapabilities?.firesTouchEvents === true;
   }
   on(target, 'pointerdown', e => {
-    if (e.pointerType !== 'touch' || e.isPrimary === false || finger || isLocked() ||
+    if (e.pointerType !== 'touch' || finger || isLocked() ||
         arrowPress || pressDrag || dragging) return;
     const point = localPoint(e);
     if (!point) return;

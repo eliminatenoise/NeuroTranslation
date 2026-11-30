@@ -6,6 +6,12 @@ Press F and choose Compare finger motion to replay a recording or its forecast o
 
 
 
+## Touch a screen target and compare pad pressure
+
+Press F and choose Touch a screen target. Start a camera or play a local video, then select a spot with a clear edge outside the ring. Move it into the ring and keep it there for at least 150 milliseconds. A hit counts once. Move the spot outside before trying again. A saved replay shows the path with hit scoring off. The number of hits describes movement on your screen. To see how hard someone actually pressed, press F and choose Compare pad pressure. Choose a recorded action and camera, then reveal the later pad measurement.
+
+[Open the pressure-pad recordings](scene/src/joint/pressure-pad/)
+
 ## Camera movement and touch
 
 Press F and choose Compare camera and touch to play one of three recorded grasps. Select the hand and the forecast inputs, then reveal the later glove reading. To follow a spot in your own video, press C, start the camera or play a local clip, and open Follow an image point. Select a spot with a clear edge. The cross shows its position. Stop the video to replay its path. If the match is lost, select a fresh point.
@@ -128,7 +134,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-contact-2026-11-30/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/pressure-pad-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Move a body part from the brain
 
@@ -155,13 +161,24 @@ Step 4 lets you practise this movement. Press Up Arrow or Down Arrow, or drag up
 
 Press and drag on a limb to move the joint you pressed on. Press **Space** to grip. Aim at the brain or mirror body and hold Space to carry it, then release to put it down. You can drag the brain or mirror body to turn it. Hold **Shift** on the initial press to reach the item behind the one you would usually select.
 
+## Touch and controller controls
+
+**Touchscreen.** Tap a limb chip to choose which part you move. Hold an arrow on the left side of the screen to move that limb. Drag **Look** or swipe across an empty part of the scene to look around. Tap a coloured area on the brain to activate it. You can also use **Previous motor area** and **Next motor area** to find the one you want, then tap **Activate**. Hold **Grip** to take hold and lift your finger to let go. **View** switches the way you look at the scene. Use **Touch controls** to hide or show the buttons.
+
+**Controller.** Connect a controller your browser recognises, press a button to wake it and release it before playing. The left stick moves the selected limb and the right stick looks around. The left and right bumpers choose a limb. The direction pad moves between motor areas or changes the vertical aim. A activates the area you are aiming at, and the right trigger grips while held. Y switches views. X opens the Command box and the View or Back button opens the motion recorder. Start pauses or resumes. B closes an open panel or brings up the pause screen. Press the left stick in to open or close the electrical map. The game ignores movement within the first fifth of either stick’s range from the centre. After closing a panel or returning to the game, centre both sticks and release all buttons before playing again.
+
+Tap **Command** to enter a movement or **Recorder** to follow your movement. Choose **Start camera** in the recorder when you are ready.
+
 ## Give the body a movement to make
 
 If you use **Tab** to reach a button at the top of the game, you can press **F** to open the Command box or **C** to open the motion recorder from there. Press **Escape** to close either panel and return to the game view.
 
 1. While playing, press **F** to open the **Command box**. Type a direction such as **bend my right elbow**, then press **Move** or **Enter**.
-2. Join up to four supported movements with **then**. For example, enter **bend my left knee then bend my right knee**. The game shows which step it is doing. A movement key or a new command gives you control back.
-3. Where the browser offers on-device dictation, choose **Use voice**. Check the words that appear in the box before you move the body. You can always type instead.
+2. To move both sides, enter **point both feet down**. To move different parts together, enter **raise both arms while bending both knees**. You can select either example to fill the box, then choose **Move**. Watch the player and mirror move and the matching areas of the motor strip light up.
+3. Use **then** to move in order. For example, enter **bend my left knee then bend my right knee**. You can join up to four steps. The game shows the current step. A movement key or a new command ends the remaining steps.
+4. Where the browser offers on-device dictation, choose **Use voice**. Check the words that appear in the box before you move the body.
+
+You can name a single finger or toe. Type **bend my left index finger** or **curl my right big toe**. Each command moves the joint you named on the virtual body.
 
 ## Follow a movement or save a take
 

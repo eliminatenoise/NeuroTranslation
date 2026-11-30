@@ -1034,3 +1034,47 @@ html[data-ns-glow="on"] .ns-scene-overlay[data-ns-brain-in-view="false"] .ns-inf
 @media (min-width: 1700px) and (min-aspect-ratio: 2/1) {
   .ns-shell-limits ul { columns: auto; }
 }
+.ns-device-touch {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+.ns-device-motion, .ns-device-actions {
+  position: absolute;
+  bottom: calc(var(--ns-limbs-reserve, 92px) + env(safe-area-inset-bottom) + 8px);
+  display: grid;
+  gap: 5px;
+}
+.ns-device-motion { left: max(8px, env(safe-area-inset-left)); grid-template-columns: repeat(3, 44px); }
+.ns-device-motion [data-hold="forward"] { grid-column: 2; }
+.ns-device-motion [data-hold="left"] { grid-column: 1; }
+.ns-device-actions { right: max(8px, env(safe-area-inset-right)); grid-template-columns: repeat(2, minmax(44px, auto)); }
+.ns-device-touch button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 7px;
+  color: #edf3f8;
+  background: #142330de;
+  border: 1px solid #7894aa;
+  border-radius: 8px;
+  font: 600 13px/1.15 system-ui, sans-serif;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.ns-device-touch button[data-hold], .ns-device-touch button[data-look-pad] { touch-action: none; }
+.ns-device-actions [data-look-pad] { grid-column: 1 / -1; }
+.ns-device-touch button:active, .ns-device-touch button[aria-pressed="true"] {
+  color: #10161d;
+  background: #ffd66b;
+}
+.ns-device-touch button:focus-visible { outline: 2px solid #9cdcff; outline-offset: 2px; }
+body:has(#ns-device-touch:not([hidden])) .ns-keys.ns-ctl { visibility: hidden; }
+@media (max-width: 640px) {
+  .ns-app:has(.ns-device-touch:not([hidden])) .ns-limbs { bottom: calc(52px + env(safe-area-inset-bottom)); }
+  .ns-device-motion, .ns-device-actions {
+    bottom: calc(var(--ns-limbs-reserve, 102px) + env(safe-area-inset-bottom) + 28px);
+  }
+}

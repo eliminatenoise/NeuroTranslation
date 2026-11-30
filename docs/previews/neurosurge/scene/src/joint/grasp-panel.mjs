@@ -26,6 +26,7 @@ export function bindGraspPanel(dialog, close, replay) {
     section.hidden=true;dialog.classList.remove('ns-grasp-open');iframe?.remove();iframe=null;
   }
   const studies={
+    pressurePad:{label:'Pressure under a bare hand',title:'Recorded bare-hand movement and measured pad pressure',page:'./pressure-pad/index.html'},
     cameraContact:{label:'Camera movement and touch',title:'Camera movement, recorded touch and held-out forecasts',page:'./camera-contact/index.html'},
     graspLoad:{label:'Finger movement and grip force',title:'Measured finger movement and grip force',page:'./grasp-load/index.html'},
     continuousHand:{label:'Finger movement and pressing force',title:'Finger movement and pressing force',page:'./untimed-hand/index.html'},
