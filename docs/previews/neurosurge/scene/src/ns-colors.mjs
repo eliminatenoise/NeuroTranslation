@@ -1173,13 +1173,13 @@ export function muscleBaseInto(toneIndex, level, out = [0, 0, 0], look = MUSCLE_
 export const MUSCLE_GROUP_TONES = freeze({
   pale: muscleTone('pale', 0.76, 0.12, 22),
   light: muscleTone('light', 0.71, 0.125, 23),
-  soft: muscleTone('soft', 0.66, 0.13, 23),
-  rose: muscleTone('rose', 0.602, 0.134, 24),
-  deep: muscleTone('deep', 0.56, 0.135, 24),
-  dusk: muscleTone('dusk', 0.51, 0.13, 23),
+  soft: muscleTone('soft', 0.69, 0.13, 20),
+  rose: muscleTone('rose', 0.63, 0.134, 20),
+  deep: muscleTone('deep', 0.58, 0.135, 21),
+  dusk: muscleTone('dusk', 0.53, 0.13, 22),
   dark: muscleTone('dark', 0.46, 0.125, 22),
   darkest: muscleTone('darkest', 0.41, 0.115, 22),
-  reference: muscleTone('reference', 0.602, 0.134, 24)
+  reference: muscleTone('reference', 0.63, 0.134, 20)
 });
 /** The muscle groups (first match wins; tested on the catalogue name in lower case with the side words taken out) and
  * the tone each draws. A muscle no rule names draws the reference tone. */

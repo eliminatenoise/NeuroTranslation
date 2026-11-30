@@ -1,8 +1,10 @@
-# NeuroSurge player guide (technical)
+# NeuroSurge player guide
+
+**Technical**
 
 The compact model issues 300 ms forecasts from eight 50 ms observations. The camera option adjusts the forecast after a later frame supplies the earlier target. The offline recording also includes eight electrical channels and wrist movement. Right and left hands retain separate finger rotations in saved takes. [Open the finger viewer](scene/src/joint/fingers/index.html).
 
-[Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Simple guide](PLAYER-GUIDE.md)
+[Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Simple](PLAYER-GUIDE.md)
 
 
 
@@ -61,6 +63,10 @@ On the previously held HOT3D head-mounted object-handling clips, the complete-ha
 The optical-minus-camera coverage difference was −17.8 percentage points (paired participant bootstrap 95% interval −28.1 to −6.6). Across all 58 optical targets coverage was 58.5%. One forecast from one participant accumulated four returns. These short clips provide little evidence about adaptation at the one-second cadence.
 
 [HOT3D recordings and optical tracking](https://facebookresearch.github.io/hot3d/) · [EMG-Finger-Kinematics recordings](https://doi.org/10.5281/zenodo.19453843)
+
+## Mouse and electrical activity
+
+Drag on empty game space to turn the view. Releasing the initiating mouse button ends the gesture even if another button remains pressed. Drag the touch Look pad or tilt the controller's right stick. Choose Electrical activity in the bottom toolbar or press M to toggle the translucent simulation over the pink-red anatomy. The key distinguishes brain-to-body motor signals from body-to-brain sensory feedback. The toolbar's Recorded activity and forecasts button opens the research viewer.
 
 ## Replay a camera take
 
@@ -130,7 +136,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-replay-2026-11-30/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-cursor-and-activity-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Input and movement
 

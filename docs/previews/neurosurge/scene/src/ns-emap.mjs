@@ -87,7 +87,7 @@ const fail = (code, message) => { throw new Error(`ns:${code}: ${message}`); };
  *    command line goes toward white (the dark area colours, the violets and blues, would not read on the dark ground). */
 export const EMAP = freeze({
   slots: 32, sparkSlots: 6, slotWires: 448,
-  dim: 0.68, easeS: 0.3,
+  dim: 0.30, easeS: 0.3,
   realMmS: 50000, speedMmS: 12500, arriveMaxS: 0.16, bridgeMm: 150, upShare: 0.3,
   riseS: 0.05, fadeS: 0.8,
   light: freeze({ hold: 0.42, head: 0.9, headS: 0.010, steady: 0.3, holdUp: 0.24, headUp: 0.7, headUpS: 0.006, hint: 0.4, hidden: 0.4, hiddenLit: 0.68, wide: 1.6 }),

@@ -65,11 +65,11 @@
 export const RAW_LOOK = Object.freeze({
   on: true,
   light: Object.freeze([0.4, 0.6, 0.7]),
-  ambient: 0.25, direct: 0.75, back: 0.6, gamma: 2.2,
+  ambient: 0.30, direct: 0.70, back: 0.6, gamma: 2.08,
   flat: false,
-  room: Object.freeze([0.0011, 0.0011, 0.0015]), roomPool: Object.freeze([0.0045, 0.0048, 0.0056]),
+  room: Object.freeze([0.0021, 0.0010, 0.0016]), roomPool: Object.freeze([0.0062, 0.0041, 0.0051]),
   bone: 0xe8e0cd, muscleFloor: 0.01, muscleFloorKeep: 1, muscleFloorRef: 0.0621,
-  ink: Object.freeze({ colour: Object.freeze([0x0b / 255, 0x08 / 255, 0x09 / 255]), hex: 0x0b0809, css: 1.4, alpha: 0.95, innerCss: 0.9, innerAlpha: 0.6, farShare: 0.6 })
+  ink: Object.freeze({ colour: Object.freeze([0x18 / 255, 0x0d / 255, 0x14 / 255]), hex: 0x180d14, css: 1.4, alpha: 0.88, innerCss: 0.9, innerAlpha: 0.54, farShare: 0.6 })
 });
 
 const f = v => (Number.isInteger(v) ? v.toFixed(1) : String(v));
@@ -145,6 +145,10 @@ export function patchRawShaders(vertexShader, fragmentShader, o = RAW_LOOK, opts
     : `float nsKf = min( 1.0, ${f(floor)} / max( dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ), 1e-4 ) ), nsKw = 0.5 * nsKf;`}
 			nsRawK = min( 0.5 * ( nsRawK + nsKf + sqrt( ( nsRawK - nsKf ) * ( nsRawK - nsKf ) + nsKw * nsKw ) ), 1.0 );
 		}` : ''}
+		${floor ? `// Soft tone bands on the muscles retain the shaded shape between the bands.
+		float nsTone = 0.15 + 0.18 * smoothstep( 0.21, 0.33, nsRawK )
+			+ 0.28 * smoothstep( 0.44, 0.58, nsRawK ) + 0.31 * smoothstep( 0.72, 0.88, nsRawK );
+		nsRawK = mix( nsRawK, nsTone, 0.50 );` : ''}
 		reflectedLight.directDiffuse = diffuseColor.rgb * nsRawK;
 		reflectedLight.indirectDiffuse = vec3( 0.0 );
 		reflectedLight.directSpecular = vec3( 0.0 );

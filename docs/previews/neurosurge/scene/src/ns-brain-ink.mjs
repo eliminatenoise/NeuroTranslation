@@ -680,8 +680,8 @@ export const BRAIN_FLESH_RAW = Object.freeze({
   // the crown and the grooves a little lighter and pinker than BRAIN_FLESH's (0.93, 0.74, 0.73 and 0.6, 0.33, 0.36): the
   // raw light gives a surface facing the viewer 0.76 of its colour (the old key and fill about 1.0), and the brain read
 
-  crown: Object.freeze([0.98, 0.79, 0.78]), groove: Object.freeze([0.7, 0.42, 0.45]),
-  mottle: 0, bumpMm: 0, scatter: 0, sheen: 0, glint: 0, rimGain: 0,
+  crown: Object.freeze([0.98, 0.72, 0.73]), groove: Object.freeze([0.67, 0.34, 0.40]),
+  mottle: 0.09, bumpMm: 0, scatter: 0, sheen: 0, glint: 0, rimGain: 0,
   raw: Object.freeze({ ao: 0, rimFrom: 0.34, rimGain: 2.4 })
 });
 /** The cortex look in force: BRAIN_FLESH_RAW under the raw look's switch (RAW_LOOK.on), else BRAIN_FLESH. */

@@ -1136,10 +1136,9 @@ function uiCommandOf(el, root) {
  *     now) ends only the pointer gesture: keys pressed between the Resume / start click and the capture being granted
  *     stay held (R558 input port; they used to be dropped). A repeated notification that capture is still active (the
  *     page holds the lock and already knew it) preserves the current input: held keys, the queues and the press / drag.
- *   - A reliable all-buttons-up observation (a mousemove with buttons === 0, captured or not) ends the pointer gesture
- *     at once: an item drag (brain, mirror body, own limb) ends without a click, an arrow press is let go, drag-to-look
- *     stops, and the button is marked up at that observation's time (the press sequence is kept, so the next real
- *     press is a new gesture). It is cancellation, not a reconstructed mouseup; keyboard keys are not touched.
+ *   - The mouse button that starts a press owns it until release. Other buttons cannot replace or extend that press.
+ *     A mousemove showing that the initiating button is already up cancels its gesture at the observation time.
+ *     Cancellation drops the pending click and leaves keyboard input alone.
  *   - Pointer lock: a press (mousedown, any button) on the canvas while it is NOT locked requests the lock; that
  *     lock-acquiring press is NOT an activation click. Presses while locked queue one click each. After the lock
  *     is refused (pointerlockerror, a rejected request, or no answer within LOCK_PENDING_MS) unlocked presses DO
@@ -1164,8 +1163,8 @@ function uiCommandOf(el, root) {
  *   - R5-input: the view key (VIEW_CODE, E) works like the More detail key: without Ctrl/Meta/Alt, not auto-repeat, not
  *     on a native control or text field, it calls controls.toggleView and, when that reducer
  *     accepted it, options.onView({ timeMs }). Prevented; releases nothing; not a click.
- *   - R5-input: every press on the canvas also records controls.buttonDown (via 'crosshair' while captured, 'pointer'
- *     otherwise, with the canvas-local pointer), every full release controls.buttonUp, and every safety release lets the
+ *   - R5-input: the first press on the canvas records controls.buttonDown (via 'crosshair' while captured, 'pointer'
+ *     otherwise, with the canvas-local pointer), its release uses controls.buttonUp, and every safety release lets the
  *     button go (controls.blur). While NOT captured, mousemove over the canvas records the free pointer
  *     (controls.pointerAt, canvas CSS px; the pointer over another element, or outside, is controls.pointerLeave).
  *     options.arrowAt(xCss, yCss) (truthy when a 3D orbit arrow is drawn there; the scene's ray pick) makes a free-mouse
@@ -1290,26 +1289,30 @@ export function bindDom(target, controls, getState, setState, options = {}) {
   const isLocked = () => doc.pointerLockElement === target &&
     (acceptPointerLock === null || acceptPointerLock());
   let locked = isLocked();
+  // MouseEvent.button orders middle before secondary. MouseEvent.buttons puts secondary before middle.
+  const mouseButtonMasks = [1, 4, 2, 8, 16];
+  let mouseButton = null;
   let lockFallback = false;   // the lock was refused: unlocked presses count as clicks
   let lockPending = false;    // a request is outstanding (dedupes pointerlockerror + promise rejection)
   let lockRequestedAt = NaN;  // handler time of that request (ms); an answerless request expires after LOCK_PENDING_MS
   let dragging = false;
   let lastClient = null;
   let arrowPress = false;     // R5-input: the held free-mouse press began on a 3D arrow (no drag-to-look while it lasts)
+  let lockAfterArrow = false; // An unlocked arrow press may ask for capture at release.
   let pressDrag = false;      // R558: the held press began on the brain, the mirror body or an own limb (it may turn it)
   let finger = null;
   const hasButtons = typeof controls.buttonDown === 'function' && typeof controls.buttonUp === 'function';
   const hasPointer = typeof controls.pointerAt === 'function' && typeof controls.pointerLeave === 'function';
   function clearPointerFlags() {
     finger = null;
+    mouseButton = null;
     dragging = false;
     arrowPress = false;
+    lockAfterArrow = false;
     pressDrag = false;
     lastClient = null;
   }
-  // A reliable all-buttons-up observation ends every pointer gesture, including an arrow press. This is GAME
-  // cancellation at the observation time, not a reconstructed mouseup: drop any would-be click and keep the press
-  // sequence so the next genuine down starts a new gesture. Keyboard keys (Space, W/A/S/D) are unaffected.
+  // Drop the pending click but keep the press sequence so the next genuine down starts a new gesture.
   function cancelPointerGesture(at) {
     clearPointerFlags();
     apply(s => {
@@ -1336,7 +1339,6 @@ export function bindDom(target, controls, getState, setState, options = {}) {
     lockFallback = true;
     call(onLockError);
   };
-  let lockAfterArrow = false; // 19 November 2026: a free-pointer arrow press asks for the capture at its release
   const canRequestLock = () => typeof target.requestPointerLock === 'function' &&
     (allowPointerCapture === null || allowPointerCapture());
   const requestLock = () => {
@@ -1556,7 +1558,7 @@ export function bindDom(target, controls, getState, setState, options = {}) {
     return finger !== null || e.sourceCapabilities?.firesTouchEvents === true;
   }
   on(target, 'pointerdown', e => {
-    if (e.pointerType !== 'touch' || finger || isLocked() ||
+    if (e.pointerType !== 'touch' || finger || mouseButton !== null || isLocked() ||
         arrowPress || pressDrag || dragging) return;
     const point = localPoint(e);
     if (!point) return;
@@ -1618,11 +1620,9 @@ export function bindDom(target, controls, getState, setState, options = {}) {
   on(view, 'pointercancel', cancelTouch);
   on(target, 'lostpointercapture', cancelTouch);
   on(target, 'mousedown', e => {
-    if (mouseFromTouch(e)) return;
+    if (mouseFromTouch(e) || mouseButton !== null) return;
     const at = eventTime(e);
-    // Review fix: a second button pressed while a press-and-drag is held is ignored. It used to start the gesture
-    // afresh, so letting go gave a click on top of the turn already made.
-    if (pressDrag) return;
+    mouseButton = e.button ?? 0;
 
     // drag and its button state are marked; an arrow tip under the press is passed through to what is behind it).
     const behind = reachOf(e);
@@ -1669,31 +1669,30 @@ export function bindDom(target, controls, getState, setState, options = {}) {
     if (canLock && !lockPending) requestLock(); // retry (e.g. after the browser's post-Esc cooldown)
   });
   on(view, 'mouseup', e => {
-    if (mouseFromTouch(e)) return;
-    if (!(Number.isFinite(e.buttons) && e.buttons !== 0)) {
-      if (lockAfterArrow) { lockAfterArrow = false; if (arrowPress && !isLocked() && !lockFallback && !lockPending) requestLock(); }
-      dragging = false;
-      arrowPress = false;
-      const at = eventTime(e);
-      if (pressDrag) {
-        // R558: the press ends. One that never became a drag is a click, delivered now.
-        pressDrag = false;
-        let clicked = false, behindClick = false;
-        apply(s => { const r = controls.dragEnd(s, { releasedAtMs: at }); clicked = r.click; behindClick = r.behind === true; return r.state; });
-        if (clicked) apply(s => controls.click(s, at, { behind: behindClick }));
-      }
-      if (hasButtons) apply(s => controls.buttonUp(s, at));
+    if (mouseFromTouch(e) || mouseButton === null) return;
+    // Native mouseup identifies the released button. With no such identification, wait until all are up.
+    if (e.button !== undefined ? e.button !== mouseButton : Number.isFinite(e.buttons) && e.buttons !== 0) return;
+    const at = eventTime(e);
+    if (lockAfterArrow && arrowPress && !isLocked() && !lockFallback && !lockPending) requestLock();
+    if (pressDrag) {
+      // The press ends. One that never became a drag is a click, delivered now.
+      apply(s => {
+        const result = controls.dragEnd(s, { releasedAtMs: at });
+        return result.click ? controls.click(result.state, at, { behind: result.behind }) : result.state;
+      });
     }
+    if (hasButtons) apply(s => controls.buttonUp(s, at));
+    clearPointerFlags();
   });
   on(doc, 'mousemove', e => {
     if (mouseFromTouch(e)) return;
     syncReach(e);
     const at = eventTime(e);
-    // A missed release (it happened outside the page, or the browser dropped it): with no button down any more, the
-    // gesture ends here, before any arrow / drag branch can return and keep it armed, and whether or not this event's
-    // movement is usable. The movement itself is then an ordinary look. (Covers the earlier R558 review fix for item
-    // drags and extends it to arrow presses, drag-to-look and the button state.)
-    if (Number.isFinite(e.buttons) && e.buttons === 0) cancelPointerGesture(at);
+    // A release outside the page can be missed. Stop at the first reliable observation that the owner is up,
+    // even if another button is held or this event carries no usable motion.
+    const buttons = e.buttons;
+    if (buttons === 0 || (mouseButton !== null && Number.isInteger(buttons) && buttons > 0 &&
+        mouseButtonMasks[mouseButton] && (buttons & mouseButtonMasks[mouseButton]) === 0)) cancelPointerGesture(at);
     if (isLocked()) {
       const dx = e.movementX, dy = e.movementY;
       if (!Number.isFinite(dx) || !Number.isFinite(dy)) return;

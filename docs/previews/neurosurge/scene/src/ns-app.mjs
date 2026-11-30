@@ -7990,6 +7990,7 @@ export function start(params = {}) {
     if (cameraOpen) cameraOpen.disabled = !shellIsPlaying(after) || after.contextLost;
     if (forecastOpen) forecastOpen.disabled = !mirrorBackend || !shellIsPlaying(after) || after.contextLost;
     if (activityOpen) activityOpen.disabled = !shellIsPlaying(after) || after.contextLost;
+    if (electricalToggle) electricalToggle.disabled = !shellIsPlaying(after) || after.contextLost;
   }
 
   let captureRequest = null;
@@ -8160,6 +8161,7 @@ export function start(params = {}) {
     const root = infoRoot();
     if (root) root.setAttribute('data-ns-emap', emapOn ? 'on' : 'off');
     if (emapView) emapView.setOn(emapOn);
+    electricalToggle?.setAttribute('aria-pressed', String(emapOn));
     renderRequested = true;
     return emapOn;
   }
@@ -8368,6 +8370,24 @@ export function start(params = {}) {
   };
   const activityDialog = doc.getElementById?.('ns-activity-map');
   const activityOpen = doc.getElementById?.('ns-activity-open');
+  const electricalToggle = doc.getElementById?.('ns-electrical-toggle');
+  const footer = electricalToggle?.closest('.preview-note');
+  const reserveFooter = () => {
+    if (!footer) return;
+    const clearance = Math.ceil(view.innerHeight - footer.getBoundingClientRect().top + 8);
+    infoRoot()?.style.setProperty('--ns-preview-tools-bottom', `${clearance}px`);
+  };
+  const footerResize = footer && typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(reserveFooter) : null;
+  if (footer) {
+    footerResize?.observe(footer);
+    listen(view, 'resize', reserveFooter);
+    reserveFooter();
+  }
+  if (electricalToggle) listen(electricalToggle, 'click', () => {
+    if (!gameReady() || !shellIsPlaying(shellState) || shellState.contextLost) return;
+    toggleEmap();
+    canvas.focus({ preventScroll: true });
+  });
   const chatDialog = doc.getElementById?.('ns-action-chat');
   const chatOpen = doc.getElementById?.('ns-chat-open');
   if (mirrorBackend) {
@@ -14975,6 +14995,7 @@ export function start(params = {}) {
     if (stopped) return;
     clearNativeEscape();
     stopped = true;
+    footerResize?.disconnect();
     disposeActivity?.();
     disposeChat?.();
     jointView?.dispose();

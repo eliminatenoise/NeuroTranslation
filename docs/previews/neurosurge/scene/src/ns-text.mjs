@@ -1447,15 +1447,15 @@ export function mirrorInfoCard({ part = 'other', activity = null, turned = false
 
 // The information panel displays the route associated with the selected area.
 export const EMAP = deepFreeze({
-  title: 'Electrical map',
-  keyHint: 'Press M to hide',
-  down: 'Command: brain to muscle',
-  up: 'Report: muscle back to brain',
+  title: 'Electrical activity',
+  keyHint: 'M to hide',
+  down: 'Brain → body · motor signal',
+  up: 'Body → brain · sensory feedback',
   // 22 November 2026 (part 3, the live scan): the scan's colour bar, and the honesty line for a picture that is now a
   // live scan with storms (it was "A drawn picture, slowed down. Not a recording."; that it is slowed is said under
   // More detail)
-  scan: 'Activity: calm to stormy',
-  honest: 'Made-up activity, drawn like a live brain scan. Not a recording.',
+  scan: 'Activity · lower to higher',
+  honest: 'Simulated signal paths.',
   more: {
     lookAt: 'Look at a coloured area for its route.',
     cross: 'Its fibres run down through the middle of the brain and cross to the other side low in the brainstem (medulla).',

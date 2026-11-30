@@ -415,15 +415,15 @@ body:has(.ns-keys.ns-ctl) .ns-shell-root .ns-shell-toast { opacity: 0; }
    report a paler line beside it with two small beads. */
 .ns-emap-card {
   display: none; position: absolute; right: 16px; top: 108px; width: min(300px, calc(100vw - 32px)); box-sizing: border-box;
-  padding: 12px 14px 12px; border-radius: 14px; pointer-events: none;
-  background: var(--ns-chunk-bg, rgba(6, 10, 15, 0.86)); border: 1.5px solid var(--ns-chunk-rim, rgba(200, 222, 240, 0.5)); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
-  color: #f2f7fb; font: 13.5px/1.4 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; --ns-emap-color: #7fd8ff;
+  padding: 12px 14px 12px; border-radius: 14px; pointer-events: none; z-index: 3;
+  background: rgba(26, 13, 20, 0.90); border: 1.5px solid rgba(234, 174, 190, 0.59); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+  color: #fff3f6; font: 13.5px/1.4 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; --ns-emap-color: #7fd8ff;
 }
 .ns-app[data-ns-emap="on"] .ns-emap-card { display: block; }
 .ns-app[data-ns-read="off"] .ns-emap-card, .ns-app[data-ns-phase="loading"] .ns-emap-card { display: none; }
 .ns-emap-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .ns-emap-title { font-size: 17px; font-weight: 800; color: #fff; }
-.ns-emap-key { color: #cfdbe6; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.ns-emap-key { color: #ebc7d0; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
 .ns-emap-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .ns-emap-row { display: flex; align-items: center; gap: 10px; }
 .ns-emap-mark { flex: none; width: 46px; height: 12px; border-radius: 6px; }
@@ -442,7 +442,7 @@ body:has(.ns-keys.ns-ctl) .ns-shell-root .ns-shell-toast { opacity: 0; }
 .ns-emap-scan .ns-emap-mark { /* 22 November 2026 (part 3): the live scan's colour scale (ns-emap-storm SCAN_STOPS) */
   height: 9px; border-radius: 5px; background: linear-gradient(90deg, rgb(41, 15, 107), rgb(20, 51, 217) 22%, rgb(0, 184, 230) 42%, rgb(46, 224, 92) 58%, rgb(245, 230, 46) 72%, rgb(255, 122, 20) 86%, rgb(255, 237, 209));
 }
-.ns-emap-honest { margin: 9px 0 0; padding-top: 8px; border-top: 1px solid rgba(200, 222, 240, 0.25); color: #ffe9a8; font-weight: 700; }
+.ns-emap-honest { margin: 8px 0 0; padding-top: 7px; border-top: 1px solid rgba(235, 186, 202, 0.30); color: #ffe1e9; font-weight: 600; }
 .ns-emap-more { display: none; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(200, 222, 240, 0.25); max-height: min(46vh, 430px); overflow: hidden; }
 .ns-app[data-ns-read="more"] .ns-emap-more { display: block; }
 .ns-emap-area { margin: 0 0 4px; font-weight: 800; color: #fff; }
@@ -469,6 +469,30 @@ body:has(.ns-keys.ns-ctl) .ns-shell-root .ns-shell-toast { opacity: 0; }
   .ns-emap-card { top: 64px; right: 8px; width: min(230px, calc(100vw - 16px)); padding: 9px 10px; font-size: 12px; }
   .ns-emap-title { font-size: 14px; }
   .ns-app[data-ns-read="more"] .ns-emap-more { max-height: 30vh; }
+}
+@media (max-aspect-ratio: 999/1000) {
+  .ns-app[data-ns-emap="on"] .ns-shell-toast { visibility: hidden; }
+  .ns-emap-card { top: 8px; width: min(250px, calc(100vw - 16px)); padding: 7px 9px; }
+  .ns-app:has(.ns-prompt:not([hidden])) .ns-emap-card { top: 94px; }
+  .ns-emap-head, .ns-emap-rows { gap: 4px; }
+  .ns-emap-head { margin-bottom: 4px; }
+  .ns-emap-mark { width: 34px; }
+  .ns-emap-honest { margin-top: 5px; padding-top: 4px; }
+}
+@media (max-width: 640px) and (max-aspect-ratio: 999/1000) {
+  .preview-note[class] { right: 8px; bottom: max(6px, env(safe-area-inset-bottom)); }
+  .ns-app {
+    --ns-limb-floor: 34px;
+    --ns-limb-extra: max(0px, calc(var(--ns-preview-tools-bottom, 0px) - var(--ns-limb-floor)));
+    --ns-limbs-reserve: calc(102px + var(--ns-limb-extra));
+  }
+  .ns-app:has(.ns-device-touch:not([hidden])) { --ns-limb-floor: calc(52px + env(safe-area-inset-bottom)); }
+  .ns-app .ns-limbs, .ns-app:has(.ns-device-touch:not([hidden])) .ns-limbs {
+    bottom: calc(var(--ns-limb-floor) + var(--ns-limb-extra));
+  }
+}
+@media (max-width: 360px) and (max-aspect-ratio: 999/1000) {
+  .ns-app:has(.ns-prompt:not([hidden])) .ns-emap-card { top: 114px; }
 }
 /* 25 November 2026 (FIX76; a hunt of update 74, finding 3; ns-scene-three INFO_UNDER_MAP). The information card ends
    under the map's card: its greatest height takes the map card's measured foot (--ns-emap-foot, written on the card)

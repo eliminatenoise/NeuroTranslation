@@ -25,6 +25,7 @@
   · <button type="button" class="ns-chat-open" id="ns-camera-open" aria-keyshortcuts="C" disabled>C · Follow movement</button>
   <button type="button" class="ns-chat-open" id="ns-original-camera" hidden>Record a limb take</button>
   · <button type="button" class="ns-chat-open" id="ns-forecast-open" hidden disabled>Movement forecast</button>
+  · <button type="button" class="ns-chat-open ns-electrical-toggle" id="ns-electrical-toggle" aria-pressed="false" aria-controls="ns-canvas" aria-keyshortcuts="M" disabled>Electrical activity</button>
   · <button type="button" class="ns-chat-open" id="ns-activity-open" aria-haspopup="dialog" disabled>Recorded activity and forecasts</button>
   · <button type="button" class="ns-chat-open" id="ns-device-toggle" aria-expanded="false" aria-controls="ns-device-touch">Touch controls</button>
   · <a href="../../PLAYER-GUIDE.html#touch-and-controller">Controller controls</a>
@@ -38,7 +39,7 @@
   <canvas id="ns-canvas" class="ns-canvas" tabindex="0"
           aria-label="NeuroSurge game view. You move a simulated body and brain with game controls (no real stimulation or decoding)."
           aria-describedby="ns-game-keys"></canvas>
-  <p id="ns-game-keys" class="ns-sr-only">Press F to open the Command box. Type a movement or ask for recorded brain activity. <span id="ns-camera-key-help">Press C to open the recorder. Choose Live camera, Recorded video or Timed pictures.</span> Press M for the simulated electrical map. Press Escape for controls and settings.</p>
+  <p id="ns-game-keys" class="ns-sr-only">Press F to open the Command box. Type a movement or ask for recorded brain activity. <span id="ns-camera-key-help">Press C to open the recorder. Choose Live camera, Recorded video or Timed pictures.</span> Choose Electrical activity or press M to show the simulated signal paths. Press Escape for controls and settings.</p>
   <div id="ns-hud" class="ns-hud-root"></div>
   <div id="ns-device-touch" class="ns-device-touch" role="group" aria-label="Touch controls" hidden>
     <div class="ns-device-motion" role="group" aria-label="Move the selected limb">

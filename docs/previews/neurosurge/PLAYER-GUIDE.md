@@ -1,8 +1,10 @@
-# NeuroSurge player guide (simple)
+# NeuroSurge player guide
+
+**Simple**
 
 Press F and choose Compare finger motion to replay a recording or its forecast on either virtual hand. Press C, choose a hand, then select Start camera. Enable Predict finger bends 0.30 s ahead to check predictions against later camera frames. [Open the finger viewer](scene/src/joint/fingers/index.html).
 
-[Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Technical guide](PLAYER-GUIDE-TECHNICAL.md)
+[Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Technical](PLAYER-GUIDE-TECHNICAL.md)
 
 
 
@@ -65,6 +67,10 @@ On the same 44 forecasts, the range contained the later camera estimate about 78
 The average coverage difference across the eight people was about 18 percentage points. Repeatedly sampling those people gave a 95% interval from 7 to 28 points lower against the optical tracker. The figures describe this group of recordings. The on-screen range estimates what the camera will report for one bend.
 
 [HOT3D recordings and optical tracking](https://facebookresearch.github.io/hot3d/) · [EMG-Finger-Kinematics recordings](https://doi.org/10.5281/zenodo.19453843)
+
+## Mouse and electrical activity
+
+Press and hold a mouse button on empty space, then move the pointer to turn your view. Releasing that button ends the drag, even if you pressed another button in the meantime. Drag the Look pad on a touch screen or tilt the right stick on a controller. Choose Electrical activity in the bottom toolbar or press M. The coloured lines show simulated signals travelling from the brain to the body and sensory feedback travelling back. The pink-red anatomy stays visible underneath. Choose Recorded activity and forecasts in the same toolbar to explore research examples.
 
 ## Replay a camera take
 
@@ -138,7 +144,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-replay-2026-11-30/NeuroSurge-Lite.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-cursor-and-activity-2026-11-30/NeuroSurge-Lite.zip)
 
 ## Move a body part from the brain
 

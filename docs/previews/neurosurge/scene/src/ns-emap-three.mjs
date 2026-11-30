@@ -59,13 +59,8 @@ export const EMAP_LOOK = Object.freeze({ minPx: 0.55, maxPx: 1.7, dotMinPx: 2.2,
    * wiring at rest is drawn at this share (its nerves made a white web with a bright cord down its middle; lit routes
    * are not changed; 0.6, then 0.45 after a third checker, the cord's strand at cordMirror of that again: it stood as
    * a bright line down the mirror body's middle; its traffic too, and 0.5 after a fourth checker: at 0.7 on the
-   * resting light only the cord was 4 % dimmer); orderScanDepth: the scan's depth pass is drawn after the strip's own
-   * depth pass (1.5) and before the brain's glass (5 and 6), so the glass is not drawn under the scan and the scan
-   * shows in its own colours on a dark brain (at 200.4 the glass under it kept 80 to 100 % of its light and the scan
-   * read as a lilac brain, a third checker found; as an opaque material it had raced the strip at the rim); only while
-   * the map is wholly on: while it eases in or out the depth pass is drawn after the glass and the scan's colour pass
-   * covers the glass by the map's own amount, so the brain fades from its own colours to the scan and back with no step
-   * (with 4.8 all the time the glass vanished at the first frame of M and jumped back at the last, a fourth checker);
+   * resting light only the cord was 4 % dimmer); scanOpacity: the most active points use this share of the scan colour.
+   * The scan depth pass resolves overlap on the surface after the anatomy is drawn.
    * frontOffset: the front pass of the lines is drawn a little nearer (polygon offset factor, units) than the hidden
    * pass, whose depth test is its exact complement: a line lying on a surface no longer flips between the two from frame
    * to frame (four spots shimmered at low quality; [-1, -4] moved the flip to other spots, [-2, -16] after a fourth
@@ -73,7 +68,7 @@ export const EMAP_LOOK = Object.freeze({ minPx: 0.55, maxPx: 1.7, dotMinPx: 2.2,
    * trafficOwn: the traffic on the mirror body's wiring and on your own is this much weaker (the mirror body's wiring is
    * dense and small: at full traffic it screened to a white figure); orderScan: drawn after
    * the dark ground, before the lines. */
-  muscleMaxPx: 14, muscleScale: 1.1, netHidden: 0.15, brainHidden: 0.1, trafficMirror: 0.35, trafficOwn: 0.6, cordHeadS: 0.004, cordTailS: 0.014, scanInflateMm: 1.8, orderScan: 200.5, orderScanDepth: 4.8, idleMirror: 0.45, cordMirror: 0.5, frontOffset: Object.freeze([-2, -16]) });
+  muscleMaxPx: 14, muscleScale: 1.1, netHidden: 0.15, brainHidden: 0.1, trafficMirror: 0.35, trafficOwn: 0.6, cordHeadS: 0.004, cordTailS: 0.014, scanInflateMm: 1.8, scanOpacity: 0.72, orderScan: 200.5, idleMirror: 0.45, cordMirror: 0.5, frontOffset: Object.freeze([-2, -16]) });
 
 const f = v => { const s = String(Math.round(v * 1e6) / 1e6); return /[.e]/.test(s) ? s : `${s}.0`; };
 
@@ -382,8 +377,8 @@ const DIM_VS = 'void main() { gl_Position = vec4( position.xy, 0.0, 1.0 ); }';
 
 /** The live scan's two shader texts (22 November 2026, part 3; pure): the brain's surface, pushed out a little along
  * its normals, coloured by the sum of the resting sources, the storms and the activations that ns-emap-storm works out
- * once a frame (scanHeatAt is the same sum in JS), on the scan's colour scale, screened onto the dimmed picture. The
- * surface's own light shows through: the colour is weaker where the surface turns away. */
+ * once a frame (scanHeatAt is the same sum in JS), on the scan's colour scale. The signal colour blends over the
+ * anatomy and is weaker where the surface turns away. */
 export function emapScanShaders(S = EMAP_STORM) {
   // (the brain's own cut next to the gap between the halves, ns-brain-gap: where the glass is cut open, the copy is not
   // coloured and writes no depth; and the heat fades toward the midline, EMAP_STORM.midFadeMm, 22 November 2026)
@@ -435,7 +430,6 @@ void main() {
 	}
 }`;
   const fragmentShader = `
-uniform float uOn;
 uniform float uCover;
 varying vec3 vN;
 varying vec3 vV;
@@ -451,9 +445,9 @@ void main() {
 	// the brain's shape stays readable: weaker where the surface turns away and in the grooves (the glass's own groove
 	// depth, nsSulc; 0 on the motor areas' copy, which has none)
 	float tn = nsScanTone( vH );
-	vec3 c = nsScanRamp( tn ) * nsScanAmount( tn ) * ( 0.3 + 0.7 * facing * facing ) * ( 1.0 - 0.5 * clamp( vSulc, 0.0, 1.0 ) ) * ( 1.0 - cut ) * uOn;
-	// (alpha: how much of what lies under the scan it covers while the map eases in or out, uCover; see frameStep)
-	gl_FragColor = vec4( min( c, vec3( 1.0 ) ), uCover * ( 1.0 - cut ) );
+	vec3 c = nsScanRamp( tn ) * nsScanAmount( tn ) * ( 0.4 + 0.6 * facing * facing ) * ( 1.0 - 0.4 * clamp( vSulc, 0.0, 1.0 ) );
+	float coverage = uCover * ( 0.43 + 0.57 * tn ) * smoothstep( 0.10, 0.42, facing ) * ( 1.0 - cut );
+	gl_FragColor = vec4( min( c, vec3( 1.0 ) ), coverage );
 	#include <colorspace_fragment>
 }`;
   // the depth pass: nothing but the cut
@@ -573,7 +567,7 @@ export function createEmapView({ THREE, objects, o = EMAP, look = EMAP_LOOK, str
   // new volley: a storm starts on its block), the area the look rests on
   let storms = null, scanMat = null, keptT0 = null;
   const scanMeshes = [], scanOwnGeo = [], scanDepthMats = [];
-  let scanDiag = null, scanFull = false;
+  let scanDiag = null;
   // (one options object for the storms' step, refilled each frame)
   const stormOpts = { lookRegion: -1, reduced: false, eye: null };
   /** Nothing of the map over a pixel of a visible block: the stencil mark the strip's own depth pass writes (ns-scene-three
@@ -667,11 +661,11 @@ export function createEmapView({ THREE, objects, o = EMAP, look = EMAP_LOOK, str
     // dark ground and before the lines; it rides the brain group (its world matrix, copied when it is drawn)
     const ssh = emapScanShaders();
     scanMat = new THREE.ShaderMaterial({
-      uniforms: { uOn: uniforms.uOn, uCover: { value: 0 }, uHeat: { value: 1 }, uInflate: { value: look.scanInflateMm }, uBase: { value: storms.base }, uSt0: uniforms.uSt0, uSt1: uniforms.uSt1, uAct: { value: storms.act }, uNSt: uniforms.uNSt, uNAct: { value: 0 },
+      uniforms: { uCover: { value: 0 }, uHeat: { value: 1 }, uInflate: { value: look.scanInflateMm }, uBase: { value: storms.base }, uSt0: uniforms.uSt0, uSt1: uniforms.uSt1, uAct: { value: storms.act }, uNSt: uniforms.uNSt, uNAct: { value: 0 },
         nsGapCut: { value: new THREE.Vector4(...brainGapUniformValue()) } },
       vertexShader: ssh.vertexShader, fragmentShader: ssh.fragmentShader, transparent: true, depthWrite: false, depthTest: true, depthFunc: THREE.LessEqualDepth, toneMapped: false, side: THREE.FrontSide,
       polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
-      blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor
+      blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor
     });
     stripKeep(scanMat);
     // (a depth pass of the same copy first: where pieces of the brain meet or lie close behind one another, their pushed
@@ -778,15 +772,8 @@ export function createEmapView({ THREE, objects, o = EMAP, look = EMAP_LOOK, str
     if (front.visible !== show) { front.visible = show; frontNet.visible = show; hidden.visible = show; dimMesh.visible = show; }
     { const sv = show && objects.brainGroup.visible; for (const m of scanMeshes) if (m.visible !== sv) m.visible = sv; }
     if (!show) { if (st.active || st.sparks) reset(); clock0 = NaN; return 0; }
-    // the scan wholly on: its depth pass before the glass (the glass is not drawn under it; screened colour); easing in
-    // or out: after the glass, and its colour covers the glass by the amount (no step at either end)
-    const full = amount >= 1;
-    if (full !== scanFull && scanMat) {
-      scanFull = full;
-      for (let i = 0; i < scanMeshes.length; i += 2) scanMeshes[i].renderOrder = full ? look.orderScanDepth : look.orderScan - 0.1;
-      scanMat.blendDst = full ? THREE.OneMinusSrcColorFactor : THREE.OneMinusSrcAlphaFactor;
-    }
-    if (scanMat) scanMat.uniforms.uCover.value = full ? 0 : amount;
+    // Colour the front surface after the anatomy has been drawn, with the same blend while entering and leaving.
+    if (scanMat) scanMat.uniforms.uCover.value = look.scanOpacity * amount;
     const t0 = performance.now();
     if (!Number.isFinite(clock0)) { clock0 = nowMs; restartStorms(storms); } // (the map's clock starts at 0 again: so do the storms' own)
     if (f.segments) segs = f.segments;
