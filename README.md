@@ -9,7 +9,7 @@ NeuroTranslation tests whether brain and muscle recordings improve forecasts of 
 
 Change an earlier reading and see how the forecast changes.
 
-### [Download models](models/#current-downloads)
+### [Download models](https://github.com/eliminatenoise/NeuroTranslation/tree/main/models#current-downloads)
 
 Choose NeuroTranslate 0.0 or 0.1 and follow its setup guide.
 
