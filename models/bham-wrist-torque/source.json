@@ -1,0 +1,19 @@
+{
+  "source": {
+    "name": "BHaM version 6, Biodex wrist flexion and extension range-of-motion task",
+    "dataset": "https://doi.org/10.34740/kaggle/ds/7895310",
+    "paper": "https://doi.org/10.1038/s41597-026-06939-4",
+    "license": "CC BY 4.0",
+    "measure": "Output is the device-recorded wrist torque in N·m. Wrist position and velocity stay in source units. Use only raw named signals. The matched isokinetic recordings come from a device-guided task. This study measures forecast accuracy for that setting."
+  },
+  "attribution": "Diaz and colleagues, BHaM Biomechanics Hand Modeling Dataset, Kaggle, version 6.",
+  "data_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "adaptation": "Selected the wrist range-of-motion task, retained the recorded clock, reduced signals to past-only bins, and fitted forecasting models. The release includes model weights and a synthetic example.",
+  "role_counts": {
+    "fit": 17,
+    "development": 6,
+    "evaluation": 7
+  },
+  "input_normalization": "Fixed scaling from fitting recordings. Position and velocity retain the source convention.",
+  "benchmark_control": "Development data selected zero continuation at 300 ms, so the physical trend and hold baselines coincide there."
+}

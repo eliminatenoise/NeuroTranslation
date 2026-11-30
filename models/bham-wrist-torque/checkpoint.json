@@ -1,0 +1,32 @@
+{
+  "model": "NeuroTranslate 0.1 wrist torque",
+  "release_type": "experimental measured-torque reference",
+  "inputs": [
+    "position",
+    "velocity",
+    "torque_Nm"
+  ],
+  "input_bin_ms": 50,
+  "bins": 8,
+  "members": [
+    {
+      "seed": 20261130,
+      "updates": 900,
+      "passes": 2
+    },
+    {
+      "seed": 20261201,
+      "updates": 1200,
+      "passes": 2
+    },
+    {
+      "seed": 20261202,
+      "updates": 900,
+      "passes": 4
+    }
+  ],
+  "inference_precision": "FP32",
+  "tensors_sha256": "99d2b0194a3eb6d0812f0ffeb0bb3a523cb9e1dac96bdb01d6bb1505e61ad83d",
+  "parameters_per_member": 14803,
+  "dataset": "BHaM version 6, Biodex wrist flexion and extension range-of-motion task"
+}

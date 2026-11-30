@@ -4,6 +4,8 @@
 
 ## Current downloads
 
+[Wrist torque forecasts](bham-wrist-torque/) · [Download the offline model](https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/models/bham-wrist-torque/NeuroTranslate-Wrist-Torque.zip)
+
 [Joint movement model and forecasts](joint-movement/) · [Run the browser model](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/movement/) · [Download training inputs and code](https://github.com/eliminatenoise/NeuroTranslation/releases/download/joint-movement-2026-11-29/NeuroTranslate-Joint-Training.zip)
 
 [Birdsong model, training inputs and code](birdsong/) · [Run the browser model](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/birdsong/) · [Download the offline study](https://github.com/eliminatenoise/NeuroTranslation/releases/download/birdsong-2026-11-29/NeuroTranslate-Birdsong.zip)
