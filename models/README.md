@@ -4,6 +4,8 @@
 
 ## Current downloads
 
+[Floor Force Forecasts](https://eliminatenoise.github.io/NeuroTranslation/delayed-floor-force/) shows how recorded muscle activity changes a forecast when the latest force readings are missing. [Download the offline replay and model](https://eliminatenoise.github.io/NeuroTranslation/delayed-floor-force/NeuroTranslate-Floor-Force.zip)
+
 [Wrist torque forecasts](bham-wrist-torque/) · [Download the offline model](https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/models/bham-wrist-torque/NeuroTranslate-Wrist-Torque.zip)
 
 [Joint movement model and forecasts](joint-movement/) · [Run the browser model](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/movement/) · [Download training inputs and code](https://github.com/eliminatenoise/NeuroTranslation/releases/download/joint-movement-2026-11-29/NeuroTranslate-Joint-Training.zip)

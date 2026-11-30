@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floor Force Forecasts · Technical</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to guide</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <p class="product">NeuroTranslate 0.1</p>
+      <nav aria-label="Replay and guides">
+        <a href="index.html">Replay</a>
+        <a href="simple.html">Simple</a>
+        <a href="technical.html" aria-current="page">Technical</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap guide">
+    <header class="intro">
+      <h1>Floor Force Forecasts</h1>
+      <p class="edition">Technical</p>
+      <p>The adaptive blend reduced participant-equal mean absolute error by 9.2% relative to the force-only reference with an artificial 80 ms force gap. The comparison used 4,967 forecast windows from nine people held out from fitting and development.</p>
+    </header>
+
+    <section aria-labelledby="replay-guide">
+      <h2 id="replay-guide">Replay a recorded example</h2>
+      <p>In the <a href="index.html">replay</a>, choose a task and force availability, compare the three saved forecasts and select <strong>Reveal measured impulse</strong> for the measured value and absolute errors. The chart shows per-bin force means and shades unavailable bins. The scale follows the visible readings. <strong>View force readings by time</strong> lists the numeric values. Changing task or gap hides the outcome. Extract the bundle and open <code>index.html</code> for offline replay. The bundle includes frozen FP32 weights and an optional Python CPU predictor.</p>
+    </section>
+
+    <section aria-labelledby="recordings">
+      <h2 id="recordings">Signals and forecast target</h2>
+      <p>Align the force plate's vertical channel (GRFF_Y, in N) and eight surface electromyography (EMG) channels on the same side as the supporting foot using archived start times and native rates. In the eight 20 ms bins over [<var>t</var>−160 ms, <var>t</var>), use native-sample force means and per-channel root-mean-square (RMS) voltage. The gap masks force on [<var>t</var>−80 ms, <var>t</var>) and leaves EMG available to the joint predictor. The measured impulse is the native force sample sum on [<var>t</var>, <var>t</var>+100 ms) divided by the force sampling rate (N·s). Exclude incomplete or nonfinite windows consistently across methods. Inputs exclude participant identity, demographics, task labels, kinematics, normalized stride information and future samples.</p>
+    </section>
+
+    <section aria-labelledby="methods">
+      <h2 id="methods">Frozen predictors and blend rule</h2>
+      <p>With full force history, all three forecasts equal the three-pass force-only model fitted on mixed level, heel, toe and stair windows. With the gap, the reference <var>F</var> is a one-pass force-only model fitted on level, heel and toe walking. The joint forecast <var>J</var> uses the available force bins and EMG through the forecast time with a three-pass mixed-fit model. The three-pass models reuse an attention block. Both blends return (1−<var>w</var>)<var>F</var> + <var>wJ</var>. The fixed blend sets <var>w</var> = 0.5.</p>
+      <p>For the adaptive blend, center the four earliest force means and divide by max(mean force, 50 N). Use per-muscle log1p scaling by the weighted median, within-window centering and RMS normalization on those same four EMG bins. Predict the normalized force shape using ridge regression with penalty 0.01. The mismatch is the RMS residual across those four bins. Set the median and 90th-percentile cutoffs using equally person-weighted residuals from 31 leave-one-person-out fitting folds, then refit the coefficients on the fitting group. The joint share <var>w</var> is 0.5 through the median, decreases linearly to 0 at the 90th percentile and stays 0 above it. The shape rule uses observed force and EMG up to the gap boundary. Changing the withheld force or later EMG left its weights unchanged. Fitting it excludes future targets. Neural inference uses FP32. The shape fit, blending and scoring use FP64.</p>
+    </section>
+
+    <section aria-labelledby="outcomes">
+      <h2 id="outcomes">Development and held-out test</h2>
+      <p>The eight-person development check required at least 2% overall improvement with the gap, no more than 3% regression within any task or overall at zero gap, and improvement in both stair directions. Fixed-blend heel-walking error rose 3.11%, exceeding the 3% limit. The adaptive blend passed. The predictors and weight cutoffs were frozen before the separate nine-person check.</p>
+      <p>Calculate mean absolute error (MAE) within each person, then average over people equally. The 4,967 windows can overlap within one contact. At 80 ms, MAE for force only, fixed and adaptive was respectively 9.4658, 8.4685 and 8.5954 N·s. The adaptive blend improved on force only in all nine people and all five task groups. The paired mean reduction was 0.8704 N·s (95% participant-resample interval 0.5715–1.2667 N·s). The fixed blend had the lowest overall reserved MAE. At zero gap, all three gave 4.9357 N·s.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Task results table">
+        <table>
+          <caption>Participant-equal MAE by task with the 80 ms gap (N·s)</caption>
+          <thead><tr><th scope="col">Task</th><th scope="col">People</th><th scope="col">Windows</th><th scope="col">Force only</th><th scope="col">Fixed blend</th><th scope="col">Adaptive blend</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Level walking</th><td>9</td><td>1,956</td><td>8.6997</td><td>7.6281</td><td>7.8530</td></tr>
+            <tr><th scope="row">Heel walking</th><td>6</td><td>212</td><td>6.1239</td><td>6.0013</td><td>5.9671</td></tr>
+            <tr><th scope="row">Toe walking</th><td>9</td><td>760</td><td>10.0636</td><td>8.3993</td><td>8.7244</td></tr>
+            <tr><th scope="row">Step up</th><td>9</td><td>1,225</td><td>9.6535</td><td>9.2652</td><td>9.0375</td></tr>
+            <tr><th scope="row">Step down</th><td>9</td><td>814</td><td>11.3821</td><td>10.0126</td><td>10.3772</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="limits">
+      <h2 id="limits">Limits of the test</h2>
+      <p>The out-of-fold mean shape mismatch was 0.05632 with current EMG, 0.05608 with EMG shifted 80 ms earlier, and 0.05586 for a flat shape. The weight is empirical. Physiological meaning and signal reliability remain unestablished. Surface EMG measures muscle voltage. The reserved split holds out people. The mixed-fit models already saw stair tasks. The evidence covers archived laboratory contacts and simulated missing force. Live delay handling, new populations and clinical use require separate evidence.</p>
+    </section>
+
+    <footer class="page-footer">
+      <p>Recording protocol <a href="https://doi.org/10.1038/s41597-019-0323-z">Lencioni et al., <cite>Scientific Data</cite> (2019)</a>. <a href="https://doi.org/10.6084/m9.figshare.c.4494755.v1">Source dataset and documentation on Figshare</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>
