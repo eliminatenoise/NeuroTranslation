@@ -1,0 +1,853 @@
+{
+  "schema_version": 1,
+  "title": "Force forecasts in Białystok",
+  "sample": {
+    "lab": "Bialystok University of Technology",
+    "recording_people": 324,
+    "retained_trials": 13682,
+    "excluded_trials_unverified_names": 20,
+    "windows": 56983,
+    "native_force_Hz": 960,
+    "forecast_ms": 100,
+    "history_ms": 160,
+    "window_step_samples": 250,
+    "scope": "Interior of annotated contacts on successive force plates"
+  },
+  "references": {
+    "study": "https://doi.org/10.1038/s41597-023-01964-z",
+    "raw": "https://doi.org/10.6084/m9.figshare.20069924.v1",
+    "contact": "https://doi.org/10.6084/m9.figshare.20069927.v1",
+    "code": "https://doi.org/10.6084/m9.figshare.17048528.v1"
+  },
+  "readout": "Equal-person mean absolute error in N·s. Signed impulse over the next 96 samples divided by 960.",
+  "method_names": {
+    "candidate": "Two-forecast blend",
+    "gaitrec": "GaitRec recurrent",
+    "mixed_recurrent": "GaitRec and Lencioni recurrent",
+    "starting_specialist": "Earlier delayed specialist",
+    "hold": "Hold steady",
+    "recent_trend": "Recent trend",
+    "force_switch": "Force Switch",
+    "previous_mixed": "Earlier mixed-activity model",
+    "previous_blend": "Force Switch blend"
+  },
+  "delayed_selection_rule": {
+    "minimum_relative_gain": 0.02,
+    "paired_lower_gain_must_exceed_N_s": 0.0
+  },
+  "result": {
+    "gap_ms": 80,
+    "strongest_fixed_comparator": "starting_specialist",
+    "relative_gain": -0.030734500120412962,
+    "paired_interval_N_s": [
+      -0.4212745471559304,
+      -0.2412726305733116
+    ],
+    "advance": false
+  },
+  "scores": {
+    "rows": 56983,
+    "people": 324,
+    "groups": {
+      "all": {
+        "status": "scored",
+        "rows": 56983,
+        "people": 324,
+        "by_gap_ms": {
+          "0": {
+            "mae_ns": {
+              "candidate": 4.673126647447315,
+              "gaitrec": 4.673126647447315,
+              "mixed_recurrent": 4.376706562704418,
+              "starting_specialist": 4.673126647447315,
+              "hold": 11.274170540833623,
+              "recent_trend": 14.075825267792924,
+              "force_switch": 14.075825267792924,
+              "previous_mixed": 7.962966316155607,
+              "previous_blend": 14.075825267792924
+            },
+            "candidate_gain_by_comparator": {
+              "gaitrec": {
+                "gain_ns": 0.0,
+                "paired_percentile_95_ns": [
+                  0.0,
+                  0.0
+                ],
+                "people_improved": 0,
+                "people_equal": 324,
+                "people_worse": 0
+              },
+              "mixed_recurrent": {
+                "gain_ns": -0.2964200847428975,
+                "paired_percentile_95_ns": [
+                  -0.35323377488435087,
+                  -0.237805436006724
+                ],
+                "people_improved": 75,
+                "people_equal": 0,
+                "people_worse": 249
+              },
+              "starting_specialist": {
+                "gain_ns": 0.0,
+                "paired_percentile_95_ns": [
+                  0.0,
+                  0.0
+                ],
+                "people_improved": 0,
+                "people_equal": 324,
+                "people_worse": 0
+              },
+              "hold": {
+                "gain_ns": 6.601043893386308,
+                "paired_percentile_95_ns": [
+                  6.262578000031189,
+                  6.927498083683976
+                ],
+                "people_improved": 323,
+                "people_equal": 0,
+                "people_worse": 1
+              },
+              "recent_trend": {
+                "gain_ns": 9.402698620345609,
+                "paired_percentile_95_ns": [
+                  9.034399396941426,
+                  9.764202176879207
+                ],
+                "people_improved": 323,
+                "people_equal": 0,
+                "people_worse": 1
+              },
+              "force_switch": {
+                "gain_ns": 9.402698620345609,
+                "paired_percentile_95_ns": [
+                  9.034399396941426,
+                  9.764202176879207
+                ],
+                "people_improved": 323,
+                "people_equal": 0,
+                "people_worse": 1
+              },
+              "previous_mixed": {
+                "gain_ns": 3.289839668708292,
+                "paired_percentile_95_ns": [
+                  3.0394174781015026,
+                  3.55916283835957
+                ],
+                "people_improved": 314,
+                "people_equal": 0,
+                "people_worse": 10
+              },
+              "previous_blend": {
+                "gain_ns": 9.402698620345609,
+                "paired_percentile_95_ns": [
+                  9.034399396941426,
+                  9.764202176879207
+                ],
+                "people_improved": 323,
+                "people_equal": 0,
+                "people_worse": 1
+              }
+            }
+          },
+          "80": {
+            "mae_ns": {
+              "candidate": 11.059527726698697,
+              "gaitrec": 11.458464863638861,
+              "mixed_recurrent": 12.262431883417017,
+              "starting_specialist": 10.729754098079278,
+              "hold": 20.619864792766194,
+              "recent_trend": 50.19845219741595,
+              "force_switch": 18.204483051510906,
+              "previous_mixed": 18.204483051510906,
+              "previous_blend": 18.035756191696944
+            },
+            "candidate_gain_by_comparator": {
+              "gaitrec": {
+                "gain_ns": 0.3989371369401642,
+                "paired_percentile_95_ns": [
+                  0.3187092822441065,
+                  0.48067726620146684
+                ],
+                "people_improved": 232,
+                "people_equal": 0,
+                "people_worse": 92
+              },
+              "mixed_recurrent": {
+                "gain_ns": 1.2029041567183203,
+                "paired_percentile_95_ns": [
+                  1.0590748156167746,
+                  1.342777292710582
+                ],
+                "people_improved": 279,
+                "people_equal": 0,
+                "people_worse": 45
+              },
+              "starting_specialist": {
+                "gain_ns": -0.32977362861941906,
+                "paired_percentile_95_ns": [
+                  -0.4212745471559304,
+                  -0.2412726305733116
+                ],
+                "people_improved": 97,
+                "people_equal": 0,
+                "people_worse": 227
+              },
+              "hold": {
+                "gain_ns": 9.560337066067497,
+                "paired_percentile_95_ns": [
+                  8.799248968297382,
+                  10.268144487682976
+                ],
+                "people_improved": 295,
+                "people_equal": 0,
+                "people_worse": 29
+              },
+              "recent_trend": {
+                "gain_ns": 39.13892447071726,
+                "paired_percentile_95_ns": [
+                  37.17891637081814,
+                  41.042807602554454
+                ],
+                "people_improved": 323,
+                "people_equal": 0,
+                "people_worse": 1
+              },
+              "force_switch": {
+                "gain_ns": 7.144955324812209,
+                "paired_percentile_95_ns": [
+                  6.529086630578787,
+                  7.7306632809021405
+                ],
+                "people_improved": 291,
+                "people_equal": 0,
+                "people_worse": 33
+              },
+              "previous_mixed": {
+                "gain_ns": 7.144955324812209,
+                "paired_percentile_95_ns": [
+                  6.529086630578787,
+                  7.7306632809021405
+                ],
+                "people_improved": 291,
+                "people_equal": 0,
+                "people_worse": 33
+              },
+              "previous_blend": {
+                "gain_ns": 6.976228464998247,
+                "paired_percentile_95_ns": [
+                  6.412100158914964,
+                  7.483730138769024
+                ],
+                "people_improved": 293,
+                "people_equal": 0,
+                "people_worse": 31
+              }
+            }
+          }
+        }
+      },
+      "rising_or_level": {
+        "status": "scored",
+        "rows": 34460,
+        "people": 324,
+        "by_gap_ms": {
+          "0": {
+            "mae_ns": {
+              "candidate": 4.845219379273477,
+              "gaitrec": 4.845219379273477,
+              "mixed_recurrent": 4.621743899011494,
+              "starting_specialist": 4.845219379273477,
+              "hold": 10.538990121467581,
+              "recent_trend": 20.107893650296873,
+              "force_switch": 20.107893650296873,
+              "previous_mixed": 8.658921922971649,
+              "previous_blend": 20.107893650296873
+            },
+            "candidate_gain_by_comparator": {
+              "gaitrec": {
+                "gain_ns": 0.0,
+                "paired_percentile_95_ns": [
+                  0.0,
+                  0.0
+                ],
+                "people_improved": 0,
+                "people_equal": 324,
+                "people_worse": 0
+              },
+              "mixed_recurrent": {
+                "gain_ns": -0.22347548026198272,
+                "paired_percentile_95_ns": [
+                  -0.29308232092881475,
+                  -0.1507997857286252
+                ],
+                "people_improved": 100,
+                "people_equal": 0,
+                "people_worse": 224
+              },
+              "starting_specialist": {
+                "gain_ns": 0.0,
+                "paired_percentile_95_ns": [
+                  0.0,
+                  0.0
+                ],
+                "people_improved": 0,
+                "people_equal": 324,
+                "people_worse": 0
+              },
+              "hold": {
+                "gain_ns": 5.693770742194104,
+                "paired_percentile_95_ns": [
+                  5.177191714534508,
+                  6.212104672187022
+                ],
+                "people_improved": 292,
+                "people_equal": 0,
+                "people_worse": 32
+              },
+              "recent_trend": {
+                "gain_ns": 15.262674271023396,
+                "paired_percentile_95_ns": [
+                  14.557550208013817,
+                  15.953744737014718
+                ],
+                "people_improved": 323,
+                "people_equal": 0,
+                "people_worse": 1
+              },
+              "force_switch": {
+                "gain_ns": 15.262674271023396,
+                "paired_percentile_95_ns": [
+                  14.557550208013817,
+                  15.953744737014718
+                ],
+                "people_improved": 323,
+                "people_equal": 0,
+                "people_worse": 1
+              },
+              "previous_mixed": {
+                "gain_ns": 3.813702543698172,
+                "paired_percentile_95_ns": [
+                  3.4199391411136255,
+                  4.235112117607923
+                ],
+                "people_improved": 283,
+                "people_equal": 0,
+                "people_worse": 41
+              },
+              "previous_blend": {
+                "gain_ns": 15.262674271023396,
+                "paired_percentile_95_ns": [
+                  14.557550208013817,
+                  15.953744737014718
+                ],
+                "people_improved": 323,
+                "people_equal": 0,
+                "people_worse": 1
+              }
+            }
+          },
+          "80": {
+            "mae_ns": {
+              "candidate": 12.713776691225204,
+              "gaitrec": 13.368181407083682,
+              "mixed_recurrent": 13.21548605355884,
+              "starting_specialist": 12.435241628203933,
+              "hold": 21.953261543785032,
+              "recent_trend": 65.32428909889276,
+              "force_switch": 18.58483042629211,
+              "previous_mixed": 18.58483042629211,
+              "previous_blend": 17.732171205130186
+            },
+            "candidate_gain_by_comparator": {
+              "gaitrec": {
+                "gain_ns": 0.6544047158584778,
+                "paired_percentile_95_ns": [
+                  0.5249094824163117,
+                  0.7806315682154752
+                ],
+                "people_improved": 244,
+                "people_equal": 0,
+                "people_worse": 80
+              },
+              "mixed_recurrent": {
+                "gain_ns": 0.5017093623336351,
+                "paired_percentile_95_ns": [
+                  0.3268139012546784,
+                  0.6893465523678676
+                ],
+                "people_improved": 211,
+                "people_equal": 0,
+                "people_worse": 113
+              },
+              "starting_specialist": {
+                "gain_ns": -0.2785350630212715,
+                "paired_percentile_95_ns": [
+                  -0.4179458416126238,
+                  -0.14364601568902766
+                ],
+                "people_improved": 115,
+                "people_equal": 0,
+                "people_worse": 209
+              },
+              "hold": {
+                "gain_ns": 9.239484852559828,
+                "paired_percentile_95_ns": [
+                  7.976514622948392,
+                  10.445368120988473
+                ],
+                "people_improved": 242,
+                "people_equal": 0,
+                "people_worse": 82
+              },
+              "recent_trend": {
+                "gain_ns": 52.61051240766756,
+                "paired_percentile_95_ns": [
+                  49.272026342879904,
+                  55.93431329044505
+                ],
+                "people_improved": 320,
+                "people_equal": 0,
+                "people_worse": 4
+              },
+              "force_switch": {
+                "gain_ns": 5.871053735066907,
+                "paired_percentile_95_ns": [
+                  4.909805447049384,
+                  6.792832501721994
+                ],
+                "people_improved": 240,
+                "people_equal": 0,
+                "people_worse": 84
+              },
+              "previous_mixed": {
+                "gain_ns": 5.871053735066907,
+                "paired_percentile_95_ns": [
+                  4.909805447049384,
+                  6.792832501721994
+                ],
+                "people_improved": 240,
+                "people_equal": 0,
+                "people_worse": 84
+              },
+              "previous_blend": {
+                "gain_ns": 5.0183945139049815,
+                "paired_percentile_95_ns": [
+                  4.174948076718868,
+                  5.826698527429204
+                ],
+                "people_improved": 242,
+                "people_equal": 0,
+                "people_worse": 82
+              }
+            }
+          }
+        }
+      },
+      "falling": {
+        "status": "scored",
+        "rows": 22523,
+        "people": 324,
+        "by_gap_ms": {
+          "0": {
+            "mae_ns": {
+              "candidate": 4.28195886152154,
+              "gaitrec": 4.28195886152154,
+              "mixed_recurrent": 3.883167623534434,
+              "starting_specialist": 4.28195886152154,
+              "hold": 11.540781846644371,
+              "recent_trend": 5.808595346185287,
+              "force_switch": 5.808595346185287,
+              "previous_mixed": 6.468826282039524,
+              "previous_blend": 5.808595346185287
+            },
+            "candidate_gain_by_comparator": {
+              "gaitrec": {
+                "gain_ns": 0.0,
+                "paired_percentile_95_ns": [
+                  0.0,
+                  0.0
+                ],
+                "people_improved": 0,
+                "people_equal": 324,
+                "people_worse": 0
+              },
+              "mixed_recurrent": {
+                "gain_ns": -0.3987912379871057,
+                "paired_percentile_95_ns": [
+                  -0.47355075753526293,
+                  -0.3235855145343963
+                ],
+                "people_improved": 97,
+                "people_equal": 0,
+                "people_worse": 227
+              },
+              "starting_specialist": {
+                "gain_ns": 0.0,
+                "paired_percentile_95_ns": [
+                  0.0,
+                  0.0
+                ],
+                "people_improved": 0,
+                "people_equal": 324,
+                "people_worse": 0
+              },
+              "hold": {
+                "gain_ns": 7.258822985122832,
+                "paired_percentile_95_ns": [
+                  6.869409800942513,
+                  7.62788270802204
+                ],
+                "people_improved": 319,
+                "people_equal": 0,
+                "people_worse": 5
+              },
+              "recent_trend": {
+                "gain_ns": 1.5266364846637472,
+                "paired_percentile_95_ns": [
+                  1.1779418421913017,
+                  1.9005502410669661
+                ],
+                "people_improved": 237,
+                "people_equal": 0,
+                "people_worse": 87
+              },
+              "force_switch": {
+                "gain_ns": 1.5266364846637472,
+                "paired_percentile_95_ns": [
+                  1.1779418421913017,
+                  1.9005502410669661
+                ],
+                "people_improved": 237,
+                "people_equal": 0,
+                "people_worse": 87
+              },
+              "previous_mixed": {
+                "gain_ns": 2.1868674205179843,
+                "paired_percentile_95_ns": [
+                  1.9094829488681486,
+                  2.4485891062142575
+                ],
+                "people_improved": 290,
+                "people_equal": 0,
+                "people_worse": 34
+              },
+              "previous_blend": {
+                "gain_ns": 1.5266364846637472,
+                "paired_percentile_95_ns": [
+                  1.1779418421913017,
+                  1.9005502410669661
+                ],
+                "people_improved": 237,
+                "people_equal": 0,
+                "people_worse": 87
+              }
+            }
+          },
+          "80": {
+            "mae_ns": {
+              "candidate": 7.91005450410584,
+              "gaitrec": 7.92829293155982,
+              "mixed_recurrent": 10.338915474915844,
+              "starting_specialist": 7.652487563891744,
+              "hold": 19.876895871005683,
+              "recent_trend": 28.298135513676424,
+              "force_switch": 18.245804827803948,
+              "previous_mixed": 18.245804827803948,
+              "previous_blend": 18.71147268115912
+            },
+            "candidate_gain_by_comparator": {
+              "gaitrec": {
+                "gain_ns": 0.018238427453979966,
+                "paired_percentile_95_ns": [
+                  -0.07818637678078472,
+                  0.11632355556373772
+                ],
+                "people_improved": 160,
+                "people_equal": 0,
+                "people_worse": 164
+              },
+              "mixed_recurrent": {
+                "gain_ns": 2.4288609708100033,
+                "paired_percentile_95_ns": [
+                  2.1694938503793795,
+                  2.6974845259645623
+                ],
+                "people_improved": 280,
+                "people_equal": 0,
+                "people_worse": 44
+              },
+              "starting_specialist": {
+                "gain_ns": -0.25756694021409654,
+                "paired_percentile_95_ns": [
+                  -0.33415071261383256,
+                  -0.17590147508442247
+                ],
+                "people_improved": 108,
+                "people_equal": 0,
+                "people_worse": 216
+              },
+              "hold": {
+                "gain_ns": 11.966841366899843,
+                "paired_percentile_95_ns": [
+                  11.304993856794198,
+                  12.58881925273759
+                ],
+                "people_improved": 316,
+                "people_equal": 0,
+                "people_worse": 8
+              },
+              "recent_trend": {
+                "gain_ns": 20.388081009570584,
+                "paired_percentile_95_ns": [
+                  19.61908107177424,
+                  21.158130550642262
+                ],
+                "people_improved": 324,
+                "people_equal": 0,
+                "people_worse": 0
+              },
+              "force_switch": {
+                "gain_ns": 10.335750323698107,
+                "paired_percentile_95_ns": [
+                  9.666941805621258,
+                  10.983730631832735
+                ],
+                "people_improved": 314,
+                "people_equal": 0,
+                "people_worse": 10
+              },
+              "previous_mixed": {
+                "gain_ns": 10.335750323698107,
+                "paired_percentile_95_ns": [
+                  9.666941805621258,
+                  10.983730631832735
+                ],
+                "people_improved": 314,
+                "people_equal": 0,
+                "people_worse": 10
+              },
+              "previous_blend": {
+                "gain_ns": 10.801418177053279,
+                "paired_percentile_95_ns": [
+                  10.14472377303568,
+                  11.435359637339868
+                ],
+                "people_improved": 316,
+                "people_equal": 0,
+                "people_worse": 8
+              }
+            }
+          }
+        }
+      },
+      "near_switch": {
+        "status": "scored",
+        "rows": 6041,
+        "people": 284,
+        "by_gap_ms": {
+          "0": {
+            "mae_ns": {
+              "candidate": 4.7656731870876,
+              "gaitrec": 4.7656731870876,
+              "mixed_recurrent": 4.383756277158818,
+              "starting_specialist": 4.7656731870876,
+              "hold": 11.878960595892764,
+              "recent_trend": 6.2762614044211915,
+              "force_switch": 6.2762614044211915,
+              "previous_mixed": 8.46976398841628,
+              "previous_blend": 6.2762614044211915
+            },
+            "candidate_gain_by_comparator": {
+              "gaitrec": {
+                "gain_ns": 0.0,
+                "paired_percentile_95_ns": [
+                  0.0,
+                  0.0
+                ],
+                "people_improved": 0,
+                "people_equal": 284,
+                "people_worse": 0
+              },
+              "mixed_recurrent": {
+                "gain_ns": -0.38191690992878247,
+                "paired_percentile_95_ns": [
+                  -0.498111959344094,
+                  -0.26388001289451885
+                ],
+                "people_improved": 99,
+                "people_equal": 0,
+                "people_worse": 185
+              },
+              "starting_specialist": {
+                "gain_ns": 0.0,
+                "paired_percentile_95_ns": [
+                  0.0,
+                  0.0
+                ],
+                "people_improved": 0,
+                "people_equal": 284,
+                "people_worse": 0
+              },
+              "hold": {
+                "gain_ns": 7.113287408805164,
+                "paired_percentile_95_ns": [
+                  6.17339875942188,
+                  8.159279479019762
+                ],
+                "people_improved": 267,
+                "people_equal": 0,
+                "people_worse": 17
+              },
+              "recent_trend": {
+                "gain_ns": 1.5105882173335914,
+                "paired_percentile_95_ns": [
+                  0.8918423155547307,
+                  2.1346231023074007
+                ],
+                "people_improved": 151,
+                "people_equal": 0,
+                "people_worse": 133
+              },
+              "force_switch": {
+                "gain_ns": 1.5105882173335914,
+                "paired_percentile_95_ns": [
+                  0.8918423155547307,
+                  2.1346231023074007
+                ],
+                "people_improved": 151,
+                "people_equal": 0,
+                "people_worse": 133
+              },
+              "previous_mixed": {
+                "gain_ns": 3.7040908013286806,
+                "paired_percentile_95_ns": [
+                  3.0608283946750046,
+                  4.389082460458063
+                ],
+                "people_improved": 254,
+                "people_equal": 0,
+                "people_worse": 30
+              },
+              "previous_blend": {
+                "gain_ns": 1.5105882173335914,
+                "paired_percentile_95_ns": [
+                  0.8918423155547307,
+                  2.1346231023074007
+                ],
+                "people_improved": 151,
+                "people_equal": 0,
+                "people_worse": 133
+              }
+            }
+          },
+          "80": {
+            "mae_ns": {
+              "candidate": 10.517535408607946,
+              "gaitrec": 10.373234815402052,
+              "mixed_recurrent": 12.692800190648137,
+              "starting_specialist": 10.625571143807626,
+              "hold": 24.819015533368027,
+              "recent_trend": 21.799194104224277,
+              "force_switch": 23.755435882367177,
+              "previous_mixed": 23.755435882367177,
+              "previous_blend": 23.651701923322307
+            },
+            "candidate_gain_by_comparator": {
+              "gaitrec": {
+                "gain_ns": -0.1443005932058945,
+                "paired_percentile_95_ns": [
+                  -0.32668198523694564,
+                  0.030944908604822668
+                ],
+                "people_improved": 118,
+                "people_equal": 0,
+                "people_worse": 166
+              },
+              "mixed_recurrent": {
+                "gain_ns": 2.175264782040191,
+                "paired_percentile_95_ns": [
+                  1.8056928077506806,
+                  2.5515462566074043
+                ],
+                "people_improved": 221,
+                "people_equal": 0,
+                "people_worse": 63
+              },
+              "starting_specialist": {
+                "gain_ns": 0.1080357351996799,
+                "paired_percentile_95_ns": [
+                  -0.016216081162604,
+                  0.2552294967793306
+                ],
+                "people_improved": 134,
+                "people_equal": 0,
+                "people_worse": 150
+              },
+              "hold": {
+                "gain_ns": 14.301480124760081,
+                "paired_percentile_95_ns": [
+                  13.499461459651982,
+                  15.087388303065795
+                ],
+                "people_improved": 276,
+                "people_equal": 0,
+                "people_worse": 8
+              },
+              "recent_trend": {
+                "gain_ns": 11.281658695616331,
+                "paired_percentile_95_ns": [
+                  10.58335285073224,
+                  12.034436647369452
+                ],
+                "people_improved": 275,
+                "people_equal": 0,
+                "people_worse": 9
+              },
+              "force_switch": {
+                "gain_ns": 13.23790047375923,
+                "paired_percentile_95_ns": [
+                  12.400831570074633,
+                  14.032888051613943
+                ],
+                "people_improved": 275,
+                "people_equal": 0,
+                "people_worse": 9
+              },
+              "previous_mixed": {
+                "gain_ns": 13.23790047375923,
+                "paired_percentile_95_ns": [
+                  12.400831570074633,
+                  14.032888051613943
+                ],
+                "people_improved": 275,
+                "people_equal": 0,
+                "people_worse": 9
+              },
+              "previous_blend": {
+                "gain_ns": 13.13416651471436,
+                "paired_percentile_95_ns": [
+                  12.308606149883712,
+                  13.923155355374337
+                ],
+                "people_improved": 275,
+                "people_equal": 0,
+                "people_worse": 9
+              }
+            }
+          }
+        }
+      }
+    },
+    "bootstrap": {
+      "unit": "person",
+      "draws": 4000,
+      "seed": 3469,
+      "percentiles": [
+        2.5,
+        97.5
+      ],
+      "method": "linear",
+      "pairing": "Seeded once per subgroup and reused across both gaps and all arms."
+    }
+  }
+}

@@ -17,3 +17,7 @@ Each checkpoint contains all 19,681 FP32 parameters. Both use six passes with th
 [GaitRec continuation](checkpoints/gaitrec.pt)
 
 [GaitRec and Lencioni continuation](checkpoints/mixed-sources.pt)
+
+## Independent lab comparison
+
+The [Białystok recordings](bialystok/) compare these forecasts with two further versions on force measured in a separate lab. Both editions report the result under full and missing readings.
