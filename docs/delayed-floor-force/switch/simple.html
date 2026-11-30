@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Force Switch · Simple</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="product" href="index.html">NeuroTranslate</a>
+      <nav aria-label="Guides">
+        <a href="index.html">Open forecast</a>
+        <a href="technical.html">Technical</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap guide">
+    <div class="intro">
+      <h1>Force Switch</h1>
+      <p>Simple</p>
+    </div>
+    <article>
+<h2>Try a recorded step</h2>
+<ol>
+  <li>Open the forecast and choose a treadmill recording. The chart shows eight averages from one force plate. Each average covers 20 milliseconds.</li>
+  <li>Choose <strong>Last 80 ms missing</strong> to hide the four newest readings. Choose <strong>All eight readings</strong> to restore them. A force reading that is hidden cannot change the forecast.</li>
+  <li>Read <strong>Selected forecast</strong> to see the method and result. Choose <strong>Reveal measured impulse</strong> to compare a forecast with the recording. Each error is the distance between that forecast and the recorded value.</li>
+</ol>
+
+<h2>Use your own readings</h2>
+<p>Choose <strong>Your readings</strong>. The fields start with the selected example so you can edit individual values. Enter the means in newtons, from oldest to newest. Use <strong>Run forecast</strong> after editing. Only the fields for available readings accept edits. The other four display <strong>Hidden</strong> while the gap is selected. To compare with a recording, return to <strong>Recorded examples</strong>.</p>
+<p>A force plate can give more than one sample during each 20 ms period. Average those samples before entering them. For example, the treadmill used here gave six samples in each 20 ms period. The forecast gives the total effect of force over the next tenth of a second. This total is called impulse and is measured in newton-seconds, written N·s.</p>
+
+<h2>How the switch chooses</h2>
+<p>With all eight readings, it follows the trend of the last three averages. With the most recent 80 ms missing, it checks the last reading it can see. If that reading is below 20 N, it holds the reading steady. If it is at least 20 N, it uses the saved mixed-activity model. That model applies its learned calculations three times to the same short history. A quiet plate can take load after the last available reading. Forecasts have a minimum of zero. The measurements keep their signs.</p>
+
+<h2>What was tested</h2>
+<p>The three examples come from comfortable walking on a treadmill. They were chosen by plate, time and the earlier force reading, using information that was available when the forecast started. The measured result comes from the next 30 samples from that same plate. This page runs the forecast locally from the saved model.</p>
+<p>The page uses all 19,681 numbers learned by the model, stored as 32-bit values. The model details were checked by comparing the JavaScript with the published Python forecast. JavaScript and Python selected the same method in each of the 12,300 cases. Hold and trend agreed exactly. The largest difference for any forecast was 0.0000153 N·s. The treadmill comparison tested a gap created from recorded readings. <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/delayed-floor-force/treadmill-switch">Treadmill results</a> · <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/d8e380ab5dd71bab2a39d44e0826376d2effb1a7/benchmarks/delayed-floor-force/treadmill-switch/model">Python checkpoint</a></p>
+
+<h2>Open it offline</h2>
+<p>Download the ZIP, extract the whole folder and open <strong>index.html</strong>. You can also use the launcher for your operating system. Keep the scripts next to the page. <a href="https://eliminatenoise.github.io/NeuroTranslation/delayed-floor-force/switch/NeuroTranslate-Force-Switch-Browser.zip">Download offline copy</a></p>
+
+<h2>Sources</h2>
+<p>The treadmill recordings are by Claudiane A. Fukuchi, Reginaldo K. Fukuchi and Marcos Duarte. The readings shown here are averages of the original force samples and the target is their recorded impulse. The underlying dataset uses CC BY 4.0. <a href="https://peerj.com/articles/4640/">Study</a> · <a href="https://doi.org/10.6084/m9.figshare.5722711.v2">Versioned data</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Data licence</a> · <a href="example-sources.json">Recording details</a></p>
+
+    </article>
+  </main>
+</body>
+</html>

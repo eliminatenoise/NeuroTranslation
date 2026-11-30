@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run the NeuroTranslate force switch on your own force readings or replay recorded treadmill steps.">
+  <title>Force Switch · NeuroTranslate</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="weights.js"></script>
+  <script defer src="runtime.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="view.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to the forecast</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="product" href="https://eliminatenoise.github.io/NeuroTranslation/delayed-floor-force/">NeuroTranslate</a>
+      <nav aria-label="Guides and download">
+        <a href="simple.html">Simple</a>
+        <a href="technical.html">Technical</a>
+        <a href="https://eliminatenoise.github.io/NeuroTranslation/delayed-floor-force/switch/NeuroTranslate-Force-Switch-Browser.zip">Download offline copy</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro">
+      <h1>Force Switch</h1>
+      <p>Forecast the upward push a force plate will record over the next 100 milliseconds.</p>
+    </section>
+    <noscript><p class="notice">Enable JavaScript to run the forecast. You can read both guides without it.</p></noscript>
+    <p class="notice" id="load-error" role="alert" hidden>Some forecast files could not load. Extract the whole download and open index.html from the extracted folder.</p>
+
+    <section class="workbench" aria-label="Force forecast" id="workspace" hidden>
+      <div class="inputs">
+        <div class="mode" role="group" aria-label="Input source">
+          <button id="recorded" type="button" aria-pressed="true">Recorded examples</button>
+          <button id="own" type="button" aria-pressed="false">Your readings</button>
+        </div>
+        <form id="input-form">
+          <div class="case-row" id="case-row">
+            <label for="example">Treadmill recording</label>
+            <select id="example"></select>
+          </div>
+          <fieldset class="gap">
+            <legend>Force history</legend>
+            <label><input type="radio" name="gap" value="0"> All eight readings</label>
+            <label><input type="radio" name="gap" value="80" checked> Last 80 ms missing</label>
+          </fieldset>
+          <div id="owner-inputs" hidden>
+            <p id="entry-help">Enter eight 20 ms averages in newtons, oldest first. The last four slots are hidden when you choose the gap.</p>
+            <div id="force-fields" class="force-fields" aria-describedby="entry-help"></div>
+            <button id="calculate" type="submit">Run forecast</button>
+          </div>
+        </form>
+
+        <figure class="history">
+          <figcaption>
+            <h2 id="history-title">Force before the forecast</h2>
+            <p id="chart-description">Eight 20 ms averages in newtons. Zero marks the start of the forecast.</p>
+          </figcaption>
+          <canvas id="force-chart" role="img" aria-labelledby="history-title" aria-describedby="chart-description" width="640" height="228"></canvas>
+          <details>
+            <summary>Read the values</summary>
+            <table>
+              <thead><tr><th scope="col">Time before forecast</th><th scope="col">Force (N)</th></tr></thead>
+              <tbody id="force-table"></tbody>
+            </table>
+          </details>
+          <p id="sample-source" class="sample-source"></p>
+        </figure>
+      </div>
+
+      <section class="outputs" aria-labelledby="output-title">
+        <h2 id="output-title">Next 100 ms</h2>
+        <div class="primary">
+          <p class="label">Selected forecast</p>
+          <p class="amount"><span id="forecast-value">—</span> <span class="unit">N·s</span></p>
+          <p class="method" id="forecast-method"></p>
+          <p id="forecast-error" class="error" hidden></p>
+        </div>
+        <dl class="comparators" aria-label="Simple forecasts">
+          <div><dt>Hold steady</dt><dd><span id="hold-value">—</span> N·s <span id="hold-error" class="error" hidden></span></dd></div>
+          <div><dt>Recent trend</dt><dd><span id="trend-value">—</span> N·s <span id="trend-error" class="error" hidden></span></dd></div>
+        </dl>
+        <div class="measurement" id="measurement">
+          <p>Measured impulse <strong id="measured-value">Hidden</strong></p>
+          <button type="button" class="measured-button" id="reveal" aria-controls="measured-value">Reveal measured impulse</button>
+        </div>
+        <p id="forecast-status" class="forecast-status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <footer class="sources">
+      <p>The forecast gives the accumulated force, or impulse, in newton-seconds. The <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/delayed-floor-force/treadmill-switch">treadmill comparison</a> covers 41 people and both force conditions.</p>
+      <p>Recorded examples are from Fukuchi, Fukuchi and Duarte. <a href="https://doi.org/10.6084/m9.figshare.5722711.v2">Dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="example-sources.json">Recording details</a></p>
+    </footer>
+  </main>
+</body>
+</html>

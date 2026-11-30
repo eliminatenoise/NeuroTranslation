@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Force Switch · Technical</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="product" href="index.html">NeuroTranslate</a>
+      <nav aria-label="Guides">
+        <a href="index.html">Open forecast</a>
+        <a href="simple.html">Simple</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap guide">
+    <div class="intro">
+      <h1>Force Switch</h1>
+      <p>Technical</p>
+    </div>
+    <article>
+<h2>Run a forecast</h2>
+<p>Open the forecast. For a recording, select a treadmill example and the force condition. Toggle <strong>Reveal measured impulse</strong> to show the signed target and the absolute errors. For an independent input, select <strong>Your readings</strong>, edit eight chronological 20 ms means in newtons and choose <strong>Run forecast</strong>. A selection of the 80 ms gap masks the final four bins before normalization. Recorded outcome values only appear for the three examples.</p>
+
+<h2>Input and forecast</h2>
+<p>Eight means cover the 160 ms before issue. The complete case uses a linear trend from the last three means, with each extrapolated force clipped at zero. In the 80 ms gap case, use hold to integrate the most recent available force when the fourth mean is below 20 N. At 20 N or higher, use the frozen mixed-activity attention checkpoint with three repeated passes. The result estimates a single plate's upward impulse over 100 ms, in N·s. Forecasts are nonnegative. Targets retain the sign of the recorded force.</p>
+
+<h2>Measurements and validation</h2>
+<p>Each example uses two analogue samples per 150 Hz file frame, or six samples per 20 ms mean at 300 Hz. The target integrates the next 30 native samples from the same plate. We chose the first eligible row for each example from the specified plate, time and last available mean.</p>
+<p>The browser model keeps the 19,681 stored FP32 parameters and the same normalization. Float32 arrays store intermediate model vectors, with JavaScript number accumulation. We checked the shared JavaScript implementation against the Python forecast on 12,300 cases. Method selection, hold and trend matched exactly. Maximum absolute error was 0.0000153 N·s. The benchmark uses a simulated gap in recorded treadmill walking. <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/delayed-floor-force/treadmill-switch">Treadmill results</a> · <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/d8e380ab5dd71bab2a39d44e0826376d2effb1a7/benchmarks/delayed-floor-force/treadmill-switch/model">Frozen model code and weights</a> · <a href="model-source.json">Model and verification details</a></p>
+
+<h2>Open it offline</h2>
+<p>Extract the whole ZIP and open <strong>index.html</strong> or the operating-system launcher. Keep all scripts beside the HTML. <a href="https://eliminatenoise.github.io/NeuroTranslation/delayed-floor-force/switch/NeuroTranslate-Force-Switch-Browser.zip">Download offline copy</a></p>
+
+<h2>Sources</h2>
+<p>The treadmill recordings are by Claudiane A. Fukuchi, Reginaldo K. Fukuchi and Marcos Duarte. The readings shown here are averages of the original force samples and the target is their recorded impulse. The underlying dataset uses CC BY 4.0. <a href="https://peerj.com/articles/4640/">Study</a> · <a href="https://doi.org/10.6084/m9.figshare.5722711.v2">Versioned data</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Data licence</a> · <a href="example-sources.json">Recording details</a></p>
+
+    </article>
+  </main>
+</body>
+</html>
