@@ -18,6 +18,8 @@ Each checkpoint contains all 19,681 FP32 parameters. Both use six passes with th
 
 [GaitRec and Lencioni continuation](checkpoints/mixed-sources.pt)
 
-## Independent lab comparison
+## Independent lab comparisons
 
 The [Białystok recordings](bialystok/) compare these forecasts with two further versions on force measured in a separate lab. Both editions report the result under full and missing readings.
+
+[Walking force with missing readings](walking-gaps/) reports a separate test on 168 walks from a new lab. It gives the results for all seven tested delays and explains why the blend missed the replacement criteria.
