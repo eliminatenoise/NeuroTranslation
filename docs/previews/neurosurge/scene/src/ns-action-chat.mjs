@@ -507,19 +507,18 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
       openPanel('ns-open-hand-search', {bubbles:true, detail:{text}});
       return;
     }
-    if (!event.submitter || event.submitter === form.querySelector('button[type=submit]')) {
+    if (direct) {
       const words = field.value;
-      const command = normalize(words);
-      const archive = fingerRequest(command) || gripRequest(command) || replayRequest(command);
+      const archive = fingerRequest(text) || gripRequest(text) || replayRequest(text);
       if (archive) {
         playArchive(archive);
         return;
       }
-      if (openMovementForecast && /^forecast (?:movement )?in (?:3d|three dimensions)$/u.test(normalize(words))) {
+      if (openMovementForecast && /^forecast (?:movement )?in (?:3d|three dimensions)$/u.test(text)) {
         dismiss(()=>openMovementForecast(true));
         return;
       }
-      if (openMovementForecast && /^forecast (?:a )?tracked point$/u.test(normalize(words))) {
+      if (openMovementForecast && /^forecast (?:a )?tracked point$/u.test(text)) {
         dismiss(openMovementForecast);
         return;
       }
@@ -535,69 +534,69 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
         return;
       }
     }
-    const fingerCommand=normalize(field.value);
-    if(event.submitter?.hasAttribute('data-glove-trajectories')||['compare glove movement','compare hand instructions','compare muscle and glove','show glove forecasts'].includes(fingerCommand)){
+    if(event.submitter?.hasAttribute('data-glove-trajectories')||['compare glove movement','compare hand instructions','compare muscle and glove','show glove forecasts'].includes(text)){
       clearSearch();stopVoice();form.hidden=true;graspStudy.open('glove');return;
     }
-    if(event.submitter?.hasAttribute('data-motor-cues') || ['compare movement cues','show movement cues','show scalp signals','show motor cues'].includes(fingerCommand)){
+    if(event.submitter?.hasAttribute('data-motor-cues') || ['compare movement cues','show movement cues','show scalp signals','show motor cues'].includes(text)){
       clearSearch();stopVoice();form.hidden=true;graspStudy.open('cues');return;
     }
-    if(event.submitter?.hasAttribute('data-limb-paths') || ['compare limb paths','show wrist paths','show ankle paths','compare wrist and ankle paths'].includes(fingerCommand)){
+    if(event.submitter?.hasAttribute('data-limb-paths') || ['compare limb paths','show wrist paths','show ankle paths','compare wrist and ankle paths'].includes(text)){
       clearSearch();stopVoice();form.hidden=true;graspStudy.open('paths');return;
     }
-    const partialFingers=['compare missing fingers','show partial finger forecasts'].includes(fingerCommand);
-    const fingerRanges=event.submitter?.hasAttribute('data-finger-ranges') || ['compare hand ranges','compare finger ranges','show hand forecast ranges'].includes(fingerCommand);
-    if (fingerRanges || partialFingers || event.submitter?.hasAttribute('data-finger-forecasts') || ['show finger forecasts','compare finger motion'].includes(fingerCommand)) {
+    const partialFingers=['compare missing fingers','show partial finger forecasts'].includes(text);
+    const fingerRanges=event.submitter?.hasAttribute('data-finger-ranges') || ['compare hand ranges','compare finger ranges','show hand forecast ranges'].includes(text);
+    if (fingerRanges || partialFingers || event.submitter?.hasAttribute('data-finger-forecasts') || ['show finger forecasts','compare finger motion'].includes(text)) {
       clearSearch();
       stopVoice();
       form.hidden = true;
       graspStudy.open(fingerRanges?'fingerRanges':partialFingers?'partialFingers':'fingers');
       return;
     }
-    if (event.submitter?.hasAttribute('data-recorded-grips') || ['show recorded grips','compare grip signals'].includes(normalize(field.value))) {
+    if (event.submitter?.hasAttribute('data-recorded-grips') || ['show recorded grips','compare grip signals'].includes(text)) {
       clearSearch();
       stopVoice();
       form.hidden = true;
       graspStudy.open('grips');
       return;
     }
-    if (event.submitter?.hasAttribute('data-joint-bends') || ['compare joint bends','compare joint angles','show elbow and knee angles'].includes(normalize(field.value))) {
+    if (event.submitter?.hasAttribute('data-joint-bends') || ['compare joint bends','compare joint angles','show elbow and knee angles'].includes(text)) {
       clearSearch();
       stopVoice();
       form.hidden = true;
       graspStudy.open('bends');
       return;
     }
-    if (['compare knee movement','compare phone movement','phone and optical motion'].includes(normalize(field.value))) {
+    if (['compare knee movement','compare phone movement','phone and optical motion'].includes(text)) {
       clearSearch();
       stopVoice();
       form.hidden = true;
       graspStudy.open('phone');
       return;
     }
-    if (event.submitter?.hasAttribute('data-compare-recordings') || ['compare recordings','show joint model','forecast recorded movement'].includes(normalize(field.value))) {
+    if (event.submitter?.hasAttribute('data-compare-recordings') || ['compare recordings','show joint model','forecast recorded movement'].includes(text)) {
       clearSearch();
       stopVoice();
       form.hidden = true;
       graspStudy.open('movement');
       return;
     }
-    if (event.submitter?.hasAttribute('data-birdsong') || ['show birdsong','forecast birdsong'].includes(normalize(field.value))) {
+    if (event.submitter?.hasAttribute('data-birdsong') || ['show birdsong','forecast birdsong'].includes(text)) {
       clearSearch();
       stopVoice();
       form.hidden = true;
       graspStudy.open('birdsong');
       return;
     }
-    if (event.submitter?.hasAttribute('data-grasp-signals') || ['show grasp signals','forecast a grasp'].includes(normalize(field.value))) {
+    if (event.submitter?.hasAttribute('data-grasp-signals') || ['show grasp signals','forecast a grasp'].includes(text)) {
       clearSearch();
       stopVoice();
       form.hidden = true;
       graspStudy.open();
       return;
     }
-    const gripText = gripCommand(field.value);
-    if (gripText !== null || event.submitter?.hasAttribute('data-grip-command')) {
+    const gripButton = event.submitter?.hasAttribute('data-grip-command');
+    const gripText = direct || gripButton ? gripCommand(field.value) : null;
+    if (gripText !== null || gripButton) {
       clearSearch();
       stopVoice();
       form.hidden = true;
@@ -607,7 +606,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
       return;
     }
     if (event.submitter?.hasAttribute('data-wrist-command') ||
-        /^(?:forecast|predict) (?:my (?:wrist movement|wrist paths?|wrists)|both wrists)$/.test(normalize(field.value))) {
+        /^(?:forecast|predict) (?:my (?:wrist movement|wrist paths?|wrists)|both wrists)$/.test(text)) {
       clearSearch();
       stopVoice();
       form.hidden = true;
@@ -616,7 +615,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
       wristForecast.open();
       return;
     }
-    if (event.submitter?.hasAttribute('data-match-reach') || normalize(field.value) === 'match my arm reach') {
+    if (event.submitter?.hasAttribute('data-match-reach') || text === 'match my arm reach') {
       clearSearch();
       stopVoice();
       form.hidden = true;
@@ -625,6 +624,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
       reachStudy.open();
       return;
     }
+    if (!direct) return;
     const pairNames = comparisonNames(field.value);
     if (pairNames !== null) {
       clearSearch();
@@ -676,7 +676,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
       dismiss(() => replayTake(entry.take, entry.name, interval));
       return;
     }
-    const command = normalize(field.value);
+    const command = text;
     const transport = command.match(/^(?:move|carry|transport) (?:the |a |an )?(?:cylinder|object) to target (\d+)(?: (?:with|using) (?:the |my )?(left|right) hand)?$/);
     if (transport) {
       const goal = Number(transport[1]);
