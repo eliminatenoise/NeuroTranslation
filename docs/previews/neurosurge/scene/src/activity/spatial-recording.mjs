@@ -108,7 +108,7 @@ export function viewBasis(yaw, pitch) {
   return {right:[c,-s,0], down:[s*st,c*st,-ct], near:[s*ct,c*ct,st]};
 }
 
-export function makeCamera(model, index, follow, width, height, yaw, pitch) {
+export function makeCamera(model, index, follow, width, height, yaw, pitch, navigation = {}) {
   const anchor = follow && model.anchors[index];
   const b = anchor ? model.relative : model.lab;
   const low = [b.lo[0], b.lo[1], Math.min(0,b.lo[2])];
@@ -117,11 +117,11 @@ export function makeCamera(model, index, follow, width, height, yaw, pitch) {
   if (anchor) { centre[0] += anchor[0]; centre[1] += anchor[1]; }
   const {right,down,near} = viewBasis(yaw,pitch);
   const span = axis => 2 * axis.reduce((sum,n,i) => sum + Math.abs(n)*half[i], 0);
-  const scale = Math.min((width-30) / Math.max(100,span(right)), (height-35) / Math.max(100,span(down)));
+  const scale = (navigation.zoom ?? 1) * Math.min((width-30) / Math.max(100,span(right)), (height-35) / Math.max(100,span(down)));
   function project(p) {
     const x = p[0]-centre[0], y = p[1]-centre[1], z = p[2]-centre[2];
-    return [width/2+scale*(x*right[0]+y*right[1]),
-            height/2+scale*(x*down[0]+y*down[1]+z*down[2]),
+    return [width/2+(navigation.panX ?? 0)+scale*(x*right[0]+y*right[1]),
+            height/2+(navigation.panY ?? 0)+scale*(x*down[0]+y*down[1]+z*down[2]),
             x*near[0]+y*near[1]+z*near[2]];
   }
   return {project, scale, right, down, centre};

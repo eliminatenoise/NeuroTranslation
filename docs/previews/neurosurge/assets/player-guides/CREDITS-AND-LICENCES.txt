@@ -435,3 +435,5 @@ are typical and simplified, laid by rule over this atlas. They are not traced fr
 NeuroSurge Lite may load Brotli.js and base64-js to open compressed mesh packs. The bundled decoder retains its original copyright and licence notices. [Decoder notices](lite/BROTLI-THIRD-PARTY.txt)
 
 The game image in the README and on the launch page shows BodyParts3D and Z-Anatomy geometry drawn in NeuroSurge. The image is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), with the anatomy credits above.
+
+The lightweight mesh loader uses Pako 1.0.11 by Vitaly Puzrin, Andrei Tuputcyn and the zlib contributors when the browser lacks gzip decompression. Its MIT and zlib notices are in lite/PAKO-THIRD-PARTY.txt.

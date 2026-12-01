@@ -63,7 +63,7 @@ def build(model, out):
     study = json.loads((SRC / 'study.json').read_bytes())
     data = dict(schema=read('schema.json'), models=models, examples=examples, study=study)
     slots = {k: (SRC / name).read_text() for k, name in
-             [('STYLE', 'style.css'), ('NETWORK', 'forecast.js'), ('SCENE', 'scene.js'), ('VIEW', 'view.js')]}
+             [('STYLE', 'style.css'), ('NETWORK', 'forecast.js'), ('SCENE', 'scene.js'), ('VIEW', 'view.js'), ('CONTROLS', 'view-controls.js')]}
     slots['DATA'] = json.dumps(data, allow_nan=False, separators=(',', ':')).replace('<', r'\u003c')
     page = (SRC / 'page.html').read_text()
     for key, value in slots.items():

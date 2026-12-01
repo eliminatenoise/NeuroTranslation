@@ -8417,7 +8417,7 @@ export function start(params = {}) {
   const chatOpen = doc.getElementById?.('ns-chat-open');
   if (mirrorBackend) {
     // A stalled renderer may never deliver the next animation frame. Use the actual canvas lifecycle.
-    listen(canvas, 'webglcontextlost', () => dispatch({ type: 'contextLost', atMs: clockMs() }));
+    listen(canvas, 'webglcontextlost', () => {queueMicrotask(()=>{if(scene?.contextLost)dispatch({ type: 'contextLost', atMs: clockMs() });});});
     listen(canvas, 'webglcontextrestored', () => dispatch({ type: 'contextRestored' }));
   }
   const cameraOpen = doc.getElementById?.('ns-camera-open');
@@ -8784,7 +8784,7 @@ export function start(params = {}) {
       let bodyDrawnKey = null, reachSent = false;
       // R4-integrator (D8): the saved Picture quality is known before the WebGL context exists (MSAA is decided then).
       // Under ?qa=1 the scene picks its own deterministic default (High on a real GPU), unless QA settings() set one.
-      scene = createScene({ THREE, canvas, activitySeconds, onOrbit: orbitHandler, ...(graphOptionPreflight ? { fovYDeg: graphOptionPreflight.fovYDeg } : {}), ...(qaEnabled ? {} : { quality: settings.quality }) });
+      scene = createScene({ THREE, canvas, graphicsProfile: params.graphicsProfile, drawingBackend: params.drawingBackend, activitySeconds, onOrbit: orbitHandler, ...(graphOptionPreflight ? { fovYDeg: graphOptionPreflight.fovYDeg } : {}), ...(qaEnabled ? {} : { quality: settings.quality }) });
       applyMirrorView();
       if (qaEnabled && sceneFn('qualityState')) {
         // QA: the Esc page shows the mode the scene really started in (not persisted).

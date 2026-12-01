@@ -2,6 +2,14 @@
 
 **Simple**
 
+In portrait view, the selected knee’s information sits above the direction buttons. **Look** is beside the forward arrow. **Grip** and the other action buttons are on the right. To compare your own hand with a recording, open **Command**, choose **Compare glove movement**, reveal the later reading and choose **Compare my hand with this movement**. If the comparison file fails to load, choose **Retry comparison** in the recorder. **Start camera** remains a separate choice.
+
+Choose **Play Lite** and follow the first tutorial cue. Tap a coloured area on the brain to move the body. You can also step through the motor areas and tap **Activate**. To carry the brain or mirror, aim at it, hold **Grip** and move while keeping that finger down. Release **Grip** to let go. These controls work the same way in Full. For a written movement, open **Command** and try **bend my left knee then bend my right knee**. The camera stays off until you choose **Start camera**.
+
+Lite draws the body with fewer small triangles. On a phone, the Full link also starts with lightweight graphics. On an iPhone or iPad, the first picture uses **Software drawing**, with simpler lighting and surface texture. Choose **Lightweight WebGL** to try hardware drawing. If WebGL is unavailable, you can still play with software drawing. If a start is interrupted, reopen the page in that tab and choose a graphics setting. The Lite download includes the game and camera tools for offline play. For detailed offline graphics, use the Full download. Physical iPhones and Android phones still need testing.
+
+In the recorded whole-body replay or the generated walk and run viewer, drag the figure to turn it. Select Pan to move it across the screen. On a phone you can use two fingers to move the view or pinch to zoom. Reset view or Recenter view brings the figure back. The time slider still selects which moment you are looking at.
+
 Open Full or Lite. At rest, pale muscle fibres and tendons stand out against a dim room. Press **F**, enter **bend my left elbow** and press **Enter**. Watch the light spread across the active tissue in the body and its mirror. Each connected pair has one lightning strand. The eyes light up during activation. A grasp sends brief sparks from the fingertips and toes. These effects illustrate simulated activity. With reduced motion on, the tissue light stays steadier and the flying sparks are hidden.
 
 To move the body with a camera, press **C** and choose **Full body (live)**. Select a camera your browser can see, then **Start camera**. Face it and keep your shoulders, wrists, hips and feet in view. Bend each knee to calibrate it. The avatar follows the arms, hips and knees the tracker can see. Choose **Stop camera** to finish. Video stays on this device. This live mode does not save a motion take. We checked it with recorded colour video in Chromium on Linux. Built-in, USB and phone cameras still need testing on physical devices.
@@ -140,7 +148,7 @@ Press **C** and choose **Forecast a tracked point** in the idle live-camera reco
 
 ## Play with the keyboard
 
-Choose **Play Full** or **Play Lite**. Both let you explore the same virtual body. Lite compresses the same body shapes into smaller downloads. Extract the Full or Lite ZIP and install Node.js 18 or later. Open the launcher for your computer in `full` for Full or `lite` for Lite.
+Choose **Play Full** or **Play Lite**. Both let you explore the same virtual body. Lite draws many of its body surfaces with fewer triangles. Extract the Full or Lite ZIP and install Node.js 18 or later. Open the launcher for your computer in `full` for Full or `lite` for Lite.
 
 Select **Resume** if the pause menu is open. Press **Enter** to advance through the opening instructions. With the picture selected, press **Right Arrow** to aim at the next coloured area of the brain. **Left Arrow** steps in the other direction. Read the body-part name at the aiming mark and watch that part of the virtual body move.
 
@@ -150,7 +158,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-specimen/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-specimen/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-phone-controls/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-phone-controls/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
@@ -307,4 +315,4 @@ The game generates the brain and muscle activity shown in colour. With camera pe
 
 ## Choose a download
 
-Full and Lite have the same controls, body shapes and brain. Lite uses smaller files to deliver the same shapes. The five groups of anatomy files, their contents list and the body rig save 996,262 bytes, or about 1 MB. If your browser needs the 142,385-byte decoder to open them, the total saving is 853,877 bytes, or about 0.85 MB. For a local copy, follow the [launcher instructions](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/START.html).
+Full and Lite have the same controls and motor areas. Lite draws the body with fewer triangles. For a local copy, follow the [launcher instructions](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/START.html).

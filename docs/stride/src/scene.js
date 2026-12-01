@@ -6,16 +6,16 @@ function sceneBounds(motions) {
   }
   return {lower,upper};
 }
-function camera(bounds,width,height,yaw,pitch) {
+function camera(bounds,width,height,yaw,pitch,navigation={}) {
   const rad = Math.PI/180, a=yaw*rad, b=pitch*rad;
   const right=[Math.cos(a),-Math.sin(a),0], down=[Math.sin(a)*Math.sin(b),Math.cos(a)*Math.sin(b),-Math.cos(b)];
   const near=[Math.sin(a)*Math.cos(b),Math.cos(a)*Math.cos(b),Math.sin(b)];
   const centre=bounds.lower.map((v,i)=>v/2+bounds.upper[i]/2);
   const half=bounds.upper.map((v,i)=>v/2-bounds.lower[i]/2);
   const span=axis=>2*axis.reduce((s,v,i)=>s+Math.abs(v)*half[i],0);
-  const scale=Math.min((width-36)/Math.max(80,span(right)),(height-32)/Math.max(80,span(down)));
+  const scale=(navigation.zoom ?? 1)*Math.min((width-36)/Math.max(80,span(right)),(height-32)/Math.max(80,span(down)));
   const dot=(p,axis)=>axis.reduce((s,v,i)=>s+v*(p[i]-centre[i]),0);
-  return {project:p=>[width/2+dot(p,right)*scale,height/2+dot(p,down)*scale,dot(p,near)], right,down};
+  return {project:p=>[width/2+(navigation.panX ?? 0)+dot(p,right)*scale,height/2+(navigation.panY ?? 0)+dot(p,down)*scale,dot(p,near)], right,down};
 }
 function renderScene(canvas,scene,state,schema) {
   const {width,height}=canvas.getBoundingClientRect();
@@ -24,7 +24,7 @@ function renderScene(canvas,scene,state,schema) {
   if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h;}
   const ctx=canvas.getContext('2d');ctx.setTransform(w/width,0,0,h/height,0,0);ctx.clearRect(0,0,width,height);
   if(!scene)return;
-  const {project,right,down}=camera(scene.bounds,width,height,state.yaw,state.pitch);
+  const {project,right,down}=camera(scene.bounds,width,height,state.yaw,state.pitch,state.navigation);
   function line(p,q,color,thickness,dash=[]) {
     ctx.lineWidth=thickness;ctx.strokeStyle=color;ctx.setLineDash(dash);
     ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();

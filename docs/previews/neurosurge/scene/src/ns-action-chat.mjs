@@ -1,13 +1,7 @@
-import {practiceTarget as graspCameraTarget, take as graspLoadTake} from './joint/grasp-load/recording.mjs';
-import {archivedHand} from './joint/untimed-hand/recording.mjs';
-import {gloveTake,targetForCamera} from './joint/glove/recording.mjs';
 import {gripRequest,gripTake} from './joint/grips/recording.mjs';
 import {fingerRequest,fingerTake} from './joint/fingers/recording.mjs';
-import {bindGraspPanel} from './joint/grasp-panel.mjs';
 import {parseGoal} from './joint/landmark.mjs';
 import {bindGripPreview, gripCommand} from './grip-preview/panel.mjs';
-import {bindWristForecast} from './camera/wrist-forecast/panel.mjs';
-import {bindReachStudy} from './camera/reach-study/panel.mjs';
 import {sideArmParts, sideLegs, trackingChoices} from './camera/limb-pose.mjs';
 import {comparisonNames} from './camera/take-comparison.mjs';
 import {bindNamedTakes, namedReplayRequest, namedIntervalRequest, resolveTakeInterval, resolveTakeSequence, takeSeconds} from './camera/named-takes.mjs';
@@ -16,12 +10,8 @@ import { bindWordMotion } from './word-motion/player.mjs';
 import { isPanelShortcut } from './ns-controls.mjs';
 import { combinedMovementIssue } from './ns-actions.mjs';
 
-// Each phrase addresses one existing movement on the virtual body. Never discard
-// negative words, multiple actions or the arm/leg side to force a match.
-function normalize(phrase) {
-  return phrase.toLowerCase().trim().replace(/[.!?]+$/, '').replace(/^please\s+/, '')
-    .replace(/\b(?:my|your|the)\s+(?=left\b|right\b)/g, '').replace(/\s+/g, ' ');
-}
+import {normalize, sideCompletions, browsableMovements, resolveAction, resolveActionSequence} from './ns-command-movements.mjs';
+export {resolveAction, resolveActionSequence};
 
 const walkingInstructions = new Map([
   ['forecast my usual walk', 4],
@@ -32,155 +22,6 @@ const walkingInstructions = new Map([
   ['forecast walking fast but not running', 5],
   ['forecast fast but not running', 5]
 ]);
-
-const movementPhrases = [
-  ['elbow', ['bend', 'flex'], 'elbow_flexion', 'lh_r_elbow_flex', 'flexion'],
-  ['elbow', ['straighten', 'extend'], 'elbow_extension', 'lh_r_elbow_extend', 'extension'],
-  ['forearm', ['pronate'], 'pronation', 'lh_r_pronate', 'pronation'],
-  ['forearm', ['supinate'], 'supination', 'lh_r_supinate', 'supination'],
-  ['wrist', ['bend', 'flex'], 'wrist_flexion', 'lh_r_wrist_flex'],
-  ['wrist', ['straighten', 'extend'], 'wrist_extension', 'lh_r_wrist_ext'],
-  ['knee', ['bend', 'flex'], 'rh_knee_flex', 'lh_knee_flex'],
-  ['knee', ['straighten', 'extend'], 'rh_knee_extend', 'lh_knee_extend'],
-  ['foot up', ['pull'], 'rh_ankle_dorsiflex', 'lh_ankle_dorsiflex'],
-  ['foot down', ['point'], 'rh_ankle_plantarflex', 'lh_ankle_plantarflex'],
-  ['sole inward', ['turn'], 'rh_ankle_invert', 'lh_ankle_invert'],
-  ['sole outward', ['turn'], 'rh_ankle_evert', 'lh_ankle_evert'],
-  ['big toe', ['curl', 'bend'], 'rh_big_toe_curl', 'lh_big_toe_curl'],
-  ['big toe', ['lift', 'raise'], 'rh_big_toe_lift', 'lh_big_toe_lift'],
-  ['small toes', ['curl', 'bend'], 'rh_toes_curl', 'lh_toes_curl'],
-  ['small toes', ['lift', 'raise'], 'rh_toes_lift', 'lh_toes_lift'],
-  ['hand', ['open'], 'open_hand', 'lh_r_open', 'open'],
-  ['hand', ['close'], 'grasp_close', 'lh_r_grasp', 'close'],
-  ['fingers', ['spread'], 'spread_fingers', 'lh_r_spread'],
-  ['index finger', ['bend', 'flex'], 'index_flexion', 'lh_r_index_flex'],
-  ['index finger', ['straighten', 'extend'], 'index_extension', 'lh_r_index_extend'],
-  ['middle finger', ['bend', 'flex'], 'middle_flexion', 'lh_r_middle_flex'],
-  ['middle finger', ['straighten', 'extend'], 'middle_extension', 'lh_r_middle_extend'],
-  ['ring finger', ['bend', 'flex'], 'ring_flexion', 'lh_r_ring_flex'],
-  ['ring finger', ['straighten', 'extend'], 'ring_extension', 'lh_r_ring_extend'],
-  ['little finger', ['bend', 'flex'], 'little_flexion', 'lh_r_little_flex'],
-  ['little finger', ['straighten', 'extend'], 'little_extension', 'lh_r_little_extend'],
-  ['thumb', ['bend', 'flex'], 'thumb_mcp_flexion', 'lh_r_thumb_flex'],
-  ['thumb', ['straighten', 'extend'], 'thumb_mcp_extension', 'lh_r_thumb_extend'],
-  ['arm', ['raise', 'lift'], 'shoulder_flexion', 'lh_r_shoulder_flex'],
-  ['arm forward', ['raise', 'lift'], 'shoulder_flexion', 'lh_r_shoulder_flex'],
-  ['arm', ['lower'], 'shoulder_extension', 'lh_r_shoulder_extend'],
-  ['arm down and back', ['swing', 'move'], 'shoulder_extension', 'lh_r_shoulder_extend'],
-  ['arm out to the side', ['swing', 'move'], 'shoulder_abduction', 'lh_r_shoulder_abd'],
-  ['arm in', ['swing', 'bring'], 'shoulder_adduction', 'lh_r_shoulder_add'],
-  ['shoulder', ['flex'], 'shoulder_flexion', 'lh_r_shoulder_flex'],
-  ['shoulder', ['extend'], 'shoulder_extension', 'lh_r_shoulder_extend'],
-  ['thigh', ['lift', 'raise'], 'rh_hip_flex', 'lh_hip_flex'],
-  ['leg forward', ['raise', 'lift'], 'rh_hip_flex', 'lh_hip_flex'],
-  ['thigh', ['lower'], 'rh_hip_extend', 'lh_hip_extend'],
-  ['thigh down and back', ['swing', 'move'], 'rh_hip_extend', 'lh_hip_extend'],
-  ['thigh out', ['swing', 'move'], 'rh_hip_abduct', 'lh_hip_abduct'],
-  ['thigh in', ['swing', 'bring'], 'rh_hip_adduct', 'lh_hip_adduct'],
-  ['thigh outward', ['turn'], 'rh_hip_turn_out', 'lh_hip_turn_out'],
-  ['thigh inward', ['turn'], 'rh_hip_turn_in', 'lh_hip_turn_in'],
-  ['hip', ['flex'], 'rh_hip_flex', 'lh_hip_flex'],
-  ['hip', ['extend'], 'rh_hip_extend', 'lh_hip_extend'],
-];
-const pairedParts = [
-  ['index finger', 'index fingers'], ['middle finger', 'middle fingers'],
-  ['ring finger', 'ring fingers'], ['little finger', 'little fingers'], ['big toe', 'big toes'],
-  ['elbow', 'elbows'], ['forearm', 'forearms'], ['wrist', 'wrists'], ['knee', 'knees'],
-  ['foot', 'feet'], ['sole', 'soles'], ['hand', 'hands'], ['thumb', 'thumbs'],
-  ['arm', 'arms'], ['shoulder', 'shoulders'], ['thigh', 'thighs'], ['leg', 'legs'],
-  ['hip', 'hips'], ['palm', 'palms'],
-];
-const phrases = new Map();
-const phrasesMissingSide = new Map();
-const pairedPhrases = new Map();
-function addSidedPhrase(prefix, suffix, left, right) {
-  const choices = [`${prefix}left ${suffix}`, `${prefix}right ${suffix}`];
-  phrases.set(choices[0], left);
-  phrases.set(choices[1], right);
-  const pair = pairedParts.find(([part]) => suffix === part || suffix.startsWith(part + ' '));
-  for (const determiner of ['', 'my ', 'your ', 'the ']) {
-    phrasesMissingSide.set(prefix + determiner + suffix, choices);
-    if (pair) {
-      const [singular, plural] = pair;
-      pairedPhrases.set(prefix + 'both ' + determiner + plural + suffix.slice(singular.length), choices);
-    }
-  }
-}
-
-for (const [part, verbs, left, right, cue] of movementPhrases) {
-  if (cue) addSidedPhrase('', part + ' ' + cue, left, right);
-  if (part === 'forearm') addSidedPhrase('turn ', 'palm ' + (cue === 'pronation' ? 'down' : 'up'), left, right);
-  for (const verb of verbs) addSidedPhrase(verb + ' ', part, left, right);
-}
-
-export function resolveAction(phrase, bodyMap) {
-  if (typeof phrase !== 'string' || phrase.length > 160) return null;
-  const id = phrases.get(normalize(phrase));
-  if (!id) return null;
-  for (const region of bodyMap?.regions || []) {
-    const action = region.actions.find(item => item.id === id);
-    if (action) {
-      const forearm = region.id === 'rh_forearm' || region.id === 'lh_forearm';
-      return { type: 'muscle', regionId: region.id, actionId: id, ...(forearm ? { isolateForearm: true } : {}) };
-    }
-  }
-  return null;
-}
-
-function sideCompletions(command, bodyMap) {
-  const choices = phrasesMissingSide.get(command);
-  return choices?.every(phrase => resolveAction(phrase, bodyMap)) ? choices : null;
-}
-
-const browsableMovements = {
-  arm: [['raise', 'arm'], ['lower', 'arm'], ['swing', 'arm out to the side'], ['bend', 'elbow'], ['straighten', 'elbow']],
-  hand: [['bend', 'wrist'], ['straighten', 'wrist'], ['turn', 'palm down'], ['open', 'hand'], ['close', 'hand'], ['spread', 'fingers'], ['bend', 'index finger']],
-  leg: [['lift', 'thigh'], ['lower', 'thigh'], ['turn', 'thigh outward'], ['bend', 'knee'], ['straighten', 'knee']],
-  foot: [['pull', 'foot up'], ['point', 'foot down'], ['turn', 'sole inward'], ['turn', 'sole outward'], ['curl', 'big toe'], ['lift', 'small toes']]
-};
-
-const continuingVerbs = {
-  bending: 'bend', flexing: 'flex', straightening: 'straighten', extending: 'extend',
-  pronating: 'pronate', supinating: 'supinate', opening: 'open', closing: 'close',
-  spreading: 'spread', raising: 'raise', lifting: 'lift', lowering: 'lower',
-  swinging: 'swing', moving: 'move', bringing: 'bring', turning: 'turn',
-  pulling: 'pull', pointing: 'point', curling: 'curl'
-};
-
-// Resolve every movement before resuming play. A step may contain several movements.
-export function resolveActionSequence(phrase, bodyMap) {
-  if (typeof phrase !== 'string' || (!/\b(?:then|while)\b/i.test(phrase) && !pairedPhrases.has(normalize(phrase)))) return null;
-  if (phrase.length > 500) return {error: 'Shorten the instruction to 500 characters.'};
-  const clauses = phrase.split(/\s*,?\s*\b(?:and\s+)?then\b\s*/i);
-  if (clauses.length > 4) {
-    return {error: 'Use up to four steps, joined by “then”.'};
-  }
-  const steps = [];
-  for (const clause of clauses) {
-    const parts = clause.split(/\s*,?\s*\bwhile\b\s*/i);
-    const actions = parts.flatMap((part, index) => {
-      const command = normalize(part);
-      const movement = index === 0 ? command : command.replace(/^[a-z]+\b/, verb =>
-        Object.hasOwn(continuingVerbs, verb) ? continuingVerbs[verb] : verb
-      );
-      return (pairedPhrases.get(movement) ?? [movement]).map(text => resolveAction(text, bodyMap));
-    });
-    if (actions.some(action => action === null)) {
-      const subject = clauses.length === 1 ? 'Each movement' : `Each movement in step ${steps.length + 1}`;
-      return {error: `${subject} needs a supported action. Specify left, right or both.`};
-    }
-    const label = normalize(clause);
-    if (actions.length === 1) {
-      steps.push({action: actions[0], label});
-      continue;
-    }
-    const issue = combinedMovementIssue(actions, id => bodyMap.regions.find(region => region.id === id));
-    if (issue === 'overlap') return {error: 'These movements share a joint control. Use “then” to move in order.'};
-    if (issue) return {error: 'Choose a different combination or use “then” to move in order.'};
-    steps.push({actions, label});
-  }
-  return {steps};
-}
 
 // These commands open named recordings from the CMU catalogue. They share the
 // input box with avatar commands and go to the recording viewer's own clock.
@@ -238,6 +79,28 @@ import {archiveTake, replayRequest} from './joint/movement/bends/recorded-motion
 import {isTouchQuestion} from './joint/touch.mjs';
 import {bindLocalVoice} from './ns-local-voice.mjs';
 
+// The browser can remember a failed module fetch. A new URL lets the player
+// retry a study after the connection returns without restarting play.
+function optionalModule(path) {
+  let request;
+  let attempts = 0;
+  return () => {
+    if (request) return request;
+    const url = new URL(path, import.meta.url);
+    if (attempts) url.searchParams.set('retry', String(attempts));
+    attempts++;
+    request = import(url.href).catch(error => {
+      request = null;
+      throw error;
+    });
+    return request;
+  };
+}
+
+const graspRecording = optionalModule('./joint/grasp-load/recording.mjs');
+const continuousRecording = optionalModule('./joint/untimed-hand/recording.mjs');
+const gloveRecording = optionalModule('./joint/glove/recording.mjs');
+
 export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume, getBodyMap, hasAvatarRig, getLatestTake, replayTake, replayTakes, canReplayArchive, runJointGoal, askTouch, openMovementForecast, openHandCue, openGlovePractice, openPersonalHand, openPointView, latestPersonalReplay, takeRecorderInstruction = 'Press C to open the recorder.' }) {
   const win = dialog.ownerDocument.defaultView;
   const field = dialog.querySelector('input');
@@ -257,6 +120,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
   let lastVirtualSteps = null;
   let manifestRequest;
   let searchVersion = 0;
+  let cancelPendingStudy;
   const generated = bindWordMotion(dialog.querySelector('[data-word-motion]'), () => dismiss());
 
   async function playArchive(request, reply) {
@@ -267,7 +131,9 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
       if (canReplayArchive && !canReplayArchive()) throw new Error('Stop the current camera or replay before playing an archive.');
       if(request.kind==='glove-practice'||request.kind==='grasp-load-practice'){
         if(!openGlovePractice)throw Error('The camera comparison is unavailable in this build.');
-        const target=request.kind==='grasp-load-practice'?await graspCameraTarget(request):await targetForCamera(request.id,request.horizon);
+        const target=request.kind==='grasp-load-practice'
+          ? await (await graspRecording()).practiceTarget(request)
+          : await (await gloveRecording()).targetForCamera(request.id, request.horizon);
         if(!dialog.open||version!==searchVersion)return;
         if(canReplayArchive&&!canReplayArchive())throw Error('Finish the current recording or replay first.');
         dismiss(()=>openGlovePractice(target));return;
@@ -279,7 +145,15 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
         if(canReplayArchive && !canReplayArchive())throw Error('Finish the current recording or replay first.');
         dismiss(()=>openHandCue(side));return;
       }
-      const openTake = {'grasp-load-replay':graspLoadTake,'continuous-hand':archivedHand,'glove-trajectory':gloveTake,'recorded-grip':gripTake,'recorded-fingers':fingerTake,'movement-cue':cueTake,'estimated-movement-cue':cueTake}[request.kind] ?? archiveTake;
+      const openTake = {
+        'grasp-load-replay': async r => (await graspRecording()).take(r),
+        'continuous-hand': async r => (await continuousRecording()).archivedHand(r),
+        'glove-trajectory': async r => (await gloveRecording()).gloveTake(r),
+        'recorded-grip': gripTake,
+        'recorded-fingers': fingerTake,
+        'movement-cue': cueTake,
+        'estimated-movement-cue': cueTake
+      }[request.kind] ?? archiveTake;
       const {take, label} = await openTake(request);
       if (!dialog.open || version !== searchVersion) return;
       if (canReplayArchive && !canReplayArchive()) throw new Error('The recorder is busy. Stop it before playing an archive.');
@@ -291,13 +165,74 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
       else field.focus();
     }
   }
-  const graspStudy = bindGraspPanel(dialog, () => dismiss(), playArchive);
-  const reachStudy = bindReachStudy(dialog.querySelector('[data-reach-study]'), getLatestTake, () => dismiss(), takeRecorderInstruction);
+  // Let the command dialog open and accept ordinary movements without fetching
+  // the study viewers, building their hidden panels, or attaching study handlers.
+  function deferredStudy(path, bind) {
+    const load = optionalModule(path);
+    let panel;
+    let notice;
+    let visit = 0, failures = 0;
+
+    function cancel() {
+      visit++;
+      notice?.remove();
+      notice = null;
+      if (cancelPendingStudy === cancel) cancelPendingStudy = null;
+    }
+
+    async function open(...args) {
+      cancelPendingStudy?.();
+      if (panel) return panel.open(...args);
+      const current = ++visit;
+      cancelPendingStudy = cancel;
+      notice = dialog.ownerDocument.createElement('p');
+      notice.setAttribute('role', 'status');
+      notice.textContent = 'Opening study… ';
+      const back = dialog.ownerDocument.createElement('button');
+      back.type = 'button';
+      back.textContent = 'Back';
+      back.onclick = () => dismiss();
+      notice.append(back);
+      dialog.append(notice);
+      back.focus();
+      try {
+        const module = await load();
+        if (visit !== current || !dialog.open) return;
+        panel = bind(module);
+        failures = 0;
+        cancel();
+        return panel.open(...args);
+      } catch {
+        if (visit !== current || !dialog.open) return;
+        cancel();
+        form.hidden = false;
+        dialog.setAttribute('aria-labelledby', 'ns-chat-label');
+        dialog.setAttribute('aria-describedby', 'ns-chat-help');
+        failures++;
+        message.textContent = failures > 1
+          ? 'The study still cannot open. Reload the game to try again.'
+          : 'The study could not open. Choose it again to retry.';
+        field.focus();
+      }
+    }
+
+    return {
+      open,
+      reset() { cancel(); panel?.reset(); },
+      dispose() { cancel(); panel?.dispose(); }
+    };
+  }
+
+  const graspStudy = deferredStudy('./joint/grasp-panel.mjs',
+    module => module.bindGraspPanel(dialog, () => dismiss(), playArchive));
+  const reachStudy = deferredStudy('./camera/reach-study/panel.mjs',
+    module => module.bindReachStudy(dialog.querySelector('[data-reach-study]'), getLatestTake, () => dismiss(), takeRecorderInstruction));
 
   const gripPanel = dialog.querySelector('[data-grip-preview]');
   const grip = bindGripPreview(gripPanel, () => dismiss());
   const wristPanel = dialog.querySelector('[data-wrist-forecast]');
-  const wristForecast = bindWristForecast(wristPanel, getLatestTake, () => dismiss(), takeRecorderInstruction);
+  const wristForecast = deferredStudy('./camera/wrist-forecast/panel.mjs',
+    module => module.bindWristForecast(wristPanel, getLatestTake, () => dismiss(), takeRecorderInstruction));
 
   function clearSearch() {
     searchVersion++;
@@ -925,7 +860,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     clearSearch();
     field.value = '';
     message.textContent = '';
-    if (dialog.open && (!gripPanel.hidden || !wristPanel.hidden || !dialog.querySelector('[data-reach-study]').hidden)) dismiss(null, false);
+    if (dialog.open && (cancelPendingStudy || !gripPanel.hidden || !wristPanel.hidden || !dialog.querySelector('[data-reach-study]').hidden)) dismiss(null, false);
     named.clear();
   }
   on(win, 'pagehide', clearSession);
