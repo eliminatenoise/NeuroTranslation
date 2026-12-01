@@ -128,6 +128,35 @@
     "note": "GATE-THRESHOLDS-P12.json and FEASIBILITY.json pin this earlier hash of the file with decisions 1 to 10; decisions 1 to 10 are unchanged and the gate file is not rewritten"
    },
    "settles": "the unused part of the G4 time box that the first run's records and the separate review of them left to the lead"
+  },
+  {
+   "number": 12,
+   "text": "The G4 time box is closed. The further engineering attempt of decision 11 began at about 2026-11-28T01:18Z and stopped at 2026-11-28T02:53Z, when the work was interrupted for a reason unrelated to any result; the stop had nothing to do with any result. By then 26 development runs and one regression run had been made on development bodies B0600 to B0663 (2 runs on all 64 bodies, the others on 16 of them) with the 54 training references. The best development run had 3 passing bodies of 16; the first run's controller had 1 passing body of 64 on the same development bodies. No setting was frozen, no plan record was committed, and no confirmation walk on B0664 to B0727 and no table-body walk was generated after the first table run. Work resumed on 1 December 2026, after both limits of decision 11 had passed (engineering end 2026-11-28T20:00Z; all computing before 2026-11-29T13:49Z). The limits are applied as written and are not extended. The first table run's result therefore stands: step S0 ends in NO-GO for protocol version 1, and steps S1 onward are not started. The measured test group stays sealed and unread. The development code and run records of the attempt are kept and labelled development only; they support no claim, and the best run is the best of 26 tries on 16 bodies, so it says nothing reliable about a table run. If the track is taken up again, it is as a new protocol version with its own admission, as the separate review of the first run said.",
+   "decided_utc": "2026-12-01, when work resumed",
+   "recorded_utc": "2026-12-01T09:02:45Z",
+   "recorded_after": "the attempt's code was committed as development code (commit 644d329) and its runs were recorded in G4D-DEVELOPMENT.json",
+   "state_when_recorded": {
+    "first_table_run": "setting B52, bodies B0000 to B0599, judged once: 11 passing bodies of 600 by the protocol's rule, 8 when a repeated reference is counted once; the rule needs 128 (all values simulated)",
+    "further_attempt_of_decision_11": "26 development runs and 1 regression run on development bodies B0600 to B0663 with the 54 training references; the first run started at 2026-11-28T01:18:47Z and the last run finished at 2026-11-28T02:53:50Z; 2 development runs on all 64 bodies, 24 development runs and the regression run on the same 16 bodies; best development run: 3 passing bodies of 16 by the protocol's rule and with a repeated reference counted once; the first run's controller: 1 passing body of 64 by both counts, and none of those 16 (all values simulated; G4D-DEVELOPMENT.json)",
+    "setting_frozen": false,
+    "plan_record_committed": false,
+    "development_bodies_B0664_to_B0727": "no walk generated",
+    "table_bodies_B0000_to_B0599": "no walk generated after the first table run",
+    "code_check_after_the_time_box": "on 2026-12-01, from 08:41:19Z to 08:43:09Z, the committed development code was run once with the first run's setting B52 on 8 development bodies as a check of the code: 23 of 23 distinct walks were identical to the first run's code (simulated). The check was made after decision 11's limit for computing and before this decision was recorded; it is not a development run and changes no result. No walk has been generated since.",
+    "test_group_bytes_opened": 0,
+    "reserved_bytes_opened": 0
+   },
+   "cause_of_the_stop": "the lead's statement; the run records show only that the last run finished at 2026-11-28T02:53:50Z and that no later run exists",
+   "records": {
+    "G4D-DEVELOPMENT.json_sha256": "0057821f141051c914b1be2305afb9079a9229394b103482e32fc39b3f6bb48e",
+    "development_code_commit": "644d329",
+    "S0-OUTCOME.json": "written after this decision; it gives this file's sha256 with decision 12"
+   },
+   "file_before_this_decision": {
+    "LEAD-DECISIONS.json_sha256": "212a9e4d31c77d7865184501d079f7d165acd01e6d9d2309807972cb2c3142fb",
+    "note": "the file with decisions 1 to 11; G4D-DEVELOPMENT.json cites this hash; decisions 1 to 11 are unchanged. GATE-THRESHOLDS-P12.json and FEASIBILITY.json pin the earlier hash of the file with decisions 1 to 10; neither is rewritten"
+   },
+   "settles": "how the G4 time box closed, and the outcome of step S0 for protocol version 1"
   }
  ],
  "appended": [
@@ -135,6 +164,11 @@
    "decision": 11,
    "recorded_utc": "2026-11-28T01:15:58Z",
    "note": "decision 11 was appended after the first G4 table run; fields 'recorded_utc', 'what_this_is' and 'state_when_recorded' at the top describe decisions 1 to 10"
+  },
+  {
+   "decision": 12,
+   "recorded_utc": "2026-12-01T09:02:45Z",
+   "note": "decision 12 was appended on 1 December 2026, after the further engineering attempt of decision 11 had been interrupted and both of its limits had passed; fields 'recorded_utc', 'what_this_is' and 'state_when_recorded' at the top describe decisions 1 to 10"
   }
  ]
 }
