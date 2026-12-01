@@ -1,0 +1,3509 @@
+{
+ "schema": "physics-source-s0-g4d-development",
+ "created_utc": "2026-12-01T09:01:51Z",
+ "kind": "simulated, reference-tracking; development only",
+ "what_this_is": "The record of the further G4 engineering attempt that lead decision 11 allowed inside the G4 time box: one entry per development run on development bodies, with the sha256 of each private run record. The attempt was interrupted for a reason unrelated to any result (lead decision 12). All values are simulated values of a muscle-driven body model tracking reference walks in a physics engine.",
+ "supports_no_claim": "These records support no claim. They are development numbers of an attempt that was interrupted before any setting was frozen; every value is simulated; every run was judged with the frozen gate in view and later settings were chosen with those verdicts in view; the best run is the best of 26 tries on 16 bodies, so it says nothing reliable about a table run.",
+ "authority": {
+  "lead_decision": 11,
+  "LEAD-DECISIONS.json_sha256_with_decision_11": "212a9e4d31c77d7865184501d079f7d165acd01e6d9d2309807972cb2c3142fb",
+  "limits_of_decision_11": {
+   "engineering_ends_utc": "2026-11-28T20:00Z",
+   "all_computing_before_utc": "2026-11-29T13:49Z"
+  },
+  "closed_by": "lead decision 12 (LEAD-DECISIONS.json); outcome of step S0 in S0-OUTCOME.json"
+ },
+ "time_span": {
+  "first_run_started_utc": "2026-11-28T01:18:47Z",
+  "last_run_finished_utc": "2026-11-28T02:53:50Z",
+  "source": "started_utc and finished_utc of the run records"
+ },
+ "inputs": {
+  "gate": {
+   "file": "GATE-THRESHOLDS-P12.json",
+   "sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "judge": "gate_apply_p12.per_walk",
+   "body_rule": "at least 2 of its walks pass; only passing walks enter the corpus"
+  },
+  "allocation": {
+   "file": "ALLOCATION.json",
+   "sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21"
+  },
+  "first_run_setting": {
+   "file": "G4-SETTING-B52.json",
+   "sha256": "d1e167000b592745641e424ea66d2ee9aed27e719d141e014781ecef09a288be"
+  },
+  "references": {
+   "folder": "refs-d7 (private; G4-REFERENCES-D7.json)",
+   "index_sha256": "55fae10d1a92d289535b06393e39c9f8791b0f689af87940b844bca9cf69357d",
+   "walks": 54,
+   "people": 18,
+   "people_are_the_18_known_training_people_of_ALLOCATION.json": true,
+   "rule": "walk w of body B takes the reference walk with the smallest sha256('physics-source-g4-ref-v1|' + body id + '|' + w + '|' + subject code + '|' + author trial index)"
+  },
+  "attempt_register": {
+   "file": "ATTEMPTS.jsonl (private, track folder)",
+   "sha256": "1c988ef667837ba03a0cdbdd6beba6745eccde3bf93d3a2c73468034c135d968",
+   "rows": 109,
+   "rows_of_this_attempt": "84-109"
+  },
+  "run_records_checksum_list": {
+   "file": "SHA256SUMS-dev-settings.txt",
+   "sha256": "449d31cb66076ce006044642389ddd4f28b06e874eeea581b3a0a537b11c51cc",
+   "files": 63,
+   "all_files_match": true
+  }
+ },
+ "code": {
+  "commit": "644d329",
+  "sha256": {
+   "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+   "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+   "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+   "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7",
+   "g4d_search.py": "b0b762e21f102aba922bf2a45d81d8edf8ff9006157bf05558c447146e6da620"
+  },
+  "first_run_code_sha256": {
+   "g4c_control.py": "5f87ab289f3d15be0972993b1924910ffc10950f41b2b3c8082ec1c613d09c6f",
+   "g4c_reference.py": "a9b36ccfaef22405724c99ca28dde2c2fdeef89f8bc81940530ae649d1277c27",
+   "g4c_track.py": "77a0571d81f3a64c5f52228fd14bc367429a988eef25c945d8e1ca74c63959b3"
+  },
+  "note": "Development code, committed as it stood when the attempt was interrupted. The runs used three states of g4c_control.py, g4c_reference.py and g4c_track.py (code_state of each run); only the first run's state and the last state are committed. g4d_search.py is a search over development bodies; the attempt's records hold no output of it."
+ },
+ "bodies": {
+  "development": "B0600-B0663",
+  "screening_16": [
+   "B0600",
+   "B0604",
+   "B0608",
+   "B0612",
+   "B0616",
+   "B0620",
+   "B0624",
+   "B0628",
+   "B0632",
+   "B0636",
+   "B0640",
+   "B0644",
+   "B0648",
+   "B0652",
+   "B0656",
+   "B0660"
+  ],
+  "bodies_walked_in_any_run": "B0600-B0663",
+  "bodies_walked_in_any_run_n": 64,
+  "references_used_in_any_run_n": 54,
+  "reference_people_used_in_any_run_n": 18,
+  "every_walk_on_a_development_body": true,
+  "every_reference_among_the_54_training_references": true,
+  "confirmation_B0664_to_B0727": "no walk",
+  "table_B0000_to_B0599": "no walk after the first table run"
+ },
+ "counts": {
+  "development_runs": 26,
+  "regression_runs": 1,
+  "development_runs_on_64_bodies": 2,
+  "development_runs_on_16_bodies": 24,
+  "regression_runs_on_16_bodies": 1,
+  "walks_counted_by_the_body_rule": 1584,
+  "distinct_walks_simulated": 1549,
+  "runs_by_bodies_passing_protocol_rule": {
+   "0": 16,
+   "1": 7,
+   "2": 2,
+   "3": 1
+  }
+ },
+ "best_development_run": {
+  "label": "C21-ff10-eventshare-unload50-dev16",
+  "bodies": 16,
+  "bodies_passing_protocol_rule": 3,
+  "bodies_passing_repeated_reference_counted_once": 3,
+  "runs_with_that_many_bodies_by_the_rule": [
+   "C21-ff10-eventshare-unload50-dev16"
+  ],
+  "reading": "the highest of 26 development runs, chosen after seeing them; 16 bodies; no confirmation walk was made"
+ },
+ "first_run_controller_on_the_development_bodies": {
+  "run": "C01-b52-dev64-baseline",
+  "setting": "B52",
+  "bodies": 64,
+  "bodies_passing_protocol_rule": 1,
+  "bodies_passing_repeated_reference_counted_once": 1,
+  "passing_bodies": [
+   "B0642"
+  ],
+  "on_the_16_screening_bodies": {
+   "bodies": 16,
+   "walks_passing": 2,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0612|SUBJ112_2"
+   ]
+  },
+  "note": "The same walks as the B52 pilot of G4-PILOT.json. The one passing body is not among the 16 screening bodies, so on those 16 the first run's controller has no passing body; a 16-body run is compared with that, not with 1 of 64."
+ },
+ "regression_run_of_the_attempt": [
+  {
+   "label": "regr-F02-new",
+   "compared_with": "C09-ff10-azupnone-dev16",
+   "setting": "F02",
+   "code_of_the_regression_run": "as committed",
+   "code_of_the_compared_run": "an intermediate state of the attempt, not committed",
+   "distinct_walks_compared": 47,
+   "walks_identical": 47,
+   "walks_differing": [],
+   "fields_compared": [
+    "fell_at_s",
+    "gate_pass",
+    "gate_failed",
+    "gate_numbers",
+    "stances",
+    "track",
+    "target_speed_m_s",
+    "stride_time_s"
+   ]
+  }
+ ],
+ "not_done": {
+  "setting_frozen": false,
+  "plan_record_committed": false,
+  "confirmation_walks_on_B0664_to_B0727": 0,
+  "table_body_walks_after_the_first_table_run": 0,
+  "search_outputs": 0,
+  "test_group_bytes_opened": 0,
+  "reserved_bytes_opened": 0
+ },
+ "gate_in_view": "Every development walk was judged by the frozen plates 1-2 gate when it was run, and the verdicts and gate numbers were read before the next settings were written. Scratch diagnosis tools of the attempt (kept with the private records, not committed) sorted the logged stances by the gate's stance-time bounds and by its 1.5 body-weight limit on the stance peak. The counts are therefore development numbers, not independent estimates.",
+ "constants_check": {
+  "prohibition_of_decision_11": "No constant of the controller, the reference builder or any search objective may be set from a gate threshold or from a measured force; a force target may come only from a reference's own kinematics and the body's mass.",
+  "read": "every added or changed line of g4c_control.py, g4c_reference.py and g4c_track.py against the first run's code, the whole of g4d_dev.py and g4d_search.py, and every settings file of the attempt; each numeric literal of the added lines and each changed setting value was compared with every number of the gate file",
+  "found": "No constant of the controller, the reference builder or the search objective is taken from a gate threshold or from a measured force. No measured force is read anywhere in the attempt: the reference files hold kinematics only.",
+  "force_target": "body mass x (g + the reference's own vertical acceleration of the centre of mass, 3-sample moving average), optionally limited by the controller's existing upward-acceleration setting; shared between the feet over the reference double support, by the reference contact events or from the actual touchdown; a foot that touches during reference swing is asked for zero force",
+  "setting_values_equal_to_a_gate_number": [
+   {
+    "settings_file": "C02.json",
+    "setting_key": "reference_kw.heel_deg",
+    "value": 8.0,
+    "gate_entries_with_the_same_number": [
+     "per_walk/no_fall/min_steady_s"
+    ]
+   },
+   {
+    "settings_file": "C02.json",
+    "setting_key": "reference_kw.td_v_w",
+    "value": 0.3,
+    "gate_entries_with_the_same_number": [
+     "per_walk/double_support_fraction_of_stride[1]"
+    ]
+   },
+   {
+    "settings_file": "C03.json",
+    "setting_key": "reference_kw.td_v_w",
+    "value": 0.3,
+    "gate_entries_with_the_same_number": [
+     "per_walk/double_support_fraction_of_stride[1]"
+    ]
+   },
+   {
+    "settings_file": "F09.json",
+    "setting_key": "tracker_kw.w_foot_force",
+    "value": 20.0,
+    "gate_entries_with_the_same_number": [
+     "per_walk/both_feet_below_20N_fraction_max (the 20 N loaded level)"
+    ]
+   },
+   {
+    "settings_file": "S05.json",
+    "setting_key": "tracker_kw.land_soft_pre_s",
+    "value": 0.05,
+    "gate_entries_with_the_same_number": [
+     "per_walk/tracking_residual_rms_max_bw"
+    ]
+   },
+   {
+    "settings_file": "S05.json",
+    "setting_key": "tracker_kw.land_soft_w",
+    "value": 0.3,
+    "gate_entries_with_the_same_number": [
+     "per_walk/double_support_fraction_of_stride[1]"
+    ]
+   },
+   {
+    "settings_file": "T04.json",
+    "setting_key": "reference_kw.heel_deg",
+    "value": 8.0,
+    "gate_entries_with_the_same_number": [
+     "per_walk/no_fall/min_steady_s"
+    ]
+   },
+   {
+    "settings_file": "T04.json",
+    "setting_key": "reference_kw.td_v_w",
+    "value": 0.3,
+    "gate_entries_with_the_same_number": [
+     "per_walk/double_support_fraction_of_stride[1]"
+    ]
+   },
+   {
+    "settings_file": "T05.json",
+    "setting_key": "reference_kw.heel_deg",
+    "value": 8.0,
+    "gate_entries_with_the_same_number": [
+     "per_walk/no_fall/min_steady_s"
+    ]
+   },
+   {
+    "settings_file": "T05.json",
+    "setting_key": "reference_kw.td_v_w",
+    "value": 0.3,
+    "gate_entries_with_the_same_number": [
+     "per_walk/double_support_fraction_of_stride[1]"
+    ]
+   },
+   {
+    "settings_file": "T06.json",
+    "setting_key": "tracker_kw.land_soft_pre_s",
+    "value": 0.05,
+    "gate_entries_with_the_same_number": [
+     "per_walk/tracking_residual_rms_max_bw"
+    ]
+   },
+   {
+    "settings_file": "T06.json",
+    "setting_key": "tracker_kw.land_soft_w",
+    "value": 0.3,
+    "gate_entries_with_the_same_number": [
+     "per_walk/double_support_fraction_of_stride[1]"
+    ]
+   },
+   {
+    "settings_file": "T06.json",
+    "setting_key": "reference_kw.heel_deg",
+    "value": 8.0,
+    "gate_entries_with_the_same_number": [
+     "per_walk/no_fall/min_steady_s"
+    ]
+   },
+   {
+    "settings_file": "T06.json",
+    "setting_key": "reference_kw.td_v_w",
+    "value": 0.3,
+    "gate_entries_with_the_same_number": [
+     "per_walk/double_support_fraction_of_stride[1]"
+    ]
+   }
+  ],
+  "code_defaults_equal_to_a_gate_number": [
+   {
+    "file": "g4c_reference.py",
+    "constant": "flat_on",
+    "value": 0.15,
+    "is": "fraction of the stance at which the flat-foot term starts",
+    "gate_number": "double support lower bound 0.15 of the stride"
+   },
+   {
+    "file": "g4c_reference.py",
+    "constant": "off_v",
+    "value": 0.3,
+    "is": "foot speed in m/s of the lift-off term",
+    "gate_number": "double support upper bound 0.3 of the stride"
+   },
+   {
+    "file": "g4c_reference.py",
+    "constant": "flat_off",
+    "value": 0.5,
+    "is": "fraction of the stance at which the flat-foot term ends",
+    "gate_number": "joint box minimum share 0.5"
+   },
+   {
+    "file": "g4c_reference.py",
+    "constant": "heel_deg",
+    "value": 8.0,
+    "is": "foot pitch in degrees at touchdown",
+    "gate_number": "minimum steady time 8 s"
+   },
+   {
+    "file": "g4d_search.py",
+    "constant": "LEVELS_BW (one of four)",
+    "value": 0.05,
+    "is": "foot load level as a fraction of body weight, in the chatter term",
+    "gate_number": "tracking residual limit 0.05 body weights"
+   },
+   {
+    "file": "g4d_search.py",
+    "constant": "ends of parameter ranges",
+    "value": [
+     0.05,
+     0.15,
+     0.3,
+     0.5,
+     0.6,
+     0.9,
+     1.5,
+     8.0,
+     20.0
+    ],
+    "is": "lower or upper ends of the search ranges of controller weights and gains",
+    "gate_number": "several bounds with the same digits"
+   },
+   {
+    "file": "g4d_search.py",
+    "constant": "E of a failed rollout",
+    "value": 90.0,
+    "is": "joint tracking error in degrees given to a rollout that raised an error",
+    "gate_number": "cadence lower bound 90 steps per minute"
+   },
+   {
+    "file": "g4d_search.py",
+    "constant": "weights of C and V in the objective",
+    "value": 0.5,
+    "is": "weights of the chatter term and the touchdown-speed term",
+    "gate_number": "joint box minimum share 0.5"
+   },
+   {
+    "file": "g4c_control.py",
+    "constant": "cosine ramp",
+    "value": 0.5,
+    "is": "the two halves of 0.5 - 0.5 cos(pi x), the ramp that shares the force target between the feet",
+    "gate_number": "joint box minimum share 0.5"
+   }
+  ],
+  "reading_of_the_equal_numbers": "Each equal number stands for a different quantity with a different unit (a weight, a time, an angle, a foot speed, a range end); none is a force level, a stance time, a cadence, a speed or a double-support share of the walk. They are listed so that a reader can check this reading.",
+  "gate_levels_outside_control": "g4d_dev.py holds LOADED_N = 20 N, the judge's loaded-foot level. It is used only to log each walk's stance list beside the verdict; it enters no controller, reference or objective.",
+  "settings_files": {
+   "all": 36,
+   "used_by_a_run": [
+    "settings/B52.json",
+    "settings/BZ03.json",
+    "settings/BZ10.json",
+    "settings/C02.json",
+    "settings/EV.json",
+    "settings/EVU.json",
+    "settings/F02.json",
+    "settings/F07.json",
+    "settings/F08.json",
+    "settings/F09.json",
+    "settings/F10.json",
+    "settings/F11.json",
+    "settings/FCAP.json",
+    "settings/K05.json",
+    "settings/S03.json",
+    "settings/S04.json",
+    "settings/S05.json",
+    "settings/S06.json",
+    "settings/S07.json",
+    "settings/S08.json",
+    "settings/U50.json",
+    "settings/Z03.json",
+    "settings/Z03A.json",
+    "settings/Z03EVU.json",
+    "settings/Z10.json",
+    "settings/Z30.json"
+   ],
+   "used_only_by_single_diagnostic_walks": [
+    "settings/C03.json",
+    "settings/F01.json",
+    "settings/F03.json",
+    "settings/F04.json",
+    "settings/F05.json",
+    "settings/F06.json",
+    "settings/K02.json",
+    "settings/T04.json",
+    "settings/T05.json",
+    "settings/T06.json"
+   ]
+  }
+ },
+ "diagnostics_beside_the_runs": {
+  "single_walk_traces": {
+   "files": 41,
+   "distinct_walks": 20,
+   "bodies": [
+    "B0600",
+    "B0601",
+    "B0602",
+    "B0604",
+    "B0606",
+    "B0607",
+    "B0608",
+    "B0610",
+    "B0612",
+    "B0615",
+    "B0616",
+    "B0622",
+    "B0634",
+    "B0644",
+    "B0646",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "what": "single simulated walks of development bodies on training references, logged at 1 ms, made between the runs to look at one walk in detail; they enter no count",
+   "file_times_utc": "2026-11-28T01:26Z to 02:30Z",
+   "checksum_list": {
+    "file": "SHA256SUMS-trace.txt",
+    "sha256": "77c2c0d10b806e128852de073f9f434cabeea92bbe80b7857bb9c8e4be9fe470"
+   }
+  },
+  "per_walk_series_of_the_baseline_run": {
+   "files": 187,
+   "run": "C01-b52-dev64-baseline"
+  },
+  "reference_force_tables": {
+   "files": 32,
+   "what": "for the 16 screening bodies and 4 settings, the total vertical force each reference's own kinematics ask for (kinematics only: no physics walk, no force data)",
+   "file_times_utc": "2026-11-28T02:35Z to 02:40Z"
+  },
+  "checksum_list": {
+   "file": "SHA256SUMS-diag.txt",
+   "sha256": "0d16aefb3c3517337fb05ed44e8ccbdcddcfc2e2873affc7da574d01737b085f",
+   "files": 219
+  }
+ },
+ "code_check_after_the_time_box": {
+  "what": "After the time box closed, the recorder ran the development code as committed (commit 644d329) with the first run's setting B52 on 8 development bodies and compared every walk with the same walk of C01-b52-dev64-baseline, which ran the first run's code. It is a check of the code, made once: not a development run, not in the attempt register, and used for no choice of a setting.",
+  "kind": "simulated, reference-tracking; development only",
+  "label": "regr-B52-final-code",
+  "note": "regression check of the development code as committed, with the first run's setting B52 on 8 development bodies; made after the time box closed; not a development run and not an attempt",
+  "record": {
+   "file": "regression-check-20261201/regr-B52-final-code.json",
+   "sha256": "4e9f4b2cdc0adc876c81d5aa5c056fddea1dcd1a660f75f6606510dbf842dd03"
+  },
+  "log": {
+   "file": "regression-check-20261201/regr-B52-final-code.log",
+   "sha256": "347ac6687b26ae09e789a4835ad6bfd755b300d2fff83a23c6911af2a7c85b62"
+  },
+  "setting": {
+   "name": "B52",
+   "file": "G4-SETTING-B52.json",
+   "sha256": "d1e167000b592745641e424ea66d2ee9aed27e719d141e014781ecef09a288be"
+  },
+  "code_sha256": {
+   "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+   "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+   "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+   "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+  },
+  "started_utc": "2026-12-01T08:41:19Z",
+  "finished_utc": "2026-12-01T08:43:09Z",
+  "wall_s": 110.1,
+  "cpus": [
+   16,
+   17,
+   18,
+   19
+  ],
+  "bodies": 8,
+  "body_ids": [
+   "B0600",
+   "B0602",
+   "B0608",
+   "B0612",
+   "B0624",
+   "B0642",
+   "B0644",
+   "B0663"
+  ],
+  "walks": 24,
+  "distinct_walks": 23,
+  "walks_lasting": 14,
+  "walks_passing": 6,
+  "bodies_passing_protocol_rule": 1,
+  "bodies_passing_repeated_reference_counted_once": 1,
+  "compared_with": "C01-b52-dev64-baseline",
+  "fields_compared": [
+   "fell_at_s",
+   "gate_pass",
+   "gate_failed",
+   "gate_numbers",
+   "stances",
+   "track",
+   "target_speed_m_s",
+   "stride_time_s"
+  ],
+  "walks_identical": 23,
+  "walks_differing": [],
+  "result": "23 of 23 distinct walks are identical to the first run's code in every compared field",
+  "limits": "The comparison is with development-body walks of the first run's code, not with walks of table bodies; no table body was walked. The check ran on 1 December 2026, after the limit of lead decision 11 for computing (before 2026-11-29T13:49Z); it changes no result and adds no development run."
+ },
+ "runs": [
+  {
+   "label": "C01-b52-dev64-baseline",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "baseline: the first run's setting B52 on the 64 development bodies with the new development runner (reproduces the first pilot)",
+   "setting": {
+    "name": "B52",
+    "file": "settings/B52.json",
+    "sha256": "d1e167000b592745641e424ea66d2ee9aed27e719d141e014781ecef09a288be",
+    "differs_from_B52": {}
+   },
+   "record": {
+    "file": "dev/C01-b52-dev64-baseline.json",
+    "sha256": "c5bb2f7a99b7996ac2b124f63afe31d766efbc10af740310a7ca9f1d89bf3370"
+   },
+   "started_utc": "2026-11-28T01:18:47Z",
+   "finished_utc": "2026-11-28T01:23:47Z",
+   "wall_s": 299.8,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 64,
+   "body_ids": "B0600-B0663",
+   "walks": 192,
+   "distinct_walks": 187,
+   "walks_with_an_error": 0,
+   "walks_lasting": 116,
+   "walks_passing": 6,
+   "bodies_passing_protocol_rule": 1,
+   "bodies_passing_repeated_reference_counted_once": 1,
+   "bodies_by_passing_walks": {
+    "0": 59,
+    "1": 4,
+    "2": 1,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 5,
+   "passing_bodies": {
+    "B0642": {
+     "passing_walks": 2,
+     "distinct_passing_references": [
+      "SUBJ011_1",
+      "SUBJ112_2"
+     ]
+    }
+   },
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0602|SUBJ062_3",
+    "B0612|SUBJ112_2",
+    "B0642|SUBJ011_1",
+    "B0642|SUBJ112_2",
+    "B0663|SUBJ116_3"
+   ],
+   "failed_criteria_among_lasting": {
+    "peak_force": 99,
+    "stance_time": 83,
+    "cadence": 45,
+    "double_support": 29,
+    "flight": 9,
+    "speed": 3
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.3062,
+    "stance_peak_p99_bw": 1.9984,
+    "stance_time_median_s": 0.6215,
+    "speed_m_s": 1.1181,
+    "cadence_steps_min": 126.0,
+    "double_support": 0.2464,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0459
+   },
+   "code_sha256": {
+    "g4c_control.py": "5f87ab289f3d15be0972993b1924910ffc10950f41b2b3c8082ec1c613d09c6f",
+    "g4c_reference.py": "a9b36ccfaef22405724c99ca28dde2c2fdeef89f8bc81940530ae649d1277c27",
+    "g4c_track.py": "77a0571d81f3a64c5f52228fd14bc367429a988eef25c945d8e1ca74c63959b3",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "the first run's code",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C02-heelroll-ref-dev64",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "B52 controller on the heel-to-toe roll reference (flat_w 3, heel_deg 8, heel_pre 0.08, td_v_w 0.3); development bodies B0600-B0663",
+   "setting": {
+    "name": "C02",
+    "file": "settings/C02.json",
+    "sha256": "55b8d8007d45ca3a1efb8f833bc80cfcd124759afa9b712a43667d9831a27aea",
+    "differs_from_B52": {
+     "reference_kw.flat_w": 3.0,
+     "reference_kw.heel_deg": 8.0,
+     "reference_kw.heel_pre": 0.08,
+     "reference_kw.td_v_w": 0.3
+    }
+   },
+   "record": {
+    "file": "dev/C02-heelroll-ref-dev64.json",
+    "sha256": "3b02556f4c31d9ede31f9ed3c7318be82417f6e765b0e3c8e4f16acc7b1f529c"
+   },
+   "started_utc": "2026-11-28T01:48:55Z",
+   "finished_utc": "2026-11-28T01:53:33Z",
+   "wall_s": 277.6,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 64,
+   "body_ids": "B0600-B0663",
+   "walks": 192,
+   "distinct_walks": 187,
+   "walks_with_an_error": 0,
+   "walks_lasting": 87,
+   "walks_passing": 0,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 64,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 5,
+   "passing_bodies": {},
+   "passing_walks": [],
+   "failed_criteria_among_lasting": {
+    "peak_force": 83,
+    "stance_time": 83,
+    "cadence": 63,
+    "double_support": 40,
+    "flight": 23,
+    "speed": 14
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.3663,
+    "stance_peak_p99_bw": 2.2979,
+    "stance_time_median_s": 0.502,
+    "speed_m_s": 1.0157,
+    "cadence_steps_min": 180.0,
+    "double_support": 0.2815,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0458
+   },
+   "code_sha256": {
+    "g4c_control.py": "1ddc337b829d181ff19bd00abbe6f6daeb49ffacb0cd802bf392a5f01f50604f",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4ff4fbbcbff4d997d5e2b7d53fd4db3c200283a3097934405a53bbfbbe006bca",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "an intermediate state of the attempt, not committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C03-b52-swingzki30-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "B52 with swing_z_ki 30 (integral height feedback of the swing-foot target, second half of swing); 16 development bodies",
+   "setting": {
+    "name": "B52",
+    "file": "settings/S03.json",
+    "sha256": "e67ee519927df4002ece2c88dd5a60d7776730933200ad1c4193631cce9dbf26",
+    "differs_from_B52": {
+     "tracker_kw.swing_z_ki": 30.0
+    }
+   },
+   "record": {
+    "file": "dev/C03-b52-swingzki30-dev16.json",
+    "sha256": "0c5c3603d8ac3f3ec526fe34e489b48fac41334a86f5393f7c9a6020ed872baa"
+   },
+   "started_utc": "2026-11-28T02:01:20Z",
+   "finished_utc": "2026-11-28T02:02:40Z",
+   "wall_s": 79.5,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 27,
+   "walks_passing": 2,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 14,
+    "1": 2,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0628|SUBJ066_1"
+   ],
+   "failed_criteria_among_lasting": {
+    "peak_force": 25,
+    "stance_time": 16,
+    "cadence": 9,
+    "flight": 3,
+    "double_support": 2,
+    "speed": 1
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.3241,
+    "stance_peak_p99_bw": 1.9846,
+    "stance_time_median_s": 0.639,
+    "speed_m_s": 1.1087,
+    "cadence_steps_min": 126.0,
+    "double_support": 0.2191,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.046
+   },
+   "code_sha256": {
+    "g4c_control.py": "1ddc337b829d181ff19bd00abbe6f6daeb49ffacb0cd802bf392a5f01f50604f",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4ff4fbbcbff4d997d5e2b7d53fd4db3c200283a3097934405a53bbfbbe006bca",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "an intermediate state of the attempt, not committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C04-b52-unloadlift-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "B52 with unload_lift_bw 0.1, unload_lift_frac 0.25 (release of a nearly unloaded trailing foot); 16 development bodies",
+   "setting": {
+    "name": "B52",
+    "file": "settings/S04.json",
+    "sha256": "0155c60af8861a3375f989b5d27865f49bb3d3eba4b13a4872b154fcf564b4ab",
+    "differs_from_B52": {
+     "tracker_kw.unload_lift_bw": 0.1,
+     "tracker_kw.unload_lift_frac": 0.25
+    }
+   },
+   "record": {
+    "file": "dev/C04-b52-unloadlift-dev16.json",
+    "sha256": "47b582f861d605995bb1a87709dc3d4675fdb155c0aaa9c05da69b33154f0cea"
+   },
+   "started_utc": "2026-11-28T02:02:40Z",
+   "finished_utc": "2026-11-28T02:03:43Z",
+   "wall_s": 63.2,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 31,
+   "walks_passing": 3,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 13,
+    "1": 3,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0612|SUBJ112_2",
+    "B0640|SUBJ011_3"
+   ],
+   "failed_criteria_among_lasting": {
+    "peak_force": 26,
+    "stance_time": 18,
+    "cadence": 9,
+    "double_support": 5,
+    "flight": 2
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.3335,
+    "stance_peak_p99_bw": 1.9024,
+    "stance_time_median_s": 0.626,
+    "speed_m_s": 1.1273,
+    "cadence_steps_min": 120.0,
+    "double_support": 0.2412,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0452
+   },
+   "code_sha256": {
+    "g4c_control.py": "1ddc337b829d181ff19bd00abbe6f6daeb49ffacb0cd802bf392a5f01f50604f",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4ff4fbbcbff4d997d5e2b7d53fd4db3c200283a3097934405a53bbfbbe006bca",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "an intermediate state of the attempt, not committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C05-b52-landsoft-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "B52 with land_soft_w 0.3 on hip flexion, knee, ankle from 0.05 s before to 0.08 s after touchdown; 16 development bodies",
+   "setting": {
+    "name": "B52",
+    "file": "settings/S05.json",
+    "sha256": "3a2572b091739dd63187fde6f4c2efad430d5cf3da8d326b59deedef2d42b9f8",
+    "differs_from_B52": {
+     "tracker_kw.land_soft_names": [
+      "hip_flexion",
+      "knee_angle",
+      "ankle_angle"
+     ],
+     "tracker_kw.land_soft_post_s": 0.08,
+     "tracker_kw.land_soft_pre_s": 0.05,
+     "tracker_kw.land_soft_w": 0.3
+    }
+   },
+   "record": {
+    "file": "dev/C05-b52-landsoft-dev16.json",
+    "sha256": "34979d910f760b2bcae8a039676978bd54ead84bbffd0223a6d9d0f3cfdff534"
+   },
+   "started_utc": "2026-11-28T02:03:43Z",
+   "finished_utc": "2026-11-28T02:04:43Z",
+   "wall_s": 59.5,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 29,
+   "walks_passing": 4,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 12,
+    "1": 4,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [
+    "B0628|SUBJ066_1",
+    "B0636|SUBJ061_1",
+    "B0640|SUBJ011_3",
+    "B0652|SUBJ066_2"
+   ],
+   "failed_criteria_among_lasting": {
+    "peak_force": 25,
+    "stance_time": 16,
+    "cadence": 12,
+    "double_support": 4,
+    "flight": 3,
+    "speed": 1
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.359,
+    "stance_peak_p99_bw": 2.0512,
+    "stance_time_median_s": 0.619,
+    "speed_m_s": 1.1426,
+    "cadence_steps_min": 120.0,
+    "double_support": 0.2481,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0455
+   },
+   "code_sha256": {
+    "g4c_control.py": "1ddc337b829d181ff19bd00abbe6f6daeb49ffacb0cd802bf392a5f01f50604f",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4ff4fbbcbff4d997d5e2b7d53fd4db3c200283a3097934405a53bbfbbe006bca",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "an intermediate state of the attempt, not committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C06-b52-azup035-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "B52 with az_up_g 0.35; 16 development bodies",
+   "setting": {
+    "name": "B52",
+    "file": "settings/S06.json",
+    "sha256": "c5e75e9c36e31158b8360fe93f5a92455aaba265b881491d73bde4791909c30d",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": 0.35
+    }
+   },
+   "record": {
+    "file": "dev/C06-b52-azup035-dev16.json",
+    "sha256": "0c4748a522c70b28cfc5e5cbcc03d52e837f70beab7bd7820a4698a9c4c77910"
+   },
+   "started_utc": "2026-11-28T02:04:43Z",
+   "finished_utc": "2026-11-28T02:05:45Z",
+   "wall_s": 61.5,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 31,
+   "walks_passing": 3,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 13,
+    "1": 3,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0612|SUBJ112_2",
+    "B0628|SUBJ066_1"
+   ],
+   "failed_criteria_among_lasting": {
+    "peak_force": 26,
+    "stance_time": 19,
+    "cadence": 9,
+    "double_support": 5,
+    "flight": 2,
+    "speed": 1
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.3007,
+    "stance_peak_p99_bw": 1.6855,
+    "stance_time_median_s": 0.624,
+    "speed_m_s": 1.1146,
+    "cadence_steps_min": 126.0,
+    "double_support": 0.2407,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0454
+   },
+   "code_sha256": {
+    "g4c_control.py": "1ddc337b829d181ff19bd00abbe6f6daeb49ffacb0cd802bf392a5f01f50604f",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4ff4fbbcbff4d997d5e2b7d53fd4db3c200283a3097934405a53bbfbbe006bca",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "an intermediate state of the attempt, not committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C07-b52-azupnone-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "B52 without the limit of the desired upward pelvis acceleration; 16 development bodies",
+   "setting": {
+    "name": "B52",
+    "file": "settings/S07.json",
+    "sha256": "c2639e5866f22f9b1344ce09c08e2f510668606cd67f8e4dce5a3cc22bd46dbe",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": null
+    }
+   },
+   "record": {
+    "file": "dev/C07-b52-azupnone-dev16.json",
+    "sha256": "f83dd7c1c0ac0ebda5573f233d8a1dff217433eacd639c93b4af959307a54fb1"
+   },
+   "started_utc": "2026-11-28T02:05:45Z",
+   "finished_utc": "2026-11-28T02:06:46Z",
+   "wall_s": 60.9,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 33,
+   "walks_passing": 3,
+   "bodies_passing_protocol_rule": 1,
+   "bodies_passing_repeated_reference_counted_once": 1,
+   "bodies_by_passing_walks": {
+    "0": 14,
+    "1": 1,
+    "2": 1,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {
+    "B0600": {
+     "passing_walks": 2,
+     "distinct_passing_references": [
+      "SUBJ062_3",
+      "SUBJ112_2"
+     ]
+    }
+   },
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0600|SUBJ112_2",
+    "B0612|SUBJ112_2"
+   ],
+   "failed_criteria_among_lasting": {
+    "peak_force": 27,
+    "stance_time": 23,
+    "cadence": 14,
+    "flight": 5,
+    "double_support": 2,
+    "speed": 2
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.3004,
+    "stance_peak_p99_bw": 1.642,
+    "stance_time_median_s": 0.613,
+    "speed_m_s": 1.1196,
+    "cadence_steps_min": 138.0,
+    "double_support": 0.2434,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0456
+   },
+   "code_sha256": {
+    "g4c_control.py": "1ddc337b829d181ff19bd00abbe6f6daeb49ffacb0cd802bf392a5f01f50604f",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4ff4fbbcbff4d997d5e2b7d53fd4db3c200283a3097934405a53bbfbbe006bca",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "an intermediate state of the attempt, not committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C08-b52-swingankle-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "B52 with swing-leg ankle row weight x3.33; 16 development bodies",
+   "setting": {
+    "name": "B52",
+    "file": "settings/S08.json",
+    "sha256": "daccb73e5c06a8c0c12be4cfd5905dfd7abb2f7ae2af1068efcc498da098a44a",
+    "differs_from_B52": {
+     "tracker_kw.w_swing_names": {
+      "ankle_angle": 3.33
+     }
+    }
+   },
+   "record": {
+    "file": "dev/C08-b52-swingankle-dev16.json",
+    "sha256": "a53d9c757a879cbd890f7644fb33219aa12d79743163110ecd98875b4f2b281f"
+   },
+   "started_utc": "2026-11-28T02:06:46Z",
+   "finished_utc": "2026-11-28T02:07:42Z",
+   "wall_s": 55.5,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 27,
+   "walks_passing": 0,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 16,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [],
+   "failed_criteria_among_lasting": {
+    "peak_force": 25,
+    "stance_time": 17,
+    "cadence": 7,
+    "double_support": 3,
+    "flight": 3,
+    "speed": 1
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.3234,
+    "stance_peak_p99_bw": 1.873,
+    "stance_time_median_s": 0.644,
+    "speed_m_s": 1.0781,
+    "cadence_steps_min": 120.0,
+    "double_support": 0.2396,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0461
+   },
+   "code_sha256": {
+    "g4c_control.py": "1ddc337b829d181ff19bd00abbe6f6daeb49ffacb0cd802bf392a5f01f50604f",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4ff4fbbcbff4d997d5e2b7d53fd4db3c200283a3097934405a53bbfbbe006bca",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "an intermediate state of the attempt, not committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C09-ff10-azupnone-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "B52 with per-foot force rows (w_foot_force 10, cosine share ramp over the reference double support, target share x body mass x (g + reference COM vertical acceleration)) and no limit of the upward pelvis acceleration; 16 development bodies",
+   "setting": {
+    "name": "F02",
+    "file": "settings/F02.json",
+    "sha256": "ad183d9b4ff2d1c9d51e944022689ba9dae163936367294c0d74ecf82648e910",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": null,
+     "tracker_kw.w_foot_force": 10.0
+    }
+   },
+   "record": {
+    "file": "dev/C09-ff10-azupnone-dev16.json",
+    "sha256": "8a8cb99f6ae4ad9d4cfa7699b4917a8e816fa19e173556b5a47d25cc13868766"
+   },
+   "started_utc": "2026-11-28T02:14:13Z",
+   "finished_utc": "2026-11-28T02:15:23Z",
+   "wall_s": 70.0,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 30,
+   "walks_passing": 5,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 11,
+    "1": 5,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [
+    "B0628|SUBJ066_1",
+    "B0636|SUBJ061_1",
+    "B0648|SUBJ061_3",
+    "B0656|SUBJ075_1",
+    "B0660|SUBJ047_3"
+   ],
+   "failed_criteria_among_lasting": {
+    "stance_time": 18,
+    "peak_force": 16,
+    "cadence": 13,
+    "double_support": 2
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.2622,
+    "stance_peak_p99_bw": 1.4186,
+    "stance_time_median_s": 0.6155,
+    "speed_m_s": 1.1836,
+    "cadence_steps_min": 129.0,
+    "double_support": 0.213,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0452
+   },
+   "code_sha256": {
+    "g4c_control.py": "2cfe2b23100ee4d1857fc674a6b539fe12096e7717e02c2c3a27b21eb04c0e8e",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "an intermediate state of the attempt, not committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C10-ff10-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "B52 with per-foot force rows (w_foot_force 10), az_up_g kept; 16 development bodies",
+   "setting": {
+    "name": "F07",
+    "file": "settings/F07.json",
+    "sha256": "8be8167ffd582b1162ec45529d0a363d667da6de10208f1f73534149e90330f4",
+    "differs_from_B52": {
+     "tracker_kw.w_foot_force": 10.0
+    }
+   },
+   "record": {
+    "file": "dev/C10-ff10-dev16.json",
+    "sha256": "67d7309c20376fa0b92c8575cf920090c161468bb8951fb8b15fd601236c98f5"
+   },
+   "started_utc": "2026-11-28T02:15:23Z",
+   "finished_utc": "2026-11-28T02:16:29Z",
+   "wall_s": 65.6,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 33,
+   "walks_passing": 6,
+   "bodies_passing_protocol_rule": 1,
+   "bodies_passing_repeated_reference_counted_once": 1,
+   "bodies_by_passing_walks": {
+    "0": 11,
+    "1": 4,
+    "2": 1,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {
+    "B0628": {
+     "passing_walks": 2,
+     "distinct_passing_references": [
+      "SUBJ066_1",
+      "SUBJ110_3"
+     ]
+    }
+   },
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0612|SUBJ112_2",
+    "B0628|SUBJ110_3",
+    "B0628|SUBJ066_1",
+    "B0636|SUBJ044_1",
+    "B0648|SUBJ061_3"
+   ],
+   "failed_criteria_among_lasting": {
+    "peak_force": 21,
+    "stance_time": 19,
+    "cadence": 12,
+    "double_support": 2
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.2479,
+    "stance_peak_p99_bw": 1.4677,
+    "stance_time_median_s": 0.6185,
+    "speed_m_s": 1.1085,
+    "cadence_steps_min": 126.0,
+    "double_support": 0.224,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0454
+   },
+   "code_sha256": {
+    "g4c_control.py": "2cfe2b23100ee4d1857fc674a6b539fe12096e7717e02c2c3a27b21eb04c0e8e",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "an intermediate state of the attempt, not committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C11-ff5-azupnone-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "B52 with per-foot force rows (w_foot_force 5), no az_up_g; 16 development bodies",
+   "setting": {
+    "name": "F08",
+    "file": "settings/F08.json",
+    "sha256": "9574c49574b3230e9591547fac9423bc89f0fa6f13c2ff861ef860d4f93f6035",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": null,
+     "tracker_kw.w_foot_force": 5.0
+    }
+   },
+   "record": {
+    "file": "dev/C11-ff5-azupnone-dev16.json",
+    "sha256": "8dcaa3c68e23d4254aad5ff8fc2777ba7aae4b7fde669a29eabb617867351818"
+   },
+   "started_utc": "2026-11-28T02:16:29Z",
+   "finished_utc": "2026-11-28T02:17:33Z",
+   "wall_s": 64.1,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 32,
+   "walks_passing": 4,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 12,
+    "1": 4,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0612|SUBJ112_2",
+    "B0632|SUBJ110_1",
+    "B0636|SUBJ044_1"
+   ],
+   "failed_criteria_among_lasting": {
+    "peak_force": 20,
+    "stance_time": 20,
+    "cadence": 13,
+    "double_support": 6,
+    "flight": 1,
+    "speed": 1
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.2532,
+    "stance_peak_p99_bw": 1.4558,
+    "stance_time_median_s": 0.609,
+    "speed_m_s": 1.1138,
+    "cadence_steps_min": 132.0,
+    "double_support": 0.2319,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0454
+   },
+   "code_sha256": {
+    "g4c_control.py": "2cfe2b23100ee4d1857fc674a6b539fe12096e7717e02c2c3a27b21eb04c0e8e",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "an intermediate state of the attempt, not committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C12-ff20-azupnone-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "B52 with per-foot force rows (w_foot_force 20), no az_up_g; 16 development bodies",
+   "setting": {
+    "name": "F09",
+    "file": "settings/F09.json",
+    "sha256": "35de1b396dc6ae035e498acf293f6941ce6ca14726633f9778e8663ff6f6b3a4",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": null,
+     "tracker_kw.w_foot_force": 20.0
+    }
+   },
+   "record": {
+    "file": "dev/C12-ff20-azupnone-dev16.json",
+    "sha256": "756691b27ebbc7d60f31e396c4e5bd24f9f3d5a8003b51f92239c52d16af10d4"
+   },
+   "started_utc": "2026-11-28T02:17:33Z",
+   "finished_utc": "2026-11-28T02:18:35Z",
+   "wall_s": 61.5,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 30,
+   "walks_passing": 1,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 15,
+    "1": 1,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [
+    "B0648|SUBJ061_3"
+   ],
+   "failed_criteria_among_lasting": {
+    "stance_time": 25,
+    "peak_force": 21,
+    "cadence": 14,
+    "double_support": 3
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.2892,
+    "stance_peak_p99_bw": 1.507,
+    "stance_time_median_s": 0.6342,
+    "speed_m_s": 1.133,
+    "cadence_steps_min": 132.0,
+    "double_support": 0.2099,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0454
+   },
+   "code_sha256": {
+    "g4c_control.py": "2cfe2b23100ee4d1857fc674a6b539fe12096e7717e02c2c3a27b21eb04c0e8e",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "an intermediate state of the attempt, not committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C13-ff10lin-azupnone-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "B52 with per-foot force rows (w_foot_force 10, linear share ramp), no az_up_g; 16 development bodies",
+   "setting": {
+    "name": "F10",
+    "file": "settings/F10.json",
+    "sha256": "303eff2644ac893a296f97ca138d2fd2fa26219914a0793387a8d3236044bca9",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": null,
+     "tracker_kw.foot_force_ramp": "lin",
+     "tracker_kw.w_foot_force": 10.0
+    }
+   },
+   "record": {
+    "file": "dev/C13-ff10lin-azupnone-dev16.json",
+    "sha256": "e5cd441483e0d0b26359adb572d43222d519be507c1162a8cd95eac98ffddf72"
+   },
+   "started_utc": "2026-11-28T02:18:35Z",
+   "finished_utc": "2026-11-28T02:19:38Z",
+   "wall_s": 63.0,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 31,
+   "walks_passing": 5,
+   "bodies_passing_protocol_rule": 1,
+   "bodies_passing_repeated_reference_counted_once": 1,
+   "bodies_by_passing_walks": {
+    "0": 12,
+    "1": 3,
+    "2": 1,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {
+    "B0648": {
+     "passing_walks": 2,
+     "distinct_passing_references": [
+      "SUBJ011_1",
+      "SUBJ061_3"
+     ]
+    }
+   },
+   "passing_walks": [
+    "B0612|SUBJ112_2",
+    "B0616|SUBJ112_3",
+    "B0628|SUBJ066_1",
+    "B0648|SUBJ011_1",
+    "B0648|SUBJ061_3"
+   ],
+   "failed_criteria_among_lasting": {
+    "stance_time": 18,
+    "peak_force": 17,
+    "cadence": 12,
+    "double_support": 3
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.2759,
+    "stance_peak_p99_bw": 1.4313,
+    "stance_time_median_s": 0.6175,
+    "speed_m_s": 1.1904,
+    "cadence_steps_min": 132.0,
+    "double_support": 0.2192,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0451
+   },
+   "code_sha256": {
+    "g4c_control.py": "2cfe2b23100ee4d1857fc674a6b539fe12096e7717e02c2c3a27b21eb04c0e8e",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "an intermediate state of the attempt, not committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C14-tick5-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "B52 with a 5 ms control interval; 16 development bodies",
+   "setting": {
+    "name": "K05",
+    "file": "settings/K05.json",
+    "sha256": "667b77210ff84a5aafbf02eaa5e13a3106804978977ae4891439e691d6481517",
+    "differs_from_B52": {
+     "tracker_kw.tick_ms": 5
+    }
+   },
+   "record": {
+    "file": "dev/C14-tick5-dev16.json",
+    "sha256": "887d909f2202e42ab88c7cb843ebdae8917e1c8d84682ae21af864df2fa46dd0"
+   },
+   "started_utc": "2026-11-28T02:19:38Z",
+   "finished_utc": "2026-11-28T02:20:38Z",
+   "wall_s": 59.2,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 10,
+   "walks_passing": 0,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 16,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [],
+   "failed_criteria_among_lasting": {
+    "peak_force": 10,
+    "stance_time": 9,
+    "cadence": 8,
+    "flight": 4,
+    "speed": 4,
+    "double_support": 3
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.1314,
+    "stance_peak_p99_bw": 3.045,
+    "stance_time_median_s": 0.0988,
+    "speed_m_s": 0.9794,
+    "cadence_steps_min": 249.0,
+    "double_support": 0.2564,
+    "flight_fraction": 0.0033,
+    "residual_force_rms_bw": 0.047
+   },
+   "code_sha256": {
+    "g4c_control.py": "2cfe2b23100ee4d1857fc674a6b539fe12096e7717e02c2c3a27b21eb04c0e8e",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "an intermediate state of the attempt, not committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C15-ff10-azupnone-tick5-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "B52 with per-foot force rows (w_foot_force 10), no az_up_g, 5 ms control interval; 16 development bodies",
+   "setting": {
+    "name": "F11",
+    "file": "settings/F11.json",
+    "sha256": "cb24dc677a7131f605d99938235c0d97740c1cc3007595407074331ccc48d45e",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": null,
+     "tracker_kw.tick_ms": 5,
+     "tracker_kw.w_foot_force": 10.0
+    }
+   },
+   "record": {
+    "file": "dev/C15-ff10-azupnone-tick5-dev16.json",
+    "sha256": "dc89eb887edd13856ae0e249e606fda392af548c3dac416cfb497f17383373c0"
+   },
+   "started_utc": "2026-11-28T02:20:38Z",
+   "finished_utc": "2026-11-28T02:21:30Z",
+   "wall_s": 51.7,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 7,
+   "walks_passing": 0,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 16,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [],
+   "failed_criteria_among_lasting": {
+    "peak_force": 7,
+    "stance_time": 6,
+    "cadence": 4,
+    "double_support": 3,
+    "speed": 3,
+    "flight": 2
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.1781,
+    "stance_peak_p99_bw": 1.8508,
+    "stance_time_median_s": 0.494,
+    "speed_m_s": 0.9383,
+    "cadence_steps_min": 150.0,
+    "double_support": 0.2559,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0464
+   },
+   "code_sha256": {
+    "g4c_control.py": "2cfe2b23100ee4d1857fc674a6b539fe12096e7717e02c2c3a27b21eb04c0e8e",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "an intermediate state of the attempt, not committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "regr-F02-new",
+   "role": "regression run of the new code with a setting already run; not counted among the development runs",
+   "in_the_attempt_register": false,
+   "note": "regression of the new controller code with default options",
+   "setting": {
+    "name": "F02",
+    "file": "settings/F02.json",
+    "sha256": "ad183d9b4ff2d1c9d51e944022689ba9dae163936367294c0d74ecf82648e910",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": null,
+     "tracker_kw.w_foot_force": 10.0
+    }
+   },
+   "record": {
+    "file": "dev/regr-F02-new.json",
+    "sha256": "a2e407ef6b04c13dcd9c751d444bfc70bb0ec80f3cd7ca49ef975d62fe6bec8f"
+   },
+   "started_utc": "2026-11-28T02:40:51Z",
+   "finished_utc": "2026-11-28T02:41:52Z",
+   "wall_s": 60.6,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 30,
+   "walks_passing": 5,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 11,
+    "1": 5,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [
+    "B0628|SUBJ066_1",
+    "B0636|SUBJ061_1",
+    "B0648|SUBJ061_3",
+    "B0656|SUBJ075_1",
+    "B0660|SUBJ047_3"
+   ],
+   "failed_criteria_among_lasting": {
+    "stance_time": 18,
+    "peak_force": 16,
+    "cadence": 13,
+    "double_support": 2
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.2622,
+    "stance_peak_p99_bw": 1.4186,
+    "stance_time_median_s": 0.6155,
+    "speed_m_s": 1.1836,
+    "cadence_steps_min": 129.0,
+    "double_support": 0.213,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0452
+   },
+   "code_sha256": {
+    "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "as committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C16-ff10-zacc003-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "force rows w 10, no az_up_g, reference vertical-acceleration weight 0.003 (was 0.001)",
+   "setting": {
+    "name": "Z03",
+    "file": "settings/Z03.json",
+    "sha256": "612e747288057c8f17deb6bd4fb53e61c6e7c98dec4fcfe5c443b2f359fcd3d4",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": null,
+     "tracker_kw.w_foot_force": 10.0,
+     "reference_kw.w_zacc": 0.003
+    }
+   },
+   "record": {
+    "file": "dev/C16-ff10-zacc003-dev16.json",
+    "sha256": "21436233e49b05e046ce99551ad39cd5c68dd9577be0db37a117b6a22eca00bf"
+   },
+   "started_utc": "2026-11-28T02:42:10Z",
+   "finished_utc": "2026-11-28T02:43:16Z",
+   "wall_s": 65.9,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 36,
+   "walks_passing": 7,
+   "bodies_passing_protocol_rule": 1,
+   "bodies_passing_repeated_reference_counted_once": 1,
+   "bodies_by_passing_walks": {
+    "0": 10,
+    "1": 5,
+    "2": 1,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {
+    "B0632": {
+     "passing_walks": 2,
+     "distinct_passing_references": [
+      "SUBJ043_2",
+      "SUBJ110_1"
+     ]
+    }
+   },
+   "passing_walks": [
+    "B0612|SUBJ112_2",
+    "B0616|SUBJ112_3",
+    "B0628|SUBJ066_1",
+    "B0632|SUBJ110_1",
+    "B0632|SUBJ043_2",
+    "B0656|SUBJ075_1",
+    "B0660|SUBJ066_1"
+   ],
+   "failed_criteria_among_lasting": {
+    "stance_time": 23,
+    "cadence": 17,
+    "peak_force": 17,
+    "double_support": 9,
+    "speed": 3
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.1629,
+    "stance_peak_p99_bw": 1.4544,
+    "stance_time_median_s": 0.608,
+    "speed_m_s": 1.1159,
+    "cadence_steps_min": 132.0,
+    "double_support": 0.2169,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.046
+   },
+   "code_sha256": {
+    "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "as committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C17-ff10-zacc010-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "force rows w 10, no az_up_g, reference vertical-acceleration weight 0.01",
+   "setting": {
+    "name": "Z10",
+    "file": "settings/Z10.json",
+    "sha256": "b1d1c2527b60513bb8b442108af0c9169da15cefd97625a93b978f30c8c72b33",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": null,
+     "tracker_kw.w_foot_force": 10.0,
+     "reference_kw.w_zacc": 0.01
+    }
+   },
+   "record": {
+    "file": "dev/C17-ff10-zacc010-dev16.json",
+    "sha256": "3676eaa03e9093627f653bf35f67af6dce44d6086dec5916da4b976ec5e745a9"
+   },
+   "started_utc": "2026-11-28T02:43:16Z",
+   "finished_utc": "2026-11-28T02:44:17Z",
+   "wall_s": 60.8,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 31,
+   "walks_passing": 6,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 10,
+    "1": 6,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0612|SUBJ112_2",
+    "B0616|SUBJ112_3",
+    "B0632|SUBJ115_3",
+    "B0636|SUBJ075_3",
+    "B0660|SUBJ066_1"
+   ],
+   "failed_criteria_among_lasting": {
+    "stance_time": 18,
+    "cadence": 12,
+    "peak_force": 12,
+    "double_support": 5,
+    "speed": 1
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.1573,
+    "stance_peak_p99_bw": 1.4095,
+    "stance_time_median_s": 0.621,
+    "speed_m_s": 1.1642,
+    "cadence_steps_min": 120.0,
+    "double_support": 0.2173,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.046
+   },
+   "code_sha256": {
+    "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "as committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C18-ff10-zacc030-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "force rows w 10, no az_up_g, reference vertical-acceleration weight 0.03",
+   "setting": {
+    "name": "Z30",
+    "file": "settings/Z30.json",
+    "sha256": "6c4f58e129239b003358beba67855dde1ec19c1dd686e2beb8efc2bfb831ffc1",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": null,
+     "tracker_kw.w_foot_force": 10.0,
+     "reference_kw.w_zacc": 0.03
+    }
+   },
+   "record": {
+    "file": "dev/C18-ff10-zacc030-dev16.json",
+    "sha256": "f0863cac7bdf9fac0e32b59901c53cd207c543a87403ec615984c74c7d76f6b9"
+   },
+   "started_utc": "2026-11-28T02:44:17Z",
+   "finished_utc": "2026-11-28T02:45:20Z",
+   "wall_s": 63.4,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 33,
+   "walks_passing": 10,
+   "bodies_passing_protocol_rule": 2,
+   "bodies_passing_repeated_reference_counted_once": 1,
+   "bodies_by_passing_walks": {
+    "0": 8,
+    "1": 6,
+    "2": 2,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {
+    "B0600": {
+     "passing_walks": 2,
+     "distinct_passing_references": [
+      "SUBJ062_3",
+      "SUBJ112_2"
+     ]
+    },
+    "B0644": {
+     "passing_walks": 2,
+     "distinct_passing_references": [
+      "SUBJ039_1"
+     ]
+    }
+   },
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0600|SUBJ112_2",
+    "B0612|SUBJ112_2",
+    "B0616|SUBJ112_3",
+    "B0628|SUBJ066_1",
+    "B0632|SUBJ115_3",
+    "B0644|SUBJ039_1",
+    "B0644|SUBJ039_1",
+    "B0652|SUBJ040_1",
+    "B0660|SUBJ066_1"
+   ],
+   "failed_criteria_among_lasting": {
+    "stance_time": 16,
+    "peak_force": 15,
+    "cadence": 9,
+    "double_support": 4,
+    "speed": 1
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.1577,
+    "stance_peak_p99_bw": 1.3852,
+    "stance_time_median_s": 0.627,
+    "speed_m_s": 1.148,
+    "cadence_steps_min": 126.0,
+    "double_support": 0.228,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0459
+   },
+   "code_sha256": {
+    "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "as committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C19-ff10-unload50-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "force rows w 10, no az_up_g, zero-force row of a foot touching in reference swing with weight 50",
+   "setting": {
+    "name": "U50",
+    "file": "settings/U50.json",
+    "sha256": "86262f483deb217cfe32ee556f82aa7c6b15a5e4d456b22ac73f3b6a7e2ba3d9",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": null,
+     "tracker_kw.w_foot_force": 10.0,
+     "tracker_kw.w_foot_unload": 50.0
+    }
+   },
+   "record": {
+    "file": "dev/C19-ff10-unload50-dev16.json",
+    "sha256": "15e161e6b107be88b554c146ec3935ff2064d1eaf610ea491d84c7a518dd5293"
+   },
+   "started_utc": "2026-11-28T02:45:21Z",
+   "finished_utc": "2026-11-28T02:46:23Z",
+   "wall_s": 61.9,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 30,
+   "walks_passing": 5,
+   "bodies_passing_protocol_rule": 1,
+   "bodies_passing_repeated_reference_counted_once": 1,
+   "bodies_by_passing_walks": {
+    "0": 12,
+    "1": 3,
+    "2": 1,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {
+    "B0600": {
+     "passing_walks": 2,
+     "distinct_passing_references": [
+      "SUBJ062_3",
+      "SUBJ112_2"
+     ]
+    }
+   },
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0600|SUBJ112_2",
+    "B0628|SUBJ066_1",
+    "B0648|SUBJ061_3",
+    "B0660|SUBJ047_3"
+   ],
+   "failed_criteria_among_lasting": {
+    "stance_time": 19,
+    "peak_force": 14,
+    "cadence": 10,
+    "double_support": 3
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.2707,
+    "stance_peak_p99_bw": 1.4291,
+    "stance_time_median_s": 0.6102,
+    "speed_m_s": 1.1789,
+    "cadence_steps_min": 132.0,
+    "double_support": 0.2109,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0451
+   },
+   "code_sha256": {
+    "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "as committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C20-ff10-eventshare-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "force rows w 10, no az_up_g, share ramp started by the actual touchdown",
+   "setting": {
+    "name": "EV",
+    "file": "settings/EV.json",
+    "sha256": "b06528cf7a7931265ebc1cdc3a8fd8ea7226cb3bdc7d11baaf5f78b60a22d716",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": null,
+     "tracker_kw.foot_force_share": "event",
+     "tracker_kw.w_foot_force": 10.0
+    }
+   },
+   "record": {
+    "file": "dev/C20-ff10-eventshare-dev16.json",
+    "sha256": "dc549f36e0073c41f541272bd34e220811116804b636816fa9efa6d6862a3d68"
+   },
+   "started_utc": "2026-11-28T02:46:23Z",
+   "finished_utc": "2026-11-28T02:47:25Z",
+   "wall_s": 62.0,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 30,
+   "walks_passing": 2,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 14,
+    "1": 2,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0636|SUBJ061_1"
+   ],
+   "failed_criteria_among_lasting": {
+    "stance_time": 23,
+    "peak_force": 17,
+    "cadence": 12,
+    "double_support": 1,
+    "flight": 1
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.2529,
+    "stance_peak_p99_bw": 1.4965,
+    "stance_time_median_s": 0.6205,
+    "speed_m_s": 1.1684,
+    "cadence_steps_min": 126.0,
+    "double_support": 0.2047,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0455
+   },
+   "code_sha256": {
+    "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "as committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C21-ff10-eventshare-unload50-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "force rows w 10, no az_up_g, event share and unload weight 50",
+   "setting": {
+    "name": "EVU",
+    "file": "settings/EVU.json",
+    "sha256": "684888696e41d8a5b6c0e5304018f02f724cae80fb67fe8b5a857f0bb51963c6",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": null,
+     "tracker_kw.foot_force_share": "event",
+     "tracker_kw.w_foot_force": 10.0,
+     "tracker_kw.w_foot_unload": 50.0
+    }
+   },
+   "record": {
+    "file": "dev/C21-ff10-eventshare-unload50-dev16.json",
+    "sha256": "3543913bb937a90b03d183d9337430b33ed166fab428c7c618d337a2ed0e7fef"
+   },
+   "started_utc": "2026-11-28T02:47:25Z",
+   "finished_utc": "2026-11-28T02:48:28Z",
+   "wall_s": 63.2,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 31,
+   "walks_passing": 8,
+   "bodies_passing_protocol_rule": 3,
+   "bodies_passing_repeated_reference_counted_once": 3,
+   "bodies_by_passing_walks": {
+    "0": 11,
+    "1": 2,
+    "2": 3,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {
+    "B0600": {
+     "passing_walks": 2,
+     "distinct_passing_references": [
+      "SUBJ062_3",
+      "SUBJ112_2"
+     ]
+    },
+    "B0628": {
+     "passing_walks": 2,
+     "distinct_passing_references": [
+      "SUBJ066_1",
+      "SUBJ110_3"
+     ]
+    },
+    "B0636": {
+     "passing_walks": 2,
+     "distinct_passing_references": [
+      "SUBJ044_1",
+      "SUBJ061_1"
+     ]
+    }
+   },
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0600|SUBJ112_2",
+    "B0628|SUBJ110_3",
+    "B0628|SUBJ066_1",
+    "B0636|SUBJ061_1",
+    "B0636|SUBJ044_1",
+    "B0648|SUBJ061_3",
+    "B0656|SUBJ075_1"
+   ],
+   "failed_criteria_among_lasting": {
+    "peak_force": 17,
+    "stance_time": 17,
+    "cadence": 9,
+    "double_support": 1,
+    "flight": 1
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.2698,
+    "stance_peak_p99_bw": 1.4893,
+    "stance_time_median_s": 0.6275,
+    "speed_m_s": 1.176,
+    "cadence_steps_min": 120.0,
+    "double_support": 0.207,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0455
+   },
+   "code_sha256": {
+    "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "as committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C22-ff10-azup-zacc003-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "force rows w 10, az_up_g kept, reference vertical-acceleration weight 0.003",
+   "setting": {
+    "name": "Z03A",
+    "file": "settings/Z03A.json",
+    "sha256": "6e8eb64f880990115400e0e0424103478e1d4cbc0db8fbc2d182fe74b8e5de0a",
+    "differs_from_B52": {
+     "tracker_kw.w_foot_force": 10.0,
+     "reference_kw.w_zacc": 0.003
+    }
+   },
+   "record": {
+    "file": "dev/C22-ff10-azup-zacc003-dev16.json",
+    "sha256": "e87bca714603bcb77b6b38134acb03536c964282dd82384638e97ae71625b328"
+   },
+   "started_utc": "2026-11-28T02:48:28Z",
+   "finished_utc": "2026-11-28T02:49:36Z",
+   "wall_s": 67.3,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 35,
+   "walks_passing": 8,
+   "bodies_passing_protocol_rule": 1,
+   "bodies_passing_repeated_reference_counted_once": 1,
+   "bodies_by_passing_walks": {
+    "0": 9,
+    "1": 6,
+    "2": 1,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {
+    "B0648": {
+     "passing_walks": 2,
+     "distinct_passing_references": [
+      "SUBJ011_1",
+      "SUBJ061_3"
+     ]
+    }
+   },
+   "passing_walks": [
+    "B0612|SUBJ112_2",
+    "B0616|SUBJ112_3",
+    "B0628|SUBJ066_1",
+    "B0636|SUBJ075_3",
+    "B0648|SUBJ011_1",
+    "B0648|SUBJ061_3",
+    "B0656|SUBJ075_1",
+    "B0660|SUBJ066_1"
+   ],
+   "failed_criteria_among_lasting": {
+    "stance_time": 26,
+    "cadence": 15,
+    "peak_force": 15,
+    "double_support": 5,
+    "speed": 3
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.1508,
+    "stance_peak_p99_bw": 1.409,
+    "stance_time_median_s": 0.6105,
+    "speed_m_s": 1.0954,
+    "cadence_steps_min": 126.0,
+    "double_support": 0.2138,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0456
+   },
+   "code_sha256": {
+    "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "as committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C23-ff10-zacc003-event-unload50-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "force rows w 10, no az_up_g, reference weight 0.003, event share, unload weight 50",
+   "setting": {
+    "name": "Z03EVU",
+    "file": "settings/Z03EVU.json",
+    "sha256": "dc3459f60f67f75efa941cf1507f28a33493334abe2db7cd0c5f811dbc02f54e",
+    "differs_from_B52": {
+     "tracker_kw.az_up_g": null,
+     "tracker_kw.foot_force_share": "event",
+     "tracker_kw.w_foot_force": 10.0,
+     "tracker_kw.w_foot_unload": 50.0,
+     "reference_kw.w_zacc": 0.003
+    }
+   },
+   "record": {
+    "file": "dev/C23-ff10-zacc003-event-unload50-dev16.json",
+    "sha256": "4132abc6f2dcee2b2027aa0c36383d86e64bd32234ff05168ee23a1e3b2ef03b"
+   },
+   "started_utc": "2026-11-28T02:49:36Z",
+   "finished_utc": "2026-11-28T02:50:40Z",
+   "wall_s": 63.6,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 33,
+   "walks_passing": 6,
+   "bodies_passing_protocol_rule": 2,
+   "bodies_passing_repeated_reference_counted_once": 2,
+   "bodies_by_passing_walks": {
+    "0": 12,
+    "1": 2,
+    "2": 2,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {
+    "B0600": {
+     "passing_walks": 2,
+     "distinct_passing_references": [
+      "SUBJ062_3",
+      "SUBJ112_2"
+     ]
+    },
+    "B0660": {
+     "passing_walks": 2,
+     "distinct_passing_references": [
+      "SUBJ047_3",
+      "SUBJ066_1"
+     ]
+    }
+   },
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0600|SUBJ112_2",
+    "B0616|SUBJ112_3",
+    "B0636|SUBJ044_1",
+    "B0660|SUBJ066_1",
+    "B0660|SUBJ047_3"
+   ],
+   "failed_criteria_among_lasting": {
+    "stance_time": 20,
+    "peak_force": 15,
+    "cadence": 8,
+    "double_support": 6,
+    "speed": 2
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.2013,
+    "stance_peak_p99_bw": 1.4361,
+    "stance_time_median_s": 0.6175,
+    "speed_m_s": 1.1322,
+    "cadence_steps_min": 120.0,
+    "double_support": 0.2033,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0457
+   },
+   "code_sha256": {
+    "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "as committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C24-ff10-azup-forcecap-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "force rows w 10, az_up_g kept and also applied to the force target",
+   "setting": {
+    "name": "FCAP",
+    "file": "settings/FCAP.json",
+    "sha256": "d6b9826aa1d3d55cf754d64c1f311b7eeefaab349b7e989053ca0a284dbedcf1",
+    "differs_from_B52": {
+     "tracker_kw.foot_force_az_up_g": 0.16155,
+     "tracker_kw.w_foot_force": 10.0
+    }
+   },
+   "record": {
+    "file": "dev/C24-ff10-azup-forcecap-dev16.json",
+    "sha256": "351538db35ad480194acdba30c892082fb23e361f68c4c5e481088d384420d43"
+   },
+   "started_utc": "2026-11-28T02:50:40Z",
+   "finished_utc": "2026-11-28T02:51:43Z",
+   "wall_s": 63.0,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 30,
+   "walks_passing": 4,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 12,
+    "1": 4,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [
+    "B0612|SUBJ112_2",
+    "B0628|SUBJ110_3",
+    "B0632|SUBJ110_1",
+    "B0636|SUBJ044_1"
+   ],
+   "failed_criteria_among_lasting": {
+    "stance_time": 18,
+    "peak_force": 15,
+    "cadence": 9,
+    "double_support": 1,
+    "speed": 1
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.1757,
+    "stance_peak_p99_bw": 1.408,
+    "stance_time_median_s": 0.627,
+    "speed_m_s": 1.1384,
+    "cadence_steps_min": 120.0,
+    "double_support": 0.224,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.045
+   },
+   "code_sha256": {
+    "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "as committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C25-b52-zacc003-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "first run's controller, reference vertical-acceleration weight 0.003",
+   "setting": {
+    "name": "BZ03",
+    "file": "settings/BZ03.json",
+    "sha256": "2ed6cd11fa64fb731119934e04ff753797926b480d3c5de87f2a3e54f779c329",
+    "differs_from_B52": {
+     "reference_kw.w_zacc": 0.003
+    }
+   },
+   "record": {
+    "file": "dev/C25-b52-zacc003-dev16.json",
+    "sha256": "a62bdb34061814de80712c8b04a823c4a508c69bba00ff15ca539f2dca0d52cd"
+   },
+   "started_utc": "2026-11-28T02:51:43Z",
+   "finished_utc": "2026-11-28T02:52:47Z",
+   "wall_s": 63.8,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 35,
+   "walks_passing": 3,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 13,
+    "1": 3,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [
+    "B0616|SUBJ112_3",
+    "B0628|SUBJ066_1",
+    "B0660|SUBJ066_1"
+   ],
+   "failed_criteria_among_lasting": {
+    "peak_force": 30,
+    "stance_time": 25,
+    "cadence": 14,
+    "double_support": 5,
+    "flight": 3,
+    "speed": 2
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.3183,
+    "stance_peak_p99_bw": 1.8191,
+    "stance_time_median_s": 0.6135,
+    "speed_m_s": 1.1073,
+    "cadence_steps_min": 120.0,
+    "double_support": 0.2211,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0459
+   },
+   "code_sha256": {
+    "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "as committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  },
+  {
+   "label": "C26-b52-zacc010-dev16",
+   "role": "development run",
+   "in_the_attempt_register": true,
+   "note": "first run's controller, reference vertical-acceleration weight 0.01",
+   "setting": {
+    "name": "BZ10",
+    "file": "settings/BZ10.json",
+    "sha256": "ec936365f643156878096725da21c2a7b36406294a706f68f9225a7f45acf9ba",
+    "differs_from_B52": {
+     "reference_kw.w_zacc": 0.01
+    }
+   },
+   "record": {
+    "file": "dev/C26-b52-zacc010-dev16.json",
+    "sha256": "bef3ba417c726866635bcdfa860a1ecfd5fc66af107e786090902c977976338d"
+   },
+   "started_utc": "2026-11-28T02:52:47Z",
+   "finished_utc": "2026-11-28T02:53:50Z",
+   "wall_s": 63.3,
+   "horizon_s": 12.0,
+   "cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "bodies": 16,
+   "body_ids": [
+    "B0600",
+    "B0604",
+    "B0608",
+    "B0612",
+    "B0616",
+    "B0620",
+    "B0624",
+    "B0628",
+    "B0632",
+    "B0636",
+    "B0640",
+    "B0644",
+    "B0648",
+    "B0652",
+    "B0656",
+    "B0660"
+   ],
+   "walks": 48,
+   "distinct_walks": 47,
+   "walks_with_an_error": 0,
+   "walks_lasting": 33,
+   "walks_passing": 2,
+   "bodies_passing_protocol_rule": 0,
+   "bodies_passing_repeated_reference_counted_once": 0,
+   "bodies_by_passing_walks": {
+    "0": 14,
+    "1": 2,
+    "2": 0,
+    "3": 0
+   },
+   "bodies_with_a_repeated_reference": 1,
+   "passing_bodies": {},
+   "passing_walks": [
+    "B0600|SUBJ062_3",
+    "B0660|SUBJ066_1"
+   ],
+   "failed_criteria_among_lasting": {
+    "peak_force": 26,
+    "stance_time": 24,
+    "cadence": 13,
+    "double_support": 6,
+    "speed": 3,
+    "flight": 1
+   },
+   "medians_over_lasting": {
+    "stance_peak_median_bw": 1.3667,
+    "stance_peak_p99_bw": 1.9213,
+    "stance_time_median_s": 0.625,
+    "speed_m_s": 1.0747,
+    "cadence_steps_min": 132.0,
+    "double_support": 0.2284,
+    "flight_fraction": 0.0,
+    "residual_force_rms_bw": 0.0465
+   },
+   "code_sha256": {
+    "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+    "g4c_reference.py": "dec580177cca0fee1d61a59d43cba2f0523e10e6d5df163092bb148766e8c90a",
+    "g4c_track.py": "4421a635d185aca0909181c6db64a20273f09cf41636909bce5fbad43672f8e7",
+    "g4d_dev.py": "66cbc43fffd31bbadce8a3c40e447fbca6d518265db7b8204f9b28154325d4b7"
+   },
+   "code_state": "as committed",
+   "gate_sha256": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+   "allocation_sha256": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+   "judge": "gate_apply_p12.per_walk",
+   "references_folder": "refs-d7",
+   "kind": "simulated, reference-tracking; development only",
+   "checks": {
+    "recount_from_walk_rows_equals_the_run_summary": true,
+    "every_body_in_B0600_to_B0663": true,
+    "references_equal_the_hash_rule_draw_from_the_54": true
+   }
+  }
+ ]
+}
