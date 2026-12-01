@@ -4310,15 +4310,53 @@ const bakeWeightCache = new WeakMap();
 
 
 export const BAKE_SMOOTH = Object.freeze({ passes: 24 });
+/* smoothDisplacement's weld and neighbour lists (2 December 2026, start-up memory: they made a text key per vertex and
+ * three small arrays per triangle, about 120 MB of garbage while the layers were built). weldPositions: the vertices at
+ * the same place share one representative, the first of them. Two coordinates are the same when they are equal or both
+ * NaN, so -0 goes with 0: exactly the groups the text keys `${x},${y},${z}` made (a number's text differs from every
+ * other number's except for -0 and 0, and every NaN reads "NaN"). The table holds vertex numbers and is hashed on the
+ * coordinates' bits. linkNeighbours: the two directions of one edge, in the order the old loop added them, so the
+ * neighbour sets (and the sums over them) come out in the same order. */
+const WELD_BITS = new Float64Array(1), WELD_WORDS = new Uint32Array(WELD_BITS.buffer);
+function weldWord(x) {
+  const y = x + 0; // -0 + 0 is +0
+  if (y !== y) return 0x7ff80001; // every NaN alike
+  WELD_BITS[0] = y;
+  return WELD_WORDS[1] ^ Math.imul(WELD_WORDS[0], 0x9e3779b1);
+}
+const weldSame = (a, b) => a === b || (a !== a && b !== b);
+function weldPositions(p, n) {
+  const rep = new Int32Array(n);
+  let size = 16;
+  while (size < 2 * n) size *= 2;
+  const slot = new Int32Array(size).fill(-1), mask = size - 1;
+  for (let v = 0; v < n; v++) {
+    const x = p[3 * v], y = p[3 * v + 1], z = p[3 * v + 2];
+    let h = weldWord(x);
+    h = Math.imul(h ^ (h >>> 15), 0x85ebca6b) ^ weldWord(y);
+    h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35) ^ weldWord(z);
+    h = (h ^ (h >>> 16)) & mask;
+    for (;;) {
+      const q = slot[h];
+      if (q < 0) { slot[h] = v; rep[v] = v; break; }
+      if (weldSame(p[3 * q], x) && weldSame(p[3 * q + 1], y) && weldSame(p[3 * q + 2], z)) { rep[v] = q; break; }
+      h = (h + 1) & mask;
+    }
+  }
+  return rep;
+}
+function linkNeighbours(nb, x, y) {
+  let s = nb.get(x); if (!s) nb.set(x, (s = new Set())); s.add(y);
+  s = nb.get(y); if (!s) nb.set(y, (s = new Set())); s.add(x);
+}
 /** The welded neighbour-mean smoothing of a displacement field d (Float32Array, layout of p) over a mesh, in place. */
 function smoothDisplacement(p, ix, d, passes) {
-  const n = p.length / 3, rep = new Int32Array(n), key = new Map();
-  for (let v = 0; v < n; v++) { const k = `${p[3 * v]},${p[3 * v + 1]},${p[3 * v + 2]}`; const r = key.get(k); rep[v] = r === undefined ? (key.set(k, v), v) : r; }
+  const n = p.length / 3, rep = weldPositions(p, n);
   const nb = new Map();
   for (let t = 0; t + 2 < ix.length; t += 3) {
     const a = rep[ix[t]], b = rep[ix[t + 1]], c = rep[ix[t + 2]];
     if (a === b || b === c || a === c) continue;
-    for (const [x, y] of [[a, b], [b, c], [c, a]]) { let s = nb.get(x); if (!s) nb.set(x, (s = new Set())); s.add(y); s = nb.get(y); if (!s) nb.set(y, (s = new Set())); s.add(x); }
+    linkNeighbours(nb, a, b); linkNeighbours(nb, b, c); linkNeighbours(nb, c, a);
   }
   const reps = [...nb.keys()], start = new Int32Array(reps.length + 1), slot = new Int32Array(n).fill(-1);
   reps.forEach((r, i) => { slot[r] = i; });
