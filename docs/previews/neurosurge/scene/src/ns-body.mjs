@@ -3177,6 +3177,9 @@ function continuousSkinWeights(rig, p, avail, skin = null, groupForearm = false)
   const balls = BALL_SKIN.joints.map(j => ({ k: segs.indexOf(j.seg), kp: segs.indexOf(j.parent), J: rig.pivots[j.joint] })).filter(q => q.k >= 0 && q.kp >= 0 && q.J && q.J.point && q.J.radius > 0)
     .map(q => ({ k: q.k, kp: q.kp, c: q.J.point, r0: q.J.radius * BALL_SKIN.noneWithin, r1: q.J.radius * BALL_SKIN.fullFrom }));
   let p1 = -1, p2 = -1, p3 = -1;
+  // made once (2 December 2026, start-up memory): it was made for every candidate of every vertex, about a million
+  // short-lived functions while the body loaded
+  const better = (i, j) => j < 0 || u[i] > u[j] || (u[i] === u[j] && i < j);
   for (let v = 0; v < n; v++) {
     const x = p[3 * v], y = p[3 * v + 1], z = p[3 * v + 2];
     let k1 = -1, k2 = -1, k3 = -1;
@@ -3191,7 +3194,6 @@ function continuousSkinWeights(rig, p, avail, skin = null, groupForearm = false)
       const d2 = nnNearestD2(idx[segs[k]], x, y, z, lim);
       if (d2 >= lim) { u[k] = 0; continue; }
       u[k] = d2 > 1e-12 ? 1 / d2 : 1e12;
-      const better = (i, j) => j < 0 || u[i] > u[j] || (u[i] === u[j] && i < j);
       if (better(k, k1)) { k3 = k2; k2 = k1; k1 = k; } else if (better(k, k2)) { k3 = k2; k2 = k; } else if (better(k, k3)) k3 = k;
     }
     p1 = k1; p2 = k2; p3 = k3;
