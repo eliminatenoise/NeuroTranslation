@@ -91,13 +91,10 @@ const NO_UNIFORMS = Object.freeze({});
 const FALLBACK_COLOR = Object.freeze({ r: 0.34, g: 0.4, b: 0.44 });
 // Stable draw order: opaque first, then by renderOrder, opaque near to far and transparent far to near.
 // (sort reads only the sign; returning just the sign spares a number object per comparison in some engines)
-const byDrawOrder = (a, b) => {
-  const order =
-    Number(a.m.transparent) - Number(b.m.transparent) ||
-    a.o.renderOrder - b.o.renderOrder ||
-    (a.m.transparent ? b.d - a.d : a.d - b.d);
-  return order > 0 ? 1 : order < 0 ? -1 : 0;
-};
+const byDrawOrder = (a, b) =>
+  Number(a.m.transparent) - Number(b.m.transparent) ||
+  a.o.renderOrder - b.o.renderOrder ||
+  (a.m.transparent ? b.d - a.d : a.d - b.d);
 
 export function createCanvasSceneRenderer({ THREE, canvas }) {
   const doc = canvas.ownerDocument;
