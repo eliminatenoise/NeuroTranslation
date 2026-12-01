@@ -521,3 +521,66 @@ body:has(.ns-keys.ns-ctl) .ns-shell-root .ns-shell-toast { opacity: 0; }
    hidden behind it, and a click there pressed it. They take the pointer now: over a card the pointer is not on the
    picture (the aim goes to the mark in the middle, silently) and a press there presses nothing. */
 .ns-quiet .ns-prompt, .ns-scene-overlay .ns-infopanel, .ns-app .ns-emap-card, .ns-hud .ns-panel { pointer-events: auto; }
+
+
+/* The directional pad and action buttons occupy separate thumb zones. Keep the
+   selected-area card just above the directional pad, clear of the central aim. */
+@media (max-width: 640px) and (max-aspect-ratio: 999/1000) {
+  .ns-app:has(.ns-device-touch:not([hidden])) {
+    --ns-touch-gap: 4px;
+    --ns-touch-floor: calc(var(--ns-limbs-reserve) + 12px);
+    --ns-touch-left: max(8px, env(safe-area-inset-left));
+    --ns-touch-right: max(8px, env(safe-area-inset-right));
+    --ns-touch-actions-width: min(154px, calc(50% - var(--ns-touch-right) - 8px));
+  }
+  .ns-device-touch .ns-device-motion, .ns-device-touch .ns-device-actions {
+    bottom: var(--ns-touch-floor);
+    grid-auto-rows: 44px;
+    gap: var(--ns-touch-gap);
+  }
+  .ns-device-touch .ns-device-actions {
+    width: var(--ns-touch-actions-width);
+    grid-template-columns: repeat(2, minmax(44px, 1fr));
+  }
+  .ns-device-touch .ns-device-actions button { padding-inline: 2px; }
+  .ns-device-actions [data-look-pad] {
+    position: fixed;
+    left: var(--ns-touch-left);
+    bottom: calc(var(--ns-touch-floor) + 44px + var(--ns-touch-gap));
+    width: 44px;
+  }
+  /* The shell sets an inline position when its hint fits above the scene.
+     On short screens the fallback belongs above the right-hand buttons. */
+  .ns-app:has(.ns-device-touch:not([hidden])) .ns-shell-root .ns-shell-toast {
+    left: auto;
+    right: var(--ns-touch-right);
+    bottom: calc(var(--ns-touch-floor) + 176px + 4 * var(--ns-touch-gap));
+    max-width: var(--ns-touch-actions-width);
+    box-sizing: border-box;
+    text-align: left;
+  }
+  .ns-app:has(.ns-device-touch:not([hidden]))[data-ns-read] .ns-infopanel {
+    top: auto;
+    bottom: calc(var(--ns-touch-floor) + 88px + 2 * var(--ns-touch-gap));
+    left: var(--ns-touch-left);
+    right: auto;
+    width: min(200px, calc(50% - var(--ns-touch-left) - 8px));
+    max-height: min(34dvh, 240px) !important;
+    padding: 6px 8px;
+    transform: none;
+    overflow-y: auto;
+    mask-image: none;
+  }
+  .ns-app:has(.ns-device-touch:not([hidden]))[data-ns-read="read"] .ns-infopanel-title {
+    margin: 0;
+    font-size: 16px;
+  }
+  .ns-app:has(.ns-device-touch:not([hidden]))[data-ns-read="read"] .ns-infopanel :is(.ns-infopanel-plain, .ns-infopanel-moves, .ns-infopanel-rows) {
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+  .ns-app:has(.ns-device-touch:not([hidden]))[data-ns-read="read"] .ns-infopanel-keyhint {
+    position: static;
+    margin-top: 4px;
+  }
+}

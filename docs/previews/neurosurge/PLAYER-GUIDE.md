@@ -2,6 +2,8 @@
 
 **Simple**
 
+In portrait view, the selected knee’s information sits above the direction buttons. **Look** is beside the forward arrow. **Grip** and the other action buttons are on the right. To compare your own hand with a recording, open **Command**, choose **Compare glove movement**, reveal the later reading and choose **Compare my hand with this movement**. If the comparison file fails to load, choose **Retry comparison** in the recorder. **Start camera** remains a separate choice.
+
 Choose **Play Lite** and follow the first tutorial cue. Tap a coloured area on the brain to move the body. You can also step through the motor areas and tap **Activate**. To carry the brain or mirror, aim at it, hold **Grip** and move while keeping that finger down. Release **Grip** to let go. These controls work the same way in Full. For a written movement, open **Command** and try **bend my left knee then bend my right knee**. The camera stays off until you choose **Start camera**.
 
 Lite draws the body with fewer small triangles. On a phone, the Full link also starts with lightweight graphics. On an iPhone or iPad, the first picture uses **Software drawing**, with simpler lighting and surface texture. Choose **Lightweight WebGL** to try hardware drawing. If WebGL is unavailable, you can still play with software drawing. If a start is interrupted, reopen the page in that tab and choose a graphics setting. The Lite download includes the game and camera tools for offline play. For detailed offline graphics, use the Full download. Physical iPhones and Android phones still need testing.
@@ -156,7 +158,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-shared-game/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-shared-game/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-phone-controls/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-phone-controls/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 

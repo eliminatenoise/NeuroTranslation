@@ -1,6 +1,5 @@
 import {createPointView} from './camera/point-view.mjs';
 import {bindPersonalHand} from './joint/untimed-hand/camera-session.mjs';
-import {bindGlovePractice} from './joint/glove/camera.mjs';
 // Opt-in control. No camera, worker, or model asset is opened during construction.
 import {bindLiveBends} from './joint/movement/bends/live-bends.mjs';
 import {bindFingerFeedback} from './joint/fingers/live.mjs';
@@ -83,6 +82,64 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   let pictureWrap, pictureFiles, pictureTimes, pictureNames, pictureSave, pictureTake;
   let limb = 'rightArm', recordableLimb = limb, bodyOption, selection = 0;
   let take, liveBends, fingerFeedback, movementPaths, cuePractice, glovePractice, personalHand, pointView;
+  let gloveModule, gloveLoadAttempts = 0, gloveLoadNotice;
+  function cancelGloveLoad() {
+    gloveLoadNotice?.remove();
+    gloveLoadNotice = null;
+  }
+  function beginGlovePractice(target) {
+    cancelGloveLoad();
+    if (glovePractice) {
+      glovePractice.source(sourceMode, limb);
+      glovePractice.begin(target);
+      return;
+    }
+    const notice = document.createElement('p');
+    const text = document.createElement('span');
+    text.setAttribute('role', 'status');
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.textContent = 'Retry comparison';
+    retry.hidden = true;
+    notice.append(text, ' ', retry);
+    personalHand.element.before(notice);
+    gloveLoadNotice = notice;
+    let loading = false;
+    async function load() {
+      if (loading) return;
+      loading = true;
+      retry.setAttribute('aria-disabled', 'true');
+      text.textContent = 'Opening the hand comparison…';
+      if (!gloveModule) {
+        const url = new URL('./joint/glove/camera.mjs', import.meta.url);
+        if (gloveLoadAttempts) url.searchParams.set('retry', String(gloveLoadAttempts));
+        gloveLoadAttempts++;
+        gloveModule = import(url.href).catch(error => { gloveModule = null; throw error; });
+      }
+      let module;
+      try { module = await gloveModule; }
+      catch {
+        if (gloveLoadNotice === notice) {
+          text.textContent = 'The hand comparison could not load.';
+          loading = false;
+          retry.removeAttribute('aria-disabled');
+          retry.hidden = false;
+        }
+        return;
+      }
+      if (gloveLoadNotice !== notice) return;
+      const returnToStart = document.activeElement === retry;
+      glovePractice = module.bindGlovePractice(document);
+      notice.replaceWith(glovePractice.element);
+      gloveLoadNotice = null;
+      glovePractice.source(sourceMode, limb);
+      try { glovePractice.begin(target); }
+      catch (error) { status.textContent = error.message; }
+      if (returnToStart && !startButton.hidden) startButton.focus({preventScroll:true});
+    }
+    retry.addEventListener('click', load);
+    load();
+  }
   const emit = onPose || (result => onArmPose({joints: result?.joints ?? null}));
   const clearPose = () => { preview?.clear(); feedback?.clear(); emit(null); };
   function clearVideoTake() {
@@ -190,6 +247,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     if (limb === 'bodyPose' && !fromChooser) return;
     take?.interrupt('Take cancelled on limb change.');
     if (!current && !fromChooser) return;
+    cancelGloveLoad();
     limb = value;
     if (limb !== 'bodyPose') recordableLimb = limb;
     movementPaths?.source(sourceMode, limb);
@@ -273,6 +331,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       sourceSelect.add(new Option('Recorded video', 'clip'));
       sourceSelect.add(new Option('Timed pictures', 'stills'));
       sourceSelect.addEventListener('change', () => {
+        cancelGloveLoad();
         if (current || take?.playing) stop();
         clearVideoTake();
         clearPictureTake();
@@ -425,8 +484,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       liveBends = bindLiveBends(document);
       fingerFeedback = bindFingerFeedback(document);
       movementPaths = bindMovementPaths(document);
-      cuePractice = bindCuePractice(document);glovePractice=bindGlovePractice(document);personalHand=bindPersonalHand(document);
-      panel.append(liveBends.element, fingerFeedback.element, movementPaths.element, cuePractice.element, glovePractice.element, personalHand.element);
+      cuePractice = bindCuePractice(document);personalHand=bindPersonalHand(document);
+      panel.append(liveBends.element, fingerFeedback.element, movementPaths.element, cuePractice.element, personalHand.element);
       host.appendChild(panel);
     }
     if (sourceMode === 'camera' && !bodyOption.parentNode) select.add(bodyOption, 0);
@@ -437,7 +496,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     liveBends.source(sourceMode === 'camera');
     fingerFeedback.source(sourceMode, limb);
     movementPaths.source(sourceMode, limb);
-    cuePractice.source(sourceMode, limb);glovePractice.source(sourceMode, limb);personalHand.source(sourceMode, limb);
+    cuePractice.source(sourceMode, limb);glovePractice?.source(sourceMode, limb);personalHand.source(sourceMode, limb);
     pointView.source(sourceMode,active);
     const recorded = sourceMode === 'clip';
     const pictures = sourceMode === 'stills';
@@ -467,6 +526,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   }
 
   function stop(message) {
+    cancelGloveLoad();
     liveBends?.source(false);
     fingerFeedback?.source(null, null);
     movementPaths?.source(null, null);
@@ -827,7 +887,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     return sourceMode === 'clip' ? startClip() : start();
   }
 
-  function leave() { if (current || take?.playing) stop(); }
+  function leave() { cancelGloveLoad(); if (current || take?.playing) stop(); }
   function stopUnfocusedCamera() {
     if (current?.kind === 'camera') stop();
   }
@@ -895,7 +955,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       if (sourceMode === 'stills') sourceMode='camera';
       const side=target.side??'rightHand';if(!['leftHand','rightHand'].includes(side))return false;
       show(beforeStart(),false);sourceSelect.value=sourceMode;choose(side,true);
-      glovePractice.begin(target);refreshCameras();startButton.focus({preventScroll:true});return true;
+      beginGlovePractice(target);refreshCameras();startButton.focus({preventScroll:true});return true;
     },
     openHandCue(side) {
       if (disposed || current || take?.playing || !['leftHand','rightHand','bothHands'].includes(side)) return false;

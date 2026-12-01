@@ -2,6 +2,8 @@
 
 **Technical**
 
+The game now loads the glove and grasp camera comparison when a player requests it. A temporary failure of that file leaves the game and the ordinary motion recorder available. In Chromium on Linux, a test server returned HTTP 503 on the first comparison request. **Retry comparison** loaded the recorded four-finger target at 300 ms without reloading the game or starting the camera. The portrait layout keeps movement controls available alongside the selected motor area’s information.
+
 Full and Lite run the same tutorial, camera, motor-area selection, movement simulation and grasp controls. Graphics settings change how the scene is drawn. The lightweight anatomy retains all 611 sets of source coordinates in order, the joint rig and all 142 arm and brain surfaces from the detailed arm-and-brain pack. The five lightweight packs contain 349,454 triangles. The detailed packs contain 1,048,620. The packs, index and rig total 4,205,636 bytes for lightweight graphics and 5,995,969 bytes for detailed graphics. Those sizes exclude scripts, studies and the optional local camera tracker.
 
 Lightweight WebGL limits the drawing buffer to about 230,400 pixels. **Software drawing** projects the same posed scene onto a 2D canvas with simpler shading and textures. It is the initial setting on iPhones, iPads and devices reporting 4 GB of memory or less. Motor-area selection and held objects use the shared game's geometry in either mode. Both downloads include the tracker for local camera input. Choose **Start camera** to use it. The Full ZIP adds the detailed mesh set for offline use. Physical iOS Safari and Android devices remain unverified.
@@ -148,7 +150,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-shared-game/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-shared-game/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-phone-controls/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-phone-controls/NeuroSurge-Full.zip)
 
 ## Input and movement
 
