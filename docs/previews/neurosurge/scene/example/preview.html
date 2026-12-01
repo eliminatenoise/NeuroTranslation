@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'none'">
 <title>NeuroSurge — Experimental preview</title>
+<script src="./browser-compat.js"></script>
 <script type="module" src="./graphics-route.js"></script>
 <link data-ns-style="./neurosurge.css">
 <link data-ns-style="./loading-r302.css">
@@ -20,6 +21,7 @@
 <link data-ns-style="../src/hand-search/hand-replay.css">
 </head>
 <style>
+dialog:not([open]){display:none} /* Safari before 15.4 has no <dialog>: keep the closed ones hidden */
 body[data-ns-recovery] > :not(#ns-start-options){display:none!important}
 #ns-start-options:not([hidden]){position:fixed;top:15vh;left:50%;transform:translateX(-50%);z-index:2147483500;width:min(88vw,32rem);padding:1rem;box-sizing:border-box;background:#13232e;color:#f1f5f7;border:1px solid #56717f;font:16px/1.45 system-ui,sans-serif}
 #ns-start-options button{min-height:44px;margin:.25rem;padding:.4rem .75rem;font:inherit}
