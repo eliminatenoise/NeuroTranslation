@@ -6867,13 +6867,14 @@ function stackChainNearest(chain, x, y, z) {
 /** A per-region value (table: region -> mm) at an arclength: each segment keeps its own value, and across a joint
  * the value changes linearly over BODY_STACK_RULE.regionBlendMm on each side (at most half of either segment). */
 function stackChainValue(chain, t, table) {
-  const S = chain.segs, at = k => table[S[k].region];
+  // (2 December 2026, start-up memory) no helper functions: this runs for every vertex of every layer, and the two
+  // helpers it made on each call were about a million short-lived functions while the body loaded
+  const S = chain.segs;
   let k = 0;
   while (k + 1 < S.length && t >= S[k + 1].t0) k++;
-  const v = at(k);
-  const zone = k => Math.min(BODY_STACK_RULE.regionBlendMm, S[k - 1].l / 2, S[k].l / 2);
-  if (k > 0) { const j = S[k].t0, z = zone(k); if (t < j + z) { const a = at(k - 1); return a + (v - a) * (t - (j - z)) / (2 * z); } }
-  if (k + 1 < S.length) { const j = S[k + 1].t0, z = zone(k + 1); if (t > j - z) { const b = at(k + 1); return v + (b - v) * (t - (j - z)) / (2 * z); } }
+  const v = table[S[k].region];
+  if (k > 0) { const j = S[k].t0, z = Math.min(BODY_STACK_RULE.regionBlendMm, S[k - 1].l / 2, S[k].l / 2); if (t < j + z) { const a = table[S[k - 1].region]; return a + (v - a) * (t - (j - z)) / (2 * z); } }
+  if (k + 1 < S.length) { const j = S[k + 1].t0, z = Math.min(BODY_STACK_RULE.regionBlendMm, S[k].l / 2, S[k + 1].l / 2); if (t > j - z) { const b = table[S[k + 1].region]; return v + (b - v) * (t - (j - z)) / (2 * z); } }
   return v;
 }
 /** The gap at an arclength (BODY_STACK_RULE.gapMm by region, see stackChainValue), with the dip at each joint inside
