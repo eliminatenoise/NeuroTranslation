@@ -1,0 +1,651 @@
+{
+  "cases": [
+    {
+      "id": "gala-008",
+      "title": "Soft toy",
+      "source": "Galafinger Labs",
+      "source_url": "https://huggingface.co/datasets/galafinger/galafinger-manipulation-sample/tree/b959ebe40c8521b56eec678f367a7e5219165013",
+      "file": "gala-008.mp4",
+      "bytes": 27371,
+      "sha256": "73fd8ea62e29ec7417410db595ed7d671e6aae4c443cd396a604a697dbfa4128",
+      "original_sha256": "3ee0308927b9ff47af87d2295de6752f1a62a63332871a5ef1b2c70167c59b21",
+      "start_source_frame": 60,
+      "native_frames": 120,
+      "span_s": 4.0,
+      "unit": "N",
+      "signal": "mean of five local normal fingertip forces",
+      "observations": [
+        {
+          "at_s": 0.3,
+          "side": "left",
+          "now": 0.1,
+          "later": 0.04,
+          "estimates": {
+            "rgb": 0.04324,
+            "touch": 0.11378,
+            "movement": 0.01074,
+            "paired": 0.08661,
+            "fused": 0.06922
+          },
+          "hold": 0.1
+        },
+        {
+          "at_s": 0.3,
+          "side": "right",
+          "now": 0.36,
+          "later": 0.36,
+          "estimates": {
+            "rgb": 0.38323,
+            "touch": 0.26069,
+            "movement": 0.71115,
+            "paired": 0.34323,
+            "fused": 0.33456
+          },
+          "hold": 0.36
+        },
+        {
+          "at_s": 0.8,
+          "side": "left",
+          "now": 0.37,
+          "later": 0.06,
+          "estimates": {
+            "rgb": 0.08681,
+            "touch": 0.20117,
+            "movement": 0.01399,
+            "paired": 0.19574,
+            "fused": 0.22118
+          },
+          "hold": 0.37
+        },
+        {
+          "at_s": 0.8,
+          "side": "right",
+          "now": 0.34,
+          "later": 0.41,
+          "estimates": {
+            "rgb": 0.35556,
+            "touch": 0.26671,
+            "movement": 1.51473,
+            "paired": 0.6306,
+            "fused": 0.64354
+          },
+          "hold": 0.34
+        },
+        {
+          "at_s": 1.3,
+          "side": "left",
+          "now": 0.19,
+          "later": 0.0,
+          "estimates": {
+            "rgb": 0.06713,
+            "touch": 0.22513,
+            "movement": 0.00783,
+            "paired": 0.18114,
+            "fused": 0.16643
+          },
+          "hold": 0.19
+        },
+        {
+          "at_s": 1.3,
+          "side": "right",
+          "now": 1.03,
+          "later": 3.13,
+          "estimates": {
+            "rgb": 0.47583,
+            "touch": 0.87627,
+            "movement": 1.54474,
+            "paired": 1.29828,
+            "fused": 1.28729
+          },
+          "hold": 1.03
+        },
+        {
+          "at_s": 1.8,
+          "side": "left",
+          "now": 0.02,
+          "later": 0.13,
+          "estimates": {
+            "rgb": 0.04857,
+            "touch": 0.03931,
+            "movement": 0.00314,
+            "paired": 0.01491,
+            "fused": 0.02784
+          },
+          "hold": 0.02
+        },
+        {
+          "at_s": 1.8,
+          "side": "right",
+          "now": 3.35,
+          "later": 3.51,
+          "estimates": {
+            "rgb": 0.36546,
+            "touch": 2.43783,
+            "movement": 3.51513,
+            "paired": 3.36985,
+            "fused": 3.58344
+          },
+          "hold": 3.35
+        },
+        {
+          "at_s": 2.3,
+          "side": "left",
+          "now": 0.0,
+          "later": 0.17,
+          "estimates": {
+            "rgb": 0.0667,
+            "touch": 0.0004,
+            "movement": 0.00935,
+            "paired": -0.01164,
+            "fused": 0.02136
+          },
+          "hold": 0.0
+        },
+        {
+          "at_s": 2.3,
+          "side": "right",
+          "now": 0.62,
+          "later": 0.54,
+          "estimates": {
+            "rgb": 0.40801,
+            "touch": 0.10083,
+            "movement": 0.77326,
+            "paired": 0.41687,
+            "fused": 0.48403
+          },
+          "hold": 0.62
+        },
+        {
+          "at_s": 2.8,
+          "side": "left",
+          "now": 0.0,
+          "later": 0.21,
+          "estimates": {
+            "rgb": 0.06528,
+            "touch": 0.0134,
+            "movement": -0.00139,
+            "paired": -0.00349,
+            "fused": 0.02514
+          },
+          "hold": 0.0
+        },
+        {
+          "at_s": 2.8,
+          "side": "right",
+          "now": 0.55,
+          "later": 0.42,
+          "estimates": {
+            "rgb": 0.43768,
+            "touch": 0.37798,
+            "movement": 0.25467,
+            "paired": 0.43442,
+            "fused": 0.48968
+          },
+          "hold": 0.55
+        },
+        {
+          "at_s": 3.3,
+          "side": "left",
+          "now": 0.15,
+          "later": 0.64,
+          "estimates": {
+            "rgb": 0.06583,
+            "touch": 0.09907,
+            "movement": 0.01721,
+            "paired": 0.09959,
+            "fused": 0.13855
+          },
+          "hold": 0.15
+        },
+        {
+          "at_s": 3.3,
+          "side": "right",
+          "now": 0.22,
+          "later": 0.16,
+          "estimates": {
+            "rgb": 0.49869,
+            "touch": 0.20786,
+            "movement": 0.24406,
+            "paired": 0.18806,
+            "fused": 0.27461
+          },
+          "hold": 0.22
+        }
+      ],
+      "role": "test_familiar",
+      "licence": "CC BY 4.0. Short excerpt resized to 320×180 at its original 30 frames/s. Forecasts use the separate registered 10 Hz inputs."
+    },
+    {
+      "id": "gala-031",
+      "title": "Folding a shirt",
+      "source": "Galafinger Labs",
+      "source_url": "https://huggingface.co/datasets/galafinger/galafinger-manipulation-sample/tree/b959ebe40c8521b56eec678f367a7e5219165013",
+      "file": "gala-031.mp4",
+      "bytes": 70323,
+      "sha256": "4cdb23d311460bc4930436a22e7f683572115b3a4eecff0ba76089b3a6b4a1b3",
+      "original_sha256": "75ed9937c6afc73758770bfe5d93d535ddfa998622a8d444e1dd9e511385ba9c",
+      "start_source_frame": 60,
+      "native_frames": 120,
+      "span_s": 4.0,
+      "unit": "N",
+      "signal": "mean of five local normal fingertip forces",
+      "observations": [
+        {
+          "at_s": 0.3,
+          "side": "left",
+          "now": 1.31,
+          "later": 0.16,
+          "estimates": {
+            "rgb": 0.2938,
+            "touch": 1.14843,
+            "movement": 1.08078,
+            "paired": 1.29985,
+            "fused": 1.33405
+          },
+          "hold": 1.31
+        },
+        {
+          "at_s": 0.3,
+          "side": "right",
+          "now": 0.49,
+          "later": 0.21,
+          "estimates": {
+            "rgb": -0.0013,
+            "touch": 0.38274,
+            "movement": 0.21648,
+            "paired": 0.3567,
+            "fused": 0.42075
+          },
+          "hold": 0.49
+        },
+        {
+          "at_s": 0.8,
+          "side": "left",
+          "now": 0.31,
+          "later": 0.18,
+          "estimates": {
+            "rgb": 0.05645,
+            "touch": 0.24871,
+            "movement": 0.90898,
+            "paired": 0.23517,
+            "fused": 0.1189
+          },
+          "hold": 0.31
+        },
+        {
+          "at_s": 0.8,
+          "side": "right",
+          "now": 0.32,
+          "later": 0.48,
+          "estimates": {
+            "rgb": 0.59988,
+            "touch": 0.2703,
+            "movement": 0.51733,
+            "paired": 0.32842,
+            "fused": 0.27908
+          },
+          "hold": 0.32
+        },
+        {
+          "at_s": 1.3,
+          "side": "left",
+          "now": 0.03,
+          "later": 0.08,
+          "estimates": {
+            "rgb": 0.02775,
+            "touch": 0.02571,
+            "movement": -0.05957,
+            "paired": -0.02751,
+            "fused": -0.12327
+          },
+          "hold": 0.03
+        },
+        {
+          "at_s": 1.3,
+          "side": "right",
+          "now": 0.21,
+          "later": 0.15,
+          "estimates": {
+            "rgb": 0.49098,
+            "touch": 0.24808,
+            "movement": 0.5223,
+            "paired": 0.22496,
+            "fused": 0.16954
+          },
+          "hold": 0.21
+        },
+        {
+          "at_s": 1.8,
+          "side": "left",
+          "now": 0.15,
+          "later": 0.61,
+          "estimates": {
+            "rgb": 1.02854,
+            "touch": 0.18294,
+            "movement": 1.35411,
+            "paired": 0.52892,
+            "fused": 0.6672
+          },
+          "hold": 0.15
+        },
+        {
+          "at_s": 1.8,
+          "side": "right",
+          "now": 0.36,
+          "later": 0.22,
+          "estimates": {
+            "rgb": 0.4264,
+            "touch": 0.28018,
+            "movement": 0.72848,
+            "paired": 0.35591,
+            "fused": 0.48397
+          },
+          "hold": 0.36
+        },
+        {
+          "at_s": 2.3,
+          "side": "left",
+          "now": 1.7,
+          "later": 0.12,
+          "estimates": {
+            "rgb": 1.01377,
+            "touch": 1.79662,
+            "movement": 1.05442,
+            "paired": 1.81045,
+            "fused": 2.07215
+          },
+          "hold": 1.7
+        },
+        {
+          "at_s": 2.3,
+          "side": "right",
+          "now": 0.57,
+          "later": 0.35,
+          "estimates": {
+            "rgb": 0.73847,
+            "touch": 0.58351,
+            "movement": 0.73905,
+            "paired": 0.69854,
+            "fused": 1.04502
+          },
+          "hold": 0.57
+        },
+        {
+          "at_s": 2.8,
+          "side": "left",
+          "now": 0.2,
+          "later": 0.35,
+          "estimates": {
+            "rgb": 0.45467,
+            "touch": 0.31763,
+            "movement": 0.21295,
+            "paired": 0.23815,
+            "fused": 0.18933
+          },
+          "hold": 0.2
+        },
+        {
+          "at_s": 2.8,
+          "side": "right",
+          "now": 0.44,
+          "later": 0.17,
+          "estimates": {
+            "rgb": 0.35027,
+            "touch": 0.38667,
+            "movement": 0.81148,
+            "paired": 0.46414,
+            "fused": 0.50642
+          },
+          "hold": 0.44
+        },
+        {
+          "at_s": 3.3,
+          "side": "left",
+          "now": 0.31,
+          "later": 0.34,
+          "estimates": {
+            "rgb": -0.04616,
+            "touch": 0.27163,
+            "movement": 0.12,
+            "paired": 0.20115,
+            "fused": 0.26177
+          },
+          "hold": 0.31
+        },
+        {
+          "at_s": 3.3,
+          "side": "right",
+          "now": 0.19,
+          "later": 0.13,
+          "estimates": {
+            "rgb": -0.02389,
+            "touch": 0.20645,
+            "movement": 0.60451,
+            "paired": 0.2279,
+            "fused": 0.32737
+          },
+          "hold": 0.19
+        }
+      ],
+      "role": "test_task",
+      "licence": "CC BY 4.0. Short excerpt resized to 320×180 at its original 30 frames/s. Forecasts use the separate registered 10 Hz inputs."
+    },
+    {
+      "id": "og-028",
+      "title": "Tabletop task",
+      "source": "OpenGraph Labs",
+      "source_url": "https://huggingface.co/datasets/OpenGraphLabs-Research/ego-tactile-manipulation/tree/90c4e304b8e3a9578d5bb938992206358db1a660",
+      "file": "og-028.mp4",
+      "bytes": 24369,
+      "sha256": "8dc68dfab7585dd902e39514406749c3cebbfc1166be6b09f00904961bed3f6a",
+      "original_sha256": "6297bcd3dfd2d47a84d62f38f2a47fd05108e5042801374b18cb489a71938ba8",
+      "start_source_frame": 9304,
+      "native_frames": 120,
+      "span_s": 4.0,
+      "unit": "sensor counts",
+      "signal": "mean of 80 tactile cells on the named hand",
+      "observations": [
+        {
+          "at_s": 0.3,
+          "side": "left",
+          "now": 220.125,
+          "later": 277.57501,
+          "estimates": {
+            "rgb": -4.96044,
+            "touch": 219.76141,
+            "movement": 6.98991,
+            "paired": 221.12416,
+            "fused": 217.02684
+          },
+          "hold": 220.125
+        },
+        {
+          "at_s": 0.3,
+          "side": "right",
+          "now": 0.0,
+          "later": 0.0,
+          "estimates": {
+            "rgb": 94.70662,
+            "touch": 14.41075,
+            "movement": 50.75239,
+            "paired": 11.45304,
+            "fused": 15.8493
+          },
+          "hold": 0.0
+        },
+        {
+          "at_s": 0.8,
+          "side": "left",
+          "now": 284.16251,
+          "later": 175.85001,
+          "estimates": {
+            "rgb": -1.27905,
+            "touch": 269.1221,
+            "movement": 3.54096,
+            "paired": 271.26633,
+            "fused": 270.41373
+          },
+          "hold": 284.16251
+        },
+        {
+          "at_s": 0.8,
+          "side": "right",
+          "now": 0.0,
+          "later": 0.0,
+          "estimates": {
+            "rgb": 75.92867,
+            "touch": 14.41075,
+            "movement": 44.91803,
+            "paired": 9.78132,
+            "fused": 18.45547
+          },
+          "hold": 0.0
+        },
+        {
+          "at_s": 1.3,
+          "side": "left",
+          "now": 157.7,
+          "later": 161.39999,
+          "estimates": {
+            "rgb": -3.40679,
+            "touch": 169.73409,
+            "movement": 11.47648,
+            "paired": 164.6981,
+            "fused": 165.86365
+          },
+          "hold": 157.7
+        },
+        {
+          "at_s": 1.3,
+          "side": "right",
+          "now": 0.0,
+          "later": 0.0,
+          "estimates": {
+            "rgb": 95.35806,
+            "touch": 14.41075,
+            "movement": 38.35882,
+            "paired": 8.516,
+            "fused": 17.10422
+          },
+          "hold": 0.0
+        },
+        {
+          "at_s": 1.8,
+          "side": "left",
+          "now": 155.4375,
+          "later": 150.47501,
+          "estimates": {
+            "rgb": -2.47472,
+            "touch": 159.95372,
+            "movement": 8.60072,
+            "paired": 152.74301,
+            "fused": 152.00525
+          },
+          "hold": 155.4375
+        },
+        {
+          "at_s": 1.8,
+          "side": "right",
+          "now": 0.0,
+          "later": 0.0,
+          "estimates": {
+            "rgb": 136.71024,
+            "touch": 14.41075,
+            "movement": 87.09941,
+            "paired": 26.47841,
+            "fused": 23.82401
+          },
+          "hold": 0.0
+        },
+        {
+          "at_s": 2.3,
+          "side": "left",
+          "now": 148.325,
+          "later": 151.03751,
+          "estimates": {
+            "rgb": 12.37755,
+            "touch": 141.13107,
+            "movement": 14.6543,
+            "paired": 121.21321,
+            "fused": 146.84241
+          },
+          "hold": 148.325
+        },
+        {
+          "at_s": 2.3,
+          "side": "right",
+          "now": 0.0,
+          "later": 41.6125,
+          "estimates": {
+            "rgb": 164.1926,
+            "touch": 14.41075,
+            "movement": 43.16342,
+            "paired": 1.36855,
+            "fused": 23.18165
+          },
+          "hold": 0.0
+        },
+        {
+          "at_s": 2.8,
+          "side": "left",
+          "now": 155.64999,
+          "later": 149.27499,
+          "estimates": {
+            "rgb": 10.95958,
+            "touch": 162.25935,
+            "movement": 8.46174,
+            "paired": 155.87007,
+            "fused": 158.42851
+          },
+          "hold": 155.64999
+        },
+        {
+          "at_s": 2.8,
+          "side": "right",
+          "now": 42.0,
+          "later": 0.0,
+          "estimates": {
+            "rgb": 253.3568,
+            "touch": 54.33708,
+            "movement": 105.06451,
+            "paired": 58.30434,
+            "fused": 97.02113
+          },
+          "hold": 42.0
+        },
+        {
+          "at_s": 3.3,
+          "side": "left",
+          "now": 149.33749,
+          "later": 139.33749,
+          "estimates": {
+            "rgb": 14.32685,
+            "touch": 153.85204,
+            "movement": 7.34479,
+            "paired": 148.07837,
+            "fused": 145.75746
+          },
+          "hold": 149.33749
+        },
+        {
+          "at_s": 3.3,
+          "side": "right",
+          "now": 0.0,
+          "later": 0.0,
+          "estimates": {
+            "rgb": 234.60349,
+            "touch": 26.37814,
+            "movement": 66.308,
+            "paired": 19.16171,
+            "fused": 61.52349
+          },
+          "hold": 0.0
+        }
+      ],
+      "role": "test_next_day",
+      "licence": "CC BY 4.0. Short excerpt resized to 320×180 at its original 30 frames/s. Forecasts use the separate registered 10 Hz inputs."
+    }
+  ],
+  "horizon_ms": 300,
+  "selection": "Examples selected by task and recording identity before held scoring. The display uses the selected development blend. All digit forces are from the recorded participant."
+}

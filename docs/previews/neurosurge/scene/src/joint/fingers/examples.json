@@ -1,0 +1,222 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.19453843",
+  "licence": "CC BY 4.0",
+  "cases": [
+    {
+      "person": 5,
+      "start_ms": 59698,
+      "frames": 93
+    },
+    {
+      "person": 15,
+      "start_ms": 59698,
+      "frames": 93
+    },
+    {
+      "person": 17,
+      "start_ms": 59698,
+      "frames": 93
+    },
+    {
+      "person": 19,
+      "start_ms": 59698,
+      "frames": 93
+    },
+    {
+      "person": 20,
+      "start_ms": 59698,
+      "frames": 93
+    }
+  ],
+  "example_sha256": "7d6956cd8267d74465741095d1f078a1e39ef9fd1dfbdb19e0df2124a523541f",
+  "angles_reference": [
+    12.60200023651123,
+    2.994999885559082,
+    2.38700008392334,
+    21.413999557495117,
+    2.6419999599456787,
+    1.965999960899353,
+    8.508000373840332,
+    3.000999927520752,
+    1.3179999589920044,
+    15.229999542236328,
+    2.813999891281128,
+    2.5290000438690186,
+    33.10300064086914,
+    3.2720000743865967,
+    3.437000036239624
+  ],
+  "held": {
+    "carry.camera": {
+      "angle": 11.121840247580934,
+      "band": 0.2755349456354313,
+      "moving": 19.993546593949006,
+      "counts": [
+        45112,
+        44694,
+        45112,
+        23225
+      ]
+    },
+    "attention.camera": {
+      "angle": 11.172493654193447,
+      "band": 0.2531529473194441,
+      "moving": 19.274712995766937,
+      "counts": [
+        45112,
+        44694,
+        45112,
+        23225
+      ]
+    },
+    "ridge.camera": {
+      "angle": 12.693165844345865,
+      "band": 0.292556836752654,
+      "moving": 18.497425259797176,
+      "counts": [
+        45112,
+        44694,
+        45112,
+        23225
+      ]
+    },
+    "learned_motion.camera": {
+      "angle": 10.91115543910176,
+      "band": 0.2531529473194441,
+      "moving": 19.21578825306769,
+      "counts": [
+        45112,
+        44694,
+        45112,
+        23225
+      ]
+    },
+    "calibrated.camera": {
+      "angle": 10.841782884108497,
+      "band": 0.2531529473194441,
+      "moving": 18.98419343734036,
+      "counts": [
+        45112,
+        44694,
+        45112,
+        23225
+      ]
+    },
+    "carry.band": {
+      "angle": 24.333534772903512,
+      "band": 0.1894306098897521,
+      "moving": 25.920705815188303,
+      "counts": [
+        45112,
+        44694,
+        45112,
+        23225
+      ]
+    },
+    "attention.band": {
+      "angle": 22.859819180865664,
+      "band": 0.17836956446021873,
+      "moving": 23.993917753349983,
+      "counts": [
+        45112,
+        44694,
+        45112,
+        23225
+      ]
+    },
+    "ridge.band": {
+      "angle": 23.547253253741953,
+      "band": 0.1873485321019996,
+      "moving": 23.58631045655313,
+      "counts": [
+        45112,
+        44694,
+        45112,
+        23225
+      ]
+    },
+    "attention.all": {
+      "angle": 11.131347769036879,
+      "band": 0.17147729939672923,
+      "moving": 18.884072509347373,
+      "counts": [
+        45112,
+        44694,
+        45112,
+        23225
+      ]
+    }
+  },
+  "comparisons": {
+    "selected_camera_minus_carry": {
+      "difference": -0.2800573634724367,
+      "improved": 4,
+      "people": 5,
+      "resample_95": [
+        -0.42212568230265113,
+        -0.06167947994805641
+      ]
+    },
+    "online_personalization_minus_fixed_dynamics": {
+      "difference": -0.06937255499326227,
+      "improved": 4,
+      "people": 5,
+      "resample_95": [
+        -0.10813220863618227,
+        -0.026068336114859748
+      ]
+    },
+    "band_to_fingers_attention_minus_training_angle": {
+      "difference": -1.4737155920378426,
+      "improved": 4,
+      "people": 5,
+      "resample_95": [
+        -4.203298552082133,
+        2.946352388975916
+      ]
+    },
+    "camera_to_band_attention_minus_training_band": {
+      "difference": -0.022381998315987195,
+      "improved": 5,
+      "people": 5,
+      "resample_95": [
+        -0.041544184255829744,
+        -0.004860294938235471
+      ]
+    },
+    "simultaneous_minus_delayed_band_to_angle": {
+      "difference": -1.501101632391172,
+      "improved": 5,
+      "people": 5,
+      "resample_95": [
+        -2.4098872542490475,
+        -0.5708586689982695
+      ]
+    },
+    "ordered_minus_rotated_band_to_angle": {
+      "difference": -0.6665912686787088,
+      "improved": 3,
+      "people": 5,
+      "resample_95": [
+        -2.081895272236477,
+        1.1304641591830673
+      ]
+    },
+    "native_updated_minus_output_only_camera": {
+      "difference": 0.0,
+      "improved": 0,
+      "people": 5,
+      "resample_95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "tested_persons": [
+    5,
+    15,
+    17,
+    19,
+    20
+  ]
+}

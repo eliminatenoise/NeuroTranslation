@@ -117,9 +117,7 @@
 }
 .ns-tip[data-colored="true"][data-kind="area"] .ns-tip-move.ns-tip-now .ns-tip-key { border-color: var(--ns-tip-color); background: color-mix(in oklab, var(--ns-tip-color) 30%, #10161d); }
 
-/* ==== 19 November 2026 (EASE): visual chunking. "Things should be chunked together and those chunks should be spaced
-   away from each other." One rule for every overlay: a chunk is a few things that belong together, close to each other
-   (--ns-in), in one frame, on one alignment; between chunks there is at least three times that room (--ns-out). */
+/* Spacing separates groups of controls. */
 :root { --ns-in: 6px; --ns-out: 28px; --ns-chunk-bg: rgba(6, 10, 15, 0.86); --ns-chunk-rim: rgba(200, 222, 240, 0.5); }
 
 /* The five-second controls card (ns-controls-card.mjs): four chunks. Left, as on a keyboard: the W A S D pyramid, the
@@ -194,11 +192,11 @@ body:has(.ns-keys.ns-ctl) .ns-shell-root .ns-shell-toast { opacity: 0; }
 .ns-tip-teach::before { content: ""; flex: none; }
 .ns-tip-hint { margin-top: 9px; }
 
-/* ==== 19 November 2026 (EASE; the owner: "reader should be on by default"). The game starts at the SHORT reading level
-   (data-ns-read="read"): the tip, the prompt, and ONE small card for the motor area looked at. R goes on to the full
-   cards ("more"), then to none ("off"), then back. The short level shows none of the standing text of the full one:
-   no limits line, no left / right words, no "Looking at" card, no long guide line, no colour key, and no card at all
-   until a motor area has been looked at. */
+/*
+
+
+
+*/
 .ns-app[data-ns-read="read"] .ns-essential,
 .ns-app[data-ns-read="read"] .ns-orient,
 .ns-app[data-ns-read="read"] .ns-region-label-hemi,
@@ -278,6 +276,10 @@ body:has(.ns-keys.ns-ctl) .ns-shell-root .ns-shell-toast { opacity: 0; }
 .ns-menu-finger { position: absolute; left: 30%; top: 46%; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.16); }
 .ns-menu-rows { display: grid; grid-template-columns: fit-content(44%) minmax(0, 1fr); gap: 5px 12px; margin: 0; font-size: 14.5px; line-height: 1.3; }
 .ns-menu-rows dt { color: #fff; font-weight: 800; }
+/* 25 November 2026 (a review of the up and down arrow keys): a key cell of arrow signs only (ns-app arrowKeysClass) draws
+   them larger; at the row's own size they were thin and small beside the letters (the plain weight: a bold slash
+   between them stood out). */
+.ns-menu-rows dt.ns-keys-arrows { font-size: 20px; font-weight: 400; line-height: 1; letter-spacing: 0.06em; }
 .ns-menu-rows dd { margin: 0; color: #dfe9f2; }
 .ns-menu-note { margin: 8px 0 0; color: #dfe9f2; font-size: 14.5px; line-height: 1.3; }
 /* Settings: the fifth frame, the same look; its three small groups side by side inside it. */
@@ -287,6 +289,14 @@ body:has(.ns-keys.ns-ctl) .ns-shell-root .ns-shell-toast { opacity: 0; }
 .ns-shell[data-mode="paused"] .ns-shell-setting:has(> select) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .ns-shell[data-mode="paused"] .ns-shell-detailrow { margin-top: var(--ns-out); }
 @media (max-width: 1100px) { .ns-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ns-menu-pic { height: 84px; } }
+/*
+
+
+*/
+@media (max-width: 760px) {
+  .ns-shell[data-mode="paused"] .ns-shell-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ns-shell[data-mode="paused"] .ns-shell-grid { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 640px) { .ns-menu, .ns-shell[data-mode="paused"] .ns-shell-settings { grid-template-columns: minmax(0, 1fr); } }
 @media (max-height: 760px) {
   .ns-shell[data-mode="paused"] .ns-shell-card { padding: 14px 24px 14px; }
@@ -339,14 +349,19 @@ body:has(.ns-keys.ns-ctl) .ns-shell-root .ns-shell-toast { opacity: 0; }
 .ns-hud .ns-panel-legend[data-ns-fit="3"] :is(.ns-legend-key, .ns-slot-regionNote) { display: none; }
 .ns-hud .ns-panel-legend[data-ns-fit="3"] { visibility: hidden; }
 
-/* 19 November 2026 (the owner: "The number overview is very confusing"): no numbered list of movements on the card;
-   the look does the movement and the card says what the area does. */
+/*
+*/
 .ns-app .ns-infopanel .ns-infopanel-moves, .ns-app .ns-infopanel .ns-infopanel-moves-heading { display: none !important; }
 
 /* Number shortcuts and limb buttons share one row. The chosen limb is the bright one. */
 .ns-limbs { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px 8px; border-radius: 12px; background: rgba(4, 7, 11, 0.82); border: 1px solid rgba(255, 255, 255, 0.16); pointer-events: none; z-index: 6; white-space: nowrap; }
 .ns-limbs-chip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 3px 9px 3px 4px; border-radius: 8px; color: #9fb0c0; font: 600 12px/1.2 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background: transparent; border: 1px solid transparent; pointer-events: auto; cursor: pointer; touch-action: manipulation; }
 .ns-limbs-chip:focus-visible { outline: 2px solid #7cc4ff; outline-offset: 2px; }
+/* 25 November 2026 (FIX76; a hunt of update 74, finding 9; ns-rows-place ROWS_OUTSIDE): in the outside view the row of
+   buttons stands beside your head and trunk; where that strip is narrower than the row, each button has two lines, as
+   in a narrow window (the rule below at 680 px). */
+.ns-limbs.ns-limbs-tight { gap: 4px; }
+.ns-limbs-tight .ns-limbs-chip { flex-direction: column; gap: 2px; padding: 3px 5px; }
 .ns-limbs-key { display: inline-block; min-width: 20px; padding: 2px 0; text-align: center; border-radius: 5px; background: #1a2430; border: 1px solid #5a6a7a; color: #dfe9f3; font: inherit; font-weight: 700; }
 .ns-limbs-chip[data-on="true"] { color: #10161d; background: #ffd66b; border-color: #fff0b8; }
 .ns-limbs-chip[data-on="true"] .ns-limbs-key { background: #10161d; border-color: #10161d; color: #ffd66b; }
@@ -400,15 +415,15 @@ body:has(.ns-keys.ns-ctl) .ns-shell-root .ns-shell-toast { opacity: 0; }
    report a paler line beside it with two small beads. */
 .ns-emap-card {
   display: none; position: absolute; right: 16px; top: 108px; width: min(300px, calc(100vw - 32px)); box-sizing: border-box;
-  padding: 12px 14px 12px; border-radius: 14px; pointer-events: none;
-  background: var(--ns-chunk-bg, rgba(6, 10, 15, 0.86)); border: 1.5px solid var(--ns-chunk-rim, rgba(200, 222, 240, 0.5)); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
-  color: #f2f7fb; font: 13.5px/1.4 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; --ns-emap-color: #7fd8ff;
+  padding: 12px 14px 12px; border-radius: 14px; pointer-events: none; z-index: 3;
+  background: rgba(26, 13, 20, 0.90); border: 1.5px solid rgba(234, 174, 190, 0.59); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+  color: #fff3f6; font: 13.5px/1.4 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; --ns-emap-color: #7fd8ff;
 }
 .ns-app[data-ns-emap="on"] .ns-emap-card { display: block; }
 .ns-app[data-ns-read="off"] .ns-emap-card, .ns-app[data-ns-phase="loading"] .ns-emap-card { display: none; }
 .ns-emap-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .ns-emap-title { font-size: 17px; font-weight: 800; color: #fff; }
-.ns-emap-key { color: #cfdbe6; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.ns-emap-key { color: #ebc7d0; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
 .ns-emap-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .ns-emap-row { display: flex; align-items: center; gap: 10px; }
 .ns-emap-mark { flex: none; width: 46px; height: 12px; border-radius: 6px; }
@@ -427,7 +442,7 @@ body:has(.ns-keys.ns-ctl) .ns-shell-root .ns-shell-toast { opacity: 0; }
 .ns-emap-scan .ns-emap-mark { /* 22 November 2026 (part 3): the live scan's colour scale (ns-emap-storm SCAN_STOPS) */
   height: 9px; border-radius: 5px; background: linear-gradient(90deg, rgb(41, 15, 107), rgb(20, 51, 217) 22%, rgb(0, 184, 230) 42%, rgb(46, 224, 92) 58%, rgb(245, 230, 46) 72%, rgb(255, 122, 20) 86%, rgb(255, 237, 209));
 }
-.ns-emap-honest { margin: 9px 0 0; padding-top: 8px; border-top: 1px solid rgba(200, 222, 240, 0.25); color: #ffe9a8; font-weight: 700; }
+.ns-emap-honest { margin: 8px 0 0; padding-top: 7px; border-top: 1px solid rgba(235, 186, 202, 0.30); color: #ffe1e9; font-weight: 600; }
 .ns-emap-more { display: none; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(200, 222, 240, 0.25); max-height: min(46vh, 430px); overflow: hidden; }
 .ns-app[data-ns-read="more"] .ns-emap-more { display: block; }
 .ns-emap-area { margin: 0 0 4px; font-weight: 800; color: #fff; }
@@ -454,6 +469,50 @@ body:has(.ns-keys.ns-ctl) .ns-shell-root .ns-shell-toast { opacity: 0; }
   .ns-emap-card { top: 64px; right: 8px; width: min(230px, calc(100vw - 16px)); padding: 9px 10px; font-size: 12px; }
   .ns-emap-title { font-size: 14px; }
   .ns-app[data-ns-read="more"] .ns-emap-more { max-height: 30vh; }
+}
+@media (max-aspect-ratio: 999/1000) {
+  .ns-app[data-ns-emap="on"] .ns-shell-toast { visibility: hidden; }
+  .ns-emap-card { top: 8px; width: min(250px, calc(100vw - 16px)); padding: 7px 9px; }
+  .ns-app:has(.ns-prompt:not([hidden])) .ns-emap-card { top: 94px; }
+  .ns-emap-head, .ns-emap-rows { gap: 4px; }
+  .ns-emap-head { margin-bottom: 4px; }
+  .ns-emap-mark { width: 34px; }
+  .ns-emap-honest { margin-top: 5px; padding-top: 4px; }
+}
+@media (max-width: 640px) and (max-aspect-ratio: 999/1000) {
+  .preview-note[class] { right: 8px; bottom: max(6px, env(safe-area-inset-bottom)); }
+  .ns-app {
+    --ns-limb-floor: 34px;
+    --ns-limb-extra: max(0px, calc(var(--ns-preview-tools-bottom, 0px) - var(--ns-limb-floor)));
+    --ns-limbs-reserve: calc(102px + var(--ns-limb-extra));
+  }
+  .ns-app:has(.ns-device-touch:not([hidden])) { --ns-limb-floor: calc(52px + env(safe-area-inset-bottom)); }
+  .ns-app .ns-limbs, .ns-app:has(.ns-device-touch:not([hidden])) .ns-limbs {
+    bottom: calc(var(--ns-limb-floor) + var(--ns-limb-extra));
+  }
+}
+@media (max-width: 360px) and (max-aspect-ratio: 999/1000) {
+  .ns-app:has(.ns-prompt:not([hidden])) .ns-emap-card { top: 114px; }
+}
+/* 25 November 2026 (FIX76; a hunt of update 74, finding 3; ns-scene-three INFO_UNDER_MAP). The information card ends
+   under the map's card: its greatest height takes the map card's measured foot (--ns-emap-foot, written on the card)
+   with 8 px between them, at every reading level; never under 96 px, the room of its title and a few lines. In a wide
+   window under 901 px both cannot be whole at the full level (800 by 600: they shared 150 by 249 px), so the map's
+   card, a legend, gives way first: it leaves its More detail out there. Upright windows keep their own layout. */
+@media (min-aspect-ratio: 1/1) {
+  .ns-app[data-ns-emap="on"] .ns-infopanel { max-height: min(calc(100% - 30px - var(--ns-gap, 12px)), var(--ns-info-col-maxvh, 66vh), max(96px, calc(100% - var(--ns-emap-foot, 0px) - 24px))) !important; }
+  .ns-app[data-ns-emap="on"]:not([data-ns-unfold="true"]):not([data-ns-read="read"]) .ns-infopanel:not(:has(.ns-infopanel-detail[open])) { max-height: min(var(--ns-info-short-maxvh, 48vh), max(96px, calc(100% - var(--ns-emap-foot, 0px) - 24px))) !important; }
+}
+@media (max-width: 900px) and (min-aspect-ratio: 1/1) {
+  .ns-app[data-ns-read="more"] .ns-emap-more { display: none; }
+}
+/*
+
+
+*/
+@media (max-aspect-ratio: 999/1000) {
+  .ns-app[data-ns-read="more"] .ns-emap-card { top: calc(var(--ns-top-panel-foot, 141px) + 8px); }
+  .ns-app[data-ns-read="more"] .ns-emap-more { display: none; }
 }
 
 /* 25 November 2026 (DESIGN-DECISIONS section 209; a hunt of update 73, findings 4 and 5): a card is not the picture.

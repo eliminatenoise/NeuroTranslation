@@ -1,0 +1,81 @@
+{
+  "name": "NeuroTranslate 0.1 compact birdsong forecast",
+  "format": 1,
+  "selected": {
+    "neural": {
+      "energy": "transfer_neural",
+      "counts_standardized": "transfer_neural"
+    },
+    "sound": {
+      "energy": "scratch_sound",
+      "counts_standardized": "mean"
+    },
+    "both": {
+      "energy": "scratch_sound",
+      "counts_standardized": "transfer_neural"
+    }
+  },
+  "models": [
+    {
+      "kind": "scratch",
+      "seed": 241,
+      "selected": 480,
+      "performed": 1120,
+      "parameters": 47565,
+      "weights": "5615e22a3ca2e94eba62b38393248456751c833db1dcbe1181ddc6517e6902ad"
+    },
+    {
+      "kind": "scratch",
+      "seed": 487,
+      "selected": 1440,
+      "performed": 2080,
+      "parameters": 47565,
+      "weights": "93401c254489750d6f94225bb53dc2b5ecf045a415a7f2e54fb9d0a5801104bf"
+    },
+    {
+      "kind": "scratch",
+      "seed": 769,
+      "selected": 320,
+      "performed": 960,
+      "parameters": 47565,
+      "weights": "28a38d60807c0a708cb29714fd585aca9d6e68b94a9926560f5324b612ff3e02"
+    },
+    {
+      "kind": "transfer",
+      "seed": 241,
+      "selected": 1600,
+      "performed": 2240,
+      "parameters": 47565,
+      "weights": "409042700a737161f76f9ace9543109dfa97deb491c0ba7275d0d7c37df5ec03"
+    },
+    {
+      "kind": "transfer",
+      "seed": 487,
+      "selected": 320,
+      "performed": 960,
+      "parameters": 47565,
+      "weights": "a3994729e11a4665d6f042c4bc333a197cbfc03622964f91f232a8332be3a0a0"
+    },
+    {
+      "kind": "transfer",
+      "seed": 769,
+      "selected": 1120,
+      "performed": 1280,
+      "parameters": 47565,
+      "weights": "b036792f18686f5d447526a9797d8a5adcd0d8bb3a0f2c26b5a534fcd9ffdd86"
+    }
+  ],
+  "runtime": {
+    "bird_model.py": "9e81fa80812550cf4f6d4891d156a0dd7204dc462403f190c06da2b4fa922c4d",
+    "temporal_block.py": "bc2150f48542ebe0d0f237e171096c11375d18f4d5921d879c7ee9deb0e772c3",
+    "linear.npz": "0585ccf19667a6bfaf37af63242d4f33f8dc5d1ac08c7c684f9aa56fbbbe009b",
+    "clock.npz": "cd52b3d7565976b463ee2816056fa2ba31b5e296d5b4c290a0dae54e3a69ae6f",
+    "weights/scratch-241.safetensors": "5615e22a3ca2e94eba62b38393248456751c833db1dcbe1181ddc6517e6902ad",
+    "weights/scratch-487.safetensors": "93401c254489750d6f94225bb53dc2b5ecf045a415a7f2e54fb9d0a5801104bf",
+    "weights/scratch-769.safetensors": "28a38d60807c0a708cb29714fd585aca9d6e68b94a9926560f5324b612ff3e02",
+    "weights/transfer-241.safetensors": "409042700a737161f76f9ace9543109dfa97deb491c0ba7275d0d7c37df5ec03",
+    "weights/transfer-487.safetensors": "a3994729e11a4665d6f042c4bc333a197cbfc03622964f91f232a8332be3a0a0",
+    "weights/transfer-769.safetensors": "b036792f18686f5d447526a9797d8a5adcd0d8bb3a0f2c26b5a534fcd9ffdd86"
+  },
+  "measured": "85 premotor event channels and a 25 kHz microphone from a single zebra finch. Eight 40 ms past bins, future acoustic window +20 to +40 ms; future event counts over +0 to +40 ms."
+}

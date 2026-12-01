@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "product": "Wrist torque forecasts",
+  "model_family": "NeuroTranslate 0.1",
+  "preview": "measured forecast comparison",
+  "datasets": {
+    "bham": {
+      "dataset": "https://doi.org/10.34740/kaggle/ds/7895310",
+      "study": "https://doi.org/10.1038/s41597-026-06939-4",
+      "version": 6,
+      "publisher_metadata": "https://www.kaggle.com/api/v1/datasets/view/maximilliantdiaz/bham-biomechanics-hand-modeling-dataset",
+      "metadata_field": "licenseName = Attribution 4.0 International (CC BY 4.0)",
+      "licence": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "borner": {
+      "dataset": "https://doi.org/10.6084/m9.figshare.21750335.v1",
+      "study": "https://doi.org/10.1152/jn.00420.2022",
+      "version": 1,
+      "publisher_metadata": "https://api.figshare.com/v2/articles/21750335/versions/1",
+      "metadata_field": "license.name = CC BY 4.0",
+      "licence": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "code_licence": "CC0-1.0",
+  "data_js_sha256": "5671fed9919b353adc9409a630cc6ad77a2b725bce7e83937ff388282cf8a186",
+  "method": {
+    "examples": {
+      "direction": "Sign of recorded last angle minus recorded first angle. Zero differences are excluded.",
+      "weighting": "Each included row receives equal weight within its participant or whole dyad. Each eligible group receives equal weight.",
+      "verified_by": "The group-mean calculation and explicit inverse-group-size row weights agreed for all reported measurements and forecasts.",
+      "angle": "Subtract the issue angle and divide by the maximum absolute excursion in that window.",
+      "torque": "Use registered fitting packet N·m measurements. Börner uses a causal average of five source readings.",
+      "development": "Copy original equal-group mean absolute errors grouped by registered gap and lead. Movement direction does not select development scores."
+    },
+    "forecast_case_methods": {
+      "last": "Repeat last visible torque",
+      "trend": "Last visible torque plus 0.25 times its last slope projected from that sample",
+      "local": "Original single-site weights",
+      "shared": "Original fully shared two-site weights",
+      "conditioned": "Original shared temporal attention weights with site-specific input and output mappings",
+      "mask": "Perturb every withheld torque sample for every fit row and gap. Inputs and both baselines stay bit-identical. Verify the corresponding seen-channel pattern.",
+      "gap_and_lead": "Use nominal 50, 100, 150 and 200 ms gaps and nominal +100, +300, +600 ms outcomes. Börner features use the original observation timestamps."
+    },
+    "population": "Examples average fitting windows. Development scores summarize separate groups at each site.",
+    "release_scope": "Aggregate recorded measurements and saved predictions for these two wrist acquisition settings."
+  }
+}

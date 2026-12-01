@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finger movement | NeuroTranslate 0.1</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><p>NeuroTranslate 0.1</p><h1>Finger movement</h1>
+<p>Follow one hand recording. The model sees eight earlier samples and forecasts fifteen finger bends 0.30 seconds ahead.</p><p><a href="recurrence.html">Compare five and eight passes of the full Research Edition</a></p><p><a href="partial.html">Compare forecasts with part of the hand out of view</a></p></header>
+<section class="controls" aria-label="Recording and forecast settings">
+<label>Recording<select id="person"></select></label><label>Model input<select id="mode"></select></label>
+<label>Forecast method<select id="method"></select></label><label>Virtual hand<select id="side"><option value="right">Right</option><option value="left">Left</option></select></label></section>
+<div class="hands"><figure><figcaption>Hand pose from the later video frame</figcaption><canvas id="actual" tabindex="0" aria-label="Rotate the hand drawn from later video angles"></canvas></figure>
+<figure><figcaption>Model forecast for the same time</figcaption><canvas id="predicted" tabindex="0" aria-label="Rotate the hand drawn from the model forecast"></canvas></figure></div>
+<div class="playback"><button id="play" type="button">Play</button><input id="time" type="range" min="0" max="19" value="0" aria-label="Forecast issue time"><output id="clock"></output></div>
+<section class="readings"><div><h2>Joint angle</h2><label>Finger joint<select id="joint"></select></label><dl id="angles"></dl></div>
+<div><h2>Forearm sensors</h2><label>Electrode position<select id="electrode"></select></label><dl id="band"></dl></div></section>
+<section class="trace"><h2>Finger bend through the recording</h2><p><span>Later video angle</span> <span>Forecast</span></p><canvas id="trace" aria-label="Selected joint angle in degrees over time. The solid line shows the later video estimate and the dashed line shows the forecast."></canvas></section>
+<section class="wrist"><h2>Wrist motion</h2><label>Sensor axis<select id="wrist-axis"></select></label><dl id="wrist"></dl><p>Each axis uses its first eight seconds as a reference. One unit is one standard deviation in that interval.</p></section>
+<p id="explanation">Each virtual hand shows fourteen joint rotations. The angle table also includes the thumb base. Drag a hand or use its arrow keys to rotate it.</p>
+<section id="game" hidden><h2>Replay in NeuroSurge</h2><button type="button" id="play-recorded">Replay recorded movement</button> <button type="button" id="play-predicted">Play forecast on the virtual hand</button></section>
+<p id="status" role="status">Opening the recordings…</p>
+<footer><a href="simple.html">Simple guide</a><a href="technical.html">Technical guide</a><a href="credits.html">Recording and anatomy credits</a><a href="https://doi.org/10.5281/zenodo.19453843">Original recordings</a></footer>
+</main><script type="module" src="app.mjs"></script></body></html>

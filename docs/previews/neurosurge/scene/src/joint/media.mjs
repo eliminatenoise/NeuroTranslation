@@ -1,4 +1,6 @@
 // One local tracker and one transferred bitmap per active source.
+import {cameraImageClock} from './live-clock.mjs';
+
 export const MAX_LOCAL_VIDEO_BYTES = 512 * 1024 * 1024;
 
 export function readKeyframes(files, times, {minimum=1} = {}) {
@@ -16,7 +18,7 @@ export function readKeyframes(files, times, {minimum=1} = {}) {
   return rows;
 }
 export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,jointPoints=!getLimb,captureWrists=false,
-  waitForFinalFrame=false,getBodyRevision,getForecastRevision,onFrame,onReset,onStatus,onError,onEnd}) {
+  waitForFinalFrame=false,getHandSearch,getFingerAngles,getSpatialPoints,getBodyRevision,getForecastRevision,onFrame,onReset,onStatus,onError,onEnd}) {
   const limbPaths = Boolean(getLimb) && !jointPoints;
   let closed=false, epoch=0, id=0, busy=false, callback, stream, objectURL, worker, timer, silence, finish;
   let endPending=false;
@@ -64,11 +66,14 @@ export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,
       try {worker.postMessage(data,transfers);} catch(error) {transfers.forEach(f=>f.close());finish(error);}
     });
   }
-  async function track(source,w,h,t,sequence) {
+  async function track(source,w,h,t,sequence,captureTime) {
     const timestamp = t * 1000;
     if (!w || !h || !Number.isFinite(timestamp) || busy || closed) return;
     const gen=epoch, grabbed=performance.now(), scale=Math.min(1,640/Math.max(w,h));
+    const liveClock = kind==='camera' ? cameraImageClock(grabbed, captureTime) : null;
     const limb = getLimb ? getLimb() : followKnees ? 'armsAndKnees' : 'bothArms';
+    const searchHands = getHandSearch?.() === true;
+    const fingerAngles = getFingerAngles?.() === true;
     const bodyRevision = getBodyRevision?.();
     const forecastRevision = getForecastRevision?.();
     busy=true;
@@ -79,7 +84,7 @@ export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,
       if(closed || gen!==epoch) {frame.close();return;}
       // Hand recovery expires on elapsed media time even when the browser skips frames.
       const result=await callWorker({type:'frame',frame,timestamp,limb,selection:gen,
-        jointPoints,limbPaths,independent:true,waitForHand:kind==='stills',...(captureWrists ? {captureWrists:true} : {})},[frame]);
+        jointPoints,limbPaths,...(searchHands ? {searchHands:true} : {}),...(fingerAngles ? {fingerAngles:true} : {}),spatialPoints:getSpatialPoints?.() === true,independent:true,waitForHand:kind==='stills',...(captureWrists ? {captureWrists:true} : {})},[frame]);
       if (closed || gen!==epoch) return;
       if (kind==='camera' && performance.now()-grabbed>350) {
         reset('Camera processing lag. Waiting for a current frame.');return;
@@ -88,8 +93,10 @@ export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,
         clearTimeout(silence);
         silence=setTimeout(()=>{if(!closed)reset('Camera frame gap. Waiting for fresh observations.');},400);
       }
-      onFrame({id:sequence,t,xy:result.xy,pose:result.result,w:buffer.width,h:buffer.height,bitmap:buffer,
+      onFrame({id:sequence,t,xy:result.xy,...(result.xyz ? {xyz:result.xyz} : {}),pose:result.result,w:buffer.width,h:buffer.height,bitmap:buffer,
+        ...(liveClock ? {liveClock} : {}),
         ...(result.handStatus ? {handStatus:result.handStatus} : {}),
+        ...(fingerAngles ? {fingerAngles:result.fingerAngles,fingerSources:result.fingerSources} : {}),
         ...(getBodyRevision ? {bodyRevision} : {}),
         ...(getForecastRevision ? {forecastRevision} : {}),
         ...(limbPaths ? {limbPaths:result.limbPaths} : {}),
@@ -109,7 +116,7 @@ export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,
       schedule();
       if (!busy && !video.seeking && !(limbPaths && video.paused) && !stream?.getVideoTracks()[0]?.muted) {
         // mediaTime is the presentation timestamp of this decoded image.
-        track(video,video.videoWidth,video.videoHeight,meta.mediaTime,meta.presentedFrames).catch(fail);
+        track(video,video.videoWidth,video.videoHeight,meta.mediaTime,meta.presentedFrames,meta.captureTime).catch(fail);
       }
     });
   }
@@ -124,6 +131,7 @@ export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,
       const tr=stream.getVideoTracks()[0];
       if(!tr || tr.readyState==='ended') throw Error('No camera video track was available.');
       tr.addEventListener('ended',()=>fail(Error('Camera disconnected.')), {once:true});
+      stream.addEventListener('inactive',()=>fail(Error('Camera off. The video stream ended.')), {once:true});
       tr.addEventListener('mute',()=>{if(!closed)reset('Camera paused. Waiting for fresh observations.');});
       video.srcObject=stream;
     }

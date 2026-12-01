@@ -1,4 +1,4 @@
-import { followHands, handSelections } from './hand-pose.mjs';
+import { addCroppedHand, followHands, handSelections } from './hand-pose.mjs';
 
 const anchors = {
   leftHand: {wrist: 15, elbow: 13, other: 16},
@@ -47,7 +47,7 @@ export function createHandRecovery(load) {
     if (disabled || !context || context.isContextLost()) disable();
   }
 
-  function recover(frame, points, armPose, selection, direct) {
+  function recover(frame, points, armPose, selection, direct, measureFingers = false) {
     if (disabled || !points || !armPose) return direct;
     const regions = [];
     for (const part of handSelections[selection]) {
@@ -68,7 +68,7 @@ export function createHandRecovery(load) {
       for (const {region, part} of regions) {
         const {left, top, size, hand, other, tolerance} = region;
         paint.drawImage(frame, left, top, size, size, 0, 0, cropPixels, cropPixels);
-        const found = followHands(detector.detect(crop), part);
+        const found = followHands(detector.detect(crop), part, measureFingers);
         if (!found.pose) continue;
         const absolute = ([x, y]) => [left + x * size, top + y * size];
         const [x, y] = absolute(found.paths[part][0][0]);
@@ -79,7 +79,7 @@ export function createHandRecovery(load) {
           const [x, y] = absolute(point);
           return [x / frame.width, y / frame.height];
         }));
-        current = {pose: {...current.pose, ...found.pose}, paths: {...current.paths, [part]: path}};
+        current = addCroppedHand(current, found, part, path, 'wristCrop');
       }
       if (!context.isContextLost()) return current;
     } catch { /* Keep the direct detections if the optional tracker fails. */ }

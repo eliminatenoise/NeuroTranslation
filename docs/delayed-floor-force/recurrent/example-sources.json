@@ -1,0 +1,89 @@
+{
+  "dataset": "A public data set of overground and treadmill walking kinematics and kinetics of healthy individuals",
+  "authors": [
+    "Claudiane A. Fukuchi",
+    "Reginaldo K. Fukuchi",
+    "Marcos Duarte"
+  ],
+  "dataset_url": "https://doi.org/10.6084/m9.figshare.5722711.v2",
+  "study_url": "https://peerj.com/articles/4640/",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "method": "T05 comfortable treadmill walking. Use the first common row for each specified condition based only on past load, participant, time and recorded plate. The eight published values average six native 300 Hz samples each, over 20 ms. The separate signed target sums the next 30 samples from the same plate and divides by 300.",
+  "rows": [
+    {
+      "id": "recent-load",
+      "label": "Recent load on plate A",
+      "source_file": "WBDS02walkT05.c3d",
+      "source_c3d_sha256": "d26fd5eee768d502fbde4f6c35602a5e43380a9e3b3ba9d685bb911a10a73403",
+      "plate": "A",
+      "plate_index": 0,
+      "start_ms": 200,
+      "issue_frame_150_hz": 30,
+      "force_N": [
+        485.2040608723958,
+        483.5764567057292,
+        472.1577962239583,
+        457.305908203125,
+        443.9290364583333,
+        433.5784912109375,
+        429.0262858072917,
+        429.6366373697917
+      ],
+      "measured_impulse_N_s": 35.792032877604164,
+      "original_checkpoint_N_s": {
+        "0": 42.28634033203125,
+        "80": 50.2082633972168
+      }
+    },
+    {
+      "id": "low-load",
+      "label": "Low recent load",
+      "source_file": "WBDS22walkT05.c3d",
+      "source_c3d_sha256": "e81fa101a07704025e4bd7db45f3c8a1c3ec5df5a169c54546714fdabf91a527",
+      "plate": "B",
+      "plate_index": 1,
+      "start_ms": 5000,
+      "issue_frame_150_hz": 750,
+      "force_N": [
+        -29.449462890625,
+        -29.169718424479168,
+        -30.059814453125,
+        -31.000773111979168,
+        -30.2886962890625,
+        -31.077067057291668,
+        -29.652913411458332,
+        -29.551188151041668
+      ],
+      "measured_impulse_N_s": -3.0232747395833335,
+      "original_checkpoint_N_s": {
+        "0": 0.0,
+        "80": 0.0
+      }
+    },
+    {
+      "id": "later-step",
+      "label": "Later step on plate B",
+      "source_file": "WBDS42walkT05.c3d",
+      "source_c3d_sha256": "5242d47301e560f3bee02751253622b67e275d4f24e38a1e379acd6e0f2ae5c9",
+      "plate": "B",
+      "plate_index": 1,
+      "start_ms": 15400,
+      "issue_frame_150_hz": 2310,
+      "force_N": [
+        543.3400472005209,
+        549.7487386067709,
+        544.1029866536459,
+        530.3446451822916,
+        512.9496256510416,
+        501.3529459635417,
+        501.5309651692708,
+        512.8987630208334
+      ],
+      "measured_impulse_N_s": 53.052775065104164,
+      "original_checkpoint_N_s": {
+        "0": 52.83524983723957,
+        "80": 54.155303955078125
+      }
+    }
+  ]
+}

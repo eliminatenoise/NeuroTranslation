@@ -1,0 +1,16 @@
+{
+  "package": "NeuroTranslate-Joint-Research",
+  "passes": 5,
+  "method": "frozen_native",
+  "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/joint-movement-2026-11-29/NeuroTranslate-Joint-Research.zip",
+  "code": {
+    "MODEL.json": "ad642fbbfe8c0b78a334f9ddc0147adecd209540bc88642b2e669a29170299bc",
+    "research.py": "9fca5312f6b926b43c52653d2c284c14f875ff83accacfd582d10aae4747fe55",
+    "native_arch.py": "684f6833957d4839951790ff317b4f1eea9aeb083521a85d58c1b03aa77da8a7",
+    "contexts.py": "6568804544b43da2aea38c6182f256fa07874412999568cb6e787598066c4897",
+    "recording.py": "51461e9c6fe865371e31b0b6364038e715e31d4e7eed898d0b46a19db499df56",
+    "population.py": "f2ff2d6f385695002fe59ade8d84d2d914b66ea7c01623d78d10d33b9c777656",
+    "scales/WAY.npz": "6088c213f1e9d6b006eb66e4f4255ef062b0c82287202ab4eb73443ca0724d6f",
+    "grasp-recurrence.safetensors": "a68b6a94bfc79785e7f3bd1267b458c60f3a47803755b57ec07cd5784c27640b"
+  }
+}

@@ -1,142 +1,41 @@
-/** NeuroSurge scene: THE ROOM (owner, 18 November 2026: "And perhaps something should be done about the endless black
- * space."; 11 November: "Everything should look clinical and surgical."; Message 24: "I liked the space black
- * background"; Message 25: "Contrast and high dynamic range are still visually key").
- *
- * The brain, your body and the mirror body used to hang in a flat black void. They now hang in a PLACE: a very large,
- * round, dark operating theatre seen out of focus. Far below there is a tiled floor with a soft pool of surgical light
- * on it; round the pool the floor falls away into the dark; very far off a faint band of light at the foot of the wall
- * gives a horizon; high overhead, a little ahead of straight up, hang the soft lights of the lamp heads (they show
- * which way is up and are in the picture only when you look up); the air round the brain and round a body seen from
- * outside is faintly lit (a soft halo), and each of the three casts a soft shadow on the floor. It is still a dark
- * picture: away from the pool, the lamps and the three things the room is the old
- * space black (ROOM.black is the old background colour), so the glows keep their contrast.
- *
- * One shader on one full-screen triangle, drawn at the far depth after the solid things (so it is shaded only where
- * nothing covers it). No texture, no shadow map, no extra pass. (There was dust, as a few hundred points: far motes
- * were too faint to see and near ones read as stars in a black sky, the very thing the room is there to end; it is
- * gone.) The room is
- * fixed in the world: it has a floor and a ceiling whichever way you look, and it shifts properly when the view
- * point moves (the view from outside).
- *
- * A PICTURE OF A PLACE and nothing more: it is not a model of a real theatre, its sizes are chosen for the eye (the
- * brain is drawn many metres across, so the room is a hall), and nothing here is measured.
- *
- * Under prefers-reduced-motion the light does not change at all (no beat, no answer to a movement).
- *
- * THE ABYSS (21 November 2026; the owner, Message 208, after Body update 63: "Background should still be more of an
- * abyss."; before it, Message 206: "let's make the background more of a black abyss, but still with a gradient",
- * Message 135: "not exactly pitch black, with the gradient changing as you go further or closer away", and Message 89:
- * "something should be done about the endless black space"). With ROOM.abyss.on (the default) there is no place any
- * more: no floor, no pool of light on it, no wall, no horizon, no lamps and no shadows. The things hang in a deep black
- * (ROOM.abyss.black), and the only light in it is the faintly lit dark round them:
- *  - a soft glow close round the brain, the mirror body and your own body seen from outside (ROOM.abyss.glow: the
- *    halo's own rule, wider and fainter, with no rim): brightest behind a thing, falling off through its outline into
- *    the black over about one of its sizes. It is measured in the thing's own size, so it grows in the picture as the
- *    thing comes nearer and shrinks as it goes away;
- *  - round the brain, the largest thing, a much wider and fainter light as well (ROOM.abyss.far): the whole side of
- *    the dark on which the brain stands is a few steps above the black, and it falls off evenly to the black itself on
- *    the side away from the brain. It is stronger the larger the brain stands in the view (nearer: more lit dark;
- *    further: less). So a look past the things, or straight up or down, is not one flat black either: it is lighter
- *    toward the brain.
- * Nothing in it has an edge, a shape or a place of its own, so nothing reads as a floor, a wall or an object. The
- * shader is shorter than the room's (no floor, wall, lamp or shadow arithmetic). abyss.on false brings the room back
- * exactly as it was.
- */
 import { RAW_LOOK } from './ns-raw-look.mjs';
 
-/** Display choices (metres in the game's world: +y up, the eye near the origin, the look starts along -z).
- *  floorY / ceilY: the floor's and the lamp plane's height; wallR: the wall's radius about the light's axis (far: its
- *    foot is a nearly straight horizon a few degrees under eye level).
- *  centre: where the light's axis stands (x, z) until the scene gives the brain's first place (setCentre); the
- *    brain's pivot starts 7.5 m ahead (ns-app), so this is also where the loading picture puts it.
- *  bodyAt: about where your own body's middle is (for its floor shadow and its halo).
- *  black: the darkest the room gets (linear light) = the old flat background 0x05070b.
- *  pool: the light on the floor: `colour` (linear light at the middle), `radiusM` (falls to 37 % there), `amb` (the
- *    share of it that reaches the whole floor).
- *  tile: square tiles `sizeM` across with grout `groutM` wide that is `dark` of the tile's light darker.
- *  wall: `colour` at the foot of the wall, fading with height (`heightM` to 37 %); a slow unevenness round the room
- *    (`lobes` broad soft patches, `uneven` of the light deep). No folds: fine upright lines fan out into rays in a
- *    wide picture that looks down.
- *  lamps: lamp heads on the ceiling plane, places relative to the centre: [x, z, radius, gain]. They hang round the
- *    point straight above the eye (the eye starts about 7.5 m behind the centre), so each is more than 60 degrees up:
- *    never in a level look, whichever way you turn. lamp: a light out of focus: a hot `core` (`coreR` radii wide), a
- *    soft `disc` round it (from `discIn` to `discOut` radii) and a wide faint `halo` (`haloR` radii); no dark middle.
- *  gloss: the floor mirrors the foot of the wall (`wall`): `f0` straight down, rising to 1 at a grazing look.
- *  aura: the lit air round a thing: [light (linear), spread (in the thing's radii), core (in radii: the light is
- *    full out to there and falls off beyond over `spread`)] for the brain, the mirror body and your own body. The
- *    brain's is a rim: full at its outline (core 1) and gone a third of its size farther out, so the room stays
- *    black beyond; a body's is a soft patch behind the figure (core 0); `colour` its tint; a thing's own radius when the scene gives none (`radii`). The
- *    halo follows the thing, and it is not drawn for a thing the view point is inside (your own body from the eyes).
- *  shade: soft shadows on the floor under the brain / the mirror body / your own body: [radius (m), depth (0..1)];
- *    the brain's is `brainK` times the brain's own widest level half-width when the scene gives that.
- *  live: the light is `beat` brighter at the top of a heartbeat (the beat is first softened over `beatS` seconds,
- *    so it swells and does not flick) and `active` brighter for a moment when a movement is switched on (it rises in
- *    `inS`, falls in `outS` seconds). Nothing of this under reduced motion.
- *  ditherLsb: +- noise in 1/255 steps so the slow ramps do not band. */
+// World units are metres. The matte work surface sits at the underside of the
+// resting posed body. Its height is read from the game's existing body bounds.
+const INSPECTION = Object.freeze({
+  centreZ: -1.38, roomHalfX: 4.8, roomHalfZ: 6.3, roomHeight: 3.35,
+  tableHeight: 0.84, halfWidth: 0.79, halfLength: 1.95, rim: 0.036, thickness: 0.066
+});
+
 export const ROOM = Object.freeze({
-  floorY: -13, ceilY: 16, wallR: 260,
+  inspection: INSPECTION,
+  floorY: -0.70, ceilY: 16, wallR: 260,
   centre: Object.freeze([0, -7.5]), bodyAt: Object.freeze([-0.04, -0.23, -0.53]),
-  // 19 November 2026 (the owner: "Let's have much darker blacks instead of ugly grays"): the darkest the room gets is
-  // now nearly black and neutral (0.0015, 0.0021, 0.0033 before: the old blue-black 0x05070b), and the lit air round
-  // the brain and the bodies is halved (0.012 and 0.02 before), so what is left of the gradient is the floor's pool.
-  // 20 November 2026 (the owner, Messages 195 / 196: the look of the reference pictures "for everything"): in the raw
-  // look (ns-raw-look RAW_LOOK.on) the darkest light is the pictures' near-black, RGB 18, 18, 22 (RAW_LOOK.room).
   black: RAW_LOOK.on ? RAW_LOOK.room : Object.freeze([0.0008, 0.0009, 0.0011]),
-  // 19 November 2026 (the owner: "Let's go back to far more black of a background, but with a little bit of a gradient.
-  // So not exactly pitch black, with the gradient changing as you go further or closer away"): the floor's pool of light
+
+
   // is the gradient (brightest under you, fading with distance) at about a third of its strength (0.020, 0.040, 0.042
   // before); no tile lines, no lamps, a wall that is nearly black.
-  // (later, the owner: "Let's have much darker blacks instead of ugly grays": about a third again, and neutral instead
+
   // of blue-grey: 0.0065, 0.0105, 0.0125 before.)
-  // (20 November 2026, Message 206: in the raw look the pool is RAW_LOOK.roomPool, the gradient left over a near-black room)
+
   pool: Object.freeze({ colour: RAW_LOOK.on && RAW_LOOK.roomPool ? RAW_LOOK.roomPool : Object.freeze([0.0028, 0.003, 0.0034]), radiusM: 19, amb: 0.05 }),
-  // 19 November 2026 (eye comfort; the owner liked a plain dark background): the tile lines are barely there (dark 0.55 before).
+  // Tiles use a low-contrast dark backdrop.
   tile: Object.freeze({ sizeM: 3, groutM: 0.07, dark: 0 }),
   wall: Object.freeze({ colour: Object.freeze([0.0006, 0.0007, 0.0008]), heightM: 30, lobes: 7, uneven: 0.16 }),
   lamps: Object.freeze([Object.freeze([0.3, 4.9, 3.8, 1]), Object.freeze([-5, 9.3, 1.7, 0.75]), Object.freeze([-6.2, 5.1, 1.2, 0.6])]),
   lamp: Object.freeze({ colour: Object.freeze([0, 0, 0]), core: 0.7, coreR: 0.5, disc: 0.3, discIn: 0.45, discOut: 1.25, halo: 0.07, haloR: 2.2 }),
   gloss: Object.freeze({ f0: 0.05, wall: 0.7 }),
   aura: Object.freeze({ colour: Object.freeze([0.72, 0.96, 1]), brain: Object.freeze([0.006, 0.4, 1]), mirror: Object.freeze([0.01, 0.9, 0]), body: Object.freeze([0.01, 0.9, 0]), radii: Object.freeze([7, 0.85, 0.85]) }),
-  shade: Object.freeze({ brain: Object.freeze([8, 0.6]), brainK: 0.75, mirror: Object.freeze([4, 0]), body: Object.freeze([4, 0]) }),
-  // 18 November 2026 (SMALL, audit S23; the owner, Note 10: "If we imagine an invisible ground, the mirror body should be
-  // touching the same ground"): seen from outside, both bodies hung high above a tiled floor that read as THEIR ground.
-  // Under each body (its place on the floor, from the halo rows the scene gives: so it follows the mirror body wherever
-  // it stands) the grout lines fade to `keep` within about `radiusM`, and the two bodies cast no floor shadow (shade
-  // depth 0; the brain keeps its own): the floor reads as a distant room, not as ground under them. radiusM is about
-  // the floor's own depth below the eyes (with 10 m the lines still showed 13 m out from the bodies in the view from E).
+  shade: Object.freeze({ brain: Object.freeze([2, 0]), brainK: 0.75, mirror: Object.freeze([0.37, 0.48]), body: Object.freeze([0.42, 0.56]) }),
   ground: Object.freeze({ radiusM: 13, keep: 0.12 }),
   // 19 November 2026 (plain look): the backdrop's light is steady (it swelled 0.3 with the beat and 0.4 with a movement).
   live: Object.freeze({ beat: 0, beatS: 0.11, active: 0, inS: 0.25, outS: 1.2 }),
   ditherLsb: 0.75,
-  // 21 November 2026 (the owner, Message 208: "Background should still be more of an abyss."): THE ABYSS (see the top
-  // of this file). on: no floor, wall, lamps or shadows are drawn; false: the room above, exactly as it was.
-  //  black: the darkest the abyss gets (linear light), RGB about 2, 2, 2 on the screen (the room's `black` above is
-  //    4, 4, 5 and stays the room's; the scene's clear colour under the backdrop is the same 2, 2, 2).
-  //  glow: the lit dark close round the three things, by the halo's own rule (rows as `aura`: [light (linear), spread
-  //    (in the thing's own size), core (in its size)], and after them, if given, [from, full]: how near the view point
-  //    may come, in the thing's size, before its glow goes (none nearer its middle than `from`, all of it from `full`
-  //    on; the halo's own 0.7 and 1.6 when not given); `colour` its tint, a cool grey): no core, so it is brightest
-  //    behind a thing's middle and falls off smoothly through its outline into the black. The bodies' are fainter than
-  //    the brain's (a body is small, and from outside the brain's glow is behind it). Your own body's starts later
-  //    (1.4, 2.1): the eye view's camera stands a little behind your eyes, 1.05 to 1.56 of your body's radius from its
-  //    middle, and the body you are in must not light the whole view; from outside (2.2 to 2.5) it is all there.
-  //  far: the wide light round the brain (thing 0): `light` (linear) x the brain's size in the view (its radius over
-  //    its distance from the view point, at most `cap`) x (1 + cos a) / 2, a = the angle between the line of sight and
-  //    the line to the brain's middle: the smoothest falloff there is, with no edge anywhere; full toward the brain,
-  //    half at right angles to it, nothing straight away from it.
-  // What the screen shows at 1600 by 900 (section 190 has the table): the start view 5 to 7 at the picture's corners
-  // and 14 by the brain's outline (the room: 12 to 18 and 29); a look straight up 4 to 5 at the lower edge and 2 to 3
-  // at the upper; straight down 7 to 9 at the upper edge and 4 at the lower; from outside 5 at the edges.
-  // Tried in the game and dropped: a1 (the glow alone, brain [0.0045, 1.35, 0]: a broad grey lift, the start view's
-  // edges 6 to 8); a2 (the glow alone, brain [0.005, 1.1, 0], your own body's with the halo's 0.7 .. 1.6: one flat 2
-  // looking up, flat 2 to 3 over most of every look past the things, and in the eye view half the corners' light was
-  // your own body's). Worked out with roomLight and dropped: far.light 0.005 (a look straight up 3 to 6, which shows
-  // more, but the start view's corners 8 to 9) and 0.007 (the corners 10 to 12: grey again); a brain glow of spread 0.9
-  // (too tight: 10 a little off the outline where 1.1 gives 13). Not built: a light fixed to the screen (a vignette
-  // would not change as things come nearer or go away).
-  // Display choices: a picture of a dark depth, not a model of anything.
+
+  // An explicit abyss configuration remains available to the fixed-view renderer.
   abyss: Object.freeze({
-    on: true,
+    on: false,
     black: Object.freeze([0.0005, 0.0005, 0.0006]),
     glow: Object.freeze({ colour: Object.freeze([0.86, 0.93, 1]), brain: Object.freeze([0.008, 1.1, 0]), mirror: Object.freeze([0.0025, 1.0, 0]), body: Object.freeze([0.0025, 1.0, 0, 1.4, 2.1]) }),
     far: Object.freeze({ light: 0.003, cap: 1 })
@@ -146,6 +45,109 @@ export const ROOM = Object.freeze({
 const f = x => (Number.isInteger(x) ? x.toFixed(1) : String(x));
 const v3 = a => `vec3( ${f(a[0])}, ${f(a[1])}, ${f(a[2])} )`;
 const AURA_KEYS = Object.freeze(['brain', 'mirror', 'body']);
+
+const ROOM_EXPOSURE = 0.55;
+const ROOM_COLOUR = Object.freeze({
+  drape: [0.022, 0.041, 0.039], steel: [0.112, 0.124, 0.125],
+  base: [0.045, 0.051, 0.052], floor: [0.051, 0.052, 0.050],
+  wall: [0.071, 0.077, 0.075], ceiling: [0.073, 0.078, 0.077],
+  panel: [0.215, 0.198, 0.162],
+  window: [0.080, 0.132, 0.170], stone: [0.047, 0.052, 0.056]
+});
+
+const clamp01 = x => Math.min(1, Math.max(0, x));
+const smooth01 = (a, b, x) => { const t = clamp01((x-a)/(b-a)); return t*t*(3-2*t); };
+
+// Three pointed lights sit within each recessed bay. The two sides of a
+// lancet follow intersecting circles whose centres lie at its spring line.
+function lancetEdge(offset, height, halfWidth, spring) {
+  const x = Math.abs(offset) + halfWidth;
+  const y = Math.max(0, height - spring);
+  return Math.max(0.66 - height, Math.sqrt(x*x + y*y) - 2*halfWidth);
+}
+
+function windowLight(offset, height, softness = 0.014) {
+  const bay = offset - 3.0 * Math.floor(offset / 3.0 + 0.5);
+  const flank = Math.abs(bay) - 0.61;
+  const opening = Math.min(lancetEdge(bay, height, 0.29, 2.22),
+                           lancetEdge(flank, height, 0.19, 1.96));
+  const glass = 1 - smooth01(-softness, softness, opening);
+  const bevel = 1 - smooth01(0.018, 0.095, Math.abs(opening - 0.055));
+  const lead = 0.58 + 0.42 * smooth01(0.012, 0.032, Math.abs(height - 1.35));
+  const glow = Math.exp(-2.8*Math.max(0,opening));
+  const sky = 0.31 + 0.67*smooth01(0.66,2.70,height + 0.22*bay);
+  const rebate = 1 - 0.44*(1-smooth01(0.025,0.18,Math.abs(opening)));
+  return {glass: glass * lead * sky * rebate, bevel, glow};
+}
+
+/** Rays enter the enclosing box only once when the camera is inside. A free
+ * camera can cross a wall or the slab. Use the forward exit face from inside. */
+function boxHit(eye, dir, half) {
+  let entry = -Infinity, exit = Infinity, entryFace = 0, exitFace = 0;
+  for (let i = 0; i < 3; ++i) {
+    if (Math.abs(dir[i]) < 1e-7) {
+      if (Math.abs(eye[i]) > half[i]) return null;
+      continue;
+    }
+    const t0 = (-half[i] - eye[i]) / dir[i], t1 = (half[i] - eye[i]) / dir[i];
+    if (Math.min(t0,t1) > entry) { entry = Math.min(t0,t1); entryFace = i; }
+    if (Math.max(t0,t1) < exit) { exit = Math.max(t0,t1); exitFace = i; }
+  }
+  if (exit < Math.max(0,entry)) return null;
+  return entry > 0 ? [entry, entryFace] : [exit, exitFace];
+}
+
+function inspectionLight(eye, dir, st, o) {
+  const r = o.inspection, h = Number.isFinite(st.floorY) ? st.floorY : o.floorY;
+  const origin = [eye[0], eye[1]-h, eye[2]-r.centreZ];
+  const box = (centreY, hx, hy, hz) => boxHit([origin[0],origin[1]-centreY,origin[2]],dir,[hx,hy,hz]);
+  const room = box(r.roomHeight/2-r.tableHeight, r.roomHalfX, r.roomHeight/2, r.roomHalfZ);
+  const slab = box(-r.thickness/2,r.halfWidth,r.thickness/2,r.halfLength);
+  const base = box(-r.tableHeight/2,0.34,r.tableHeight/2,0.82);
+  let hit = room, part = 'room';
+  if (base && (!hit || base[0] < hit[0])) { hit = base; part = 'base'; }
+  if (slab && (!hit || slab[0] < hit[0])) { hit = slab; part = 'slab'; }
+  if (!hit) return {colour:ROOM_COLOUR.wall.map(v=>v*0.39*ROOM_EXPOSURE),meets:'wall'};
+  const x = origin[0]+dir[0]*hit[0], y = origin[1]+dir[1]*hit[0], z = origin[2]+dir[2]*hit[0];
+  const light = 0.51+0.56*Math.exp(-((x+0.78)**2*0.16+(z+0.18)**2*0.065));
+  const lit = (mat, k, meets) => ({colour:ROOM_COLOUR[mat].map(v=>v*k*ROOM_EXPOSURE),meets});
+  if (part === 'base') return lit('base',light*(hit[1]===0?0.61:0.83),'pedestal');
+  if (part === 'slab') {
+    const top = hit[1]===1 && y > -r.thickness/2;
+    const margin = Math.min(r.halfWidth-Math.abs(x),r.halfLength-Math.abs(z));
+    if (!top || margin < r.rim) return lit('steel',light*(top?0.90:0.42+0.32*Math.exp(-(((y+0.014)/0.010)**2))),'rim');
+    let shade=1;
+    for (const sh of (st.shade||[]).slice(1)) {
+      if (!sh || !(sh[2]>0)) continue;
+      shade *= 1-sh[3]*Math.exp(-((x-sh[0])**2*1.7+(z+r.centreZ-sh[1])**2*0.62)/sh[2]**2);
+    }
+    const edge = Math.exp(-(((margin-r.rim-0.026)/0.009)**2));
+    const folds = Math.exp(-margin*5)*Math.cos(z*11+3*Math.sin(x*5));
+    const sheen = windowLight(x + 0.23*z - 0.45, 1.46-0.45*z, 0.19).glass;
+    return lit('drape',light*shade*(0.95+0.13*sheen-0.14*edge+0.047*folds),'drape');
+  }
+  if (hit[1]===1 && y<0) {
+    const lightCast = windowLight(x + 0.38*z, 1.68 - 0.40*z, 0.14).glass;
+    const shadow = 1-0.47*Math.exp(-(x*x*0.65+z*z*0.19));
+    const pool = lit('floor',light*shadow*(0.74 + 0.24*lightCast),'floor');
+    pool.colour = pool.colour.map((v,i) => v + ROOM_EXPOSURE*ROOM_COLOUR.window[i]*0.22*lightCast);
+    return pool;
+  }
+  if (hit[1]===1) {
+    const panel = Math.max(Math.abs(Math.abs(x)-1.35)-0.25, Math.abs(z)-1.22);
+    return panel < 0 ? lit('panel',0.94,'panel') : lit('ceiling',0.64+0.20*Math.exp(-Math.max(0,panel)*1.3),'ceiling');
+  }
+  const height=y+r.tableHeight;
+  const side=hit[1]===0;
+  const wash=0.64+0.30*Math.exp(-((height-1.9)**2*0.26+(side?z:x)**2*0.11));
+  const cove=0.72+0.28*smooth01(0.02,0.18,height);
+  const w = windowLight(side ? z : x, height);
+  const plinth = 0.48 + 0.52*smooth01(0.33,0.36,height);
+  const wall = lit('wall',(0.43+0.48*w.glow)*wash*cove*plinth*(side?0.82:1),'wall');
+  wall.colour = wall.colour.map((v,i) =>
+    v + ROOM_EXPOSURE * (ROOM_COLOUR.window[i]*w.glass + ROOM_COLOUR.stone[i]*w.bevel));
+  return wall;
+}
 
 /** The room's light arriving along one line of sight, in JavaScript: the same arithmetic as the shader (roomGlsl), for
  * tests and checks. eye [x, y, z] (m), dir a unit vector, st { centre: [x, z], gain, shade: [[x, z, r, depth] x 3],
@@ -157,12 +159,13 @@ const AURA_KEYS = Object.freeze(['brain', 'mirror', 'body']);
  * drawn at full sharpness here (footM = 0) unless a footprint in metres is given. */
 export function roomLight(eye, dir, st = {}, o = ROOM, footM = 0) {
   const C = st.centre || o.centre, gain = Number.isFinite(st.gain) ? st.gain : 1, shade = st.shade || [], aura = st.aura || [];
-  if (isAbyss(o)) { // 21 November 2026 (Message 208): the black and the lit dark round the things, nothing else
+  if (isAbyss(o)) {
     const K = o.abyss.black, col = [K[0], K[1], K[2]];
     auraInto(col, eye, dir, aura, o.abyss.glow, gain);
     farInto(col, eye, dir, aura[0], st.size ? st.size[0] : undefined, o.abyss, gain);
     return { colour: col, meets: 'abyss' };
   }
+  if (o.inspection) return inspectionLight(eye,dir,st,o);
   const ocx = eye[0] - C[0], ocz = eye[2] - C[1], dx = dir[0], dy = dir[1], dz = dir[2];
   const a = dx * dx + dz * dz, b = ocx * dx + ocz * dz, c = ocx * ocx + ocz * ocz - o.wallR * o.wallR;
   const tW = a > 1e-7 ? (-b + Math.sqrt(Math.max(b * b - a * c, 0))) / a : 1e7;
@@ -270,12 +273,90 @@ export function srgbOf(x) { const v = Math.min(1, Math.max(0, x)); return v <= 0
  * ROOM.abyss.glow); they add to `float au`. */
 const auraRowsGlsl = rules => AURA_KEYS.map((key, i) => `	{ vec4 A = uRoomAura[ ${i} ]; vec3 e = uRoomAuraN[ ${i} ] * ( A.xyz - eye ), d = uRoomAuraN[ ${i} ] * dir; float ed = dot( e, d ), dd = max( dot( d, d ), 1e-9 ), ee = dot( e, e ); vec3 q = e - d * max( ed / dd, 0.0 ); float over = max( length( q ) - ${f(rules[key][2])}, 0.0 );
 		au += ${f(rules[key][0])} * step( 0.5, A.w ) * smoothstep( ${f(auraNear(rules[key])[0])}, ${f(auraNear(rules[key])[1])}, sqrt( ee ) ) * smoothstep( 0.0, 0.3, ed * inversesqrt( max( ee * dd, 1e-18 ) ) ) * exp( - over * over / ${f(rules[key][1] * rules[key][1])} ); }`).join('\n');
-/** The shader text of the room: `vec3 nsRoom( vec3 eye, vec3 dir )` (dir a unit vector) returns linear light. It reads
- * uRoom (centre x, centre z, gain, 0), uRoomShade[3] (x, z, radius, depth), uRoomAura[3] (x, y, z, 1; 0: none) and
- * uRoomAuraN[3] (world -> the thing's own measure, where its outline is at 1). The numbers are ROOM's.
- * 21 November 2026 (Message 208): with ROOM.abyss.on, the abyss: the black and the lit dark round the things only. It
- * reads uRoom (z: the gain), uRoomAura[3], uRoomAuraN[3] and uRoomSize (the three things' radii, m; 0: none); the shade
- * rows and the centre are not read. */
+
+
+
+
+
+
+// One opaque background triangle draws the shell, the steel slab and its drape.
+// No extra scene lights, shadow maps, textures, geometry passes or picking surfaces.
+function inspectionGlsl(r) {
+  const c = Object.fromEntries(Object.entries(ROOM_COLOUR).map(([name,colour])=>[name,v3(colour.map(v=>v*ROOM_EXPOSURE))]));
+  return `uniform vec4 uRoom;
+uniform vec4 uRoomShade[3];
+float lancetEdge(float offset, float height, float halfWidth, float spring) {
+  vec2 arch = vec2(abs(offset) + halfWidth, max(0.0, height-spring));
+  return max(0.66-height, length(arch)-2.0*halfWidth);
+}
+vec3 windowLight(float offset, float height, float softness) {
+  float bay = offset - 3.0*floor(offset/3.0+0.5);
+  float opening = min(lancetEdge(bay,height,0.29,2.22), lancetEdge(abs(bay)-0.61,height,0.19,1.96));
+  float glass = 1.0 - smoothstep(-softness,softness,opening);
+  float bevel = 1.0 - smoothstep(0.018,0.095,abs(opening-0.055));
+  float lead = 0.58 + 0.42*smoothstep(0.012,0.032,abs(height-1.35));
+  float glow=exp(-2.8*max(0.0,opening));
+  float sky=0.31+0.67*smoothstep(0.66,2.70,height+0.22*bay);
+  float rebate=1.0-0.44*(1.0-smoothstep(0.025,0.18,abs(opening)));
+  return vec3(glass*lead*sky*rebate,bevel,glow);
+}
+vec2 inspectionBox(vec3 e, vec3 d, vec3 b) {
+  vec3 signD = vec3(d.x<0.0?-1.0:1.0,d.y<0.0?-1.0:1.0,d.z<0.0?-1.0:1.0);
+  vec3 inv = signD / max(abs(d),vec3(0.0000001));
+  vec3 t = -e*inv, width = b*abs(inv);
+  vec3 nearT = t-width, farT = t+width;
+  float enter = max(max(nearT.x,nearT.y),nearT.z);
+  float leave = min(min(farT.x,farT.y),farT.z);
+  if (leave < max(0.0,enter)) return vec2(1e8,-1.0);
+  float distanceM = enter>0.0?enter:leave;
+  vec3 axis = enter>0.0?nearT:farT;
+  return vec2(distanceM,distanceM==axis.x?0.0:(distanceM==axis.y?1.0:2.0));
+}
+vec3 nsRoom(vec3 eye, vec3 dir) {
+  vec3 e = eye-vec3(0.0,uRoom.w,${f(r.centreZ)});
+  vec2 shell = inspectionBox(e-vec3(0.0,${f(r.roomHeight/2-r.tableHeight)},0.0),dir,vec3(${f(r.roomHalfX)},${f(r.roomHeight/2)},${f(r.roomHalfZ)}));
+  vec2 slab = inspectionBox(e+vec3(0.0,${f(r.thickness/2)},0.0),dir,vec3(${f(r.halfWidth)},${f(r.thickness/2)},${f(r.halfLength)}));
+  vec2 base = inspectionBox(e+vec3(0.0,${f(r.tableHeight/2)},0.0),dir,vec3(0.34,${f(r.tableHeight/2)},0.82));
+  float dist = min(slab.x,min(base.x,shell.x));
+  if(dist>=1e8) return ${c.wall}*0.39;
+  vec3 p = e+dir*dist;
+  vec2 k = p.xz+vec2(0.78,0.18);
+  float light = 0.51+0.56*exp(-dot(k*k,vec2(0.16,0.065)));
+  if (dist==slab.x) {
+    float margin = min(${f(r.halfWidth)}-abs(p.x),${f(r.halfLength)}-abs(p.z));
+    bool top = slab.y==1.0 && p.y > ${f(-r.thickness/2)};
+    float roll = (p.y+0.014)/0.010;
+    if (!top || margin<${f(r.rim)}) return ${c.steel}*light*(top?0.90:(0.42+0.32*exp(-roll*roll)));
+    float shade=1.0;
+    for (int i=1;i<3;i++) {
+      vec4 s=uRoomShade[i];
+      vec2 q=vec2(p.x,p.z+${f(r.centreZ)})-s.xy;
+      shade*=1.0-s.w*exp(-dot(q*q,vec2(1.7,0.62))/max(0.0001,s.z*s.z));
+    }
+    float hem=(margin-${f(r.rim+0.026)})/0.009;
+    float folds=exp(-margin*5.0)*cos(p.z*11.0+3.0*sin(p.x*5.0));
+    float sheen=windowLight(p.x+0.23*p.z-0.45,1.46-0.45*p.z,0.19).x;
+    return ${c.drape}*light*shade*(0.95+0.13*sheen-0.14*exp(-hem*hem)+0.047*folds);
+  }
+  if (dist==base.x) return ${c.base}*light*(base.y==0.0?0.61:0.83);
+  if (shell.y==1.0 && p.y<0.0) {
+    float lightCast=windowLight(p.x+0.38*p.z,1.68-0.40*p.z,0.14).x;
+    float shadow=1.0-0.47*exp(-dot(p.xz*p.xz,vec2(0.65,0.19)));
+    return ${c.floor}*light*shadow*(0.74+0.24*lightCast)+${c.window}*0.22*lightCast;
+  }
+  if (shell.y==1.0) {
+    float panel=max(abs(abs(p.x)-1.35)-0.25,abs(p.z)-1.22);
+    return panel<0.0 ? ${c.panel}*0.94 : ${c.ceiling}*(0.64+0.20*exp(-max(0.0,panel)*1.3));
+  }
+  float height=p.y+${f(r.tableHeight)};
+  vec2 lamp=vec2(height-1.9,shell.y==0.0?p.z:p.x);
+  float wash=0.64+0.30*exp(-dot(lamp*lamp,vec2(0.26,0.11)));
+  float cove=0.72+0.28*smoothstep(0.02,0.18,height);
+  vec3 window=windowLight(shell.y==0.0?p.z:p.x,height,0.014);
+  float plinth=0.48+0.52*smoothstep(0.33,0.36,height);
+  return ${c.wall}*(0.43+0.48*window.z)*wash*cove*plinth*(shell.y==0.0?0.82:1.0) + ${c.window}*window.x + ${c.stone}*window.y;
+}`;
+}
 export function roomGlsl(o = ROOM) {
   if (isAbyss(o)) {
     const F = o.abyss.far, far = F && F.light > 0;
@@ -292,6 +373,7 @@ ${auraRowsGlsl(o.abyss.glow)}${far ? `
 	return ${v3(o.abyss.black)} + ${v3(o.abyss.glow.colour)} * ( uRoom.z * au );
 }`;
   }
+  if (o.inspection) return inspectionGlsl(o.inspection);
   const P = o.lamp;
   const lampRows = o.lamps.map(L => `	{ float d = length( q - vec2( ${f(L[0])}, ${f(L[1])} ) ) / ${f(L[2])}; float d2 = d * d;
 		l += ${f(L[3])} * ( ${f(P.core)} * exp( - d2 / ${f(P.coreR * P.coreR)} ) + ${f(P.disc)} * ( 1.0 - smoothstep( ${f(P.discIn)}, ${f(P.discOut)}, d ) ) + ${f(P.halo)} * exp( - d2 / ${f(P.haloR * P.haloR)} ) ); }`).join('\n');
@@ -392,7 +474,7 @@ export function roomRayMatrix(out, { fovYDeg, aspect, yawDeg = 0, pitchDeg = 0 }
  * camera: its view is set by setFixedView (the loading picture). Returns { mesh, uniforms, setFixedView, dispose }. */
 export function createRoomBackdrop({ THREE, fixed = false, o = ROOM } = {}) {
   const uniforms = {
-    uRoom: { value: new THREE.Vector4(o.centre[0], o.centre[1], 1, 0) },
+    uRoom: { value: new THREE.Vector4(o.centre[0], o.centre[1], 1, o.floorY) },
     uRoomShade: { value: [new THREE.Vector4(0, 0, 1, 0), new THREE.Vector4(0, 0, 1, 0), new THREE.Vector4(0, 0, 1, 0)] },
     uRoomAura: { value: [new THREE.Vector4(0, 0, 0, 0), new THREE.Vector4(0, 0, 0, 0), new THREE.Vector4(0, 0, 0, 0)] },
     uRoomAuraN: { value: [new THREE.Matrix3(), new THREE.Matrix3(), new THREE.Matrix3()] },
@@ -475,6 +557,7 @@ export function createRoom({ THREE, reducedMotion = false, o = ROOM } = {}) {
     const dtS = fr && fr.dtMs > 0 ? Math.min(0.25, fr.dtMs / 1000) : 0;
     level = roomActiveStep(level, Boolean(fr && fr.active > 0), dtS, reducedMotion, o);
     soft = roomBeatStep(soft, fr ? fr.beat : 0, dtS, reducedMotion, o);
+    if (Number.isFinite(fr?.floorY)) U.uRoom.value.w = fr.floorY;
     U.uRoom.value.z = roomGain(soft, level, o, reducedMotion);
     // the light's axis is where the brain FIRST stands; it stays there (a lamp does not follow what is moved under it)
     if (!centreSet && fr && ok(fr.brain)) setCentre(fr.brain[0], fr.brain[2]);
@@ -484,7 +567,7 @@ export function createRoom({ THREE, reducedMotion = false, o = ROOM } = {}) {
   const r3 = v => Math.round(v * 1000) / 1000;
   function state() {
     const r = U.uRoom.value, room = !isAbyss(o); // (the abyss draws no floor: no shadow is on anything)
-    return { centre: [r.x, r.y], centreSet, gain: r3(r.z), beat: r3(soft), active: r3(level), dust: 0,
+    return { centre: [r.x, r.y], centreSet, supportY: r3(r.w), inspection: !!o.inspection && room, gain: r3(r.z), beat: r3(soft), active: r3(level), dust: 0,
       shadows: [room && shade[0].w > 0, room && shade[1].w > 0, room && shade[2].w > 0],
       things: aura.map((a, i) => (a.w > 0 ? { at: [r3(a.x), r3(a.y), r3(a.z)], radiusM: r3(auraR[i]), shadowM: r3(shade[i].z), shape: Array.from(auraN[i].elements, r3) } : null)),
       abyss: isAbyss(o), reducedMotion };

@@ -1,19 +1,18 @@
-# Two papers, each written twice
-
+# NeuroTranslation and Brain2Body
 Choose a PDF or find a study in the table below.
 
 NeuroTranslation tests how much brain and muscle recordings add to forecasts that already use recent movement. It reports all {{ n_in_papers() }} studies in the [numbered table](../benchmarks/README.md). Chapter 7 adds walking forecasts and a separate Next Neuron Prediction test on one rat recording.
 
 **Brain2Body** proposes testing what a person retains after a machine stops guiding their hand through a tune. The paper proposes three ways to connect to a body (a pad on the brain, a strip along the spine, and a suit of fine gold electrodes that prick the skin), argues for trying them first in a small marsupial, and sets out the experiment and the results that would sink it. All three interfaces remain proposals. The paper reports no experiment on skill retention.
 
-Each paper has a Technical edition, for readers who want the method, and a Simple English edition, which explains the same things in ordinary words and takes more pages to do it. Start with a Simple English edition.
+The current papers are in [Papers & Publications](https://github.com/eliminatenoise/Papers-and-Publications). Simple explains the work step by step. Technical gives the methods and results in a more compact form. This repository keeps matching PDF and ZIP copies for older links and for checking the study results.
 
-| | Technical | Simple English |
+| | Technical | Simple |
 | --- | --- | --- |
-| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, {{ pages(0) }} pages](current/neurotranslation-technical.pdf) | [PDF, {{ pages(1) }} pages](current/neurotranslation-explained.pdf) |
-| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, {{ pages(2) }} pages](current/brain2body-article.pdf) | [PDF, {{ pages(3) }} pages](current/brain2body-simple-english.pdf) |
+| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, {{ pages(0) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.pdf) | [PDF, {{ pages(1) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.pdf) |
+| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, {{ pages(2) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.pdf) | [PDF, {{ pages(3) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.pdf) |
 
-[Read all four online](https://eliminatenoise.github.io/NeuroTranslation/papers/current/), or [download them in one ZIP](downloads/NeuroTranslation-Brain2Body-Papers.zip) and unpack the whole folder so that the links between its files work.
+[Read the papers online](https://github.com/eliminatenoise/Papers-and-Publications), or [download them in one ZIP](https://raw.githubusercontent.com/eliminatenoise/Papers-and-Publications/main/downloads/NeuroTranslation-Brain2Body-Papers.zip) and unpack the whole folder so that the links between its files work.
 
 ## Every study of the numbered table has its place in the NeuroTranslation paper
 
@@ -106,7 +105,7 @@ Most studies keep their result file in their own folder under [`benchmarks/`](..
 
 ## Source, checksums and licence
 
-- **Source.** [One ZIP](downloads/NeuroTranslation-Brain2Body-Papers-Source.zip) holds everything that builds the four PDFs: the TeX of both papers, the bibliography, the figure, the seven font files and the tools ({{ source_files() }} files in all), the build script, and the results every printed number is taken from. Its README names what it cannot include, the TeX engine and the package files the engine needs, and gives the command. Built from it with the same engine and the same 415 package files (the ZIP lists each by checksum), the four PDFs come out byte for byte the same as the ones here.
+- **Source.** [One ZIP](https://raw.githubusercontent.com/eliminatenoise/Papers-and-Publications/main/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip) holds everything that builds the four PDFs: the TeX of both papers, the bibliography, the figure, the seven font files and the tools ({{ source_files() }} files in all), the build script, and the results every printed number is taken from. Its README names what it cannot include, the TeX engine and the package files the engine needs, and gives the command. Built from it with the same engine and the same 415 package files (the ZIP lists each by checksum), the four PDFs come out byte for byte the same as the ones here.
 - **Checksums.** [`current.json`](current.json) names the edition and gives the checksum of each ZIP ([papers](downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256), [source](downloads/NeuroTranslation-Brain2Body-Papers-Source.zip.sha256)). [`current/manifest.json`](current/manifest.json) gives the checksum and page count of each PDF, and the page of each study.
 - **Licence.** The project's own text is dedicated to the public domain under CC0 1.0. The datasets, simulators and fonts the papers rely on keep their own terms, and [`current/NOTICE.md`](current/NOTICE.md) lists each with its credit. All dataset credits of the repository: [docs/RIGHTS.md](../docs/RIGHTS.md).
 

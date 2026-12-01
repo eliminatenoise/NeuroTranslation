@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scalp signals and movement cues · NeuroTranslate 0.1</title><link rel="stylesheet" href="style.css"></head><body><main>
+<header><h1>Scalp signals and movement cues</h1>
+<p>Compare what a scalp recording suggests with the instruction a volunteer saw. The two possible instructions are known for each trial.</p></header>
+<div class="controls"><label>Recording<select id="case"></select></label><label>Time after cue<select id="lead"><option value="1">1 second</option><option value="2" selected>2 seconds</option><option value="3">3 seconds</option></select></label></div>
+<p id="source"></p><div class="cols"><section><h2>Scalp activity</h2><canvas id="head" aria-label="Rotatable reference skull and 22 scalp electrode positions" tabindex="0"></canvas>
+<div class="controls"><label>Electrode<select id="site"></select></label><label>Frequency<select id="band"><option value="0">4–8 Hz</option><option value="1" selected>8–13 Hz</option><option value="2">13–20 Hz</option><option value="3">20–30 Hz</option><option value="4">30–40 Hz</option></select></label></div>
+<p id="power"></p><p>Blue marks lower power and orange marks higher power than the two seconds before the cue. Drag or use the arrow keys to rotate the skull. Electrode positions come from a reference cap.</p></section>
+<section><h2>Model reading</h2><dl><div><dt id="firstLabel">First option</dt><dd id="first">—</dd></div><div><dt id="secondLabel">Second option</dt><dd id="second">—</dd></div></dl>
+<p id="calibration"></p><button id="calculate" type="button">Recalculate from this EEG</button><label id="fileWrap" hidden>Model file <input id="weights" type="file" accept=".safetensors"></label>
+<p id="status" role="status"></p><button id="estimated" type="button" hidden>Play the model’s choice</button>
+<button id="reveal" type="button">Show recorded instruction</button><p id="answer" aria-live="polite"></p>
+<button id="rehearse" hidden type="button">Rehearse this cue in the game</button>
+<button id="practice" hidden type="button">Try this hand cue in C</button></section></div>
+<details><summary>Representation → Context → Grounding</summary><p>The model represents each reading by the strength and shared variation of scalp signals. Context identifies the two choices, whether movement or imagery was requested, and elapsed time since the cue. The task log verifies which instruction appeared. The archive leaves the physical movement unmeasured.</p></details>
+<footer><a href="simple.html">Simple</a> · <a href="technical.html">Technical</a> · <a href="credits.html">Sources</a></footer></main><script type="module" src="view.mjs"></script></body></html>

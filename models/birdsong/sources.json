@@ -1,0 +1,163 @@
+{
+  "title": "FALCON Benchmark B1: zebra finch RA Neuropixels recordings during birdsong",
+  "license": [
+    "spdx:CC-BY-4.0"
+  ],
+  "authors": [
+    {
+      "name": "Karpowicz, Brianna",
+      "roles": [
+        "dcite:ContactPerson"
+      ]
+    },
+    {
+      "name": "Tostado-Marcos, Pablo",
+      "roles": [
+        "dcite:Author"
+      ]
+    },
+    {
+      "name": "Arneodo, Ezequiel Matias",
+      "roles": [
+        "dcite:Author"
+      ]
+    },
+    {
+      "name": "Gentner, Timothy Q.",
+      "roles": [
+        "dcite:Author"
+      ]
+    },
+    {
+      "name": "Gilja, Vikash",
+      "roles": [
+        "dcite:Author"
+      ]
+    },
+    {
+      "name": "NIH",
+      "roles": [
+        "dcite:Funder"
+      ]
+    },
+    {
+      "name": "NSF ",
+      "roles": [
+        "dcite:Funder"
+      ]
+    },
+    {
+      "name": "Kavli Institute for the Brain and Mind",
+      "roles": [
+        "dcite:Funder"
+      ]
+    },
+    {
+      "name": " “La Caixa” Foundation",
+      "roles": [
+        "dcite:Funder"
+      ]
+    },
+    {
+      "name": "IIE Fulbright Fellowship",
+      "roles": [
+        "dcite:Funder"
+      ]
+    },
+    {
+      "name": "Pew Latin American Fellowship in the Biomedical Sciences",
+      "roles": [
+        "dcite:Funder"
+      ]
+    }
+  ],
+  "snapshot": "https://api.dandiarchive.org/api/dandisets/001046/versions/draft/",
+  "recordings": [
+    {
+      "date": "20210626",
+      "role": "fit",
+      "asset": "914a4d5a-a30c-4bd3-b3e0-aa51994a109a",
+      "path": "sub-Finch-z-r12r13-21-held-in-calib/sub-Finch-z-r12r13-21-held-in-calib_ses-20210626.nwb",
+      "size": 224583316,
+      "sha256": "35535c2ea2827826f561ff7cfeb38f3b216eb8e8292dd4c9d7391f068e31c7ed",
+      "metadata": "https://api.dandiarchive.org/api/dandisets/001046/versions/draft/assets/914a4d5a-a30c-4bd3-b3e0-aa51994a109a/",
+      "download": "https://api.dandiarchive.org/api/assets/914a4d5a-a30c-4bd3-b3e0-aa51994a109a/download/",
+      "digests": {
+        "dandi:dandi-etag": "eaad322a767cd54307132671f6874283-4",
+        "dandi:sha2-256": "35535c2ea2827826f561ff7cfeb38f3b216eb8e8292dd4c9d7391f068e31c7ed"
+      }
+    },
+    {
+      "date": "20210627",
+      "role": "fit",
+      "asset": "68afa39f-b577-4183-a206-dde24d718b78",
+      "path": "sub-Finch-z-r12r13-21-held-in-calib/sub-Finch-z-r12r13-21-held-in-calib_ses-20210627.nwb",
+      "size": 591750268,
+      "sha256": "7474ec1158f34fb364fa5ab03c2e863ee41b6f8fa1637551bb75241ebe2f3204",
+      "metadata": "https://api.dandiarchive.org/api/dandisets/001046/versions/draft/assets/68afa39f-b577-4183-a206-dde24d718b78/",
+      "download": "https://api.dandiarchive.org/api/assets/68afa39f-b577-4183-a206-dde24d718b78/download/",
+      "digests": {
+        "dandi:dandi-etag": "239372f17c0086dfb74ecf691a703f1c-9",
+        "dandi:sha2-256": "7474ec1158f34fb364fa5ab03c2e863ee41b6f8fa1637551bb75241ebe2f3204"
+      }
+    },
+    {
+      "date": "20210628",
+      "role": "tune",
+      "asset": "8a239242-2b86-4c15-8afd-6c737a8a3cca",
+      "path": "sub-Finch-z-r12r13-21-held-in-calib/sub-Finch-z-r12r13-21-held-in-calib_ses-20210628.nwb",
+      "size": 163388824,
+      "sha256": "2c356aa27ce8551670ffd68ff0482b6dcd61b46fad27434bb4b7224f16947124",
+      "metadata": "https://api.dandiarchive.org/api/dandisets/001046/versions/draft/assets/8a239242-2b86-4c15-8afd-6c737a8a3cca/",
+      "download": "https://api.dandiarchive.org/api/assets/8a239242-2b86-4c15-8afd-6c737a8a3cca/download/",
+      "digests": {
+        "dandi:dandi-etag": "6cfc0dbada08acc4e57cadbc26468d92-3",
+        "dandi:sha2-256": "2c356aa27ce8551670ffd68ff0482b6dcd61b46fad27434bb4b7224f16947124"
+      }
+    },
+    {
+      "date": "20210630",
+      "role": "later_day",
+      "asset": "0aed33b3-1b0f-43c1-afff-62db907ffcc8",
+      "path": "sub-Finch-z-r12r13-21-held-out-calib/sub-Finch-z-r12r13-21-held-out-calib_ses-20210630.nwb",
+      "size": 61398004,
+      "sha256": "ce05975b77ad202893582af0b1f11ab9c8a069f6d673d8e03e69f9dc6a200bcc",
+      "metadata": "https://api.dandiarchive.org/api/dandisets/001046/versions/draft/assets/0aed33b3-1b0f-43c1-afff-62db907ffcc8/",
+      "download": "https://api.dandiarchive.org/api/assets/0aed33b3-1b0f-43c1-afff-62db907ffcc8/download/",
+      "digests": {
+        "dandi:dandi-etag": "170f3d21f81d4ad2b00635c4eb9a5964-1",
+        "dandi:sha2-256": "ce05975b77ad202893582af0b1f11ab9c8a069f6d673d8e03e69f9dc6a200bcc"
+      }
+    },
+    {
+      "date": "20210701",
+      "role": "later_day",
+      "asset": "17130548-235b-4631-95b2-000af0c3eb25",
+      "path": "sub-Finch-z-r12r13-21-held-out-calib/sub-Finch-z-r12r13-21-held-out-calib_ses-20210701.nwb",
+      "size": 61398004,
+      "sha256": "7a762a8d3334822ac764a9400925c6445b36c5ddff37c080adaf0c321591aa3d",
+      "metadata": "https://api.dandiarchive.org/api/dandisets/001046/versions/draft/assets/17130548-235b-4631-95b2-000af0c3eb25/",
+      "download": "https://api.dandiarchive.org/api/assets/17130548-235b-4631-95b2-000af0c3eb25/download/",
+      "digests": {
+        "dandi:dandi-etag": "3695ba99c25205b5f1fbf5a2668bf3bd-1",
+        "dandi:sha2-256": "7a762a8d3334822ac764a9400925c6445b36c5ddff37c080adaf0c321591aa3d"
+      }
+    },
+    {
+      "date": "20210705",
+      "role": "later_day",
+      "asset": "04de4f52-21fa-4789-9e19-92a480f62518",
+      "path": "sub-Finch-z-r12r13-21-held-out-calib/sub-Finch-z-r12r13-21-held-out-calib_ses-20210705.nwb",
+      "size": 61398004,
+      "sha256": "e587fd2bb081673ea4d51899da52471855c459a5546a7d4af32aa0be933583b9",
+      "metadata": "https://api.dandiarchive.org/api/dandisets/001046/versions/draft/assets/04de4f52-21fa-4789-9e19-92a480f62518/",
+      "download": "https://api.dandiarchive.org/api/assets/04de4f52-21fa-4789-9e19-92a480f62518/download/",
+      "digests": {
+        "dandi:dandi-etag": "599ed1fe6852c67832d8ad0913a0ada8-1",
+        "dandi:sha2-256": "e587fd2bb081673ea4d51899da52471855c459a5546a7d4af32aa0be933583b9"
+      }
+    }
+  ],
+  "individual": "One zebra finch, z-r12r13-21. Archive split names do not denote separate animals.",
+  "transformations": "25 kHz microphone sampling, 500-sample Hann taper, subtract the within-window mean. Sum one-sided squared Fourier magnitudes times 2/(500*sum(taper^2)) over each band. Natural log(1+power). The released integer microphone values have no calibrated sound-pressure conversion."
+}

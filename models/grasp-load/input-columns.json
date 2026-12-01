@@ -1,0 +1,468 @@
+{
+  "indexing": "All slot numbers and source-array indices are zero-based. For MATLAB, add one to a source-array column index.",
+  "archive": "NumPy .npz, with float values[N,30] and numeric clock_ms[N]. NaN means missing. The clock marks the end of each elapsed 50 ms interval. No interpolation from future samples.",
+  "brml_geometry": "Mark a jointly zero XYZ point missing. For three consecutive markers A,B,C, use the unsigned turn between B−A and C−B. The palm centre is the mean of MDPalm, PPalm and LDPalm. The oriented normal is (PPalm−MDPalm) cross (LDPalm−MDPalm). The auxiliary angle uses the vector from palm centre to the proximal digit marker, and the distance uses the distal digit marker. Compute at native frames, then average.",
+  "aggregation": {
+    "brml": "Group matching 120 Hz motion/force frame indices into trailing six-frame intervals. Each scalar requires three finite samples.",
+    "reach": "Use the overlapping source timestamps. Within each interval average 100 Hz angles and tactile readings when at least three samples are usable. Take the square root of mean squared voltage across at least fifty native 2000 Hz EMG samples. Always mask rdd.",
+    "handdata": "Use the original glove and platform trial time vectors over their common duration. Average each gauge or load-cell channel over at least two samples per 50 ms. USB clocks start separately at zero and are not hardware synchronized."
+  },
+  "source_columns": {
+    "brml": [
+      {
+        "slot": 0,
+        "source": "thumb marker turn (TB TP TD)",
+        "unit": "degrees"
+      },
+      {
+        "slot": 1,
+        "source": "index marker turn (IP IM ID)",
+        "unit": "degrees"
+      },
+      {
+        "slot": 2,
+        "source": "middle marker turn (MP MM MD)",
+        "unit": "degrees"
+      },
+      {
+        "slot": 3,
+        "source": "ring marker turn (RP RM RD)",
+        "unit": "degrees"
+      },
+      {
+        "slot": 4,
+        "source": "little marker turn (PP PM PD)",
+        "unit": "degrees"
+      },
+      {
+        "slot": 5,
+        "source": "thumb fingertip normal force",
+        "unit": "N"
+      },
+      {
+        "slot": 6,
+        "source": "index fingertip normal force",
+        "unit": "N"
+      },
+      {
+        "slot": 7,
+        "source": "middle fingertip normal force",
+        "unit": "N"
+      },
+      {
+        "slot": 8,
+        "source": "ring fingertip normal force",
+        "unit": "N"
+      },
+      {
+        "slot": 9,
+        "source": "little fingertip normal force",
+        "unit": "N"
+      },
+      {
+        "slot": 10,
+        "source": "TB relative to oriented palm normal",
+        "unit": "degrees"
+      },
+      {
+        "slot": 11,
+        "source": "IP relative to oriented palm normal",
+        "unit": "degrees"
+      },
+      {
+        "slot": 12,
+        "source": "MP relative to oriented palm normal",
+        "unit": "degrees"
+      },
+      {
+        "slot": 13,
+        "source": "RP relative to oriented palm normal",
+        "unit": "degrees"
+      },
+      {
+        "slot": 14,
+        "source": "PP relative to oriented palm normal",
+        "unit": "degrees"
+      },
+      {
+        "slot": 15,
+        "source": "TD distance to palm centre",
+        "unit": "mm"
+      },
+      {
+        "slot": 16,
+        "source": "ID distance to palm centre",
+        "unit": "mm"
+      },
+      {
+        "slot": 17,
+        "source": "MD distance to palm centre",
+        "unit": "mm"
+      },
+      {
+        "slot": 18,
+        "source": "RD distance to palm centre",
+        "unit": "mm"
+      },
+      {
+        "slot": 19,
+        "source": "PD distance to palm centre",
+        "unit": "mm"
+      },
+      {
+        "slot": 20,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 21,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 22,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 23,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 24,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 25,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 26,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 27,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 28,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 29,
+        "source": "unavailable",
+        "unit": "NaN"
+      }
+    ],
+    "reach": [
+      {
+        "slot": 0,
+        "source": "ThumbIJ",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 1,
+        "source": "IndexPIJ",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 2,
+        "source": "MiddlePIJ",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 3,
+        "source": "RingPIJ",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 4,
+        "source": "PinkiePIJ",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 5,
+        "source": "tdd",
+        "unit": "relative touch"
+      },
+      {
+        "slot": 6,
+        "source": "idd",
+        "unit": "relative touch"
+      },
+      {
+        "slot": 7,
+        "source": "mdd",
+        "unit": "relative touch"
+      },
+      {
+        "slot": 8,
+        "source": "rdd",
+        "unit": "NaN (failed ring sensor)"
+      },
+      {
+        "slot": 9,
+        "source": "ldd",
+        "unit": "relative touch"
+      },
+      {
+        "slot": 10,
+        "source": "ThumbMPJ",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 11,
+        "source": "IndexMPJ",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 12,
+        "source": "MiddleMPJ",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 13,
+        "source": "RingMIJ",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 14,
+        "source": "PinkieMPJ",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 15,
+        "source": "ThumbRotate",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 16,
+        "source": "ThumbAb",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 17,
+        "source": "MiddleIndexAb",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 18,
+        "source": "WristPitch",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 19,
+        "source": "WristYaw",
+        "unit": "source degrees"
+      },
+      {
+        "slot": 20,
+        "source": "Lat_Tric",
+        "unit": "RMS mV"
+      },
+      {
+        "slot": 21,
+        "source": "Med_Tric",
+        "unit": "RMS mV"
+      },
+      {
+        "slot": 22,
+        "source": "Long_Bic",
+        "unit": "RMS mV"
+      },
+      {
+        "slot": 23,
+        "source": "Short_Bic",
+        "unit": "RMS mV"
+      },
+      {
+        "slot": 24,
+        "source": "Ant_Delt",
+        "unit": "RMS mV"
+      },
+      {
+        "slot": 25,
+        "source": "Midd_Delt",
+        "unit": "RMS mV"
+      },
+      {
+        "slot": 26,
+        "source": "Post_Delt",
+        "unit": "RMS mV"
+      },
+      {
+        "slot": 27,
+        "source": "Upper_Trap",
+        "unit": "RMS mV"
+      },
+      {
+        "slot": 28,
+        "source": "Brachiorad",
+        "unit": "RMS mV"
+      },
+      {
+        "slot": 29,
+        "source": "W_pronator",
+        "unit": "RMS mV"
+      }
+    ],
+    "handdata": [
+      {
+        "slot": 0,
+        "source": "glove column 2",
+        "unit": "counts"
+      },
+      {
+        "slot": 1,
+        "source": "glove column 5",
+        "unit": "counts"
+      },
+      {
+        "slot": 2,
+        "source": "glove column 7",
+        "unit": "counts"
+      },
+      {
+        "slot": 3,
+        "source": "glove column 10",
+        "unit": "counts"
+      },
+      {
+        "slot": 4,
+        "source": "glove column 13",
+        "unit": "counts"
+      },
+      {
+        "slot": 5,
+        "source": "left platform column 0",
+        "unit": "ADC counts"
+      },
+      {
+        "slot": 6,
+        "source": "right platform column 1",
+        "unit": "ADC counts"
+      },
+      {
+        "slot": 7,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 8,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 9,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 10,
+        "source": "glove column 1",
+        "unit": "counts"
+      },
+      {
+        "slot": 11,
+        "source": "glove column 4",
+        "unit": "counts"
+      },
+      {
+        "slot": 12,
+        "source": "glove column 6",
+        "unit": "counts"
+      },
+      {
+        "slot": 13,
+        "source": "glove column 9",
+        "unit": "counts"
+      },
+      {
+        "slot": 14,
+        "source": "glove column 12",
+        "unit": "counts"
+      },
+      {
+        "slot": 15,
+        "source": "glove column 0",
+        "unit": "counts"
+      },
+      {
+        "slot": 16,
+        "source": "glove column 3",
+        "unit": "counts"
+      },
+      {
+        "slot": 17,
+        "source": "glove column 8",
+        "unit": "counts"
+      },
+      {
+        "slot": 18,
+        "source": "glove column 16",
+        "unit": "counts"
+      },
+      {
+        "slot": 19,
+        "source": "glove column 17",
+        "unit": "counts"
+      },
+      {
+        "slot": 20,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 21,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 22,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 23,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 24,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 25,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 26,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 27,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 28,
+        "source": "unavailable",
+        "unit": "NaN"
+      },
+      {
+        "slot": 29,
+        "source": "unavailable",
+        "unit": "NaN"
+      }
+    ]
+  }
+}

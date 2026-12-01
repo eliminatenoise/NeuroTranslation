@@ -5,7 +5,8 @@ import {leftHandTargets, rightHandTargets} from './hand-pose.mjs';
 export const MAX_TAKE_FILE_BYTES = 2 * 1024 * 1024;
 
 const format = 'neurosurge.take';
-const version = 1;
+const legacyVersion = 1;
+const partialHandVersion = 2;
 const sources = ['camera', 'video', 'pictures'];
 const armSides = ['leftArm', 'rightArm'];
 const jointRanges = {
@@ -57,18 +58,23 @@ function direction(value, fromSide) {
   return [value[0], value[1], value[2]];
 }
 
-function readPose(value, parts, counts, fromSide) {
-  fields(value, [], ['leftArm', 'leftHand', 'joints'], 'pose');
+function readPose(value, parts, counts, fromSide, partialHands) {
+  fields(value, [], ['leftArm', 'leftHand', 'rightHand', 'joints'], 'pose');
   const pose = {};
-  if (Object.hasOwn(value, 'leftHand')) {
-    requireValue(parts.includes('leftHand'), 'left fingers selection');
-    fields(value.leftHand, Object.keys(leftHandTargets), [], 'left finger angles');
-    pose.leftHand = {};
-    for (const [joint, [min, max]] of Object.entries(leftHandTargets)) {
-      requireValue(inRange(value.leftHand[joint], min, max), 'left finger angle');
-      pose.leftHand[joint] = value.leftHand[joint];
+  for (const side of ['leftHand', 'rightHand']) {
+    if (!Object.hasOwn(value, side)) continue;
+    requireValue(parts.includes(side), 'finger selection');
+    if (side === 'rightHand' && !partialHands) requireValue(Object.hasOwn(value.joints ?? {}, 'r_index_flex'), 'right finger controls');
+    const keys = Object.keys(leftHandTargets);
+    fields(value[side], partialHands ? [] : keys, partialHands ? keys : [], 'finger angles');
+    requireValue(Object.keys(value[side]).length > 0, 'empty finger angles');
+    pose[side] = {};
+    for (const [joint, angle] of Object.entries(value[side])) {
+      const [min, max] = leftHandTargets[joint];
+      requireValue(inRange(angle, min, max), 'finger angle');
+      pose[side][joint] = angle;
     }
-    counts[parts.indexOf('leftHand')]++;
+    if (side === 'leftHand' || partialHands) counts[parts.indexOf(side)]++;
   }
   if (Object.hasOwn(value, 'leftArm')) {
     requireValue(parts.includes('leftArm'), 'left arm selection');
@@ -86,15 +92,17 @@ function readPose(value, parts, counts, fromSide) {
     for (const [index, part] of parts.entries()) {
       const ranges = Object.entries((fromSide && part === 'rightArm' ? sideArmRanges : jointRanges[part]) ?? {});
       if (!ranges.some(([key]) => Object.hasOwn(joints, key))) continue;
+      const detailedRight = partialHands && part === 'rightHand' && pose.rightHand;
       for (const [key, [min, max]] of ranges) {
+        if (detailedRight && !Object.hasOwn(joints, key)) continue;
         requireValue(Object.hasOwn(joints, key) && inRange(joints[key], min, max), 'joint angle');
         pose.joints[key] = joints[key];
       }
-      counts[index]++;
+      if (!detailedRight) counts[index]++;
     }
     requireValue(Object.keys(pose.joints).length > 0, 'pose joints');
   }
-  requireValue(pose.leftArm || pose.leftHand || pose.joints, 'empty pose');
+  requireValue(pose.leftArm || pose.leftHand || pose.rightHand || pose.joints, 'empty pose');
   return pose;
 }
 
@@ -134,7 +142,7 @@ function readGeometry(value, wrists) {
   return geometry;
 }
 
-function readTake(value) {
+function readTake(value, partialHands = false) {
   fields(value, ['limb', 'frames', 'count', 'counts', 'duration', 'name'], ['source']);
   const {limb, duration, name} = value;
   requireValue(typeof limb === 'string' && Object.hasOwn(trackingChoices, limb), 'limb selection');
@@ -161,7 +169,7 @@ function readTake(value) {
       frames.push({time, pose: null, expiry: frame.expiry});
     } else {
       requireValue(!Object.hasOwn(frame, 'expiry'), 'tracked frame expiry');
-      const copied = {time, pose: readPose(frame.pose, choice.parts, counts, fromSide)};
+      const copied = {time, pose: readPose(frame.pose, choice.parts, counts, fromSide, partialHands)};
       requireValue(!fromSide || (!Object.hasOwn(frame, 'wrists') && !Object.hasOwn(frame, 'armGeometry')), 'side-view wrist comparison data');
       if (Object.hasOwn(frame, 'wrists')) copied.wrists = readWrists(frame.wrists, copied.pose);
       if (Object.hasOwn(frame, 'armGeometry')) copied.armGeometry = readGeometry(frame.armGeometry, copied.wrists);
@@ -194,7 +202,11 @@ function checkedText(text) {
 }
 
 export function encodeNamedTake(name, take) {
-  const payload = {format, version, name: readName(name), take: readTake(take)};
+  const canonical = readTake(take, true);
+  const partial = canonical.frames.some(({pose}) => ['leftHand', 'rightHand'].some(side => pose?.[side] && (
+    Object.keys(pose[side]).length < Object.keys(leftHandTargets).length ||
+    (side === 'rightHand' && Object.keys(rightHandTargets).some(key => !Object.hasOwn(pose.joints ?? {}, key))))));
+  const payload = {format, version: partial ? partialHandVersion : legacyVersion, name: readName(name), take: canonical};
   // Preserve signed zero in arm directions. Its sign can change a half-turn
   // interpolation. The validated labels and schema cannot contain this marker.
   const signedZero = '\0';
@@ -211,6 +223,6 @@ export function decodeNamedTake(text) {
     throw new TypeError('Invalid take file JSON.');
   }
   fields(payload, ['format', 'version', 'name', 'take']);
-  requireValue(payload.format === format && payload.version === version, 'format or version');
-  return {name: readName(payload.name), take: readTake(payload.take)};
+  requireValue(payload.format === format && [legacyVersion, partialHandVersion].includes(payload.version), 'format or version');
+  return {name: readName(payload.name), take: readTake(payload.take, payload.version === partialHandVersion)};
 }

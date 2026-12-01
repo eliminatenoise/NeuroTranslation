@@ -1,0 +1,3446 @@
+{
+  "source": "FALCON B1",
+  "test_dates": [
+    "20210630",
+    "20210701",
+    "20210705"
+  ],
+  "issued": 522,
+  "scored": 396,
+  "motifs": 9,
+  "averages": {
+    "mean": {
+      "energy": 1.369174485643115,
+      "log_power": 2.456508969260154,
+      "counts_standardized": 0.8433193883686485,
+      "events": 3.5280849537534933
+    },
+    "last": {
+      "energy": 1.2596850826685155,
+      "log_power": 2.496235925108446,
+      "counts_standardized": 0.9715937713355406,
+      "events": 4.062329176164789
+    },
+    "clock": {
+      "energy": 1.296994710568294,
+      "log_power": 2.2666348149471056,
+      "counts_standardized": 0.6814263118084453,
+      "events": 2.808881427309112
+    },
+    "linear_neural": {
+      "energy": 1.3078244024011532,
+      "log_power": 2.308489474505991,
+      "counts_standardized": 0.7558237518681904,
+      "events": 3.1393060130732464
+    },
+    "linear_sound": {
+      "energy": 1.024104696531483,
+      "log_power": 1.8945188450436576,
+      "counts_standardized": 1.1344205421500897,
+      "events": 4.795289748773576
+    },
+    "linear_both": {
+      "energy": 1.2939641388566079,
+      "log_power": 2.334747308521306,
+      "counts_standardized": 0.7638416757659773,
+      "events": 3.167942680110457
+    },
+    "scratch-241_neural": {
+      "energy": 1.3381884986434376,
+      "log_power": 2.3767754585586522,
+      "counts_standardized": 0.7651114900650646,
+      "events": 3.176058218440281
+    },
+    "scratch-241_sound": {
+      "energy": 0.9483805112666434,
+      "log_power": 1.7654604339773183,
+      "counts_standardized": 1.1431959562958796,
+      "events": 4.828116470803629
+    },
+    "scratch-241_both": {
+      "energy": 1.1584618451710427,
+      "log_power": 2.058160147171755,
+      "counts_standardized": 0.7715721278797307,
+      "events": 3.199383272950069
+    },
+    "scratch-487_neural": {
+      "energy": 1.3155314294090268,
+      "log_power": 2.3463277654895887,
+      "counts_standardized": 0.7775893396917667,
+      "events": 3.227530691471126
+    },
+    "scratch-487_sound": {
+      "energy": 0.9907636834406451,
+      "log_power": 1.8490065957346686,
+      "counts_standardized": 1.0670596032336823,
+      "events": 4.495097841490664
+    },
+    "scratch-487_both": {
+      "energy": 1.2121999853752652,
+      "log_power": 2.191984218939164,
+      "counts_standardized": 0.7647171911555309,
+      "events": 3.16345701439389
+    },
+    "scratch-769_neural": {
+      "energy": 1.3225632385993638,
+      "log_power": 2.360996123184123,
+      "counts_standardized": 0.7707324467713765,
+      "events": 3.203438895342529
+    },
+    "scratch-769_sound": {
+      "energy": 0.968080986241105,
+      "log_power": 1.7816187654586224,
+      "counts_standardized": 1.1678372703581472,
+      "events": 4.940117813193537
+    },
+    "scratch-769_both": {
+      "energy": 1.2434952228184903,
+      "log_power": 2.2378424767510636,
+      "counts_standardized": 0.7683954177585326,
+      "events": 3.1863698839097983
+    },
+    "scratch_neural": {
+      "energy": 1.3087523411045117,
+      "log_power": 2.3263295460632976,
+      "counts_standardized": 0.7639044091707571,
+      "events": 3.171716730323901
+    },
+    "scratch_sound": {
+      "energy": 0.9549434582642196,
+      "log_power": 1.7690905584660055,
+      "counts_standardized": 1.1198994465639478,
+      "events": 4.727509128963117
+    },
+    "scratch_both": {
+      "energy": 1.193032156260351,
+      "log_power": 2.1381685859470942,
+      "counts_standardized": 0.7611568239573431,
+      "events": 3.152349503508574
+    },
+    "transfer-241_neural": {
+      "energy": 1.3566102058349838,
+      "log_power": 2.4099357112230275,
+      "counts_standardized": 0.7827832670185985,
+      "events": 3.2493888991034496
+    },
+    "transfer-241_sound": {
+      "energy": 0.9884238262467638,
+      "log_power": 1.844790283012767,
+      "counts_standardized": 1.1174719224583278,
+      "events": 4.732775107242681
+    },
+    "transfer-241_both": {
+      "energy": 1.2861140544981309,
+      "log_power": 2.3302386722504327,
+      "counts_standardized": 0.8082158946255515,
+      "events": 3.3669962122210486
+    },
+    "transfer-487_neural": {
+      "energy": 1.2843815999962251,
+      "log_power": 2.2734211815658267,
+      "counts_standardized": 0.7674320105851521,
+      "events": 3.190821841180332
+    },
+    "transfer-487_sound": {
+      "energy": 1.0220755463222166,
+      "log_power": 1.8937683307370055,
+      "counts_standardized": 1.1592581836068376,
+      "events": 4.90083998340802
+    },
+    "transfer-487_both": {
+      "energy": 1.2413154166725606,
+      "log_power": 2.2408465829378077,
+      "counts_standardized": 0.7616428109132957,
+      "events": 3.155847943589522
+    },
+    "transfer-769_neural": {
+      "energy": 1.3152032713693813,
+      "log_power": 2.332403659591263,
+      "counts_standardized": 0.7822594506640913,
+      "events": 3.238991288548979
+    },
+    "transfer-769_sound": {
+      "energy": 1.0100322694310917,
+      "log_power": 1.8653208687041705,
+      "counts_standardized": 1.0875190131475625,
+      "events": 4.585133701094359
+    },
+    "transfer-769_both": {
+      "energy": 1.3027961030979387,
+      "log_power": 2.3784953157988435,
+      "counts_standardized": 0.7726692028045498,
+      "events": 3.1984831439108423
+    },
+    "transfer_neural": {
+      "energy": 1.3020882658285438,
+      "log_power": 2.307678408760181,
+      "counts_standardized": 0.7644231432103945,
+      "events": 3.1698035765757204
+    },
+    "transfer_sound": {
+      "energy": 0.9856165502420288,
+      "log_power": 1.8240744388673793,
+      "counts_standardized": 1.1144617965874428,
+      "events": 4.71006262329236
+    },
+    "transfer_both": {
+      "energy": 1.2571452484727843,
+      "log_power": 2.276145601801973,
+      "counts_standardized": 0.7720319351857011,
+      "events": 3.202422739520452
+    },
+    "shifted_scratch_neural": {
+      "energy": 1.4128731919016158,
+      "log_power": 2.566040552584949,
+      "counts_standardized": 0.8973259678389276,
+      "events": 3.761023121579798
+    },
+    "shifted_scratch_both": {
+      "energy": 1.3065145663442206,
+      "log_power": 2.4003187124555265,
+      "counts_standardized": 0.8758676198550436,
+      "events": 3.661526165467029
+    },
+    "shifted_transfer_neural": {
+      "energy": 1.3859574283868399,
+      "log_power": 2.507056981932744,
+      "counts_standardized": 0.8817495084860828,
+      "events": 3.6877076295949016
+    },
+    "shifted_transfer_both": {
+      "energy": 1.3388967821681586,
+      "log_power": 2.462464575771001,
+      "counts_standardized": 0.8767991145167263,
+      "events": 3.6639874497577316
+    },
+    "default_neural": {
+      "energy": 1.3020882658285438,
+      "log_power": 2.307678408760181,
+      "counts_standardized": 0.7644231432103945,
+      "events": 3.1698035765757204
+    },
+    "default_sound": {
+      "energy": 0.9549434582642196,
+      "log_power": 1.7690905584660055,
+      "counts_standardized": 0.8433193883686485,
+      "events": 3.5280849537534933
+    },
+    "default_both": {
+      "energy": 0.9549434582642196,
+      "log_power": 1.7690905584660055,
+      "counts_standardized": 0.7644231432103945,
+      "events": 3.1698035765757204
+    }
+  },
+  "dates": [
+    {
+      "date": "20210630",
+      "issued": 174,
+      "scored": 132,
+      "motifs": 3,
+      "methods": {
+        "mean": {
+          "summary": {
+            "energy": 0.9970982849376965,
+            "log_power": 1.9449167102575302,
+            "counts_standardized": 0.8339512326826445,
+            "events": 3.4993274551024407
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.0553856771598709,
+              "log_power": 2.045973680236123,
+              "counts_standardized": 0.8020208391841709,
+              "events": 3.3817952490107897
+            },
+            "1": {
+              "energy": 0.9609050414948286,
+              "log_power": 1.8977135623043233,
+              "counts_standardized": 0.825793609906502,
+              "events": 3.477879566559817
+            },
+            "2": {
+              "energy": 0.9750041361583903,
+              "log_power": 1.8910628882321445,
+              "counts_standardized": 0.8740392489572605,
+              "events": 3.6383075497367163
+            }
+          }
+        },
+        "last": {
+          "summary": {
+            "energy": 1.0296593552370548,
+            "log_power": 2.075774568279194,
+            "counts_standardized": 0.9979790459402548,
+            "events": 4.188859183793532
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.0721535764554384,
+              "log_power": 2.126753214308114,
+              "counts_standardized": 0.9536669800746402,
+              "events": 4.014705888705921
+            },
+            "1": {
+              "energy": 1.071342023110739,
+              "log_power": 2.1431880176305813,
+              "counts_standardized": 1.0509632400755917,
+              "events": 4.415775402179784
+            },
+            "2": {
+              "energy": 0.9454824661449867,
+              "log_power": 1.957382472898886,
+              "counts_standardized": 0.9893069176705326,
+              "events": 4.136096260494891
+            }
+          }
+        },
+        "clock": {
+          "summary": {
+            "energy": 0.8833956317475772,
+            "log_power": 1.6590729214945876,
+            "counts_standardized": 0.6766283956687489,
+            "events": 2.799043683096867
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.8870101774847505,
+              "log_power": 1.6403756235948175,
+              "counts_standardized": 0.6352572835299994,
+              "events": 2.63485589020279
+            },
+            "1": {
+              "energy": 0.8289315900740971,
+              "log_power": 1.5689189443217908,
+              "counts_standardized": 0.6274594704259437,
+              "events": 2.5862942060495264
+            },
+            "2": {
+              "energy": 0.934245127683884,
+              "log_power": 1.7679241965671546,
+              "counts_standardized": 0.7671684330503034,
+              "events": 3.1759809530382848
+            }
+          }
+        },
+        "linear_neural": {
+          "summary": {
+            "energy": 0.8871068241394505,
+            "log_power": 1.689052113891984,
+            "counts_standardized": 0.7065628950460785,
+            "events": 2.944485292273883
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.9021738970686819,
+              "log_power": 1.7155797601376441,
+              "counts_standardized": 0.6698810417762754,
+              "events": 2.7976951275282986
+            },
+            "1": {
+              "energy": 0.9075082801753512,
+              "log_power": 1.7465325594290142,
+              "counts_standardized": 0.7131315812392138,
+              "events": 2.9813227372610376
+            },
+            "2": {
+              "energy": 0.8516382951743182,
+              "log_power": 1.6050440221092943,
+              "counts_standardized": 0.7366760621227462,
+              "events": 3.054438012032313
+            }
+          }
+        },
+        "linear_sound": {
+          "summary": {
+            "energy": 0.7603947823893242,
+            "log_power": 1.4479908555545837,
+            "counts_standardized": 1.080827790648553,
+            "events": 4.535539559102497
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.8457536335980778,
+              "log_power": 1.63622483116652,
+              "counts_standardized": 1.0872990826989803,
+              "events": 4.570558538972374
+            },
+            "1": {
+              "energy": 0.7239778387816682,
+              "log_power": 1.3631734479816886,
+              "counts_standardized": 1.0934554101801195,
+              "events": 4.596047061253061
+            },
+            "2": {
+              "energy": 0.7114528747882268,
+              "log_power": 1.3445742875155426,
+              "counts_standardized": 1.0617288790665598,
+              "events": 4.440013077082055
+            }
+          }
+        },
+        "linear_both": {
+          "summary": {
+            "energy": 0.9264021615813718,
+            "log_power": 1.7932275947552814,
+            "counts_standardized": 0.7019886252832953,
+            "events": 2.914316061179688
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.9588037378711575,
+              "log_power": 1.8606570472450097,
+              "counts_standardized": 0.659354588023923,
+              "events": 2.7396222379086668
+            },
+            "1": {
+              "energy": 0.9419202447275633,
+              "log_power": 1.8357118108278023,
+              "counts_standardized": 0.7013212810552225,
+              "events": 2.9195445964396085
+            },
+            "2": {
+              "energy": 0.8784825021453944,
+              "log_power": 1.6833139261930326,
+              "counts_standardized": 0.7452900067707403,
+              "events": 3.083781349190789
+            }
+          }
+        },
+        "scratch-241_neural": {
+          "summary": {
+            "energy": 0.8057146013352549,
+            "log_power": 1.513482469166701,
+            "counts_standardized": 0.6943131508135827,
+            "events": 2.881164183578603
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.8742095460454575,
+              "log_power": 1.6429783564866434,
+              "counts_standardized": 0.6603755090093003,
+              "events": 2.7438505679849414
+            },
+            "1": {
+              "energy": 0.7780336472099666,
+              "log_power": 1.4730388381893056,
+              "counts_standardized": 0.6947016767237997,
+              "events": 2.8935371102423333
+            },
+            "2": {
+              "energy": 0.7649006107503403,
+              "log_power": 1.4244302128241548,
+              "counts_standardized": 0.727862266707648,
+              "events": 3.0061048725085344
+            }
+          }
+        },
+        "scratch-241_sound": {
+          "summary": {
+            "energy": 0.7170892684185762,
+            "log_power": 1.3509773536024567,
+            "counts_standardized": 1.0736242279301738,
+            "events": 4.495419546693466
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.7858683534031062,
+              "log_power": 1.4913769886812707,
+              "counts_standardized": 1.0793613046318506,
+              "events": 4.523779471050062
+            },
+            "1": {
+              "energy": 0.6816340812272756,
+              "log_power": 1.2905705956395104,
+              "counts_standardized": 1.0781360708093535,
+              "events": 4.520597870720295
+            },
+            "2": {
+              "energy": 0.6837653706253468,
+              "log_power": 1.270984476486589,
+              "counts_standardized": 1.0633753083493167,
+              "events": 4.441881298310039
+            }
+          }
+        },
+        "scratch-241_both": {
+          "summary": {
+            "energy": 0.7148626568128723,
+            "log_power": 1.3307838201156297,
+            "counts_standardized": 0.6914074013503306,
+            "events": 2.858854932796801
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.8027229219303739,
+              "log_power": 1.5171563938675712,
+              "counts_standardized": 0.660307724404828,
+              "events": 2.7305695472211657
+            },
+            "1": {
+              "energy": 0.7023843860203343,
+              "log_power": 1.304823284273905,
+              "counts_standardized": 0.6903318649628469,
+              "events": 2.863757617809164
+            },
+            "2": {
+              "energy": 0.639480662487909,
+              "log_power": 1.170371782205413,
+              "counts_standardized": 0.7235826146833169,
+              "events": 2.9822376333600737
+            }
+          }
+        },
+        "scratch-487_neural": {
+          "summary": {
+            "energy": 0.927588060136478,
+            "log_power": 1.732295928621542,
+            "counts_standardized": 0.7107831880136889,
+            "events": 2.9463000397013417
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.9637953371891373,
+              "log_power": 1.8084686155498153,
+              "counts_standardized": 0.6793196512972758,
+              "events": 2.8228481322115333
+            },
+            "1": {
+              "energy": 0.9244402459817903,
+              "log_power": 1.7462862097595488,
+              "counts_standardized": 0.7136018038057009,
+              "events": 2.9636903447254324
+            },
+            "2": {
+              "energy": 0.8945285972385061,
+              "log_power": 1.6421329605552624,
+              "counts_standardized": 0.7394281089380899,
+              "events": 3.052361642167059
+            }
+          }
+        },
+        "scratch-487_sound": {
+          "summary": {
+            "energy": 0.7553616292454003,
+            "log_power": 1.4098610630645958,
+            "counts_standardized": 0.9500722812845076,
+            "events": 3.9610126069245233
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.8247653336711845,
+              "log_power": 1.5429304058431088,
+              "counts_standardized": 0.9522711302436763,
+              "events": 3.9739669665355515
+            },
+            "1": {
+              "energy": 0.692546529457138,
+              "log_power": 1.2679122267172935,
+              "counts_standardized": 0.9531877256501238,
+              "events": 3.9780509023858386
+            },
+            "2": {
+              "energy": 0.7487730246078784,
+              "log_power": 1.4187405566333855,
+              "counts_standardized": 0.9447579879597224,
+              "events": 3.931019951852181
+            }
+          }
+        },
+        "scratch-487_both": {
+          "summary": {
+            "energy": 0.8393989670548719,
+            "log_power": 1.5990051502965734,
+            "counts_standardized": 0.6968451001162377,
+            "events": 2.8774710029064425
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.9365164513883592,
+              "log_power": 1.7958422730900316,
+              "counts_standardized": 0.6679251345579846,
+              "events": 2.7613137678279016
+            },
+            "1": {
+              "energy": 0.7569248925937618,
+              "log_power": 1.426533782723357,
+              "counts_standardized": 0.6863334713027797,
+              "events": 2.8421571454296437
+            },
+            "2": {
+              "energy": 0.824755557182495,
+              "log_power": 1.574639395076331,
+              "counts_standardized": 0.7362766944879486,
+              "events": 3.0289420954617814
+            }
+          }
+        },
+        "scratch-769_neural": {
+          "summary": {
+            "energy": 0.922210172855789,
+            "log_power": 1.765471177720763,
+            "counts_standardized": 0.6945427259438728,
+            "events": 2.888689924597086
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.9404654076430506,
+              "log_power": 1.7955238355716203,
+              "counts_standardized": 0.6745942471271748,
+              "events": 2.813963938713655
+            },
+            "1": {
+              "energy": 0.9443913431648471,
+              "log_power": 1.8295138769055834,
+              "counts_standardized": 0.6863057511992277,
+              "events": 2.8603419624714514
+            },
+            "2": {
+              "energy": 0.8817737677594693,
+              "log_power": 1.6713758206850853,
+              "counts_standardized": 0.722728179505216,
+              "events": 2.99176387260615
+            }
+          }
+        },
+        "scratch-769_sound": {
+          "summary": {
+            "energy": 0.7231822892745545,
+            "log_power": 1.3661752455975151,
+            "counts_standardized": 1.104992420238185,
+            "events": 4.633846721417464
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.813199429106159,
+              "log_power": 1.5480720987695207,
+              "counts_standardized": 1.1108025623211222,
+              "events": 4.66579004657142
+            },
+            "1": {
+              "energy": 0.6942604136078131,
+              "log_power": 1.3138130276121136,
+              "counts_standardized": 1.1104142357947693,
+              "events": 4.663225169289233
+            },
+            "2": {
+              "energy": 0.6620870251096914,
+              "log_power": 1.2366406104109118,
+              "counts_standardized": 1.093760462598663,
+              "events": 4.572524948391736
+            }
+          }
+        },
+        "scratch-769_both": {
+          "summary": {
+            "energy": 0.8225236045691106,
+            "log_power": 1.5574392938710402,
+            "counts_standardized": 0.6813513287249083,
+            "events": 2.817417975099644
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.9251914986395904,
+              "log_power": 1.7787022212614687,
+              "counts_standardized": 0.6391840682535309,
+              "events": 2.6423659949021996
+            },
+            "1": {
+              "energy": 0.7751727453224511,
+              "log_power": 1.4569148320065821,
+              "counts_standardized": 0.6771323230611611,
+              "events": 2.807996280111914
+            },
+            "2": {
+              "energy": 0.7672065697452901,
+              "log_power": 1.43670082834507,
+              "counts_standardized": 0.7277375948600329,
+              "events": 3.0018916502848185
+            }
+          }
+        },
+        "scratch_neural": {
+          "summary": {
+            "energy": 0.8546732370145841,
+            "log_power": 1.6073724035975692,
+            "counts_standardized": 0.6910042400402671,
+            "events": 2.867875904366654
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.9068697585280632,
+              "log_power": 1.711108304789945,
+              "counts_standardized": 0.6625019950466954,
+              "events": 2.7557792139644457
+            },
+            "1": {
+              "energy": 0.8538824467354554,
+              "log_power": 1.6231054911859453,
+              "counts_standardized": 0.6895683411806127,
+              "events": 2.8689946677005813
+            },
+            "2": {
+              "energy": 0.8032675057802335,
+              "log_power": 1.4879034148168173,
+              "counts_standardized": 0.720942383893493,
+              "events": 2.9788538314349364
+            }
+          }
+        },
+        "scratch_sound": {
+          "summary": {
+            "energy": 0.7138462854558907,
+            "log_power": 1.337875428354464,
+            "counts_standardized": 1.0348969911392494,
+            "events": 4.328095550780019
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.7940245213589544,
+              "log_power": 1.4999453377680332,
+              "counts_standardized": 1.0396718434289391,
+              "events": 4.353524610072551
+            },
+            "1": {
+              "energy": 0.6701381096980167,
+              "log_power": 1.2513450273084787,
+              "counts_standardized": 1.0407275863835141,
+              "events": 4.358407917796623
+            },
+            "2": {
+              "energy": 0.677376225310701,
+              "log_power": 1.2623359199868796,
+              "counts_standardized": 1.0242915436052953,
+              "events": 4.272354124470884
+            }
+          }
+        },
+        "scratch_both": {
+          "summary": {
+            "energy": 0.7723715298128945,
+            "log_power": 1.4541074666148475,
+            "counts_standardized": 0.6830842746344828,
+            "events": 2.8221758417428364
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.8718859194095614,
+              "log_power": 1.6640292263147152,
+              "counts_standardized": 0.648280921851554,
+              "events": 2.6791417249125193
+            },
+            "1": {
+              "energy": 0.7242349475760466,
+              "log_power": 1.3570063082257195,
+              "counts_standardized": 0.6786161983738352,
+              "events": 2.812389925110699
+            },
+            "2": {
+              "energy": 0.7209937224530752,
+              "log_power": 1.3412868653041075,
+              "counts_standardized": 0.7223557036780596,
+              "events": 2.9749958752052903
+            }
+          }
+        },
+        "transfer-241_neural": {
+          "summary": {
+            "energy": 0.885171767805418,
+            "log_power": 1.6530578474356543,
+            "counts_standardized": 0.7129542532902069,
+            "events": 2.96103385507919
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.9118968000942483,
+              "log_power": 1.7192171967318226,
+              "counts_standardized": 0.6718060015860728,
+              "events": 2.7847131563386243
+            },
+            "1": {
+              "energy": 0.8983328795164515,
+              "log_power": 1.7041704536632312,
+              "counts_standardized": 0.7125335936878148,
+              "events": 2.9738223662391223
+            },
+            "2": {
+              "energy": 0.8452856238055538,
+              "log_power": 1.5357858919119087,
+              "counts_standardized": 0.7545231645967331,
+              "events": 3.124566042659824
+            }
+          }
+        },
+        "transfer-241_sound": {
+          "summary": {
+            "energy": 0.7484125155939753,
+            "log_power": 1.4077142716285937,
+            "counts_standardized": 0.9848823196498498,
+            "events": 4.126340260939621
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.8587953800302596,
+              "log_power": 1.6521146644431346,
+              "counts_standardized": 0.9876705187698516,
+              "events": 4.149328335853766
+            },
+            "1": {
+              "energy": 0.6764322426979519,
+              "log_power": 1.2452191612244081,
+              "counts_standardized": 0.9773151855491685,
+              "events": 4.094418268764035
+            },
+            "2": {
+              "energy": 0.7100099240537145,
+              "log_power": 1.325808989218238,
+              "counts_standardized": 0.9896612546305296,
+              "events": 4.135274178201062
+            }
+          }
+        },
+        "transfer-241_both": {
+          "summary": {
+            "energy": 0.8345776118929616,
+            "log_power": 1.5575802464524768,
+            "counts_standardized": 0.7105600557526838,
+            "events": 2.9520961163739288
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.9044386805617719,
+              "log_power": 1.7246552121208418,
+              "counts_standardized": 0.6775495887875962,
+              "events": 2.8142110546442574
+            },
+            "1": {
+              "energy": 0.8154864323696581,
+              "log_power": 1.506419339259147,
+              "counts_standardized": 0.705805697149228,
+              "events": 2.94194010972392
+            },
+            "2": {
+              "energy": 0.783807722747455,
+              "log_power": 1.4416661879774417,
+              "counts_standardized": 0.7483248813212268,
+              "events": 3.100137184753609
+            }
+          }
+        },
+        "transfer-487_neural": {
+          "summary": {
+            "energy": 0.8266897094946405,
+            "log_power": 1.570665075178323,
+            "counts_standardized": 0.7060074696240317,
+            "events": 2.9380632158946463
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.8447775463308674,
+              "log_power": 1.595890621098729,
+              "counts_standardized": 0.6857510264159978,
+              "events": 2.8625997197532693
+            },
+            "1": {
+              "energy": 0.8359458581768586,
+              "log_power": 1.6063596524987163,
+              "counts_standardized": 0.701364921903962,
+              "events": 2.9263031719442805
+            },
+            "2": {
+              "energy": 0.7993457239761959,
+              "log_power": 1.5097449519375237,
+              "counts_standardized": 0.730906460552135,
+              "events": 3.02528675598639
+            }
+          }
+        },
+        "transfer-487_sound": {
+          "summary": {
+            "energy": 0.7483079048678616,
+            "log_power": 1.4203735949286258,
+            "counts_standardized": 1.11326033141587,
+            "events": 4.665642319446489
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.8017830847257156,
+              "log_power": 1.5248389060675778,
+              "counts_standardized": 1.116587696621692,
+              "events": 4.686362662043038
+            },
+            "1": {
+              "energy": 0.6817375794509876,
+              "log_power": 1.286196863741819,
+              "counts_standardized": 1.1379662705147784,
+              "events": 4.779591202426558
+            },
+            "2": {
+              "energy": 0.7614030504268815,
+              "log_power": 1.4500850149764806,
+              "counts_standardized": 1.0852270271111397,
+              "events": 4.53097309386987
+            }
+          }
+        },
+        "transfer-487_both": {
+          "summary": {
+            "energy": 0.8001814672081983,
+            "log_power": 1.5273579644164013,
+            "counts_standardized": 0.6862801968134731,
+            "events": 2.8382058645495625
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.8479049595946813,
+              "log_power": 1.6262998055435782,
+              "counts_standardized": 0.6447211288563468,
+              "events": 2.668632272179964
+            },
+            "1": {
+              "energy": 0.7450828083669598,
+              "log_power": 1.4030220370513093,
+              "counts_standardized": 0.6795253068237417,
+              "events": 2.818057638550659
+            },
+            "2": {
+              "energy": 0.8075566336629536,
+              "log_power": 1.552752050654316,
+              "counts_standardized": 0.7345941547603305,
+              "events": 3.027927682918064
+            }
+          }
+        },
+        "transfer-769_neural": {
+          "summary": {
+            "energy": 0.8339736443278709,
+            "log_power": 1.5518495262811418,
+            "counts_standardized": 0.6990081547884565,
+            "events": 2.900535294213793
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.8756038548379425,
+              "log_power": 1.6453397118641655,
+              "counts_standardized": 0.6571885001437051,
+              "events": 2.7327143883132647
+            },
+            "1": {
+              "energy": 0.7771057477221285,
+              "log_power": 1.464047218751273,
+              "counts_standardized": 0.7126088464003725,
+              "events": 2.9662942759171242
+            },
+            "2": {
+              "energy": 0.8492113304235418,
+              "log_power": 1.5461616482279865,
+              "counts_standardized": 0.727227117821292,
+              "events": 3.002597218410991
+            }
+          }
+        },
+        "transfer-769_sound": {
+          "summary": {
+            "energy": 0.7383572338208751,
+            "log_power": 1.3980849076877997,
+            "counts_standardized": 1.006224286140746,
+            "events": 4.1982499428745585
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.7828365075156912,
+              "log_power": 1.4842792091246038,
+              "counts_standardized": 0.995405663675067,
+              "events": 4.1593083908291675
+            },
+            "1": {
+              "energy": 0.717950679134174,
+              "log_power": 1.3589319099252863,
+              "counts_standardized": 1.0155134830915278,
+              "events": 4.241373097301674
+            },
+            "2": {
+              "energy": 0.7142845148127602,
+              "log_power": 1.351043604013509,
+              "counts_standardized": 1.0077537116556434,
+              "events": 4.194068340492835
+            }
+          }
+        },
+        "transfer-769_both": {
+          "summary": {
+            "energy": 0.8361284960138967,
+            "log_power": 1.5827774217464665,
+            "counts_standardized": 0.6948236236598797,
+            "events": 2.8762081667886417
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.9053186920691288,
+              "log_power": 1.7280405558623675,
+              "counts_standardized": 0.6518158326241896,
+              "events": 2.6967968863629657
+            },
+            "1": {
+              "energy": 0.7615146227536278,
+              "log_power": 1.4288071481627773,
+              "counts_standardized": 0.6930617988376961,
+              "events": 2.8770519954497478
+            },
+            "2": {
+              "energy": 0.8415521732189334,
+              "log_power": 1.5914845612142552,
+              "counts_standardized": 0.7395932395177535,
+              "events": 3.0547756185532116
+            }
+          }
+        },
+        "transfer_neural": {
+          "summary": {
+            "energy": 0.8236435008492023,
+            "log_power": 1.546726690929441,
+            "counts_standardized": 0.6949532654685594,
+            "events": 2.8854640197001102
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.8441751242885573,
+              "log_power": 1.5951466301741168,
+              "counts_standardized": 0.6607403709219934,
+              "events": 2.746094282808033
+            },
+            "1": {
+              "energy": 0.814866034143474,
+              "log_power": 1.5510865051086442,
+              "counts_standardized": 0.6956324392960287,
+              "events": 2.897757608509972
+            },
+            "2": {
+              "energy": 0.8118893441155758,
+              "log_power": 1.4939469375055616,
+              "counts_standardized": 0.7284869861876558,
+              "events": 3.012540167782326
+            }
+          }
+        },
+        "transfer_sound": {
+          "summary": {
+            "energy": 0.718793020322515,
+            "log_power": 1.3550711409802734,
+            "counts_standardized": 1.0254310469466317,
+            "events": 4.290000212244944
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.7902002303738341,
+              "log_power": 1.5048820887819432,
+              "counts_standardized": 1.0230945816687826,
+              "events": 4.288508123449231
+            },
+            "1": {
+              "energy": 0.6610323028670111,
+              "log_power": 1.232501140051913,
+              "counts_standardized": 1.034424255130855,
+              "events": 4.332362873306398
+            },
+            "2": {
+              "energy": 0.7051465277266998,
+              "log_power": 1.3278301941069635,
+              "counts_standardized": 1.0187743040402577,
+              "events": 4.249129639979205
+            }
+          }
+        },
+        "transfer_both": {
+          "summary": {
+            "energy": 0.7989509280348438,
+            "log_power": 1.5065146647971563,
+            "counts_standardized": 0.6883406557543376,
+            "events": 2.8507209840106067
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.8593086908038973,
+              "log_power": 1.6421877080453584,
+              "counts_standardized": 0.6484093956003557,
+              "events": 2.6849710960141597
+            },
+            "1": {
+              "energy": 0.7469396070221127,
+              "log_power": 1.3899694672332361,
+              "counts_standardized": 0.6836405604304294,
+              "events": 2.839559439383762
+            },
+            "2": {
+              "energy": 0.7906044862785216,
+              "log_power": 1.4873868191128752,
+              "counts_standardized": 0.7329720112322274,
+              "events": 3.0276324166338973
+            }
+          }
+        },
+        "shifted_scratch_neural": {
+          "summary": {
+            "energy": 1.1624233861013515,
+            "log_power": 2.334676979576525,
+            "counts_standardized": 0.925602648973665,
+            "events": 3.8964972541240095
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.2402300799621442,
+              "log_power": 2.4914635137246566,
+              "counts_standardized": 0.9143200763930118,
+              "events": 3.8892024722902305
+            },
+            "1": {
+              "energy": 1.1265377305858413,
+              "log_power": 2.2745408340953928,
+              "counts_standardized": 0.8958284633602936,
+              "events": 3.769852056012625
+            },
+            "2": {
+              "energy": 1.1205023477560694,
+              "log_power": 2.2380265909095276,
+              "counts_standardized": 0.9666594071676893,
+              "events": 4.030437234069175
+            }
+          }
+        },
+        "shifted_scratch_both": {
+          "summary": {
+            "energy": 1.038009985496305,
+            "log_power": 2.0901388041423394,
+            "counts_standardized": 0.8801642062541054,
+            "events": 3.6748611022859503
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1509662026185088,
+              "log_power": 2.324458416945229,
+              "counts_standardized": 0.8450611254985381,
+              "events": 3.553158145526829
+            },
+            "1": {
+              "energy": 0.984054264109938,
+              "log_power": 1.972532473015739,
+              "counts_standardized": 0.8558020964897617,
+              "events": 3.576777452728782
+            },
+            "2": {
+              "energy": 0.9790094897604683,
+              "log_power": 1.9734255224660506,
+              "counts_standardized": 0.9396293967740162,
+              "events": 3.8946477086022395
+            }
+          }
+        },
+        "shifted_transfer_neural": {
+          "summary": {
+            "energy": 1.100566421680683,
+            "log_power": 2.2041410461363324,
+            "counts_standardized": 0.9105990861742438,
+            "events": 3.825429220903269
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1663833106662742,
+              "log_power": 2.3358499494454215,
+              "counts_standardized": 0.8915861561065764,
+              "events": 3.7822944269929537
+            },
+            "1": {
+              "energy": 1.0787386231263179,
+              "log_power": 2.173986786413499,
+              "counts_standardized": 0.8823251086530421,
+              "events": 3.707694797260667
+            },
+            "2": {
+              "energy": 1.0565773312494569,
+              "log_power": 2.102586402550077,
+              "counts_standardized": 0.9578859937631128,
+              "events": 3.986298438456187
+            }
+          }
+        },
+        "shifted_transfer_both": {
+          "summary": {
+            "energy": 1.026758101069926,
+            "log_power": 2.059339243915759,
+            "counts_standardized": 0.8772295460819715,
+            "events": 3.659383183724741
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1265820147975214,
+              "log_power": 2.266520112986218,
+              "counts_standardized": 0.8394149314229442,
+              "events": 3.524393119319705
+            },
+            "1": {
+              "energy": 0.9921829097603012,
+              "log_power": 1.9873861334548628,
+              "counts_standardized": 0.8417782035559203,
+              "events": 3.513998554427185
+            },
+            "2": {
+              "energy": 0.9615093786519551,
+              "log_power": 1.9241114853061967,
+              "counts_standardized": 0.95049550326705,
+              "events": 3.9397578774273327
+            }
+          }
+        },
+        "default_neural": {
+          "summary": {
+            "energy": 0.8236435008492023,
+            "log_power": 1.546726690929441,
+            "counts_standardized": 0.6949532654685594,
+            "events": 2.8854640197001102
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.8441751242885573,
+              "log_power": 1.5951466301741168,
+              "counts_standardized": 0.6607403709219934,
+              "events": 2.746094282808033
+            },
+            "1": {
+              "energy": 0.814866034143474,
+              "log_power": 1.5510865051086442,
+              "counts_standardized": 0.6956324392960287,
+              "events": 2.897757608509972
+            },
+            "2": {
+              "energy": 0.8118893441155758,
+              "log_power": 1.4939469375055616,
+              "counts_standardized": 0.7284869861876558,
+              "events": 3.012540167782326
+            }
+          }
+        },
+        "default_sound": {
+          "summary": {
+            "energy": 0.7138462854558907,
+            "log_power": 1.337875428354464,
+            "counts_standardized": 0.8339512326826445,
+            "events": 3.4993274551024407
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.7940245213589544,
+              "log_power": 1.4999453377680332,
+              "counts_standardized": 0.8020208391841709,
+              "events": 3.3817952490107897
+            },
+            "1": {
+              "energy": 0.6701381096980167,
+              "log_power": 1.2513450273084787,
+              "counts_standardized": 0.825793609906502,
+              "events": 3.477879566559817
+            },
+            "2": {
+              "energy": 0.677376225310701,
+              "log_power": 1.2623359199868796,
+              "counts_standardized": 0.8740392489572605,
+              "events": 3.6383075497367163
+            }
+          }
+        },
+        "default_both": {
+          "summary": {
+            "energy": 0.7138462854558907,
+            "log_power": 1.337875428354464,
+            "counts_standardized": 0.6949532654685594,
+            "events": 2.8854640197001102
+          },
+          "motifs": {
+            "0": {
+              "energy": 0.7940245213589544,
+              "log_power": 1.4999453377680332,
+              "counts_standardized": 0.6607403709219934,
+              "events": 2.746094282808033
+            },
+            "1": {
+              "energy": 0.6701381096980167,
+              "log_power": 1.2513450273084787,
+              "counts_standardized": 0.6956324392960287,
+              "events": 2.897757608509972
+            },
+            "2": {
+              "energy": 0.677376225310701,
+              "log_power": 1.2623359199868796,
+              "counts_standardized": 0.7284869861876558,
+              "events": 3.012540167782326
+            }
+          }
+        }
+      }
+    },
+    {
+      "date": "20210701",
+      "issued": 174,
+      "scored": 132,
+      "motifs": 3,
+      "methods": {
+        "mean": {
+          "summary": {
+            "energy": 1.1737399310752232,
+            "log_power": 2.2162271853197706,
+            "counts_standardized": 0.8244827206676876,
+            "events": 3.4319129753452784
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.306022551636066,
+              "log_power": 2.4230193373831836,
+              "counts_standardized": 0.8441091989165427,
+              "events": 3.4676830329997017
+            },
+            "1": {
+              "energy": 1.0709823139780796,
+              "log_power": 2.0871183696118267,
+              "counts_standardized": 0.8229347320556946,
+              "events": 3.4458428553718936
+            },
+            "2": {
+              "energy": 1.1442149276115243,
+              "log_power": 2.138543848964301,
+              "counts_standardized": 0.8064042310308257,
+              "events": 3.38221303766424
+            }
+          }
+        },
+        "last": {
+          "summary": {
+            "energy": 1.3994251108628089,
+            "log_power": 2.702661470750652,
+            "counts_standardized": 0.9535057552360534,
+            "events": 3.9769162223167824
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.4531121768875879,
+              "log_power": 2.7957988589303953,
+              "counts_standardized": 0.954103328812964,
+              "events": 3.9304812850680615
+            },
+            "1": {
+              "energy": 1.382847681332455,
+              "log_power": 2.687971525619815,
+              "counts_standardized": 0.9675058517800406,
+              "events": 4.057486631188112
+            },
+            "2": {
+              "energy": 1.3623154743683843,
+              "log_power": 2.6242140277017465,
+              "counts_standardized": 0.9389080851151554,
+              "events": 3.9427807506941717
+            }
+          }
+        },
+        "clock": {
+          "summary": {
+            "energy": 1.2422937314729554,
+            "log_power": 2.353805081542159,
+            "counts_standardized": 0.6561860815295745,
+            "events": 2.7019380135428377
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.404945365143361,
+              "log_power": 2.632178092376077,
+              "counts_standardized": 0.7172286963606653,
+              "events": 2.9108840560977067
+            },
+            "1": {
+              "energy": 1.1197306815845771,
+              "log_power": 2.1742734151380643,
+              "counts_standardized": 0.6509966316095892,
+              "events": 2.7002827453641904
+            },
+            "2": {
+              "energy": 1.2022051476909281,
+              "log_power": 2.254963737112336,
+              "counts_standardized": 0.6003329166184688,
+              "events": 2.494647239166616
+            }
+          }
+        },
+        "linear_neural": {
+          "summary": {
+            "energy": 1.1923745345163637,
+            "log_power": 2.262878106577695,
+            "counts_standardized": 0.7485291800617814,
+            "events": 3.094854063642108
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.3226303812946112,
+              "log_power": 2.4745776707732774,
+              "counts_standardized": 0.7929779406077981,
+              "events": 3.228721820426257
+            },
+            "1": {
+              "energy": 1.0818661025398095,
+              "log_power": 2.0973149944688845,
+              "counts_standardized": 0.7583646804255458,
+              "events": 3.1498296719721477
+            },
+            "2": {
+              "energy": 1.1726271197146703,
+              "log_power": 2.216741654490923,
+              "counts_standardized": 0.6942449191520004,
+              "events": 2.9060106985279175
+            }
+          }
+        },
+        "linear_sound": {
+          "summary": {
+            "energy": 1.0857443232677044,
+            "log_power": 2.1345926017900516,
+            "counts_standardized": 1.1389971852277931,
+            "events": 4.762890695909259
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.2966597741487265,
+              "log_power": 2.5350197053243804,
+              "counts_standardized": 1.2955504301823055,
+              "events": 5.368430769198117
+            },
+            "1": {
+              "energy": 0.894424863424054,
+              "log_power": 1.7693039903306167,
+              "counts_standardized": 1.047787815544064,
+              "events": 4.399836218932003
+            },
+            "2": {
+              "energy": 1.0661483322303333,
+              "log_power": 2.099454109715157,
+              "counts_standardized": 1.0736533099570098,
+              "events": 4.520405099597658
+            }
+          }
+        },
+        "linear_both": {
+          "summary": {
+            "energy": 1.1221884975443575,
+            "log_power": 2.1540609075162376,
+            "counts_standardized": 0.7698441821529994,
+            "events": 3.164337642219113
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.3378390521453634,
+              "log_power": 2.5566773186402396,
+              "counts_standardized": 0.8279428126191963,
+              "events": 3.347390855398811
+            },
+            "1": {
+              "energy": 0.9718560661985719,
+              "log_power": 1.8952839767208423,
+              "counts_standardized": 0.7787541773702188,
+              "events": 3.221810131137342
+            },
+            "2": {
+              "energy": 1.0568703742891377,
+              "log_power": 2.01022142718763,
+              "counts_standardized": 0.7028355564695831,
+              "events": 2.9238119401211877
+            }
+          }
+        },
+        "scratch-241_neural": {
+          "summary": {
+            "energy": 1.2922708582492302,
+            "log_power": 2.48500756293399,
+            "counts_standardized": 0.7491962774504531,
+            "events": 3.1031904313026017
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.4488805465826389,
+              "log_power": 2.754503883462226,
+              "counts_standardized": 0.8103681840097898,
+              "events": 3.314379505886652
+            },
+            "1": {
+              "energy": 1.1899243140841154,
+              "log_power": 2.3306320186197933,
+              "counts_standardized": 0.7530896691176687,
+              "events": 3.1280880923036793
+            },
+            "2": {
+              "energy": 1.2380077140809362,
+              "log_power": 2.3698867867199502,
+              "counts_standardized": 0.6841309792239006,
+              "events": 2.8671036957174736
+            }
+          }
+        },
+        "scratch-241_sound": {
+          "summary": {
+            "energy": 0.9944409235115824,
+            "log_power": 1.9585430599632758,
+            "counts_standardized": 1.1431527089010867,
+            "events": 4.778024732438877
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1588222827073296,
+              "log_power": 2.2598994164418986,
+              "counts_standardized": 1.2879141865312753,
+              "events": 5.32756842610947
+            },
+            "1": {
+              "energy": 0.8578824569830084,
+              "log_power": 1.7038846970442478,
+              "counts_standardized": 1.0636071149260424,
+              "events": 4.469988085739027
+            },
+            "2": {
+              "energy": 0.9666180308444091,
+              "log_power": 1.9118450664036815,
+              "counts_standardized": 1.077936825245942,
+              "events": 4.536517685468132
+            }
+          }
+        },
+        "scratch-241_both": {
+          "summary": {
+            "energy": 1.1224819936874655,
+            "log_power": 2.175678432857255,
+            "counts_standardized": 0.7705323253440005,
+            "events": 3.1648160353608996
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.315574285696971,
+              "log_power": 2.5255185224170202,
+              "counts_standardized": 0.8315869630012962,
+              "events": 3.3600818482361925
+            },
+            "1": {
+              "energy": 0.9847065881278102,
+              "log_power": 1.9436618176173281,
+              "counts_standardized": 0.77461954215345,
+              "events": 3.202616202340931
+            },
+            "2": {
+              "energy": 1.0671651072376152,
+              "log_power": 2.0578549585374164,
+              "counts_standardized": 0.7053904708772554,
+              "events": 2.931750055505575
+            }
+          }
+        },
+        "scratch-487_neural": {
+          "summary": {
+            "energy": 1.350503665916874,
+            "log_power": 2.614994407201768,
+            "counts_standardized": 0.7642420872655479,
+            "events": 3.1714050448103888
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.5001559831938687,
+              "log_power": 2.8856736641847944,
+              "counts_standardized": 0.8354933307070022,
+              "events": 3.42820255370089
+            },
+            "1": {
+              "energy": 1.261664420143021,
+              "log_power": 2.485884163588905,
+              "counts_standardized": 0.7488101541625305,
+              "events": 3.115479406102828
+            },
+            "2": {
+              "energy": 1.289690594413733,
+              "log_power": 2.473425393831605,
+              "counts_standardized": 0.7084227769271109,
+              "events": 2.970533174627448
+            }
+          }
+        },
+        "scratch-487_sound": {
+          "summary": {
+            "energy": 1.074034214667458,
+            "log_power": 2.1076451225760144,
+            "counts_standardized": 1.1088002818653815,
+            "events": 4.643258361667992
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.2604204981762945,
+              "log_power": 2.4597409213979513,
+              "counts_standardized": 1.2109177737864638,
+              "events": 5.008098489438097
+            },
+            "1": {
+              "energy": 0.9161197071152739,
+              "log_power": 1.8124564902763347,
+              "counts_standardized": 1.040139110405151,
+              "events": 4.377444547310821
+            },
+            "2": {
+              "energy": 1.0455624387108058,
+              "log_power": 2.0507379560537564,
+              "counts_standardized": 1.0753439614045297,
+              "events": 4.544232048255057
+            }
+          }
+        },
+        "scratch-487_both": {
+          "summary": {
+            "energy": 1.2113610821945493,
+            "log_power": 2.3695642829477155,
+            "counts_standardized": 0.7797197359886283,
+            "events": 3.214550120865093
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.3840959788485183,
+              "log_power": 2.6911505099690616,
+              "counts_standardized": 0.8377106696167275,
+              "events": 3.4017505394720775
+            },
+            "1": {
+              "energy": 1.0647163036994938,
+              "log_power": 2.1081399249633535,
+              "counts_standardized": 0.7796051501239574,
+              "events": 3.2320587305313606
+            },
+            "2": {
+              "energy": 1.1852709640356365,
+              "log_power": 2.3094024139107314,
+              "counts_standardized": 0.7218433882252003,
+              "events": 3.009841092591841
+            }
+          }
+        },
+        "scratch-769_neural": {
+          "summary": {
+            "energy": 1.300254692333763,
+            "log_power": 2.508981999112599,
+            "counts_standardized": 0.7607237665141092,
+            "events": 3.155736560679499
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.4582498090983855,
+              "log_power": 2.7892869342654008,
+              "counts_standardized": 0.8237316709823101,
+              "events": 3.3760208280192625
+            },
+            "1": {
+              "energy": 1.180608912639999,
+              "log_power": 2.322862657118212,
+              "counts_standardized": 0.7548872006906362,
+              "events": 3.138876100001133
+            },
+            "2": {
+              "energy": 1.2619053552629045,
+              "log_power": 2.414796405954183,
+              "counts_standardized": 0.7035524278693815,
+              "events": 2.952312754018102
+            }
+          }
+        },
+        "scratch-769_sound": {
+          "summary": {
+            "energy": 1.0027652623943883,
+            "log_power": 1.97250828833116,
+            "counts_standardized": 1.1616971758633632,
+            "events": 4.852345633670171
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1681410853249548,
+              "log_power": 2.283929825859737,
+              "counts_standardized": 1.3222979922786813,
+              "events": 5.47295745493659
+            },
+            "1": {
+              "energy": 0.8434288120676737,
+              "log_power": 1.6625442843684917,
+              "counts_standardized": 1.0757444808095205,
+              "events": 4.516585058225991
+            },
+            "2": {
+              "energy": 0.9967258897905367,
+              "log_power": 1.9710507547652512,
+              "counts_standardized": 1.087049054501888,
+              "events": 4.567494387847932
+            }
+          }
+        },
+        "scratch-769_both": {
+          "summary": {
+            "energy": 1.136876866205598,
+            "log_power": 2.1932922267174804,
+            "counts_standardized": 0.7586165553679174,
+            "events": 3.1134366807969562
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.3238466367245498,
+              "log_power": 2.534393319749998,
+              "counts_standardized": 0.8229306525558552,
+              "events": 3.3257934884285993
+            },
+            "1": {
+              "energy": 0.9915586041226728,
+              "log_power": 1.9397987605836478,
+              "counts_standardized": 0.764401566230462,
+              "events": 3.1574357549086662
+            },
+            "2": {
+              "energy": 1.0952253577695712,
+              "log_power": 2.105684599818795,
+              "counts_standardized": 0.6885174473174351,
+              "events": 2.8570807990536022
+            }
+          }
+        },
+        "scratch_neural": {
+          "summary": {
+            "energy": 1.3087582681238816,
+            "log_power": 2.525910969432504,
+            "counts_standardized": 0.7525531679093227,
+            "events": 3.1202204134133282
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.4663348132784984,
+              "log_power": 2.804803476785167,
+              "counts_standardized": 0.8192718897627304,
+              "events": 3.3560663969258555
+            },
+            "1": {
+              "energy": 1.2047275564497744,
+              "log_power": 2.3683741892703414,
+              "counts_standardized": 0.745813973039369,
+              "events": 3.1004658169339048
+            },
+            "2": {
+              "energy": 1.2552124346433717,
+              "log_power": 2.404555242242005,
+              "counts_standardized": 0.6925736409258689,
+              "events": 2.904129026380224
+            }
+          }
+        },
+        "scratch_sound": {
+          "summary": {
+            "energy": 1.0106311659228875,
+            "log_power": 1.986283431453657,
+            "counts_standardized": 1.1299858222679273,
+            "events": 4.7228583137327504
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1856149857896938,
+              "log_power": 2.3124813590790123,
+              "counts_standardized": 1.2679420685856524,
+              "events": 5.24407162289846
+            },
+            "1": {
+              "energy": 0.8551059445265565,
+              "log_power": 1.690144842571891,
+              "counts_standardized": 1.0503445688479691,
+              "events": 4.4124311604426225
+            },
+            "2": {
+              "energy": 0.9911725674524124,
+              "log_power": 1.9562240927100674,
+              "counts_standardized": 1.0716708293701602,
+              "events": 4.51207215785717
+            }
+          }
+        },
+        "scratch_both": {
+          "summary": {
+            "energy": 1.1493949302568098,
+            "log_power": 2.232138716784578,
+            "counts_standardized": 0.7642271017448112,
+            "events": 3.141224517559969
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.332504162910945,
+              "log_power": 2.5688722603463927,
+              "counts_standardized": 0.8252904491118359,
+              "events": 3.33856024001982
+            },
+            "1": {
+              "energy": 1.0041567400153177,
+              "log_power": 1.9782856033609895,
+              "counts_standardized": 0.7682123544324572,
+              "events": 3.177638395721292
+            },
+            "2": {
+              "energy": 1.1115238878441667,
+              "log_power": 2.149258286646352,
+              "counts_standardized": 0.6991785016901406,
+              "events": 2.9074749169387935
+            }
+          }
+        },
+        "transfer-241_neural": {
+          "summary": {
+            "energy": 1.3157646062752386,
+            "log_power": 2.5105890070477064,
+            "counts_standardized": 0.7634991386192908,
+            "events": 3.160763213836604
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.4346413879672542,
+              "log_power": 2.698515220245196,
+              "counts_standardized": 0.833714075498272,
+              "events": 3.4085001002325646
+            },
+            "1": {
+              "energy": 1.2090685809433468,
+              "log_power": 2.3537383993280376,
+              "counts_standardized": 0.7507084838578506,
+              "events": 3.117835424358451
+            },
+            "2": {
+              "energy": 1.3035838499151147,
+              "log_power": 2.4795134015698848,
+              "counts_standardized": 0.7060748565017495,
+              "events": 2.9559541169187966
+            }
+          }
+        },
+        "transfer-241_sound": {
+          "summary": {
+            "energy": 1.1239906702584064,
+            "log_power": 2.215787937297117,
+            "counts_standardized": 1.0915066777939402,
+            "events": 4.571451204159043
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.300521563315133,
+              "log_power": 2.5427670621789384,
+              "counts_standardized": 1.2259306317951553,
+              "events": 5.083392701292389
+            },
+            "1": {
+              "energy": 0.9777161086953715,
+              "log_power": 1.9475059448917778,
+              "counts_standardized": 1.01040048902105,
+              "events": 4.252463725200564
+            },
+            "2": {
+              "energy": 1.0937343387647147,
+              "log_power": 2.157090804820635,
+              "counts_standardized": 1.038188912565615,
+              "events": 4.378497185984177
+            }
+          }
+        },
+        "transfer-241_both": {
+          "summary": {
+            "energy": 1.1779100344174493,
+            "log_power": 2.2703025131584975,
+            "counts_standardized": 0.7957106347783145,
+            "events": 3.28907303945522
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.3420778296602582,
+              "log_power": 2.541950322753592,
+              "counts_standardized": 0.8614349778042613,
+              "events": 3.5075405105525306
+            },
+            "1": {
+              "energy": 1.034181717610765,
+              "log_power": 2.0371696562704504,
+              "counts_standardized": 0.7886242796444347,
+              "events": 3.279337595342204
+            },
+            "2": {
+              "energy": 1.1574705559813248,
+              "log_power": 2.2317875604514494,
+              "counts_standardized": 0.7370726468862475,
+              "events": 3.080341012470926
+            }
+          }
+        },
+        "transfer-487_neural": {
+          "summary": {
+            "energy": 1.2198482308128211,
+            "log_power": 2.3386644034095974,
+            "counts_standardized": 0.7577416734146872,
+            "events": 3.1431127687845133
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.3907677788459916,
+              "log_power": 2.638716553967555,
+              "counts_standardized": 0.8230922507397643,
+              "events": 3.3734282740425767
+            },
+            "1": {
+              "energy": 1.1259648596059295,
+              "log_power": 2.2075223178347696,
+              "counts_standardized": 0.7501557783737293,
+              "events": 3.1191651668551423
+            },
+            "2": {
+              "energy": 1.1428120539865427,
+              "log_power": 2.1697543384264675,
+              "counts_standardized": 0.6999769911305682,
+              "events": 2.9367448654558195
+            }
+          }
+        },
+        "transfer-487_sound": {
+          "summary": {
+            "energy": 1.1001956657894187,
+            "log_power": 2.1797318785826945,
+            "counts_standardized": 1.1629635392399886,
+            "events": 4.860686729602341
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.3017525187530852,
+              "log_power": 2.5548165380720964,
+              "counts_standardized": 1.310751255206892,
+              "events": 5.423995155341567
+            },
+            "1": {
+              "energy": 0.8809345242985973,
+              "log_power": 1.7510256066210488,
+              "counts_standardized": 1.0783653301330938,
+              "events": 4.530579329279022
+            },
+            "2": {
+              "energy": 1.1178999543165735,
+              "log_power": 2.2333534910549377,
+              "counts_standardized": 1.09977403237998,
+              "events": 4.627485704186432
+            }
+          }
+        },
+        "transfer-487_both": {
+          "summary": {
+            "energy": 1.178978424010095,
+            "log_power": 2.3022403979328723,
+            "counts_standardized": 0.7662750548253169,
+            "events": 3.1503823294987883
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.410648162080039,
+              "log_power": 2.740108845481214,
+              "counts_standardized": 0.8302907016425772,
+              "events": 3.362043666692966
+            },
+            "1": {
+              "energy": 1.0237168875923885,
+              "log_power": 2.0308342905724888,
+              "counts_standardized": 0.7719958970444069,
+              "events": 3.193613586532573
+            },
+            "2": {
+              "energy": 1.102570222357857,
+              "log_power": 2.1357780577449152,
+              "counts_standardized": 0.6965385657889666,
+              "events": 2.895489735270827
+            }
+          }
+        },
+        "transfer-769_neural": {
+          "summary": {
+            "energy": 1.2184493745229392,
+            "log_power": 2.34502299487073,
+            "counts_standardized": 0.7577500582527202,
+            "events": 3.111243033260162
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.3204813700096258,
+              "log_power": 2.5252176435745834,
+              "counts_standardized": 0.8025728544207918,
+              "events": 3.2454017306908027
+            },
+            "1": {
+              "energy": 1.0991031137852614,
+              "log_power": 2.1413774515254564,
+              "counts_standardized": 0.7781077542832538,
+              "events": 3.2106293181971433
+            },
+            "2": {
+              "energy": 1.23576363977393,
+              "log_power": 2.3684738895121504,
+              "counts_standardized": 0.6925695660541151,
+              "events": 2.87769805089254
+            }
+          }
+        },
+        "transfer-769_sound": {
+          "summary": {
+            "energy": 1.0476699047907836,
+            "log_power": 2.058196557635871,
+            "counts_standardized": 1.113282914290261,
+            "events": 4.652302137525251
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.182027143782652,
+              "log_power": 2.320776639205984,
+              "counts_standardized": 1.2452873107746718,
+              "events": 5.1423206038019105
+            },
+            "1": {
+              "energy": 0.9403525978975918,
+              "log_power": 1.846720480162726,
+              "counts_standardized": 1.0316957826330666,
+              "events": 4.336751848104165
+            },
+            "2": {
+              "energy": 1.0206299726921069,
+              "log_power": 2.007092553538903,
+              "counts_standardized": 1.062865649463044,
+              "events": 4.4778339606696775
+            }
+          }
+        },
+        "transfer-769_both": {
+          "summary": {
+            "energy": 1.123430525951942,
+            "log_power": 2.185813449528083,
+            "counts_standardized": 0.794866017374089,
+            "events": 3.2638084471745827
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.2754340930307684,
+              "log_power": 2.4727698936162112,
+              "counts_standardized": 0.8529029144938828,
+              "events": 3.448743112072339
+            },
+            "1": {
+              "energy": 1.0287852326849758,
+              "log_power": 2.0158360484845703,
+              "counts_standardized": 0.8135444106666033,
+              "events": 3.3631022117725746
+            },
+            "2": {
+              "energy": 1.0660722521400818,
+              "log_power": 2.0688344064834685,
+              "counts_standardized": 0.718150726961781,
+              "events": 2.979580017678835
+            }
+          }
+        },
+        "transfer_neural": {
+          "summary": {
+            "energy": 1.2394821252356836,
+            "log_power": 2.378729959940222,
+            "counts_standardized": 0.7427209646881944,
+            "events": 3.06417982366686
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.3706020089983573,
+              "log_power": 2.60332933345839,
+              "counts_standardized": 0.8033046251148884,
+              "events": 3.27010581201826
+            },
+            "1": {
+              "energy": 1.1319501407193333,
+              "log_power": 2.2114208122539876,
+              "counts_standardized": 0.7404009318272159,
+              "events": 3.063832200390888
+            },
+            "2": {
+              "energy": 1.2158942259893601,
+              "log_power": 2.3214397341082886,
+              "counts_standardized": 0.6844573371224786,
+              "events": 2.8586014585914317
+            }
+          }
+        },
+        "transfer_sound": {
+          "summary": {
+            "energy": 1.0654781930020787,
+            "log_power": 2.102376929505123,
+            "counts_standardized": 1.1156827595477063,
+            "events": 4.6653242876525445
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.2377700334474857,
+              "log_power": 2.4274709102940615,
+              "counts_standardized": 1.255418151390075,
+              "events": 5.1938822975231105
+            },
+            "1": {
+              "energy": 0.9056554205044328,
+              "log_power": 1.793048088531343,
+              "counts_standardized": 1.032326642773835,
+              "events": 4.340229984958016
+            },
+            "2": {
+              "energy": 1.0530091250543172,
+              "log_power": 2.086611789689965,
+              "counts_standardized": 1.0593034844792093,
+              "events": 4.461860580476507
+            }
+          }
+        },
+        "transfer_both": {
+          "summary": {
+            "energy": 1.1335402454745156,
+            "log_power": 2.1986843699389063,
+            "counts_standardized": 0.7760175560329957,
+            "events": 3.193001495792982
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.3201908552158452,
+              "log_power": 2.538153393831246,
+              "counts_standardized": 0.8401297744644889,
+              "events": 3.404207895759581
+            },
+            "1": {
+              "energy": 1.0041492476376634,
+              "log_power": 1.9791209442737596,
+              "counts_standardized": 0.7808381107467102,
+              "events": 3.2332377505532204
+            },
+            "2": {
+              "energy": 1.0762806335700381,
+              "log_power": 2.078778771711713,
+              "counts_standardized": 0.7070847828877883,
+              "events": 2.9415588410661444
+            }
+          }
+        },
+        "shifted_scratch_neural": {
+          "summary": {
+            "energy": 1.1800590915975475,
+            "log_power": 2.2955532527593654,
+            "counts_standardized": 0.8669391146146709,
+            "events": 3.6229380189028677
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.3429130751689342,
+              "log_power": 2.5735059494922186,
+              "counts_standardized": 0.8874076717422619,
+              "events": 3.657706046707189
+            },
+            "1": {
+              "energy": 1.0258975080851012,
+              "log_power": 2.028381852826748,
+              "counts_standardized": 0.8671780170049702,
+              "events": 3.647891156991874
+            },
+            "2": {
+              "energy": 1.1713666915386072,
+              "log_power": 2.2847719559591297,
+              "counts_standardized": 0.8462316550967802,
+              "events": 3.5632168530095396
+            }
+          }
+        },
+        "shifted_scratch_both": {
+          "summary": {
+            "energy": 1.103127082996749,
+            "log_power": 2.1821010330707504,
+            "counts_standardized": 0.8524649455894623,
+            "events": 3.5339201631070813
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.2966798017104268,
+              "log_power": 2.539223181190488,
+              "counts_standardized": 0.8894455482820897,
+              "events": 3.635047616070305
+            },
+            "1": {
+              "energy": 0.9472755168309409,
+              "log_power": 1.8916246778870487,
+              "counts_standardized": 0.8462296712678524,
+              "events": 3.5382250675822235
+            },
+            "2": {
+              "energy": 1.0654259304488791,
+              "log_power": 2.1154552401347138,
+              "counts_standardized": 0.8217196172184449,
+              "events": 3.428487805668715
+            }
+          }
+        },
+        "shifted_transfer_neural": {
+          "summary": {
+            "energy": 1.119927651017477,
+            "log_power": 2.162824028400978,
+            "counts_standardized": 0.8436880809188597,
+            "events": 3.512123052569049
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.2901103568098533,
+              "log_power": 2.4623008284694055,
+              "counts_standardized": 0.8653028474362666,
+              "events": 3.553353354316191
+            },
+            "1": {
+              "energy": 0.9962122158992543,
+              "log_power": 1.959834453709655,
+              "counts_standardized": 0.8486383990814922,
+              "events": 3.5577159622235035
+            },
+            "2": {
+              "energy": 1.0734603803433227,
+              "log_power": 2.0663368030238733,
+              "counts_standardized": 0.8171229962388202,
+              "events": 3.425299841167453
+            }
+          }
+        },
+        "shifted_transfer_both": {
+          "summary": {
+            "energy": 1.0688885866594096,
+            "log_power": 2.090498194188657,
+            "counts_standardized": 0.857430674314247,
+            "events": 3.5513678922797336
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.279372804617703,
+              "log_power": 2.4828674195407445,
+              "counts_standardized": 0.8980521978849464,
+              "events": 3.670310410229797
+            },
+            "1": {
+              "energy": 0.9193170019815521,
+              "log_power": 1.8164416102829855,
+              "counts_standardized": 0.8473242688402901,
+              "events": 3.5379148119918855
+            },
+            "2": {
+              "energy": 1.0079759533789736,
+              "log_power": 1.9721855527422412,
+              "counts_standardized": 0.8269155562175048,
+              "events": 3.4458784546175187
+            }
+          }
+        },
+        "default_neural": {
+          "summary": {
+            "energy": 1.2394821252356836,
+            "log_power": 2.378729959940222,
+            "counts_standardized": 0.7427209646881944,
+            "events": 3.06417982366686
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.3706020089983573,
+              "log_power": 2.60332933345839,
+              "counts_standardized": 0.8033046251148884,
+              "events": 3.27010581201826
+            },
+            "1": {
+              "energy": 1.1319501407193333,
+              "log_power": 2.2114208122539876,
+              "counts_standardized": 0.7404009318272159,
+              "events": 3.063832200390888
+            },
+            "2": {
+              "energy": 1.2158942259893601,
+              "log_power": 2.3214397341082886,
+              "counts_standardized": 0.6844573371224786,
+              "events": 2.8586014585914317
+            }
+          }
+        },
+        "default_sound": {
+          "summary": {
+            "energy": 1.0106311659228875,
+            "log_power": 1.986283431453657,
+            "counts_standardized": 0.8244827206676876,
+            "events": 3.4319129753452784
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1856149857896938,
+              "log_power": 2.3124813590790123,
+              "counts_standardized": 0.8441091989165427,
+              "events": 3.4676830329997017
+            },
+            "1": {
+              "energy": 0.8551059445265565,
+              "log_power": 1.690144842571891,
+              "counts_standardized": 0.8229347320556946,
+              "events": 3.4458428553718936
+            },
+            "2": {
+              "energy": 0.9911725674524124,
+              "log_power": 1.9562240927100674,
+              "counts_standardized": 0.8064042310308257,
+              "events": 3.38221303766424
+            }
+          }
+        },
+        "default_both": {
+          "summary": {
+            "energy": 1.0106311659228875,
+            "log_power": 1.986283431453657,
+            "counts_standardized": 0.7427209646881944,
+            "events": 3.06417982366686
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1856149857896938,
+              "log_power": 2.3124813590790123,
+              "counts_standardized": 0.8033046251148884,
+              "events": 3.27010581201826
+            },
+            "1": {
+              "energy": 0.8551059445265565,
+              "log_power": 1.690144842571891,
+              "counts_standardized": 0.7404009318272159,
+              "events": 3.063832200390888
+            },
+            "2": {
+              "energy": 0.9911725674524124,
+              "log_power": 1.9562240927100674,
+              "counts_standardized": 0.6844573371224786,
+              "events": 2.8586014585914317
+            }
+          }
+        }
+      }
+    },
+    {
+      "date": "20210705",
+      "issued": 174,
+      "scored": 132,
+      "motifs": 3,
+      "methods": {
+        "mean": {
+          "summary": {
+            "energy": 1.9366852409164244,
+            "log_power": 3.2083830122031607,
+            "counts_standardized": 0.8715242117556133,
+            "events": 3.653014430812761
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.9106070685937675,
+              "log_power": 3.1945232122459193,
+              "counts_standardized": 0.8606780599579442,
+              "events": 3.593119116645446
+            },
+            "1": {
+              "energy": 1.9171652980015472,
+              "log_power": 3.1327826415442606,
+              "counts_standardized": 0.8779590910877335,
+              "events": 3.6993552238545955
+            },
+            "2": {
+              "energy": 1.9822833561539588,
+              "log_power": 3.2978431828193027,
+              "counts_standardized": 0.875935484221162,
+              "events": 3.6665689519382414
+            }
+          }
+        },
+        "last": {
+          "summary": {
+            "energy": 1.349970781905683,
+            "log_power": 2.7102717362954913,
+            "counts_standardized": 0.9632965128303135,
+            "events": 4.0212121223840525
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.3914971259734825,
+              "log_power": 2.7694610574912257,
+              "counts_standardized": 0.947821643182179,
+              "events": 3.93475935890964
+            },
+            "1": {
+              "energy": 1.302615620512915,
+              "log_power": 2.600747836363488,
+              "counts_standardized": 1.0146858989019696,
+              "events": 4.240641714358798
+            },
+            "2": {
+              "energy": 1.355799599230651,
+              "log_power": 2.76060631503176,
+              "counts_standardized": 0.9273819964067918,
+              "events": 3.8882352938837212
+            }
+          }
+        },
+        "clock": {
+          "summary": {
+            "energy": 1.7652947684843496,
+            "log_power": 2.7870264418045703,
+            "counts_standardized": 0.7114644582270122,
+            "events": 2.9256625852876312
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.7477233179132947,
+              "log_power": 2.7963185299110283,
+              "counts_standardized": 0.7203850683955986,
+              "events": 2.9522929871062566
+            },
+            "1": {
+              "energy": 1.7532248091172222,
+              "log_power": 2.7281733547822467,
+              "counts_standardized": 0.680112751062152,
+              "events": 2.7883497097372936
+            },
+            "2": {
+              "energy": 1.7949361784225315,
+              "log_power": 2.8365874407204363,
+              "counts_standardized": 0.7338955552232861,
+              "events": 3.0363450590193435
+            }
+          }
+        },
+        "linear_neural": {
+          "summary": {
+            "energy": 1.8439918485476454,
+            "log_power": 2.9735382030482937,
+            "counts_standardized": 0.8123791804967112,
+            "events": 3.3785786833037483
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.8616409973027173,
+              "log_power": 3.0298398019834836,
+              "counts_standardized": 0.7876083860594224,
+              "events": 3.253284537704621
+            },
+            "1": {
+              "energy": 1.7718829796404452,
+              "log_power": 2.803355724504908,
+              "counts_standardized": 0.8483923983430481,
+              "events": 3.541489204037778
+            },
+            "2": {
+              "energy": 1.898451568699774,
+              "log_power": 3.0874190826564902,
+              "counts_standardized": 0.8011367570876627,
+              "events": 3.340962308168846
+            }
+          }
+        },
+        "linear_sound": {
+          "summary": {
+            "energy": 1.2261749839374205,
+            "log_power": 2.100973077786337,
+            "counts_standardized": 1.1834366505739233,
+            "events": 5.087438991308972
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.2092972675345985,
+              "log_power": 2.130317760872542,
+              "counts_standardized": 1.2136334894264504,
+              "events": 5.250014748364367
+            },
+            "1": {
+              "energy": 1.1947293370902101,
+              "log_power": 2.0591964952751542,
+              "counts_standardized": 1.236204529492731,
+              "events": 5.306602538774405
+            },
+            "2": {
+              "energy": 1.2744983471874523,
+              "log_power": 2.1134049772113155,
+              "counts_standardized": 1.1004719328025883,
+              "events": 4.705699686788146
+            }
+          }
+        },
+        "linear_both": {
+          "summary": {
+            "energy": 1.8333017574440946,
+            "log_power": 3.056953423292398,
+            "counts_standardized": 0.8196922198616371,
+            "events": 3.4251743369325696
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.864947215572098,
+              "log_power": 3.1496106133305406,
+              "counts_standardized": 0.800612324583995,
+              "events": 3.341987859421924
+            },
+            "1": {
+              "energy": 1.7610000000285226,
+              "log_power": 2.8811190941415643,
+              "counts_standardized": 0.8676936526835405,
+              "events": 3.622922424975197
+            },
+            "2": {
+              "energy": 1.8739580567316632,
+              "log_power": 3.1401305624050893,
+              "counts_standardized": 0.7907706823173758,
+              "events": 3.3106127264005885
+            }
+          }
+        },
+        "scratch-241_neural": {
+          "summary": {
+            "energy": 1.916580036345828,
+            "log_power": 3.1318363435752654,
+            "counts_standardized": 0.8518250419311578,
+            "events": 3.5438200404396376
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.835102322878763,
+              "log_power": 2.970802385353687,
+              "counts_standardized": 0.833406164309402,
+              "events": 3.4543362959209767
+            },
+            "1": {
+              "energy": 1.9355374630303417,
+              "log_power": 3.1494134566961134,
+              "counts_standardized": 0.8878105994252213,
+              "events": 3.704064682750627
+            },
+            "2": {
+              "energy": 1.979100323128379,
+              "log_power": 3.275293188675995,
+              "counts_standardized": 0.8342583620588501,
+              "events": 3.4730591426473083
+            }
+          }
+        },
+        "scratch-241_sound": {
+          "summary": {
+            "energy": 1.1336113418697713,
+            "log_power": 1.9868608883662222,
+            "counts_standardized": 1.212810932056378,
+            "events": 5.210905133278543
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1470779368581194,
+              "log_power": 2.0902433564635277,
+              "counts_standardized": 1.2418344485887582,
+              "events": 5.368367827186908
+            },
+            "1": {
+              "energy": 1.1133588331383792,
+              "log_power": 1.9818966075599318,
+              "counts_standardized": 1.2758942722182613,
+              "events": 5.473462659657654
+            },
+            "2": {
+              "energy": 1.140397255612815,
+              "log_power": 1.888442701075207,
+              "counts_standardized": 1.1207040753621145,
+              "events": 4.790884912991068
+            }
+          }
+        },
+        "scratch-241_both": {
+          "summary": {
+            "energy": 1.6380408850127903,
+            "log_power": 2.6680181885423813,
+            "counts_standardized": 0.8527766569448612,
+            "events": 3.5744788506925054
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.6305044277106175,
+              "log_power": 2.6676694011757522,
+              "counts_standardized": 0.8470253700707205,
+              "events": 3.556540950219431
+            },
+            "1": {
+              "energy": 1.5886715141344596,
+              "log_power": 2.544948668879121,
+              "counts_standardized": 0.9045562775883769,
+              "events": 3.7848252129849356
+            },
+            "2": {
+              "energy": 1.6949467131932936,
+              "log_power": 2.791436495572271,
+              "counts_standardized": 0.8067483231754861,
+              "events": 3.38207038887315
+            }
+          }
+        },
+        "scratch-487_neural": {
+          "summary": {
+            "energy": 1.6685025621737282,
+            "log_power": 2.6916929606454567,
+            "counts_standardized": 0.8577427437960634,
+            "events": 3.564886989901648
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.6146167835100158,
+              "log_power": 2.5869843552246365,
+              "counts_standardized": 0.837804108623321,
+              "events": 3.4639207809707613
+            },
+            "1": {
+              "energy": 1.6880701468435113,
+              "log_power": 2.712809426050425,
+              "counts_standardized": 0.8948254748713678,
+              "events": 3.730758638905002
+            },
+            "2": {
+              "energy": 1.7028207561676576,
+              "log_power": 2.7752851006613097,
+              "counts_standardized": 0.8405986478935015,
+              "events": 3.4999815498291804
+            }
+          }
+        },
+        "scratch-487_sound": {
+          "summary": {
+            "energy": 1.1428952064090774,
+            "log_power": 2.0295136015633957,
+            "counts_standardized": 1.1423062465511584,
+            "events": 4.881022555879475
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.159423386066103,
+              "log_power": 2.128458252184897,
+              "counts_standardized": 1.1624762050261082,
+              "events": 4.99845289060988
+            },
+            "1": {
+              "energy": 1.1201043387579253,
+              "log_power": 2.0217719477743588,
+              "counts_standardized": 1.1975403259958322,
+              "events": 5.108228500293842
+            },
+            "2": {
+              "energy": 1.1491578944032035,
+              "log_power": 1.9383106047309304,
+              "counts_standardized": 1.0669022086315352,
+              "events": 4.536386276734701
+            }
+          }
+        },
+        "scratch-487_both": {
+          "summary": {
+            "energy": 1.5858399068763742,
+            "log_power": 2.607383223573203,
+            "counts_standardized": 0.8175867373617268,
+            "events": 3.398349919410134
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.5669915456044579,
+              "log_power": 2.5937155406369077,
+              "counts_standardized": 0.8025005215906492,
+              "events": 3.331758796160983
+            },
+            "1": {
+              "energy": 1.5580252521000026,
+              "log_power": 2.5320028239513945,
+              "counts_standardized": 0.8685534700532296,
+              "events": 3.6078357754773664
+            },
+            "2": {
+              "energy": 1.6325029229246626,
+              "log_power": 2.6964313061313074,
+              "counts_standardized": 0.7817062204413018,
+              "events": 3.2554551865920525
+            }
+          }
+        },
+        "scratch-769_neural": {
+          "summary": {
+            "energy": 1.7452248506085393,
+            "log_power": 2.8085351927190083,
+            "counts_standardized": 0.8569308478561478,
+            "events": 3.5658902007510016
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.7063572953073702,
+              "log_power": 2.7365667447263924,
+              "counts_standardized": 0.8343172839178439,
+              "events": 3.4531358670256
+            },
+            "1": {
+              "energy": 1.71704481175612,
+              "log_power": 2.732385547564053,
+              "counts_standardized": 0.8980680001672565,
+              "events": 3.753106204743772
+            },
+            "2": {
+              "energy": 1.8122724447621281,
+              "log_power": 2.956653285866579,
+              "counts_standardized": 0.8384072594833433,
+              "events": 3.491428530483634
+            }
+          }
+        },
+        "scratch-769_sound": {
+          "summary": {
+            "energy": 1.178295407054372,
+            "log_power": 2.006172762447192,
+            "counts_standardized": 1.2368222149728934,
+            "events": 5.334161084492976
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1495648571493873,
+              "log_power": 2.0151541195693152,
+              "counts_standardized": 1.2677273694847457,
+              "events": 5.502273465991899
+            },
+            "1": {
+              "energy": 1.1384368977626103,
+              "log_power": 1.9413576762316367,
+              "counts_standardized": 1.290317510722305,
+              "events": 5.553694334974199
+            },
+            "2": {
+              "energy": 1.246884466251119,
+              "log_power": 2.0620064915406235,
+              "counts_standardized": 1.152421764711629,
+              "events": 4.94651545251283
+            }
+          }
+        },
+        "scratch-769_both": {
+          "summary": {
+            "energy": 1.7710851976807627,
+            "log_power": 2.96279590966467,
+            "counts_standardized": 0.865218369182772,
+            "events": 3.6282549958327954
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.7519990428821233,
+              "log_power": 2.947225580726975,
+              "counts_standardized": 0.8514390573827982,
+              "events": 3.574666313594454
+            },
+            "1": {
+              "energy": 1.723681208898382,
+              "log_power": 2.8428097021647356,
+              "counts_standardized": 0.9230191907509109,
+              "events": 3.8646888847516774
+            },
+            "2": {
+              "energy": 1.8375753412617826,
+              "log_power": 3.0983524461022993,
+              "counts_standardized": 0.8211968594146065,
+              "events": 3.4454097891522535
+            }
+          }
+        },
+        "scratch_neural": {
+          "summary": {
+            "energy": 1.7628255181750692,
+            "log_power": 2.8457052651598196,
+            "counts_standardized": 0.8481558195626816,
+            "events": 3.52705387319172
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.7082124734081623,
+              "log_power": 2.739528479614712,
+              "counts_standardized": 0.8298218282458555,
+              "events": 3.434561407797554
+            },
+            "1": {
+              "energy": 1.762023614201007,
+              "log_power": 2.8227528956929504,
+              "counts_standardized": 0.88514511098419,
+              "events": 3.693650283001007
+            },
+            "2": {
+              "energy": 1.8182404669160377,
+              "log_power": 2.9748344201717956,
+              "counts_standardized": 0.8295005194579996,
+              "events": 3.4529499287765972
+            }
+          }
+        },
+        "scratch_sound": {
+          "summary": {
+            "energy": 1.1403529234138803,
+            "log_power": 1.9831128155898956,
+            "counts_standardized": 1.1948155262846667,
+            "events": 5.13157352237658
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1440157537307385,
+              "log_power": 2.0612258871998352,
+              "counts_standardized": 1.2214504503751618,
+              "events": 5.279048574590399
+            },
+            "1": {
+              "energy": 1.1118292902270326,
+              "log_power": 1.9572112883763224,
+              "counts_standardized": 1.2523930988049239,
+              "events": 5.369465174602801
+            },
+            "2": {
+              "energy": 1.1652137262838695,
+              "log_power": 1.9309012711935294,
+              "counts_standardized": 1.1106030296739144,
+              "events": 4.746206817936538
+            }
+          }
+        },
+        "scratch_both": {
+          "summary": {
+            "energy": 1.6573300087113487,
+            "log_power": 2.7282595744418576,
+            "counts_standardized": 0.8361590954927354,
+            "events": 3.493648151222916
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.6419103684908207,
+              "log_power": 2.717256176762527,
+              "counts_standardized": 0.8253644750691668,
+              "events": 3.450577369629642
+            },
+            "1": {
+              "energy": 1.6162199363898528,
+              "log_power": 2.6220113952725237,
+              "counts_standardized": 0.8906775679145938,
+              "events": 3.717106113235982
+            },
+            "2": {
+              "energy": 1.713859721253372,
+              "log_power": 2.845511151290522,
+              "counts_standardized": 0.7924352434944455,
+              "events": 3.3132609708031246
+            }
+          }
+        },
+        "transfer-241_neural": {
+          "summary": {
+            "energy": 1.8688942434242948,
+            "log_power": 3.066160279185722,
+            "counts_standardized": 0.8718964091462977,
+            "events": 3.626369628394554
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.8317135061864314,
+              "log_power": 2.995217430671225,
+              "counts_standardized": 0.8412234927232526,
+              "events": 3.4873523470838714
+            },
+            "1": {
+              "energy": 1.877115794140319,
+              "log_power": 3.0744928636054962,
+              "counts_standardized": 0.9152740127282246,
+              "events": 3.8139160125358846
+            },
+            "2": {
+              "energy": 1.8978534299461336,
+              "log_power": 3.1287705432804462,
+              "counts_standardized": 0.8591917219874159,
+              "events": 3.577840525563906
+            }
+          }
+        },
+        "transfer-241_sound": {
+          "summary": {
+            "energy": 1.0928682928879099,
+            "log_power": 1.91086864011259,
+            "counts_standardized": 1.2760267699311938,
+            "events": 5.500533856629377
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.097364692632418,
+              "log_power": 1.9700848835251308,
+              "counts_standardized": 1.3113643654402374,
+              "events": 5.690713619343693
+            },
+            "1": {
+              "energy": 1.0647486144533438,
+              "log_power": 1.873964285317406,
+              "counts_standardized": 1.329020184735143,
+              "events": 5.7187089510777485
+            },
+            "2": {
+              "energy": 1.1164915715779677,
+              "log_power": 1.8885567514952333,
+              "counts_standardized": 1.187695759618201,
+              "events": 5.092178999466688
+            }
+          }
+        },
+        "transfer-241_both": {
+          "summary": {
+            "energy": 1.8458545171839813,
+            "log_power": 3.162833257140324,
+            "counts_standardized": 0.9183769933456564,
+            "events": 3.8598194808339965
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.8446369657104342,
+              "log_power": 3.1729733140902208,
+              "counts_standardized": 0.9069179330994339,
+              "events": 3.825706772599967
+            },
+            "1": {
+              "energy": 1.8411733752845694,
+              "log_power": 3.135405129758752,
+              "counts_standardized": 0.9760199760417761,
+              "events": 4.096280861696909
+            },
+            "2": {
+              "energy": 1.85175321055694,
+              "log_power": 3.1801213275719986,
+              "counts_standardized": 0.8721930708957593,
+              "events": 3.6574708082051135
+            }
+          }
+        },
+        "transfer-487_neural": {
+          "summary": {
+            "energy": 1.8066068596812144,
+            "log_power": 2.9109340661095593,
+            "counts_standardized": 0.8385468887167372,
+            "events": 3.4912895388618366
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.7834893608261957,
+              "log_power": 2.871861814780986,
+              "counts_standardized": 0.8147856539475661,
+              "events": 3.3719515089256022
+            },
+            "1": {
+              "energy": 1.7759622386097271,
+              "log_power": 2.8184385376917707,
+              "counts_standardized": 0.8795906731315312,
+              "events": 3.675580882840453
+            },
+            "2": {
+              "energy": 1.8603689796077203,
+              "log_power": 3.042501845855921,
+              "counts_standardized": 0.8212643390711147,
+              "events": 3.4263362248194555
+            }
+          }
+        },
+        "transfer-487_sound": {
+          "summary": {
+            "energy": 1.2177230683093694,
+            "log_power": 2.0811995186996968,
+            "counts_standardized": 1.2015506801646543,
+            "events": 5.176190901175233
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1981553800414466,
+              "log_power": 2.099366164005117,
+              "counts_standardized": 1.2332008882018592,
+              "events": 5.3447327632634964
+            },
+            "1": {
+              "energy": 1.173004638809175,
+              "log_power": 2.006897020495475,
+              "counts_standardized": 1.256062219726995,
+              "events": 5.401095713521506
+            },
+            "2": {
+              "energy": 1.2820091860774867,
+              "log_power": 2.1373353715984993,
+              "counts_standardized": 1.1153889325651078,
+              "events": 4.782744226740698
+            }
+          }
+        },
+        "transfer-487_both": {
+          "summary": {
+            "energy": 1.744786358799389,
+            "log_power": 2.8929413864641496,
+            "counts_standardized": 0.8323731811010969,
+            "events": 3.4789556367202152
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.756409539340929,
+              "log_power": 2.9453219038303784,
+              "counts_standardized": 0.8194383270674305,
+              "events": 3.424998684724464
+            },
+            "1": {
+              "energy": 1.6878844281058996,
+              "log_power": 2.747288512550959,
+              "counts_standardized": 0.8870886207764704,
+              "events": 3.7046232646251176
+            },
+            "2": {
+              "energy": 1.7900651089513386,
+              "log_power": 2.9862137430111115,
+              "counts_standardized": 0.7905925954593899,
+              "events": 3.3072449608110652
+            }
+          }
+        },
+        "transfer-769_neural": {
+          "summary": {
+            "energy": 1.8931867952573338,
+            "log_power": 3.1003384576219175,
+            "counts_standardized": 0.8900201389510976,
+            "events": 3.7051955381729815
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.87265857595171,
+              "log_power": 3.089915761568428,
+              "counts_standardized": 0.8554633434391578,
+              "events": 3.5356800677352584
+            },
+            "1": {
+              "energy": 1.887732490916993,
+              "log_power": 3.0483641114862716,
+              "counts_standardized": 0.9121430314712551,
+              "events": 3.809229474921661
+            },
+            "2": {
+              "energy": 1.9191693189032983,
+              "log_power": 3.1627354998110535,
+              "counts_standardized": 0.90245404194288,
+              "events": 3.7706770718620253
+            }
+          }
+        },
+        "transfer-769_sound": {
+          "summary": {
+            "energy": 1.2440696696816165,
+            "log_power": 2.13968114078884,
+            "counts_standardized": 1.1430498390116803,
+            "events": 4.904849022883269
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1927394393828472,
+              "log_power": 2.0826477965046095,
+              "counts_standardized": 1.1649218840556017,
+              "events": 5.030626615914569
+            },
+            "1": {
+              "energy": 1.179130767048635,
+              "log_power": 2.0146508036465236,
+              "counts_standardized": 1.1866113386627737,
+              "events": 5.079230859805689
+            },
+            "2": {
+              "energy": 1.3603388026133674,
+              "log_power": 2.321744822215388,
+              "counts_standardized": 1.0776162943166663,
+              "events": 4.604689592929549
+            }
+          }
+        },
+        "transfer-769_both": {
+          "summary": {
+            "energy": 1.9488292873279776,
+            "log_power": 3.36689507612198,
+            "counts_standardized": 0.8283179673796806,
+            "events": 3.455432817769303
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.9485997486466857,
+              "log_power": 3.3892928901851267,
+              "counts_standardized": 0.8108497754285934,
+              "events": 3.3794391120926086
+            },
+            "1": {
+              "energy": 1.8902816740350668,
+              "log_power": 3.2235199036831843,
+              "counts_standardized": 0.8764079442981672,
+              "events": 3.6480389994065643
+            },
+            "2": {
+              "energy": 2.0076064393021804,
+              "log_power": 3.4878724344976275,
+              "counts_standardized": 0.797696182412281,
+              "events": 3.3388203418087365
+            }
+          }
+        },
+        "transfer_neural": {
+          "summary": {
+            "energy": 1.843139171400745,
+            "log_power": 2.99757857541088,
+            "counts_standardized": 0.85559519947443,
+            "events": 3.5597668863601917
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.8192496475883493,
+              "log_power": 2.9633321170195965,
+              "counts_standardized": 0.8276994262008658,
+              "events": 3.424653785385185
+            },
+            "1": {
+              "energy": 1.8316793824902478,
+              "log_power": 2.945955330458128,
+              "counts_standardized": 0.8906449577912935,
+              "events": 3.716733989913715
+            },
+            "2": {
+              "energy": 1.8784884841236376,
+              "log_power": 3.083448278754915,
+              "counts_standardized": 0.8484412144311306,
+              "events": 3.5379128837816736
+            }
+          }
+        },
+        "transfer_sound": {
+          "summary": {
+            "energy": 1.1725784374014927,
+            "log_power": 2.0147752461167414,
+            "counts_standardized": 1.202271583267991,
+            "events": 5.174863369979591
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1528561473465258,
+              "log_power": 2.030722507916691,
+              "counts_standardized": 1.2320507084790806,
+              "events": 5.337364161618894
+            },
+            "1": {
+              "energy": 1.1283435356199176,
+              "log_power": 1.941666852322873,
+              "counts_standardized": 1.2525803099193673,
+              "events": 5.380459769404193
+            },
+            "2": {
+              "energy": 1.2365356292380347,
+              "log_power": 2.0719363781106606,
+              "counts_standardized": 1.1221837314055259,
+              "events": 4.806766178915688
+            }
+          }
+        },
+        "transfer_both": {
+          "summary": {
+            "energy": 1.8389445719089934,
+            "log_power": 3.1232377706698564,
+            "counts_standardized": 0.8517375937697701,
+            "events": 3.5635457387577656
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.8399692846463973,
+              "log_power": 3.1447244295789556,
+              "counts_standardized": 0.8377375192323295,
+              "events": 3.5087302390722575
+            },
+            "1": {
+              "energy": 1.7999409242820177,
+              "log_power": 3.020594015349653,
+              "counts_standardized": 0.9047552739584445,
+              "events": 3.779315225932684
+            },
+            "2": {
+              "energy": 1.8769235067985652,
+              "log_power": 3.20439486708096,
+              "counts_standardized": 0.8127199881185364,
+              "events": 3.4025917512683552
+            }
+          }
+        },
+        "shifted_scratch_neural": {
+          "summary": {
+            "energy": 1.8961370980059478,
+            "log_power": 3.067891425418956,
+            "counts_standardized": 0.8994361399284472,
+            "events": 3.7636340917125164
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.848933083316338,
+              "log_power": 2.978250010620741,
+              "counts_standardized": 0.8600959867468286,
+              "events": 3.545978294660482
+            },
+            "1": {
+              "energy": 1.8593570968092885,
+              "log_power": 2.9999467064051326,
+              "counts_standardized": 0.9126626963456009,
+              "events": 3.847582629817229
+            },
+            "2": {
+              "energy": 1.980121113892217,
+              "log_power": 3.225477559230994,
+              "counts_standardized": 0.9255497366929121,
+              "events": 3.8973413506598384
+            }
+          }
+        },
+        "shifted_scratch_both": {
+          "summary": {
+            "energy": 1.7784066305396076,
+            "log_power": 2.9287163001534906,
+            "counts_standardized": 0.8949737077215628,
+            "events": 3.7757972310080548
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.732786972957217,
+              "log_power": 2.8471615109804715,
+              "counts_standardized": 0.8239243610545043,
+              "events": 3.4415634219591533
+            },
+            "1": {
+              "energy": 1.763383094682154,
+              "log_power": 2.902077911420927,
+              "counts_standardized": 0.9476962543027672,
+              "events": 4.015668336019836
+            },
+            "2": {
+              "energy": 1.8390498239794517,
+              "log_power": 3.036909478059073,
+              "counts_standardized": 0.9133005078074168,
+              "events": 3.870159935045175
+            }
+          }
+        },
+        "shifted_transfer_neural": {
+          "summary": {
+            "energy": 1.9373782124623595,
+            "log_power": 3.1542058712609222,
+            "counts_standardized": 0.890961358365145,
+            "events": 3.7255706153123853
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.9258355916123384,
+              "log_power": 3.138858335388987,
+              "counts_standardized": 0.8621716154907887,
+              "events": 3.556184180510166
+            },
+            "1": {
+              "energy": 1.8817768483255848,
+              "log_power": 3.0413773747248225,
+              "counts_standardized": 0.900962287181045,
+              "events": 3.7927945605860107
+            },
+            "2": {
+              "energy": 2.004522197449156,
+              "log_power": 3.282381903668957,
+              "counts_standardized": 0.9097501724236016,
+              "events": 3.827733104840978
+            }
+          }
+        },
+        "shifted_transfer_both": {
+          "summary": {
+            "energy": 1.9210436587751403,
+            "log_power": 3.237556289208586,
+            "counts_standardized": 0.8957371231539603,
+            "events": 3.7812112732687204
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.887340329790085,
+              "log_power": 3.17213556694185,
+              "counts_standardized": 0.8235303640594325,
+              "events": 3.4407536974629127
+            },
+            "1": {
+              "energy": 1.890776433740002,
+              "log_power": 3.1615872275413803,
+              "counts_standardized": 0.9507469847793284,
+              "events": 4.031170528139822
+            },
+            "2": {
+              "energy": 1.985014212795334,
+              "log_power": 3.378946073142528,
+              "counts_standardized": 0.9129340206231197,
+              "events": 3.871709594203427
+            }
+          }
+        },
+        "default_neural": {
+          "summary": {
+            "energy": 1.843139171400745,
+            "log_power": 2.99757857541088,
+            "counts_standardized": 0.85559519947443,
+            "events": 3.5597668863601917
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.8192496475883493,
+              "log_power": 2.9633321170195965,
+              "counts_standardized": 0.8276994262008658,
+              "events": 3.424653785385185
+            },
+            "1": {
+              "energy": 1.8316793824902478,
+              "log_power": 2.945955330458128,
+              "counts_standardized": 0.8906449577912935,
+              "events": 3.716733989913715
+            },
+            "2": {
+              "energy": 1.8784884841236376,
+              "log_power": 3.083448278754915,
+              "counts_standardized": 0.8484412144311306,
+              "events": 3.5379128837816736
+            }
+          }
+        },
+        "default_sound": {
+          "summary": {
+            "energy": 1.1403529234138803,
+            "log_power": 1.9831128155898956,
+            "counts_standardized": 0.8715242117556133,
+            "events": 3.653014430812761
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1440157537307385,
+              "log_power": 2.0612258871998352,
+              "counts_standardized": 0.8606780599579442,
+              "events": 3.593119116645446
+            },
+            "1": {
+              "energy": 1.1118292902270326,
+              "log_power": 1.9572112883763224,
+              "counts_standardized": 0.8779590910877335,
+              "events": 3.6993552238545955
+            },
+            "2": {
+              "energy": 1.1652137262838695,
+              "log_power": 1.9309012711935294,
+              "counts_standardized": 0.875935484221162,
+              "events": 3.6665689519382414
+            }
+          }
+        },
+        "default_both": {
+          "summary": {
+            "energy": 1.1403529234138803,
+            "log_power": 1.9831128155898956,
+            "counts_standardized": 0.85559519947443,
+            "events": 3.5597668863601917
+          },
+          "motifs": {
+            "0": {
+              "energy": 1.1440157537307385,
+              "log_power": 2.0612258871998352,
+              "counts_standardized": 0.8276994262008658,
+              "events": 3.424653785385185
+            },
+            "1": {
+              "energy": 1.1118292902270326,
+              "log_power": 1.9572112883763224,
+              "counts_standardized": 0.8906449577912935,
+              "events": 3.716733989913715
+            },
+            "2": {
+              "energy": 1.1652137262838695,
+              "log_power": 1.9309012711935294,
+              "counts_standardized": 0.8484412144311306,
+              "events": 3.5379128837816736
+            }
+          }
+        }
+      }
+    }
+  ],
+  "source_tuning": {
+    "mean": {
+      "energy": 1.419934741306034,
+      "counts_standardized": 0.862957753833722,
+      "joint": 1.2528416450643403
+    },
+    "last": {
+      "energy": 1.1432860680771146,
+      "counts_standardized": 1.005938170985742,
+      "joint": 1.1020816989497029
+    },
+    "clock": {
+      "energy": 1.370362182147801,
+      "counts_standardized": 0.640194407494908,
+      "joint": 1.151311849751933
+    },
+    "linear_neural": {
+      "energy": 1.3456819327548146,
+      "counts_standardized": 0.6739056874066591,
+      "joint": 1.1441490591503678
+    },
+    "linear_sound": {
+      "energy": 1.0183573316105388,
+      "counts_standardized": 1.3341647665947676,
+      "joint": 1.1130995621058073
+    },
+    "linear_both": {
+      "energy": 1.4563564218750054,
+      "counts_standardized": 0.7151366773654114,
+      "joint": 1.233990498522127
+    },
+    "scratch_neural": {
+      "energy": 1.2948316130787134,
+      "counts_standardized": 0.6641918633302504,
+      "joint": 1.1056396881541743
+    },
+    "scratch_sound": {
+      "energy": 0.8851743320172484,
+      "counts_standardized": 1.301639223471284,
+      "joint": 1.010113799453459
+    },
+    "scratch_both": {
+      "energy": 1.2985306232320992,
+      "counts_standardized": 0.706440043720332,
+      "joint": 1.120903449378569
+    },
+    "transfer_neural": {
+      "energy": 1.1982362515039064,
+      "counts_standardized": 0.6582173302938993,
+      "joint": 1.0362305751409042
+    },
+    "transfer_sound": {
+      "energy": 0.9955457441339439,
+      "counts_standardized": 1.2596291984346781,
+      "joint": 1.0747707804241642
+    },
+    "transfer_both": {
+      "energy": 1.314572017470544,
+      "counts_standardized": 0.7064596097069707,
+      "joint": 1.132138295141472
+    }
+  },
+  "selected": {
+    "neural": {
+      "energy": "transfer_neural",
+      "counts_standardized": "transfer_neural"
+    },
+    "sound": {
+      "energy": "scratch_sound",
+      "counts_standardized": "mean"
+    },
+    "both": {
+      "energy": "scratch_sound",
+      "counts_standardized": "transfer_neural"
+    }
+  },
+  "independent_checks": 1332
+}

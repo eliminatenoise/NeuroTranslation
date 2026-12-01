@@ -136,3 +136,9 @@ Open the game from its menu or desktop launcher and press **C**. The browser use
 - **Virtual brain** ranks three invented unit histories with the same checkpoint. The probabilities apply to the next occupied bin with exactly one spike. The game’s anatomical brain colours remain simulated. Neither camera nor speech supplies neural measurements.
 
 The checkpoint digest appears after a successful forecast. The camera, timestamped stills, archive playback and virtual arm share the landmark-motion head. The virtual spike example uses the rat unit-ranking head. For human camera use, this experimental model transfers from tracked animal movement. It predicts two-dimensional image positions in pixels. No physical-device accuracy figure has been established.
+
+## Finding a hand the camera missed
+
+Press C, choose Live camera or Recorded video, then choose one or both hands. Select Start camera or Play video. If the tracker loses a hand, you can turn on “Search smaller image regions for missing hands” while you play. The game checks smaller areas inside the same picture. It checks the next frame before accepting a new hand estimate. This takes extra time. Your view of the game keeps the framing you chose.
+
+We tested 48 clips of ten people handling objects. Count one hand in one frame as one estimate. The search kept all 1,791 estimates the game already had and added 161. A separate motion-capture system placed 152 of the additions on the expected hand. Five were on the wrong hand, all from the colour camera. Four were too uncertain to classify. On the test computer a typical clip took 45% longer to process, using the median across clips. An object can still hide a finger even when the game shows a bend estimate for it. [HOT3D recordings and reference system](https://facebookresearch.github.io/hot3d/)

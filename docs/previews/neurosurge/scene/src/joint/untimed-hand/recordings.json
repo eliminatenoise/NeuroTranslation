@@ -1,0 +1,31 @@
+{
+  "examples": [
+    {
+      "id": "postures",
+      "title": "Hand postures",
+      "file": "glove-1.bin",
+      "person": 5,
+      "exercise": 1,
+      "frames": 440,
+      "first_bin": 5460,
+      "bin_ms": 50,
+      "sha256": "dc296ae89acc1c98f0ecc5cc2c8498c4fa6ba54d62c211640c76e970afa1d17f",
+      "member": "s_32_angles/S32_E1_A1.mat",
+      "member_sha256": "fd35b523227e4a2912d443bac1179d39b39620d0846d2ed6ad4dcc58c2e36a72"
+    },
+    {
+      "id": "grasps",
+      "title": "Object grasps",
+      "file": "glove-2.bin",
+      "person": 5,
+      "exercise": 2,
+      "frames": 440,
+      "first_bin": 13306,
+      "bin_ms": 50,
+      "sha256": "1bff9c8498a75eb84a4c50954bb73e5f155232868bb63e64a3311be152d5b4e3",
+      "member": "s_32_angles/S32_E2_A1.mat",
+      "member_sha256": "8050e3229a053024b11d5b9357806b4b8fbc23b8337f17f08a6f45b0c6e8e7d4"
+    }
+  ],
+  "attribution": "Néstor J. Jarque-Bou, Manfredo Atzori and Henning Müller. The extracts contain twelve angle estimates averaged into consecutive 50 ms bins. Both demonstrations were selected by original cue and repetition, before examining their forecast errors; the plotted forecasts themselves do not use those fields."
+}

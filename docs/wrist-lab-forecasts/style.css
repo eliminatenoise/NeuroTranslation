@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, sans-serif;
+  --ink: #162335;
+  --muted: #495f74;
+  --line: #d7e0e7;
+  --surface: #f1f5f8;
+  --blue: #1857a0;
+  color: var(--ink);
+  background: #e8eef3;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { max-width: 78rem; margin: 0 auto; padding: clamp(1rem, 4vw, 3.25rem); }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.1rem, 6vw, 4rem); letter-spacing: -.055em; line-height: 1.03; }
+h2 { font-size: clamp(1.25rem, 3vw, 1.7rem); letter-spacing: -.035em; }
+h3 { font-size: 1rem; }
+p { line-height: 1.55; }
+a { color: #134f93; text-underline-offset: .17em; }
+nav { display: flex; gap: 1.3rem; margin: 0 0 1.4rem; }
+.intro { margin: .6rem 0 1.7rem; }
+.intro > p { max-width: 39rem; color: var(--muted); margin-top: .85rem; font-size: 1.05rem; }
+.controls { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .75rem; margin-bottom: .85rem; }
+.controls label { min-width: 0; display: grid; gap: .45rem; padding: .85rem .9rem; background: #fff; border: 1px solid var(--line); border-radius: .75rem; font-weight: 650; font-size: .87rem; }
+select, button { min-height: 2.65rem; border: 1px solid #9dabb9; border-radius: .5rem; font: inherit; color: var(--ink); background: #fff; }
+select { width: 100%; padding: .5rem; font-weight: 500; }
+button { padding: .5rem .9rem; cursor: pointer; }
+button:hover { background: #edf4fb; }
+button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #2879d2; outline-offset: 2px; }
+#reveal { background: #194e8b; border-color: #194e8b; color: #fff; white-space: nowrap; }
+#reveal:hover { background: #123d70; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(.95rem, 3vw, 1.55rem); margin: 0 0 .85rem; }
+.panel-heading { display: flex; align-items: start; justify-content: space-between; gap: .85rem; }
+.panel-heading p, #lab-fact { color: var(--muted); margin-top: .38rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .45rem; margin: .9rem 0 .5rem; }
+.legend button { font-size: .83rem; min-height: 2.15rem; display: inline-flex; gap: .45rem; align-items: center; padding: .25rem .6rem; }
+.legend button[aria-pressed=false] { color: #64798b; background: var(--surface); }
+.swatch { width: .66rem; height: .66rem; border: 2px solid transparent; border-radius: 50%; background: var(--color); }
+.legend button[aria-pressed=false] .swatch { background: transparent; border-color: var(--color); }
+canvas { display: block; width: 100%; }
+#torque { height: clamp(240px, 36vw, 365px); }
+.caption { margin-top: .6rem; font-size: .89rem; color: var(--muted); }
+.motion { margin-top: 1rem; padding: .9rem 0 0; border-top: 1px solid var(--line); }
+#motion { height: 80px; }
+#measured { margin-top: .4rem; color: var(--muted); }
+.table-scroll { overflow-x: auto; margin-top: .65rem; }
+table { width: 100%; min-width: 31rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--line); }
+thead th { font-size: .85rem; background: var(--surface); line-height: 1.3; }
+thead span { color: var(--muted); font-weight: 400; }
+tbody th { font-weight: 610; }
+tr.best td:last-child { font-weight: 720; color: #124d46; }
+details { margin-top: .9rem; }
+summary { cursor: pointer; color: #134f93; }
+footer { margin: 1.4rem 0 .65rem; font-size: .89rem; color: var(--muted); }
+footer p + p { margin-top: .5rem; }
+.guide { max-width: 50rem; }
+.guide .panel > * + * { margin-top: .85rem; }
+.guide ul, .guide ol { padding-left: 1.4rem; line-height: 1.65; }
+
+@media (max-width: 780px) {
+  .controls { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+@media (max-width: 465px) {
+  main { padding: .85rem; }
+  .controls { gap: .45rem; }
+  .controls label { padding: .65rem .55rem; }
+  .panel-heading { flex-direction: column; }
+  #reveal { width: 100%; white-space: normal; }
+  table { min-width: 0; }
+  th, td { padding: .48rem .32rem; }
+  .results table { font-size: .78rem; }
+  .results thead th { font-size: .72rem; }
+}

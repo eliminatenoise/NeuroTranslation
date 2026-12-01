@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floor Force Forecasts · Simple</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to guide</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <p class="product">NeuroTranslate 0.1</p>
+      <nav aria-label="Replay and guides">
+        <a href="index.html">Replay</a>
+        <a href="simple.html" aria-current="page">Simple</a>
+        <a href="technical.html">Technical</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap guide">
+    <header class="intro">
+      <h1>Floor Force Forecasts</h1>
+      <p class="edition">Simple</p>
+      <p>When the last 80 milliseconds of force readings were withheld, the adaptive blend made smaller errors than a force-only forecast on all nine people in a separate check. The average error fell by 9.2%. With force available right up to the forecast, the three methods used the same estimate.</p>
+    </header>
+
+    <section aria-labelledby="replay-guide">
+      <h2 id="replay-guide">Replay a recorded example</h2>
+      <ol>
+        <li>Open the <a href="index.html">replay</a>. If you have downloaded the bundle, extract it and open <code>index.html</code> in your browser. The replay works without a connection or an installation.</li>
+        <li>Choose level walking, heel walking, toe walking, step up or step down. Each option is one forecast time from a recorded trial.</li>
+        <li>Choose <strong>Last 80 ms missing</strong> to hide the four most recent force bars. A striped area marks those four readings as unavailable. Choose <strong>Available up to forecast</strong> to see all eight. Each bar gives the average force in newtons (N) during 20 milliseconds. The scale follows the visible readings. Open <strong>View force readings by time</strong> to read the values in a table.</li>
+        <li>Compare the three saved forecasts. Then select <strong>Reveal measured impulse</strong> to compare every forecast with the same measured result. The replay shows the size of each error. Changing the task or the gap hides the result again.</li>
+      </ol>
+      <p>Impulse adds up force over time. A steady upward force of 100 newtons for one tenth of a second gives 10 newton-seconds (N·s). Over a step the force changes many times. To get the measured impulse after the forecast, add up all the force samples for the next 100 milliseconds and multiply by the time between samples. The browser reads saved forecasts. The downloadable bundle also contains the frozen model weights in 32-bit floating-point format and a separate, optional Python program that runs the predictor on a CPU.</p>
+    </section>
+
+    <section aria-labelledby="recordings">
+      <h2 id="recordings">Measurements from the supporting leg</h2>
+      <p>The original laboratory used a force plate to measure the force from one supporting foot. Electrodes on the same side recorded voltage from eight muscles. This recording is called surface electromyography, or EMG. The analysis uses the start times and the sample rates in the original files to line up the force and muscle readings. It excludes incomplete windows and any with unusable numbers.</p>
+      <p>Each forecast starts with up to 160 milliseconds of past force split into eight 20-millisecond periods. Each period uses the average force and one number per muscle to describe how large its voltage readings were. For each muscle, square the voltage samples, average those squares and take the square root. For the simulated gap, the joint model still sees muscle readings up to the forecast time. All methods share the same measured outcome after that time. The models receive no person's identity or demographics, task label, motion markers, data rescaled to a whole stride or readings from after the forecast time.</p>
+    </section>
+
+    <section aria-labelledby="methods">
+      <h2 id="methods">Three forecasts from the same window</h2>
+      <p>With the 80 ms gap, the force-only model reads the four available force averages and processes them in one pass. It learned from level, heel and toe walking. The joint model reads force and muscle activity together and reuses the same processing block three times. The joint model trained on a mix that also included stair examples. With all eight force averages present, all three methods use the same three-pass, force-only estimate from the mixed training data.</p>
+      <p>With a gap, the fixed blend takes half of its estimate from the force-only model and half from the joint model. The adaptive blend can give the joint model any share from zero to half. The adaptive rule checks how closely a combination of the muscle signals follows the pattern of force across the first four periods, when both readings are available. It uses only those four periods to set the share, even though the joint forecast uses muscle readings for all eight.</p>
+      <p>To compare shapes, first subtract the average of the four force readings. Divide by that average or by 50 N, whichever is larger. For each muscle, scale its voltage sizes against a typical value, use a logarithm to compress large changes, remove its average across the four periods and scale the remaining variation. Learn one multiplier per muscle to estimate the force shape, with a penalty of 0.01 that discourages large multipliers. The mismatch is the square root of the average squared difference across the four periods.</p>
+      <p>During fitting, set aside one person at a time and estimate their mismatches using the others. With 31 people, this gives one set of mismatches per person, each person contributing equally to the cutoffs. The joint share stays at 50% up to the middle mismatch. It falls steadily to zero at the mismatch at or below which 90% of the weighted values fall. It stays at zero above that cutoff. The final shape estimator uses data from all 31 fitting people. The fitting uses only earlier readings. In a check, changing force inside the gap and muscle readings after the gap began left the shares unchanged. The predictor uses 32-bit arithmetic. The shape fit, blending and scoring use 64-bit arithmetic.</p>
+    </section>
+
+    <section aria-labelledby="outcomes">
+      <h2 id="outcomes">Results from nine separate people</h2>
+      <p>Eight other people were used to check the methods during development. The rule for advancing required at least a 2% cut in average error at the 80 ms gap, no more than 3% extra error on any task or overall with all force readings present, and an improvement in both stair directions. The fixed blend raised heel-walking error by 3.11% and missed the 3% limit. The adaptive blend passed. The models and the adaptive share rule were fixed before testing the separate nine people.</p>
+      <p>The check covered 4,967 forecast times. A step can contribute several adjacent times, so that count is for windows. For every forecast take the size of the difference from the measured result. Average those differences for each person first, then average the people equally. With an 80 ms gap, the average errors were 9.4658 N·s for force only, 8.4685 N·s for the fixed blend and 8.5954 N·s for the adaptive blend. The fixed blend had the lowest overall average in the separate check. The adaptive blend had smaller errors than force only in every person and every task group. The average reduction was 0.8704 N·s. To see how the reduction varies with the choice of people, repeatedly draw nine from the group, allowing a person to be drawn more than once, then recalculate the average reduction. The middle 95% of those estimates ran from 0.5715 to 1.2667 N·s. With all force readings present, the three errors were identical at 4.9357 N·s.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Task results table">
+        <table>
+          <caption>Average error by task with the simulated gap (N·s)</caption>
+          <thead><tr><th scope="col">Task</th><th scope="col">People</th><th scope="col">Windows</th><th scope="col">Force only</th><th scope="col">Fixed blend</th><th scope="col">Adaptive blend</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Level walking</th><td>9</td><td>1,956</td><td>8.6997</td><td>7.6281</td><td>7.8530</td></tr>
+            <tr><th scope="row">Heel walking</th><td>6</td><td>212</td><td>6.1239</td><td>6.0013</td><td>5.9671</td></tr>
+            <tr><th scope="row">Toe walking</th><td>9</td><td>760</td><td>10.0636</td><td>8.3993</td><td>8.7244</td></tr>
+            <tr><th scope="row">Step up</th><td>9</td><td>1,225</td><td>9.6535</td><td>9.2652</td><td>9.0375</td></tr>
+            <tr><th scope="row">Step down</th><td>9</td><td>814</td><td>11.3821</td><td>10.0126</td><td>10.3772</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="limits">
+      <h2 id="limits">Limits of the test</h2>
+      <p>The force-shape estimate from the muscle readings had an average mismatch of 0.05632 on the fitting-person checks. A flat shape gave 0.05586. Using muscle readings 80 ms older gave 0.05608. Lower is better. The shape check gives the adaptive blend a rule for changing its weight based on these data. Its results leave the biological meaning and signal reliability of that weight unestablished.</p>
+      <p>The evidence applies to archived laboratory contacts and a simulated sensor gap. The separate test checked new people. The joint model's training already included stair examples. Live sensor delays, new populations and clinical use need their own tests. Surface EMG measures muscle voltage. What the nerves were doing remains outside the measurements.</p>
+    </section>
+
+    <footer class="page-footer">
+      <p>The recording equipment and walking tasks are described by <a href="https://doi.org/10.1038/s41597-019-0323-z">Lencioni et al., <cite>Scientific Data</cite> (2019)</a>. The original data are available in <a href="https://doi.org/10.6084/m9.figshare.c.4494755.v1">the Figshare collection</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "title": "NeuroTranslate 0.1 scalp movement-cue decoder",
+  "checkpoint": "motor-cues.safetensors",
+  "sha256": "43efd1a5944de80f0c71e77561c29c8e1e93674b60d062b7fbfe9dd0c63bfba6",
+  "calibration_sha256": "fbf6e9d0beb2f4656630acaced6f234b436d355320af6c391373575a37fc16cb",
+  "sensors": [
+    "Fz",
+    "FC3",
+    "FC1",
+    "FCz",
+    "FC2",
+    "FC4",
+    "C5",
+    "C3",
+    "C1",
+    "Cz",
+    "C2",
+    "C4",
+    "C6",
+    "CP3",
+    "CP1",
+    "CPz",
+    "CP2",
+    "CP4",
+    "P1",
+    "Pz",
+    "P2",
+    "POz"
+  ],
+  "input": "Eight or more causal 0.5 s scalp-power bins for +2 s, including 2 s before the directional cue, and independently band-filtered covariance matrices on the shared montage.",
+  "mixture": {
+    "tangent": 0.5,
+    "pooled": 0.25,
+    "specialists": 0.25
+  },
+  "output": "Probability of the second of a known pair of displayed cues. Separate hand-side and hands-versus-feet pairs under movement/imagery instructions.",
+  "scales_and_weights_file": "The selected checkpoint contains each fitted normalization, recurrent weight and covariance-space linear classifier.",
+  "training": "Training and checkpoint attention arrays use FP32. Linear fits and covariance-space representations use float64.",
+  "example": {
+    "participant": "S006",
+    "run": 7,
+    "cue_onset_s": 4.1,
+    "kind": 0,
+    "source_file": "S006R07.edf",
+    "source_sha256": "56b8c705b9c1406546ce90bee6373172f43ec8bb5437aa9772dc2512405e6a17"
+  },
+  "expected_example_probabilities": [
+    0.5206392446063732,
+    0.5694768216326178,
+    0.6023216837267058
+  ]
+}

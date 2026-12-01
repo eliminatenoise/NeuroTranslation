@@ -1,0 +1,59 @@
+{
+  "licence": "CC0 1.0, as declared on the nine individual Figshare records used here.",
+  "attribution": "Tiziana Lencioni, Ilaria Carpinella, Marco Rabuffetti, Alberto Marzegan and Maurizio Ferrarin (2019).",
+  "dataset": "https://doi.org/10.6084/m9.figshare.c.4494755.v1",
+  "study": "https://doi.org/10.1038/s41597-019-0323-z",
+  "example_selection": "First eligible subject, trial and issue time in key order for each task. Published values are past force-bin means, a recorded future integral, and forecasts.",
+  "examples": [
+    {
+      "id": "level",
+      "task": "Walking",
+      "recording_doi": "10.6084/m9.figshare.9784982.v1",
+      "trial_index_zero_based": 1,
+      "issue_ms_after_force_start": 240,
+      "mat_sha256": "84a3a7f53d55a567338de266bf0e2d24560b2eed841032b5d6707a05865bd449"
+    },
+    {
+      "id": "heel",
+      "task": "HeelWalking",
+      "recording_doi": "10.6084/m9.figshare.9785024.v1",
+      "trial_index_zero_based": 33,
+      "issue_ms_after_force_start": 240,
+      "mat_sha256": "94103d54628395fad9d69eedd4f4e1d9493bb6675ccc0c5783c0593dc672e191"
+    },
+    {
+      "id": "toe",
+      "task": "ToeWalking",
+      "recording_doi": "10.6084/m9.figshare.9784982.v1",
+      "trial_index_zero_based": 25,
+      "issue_ms_after_force_start": 240,
+      "mat_sha256": "84a3a7f53d55a567338de266bf0e2d24560b2eed841032b5d6707a05865bd449"
+    },
+    {
+      "id": "step-up",
+      "task": "StepUp",
+      "recording_doi": "10.6084/m9.figshare.9784982.v1",
+      "trial_index_zero_based": 38,
+      "issue_ms_after_force_start": 240,
+      "mat_sha256": "84a3a7f53d55a567338de266bf0e2d24560b2eed841032b5d6707a05865bd449"
+    },
+    {
+      "id": "step-down",
+      "task": "StepDown",
+      "recording_doi": "10.6084/m9.figshare.9784982.v1",
+      "trial_index_zero_based": 34,
+      "issue_ms_after_force_start": 240,
+      "mat_sha256": "84a3a7f53d55a567338de266bf0e2d24560b2eed841032b5d6707a05865bd449"
+    }
+  ],
+  "metric": "Within-person mean absolute error, followed by an equal-weight mean across people.",
+  "evaluation": {
+    "development_people": 8,
+    "evaluation_people": 9,
+    "fit_people": 31,
+    "evaluation_windows": 4967,
+    "forecast_duration_ms": 100,
+    "simulated_force_gap_ms": 80
+  },
+  "scope": "All data are from one laboratory. Original authors provide selected foot-contact recordings. The experiment is offline."
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forecast a body point · NeuroTranslate</title><link rel="stylesheet" href="study.css"></head>
+<body><main><nav><a href="../previews/neurosurge/scene/src/joint/spatial/">3D movement study</a><a href="simple.html">Simple guide</a><a href="technical.html">Technical guide</a><a href="https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/">Open NeuroSurge</a></nav>
+<h1>Forecast a body point</h1><p>Choose a point on a recorded human movement. The model uses five images’ worth of earlier positions to predict where the point will appear 120 milliseconds later.</p>
+<div class="choices"><label>CMU recording<select id="clip"></select></label><label>Body point<select id="point"></select></label><label>Forecast<select id="method"><option value="human">Human motion model</option><option value="zero">Stay at the last point</option></select></label></div>
+<div class="layout"><section class="plot"><canvas id="body" width="720" height="540" aria-label="Projected optical marker positions, selected point and predicted image position"></canvas>
+<p class="legend"><span>● Current position</span><span>◎ Forecast</span><span>× Later position when revealed</span></p>
+<div class="buttons"><button id="left" type="button">Turn left</button><button id="right" type="button">Turn right</button><button id="reset" type="button">Reset view</button></div></section>
+<section class="values"><h2>Image position</h2><p id="forecast" class="value" aria-live="polite"></p><button id="reveal" type="button" aria-pressed="false">Reveal later position</button><p id="observed" aria-live="polite"></p>
+<label>Recorded time <output id="time"></output><input type="range" id="frame" min="4" value="4" step="1"></label><button id="play" type="button">Play recording</button>
+<p>These views are projections of optical markers recorded at Carnegie Mellon. Coordinates and errors are in pixels on this plot. Turning the view changes the projection.</p><a id="source" href="https://mocap.cs.cmu.edu/">Original recording</a></section></div>
+<p id="status" role="status"></p>
+<section><h2>Use a camera or your own video</h2><p>In NeuroSurge, press <strong>C</strong> and choose <strong>Forecast a tracked point</strong>, or press <strong>F</strong> and type <strong>forecast a tracked point</strong>. Choose a body point and a forecast method. Start the camera when ready, or select a local video or timestamped images. The game computes the forecast on your device.</p></section>
+</main><script type="module" src="demo.mjs"></script></body></html>

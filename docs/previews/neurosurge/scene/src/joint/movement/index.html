@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Movement forecasts · NeuroTranslate</title><link rel="stylesheet" href="style.css"></head><body><main>
+<header class="mast"><span>NeuroTranslate 0.1</span><nav aria-label="Reading"><a href="bends/">Elbow and knee replay</a><a href="phone/index.html">Phone and optical motion</a><a href="simple.html">Simple guide</a><a href="technical.html">Technical guide</a></nav></header>
+<h1>Movement forecasts</h1><p class="intro">Choose a recording and give the model the signals it can use. Compare its forecast with what the instruments measured next.</p>
+<section class="controls" aria-label="Forecast settings">
+<label>Recording<select id="record" disabled></select></label>
+<label>Signals available<select id="inputs"><option value="combined">Electrical and body signals</option><option value="neural">Electrical signals only</option><option value="body">Body signals only</option></select></label>
+<label>Forecast method<select id="method"><option value="shared">Shared transformer</option><option value="linear">Linear forecast</option><option value="mean">Fitting average</option><option value="clock">Time in the task</option><option value="native">Research Edition · saved</option><option value="selected">Lowest tuning error · saved</option></select></label>
+</section>
+<p id="context" class="context"></p>
+<section class="plot" aria-label="Recorded history and forecast">
+<div class="plot-head"><label>Measurement<select id="group"></select></label><label>Channel or direction<select id="channel"></select></label><label id="angle-wrap" hidden>Rotate wrist view<input id="angle" type="range" min="-135" max="135" value="28" step="1"></label></div>
+<canvas id="trace" width="960" height="270" role="img" aria-label="Recent measurements and the forecast"></canvas>
+<p id="caption"></p><div class="key"><span class="history">Earlier measurement</span><span class="prediction">Forecast</span><span id="later-key" class="later" hidden>Later measurement</span></div>
+</section>
+<div class="numbers"><div><span>Forecast</span><strong id="forecast">—</strong></div><div><span>Later measurement</span><strong id="measured">Hidden</strong></div><div><span>Absolute error</span><strong id="error">—</strong></div></div>
+<div class="play"><button id="previous" type="button">Previous</button><label>Forecast time<input id="frame" type="range" value="0" min="0" max="0"></label><button id="next" type="button">Next</button><button id="reveal" type="button" aria-pressed="false">Reveal measurement</button></div>
+<p id="time"></p><p id="status" role="status" aria-busy="true">Loading the model.</p>
+<details><summary>Use a local recording</summary><p>Download an example, keep its format and replace the readings with compatible measurements. Choose the matching input signals above. The browser calculates the shared model on your device.</p><p><a id="example" href="examples/HVC.json" download>Download example input</a></p><label>Recording file<input id="upload" type="file" accept=".json,application/json"></label><p id="file-status" role="status"></p></details>
+<footer><a href="NOTICE.md">Recording and model credits</a></footer></main><script type="module" src="viewer.mjs"></script></body></html>

@@ -1,0 +1,413 @@
+{
+  "og": [
+    {
+      "slot": 0,
+      "name": "ax",
+      "unit": "native wrist IMU units"
+    },
+    {
+      "slot": 1,
+      "name": "ay",
+      "unit": "native wrist IMU units"
+    },
+    {
+      "slot": 2,
+      "name": "az",
+      "unit": "native wrist IMU units"
+    },
+    {
+      "slot": 3,
+      "name": "gx",
+      "unit": "native wrist IMU units"
+    },
+    {
+      "slot": 4,
+      "name": "gy",
+      "unit": "native wrist IMU units"
+    },
+    {
+      "slot": 5,
+      "name": "mean of 80 registered tactile cells",
+      "unit": "source counts"
+    },
+    {
+      "slot": 6,
+      "name": "largest of five digit means",
+      "unit": "source counts"
+    },
+    {
+      "slot": 7,
+      "name": "thumb mean of 16 tactile cells",
+      "unit": "source counts"
+    },
+    {
+      "slot": 8,
+      "name": "index mean of 16 tactile cells",
+      "unit": "source counts"
+    },
+    {
+      "slot": 9,
+      "name": "middle mean of 16 tactile cells",
+      "unit": "source counts"
+    },
+    {
+      "slot": 10,
+      "name": "ring mean of 16 tactile cells",
+      "unit": "source counts"
+    },
+    {
+      "slot": 11,
+      "name": "little mean of 16 tactile cells",
+      "unit": "source counts"
+    },
+    {
+      "slot": 12,
+      "name": "same-hand wrist ax",
+      "unit": "source units"
+    },
+    {
+      "slot": 13,
+      "name": "same-hand wrist ay",
+      "unit": "source units"
+    },
+    {
+      "slot": 14,
+      "name": "same-hand wrist az",
+      "unit": "source units"
+    },
+    {
+      "slot": 15,
+      "name": "same-hand wrist gx",
+      "unit": "source units"
+    },
+    {
+      "slot": 16,
+      "name": "same-hand wrist gy",
+      "unit": "source units"
+    },
+    {
+      "slot": 17,
+      "name": "same-hand wrist gz",
+      "unit": "source units"
+    },
+    {
+      "slot": 18,
+      "name": "head ax",
+      "unit": "source units"
+    },
+    {
+      "slot": 19,
+      "name": "head ay",
+      "unit": "source units"
+    },
+    {
+      "slot": 20,
+      "name": "head az",
+      "unit": "source units"
+    },
+    {
+      "slot": 21,
+      "name": "head gx",
+      "unit": "source units"
+    },
+    {
+      "slot": 22,
+      "name": "head gy",
+      "unit": "source units"
+    },
+    {
+      "slot": 23,
+      "name": "head gz",
+      "unit": "source units"
+    },
+    {
+      "slot": 24,
+      "name": "head grx",
+      "unit": "source units"
+    },
+    {
+      "slot": 25,
+      "name": "head gry",
+      "unit": "source units"
+    },
+    {
+      "slot": 26,
+      "name": "head grz",
+      "unit": "source units"
+    }
+  ],
+  "gala": [
+    {
+      "slot": 0,
+      "name": "thumb IP bend estimate",
+      "unit": "radians"
+    },
+    {
+      "slot": 1,
+      "name": "index PIP bend estimate",
+      "unit": "radians"
+    },
+    {
+      "slot": 2,
+      "name": "middle PIP bend estimate",
+      "unit": "radians"
+    },
+    {
+      "slot": 3,
+      "name": "ring PIP bend estimate",
+      "unit": "radians"
+    },
+    {
+      "slot": 4,
+      "name": "little PIP bend estimate",
+      "unit": "radians"
+    },
+    {
+      "slot": 5,
+      "name": "mean of five fingertip normal forces",
+      "unit": "N"
+    },
+    {
+      "slot": 6,
+      "name": "largest of five fingertip normal forces",
+      "unit": "N"
+    },
+    {
+      "slot": 7,
+      "name": "thumb normal force",
+      "unit": "N"
+    },
+    {
+      "slot": 8,
+      "name": "index normal force",
+      "unit": "N"
+    },
+    {
+      "slot": 9,
+      "name": "middle normal force",
+      "unit": "N"
+    },
+    {
+      "slot": 10,
+      "name": "ring normal force",
+      "unit": "N"
+    },
+    {
+      "slot": 11,
+      "name": "little normal force",
+      "unit": "N"
+    },
+    {
+      "slot": 12,
+      "name": "wrist quaternion x",
+      "unit": "unitless"
+    },
+    {
+      "slot": 13,
+      "name": "wrist quaternion y",
+      "unit": "unitless"
+    },
+    {
+      "slot": 14,
+      "name": "wrist quaternion z",
+      "unit": "unitless"
+    },
+    {
+      "slot": 15,
+      "name": "wrist quaternion w",
+      "unit": "unitless"
+    },
+    {
+      "slot": 16,
+      "name": "unavailable",
+      "unit": "NaN"
+    },
+    {
+      "slot": 17,
+      "name": "unavailable",
+      "unit": "NaN"
+    },
+    {
+      "slot": 18,
+      "name": "unavailable",
+      "unit": "NaN"
+    },
+    {
+      "slot": 19,
+      "name": "unavailable",
+      "unit": "NaN"
+    },
+    {
+      "slot": 20,
+      "name": "unavailable",
+      "unit": "NaN"
+    },
+    {
+      "slot": 21,
+      "name": "unavailable",
+      "unit": "NaN"
+    },
+    {
+      "slot": 22,
+      "name": "unavailable",
+      "unit": "NaN"
+    },
+    {
+      "slot": 23,
+      "name": "unavailable",
+      "unit": "NaN"
+    },
+    {
+      "slot": 24,
+      "name": "unavailable",
+      "unit": "NaN"
+    },
+    {
+      "slot": 25,
+      "name": "unavailable",
+      "unit": "NaN"
+    },
+    {
+      "slot": 26,
+      "name": "unavailable",
+      "unit": "NaN"
+    }
+  ],
+  "syn": [
+    {
+      "slot": 0,
+      "name": "thumb fingertip distance to wrist",
+      "unit": "source length units"
+    },
+    {
+      "slot": 1,
+      "name": "index fingertip distance to wrist",
+      "unit": "source length units"
+    },
+    {
+      "slot": 2,
+      "name": "middle fingertip distance to wrist",
+      "unit": "source length units"
+    },
+    {
+      "slot": 3,
+      "name": "ring fingertip distance to wrist",
+      "unit": "source length units"
+    },
+    {
+      "slot": 4,
+      "name": "little fingertip distance to wrist",
+      "unit": "source length units"
+    },
+    {
+      "slot": 5,
+      "name": "mean of 256 tactile cells",
+      "unit": "source units"
+    },
+    {
+      "slot": 6,
+      "name": "maximum of 256 tactile cells",
+      "unit": "source units"
+    },
+    {
+      "slot": 7,
+      "name": "unavailable digit mapping",
+      "unit": "NaN"
+    },
+    {
+      "slot": 8,
+      "name": "unavailable digit mapping",
+      "unit": "NaN"
+    },
+    {
+      "slot": 9,
+      "name": "unavailable digit mapping",
+      "unit": "NaN"
+    },
+    {
+      "slot": 10,
+      "name": "unavailable digit mapping",
+      "unit": "NaN"
+    },
+    {
+      "slot": 11,
+      "name": "unavailable digit mapping",
+      "unit": "NaN"
+    },
+    {
+      "slot": 12,
+      "name": "wrist pose x",
+      "unit": "source length units"
+    },
+    {
+      "slot": 13,
+      "name": "wrist pose y",
+      "unit": "source length units"
+    },
+    {
+      "slot": 14,
+      "name": "wrist pose z",
+      "unit": "source length units"
+    },
+    {
+      "slot": 15,
+      "name": "wrist pose qx",
+      "unit": "unitless"
+    },
+    {
+      "slot": 16,
+      "name": "wrist pose qy",
+      "unit": "unitless"
+    },
+    {
+      "slot": 17,
+      "name": "wrist pose qz",
+      "unit": "unitless"
+    },
+    {
+      "slot": 18,
+      "name": "wrist pose qw",
+      "unit": "unitless"
+    },
+    {
+      "slot": 19,
+      "name": "head pose x",
+      "unit": "source length units"
+    },
+    {
+      "slot": 20,
+      "name": "head pose y",
+      "unit": "source length units"
+    },
+    {
+      "slot": 21,
+      "name": "head pose z",
+      "unit": "source length units"
+    },
+    {
+      "slot": 22,
+      "name": "head pose qx",
+      "unit": "unitless"
+    },
+    {
+      "slot": 23,
+      "name": "head pose qy",
+      "unit": "unitless"
+    },
+    {
+      "slot": 24,
+      "name": "head pose qz",
+      "unit": "unitless"
+    },
+    {
+      "slot": 25,
+      "name": "head pose qw",
+      "unit": "unitless"
+    },
+    {
+      "slot": 26,
+      "name": "thumb-to-index tip span",
+      "unit": "source length units"
+    }
+  ]
+}

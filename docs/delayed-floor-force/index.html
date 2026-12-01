@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Replay three forecasts of upward floor impulse during recorded walking and stair tasks.">
+  <title>Floor Force Forecasts · NeuroTranslate 0.1</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="view.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to replay</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <p class="product">NeuroTranslate 0.1</p>
+      <nav aria-label="Guides and download">
+        <a href="simple.html">Simple</a>
+        <a href="technical.html">Technical</a>
+        <a id="offline-download" href="https://eliminatenoise.github.io/NeuroTranslation/delayed-floor-force/NeuroTranslate-Floor-Force.zip">Download offline bundle</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Floor Force Forecasts</h1>
+      <p>Replay a recorded step. Compare three forecasts of the upward force accumulated over the next 100 ms.</p>
+    </section>
+
+    <noscript><p class="notice">Enable JavaScript to use the replay. The Simple and Technical guides are available without it.</p></noscript>
+    <p id="load-error" class="notice" role="alert" hidden>The saved examples could not load. Extract the full bundle and keep data.js beside index.html.</p>
+    <section id="replay" class="replay" aria-labelledby="replay-title" hidden>
+      <h2 id="replay-title" class="visually-hidden">Replay a forecast</h2>
+      <div class="observations">
+        <div class="controls">
+          <div class="task-control">
+            <label for="example-task">Walking task</label>
+            <select id="example-task"></select>
+          </div>
+          <fieldset>
+            <legend>Force readings</legend>
+            <div class="gap-options">
+              <label class="option" for="gap-0"><input type="radio" name="force-gap" id="gap-0" value="0"><span>Available up to forecast</span></label>
+              <label class="option" for="gap-80"><input type="radio" name="force-gap" id="gap-80" value="80" checked><span>Last 80 ms missing</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <figure class="history">
+          <figcaption id="history-title">
+            <h3>Force before the forecast</h3>
+            <p id="history-context"></p>
+          </figcaption>
+          <canvas id="force-history" role="img" aria-labelledby="history-title" aria-describedby="history-caption"></canvas>
+          <div class="chart-caption">
+            <span>Time relative to forecast (ms)</span>
+            <span id="history-caption">Each bar is one 20 ms mean in newtons. The scale follows the visible readings.</span>
+          </div>
+          <details>
+            <summary>View force readings by time</summary>
+            <table id="force-readings">
+              <thead><tr><th scope="col">Time before forecast (ms)</th><th scope="col">Mean force (N)</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </figure>
+      </div>
+
+      <div class="forecasts" aria-labelledby="forecast-title">
+        <div>
+          <h3 id="forecast-title">Forecasts for the next 100 ms</h3>
+          <p>Upward impulse in newton-seconds (N·s)</p>
+        </div>
+        <dl class="forecast-list">
+          <div>
+            <dt>Force only</dt>
+            <dd><span id="force-only-value" class="forecast-value"></span><span id="force-only-error" class="forecast-error" hidden></span></dd>
+          </div>
+          <div>
+            <dt>Fixed blend</dt>
+            <dd><span id="fixed-blend-value" class="forecast-value"></span><span id="fixed-blend-error" class="forecast-error" hidden></span></dd>
+          </div>
+          <div>
+            <dt>Adaptive blend</dt>
+            <dd><span id="adaptive-blend-value" class="forecast-value"></span><span id="adaptive-blend-error" class="forecast-error" hidden></span></dd>
+          </div>
+        </dl>
+        <p id="adaptive-weight" class="blend-note"></p>
+        <div class="measurement">
+          <div id="measured-outcome">
+            <h4>Measured impulse</h4>
+            <p id="measured-value">Hidden</p>
+          </div>
+          <button id="reveal-measured" type="button" aria-controls="measured-outcome">Reveal measured impulse</button>
+        </div>
+        <p id="replay-status" class="visually-hidden" role="status"></p>
+      </div>
+    </section>
+
+    <section id="results" class="results" aria-labelledby="results-title" hidden>
+      <div class="results-heading">
+        <div>
+          <h2 id="results-title">Separate-person test</h2>
+          <p id="result-scope"></p>
+        </div>
+        <p id="main-finding" class="finding"></p>
+      </div>
+      <div class="results-grid">
+        <div class="table-panel">
+          <table id="overall-results">
+            <caption>Mean absolute error (N·s)</caption>
+            <thead><tr><th scope="col">Force available</th><th scope="col">Force only</th><th scope="col">Fixed blend</th><th scope="col">Adaptive blend</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="explanation">
+          <p>Average the size of the errors within each person first, then give every person equal weight.</p>
+          <p>The fixed blend had the lowest overall error with a gap in this check. During development, it raised heel-walking error by 3.11%, above the preset 3% limit. The adaptive blend passed that development check.</p>
+        </div>
+      </div>
+      <details class="task-results">
+        <summary>View results for all five tasks</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Task results table">
+          <table id="task-results">
+            <caption>Mean absolute error with the 80 ms gap (N·s)</caption>
+            <thead><tr><th scope="col">Walking task</th><th scope="col">People</th><th scope="col">Windows</th><th scope="col">Force only</th><th scope="col">Fixed blend</th><th scope="col">Adaptive blend</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <footer class="page-footer">
+      <p>This offline replay shows saved forecasts and measured outcomes from laboratory recordings. The 80 ms gap is simulated. The optional Python CPU predictor and frozen model weights are in the offline bundle.</p>
+      <p>Sources <a href="https://doi.org/10.1038/s41597-019-0323-z">Lencioni et al. (2019)</a> and <a href="https://doi.org/10.6084/m9.figshare.c.4494755.v1">the Figshare data collection</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>

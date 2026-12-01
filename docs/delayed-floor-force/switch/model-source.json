@@ -1,0 +1,32 @@
+{
+  "source_checkpoint": "https://github.com/eliminatenoise/NeuroTranslation/tree/d8e380ab5dd71bab2a39d44e0826376d2effb1a7/benchmarks/delayed-floor-force/treadmill-switch/model",
+  "source_commit": "d8e380ab5dd71bab2a39d44e0826376d2effb1a7",
+  "original_Python_checkpoint_json_sha256": "424480b463dcf0e614cce033b3b622e8e30c43462bea253566b4bd71cb20fc7e",
+  "original_Python_mixed_weights_sha256": "6f2e57a183bd41cc5ef2c15e60d51eacfa98ab15e2d2c0253f1636f00fecce07",
+  "runtime_js_sha256": "b4cea75f12b4c3bf8234c66713645b4904eade131258ba6190b24fd70f9495c4",
+  "portable_weights_js_sha256": "c4b29129afd0c0960d493b7a8b882f50899cb7273510281318dd5c72b5323323",
+  "raw_packed_F32_weights_sha256": "310767a0098759f74304cfd4564dda2183fc1d9e0c636e4a3a2031145b572ae4",
+  "parameter_count": 19681,
+  "attention_passes": 3,
+  "force_gate_N": 20,
+  "verified_browser": "Chromium 155.0.8059.84",
+  "browser_and_Python_comparison": {
+    "cases": 12300,
+    "matched_routes": 12300,
+    "exact_forecasts": 10724,
+    "maximum_error_N_s": 1.52587890625e-05,
+    "maximum_simple_error_N_s": 0
+  },
+  "calculation_scope": "Compare forecasts to the same published Python checkpoint on both tested input modes. Example measurements are from the linked treadmill data and kept separate from forecast input.",
+  "force_switch_blend": {
+    "code": "blend.js",
+    "scope": "Uses the same stored FP32 forecast and unchanged hold and trend controls.",
+    "mix_only_when": "80 ms gap and the most recent visible average is at least 20 N.",
+    "mix_weights": {
+      "mixed_attention": 0.95,
+      "recent_trend": 0.05
+    },
+    "unchanged_when": "The complete-history and quiet branches return the original switch forecast.",
+    "held_result": "https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/delayed-floor-force/gaitrec"
+  }
+}

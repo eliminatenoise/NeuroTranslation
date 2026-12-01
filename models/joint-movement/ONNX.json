@@ -1,0 +1,20 @@
+{
+  "graph_sha256": "34aeb09892d104e6b537aca0a0432425df4c5c2398db845c982da2a1f79d8d5e",
+  "trained_weights": "5815503a7eb6b252bd5e3a7c019de6c431e1a6c106f8697da3fb2510b9505836",
+  "scales": {
+    "M1-A": "77bf1c53c2703caa76c94318a4f44cadbdd31183221a2da6aa14fea15f2750ab",
+    "M1-B": "b0fc60ef81f911807c2126bbb1056e49d05c55fcc9b90133a683b4cb1bbea336",
+    "WAY": "6088c213f1e9d6b006eb66e4f4255ef062b0c82287202ab4eb73443ca0724d6f",
+    "B1": "b08e3db592c1c43b8212df8a3d55527211b1b7057c16f1a59f884e0bffb2a11f",
+    "HVC": "d109b19dc0eb6fcb02ce7b223d2fefd15d34f3e908d455f837d16e8aeca90362"
+  },
+  "opset": 18,
+  "onnx": "1.23.2",
+  "runtime": "1.32.0",
+  "torch": "2.14.1+cpu",
+  "tested_forecasts": 186618,
+  "values": 14390376,
+  "maximum": 2.86102294921875e-06,
+  "rms": 5.101561704235941e-08,
+  "batch_contract": "Padded FP32 tensors with original normalized histories. Each row has its own source ID and permitted input mode. Use predict_onnx.py for original-scale JSON input and measured output units."
+}

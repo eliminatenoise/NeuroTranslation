@@ -1,0 +1,116 @@
+{
+  "input_network": {
+    "sha256": "1d442c53ffcbcc0166134ba257beada003ee3e37d0590cc9386a12dd4fcc75a1",
+    "passes": 1,
+    "autoregressive": false
+  },
+  "joint_manifest": "ad642fbbfe8c0b78a334f9ddc0147adecd209540bc88642b2e669a29170299bc",
+  "starting_grip": "ca31c37fbb255bacf872831047243359f000655b2129e38519178f2ef9ef0409",
+  "previous_hand": "fd4b32f29cde8c5a546d00c663311d87404bda16bced26a65fc9961758b21e8d",
+  "selected_update": "29ecc1a13fe8893ba4982b9df681d04fdb0e713de9c13a2e94379f90f4f13327",
+  "heads": "5fc064931cc9c6f571dc1143480a9d1e7f17b550d6e3e782a79425f4c8404f90",
+  "passes": 3,
+  "eligible_parameters": 29053440,
+  "changed_parameters": 25021703,
+  "selected_steps": [
+    120,
+    120
+  ],
+  "terminal_step": 138,
+  "optimizer": {
+    "all_initialized_moments_float32": true,
+    "parameters_with_initialized_moments": 306,
+    "higher_precision_weight_elements": 14370048,
+    "projection_to_native_weights_verified": true
+  },
+  "comparison": {
+    "1": {
+      "rows": 40,
+      "people": 5,
+      "methods": {
+        "compact": {
+          "motion-middle": 2.277333415416069,
+          "motion-all": 2.2668248374713587
+        },
+        "local": {
+          "motion-middle": 2.3544079903978856,
+          "motion-all": 2.5774635239038615
+        },
+        "initial": {
+          "motion-middle": 2.3789546843618155,
+          "motion-all": 3.009479290700983
+        },
+        "fixed": {
+          "motion-middle": 2.1591918658268696,
+          "motion-all": 2.809251555101946
+        },
+        "updated": {
+          "motion-middle": 2.142850264321896,
+          "motion-all": 2.4509094816981816
+        }
+      }
+    },
+    "5": {
+      "rows": 16,
+      "people": 2,
+      "methods": {
+        "compact": {
+          "motion-middle": 4.656423529435415,
+          "motion-all": 4.799659396870993
+        },
+        "local": {
+          "motion-middle": 5.277957477141172,
+          "motion-all": 6.246776992629748
+        },
+        "initial": {
+          "motion-middle": 5.490335600989056,
+          "motion-all": 6.798494996968657
+        },
+        "fixed": {
+          "motion-middle": 5.322442335949745,
+          "motion-all": 6.670942125085276
+        },
+        "updated": {
+          "motion-middle": 5.153044732956914,
+          "motion-all": 5.933739267347846
+        }
+      }
+    },
+    "2": {
+      "rows": 224,
+      "people": 14,
+      "methods": {
+        "compact": {
+          "motion-middle": 2.344647570122366,
+          "motion-all": 2.3557171630506804,
+          "force-body": 2.6025022915010116,
+          "force-all": 2.5906841979428594
+        },
+        "local": {
+          "motion-middle": 2.741290852760098,
+          "motion-all": 2.8731418948986436,
+          "force-body": 3.2060744343450227,
+          "force-all": 3.129980459728922
+        },
+        "initial": {
+          "motion-middle": 2.8978258910688703,
+          "motion-all": 3.0764575280772988,
+          "force-body": 3.2646409708360724,
+          "force-all": 3.2307232426634678
+        },
+        "fixed": {
+          "motion-middle": 2.72635069509436,
+          "motion-all": 2.911025267329283,
+          "force-body": 2.8297397217801996,
+          "force-all": 2.9340200661577645
+        },
+        "updated": {
+          "motion-middle": 2.555775223181367,
+          "motion-all": 2.656998681195546,
+          "force-body": 2.737484293327379,
+          "force-all": 2.6665103988196366
+        }
+      }
+    }
+  }
+}

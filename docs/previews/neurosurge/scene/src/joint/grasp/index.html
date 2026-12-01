@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grasp forecasts · NeuroTranslate</title><link rel="stylesheet" href="grasp.css"></head>
+<body><main>
+<nav aria-label="Study navigation"><strong>NeuroTranslate <span>0.1</span></strong><div><a href="simple.html">Simple guide</a><a href="technical.html">Technical guide</a></div></nav>
+<header><h1>Grasp forecasts</h1><p><a href="../grips/">Play three recorded hand grips and inspect scalp and muscle signals</a>.</p><p>Follow a recorded grasp from brain and muscle signals to the model’s prediction. Reveal the next measurement to see where the prediction landed.</p></header>
+<section class="settings" aria-label="Recording and forecast settings">
+  <label>Recording<select id="record" disabled></select></label>
+  <label>Inputs offered<select id="mode"><option value="combined">Brain and body</option><option value="neural">Brain signals</option><option value="body">Body signals</option></select></label>
+  <label>Forecast method<select id="method"></select></label>
+  <label>Measurement<select id="outcome"></select></label>
+</section>
+<p id="status" role="status">Loading recorded trials…</p>
+<section class="grid">
+  <article class="panel activity"><h2 id="neural-title">Recorded brain activity</h2>
+    <p id="neural-help"></p><div id="channels" class="channels" aria-label="Select a recording channel"></div>
+    <div class="trace"><h3 id="trace-label">Earlier signal</h3><canvas id="neural-plot" aria-label="Earlier signal across eight time bins"></canvas></div>
+  </article>
+  <article class="panel result"><div class="row"><h2 id="view-title">Wrist displacement</h2><span id="horizon"></span></div>
+    <div id="var-wrap" hidden><label><span id="var-label">Muscle</span><select id="variable"></select></label></div>
+    <canvas id="forecast-plot" aria-label="Forecast and revealed measurement"></canvas>
+    <div id="orbit"><label>Rotate 3D view<input type="range" id="angle" min="-180" max="180" value="35" step="5"></label><label>Axis length<select id="span"><option>30</option><option selected>60</option><option>120</option><option>240</option></select> mm</label></div>
+    <div class="legend"><span><i class="past"></i>Earlier measurement</span><span><i class="prediction"></i>Forecast</span><span id="reveal-key" hidden><i class="recorded"></i>Later measurement</span></div>
+    <dl class="numbers"><div><dt>Forecast</dt><dd id="pred">—</dd></div><div><dt>Measured later</dt><dd id="gold">Hidden</dd></div><div><dt>Difference</dt><dd id="error">—</dd></div></dl>
+    <p id="used"></p>
+  </article>
+</section>
+<section class="controls"><div class="timeline"><label for="frame">Time in the recorded trial</label><output id="clock" for="frame">—</output>
+    <input id="frame" type="range" value="0" min="0" max="1" step="1"></div>
+  <div class="buttons"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="reveal" aria-pressed="false">Reveal measurement</button></div>
+</section>
+<footer><p id="study-limit"></p><p><a href="NOTICE.md">Recording credits and reuse</a> · <a href="results.json">All comparison scores</a></p></footer>
+</main><script type="module" src="viewer.mjs"></script></body></html>

@@ -1,50 +1,60 @@
 {
   "edition": "2026-11-21",
   "site": "https://eliminatenoise.github.io/NeuroTranslation/papers/current/",
-  "source_manifest_sha256": "8d2de2d903a5b63ccb4029175a84c2bd608a431eb3e8874966e07ba89fa38964",
+  "source_manifest_sha256": "27a6b559b33ebdd2c371bdacb68d09a4d4f65e3a779bd42fb19e60d67fa6047c",
   "source_manifest": "https://github.com/eliminatenoise/NeuroTranslation/blob/main/papers/current/manifest.json",
   "pdfs": [
     {
       "filename": "neurotranslation-technical.pdf",
       "pages": 60,
-      "bytes": 271761,
-      "sha256": "1803d71ecdc4cb2481f92b49e006a93122fa2eb9c90aa6c068953c520b501b65",
+      "bytes": 271793,
+      "sha256": "30666ae3841147ee5dc8d50d64a22bd864b1e0f32713c00f3a15cadf71c6f297",
       "linked_pages": [
         53,
         57,
         58,
         59
       ],
-      "url": "neurotranslation-technical.pdf?edition=2026-11-21-1803d71ecdc4"
+      "url": "neurotranslation-technical.pdf?edition=2026-11-21-30666ae38411",
+      "title": "NeuroTranslation: A New Paradigm In Brain-Body Mapping.",
+      "edition": "Technical"
     },
     {
-      "filename": "neurotranslation-explained.pdf",
+      "filename": "neurotranslation-simple.pdf",
       "pages": 67,
-      "bytes": 286245,
-      "sha256": "7145a1f534eb032848e11d8bfd9a6bf0f30f5add8719de302fd8ad99c73334f7",
+      "bytes": 286250,
+      "sha256": "c07cb08d1e38a3c65143247cfc72aad8130707acbf00ba63702f7ba5f2ce0967",
       "linked_pages": [
         59,
         63,
         64,
         65
       ],
-      "url": "neurotranslation-explained.pdf?edition=2026-11-21-7145a1f534eb"
+      "url": "neurotranslation-simple.pdf?edition=2026-11-21-c07cb08d1e38",
+      "title": "NeuroTranslation: A New Paradigm In Brain-Body Mapping.",
+      "edition": "Simple"
     },
     {
-      "filename": "brain2body-article.pdf",
-      "pages": 29,
-      "bytes": 136705,
-      "sha256": "4e2bea9ef1b5858f3989edcb1483b172d6375b9752896cb56440e3db9d557954",
+      "filename": "brain2body-technical.pdf",
+      "pages": 31,
+      "bytes": 144958,
+      "sha256": "29ce4e0ac793f75b5a97f32702daea0a0569d2ff04ab08ab7fdae8808cfd0976",
       "linked_pages": [],
-      "url": "brain2body-article.pdf?edition=2026-11-21-4e2bea9ef1b5"
+      "url": "brain2body-technical.pdf?edition=2026-11-21-29ce4e0ac793",
+      "title": "Brain2Body: The Next Generation In Body-Brain Interfacing.",
+      "edition": "Technical"
     },
     {
-      "filename": "brain2body-simple-english.pdf",
-      "pages": 33,
-      "bytes": 145442,
-      "sha256": "9fa8ea9926b327875255e1c2438bc03035b338606ad92350c332619985a0cacb",
+      "filename": "brain2body-simple.pdf",
+      "pages": 35,
+      "bytes": 153518,
+      "sha256": "02f9fbde57d1f96290dc7fbdf89d2cf8c29f56624dbe13dc494320b1b907e92a",
       "linked_pages": [],
-      "url": "brain2body-simple-english.pdf?edition=2026-11-21-9fa8ea9926b3"
+      "url": "brain2body-simple.pdf?edition=2026-11-21-02f9fbde57d1",
+      "title": "Brain2Body: The Next Generation In Body-Brain Interfacing.",
+      "edition": "Simple"
     }
-  ]
+  ],
+  "edition_naming_revision": "2026-11-29",
+  "brain2body_revision": "2026-12-01"
 }

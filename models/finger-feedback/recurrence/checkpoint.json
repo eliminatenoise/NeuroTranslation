@@ -1,0 +1,104 @@
+{
+  "forecast_ms": 300,
+  "modes": [
+    "camera",
+    "band",
+    "all"
+  ],
+  "selected_passes": 8,
+  "fitted_passes": [
+    1,
+    3,
+    5,
+    8,
+    12
+  ],
+  "heads_sha256": "9e09899c85840d6660a49009886915bef9d59d9d4c4f71634290dd206b419a5a",
+  "features_sha256": "802742c301cb7e4012ba2092b9a9bf686d9a89ed09a16334f034e5b4dc4a274d",
+  "parent_research_sha256": "b3e88b71cf0cb7e5565a8d0996501817c81d19487da0d8d64fe09f25d390a8e8",
+  "development_grid": [
+    {
+      "depth": 1,
+      "penalty": 0.03,
+      "development_combined_error": 0.7219488803019232
+    },
+    {
+      "depth": 1,
+      "penalty": 0.3,
+      "development_combined_error": 0.6945415642677452
+    },
+    {
+      "depth": 1,
+      "penalty": 3.0,
+      "development_combined_error": 0.6428233390396092
+    },
+    {
+      "depth": 3,
+      "penalty": 0.03,
+      "development_combined_error": 0.7260663207420421
+    },
+    {
+      "depth": 3,
+      "penalty": 0.3,
+      "development_combined_error": 0.7043386146120647
+    },
+    {
+      "depth": 3,
+      "penalty": 3.0,
+      "development_combined_error": 0.6502342257474177
+    },
+    {
+      "depth": 5,
+      "penalty": 0.03,
+      "development_combined_error": 0.6937419900556121
+    },
+    {
+      "depth": 5,
+      "penalty": 0.3,
+      "development_combined_error": 0.6640703967212063
+    },
+    {
+      "depth": 5,
+      "penalty": 3.0,
+      "development_combined_error": 0.6188220382908276
+    },
+    {
+      "depth": 8,
+      "penalty": 0.03,
+      "development_combined_error": 0.6460974981568125
+    },
+    {
+      "depth": 8,
+      "penalty": 0.3,
+      "development_combined_error": 0.6344924343395045
+    },
+    {
+      "depth": 8,
+      "penalty": 3.0,
+      "development_combined_error": 0.6088677560737537
+    },
+    {
+      "depth": 12,
+      "penalty": 0.03,
+      "development_combined_error": 0.6822686124458639
+    },
+    {
+      "depth": 12,
+      "penalty": 0.3,
+      "development_combined_error": 0.6667384916432333
+    },
+    {
+      "depth": 12,
+      "penalty": 3.0,
+      "development_combined_error": 0.6205921914483037
+    }
+  ],
+  "fit_people": 12,
+  "development_people": 3,
+  "fit_histories": 96,
+  "development_histories": 18,
+  "frozen_backbone": true,
+  "head_dtype": "float32",
+  "ridge_solver_dtype": "float64",
+  "input_source": "https://doi.org/10.5281/zenodo.19453843"
+}

@@ -1,15 +1,15 @@
-# NeuroTranslation and Brain2Body: the four papers
+# NeuroTranslation and Brain2Body
 
 NeuroTranslation tests how much brain and muscle recordings add to forecasts that already use recent movement. It reports all {{ n_in_papers() }} studies in the numbered table. Chapter 7 adds walking forecasts and a separate Next Neuron Prediction test on one rat recording.
 
 *Brain2Body: The Next Generation In Body-Brain Interfacing.* proposes testing what a person retains after a machine stops guiding their hand through a skill. The paper reports no experiment on skill retention.
 
-Each is written twice: a Technical edition, and a Simple English edition that explains the same things in ordinary words. Start with a Simple English edition.
+Start with Simple for a step-by-step explanation. Technical gives the methods and results in a more compact form.
 
-| | Technical | Simple English |
+| | Technical | Simple |
 | --- | --- | --- |
-| NeuroTranslation | [PDF, {{ pages(0) }} pages](neurotranslation-technical.pdf) | [PDF, {{ pages(1) }} pages](neurotranslation-explained.pdf) |
-| Brain2Body | [PDF, {{ pages(2) }} pages](brain2body-article.pdf) | [PDF, {{ pages(3) }} pages](brain2body-simple-english.pdf) |
+| NeuroTranslation | [PDF, {{ pages(0) }} pages](neurotranslation-technical.pdf) | [PDF, {{ pages(1) }} pages](neurotranslation-simple.pdf) |
+| Brain2Body | [PDF, {{ pages(2) }} pages](brain2body-technical.pdf) | [PDF, {{ pages(3) }} pages](brain2body-simple.pdf) |
 
 These papers are working drafts. Project reviewers checked the results against their sources and read the current text for clarity. They have not been peer reviewed.
 

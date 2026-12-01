@@ -1,6 +1,156 @@
-# NeuroSurge player guide (simple)
+# NeuroSurge player guide
 
-[Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Technical guide](PLAYER-GUIDE-TECHNICAL.md)
+**Simple**
+
+Open Full or Lite. At rest, pale muscle fibres and tendons stand out against a dim room. Press **F**, enter **bend my left elbow** and press **Enter**. Watch the light spread across the active tissue in the body and its mirror. Each connected pair has one lightning strand. The eyes light up during activation. A grasp sends brief sparks from the fingertips and toes. These effects illustrate simulated activity. With reduced motion on, the tissue light stays steadier and the flying sparks are hidden.
+
+To move the body with a camera, press **C** and choose **Full body (live)**. Select a camera your browser can see, then **Start camera**. Face it and keep your shoulders, wrists, hips and feet in view. Bend each knee to calibrate it. The avatar follows the arms, hips and knees the tracker can see. Choose **Stop camera** to finish. Video stays on this device. This live mode does not save a motion take. We checked it with recorded colour video in Chromium on Linux. Built-in, USB and phone cameras still need testing on physical devices.
+
+Press F and choose Compare finger motion to replay a recording or its forecast on either virtual hand. Press C, choose a hand, then select Start camera. Enable Predict finger bends 0.30 s ahead to check predictions against later camera frames. [Open the finger viewer](scene/src/joint/fingers/index.html).
+
+[Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Technical](PLAYER-GUIDE-TECHNICAL.md)
+
+
+
+## Touch a screen target and compare pad pressure
+
+Press F and choose Touch a screen target. Start a camera or play a local video, then select a spot with a clear edge outside the ring. Move it into the ring and keep it there for at least 150 milliseconds. A hit counts once. Move the spot outside before trying again. A saved replay shows the path with hit scoring off. The number of hits describes movement on your screen. To see how hard someone actually pressed, press F and choose Compare pad pressure. Choose a recorded action and camera, then reveal the later pad measurement.
+
+[Open the pressure-pad recordings](scene/src/joint/pressure-pad/)
+
+## Camera movement and touch
+
+Press F and choose Compare camera and touch to play one of three recorded grasps. Select the hand and the forecast inputs, then reveal the later glove reading. To follow a spot in your own video, press C, start the camera or play a local clip, and open Follow an image point. Select a spot with a clear edge. The cross shows its position. Stop the video to replay its path. If the match is lost, select a fresh point.
+
+[Open the recordings](scene/src/joint/camera-contact/)
+
+## Finger movement and grip force
+
+Press F and choose Compare grasp loads. Select an object, a sensor input and a forecast time. Reveal the later fingertip forces and the change in bottle height. You can replay the movement on the matching virtual hand. To compare your movement, first reveal the later recording. Choose Compare my hand movement and start a camera or local video. With the four long fingers of the selected hand visible, choose Set my starting posture. The comparison uses the change in finger bend. The forces shown belong to the recorded volunteer.
+
+[Compare a recorded grasp](scene/src/joint/grasp-load/)
+
+## Finger movement and pressing force
+
+Press F, then select Compare finger movement and force. Move the time slider before looking at the answer. The first hand shows the prediction. Reveal the later glove reading to see how the volunteer actually moved. You can play either movement on the virtual hand. For your own hand, type “forecast my right hand” in the Command box or choose a hand in C. Enable hand forecast, then start your camera or play a local video. After stopping, “replay my right finger forecast” and “replay my right hand movement” play the most recent completed comparison. Substitute left for a left-hand recording.
+
+[Open the hand comparison](scene/src/joint/untimed-hand/)
+
+## Hand instructions and finger bends
+
+Press F and choose Compare glove movement. The volunteer followed a video. Select a forecast for the fingers, then reveal how far the glove actually bent. You can play either movement on the virtual right hand. To compare your own hand, reveal the recording, select the camera comparison and start your camera or local video.
+
+[Open the glove study](scene/src/joint/glove/)
+
+## Scalp signals and movement cues
+
+Press F and choose Compare movement cues. Read a forecast from a recorded scalp signal, then reveal the instruction the person saw. Use Play the model’s choice after recalculating to move the avatar before revealing the answer. Rehearse this cue in the game illustrates the recorded instruction. For a hand cue, Try this hand cue in C opens the camera controls. You choose when to start the camera. The camera exercise follows estimated finger bends.
+
+[Open the cue study](scene/src/joint/cues/)
+
+## Wrist and ankle paths
+
+Press F and choose Compare limb paths. Pick a wrist or ankle, inspect the dashed forecast, then select Show later measurements. The green path comes from the sensor. Each point is one tenth of a second apart.
+
+For your own movement, press C, choose an arm or leg and enable Show the tracked path and forecast. Start the camera or play a local video. Use earlier camera errors checks completed predictions and adjusts the next one. In two camera studies this improved average endpoint accuracy by less than one pixel. On one system it made ankle estimates worse.
+
+[Open the recorded paths](scene/src/joint/paths/)
+
+## Finger forecast ranges
+
+Press F and choose Compare hand ranges to try a recording. Choose a finger joint, reveal the later angle, then advance one forecast. The five excerpts open directly in the game.
+
+For your own movement, press C, choose a hand or both hands, and start the camera or play a local video. Turn on “Predict finger bends 0.30 s ahead” and “Show the range for a camera estimate”. Choose a middle joint, a fingertip or the thumb knuckle. Hold the whole hand in view. The range has its own forecast once a second. The optional virtual-hand control follows the method selected above it.
+
+The model uses eight earlier camera readings to predict a bend three tenths of a second ahead. After four checked predictions for that joint, the range can use the hand’s recent errors. Losing the whole hand clears those checks. A pause or seek in a video starts a fresh history. Saved takes contain the tracked movement.
+
+The range aims to contain eight of ten later camera estimates. In a test of people handling objects, 58 of 480 scheduled hand forecasts had enough camera history. Eight of the ten people contributed a forecast. A separate optical system could check all 58. The game camera could also check 44 of them.
+
+On the same 44 forecasts, the range contained the later camera estimate about 78 times in 100 and the independent optical estimate about 60 times in 100. The predicted angle missed by about 10° against the game camera and 23° against the optical system. Across all 58 forecasts the optical estimate fell inside about 58 times in 100. Only one forecast came after four earlier checks, too few to tell how reliably the range adapts in these short clips.
+
+The average coverage difference across the eight people was about 18 percentage points. Repeatedly sampling those people gave a 95% interval from 7 to 28 points lower against the optical tracker. The figures describe this group of recordings. The on-screen range estimates what the camera will report for one bend.
+
+[HOT3D recordings and optical tracking](https://facebookresearch.github.io/hot3d/) · [EMG-Finger-Kinematics recordings](https://doi.org/10.5281/zenodo.19453843)
+
+## Mouse and electrical activity
+
+When you activate a movement, light spreads from a point across the motor strip and the muscles that move. The edges go dark first and the light fades back to the middle. Click again to restart it. The Electrical map also shows the simulated signals travelling out and back. With reduced motion enabled, the glow brightens and fades in place.
+
+Press and hold a mouse button on empty space, then move the pointer to turn your view. Releasing that button ends the drag, even if you pressed another button in the meantime. Drag the Look pad on a touch screen or tilt the right stick on a controller. Choose Electrical activity in the bottom toolbar or press M. The coloured lines show simulated signals travelling from the brain to the body and sensory feedback travelling back. The pink-red anatomy stays visible underneath. Choose Recorded activity and forecasts in the same toolbar to explore research examples.
+
+## Replay a camera take
+
+Press C, choose Right arm and select Start camera. Select Record take and move the arm while the game shows it following you. Select Finish take, then press F, type ‘replay my right arm take’ and press Enter. When a tracked pose expires while waiting for the next result, the game lets go 1.2 seconds after the camera captured that pose. Replay keeps that release time even if an old result arrives later. A result that arrives while the frame is still fresh keeps the time when the camera captured it.
+
+## Finding a hand the camera missed
+
+Press C, choose Live camera or Recorded video, then choose one or both hands. Select Start camera or Play video. If the tracker loses a hand, you can turn on “Search smaller image regions for missing hands” while you play. The game checks smaller areas inside the same picture. It checks the next frame before accepting a new hand estimate. This takes extra time. Your view of the game keeps the framing you chose.
+
+We tested 48 clips of ten people handling objects. Count one hand in one frame as one estimate. The search kept all 1,791 estimates the game already had and added 161. A separate motion-capture system placed 152 of the additions on the expected hand. Five were on the wrong hand, all from the colour camera. Four were too uncertain to classify. On the test computer a typical clip took 45% longer to process, using the median across clips. An object can still hide a finger even when the game shows a bend estimate for it. [HOT3D recordings and reference system](https://facebookresearch.github.io/hot3d/)
+
+## Forecast with a partly visible hand
+
+Press F and enter “compare missing fingers” to open the recording. Press C, choose a hand and enable the finger forecast to try a camera. When only part of the hand is visible, the game holds each available bend. Choose “Try the partial-hand forecast” to compare the trained estimate. The panel shows the time remaining until each forecast is due and the recent error for the selected joint.
+
+## Control the visible fingers
+
+Press **C**, choose one or both hands, then select **Start camera**. Your browser asks for permission. If a fingertip slips out of the picture, the other joint controls can keep following your hand. The tracker can inspect a smaller part of the same camera image to find your fingers again. Your view of the game stays in place.
+
+To compare a prediction with your movement, enable **Predict finger bends 0.30 s ahead**. The usual option is **Personalized forecast**. Choose **Blend using recent errors** to try the new model. Enable **Use the forecast on the virtual hand** to see it drive the player and mirror. The game needs observations spanning at least 0.35 seconds for its first forecast. Visible joints can continue through a partial view. It uses the positions on either side of each sample time to estimate eight equally spaced positions. A gap longer than 0.15 seconds starts a fresh history. If one hand disappears, tracking and forecasting can continue on the other. When it returns, the game collects fresh readings for that hand.
+
+To try the recorded example, press **F** and type **play left blended finger forecast from recording 19**. This moves a virtual hand using an existing recording. Live tracking starts separately with **Start camera**.
+
+The tracker needs to recognize which hand it sees. It accepts a single identification for that side with a score of at least 0.85 on a scale up to one. One hand has 14 joint controls in the game. The model also follows a fifteenth angle at the base of the thumb. The complete-hand method uses all 15 bends. For a partly visible hand, the panel offers holding or the trained partial-hand model.
+
+**Record take** saves the joint movements the camera tracked, even when you choose to drive the virtual hand with a prediction. A complete take uses the original file format, version 1. A take with only some finger joints in a frame uses version 2. During replay, those gaps leave the missing joints available to the ordinary controls.
+
+The recorded blend learned how to combine forecasts on twelve people, then used three others to choose its settings. On five previously examined test participants, the average error was 10.74° for the blend, 10.81° with its starting weights held fixed, 10.84° for the existing personalized forecast and 11.12° for holding the last position. The same 44,694 times entered every comparison. Resampling the five people gave a 95% interval of 0.085° to 0.112° for the gain over the existing forecast.
+
+## Replay a hand grip
+
+Press F and enter `replay thumb and ring finger with biceps` to move the player and mirror on the recorded clock. Choose **Compare recorded hand grips** to choose the electrode that colours the virtual limb. The biceps electrode covers both heads of the upper-arm muscle. **Stop grip replay** returns control immediately. [View the three recordings](scene/src/joint/grips/index.html)
+
+## Replay a recorded movement
+
+Press F and enter `replay phone high knees` to move the player and mirror. Choose **Replay elbow and knee movement** to compare the measured version with a model estimate. In the C recorder, **Show estimate** reads a visible bend locally. **Start camera** opens the camera when you choose it. [Replay and instructions](scene/src/joint/movement/bends/index.html)
+
+## Compare recorded knee motion
+
+Press **F** and type `compare knee movement`. Choose a recording, rotate the optical marker view, then reveal the measured knee displacement. The same study opens from **Compare recordings**. **Return to game** resumes play. [Phone and optical motion](scene/src/joint/movement/phone/index.html)
+
+## Compare recordings
+
+Press **F**, choose **Compare recordings**, then select a human, macaque or zebra finch recording. Choose the signals, run a forecast and reveal the later measurement. **Return to game** restores your view. [Open movement forecasts](scene/src/joint/movement/index.html)
+
+## Birdsong forecasts
+
+Press **F** and choose **Show birdsong**, or type **show birdsong** and press Enter. Choose electrodes, sound or both, run a forecast and reveal the later recording. **Return to game** closes the model. [Open the birdsong viewer](scene/src/joint/birdsong/index.html)
+
+## Grasp signals
+
+Press **F**, choose **Show grasp signals** or type **show grasp signals** and press Enter. Pick a recording, compare the forecast with the next measurement, then select **Return to game**. [Open the recorded study](scene/src/joint/grasp/index.html)
+
+## Forecast in three dimensions
+
+Press **F**, enter **forecast in 3D** and press Enter. You can also press **C**, select **Forecast a tracked point** and expand **3D motion forecast**. Choose **Start camera** only when ready. The live panel estimates movement relative to the hips. It begins with the last position. The trained model is selectable. [Open the recorded 3D study](scene/src/joint/spatial/index.html)
+
+## Forecast a body point
+
+Press **C** and choose **Forecast a tracked point** in the idle live-camera recorder, or press **F** and type **forecast a tracked point**. Choose a body point and a forecast method. The two human motion options use five earlier poses. The later frame scores the result. [Marker viewer and model comparison](https://eliminatenoise.github.io/NeuroTranslation/camera-motion/)
+
+## Play with the keyboard
+
+Choose **Play Full** or **Play Lite**. Both let you explore the same virtual body. Lite compresses the same body shapes into smaller downloads. Extract the Full or Lite ZIP and install Node.js 18 or later. Open the launcher for your computer in `full` for Full or `lite` for Lite.
+
+Select **Resume** if the pause menu is open. Press **Enter** to advance through the opening instructions. With the picture selected, press **Right Arrow** to aim at the next coloured area of the brain. **Left Arrow** steps in the other direction. Read the body-part name at the aiming mark and watch that part of the virtual body move.
+
+Select the picture and press **4** to choose the right arm. **Up Arrow** turns the view upward and raises the arm at the shoulder. **Down Arrow** turns it downward. Watch the hand and its reflection. This version starts the view 82 centimetres farther back along the direction you first face. The starting distance gives the hands more room on screen. Reaching keeps the lens fixed. You can still turn far enough to move a hand or foot out of sight, and an expanded card can cover it.
+
+Press **Tab** until the information card has a focus outline. Use **Up Arrow** and **Down Arrow** to scroll its text. Press **R** for more detail, press it again to hide the cards, and once more to return to the short cards. Moving focus into the card releases a held movement key. Select the picture to steer the body again. You can also drag an empty part of the picture to look around, or tap a coloured motor area on a touchscreen.
+
+In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
+
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-specimen/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-specimen/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
@@ -11,7 +161,7 @@
 
 The **Resume** button keeps the pointer free. To turn the view with every mouse movement, choose **Capture mouse** in the controls. Press **Escape** to release it and open the controls again. If capture is unavailable, drag on an empty part of the picture to keep playing.
 
-If you turn far enough that the brain and both bodies leave the picture, a message says you have turned away. Drag the empty space back toward the brain, press an arrow key to aim at a motor area, or press Escape and choose Reset brain view. While the brain is out of view, Reset brain view returns the camera to its starting direction. The tutorial and information cards receive your clicks, so you can read them without pressing a motor area behind them. When the tutorial shows a Brain ring, aim at it and press Space to pick up the brain.
+If you turn far enough that the brain and both bodies leave the picture, a message says you have turned away. Drag the empty space back toward the brain, press Left Arrow or Right Arrow to aim at a motor area, or press Escape and choose Reset brain view. While the brain is out of view, Reset brain view returns the camera to its starting direction. The tutorial and information cards receive your clicks, so you can read them without pressing a motor area behind them. When the tutorial shows a Brain ring, aim at it and press Space to pick up the brain.
 
 A game link can still open when the app that shared it adds tracking information to the address. If the game shows an address error, select **Start the game** to open the usual address.
 
@@ -23,21 +173,38 @@ During play, press **1** for the left arm, **2** for the left leg, **3** for the
 
 While looking through the character’s eyes, look a little up or down to raise or lower the selected arm at the shoulder or the selected leg at the hip. You can do this without looking straight up or at the floor. After you select a limb, the aiming mark for this control sits about a quarter of the way down from the top of the screen. The mark stays there. The drawn wrist or ankle follows the joint, so it can move away from the mark when the limb reaches the end of its movement or the camera looks elsewhere.
 
-Step 4 lets you practise this movement. Drag up or down on an empty part of the picture. If you chose **Capture mouse**, move the mouse up or down. Watch the hand or foot on the limb you chose. The tutorial advances when the wrist or ankle moves at least 2.5 cm compared with its position beside the shoulder or hip just before you looked. The game gives it up to 0.35 seconds of game time to move. If you are looking from outside the body, press **E** to return to the eye view first.
+Step 4 lets you practise this movement. Press Up Arrow or Down Arrow, or drag up or down on an empty part of the picture. If you chose **Capture mouse**, move the mouse up or down. Watch the hand or foot on the limb you chose. The tutorial advances when the wrist or ankle moves at least 2.5 cm compared with its position beside the shoulder or hip just before you looked. The game gives it up to 0.35 seconds of game time to move. If you are looking from outside the body, press **E** to return to the eye view first.
 
 Press and drag on a limb to move the joint you pressed on. Press **Space** to grip. Aim at the brain or mirror body and hold Space to carry it, then release to put it down. You can drag the brain or mirror body to turn it. Hold **Shift** on the initial press to reach the item behind the one you would usually select.
+
+## Touch and controller controls
+
+**Touchscreen.** Tap a limb chip to choose which part you move. Hold an arrow on the left side of the screen to move that limb. Drag **Look** or swipe across an empty part of the scene to look around. Tap a coloured area on the brain to activate it. You can also use **Previous motor area** and **Next motor area** to find the one you want, then tap **Activate**. Hold **Grip** to take hold and lift your finger to let go. **View** switches the way you look at the scene. Use **Touch controls** to hide or show the buttons.
+
+**Controller.** Connect a controller your browser recognises, press a button to wake it and release it before playing. The left stick moves the selected limb and the right stick looks around. The left and right bumpers choose a limb. The direction pad moves between motor areas or changes the vertical aim. A activates the area you are aiming at, and the right trigger grips while held. Y switches views. X opens the Command box and the View or Back button opens the motion recorder. Start pauses or resumes. B closes an open panel or brings up the pause screen. Press the left stick in to open or close the electrical map. The game ignores movement within the first fifth of either stick’s range from the centre. When you reconnect a controller or switch to another one, let both sticks spring back to the middle and take your fingers off the buttons. You can then move again. Do this after closing a panel or returning to the game too. If you unplug a controller while holding its trigger, the game releases that grip. If you are still holding Space or the touch Grip control, the game keeps holding. You can keep looking and moving with the other controls.
+
+Tap **Command** to enter a movement or **Recorder** to follow your movement. Choose **Start camera** in the recorder when you are ready.
 
 ## Give the body a movement to make
 
 If you use **Tab** to reach a button at the top of the game, you can press **F** to open the Command box or **C** to open the motion recorder from there. Press **Escape** to close either panel and return to the game view.
 
-1. While playing, press **F** to open the **Command box**. Type a direction such as **bend my right elbow**, then press **Move** or **Enter**.
-2. Join up to four supported movements with **then**. For example, enter **bend my left knee then bend my right knee**. The game shows which step it is doing. A movement key or a new command gives you control back.
-3. Where the browser offers on-device dictation, choose **Use voice**. Check the words that appear in the box before you move the body. You can always type instead.
+1. Press **F** while playing or tap **Command** to open the Command box. Type a movement such as **bend my right elbow**, or open **Browse movements**. Choose an area, such as **Ankle and toes**, then choose **Left** or **Right**. Select a movement to put its words in the box. You can change the words before you choose **Move** or press **Enter** to make the body move.
+2. To move both sides, enter **point both feet down**. To move different parts together, enter **raise both arms while bending both knees**. You can select either example to fill the box, then choose **Move**. Watch the player and mirror move and the matching areas of the motor strip light up.
+3. Use **then** to move in order. For example, enter **bend my left knee then bend my right knee**. You can join up to four steps. The game shows the current step. A movement key or a new command ends the remaining steps.
+4. To do the movement again from the body’s current pose, press **F**, choose **Repeat last virtual command**, then choose **Move**. This also works for a sequence. For a saved recording, use **replay my take**.
+
+You can name a single finger or toe. Type **bend my left index finger** or **curl my right big toe**. Each command moves the joint you named on the virtual body.
+
+### Speak a movement
+
+1. If you see **Set up English voice**, select it. Your browser may need to download files that turn English speech into text on your device. That step needs an internet connection. You can keep typing while it works. If you see **Check voice again**, use it to see whether the files are ready.
+2. Choose **Use voice** when it is available. Allow the microphone if the browser asks. This is the step that starts listening. You can type whenever voice is unavailable.
+3. Check the words in the box and correct any mistakes. Choose **Move** or press **Enter** when the command is ready.
 
 ## Follow a movement or save a take
 
-1. Press **C** to open the motion recorder in Full or Lite. The camera starts after you choose **Start camera** and allow access. For a point forecast, choose **Movement forecast** in the game toolbar. You can also press **F** and enter “forecast a tracked point”.
+1. Press **C** to open the motion recorder in Full or Lite. The camera starts after you choose **Start camera** and allow access. For a point forecast, choose **Movement forecast** in the game toolbar. You can also press **F** and enter “forecast a tracked point”. The motion recorder and Movement mirror stop live camera capture when the game window loses focus. If the game loses focus while waiting for camera permission, it stops any video stream that arrives from that request. If the browser’s camera permission prompt takes focus, return to the game and select **Start camera** again. Use the same step after switching away during live capture. You can still use a recorded video or timed pictures as before.
 2. In the recorder, use **Follow** to choose an arm, a knee, a hip, a leg from the side or a group. Choose your own left or right. You can make this choice before or during capture. If you are recording, choose **Finish take** before switching limbs to keep the take. Use the arrow keys while **Follow** has focus. Press **Tab** to reach **Start camera** when you are ready.
 3. Select **Start camera** and allow video if the browser asks. Video stays on your device. The recorder shows your own image as a mirror. **Following** and a green line show which limbs the recorder can use to move the virtual body. An arm line joins the estimated shoulder, elbow and wrist. A leg line joins the estimated hip, knee and ankle. If you see **Show a bend**, turn partway sideways and bend that knee so the camera can see the angle. If you see **Bring into view**, make room for that arm or leg in the picture and check that its joints are visible.
 
@@ -65,6 +232,10 @@ Choose **Open Command box** after saving, or return to the game and press **F**.
 The Movement mirror uses the five most recent pictures to forecast where a point will be 0.12 seconds later. “Forecast from frame 5” means the fifth picture was the last one used for that prediction. The score uses the point found in the image closest to the target time, up to 0.04 seconds either side. It measures the difference in pixels, the small units that make up the picture. The second score uses the same later point and guesses that the tracked point stays at its most recent position.
 
 The score says when the tracker finished processing the matching image before the model replied. It still uses the same match. If the tracker finds no matching point, the score says it is unavailable. A virtual movement is scored against a simulated point. Switching points, seeking a clip, or losing track starts a fresh comparison.
+
+For live camera forecasts, look below the image for **Ready … ms before target**. The number shows how much of the 120 milliseconds remained when the forecast was ready. The amber ring in the picture and the green forecast rings in the 3D view clear when the browser next redraws at or after the target. If the forecast misses that time, you can still read the result and compare it with a later image.
+
+**Camera timestamp** means the browser supplied an estimate of when the image was taken. **Tracker input time** means the clock starts when the game takes the image for tracking. Then the result leaves out earlier camera delay. Videos and still pictures use their own times so you can examine a forecast after it would have happened.
 
 The recorder checks one picture at a time. When the browser reports new pictures, the game waits at least one twentieth of a second between grabs. On older browsers it waits about nine hundredths of a second after each check before looking again.
 

@@ -1,41 +1,42 @@
-/** NeuroSurge: the ELECTRICAL MAP, the pure model (21 November 2026, section 192).
- *
- * The owner, 21 November: "Let's continue working on the neurosurge game. And let's try an electrical mapping view, like
- * you see in functional neuroscience, connectomic live maps, dynamic maps." And on 20 November: "a connectomic activity
- * map, or ... a functional neuroscience map where we can actually see activity, color-coded ... electrical storms and
- * electrical activity and neural activity and networks and pathways ... throughout the entire body, from brain to body
- * and body to brain. And then we can tie that to muscle contraction."
- *
- * WHAT THE PLAYER GETS (the M key; ns-controls EMAP_CODE). The picture goes dim and the nervous system appears over it
- * as fine lines of light: fibres from every block of the motor strip down through the brain to the brainstem, a cord
- * down the mirror body's spine (and your own), nerves into the limbs, the trunk and the face. An area switched on sends
- * a bright front in its own colour down its own route, crossing sides where the real fibres cross, out along the nerve
- * to the muscles of that movement; paler beads run back up beside it to the sensory strip (the body's report); fainter
- * pulses spread to the brain regions the block is linked with. At rest a few slow sparks drift along the wiring.
- *
- * WHAT IT IS. A drawn picture of the game's made-up, unitless signal on TYPICAL, SIMPLIFIED routes laid by hand over an
- * atlas that has no spinal cord and no nerves. Nothing is traced from a scan, nothing is measured, and the travel is
- * slowed so it can be seen (EMAP.realMmS against the display speed; the legend says by how much). The courses of the
- * nerves, the level of each nerve and the nerve of each muscle come from a data object in the shapes of section 193
- * (`wiring`: NERVE_TRUNKS, nerveForMuscle, mirrorTrunk, CORD_LEVELS, cordLevelAt, BRAIN_LINKS); until that module is
- * in the game a stand-in is used (ns-emap-standin.mjs).
- *
- * HOW IT IS BUILT (this file; the drawing is ns-emap-three.mjs).
- *  - A WIRE is one smooth line of nodes. Every node carries a rest place in atlas millimetres and the thing it rides:
- *    the big brain, a segment of the body rig, or a segment of the left game arm (a blend of two where a line crosses a
- *    joint, and a blend of two PLACES for the drawn bridge from the big brain to the mirror body's spine).
- *  - The body's wires are a tree per side: the cord's strand, the roots at their levels, the nerve trunks and their
- *    children, one branch per muscle. The brain's wires are one fibre per motor area (with a twig per movement's part
- *    of the block), a tail to each way out it needs (crossing in the low medulla or not, or to a head nerve's place in
- *    the brainstem), one fibre back up per area and way out to the sensory strip, and the area's links.
- *  - Every node has ONE time coordinate `a`: the display time, in seconds, at which a front that entered the cord at 0
- *    reaches it (negative inside the brain). A volley is then four numbers (start time, start coordinate, level,
- *    colour) and each lit wire two (how far the route uses it, and when the report enters it): the drawer evaluates
- *    fronts, beads and marks per pixel from those, so nothing is rewritten per vertex while the map runs.
- *  - emapStep is the per-frame state machine (slots = lit areas and sparks, wire states), with no allocation.
- *
- * Pure: no three.js, no DOM. Tested in Node (tests/emap.test.mjs).
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { ACTIVATION_WAVE, activationWaveRadius, activationWaveMask } from './ns-activation-wave.mjs';
 import { areaGlowColor } from './ns-colors.mjs';
 import { hemisphereSideOf, backShareAt, HEMI_GAP } from './ns-brain-part.mjs';
 import { SEGMENTS as ARM_SEGMENTS } from './ns-rig.mjs';
@@ -87,7 +88,7 @@ const fail = (code, message) => { throw new Error(`ns:${code}: ${message}`); };
  *    command line goes toward white (the dark area colours, the violets and blues, would not read on the dark ground). */
 export const EMAP = freeze({
   slots: 32, sparkSlots: 6, slotWires: 448,
-  dim: 0.68, easeS: 0.3,
+  dim: 0.30, easeS: 0.3,
   realMmS: 50000, speedMmS: 12500, arriveMaxS: 0.16, bridgeMm: 150, upShare: 0.3,
   riseS: 0.05, fadeS: 0.8,
   light: freeze({ hold: 0.42, head: 0.9, headS: 0.010, steady: 0.3, holdUp: 0.24, headUp: 0.7, headUpS: 0.006, hint: 0.4, hidden: 0.4, hiddenLit: 0.68, wide: 1.6 }),
@@ -105,16 +106,16 @@ export const EMAP = freeze({
   // (22 November 2026, part 3: the links of the areas rest at 0.3 instead of 0 (they carry traffic now), the network's
   // fibres: bundle and local; later the same day, after a checker: links 0.15, bundle and local 0.2)
   idle: freeze({ fibre: 0.62, twig: 0.6, tail: 0.5, sens: 0.3, link: 0.15, net: 0.4, bundle: 0.2, local: 0.2, bridge: 0.25, cord: 1.25, root: 0.8, trunk: 1, branch: 0.7 }),
-  /** 22 November 2026 (part 3; the owner: "electrical wire, electrical storm activity going everywhere"): the network's
-   * fibres in the brain. Every link of the wiring data is drawn as a bundle of `fibres` fine fibres, each from its own
-   * point of the two regions' surfaces (fanned at the ends) through the link's middle, a little apart there (bundleMm);
-   * a link with no station of its own and no crossing bends through a middle point sunk toward its half's middle by
-   * bundleSink of its length (22 November 2026: 6 straight fibres a link ran as chords through the brain's middle,
-   * right behind the mirror body, and buried its torso: a checker's finding; now 3, bent, resting at 0.2);
-   * neighbouring surface regions of one half are joined by `local.fibres` short fibres each (at most local.perRegion
-   * neighbours a region and local.max pairs in all; only between surface points nearer than local.maxMm), sunk toward
-   * the half's middle by local.sink of their length (the short fibres under the cortex). Generated by these rules and
-   * stated as drawn: not traced from a scan. */
+
+
+
+
+
+
+
+
+
+
   scan: freeze({ fibres: 3, bundleMm: 3.2, bundleSink: 0.3, local: freeze({ fibres: 2, perRegion: 4, max: 160, maxMm: 45, sink: 0.22 }),
     surface: /gyrus|lobe|lobul|insula|cuneus|pole|hippocamp|cerebellum/i, notRegion: /ventricle|aqueduct|white matter|habenula|tuber|pineal|colliculus/i }),
   cord: freeze({ backMm: 9, halfMm: 2.6, rootOutMm: 6 }),
@@ -1050,13 +1051,13 @@ export function emapRoute(model, areaId, actionId, muscleId) {
 /* ------------------------------------------------------------------ the per-frame state */
 
 /** The state the step keeps (all arrays made once): the slot table and the wire table as the drawer uploads them
- * (slotTex: 4 texels of 4 floats per slot = colour and level; start time, start coordinate, mode, link level; a spark's
+ * (slotTex: 4 texels of 4 floats per slot = colour and level; start time, start coordinate, mode, longest command travel time (negative on steady routes); a spark's
  * speed, width and life; spare. wireTex: per wire the command's slot + 1, how far the route uses the wire, the report's
  * slot + 1, and when the report enters the wire), their dirty flags, and the bookkeeping. seed: the sparks' sequence. */
 export function createEmapState(model, { seed = 20261121 } = {}) {
   const o = model.o, S = o.slots, nA = model.areas.length;
   const slots = [];
-  for (let i = 0; i < S; i++) slots.push({ index: i, mode: 0, area: -1, t0: 0, a0: 0, level: 0, target: 0, seen: false, wasSeen: false, pulse: false, pulseWas: false, hint: false, wires: new Int32Array(o.slotWires), nWires: 0, sigs: new Int32Array(24), nSigs: 0, endAt: 0, arrivalS: 0, farMuscle: -1, action: null, a0Set: false, stemmed: false });
+  for (let i = 0; i < S; i++) slots.push({ index: i, mode: 0, area: -1, t0: 0, a0: 0, level: 0, target: 0, seen: false, wasSeen: false, pulse: false, pulseWas: false, wave: false, waitingForLight: false, origin: null, hint: false, wires: new Int32Array(o.slotWires), nWires: 0, sigs: new Int32Array(24), nSigs: 0, endAt: 0, arrivalS: 0, farMuscle: -1, action: null, a0Set: false, stemmed: false });
   return {
     kind: 'ns-emap-state', model, slots,
     slotTex: new Float32Array(16 * S), wireTex: new Float32Array(4 * model.wireTexW * model.wireTexH),
@@ -1076,7 +1077,7 @@ export function createEmapFrame(model, { maxLinks = 64, maxMuscles = 48 } = {}) 
   const links = [], lit = [];
   for (let i = 0; i < maxLinks; i++) links.push({ area: -1, action: null, level: 0, pulse: true, hint: false, restart: false, sig: 0, muscles: new Int32Array(maxMuscles), n: 0 });
   for (let i = 0; i < model.areas.length; i++) lit.push({ area: -1, level: 0 });
-  return { now: 0, reduced: false, nLinks: 0, links, nLit: 0, lit, maxLinks, maxMuscles };
+  return { now: 0, reduced: false, marks: null, nLinks: 0, links, nLit: 0, lit, maxLinks, maxMuscles };
 }
 
 const rnd = st => { st.rng = (Math.imul(st.rng, 1664525) + 1013904223) >>> 0; return st.rng / 4294967296; };
@@ -1120,7 +1121,7 @@ function startSlot(st, areaIdx, now, hint) {
     freeSlot(st, s);
   }
   const rec = st.model.areas[areaIdx];
-  s.mode = hint ? EMAP_MODE.hint : EMAP_MODE.area; s.area = areaIdx; s.t0 = now; s.a0 = rec.a0; s.level = 0; s.target = 0; s.hint = hint; s.nWires = 0; s.nSigs = 0; s.arrivalS = 0; s.farMuscle = -1; s.action = null; s.a0Set = false; s.stemmed = false;
+  s.mode = hint ? EMAP_MODE.hint : EMAP_MODE.area; s.area = areaIdx; s.t0 = now; s.a0 = rec.a0; s.wave = false; s.waitingForLight = false; s.origin = rec.centre; s.level = 0; s.target = 0; s.hint = hint; s.nWires = 0; s.nSigs = 0; s.arrivalS = 0; s.farMuscle = -1; s.action = null; s.a0Set = false; s.stemmed = false;
   st.areaSlot[areaIdx] = s.index;
   if (!hint) for (let i = 0; i < rec.links.length; i++) takeWire(st, s, rec.links[i], BIG, true, false, 0);
   return s;
@@ -1133,10 +1134,11 @@ function startSlot(st, areaIdx, now, hint) {
 function seeArea(st, areaIdx, level, hint, restart, pulse, now) {
   let s = st.areaSlot[areaIdx] >= 0 ? st.slots[st.areaSlot[areaIdx]] : null;
   if (s && hint && !s.hint) return null;
-  if (s && !hint && (s.hint || (!s.pulse && ((restart && !s.seen) || (pulse && !s.pulseWas))))) { freeSlot(st, s); s = null; }
+  if (s && !hint && (s.hint || (!s.pulse && ((restart && !s.seen) || (pulse && !s.pulseWas && !s.waitingForLight))))) { freeSlot(st, s); s = null; }
   if (!s) { s = startSlot(st, areaIdx, now, hint); if (!s) { st.dropped++; return null; } if (!hint) st.volleys++; }
   s.seen = true;
-  if (pulse) s.pulse = true;
+  if (pulse) { s.pulse = true; s.wave = true; }
+  if (pulse && level > 0) s.waitingForLight = false;
   if (level > s.target) s.target = level;
   return s;
 }
@@ -1167,6 +1169,20 @@ export function emapStep(model, st, frame) {
   st.lastNow = now; st.now = now; st.reduced = frame.reduced === true;
   const nArea = o.slots - o.sparkSlots;
   for (let i = 0; i < nArea; i++) { const s = st.slots[i]; s.wasSeen = s.seen; s.seen = false; s.pulseWas = s.pulse; s.pulse = false; s.target = 0; }
+  // Read the actual event before the eased display levels. A click can land on the last tick
+  // of this frame while its muscles are still dark, or on another movement in the same area.
+  for (const mark of frame.marks || []) {
+    if (!mark || mark.armed || !model.areaIndex.has(mark.regionId)) continue;
+    const area = model.areaIndex.get(mark.regionId);
+    const previous = st.slots[st.areaSlot[area]];
+    if (previous) freeSlot(st, previous);
+    const slot = seeArea(st, area, 0, false, false, true, now);
+    if (slot) {
+      slot.waitingForLight = true;
+      const action = model.areas[area].actions.get(mark.actionId);
+      if (action) slot.origin = action.p;
+    }
+  }
   for (let i = 0; i < frame.nLinks; i++) {
     const L = frame.links[i];
     if (!(L.area >= 0) || !(L.level > 0)) continue;
@@ -1196,12 +1212,14 @@ export function emapStep(model, st, frame) {
     const was = s.level;
     if (s.target > s.level) s.level = st.reduced || !(dt > 0) ? s.target : Math.min(s.target, s.level + dt / o.riseS);
     else if (s.target < s.level) s.level = Math.max(s.target, s.level - dt / (s.hint ? 0.25 : o.fadeS));
-    if (!s.seen && s.level <= 0.004) { freeSlot(st, s); continue; }
+    if (!s.seen && s.level <= 0.004 && !(s.wave && activationWaveRadius(now - s.t0) !== -1)) { freeSlot(st, s); continue; }
     active++;
     if (!s.hint && s.level > maxLevel) maxLevel = s.level;
+    if (s.seen && !s.pulse && activationWaveRadius(now - s.t0) === -1) s.wave = false;
     const b = 16 * i, c = model.areas[s.area].colour;
-    if (T[b + 3] !== s.level || T[b + 4] !== s.t0 || T[b + 5] !== s.a0 || T[b + 6] !== s.mode || was === 0) {
-      T[b] = c[0]; T[b + 1] = c[1]; T[b + 2] = c[2]; T[b + 3] = s.level; T[b + 4] = s.t0; T[b + 5] = s.a0; T[b + 6] = s.mode; T[b + 7] = 1;
+    const waveTravel = s.wave ? Math.fround(s.arrivalS) : -1;
+    if (T[b + 3] !== s.level || T[b + 4] !== s.t0 || T[b + 5] !== s.a0 || T[b + 6] !== s.mode || T[b + 7] !== waveTravel || was === 0) {
+      T[b] = c[0]; T[b + 1] = c[1]; T[b + 2] = c[2]; T[b + 3] = s.level; T[b + 4] = s.t0; T[b + 5] = s.a0; T[b + 6] = s.mode; T[b + 7] = waveTravel;
       st.slotDirty = true; st.slotWrites++;
     }
   }
@@ -1243,7 +1261,7 @@ const sq = x => x * x;
 
 /** The light of a point of a wire now, exactly as the drawer's shader works it out (for tests; the shader text is
  * built from the same constants). q: { wire, a (the point's coordinate), lane: 'down' | 'up', dot: null | 'muscle' |
- * 'patch' | 'block', link: bool, brain: bool }. Returns the light (0 = dark; about 1 = a lit line). Pure. */
+ * 'patch' | 'block', dotR (distance from the mark's centre in radii), link: bool, brain: bool }. Returns the light (0 = dark; about 1 = a lit line). Pure. */
 export function emapLightAt(model, st, q) {
   const o = model.o, W = st.wireTex, T = st.slotTex, k = 4 * q.wire, now = st.now, red = st.reduced;
   const up = q.lane === 'up' || q.dot === 'patch';
@@ -1254,28 +1272,39 @@ export function emapLightAt(model, st, q) {
   if (mode === EMAP_MODE.spark) { const life = T[b + 10], amp = sq(Math.sin(Math.PI * Math.min(1, Math.max(0, t / life)))); return amp * Math.exp(-sq((a - (a0 + T[b + 8] * t)) / T[b + 9])); }
   if (mode === EMAP_MODE.hint) return up || q.dot ? 0 : a > tau ? 0 : level * o.light.hint;
   if (mode !== EMAP_MODE.area) return 0;
+  const travel = T[b + 7];
+  const wave = !red && travel >= 0;
+  // The fibre's own conduction front opens the line. Withdraw the filled line from its
+  // far end after the latest command and return front have had time to reach their ends.
+  const routeMask = (fraction, reachedBy) => activationWaveMask(Math.max(0, Math.min(1, fraction)),
+    activationWaveRadius(Math.max(ACTIVATION_WAVE.spread, t - Math.max(0, reachedBy - ACTIVATION_WAVE.spread))));
+  const dotMask = delay => wave ? activationWaveMask(q.dotR || 0, activationWaveRadius(t - delay)) : 1;
+  const fraction = (a - a0) / Math.max(1e-6, travel);
+  const release = wave && !q.dot && !q.link ? routeMask(fraction, travel * (1 + 1 / kUp)) : 1;
   if (q.link) {
     if (red) return level * o.link.gain * o.link.steady;
     const amp = sq(Math.max(0, 1 - t / o.link.fadeS));
-    return level * o.link.gain * amp * Math.exp(-sq((a - t) / o.link.sigmaS));
+    const head = amp * Math.exp(-sq((a - t) / o.link.sigmaS));
+    if (!wave) return level * o.link.gain * head;
+    return level * o.link.gain * (head + (t >= a ? o.link.steady : 0)) * routeMask(a / o.link.travelS, o.link.travelS);
   }
-  if (q.dot === 'block') return level * o.dot.block;
+  if (q.dot === 'block') return level * o.dot.block * dotMask(0);
   if (!up) {
     const F = red ? BIG : a0 + t;
     if (a > Math.min(F, tau) + 1e-6) return 0;
-    if (q.dot === 'muscle') return level * (o.dot.hold + (red ? 0 : o.dot.pop * Math.exp(-(F - a) / o.dot.popS)));
+    if (q.dot === 'muscle') return level * dotMask(a - a0) * (o.dot.hold + (red ? 0 : o.dot.pop * Math.exp(-(F - a) / o.dot.popS)));
     const head = red ? 0 : o.light.head * Math.exp(-sq((F - a) / o.light.headS));
     const p = fract(a * scale / o.bead.downSpanS - now * o.bead.downHz);
     const bead = red ? o.light.steady : o.bead.gain * (Math.exp(-p * o.bead.tail) + Math.exp(-(1 - p) * o.bead.lead));
-    return level * (o.light.hold + bead + head);
+    return level * release * (o.light.hold + bead + head);
   }
   const Fu = red ? -BIG : kUp * (upU - t);
   if (a < Fu - 1e-6 || a > tau + 1e-6) return 0;
-  if (q.dot === 'patch') { const since = red ? BIG : t - (upU - a / kUp); return level * (o.dot.patchHold + (red ? 0 : o.dot.patchPop * Math.exp(-since / o.dot.patchS))); }
+  if (q.dot === 'patch') { const since = red ? BIG : t - (upU - a / kUp); return level * dotMask(upU - a / kUp) * (o.dot.patchHold + (red ? 0 : o.dot.patchPop * Math.exp(-since / o.dot.patchS))); }
   const head = red ? 0 : o.light.headUp * Math.exp(-sq((a - Fu) / o.light.headUpS));
   const p = fract(a * scale / o.bead.upSpanS + now * o.bead.upHz);
   const bead = red ? o.light.steady : o.bead.gainUp * (Math.exp(-p * o.bead.tail) + Math.exp(-(1 - p) * o.bead.lead));
-  return level * (o.light.holdUp + bead + head);
+  return level * release * (o.light.holdUp + bead + head);
 }
 
 /** What the map says about itself for inspect() and the legend (plain data): the last volley's area, movement, its

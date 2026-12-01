@@ -1,0 +1,2737 @@
+{
+  "title": "Force Switch blend",
+  "schema_version": 1,
+  "source": {
+    "paper": "https://doi.org/10.1038/s41597-020-0481-z",
+    "data": "https://doi.org/10.6084/m9.figshare.c.4788012.v1",
+    "data_licence": "CC0",
+    "cohort": "Original held TEST participants. Earliest qualifying initial assessment at self-selected speed in normal shoes, ties by lowest session ID.",
+    "source_rates": {
+      "acquired_Hz": 2000,
+      "archived_Hz": 250
+    },
+    "foot_stance_trim_N": 25,
+    "files": {
+      "GRF_F_V_RAW_left.csv": {
+        "doi": "https://doi.org/10.6084/m9.figshare.11394822.v1",
+        "bytes": 254589160,
+        "official_md5": "e659dc91ad9c6d15063c20a384f8ddcf",
+        "sha256": "011d3ba6e7e8c3b5bb0beb91cafe76bb276f334fa06ca1d8562204f15b2b466c"
+      },
+      "GRF_F_V_RAW_right.csv": {
+        "doi": "https://doi.org/10.6084/m9.figshare.11394825.v1",
+        "bytes": 253659212,
+        "official_md5": "f596cd1a3df138beda9fd99125dbb0dd",
+        "sha256": "3e7ad357654cdf3a7f7f7c895da5703e9fcac98f89bb7474b84b4a97e97aca26"
+      },
+      "GRF_metadata.csv": {
+        "doi": "https://doi.org/10.6084/m9.figshare.11394657.v1",
+        "bytes": 629530,
+        "official_md5": "49305e34d3402f1dd988bb9cd1e0fdc0",
+        "sha256": "0d89799a2703559a836437560f2a05fbc328f6f6aea1cb73d44ee71b9952191d"
+      }
+    }
+  },
+  "setup": {
+    "nominal_history_ms": 160,
+    "delay_ms": [
+      0,
+      80
+    ],
+    "forecast_ms": 100,
+    "preceding_bin_ms": 20,
+    "issue_start_sample": 40,
+    "issue_spacing_samples": 25,
+    "target": "Sum 25 calibrated signed vertical force samples divided by 250 Hz.",
+    "total_people": 670,
+    "total_trials": 5309,
+    "windows_per_delay": 58462,
+    "metric": "Equal-person mean absolute impulse error in newton-seconds.",
+    "uncertainty": "4000 paired participant resamples, seed 3469, 95% percentile intervals."
+  },
+  "training": {
+    "dataset": "https://doi.org/10.6084/m9.figshare.c.4494755.v1",
+    "people": 31,
+    "windows": 8259,
+    "tasks": [
+      "Level walking",
+      "Heel walking",
+      "Toe walking",
+      "Step up",
+      "Step down"
+    ],
+    "selection": "Common versus direction-specific weights on leave-one-fit-person-out mixture fitting. Base attention model had already learned from these fitting people.",
+    "weights_order": [
+      "hold",
+      "trend",
+      "mixed_attention"
+    ],
+    "weight_candidates": 231,
+    "weights_by_candidate": {
+      "shared": {
+        "rising_or_level": [
+          0.0,
+          0.05,
+          0.95
+        ],
+        "falling": [
+          0.0,
+          0.05,
+          0.95
+        ]
+      },
+      "by_phase": {
+        "rising_or_level": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "falling": [
+          0.0,
+          0.05,
+          0.95
+        ]
+      }
+    },
+    "selected": "shared",
+    "selected_weights": {
+      "rising_or_level": [
+        0.0,
+        0.05,
+        0.95
+      ],
+      "falling": [
+        0.0,
+        0.05,
+        0.95
+      ]
+    },
+    "fit_participant_weight_selection_scores": {
+      "switch": {
+        "people": 31,
+        "windows": 8259,
+        "mae_N_s": 10.777112493305019
+      },
+      "hold": {
+        "people": 31,
+        "windows": 8259,
+        "mae_N_s": 12.131859962242949
+      },
+      "shared": {
+        "people": 31,
+        "windows": 8259,
+        "mae_N_s": 10.747011850959964
+      },
+      "by_phase": {
+        "people": 31,
+        "windows": 8259,
+        "mae_N_s": 10.748132802774707
+      }
+    },
+    "force_gate_N": 20,
+    "frozen_base_commit": "f184a0784df232b66f4101a071293a646e88582e"
+  },
+  "scope": "Retained segments and same-plate force only. Prior Dijon and WBDS assessments remain fixed. These scores measure recorded walking with simulated missing force.",
+  "decision_checks": {
+    "at_least_two_percent_and_positive_interval_over_switch": true,
+    "beats_both_comparable_simple_methods": true,
+    "no_over_two_percent_loss_in_either_existing_assessment": true
+  },
+  "by_archive": {
+    "GaitRec": {
+      "all": {
+        "people": 670,
+        "rows": 58462,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 9.166901530487351,
+              "trend": 9.96879258962335,
+              "zero": 70.8738393796393,
+              "walking_attention": 9.158492442457637,
+              "mixed_attention": 7.416710695062511,
+              "switch": 9.96879258962335,
+              "shared_blend": 9.96879258962335,
+              "phase_blend": 9.96879258962335,
+              "selected_blend": 9.96879258962335
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 670
+              },
+              "hold": {
+                "gain_N_s": -0.8018910591359997,
+                "percent_gain": -8.747678334593912,
+                "interval_95_N_s": [
+                  -0.970478606389176,
+                  -0.6253356059935776
+                ],
+                "people_with_less_error": 272,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 670
+              },
+              "zero": {
+                "gain_N_s": 60.90504679001595,
+                "percent_gain": 85.93445384519806,
+                "interval_95_N_s": [
+                  59.89918982354498,
+                  61.94629381465943
+                ],
+                "people_with_less_error": 670,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": -0.8018910591359997,
+              "percent_gain": -8.747678334593912,
+              "interval_95_N_s": [
+                -0.970478606389176,
+                -0.6253356059935776
+              ],
+              "people_with_less_error": 272,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 16.6522749044212,
+              "trend": 34.99962043345042,
+              "zero": 70.8738393796393,
+              "walking_attention": 15.392294453855497,
+              "mixed_attention": 14.607098141553227,
+              "switch": 14.607098141553227,
+              "shared_blend": 14.15422863577352,
+              "phase_blend": 14.627700800597848,
+              "selected_blend": 14.15422863577352
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.45286950577970864,
+                "percent_gain": 3.1003386257220926,
+                "interval_95_N_s": [
+                  0.4012287843880317,
+                  0.5026139606886428
+                ],
+                "people_with_less_error": 533,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": 2.49804626864768,
+                "percent_gain": 15.001231261108027,
+                "interval_95_N_s": [
+                  2.369429089560501,
+                  2.6243100947218396
+                ],
+                "people_with_less_error": 620,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 20.8453917976769,
+                "percent_gain": 59.55890818105615,
+                "interval_95_N_s": [
+                  19.99756052770092,
+                  21.695002962223196
+                ],
+                "people_with_less_error": 664,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 56.71961074386579,
+                "percent_gain": 80.02898000211944,
+                "interval_95_N_s": [
+                  55.86529979297136,
+                  57.6022935936381
+                ],
+                "people_with_less_error": 670,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 2.045176762867972,
+              "percent_gain": 12.281665866115235,
+              "interval_95_N_s": [
+                1.9064707581339952,
+                2.1807440008844923
+              ],
+              "people_with_less_error": 579,
+              "people_tied": 0
+            }
+          }
+        }
+      },
+      "recently_loaded": {
+        "people": 670,
+        "rows": 58462,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 9.166901530487351,
+              "trend": 9.96879258962335,
+              "zero": 70.8738393796393,
+              "walking_attention": 9.158492442457637,
+              "mixed_attention": 7.416710695062511,
+              "switch": 9.96879258962335,
+              "shared_blend": 9.96879258962335,
+              "phase_blend": 9.96879258962335,
+              "selected_blend": 9.96879258962335
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 670
+              },
+              "hold": {
+                "gain_N_s": -0.8018910591359997,
+                "percent_gain": -8.747678334593912,
+                "interval_95_N_s": [
+                  -0.970478606389176,
+                  -0.6253356059935776
+                ],
+                "people_with_less_error": 272,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 670
+              },
+              "zero": {
+                "gain_N_s": 60.90504679001595,
+                "percent_gain": 85.93445384519806,
+                "interval_95_N_s": [
+                  59.89918982354498,
+                  61.94629381465943
+                ],
+                "people_with_less_error": 670,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": -0.8018910591359997,
+              "percent_gain": -8.747678334593912,
+              "interval_95_N_s": [
+                -0.970478606389176,
+                -0.6253356059935776
+              ],
+              "people_with_less_error": 272,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 16.6522749044212,
+              "trend": 34.99962043345042,
+              "zero": 70.8738393796393,
+              "walking_attention": 15.392294453855497,
+              "mixed_attention": 14.607098141553227,
+              "switch": 14.607098141553227,
+              "shared_blend": 14.15422863577352,
+              "phase_blend": 14.627700800597848,
+              "selected_blend": 14.15422863577352
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.45286950577970864,
+                "percent_gain": 3.1003386257220926,
+                "interval_95_N_s": [
+                  0.4012287843880317,
+                  0.5026139606886428
+                ],
+                "people_with_less_error": 533,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": 2.49804626864768,
+                "percent_gain": 15.001231261108027,
+                "interval_95_N_s": [
+                  2.369429089560501,
+                  2.6243100947218396
+                ],
+                "people_with_less_error": 620,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 20.8453917976769,
+                "percent_gain": 59.55890818105615,
+                "interval_95_N_s": [
+                  19.99756052770092,
+                  21.695002962223196
+                ],
+                "people_with_less_error": 664,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 56.71961074386579,
+                "percent_gain": 80.02898000211944,
+                "interval_95_N_s": [
+                  55.86529979297136,
+                  57.6022935936381
+                ],
+                "people_with_less_error": 670,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 2.045176762867972,
+              "percent_gain": 12.281665866115235,
+              "interval_95_N_s": [
+                1.9064707581339952,
+                2.1807440008844923
+              ],
+              "people_with_less_error": 579,
+              "people_tied": 0
+            }
+          }
+        }
+      },
+      "quiet": {
+        "people": 0,
+        "rows": 0,
+        "gaps": {}
+      },
+      "rising_or_level": {
+        "people": 670,
+        "rows": 39926,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 10.620410909457531,
+              "trend": 12.185283141599568,
+              "zero": 70.96854988527973,
+              "walking_attention": 10.759840052427665,
+              "mixed_attention": 8.737855098187325,
+              "switch": 12.185283141599568,
+              "shared_blend": 12.185283141599568,
+              "phase_blend": 12.185283141599568,
+              "selected_blend": 12.185283141599568
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 670
+              },
+              "hold": {
+                "gain_N_s": -1.5648722321420347,
+                "percent_gain": -14.734573318142596,
+                "interval_95_N_s": [
+                  -1.8058471360215165,
+                  -1.3210315704022046
+                ],
+                "people_with_less_error": 235,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 670
+              },
+              "zero": {
+                "gain_N_s": 58.78326674368017,
+                "percent_gain": 82.83002377631077,
+                "interval_95_N_s": [
+                  57.76361561293722,
+                  59.842657880069744
+                ],
+                "people_with_less_error": 670,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": -1.5648722321420347,
+              "percent_gain": -14.734573318142596,
+              "interval_95_N_s": [
+                -1.8058471360215165,
+                -1.3210315704022046
+              ],
+              "people_with_less_error": 235,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 19.55988070756647,
+              "trend": 42.192838239857124,
+              "zero": 70.96854988527973,
+              "walking_attention": 17.887072835586693,
+              "mixed_attention": 16.522226102159983,
+              "switch": 16.522226102159983,
+              "shared_blend": 15.830317800008533,
+              "phase_blend": 16.522226102159983,
+              "selected_blend": 15.830317800008533
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.6919083021514522,
+                "percent_gain": 4.187742607280974,
+                "interval_95_N_s": [
+                  0.61823874651664,
+                  0.7623108022387435
+                ],
+                "people_with_less_error": 536,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": 3.7295629075579377,
+                "percent_gain": 19.06741131665086,
+                "interval_95_N_s": [
+                  3.5372841961109676,
+                  3.9200614564405005
+                ],
+                "people_with_less_error": 629,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 26.362520439848595,
+                "percent_gain": 62.48103123564096,
+                "interval_95_N_s": [
+                  25.277283604165454,
+                  27.447264547282522
+                ],
+                "people_with_less_error": 664,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 55.1382320852712,
+                "percent_gain": 77.6938970493294,
+                "interval_95_N_s": [
+                  54.26291579941816,
+                  56.03119076536924
+                ],
+                "people_with_less_error": 670,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 3.0376546054064852,
+              "percent_gain": 15.530026234932048,
+              "interval_95_N_s": [
+                2.8530910666926816,
+                3.2268805916247794
+              ],
+              "people_with_less_error": 596,
+              "people_tied": 0
+            }
+          }
+        }
+      },
+      "falling": {
+        "people": 670,
+        "rows": 18536,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 6.11667127992104,
+              "trend": 5.169386980485304,
+              "zero": 70.87033429005199,
+              "walking_attention": 5.689827468119599,
+              "mixed_attention": 4.4909132402679575,
+              "switch": 5.169386980485304,
+              "shared_blend": 5.169386980485304,
+              "phase_blend": 5.169386980485304,
+              "selected_blend": 5.169386980485304
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 670
+              },
+              "hold": {
+                "gain_N_s": 0.9472842994357368,
+                "percent_gain": 15.486925095114236,
+                "interval_95_N_s": [
+                  0.8180852892192084,
+                  1.0742060230479955
+                ],
+                "people_with_less_error": 498,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 670
+              },
+              "zero": {
+                "gain_N_s": 65.70094730956667,
+                "percent_gain": 92.70585212801664,
+                "interval_95_N_s": [
+                  64.66691704916231,
+                  66.76497851936502
+                ],
+                "people_with_less_error": 670,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 0.9472842994357368,
+              "percent_gain": 15.486925095114236,
+              "interval_95_N_s": [
+                0.8180852892192084,
+                1.0742060230479955
+              ],
+              "people_with_less_error": 498,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 10.114570877846518,
+              "trend": 20.638724191085185,
+              "zero": 70.87033429005199,
+              "walking_attention": 9.768134110439247,
+              "mixed_attention": 10.291019671728485,
+              "switch": 10.291019671728485,
+              "shared_blend": 10.39811069595854,
+              "phase_blend": 10.39811069595854,
+              "selected_blend": 10.39811069595854
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": -0.10709102423005364,
+                "percent_gain": -1.0406259792142305,
+                "interval_95_N_s": [
+                  -0.14631872052075545,
+                  -0.06912088851110841
+                ],
+                "people_with_less_error": 305,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": -0.2835398181120217,
+                "percent_gain": -2.80328074751096,
+                "interval_95_N_s": [
+                  -0.4404639755117657,
+                  -0.12647927299326583
+                ],
+                "people_with_less_error": 307,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 10.240613495126647,
+                "percent_gain": 49.61844249825306,
+                "interval_95_N_s": [
+                  9.60771931412373,
+                  10.898062840731075
+                ],
+                "people_with_less_error": 630,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 60.472223594093435,
+                "percent_gain": 85.32797848334953,
+                "interval_95_N_s": [
+                  59.52718974669487,
+                  61.43674916506089
+                ],
+                "people_with_less_error": 670,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": -0.17644879388196813,
+              "percent_gain": -1.7445010372949767,
+              "interval_95_N_s": [
+                -0.3317700968268374,
+                -0.018355281331191537
+              ],
+              "people_with_less_error": 306,
+              "people_tied": 0
+            }
+          }
+        }
+      },
+      "ankle": {
+        "people": 172,
+        "rows": 15152,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 9.426309431778611,
+              "trend": 9.693351105066109,
+              "zero": 72.65070230411787,
+              "walking_attention": 9.66258261098983,
+              "mixed_attention": 7.5910667652907025,
+              "switch": 9.693351105066109,
+              "shared_blend": 9.693351105066109,
+              "phase_blend": 9.693351105066109,
+              "selected_blend": 9.693351105066109
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 172
+              },
+              "hold": {
+                "gain_N_s": -0.2670416732874976,
+                "percent_gain": -2.8329398182837995,
+                "interval_95_N_s": [
+                  -0.5716790515733025,
+                  0.02369829940753186
+                ],
+                "people_with_less_error": 85,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 172
+              },
+              "zero": {
+                "gain_N_s": 62.957351199051764,
+                "percent_gain": 86.65759476833483,
+                "interval_95_N_s": [
+                  60.90488026571198,
+                  64.90042893462287
+                ],
+                "people_with_less_error": 172,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": -0.2670416732874976,
+              "percent_gain": -2.8329398182837995,
+              "interval_95_N_s": [
+                -0.5716790515733025,
+                0.02369829940753186
+              ],
+              "people_with_less_error": 85,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 17.432579651045632,
+              "trend": 34.442751327093596,
+              "zero": 72.65070230411787,
+              "walking_attention": 16.28468498165213,
+              "mixed_attention": 15.460304058014016,
+              "switch": 15.460304058014016,
+              "shared_blend": 14.920084772868995,
+              "phase_blend": 15.467467798559689,
+              "selected_blend": 14.920084772868995
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.5402192851450249,
+                "percent_gain": 3.4942345449214915,
+                "interval_95_N_s": [
+                  0.4440803338311654,
+                  0.6267448601214214
+                ],
+                "people_with_less_error": 146,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": 2.512494878176641,
+                "percent_gain": 14.41263960050765,
+                "interval_95_N_s": [
+                  2.2755019299699497,
+                  2.753714508659078
+                ],
+                "people_with_less_error": 161,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 19.5226665542246,
+                "percent_gain": 56.681495531013354,
+                "interval_95_N_s": [
+                  18.00068425313507,
+                  21.081671348912213
+                ],
+                "people_with_less_error": 171,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 57.73061753124888,
+                "percent_gain": 79.46326146936185,
+                "interval_95_N_s": [
+                  56.075225143951606,
+                  59.329294141273564
+                ],
+                "people_with_less_error": 172,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 1.9722755930316158,
+              "percent_gain": 11.313733437686118,
+              "interval_95_N_s": [
+                1.7213339172597872,
+                2.231754626666262
+              ],
+              "people_with_less_error": 145,
+              "people_tied": 0
+            }
+          }
+        }
+      },
+      "calcaneus": {
+        "people": 82,
+        "rows": 7185,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 8.942955160105848,
+              "trend": 8.877987700192518,
+              "zero": 70.27128671638096,
+              "walking_attention": 8.969778228132634,
+              "mixed_attention": 7.045412679495023,
+              "switch": 8.877987700192518,
+              "shared_blend": 8.877987700192518,
+              "phase_blend": 8.877987700192518,
+              "selected_blend": 8.877987700192518
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 82
+              },
+              "hold": {
+                "gain_N_s": 0.06496745991332736,
+                "percent_gain": 0.7264652315729425,
+                "interval_95_N_s": [
+                  -0.3526715664316606,
+                  0.47303492779531936
+                ],
+                "people_with_less_error": 51,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 82
+              },
+              "zero": {
+                "gain_N_s": 61.393299016188436,
+                "percent_gain": 87.36612332712136,
+                "interval_95_N_s": [
+                  58.9973895807412,
+                  63.75161584820924
+                ],
+                "people_with_less_error": 82,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 0.06496745991332736,
+              "percent_gain": 0.7264652315729425,
+              "interval_95_N_s": [
+                -0.3526715664316606,
+                0.47303492779531936
+              ],
+              "people_with_less_error": 51,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 16.66035094975226,
+              "trend": 34.27321636751207,
+              "zero": 70.27128671638096,
+              "walking_attention": 15.423647521176202,
+              "mixed_attention": 14.64102877344677,
+              "switch": 14.64102877344677,
+              "shared_blend": 14.196722068202028,
+              "phase_blend": 14.624683176653823,
+              "selected_blend": 14.196722068202028
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.44430670524474447,
+                "percent_gain": 3.0346686159824166,
+                "interval_95_N_s": [
+                  0.31718372955328333,
+                  0.5646347039250069
+                ],
+                "people_with_less_error": 64,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": 2.463628881550235,
+                "percent_gain": 14.78737686247161,
+                "interval_95_N_s": [
+                  2.0969558901872425,
+                  2.829877578838049
+                ],
+                "people_with_less_error": 77,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 20.076494299310042,
+                "percent_gain": 58.577794637158,
+                "interval_95_N_s": [
+                  17.761729532820347,
+                  22.512450707787057
+                ],
+                "people_with_less_error": 81,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 56.07456464817893,
+                "percent_gain": 79.79726467013357,
+                "interval_95_N_s": [
+                  53.948025179101464,
+                  58.17622868260774
+                ],
+                "people_with_less_error": 82,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 2.0193221763054896,
+              "percent_gain": 12.120526046514746,
+              "interval_95_N_s": [
+                1.6415407219978677,
+                2.3992133163362057
+              ],
+              "people_with_less_error": 71,
+              "people_tied": 0
+            }
+          }
+        }
+      },
+      "hip": {
+        "people": 162,
+        "rows": 13553,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 8.87864613032796,
+              "trend": 9.916854252776519,
+              "zero": 70.27941477556715,
+              "walking_attention": 8.994784557227469,
+              "mixed_attention": 7.338863678761726,
+              "switch": 9.916854252776519,
+              "shared_blend": 9.916854252776519,
+              "phase_blend": 9.916854252776519,
+              "selected_blend": 9.916854252776519
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 162
+              },
+              "hold": {
+                "gain_N_s": -1.0382081224485558,
+                "percent_gain": -11.693315706121135,
+                "interval_95_N_s": [
+                  -1.3672251215929891,
+                  -0.7099645683797131
+                ],
+                "people_with_less_error": 47,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 162
+              },
+              "zero": {
+                "gain_N_s": 60.362560522790616,
+                "percent_gain": 85.88938982425313,
+                "interval_95_N_s": [
+                  58.41049725434162,
+                  62.24333539802189
+                ],
+                "people_with_less_error": 162,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": -1.0382081224485558,
+              "percent_gain": -11.693315706121135,
+              "interval_95_N_s": [
+                -1.3672251215929891,
+                -0.7099645683797131
+              ],
+              "people_with_less_error": 47,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 16.028862152666772,
+              "trend": 34.75794451361109,
+              "zero": 70.27941477556715,
+              "walking_attention": 14.824961135389705,
+              "mixed_attention": 14.120923995371143,
+              "switch": 14.120923995371143,
+              "shared_blend": 13.66457004610546,
+              "phase_blend": 14.151670332265764,
+              "selected_blend": 13.66457004610546
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.45635394926568323,
+                "percent_gain": 3.231756997029916,
+                "interval_95_N_s": [
+                  0.3504583512062276,
+                  0.5578749717301805
+                ],
+                "people_with_less_error": 130,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": 2.364292106561311,
+                "percent_gain": 14.75021797581531,
+                "interval_95_N_s": [
+                  2.1073439179526328,
+                  2.6187515465487805
+                ],
+                "people_with_less_error": 149,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 21.093374467505637,
+                "percent_gain": 60.68648409069628,
+                "interval_95_N_s": [
+                  19.41943891967687,
+                  22.813728066415
+                ],
+                "people_with_less_error": 160,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 56.61484472946169,
+                "percent_gain": 80.55679591279694,
+                "interval_95_N_s": [
+                  54.98391924449176,
+                  58.21882523258452
+                ],
+                "people_with_less_error": 162,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 1.907938157295628,
+              "percent_gain": 11.90314158998615,
+              "interval_95_N_s": [
+                1.636696650270049,
+                2.174949556703597
+              ],
+              "people_with_less_error": 140,
+              "people_tied": 0
+            }
+          }
+        }
+      },
+      "healthy_control": {
+        "people": 62,
+        "rows": 5636,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 10.797264010004577,
+              "trend": 14.430400778764854,
+              "zero": 65.58420637280607,
+              "walking_attention": 7.831277094123912,
+              "mixed_attention": 7.908594018108165,
+              "switch": 14.430400778764854,
+              "shared_blend": 14.430400778764854,
+              "phase_blend": 14.430400778764854,
+              "selected_blend": 14.430400778764854
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 62
+              },
+              "hold": {
+                "gain_N_s": -3.6331367687602794,
+                "percent_gain": -33.648679567285484,
+                "interval_95_N_s": [
+                  -4.225089014512589,
+                  -3.059617224649243
+                ],
+                "people_with_less_error": 2,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 62
+              },
+              "zero": {
+                "gain_N_s": 51.153805594041195,
+                "percent_gain": 77.9971405055405,
+                "interval_95_N_s": [
+                  47.97275036043552,
+                  54.695822686840025
+                ],
+                "people_with_less_error": 62,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": -3.6331367687602794,
+              "percent_gain": -33.648679567285484,
+              "interval_95_N_s": [
+                -4.225089014512589,
+                -3.059617224649243
+              ],
+              "people_with_less_error": 2,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 18.218677300825668,
+              "trend": 45.02434812313521,
+              "zero": 65.58420637280607,
+              "walking_attention": 15.42965885501146,
+              "mixed_attention": 14.554325542577638,
+              "switch": 14.554325542577638,
+              "shared_blend": 14.699708672387722,
+              "phase_blend": 14.685052957202359,
+              "selected_blend": 14.699708672387722
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": -0.1453831298100833,
+                "percent_gain": -0.9988998073787435,
+                "interval_95_N_s": [
+                  -0.3610636003256673,
+                  0.058080166787699984
+                ],
+                "people_with_less_error": 28,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": 3.5189686284379444,
+                "percent_gain": 19.31517074666263,
+                "interval_95_N_s": [
+                  2.9637675478837906,
+                  4.061613011076699
+                ],
+                "people_with_less_error": 58,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 30.324639450747483,
+                "percent_gain": 67.35164575356846,
+                "interval_95_N_s": [
+                  27.855131307986657,
+                  32.86034026654204
+                ],
+                "people_with_less_error": 62,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 50.88449770041832,
+                "percent_gain": 77.58651131824499,
+                "interval_95_N_s": [
+                  47.93113100227487,
+                  54.08800979064619
+                ],
+                "people_with_less_error": 62,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 3.6643517582480283,
+              "percent_gain": 20.113160235194247,
+              "interval_95_N_s": [
+                3.15791111682282,
+                4.153157754758671
+              ],
+              "people_with_less_error": 60,
+              "people_tied": 0
+            }
+          }
+        }
+      },
+      "knee": {
+        "people": 192,
+        "rows": 16936,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 8.746903324471411,
+              "trend": 9.284502168371198,
+              "zero": 71.74906296120297,
+              "walking_attention": 9.354216846577906,
+              "mixed_attention": 7.325938006568663,
+              "switch": 9.284502168371198,
+              "shared_blend": 9.284502168371198,
+              "phase_blend": 9.284502168371198,
+              "selected_blend": 9.284502168371198
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 192
+              },
+              "hold": {
+                "gain_N_s": -0.5375988438997896,
+                "percent_gain": -6.146161949632358,
+                "interval_95_N_s": [
+                  -0.8154921364448688,
+                  -0.26115495265503796
+                ],
+                "people_with_less_error": 87,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 192
+              },
+              "zero": {
+                "gain_N_s": 62.46456079283177,
+                "percent_gain": 87.05975829483428,
+                "interval_95_N_s": [
+                  60.51654020149091,
+                  64.44993662800277
+                ],
+                "people_with_less_error": 192,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": -0.5375988438997896,
+              "percent_gain": -6.146161949632358,
+              "interval_95_N_s": [
+                -0.8154921364448688,
+                -0.26115495265503796
+              ],
+              "people_with_less_error": 87,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 15.969989826663854,
+              "trend": 32.77547981862662,
+              "zero": 71.74906296120297,
+              "walking_attention": 15.04609279978502,
+              "mixed_attention": 14.2555272216129,
+              "switch": 14.2555272216129,
+              "shared_blend": 13.687005782734898,
+              "phase_blend": 14.259829048901446,
+              "selected_blend": 13.687005782734898
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.5685214388779997,
+                "percent_gain": 3.9880772562102127,
+                "interval_95_N_s": [
+                  0.48620159568419813,
+                  0.6511651579245283
+                ],
+                "people_with_less_error": 165,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": 2.282984043928955,
+                "percent_gain": 14.295463357886637,
+                "interval_95_N_s": [
+                  2.0736664699879985,
+                  2.496104940425244
+                ],
+                "people_with_less_error": 175,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 19.08847403589172,
+                "percent_gain": 58.24010553475882,
+                "interval_95_N_s": [
+                  17.598706458404326,
+                  20.6142215392316
+                ],
+                "people_with_less_error": 190,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 58.06205717846807,
+                "percent_gain": 80.92378462122092,
+                "interval_95_N_s": [
+                  56.36002496582951,
+                  59.774319320258506
+                ],
+                "people_with_less_error": 192,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 1.7144626050509555,
+              "percent_gain": 10.73552722111601,
+              "interval_95_N_s": [
+                1.4833714354609067,
+                1.9413496531584848
+              ],
+              "people_with_less_error": 163,
+              "people_tied": 0
+            }
+          }
+        }
+      }
+    },
+    "Dijon": {
+      "all": {
+        "people": 29,
+        "rows": 19846,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 0.8690023824319533,
+              "trend": 0.7953827112681785,
+              "zero": 2.4133537860573346,
+              "walking_attention": 8.796368455443913,
+              "mixed_attention": 8.15244457155043,
+              "switch": 0.7953827112681785,
+              "shared_blend": 0.7953827112681785,
+              "phase_blend": 0.7953827112681785,
+              "selected_blend": 0.7953827112681785
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 29
+              },
+              "hold": {
+                "gain_N_s": 0.07361967116377485,
+                "percent_gain": 8.47174560761801,
+                "interval_95_N_s": [
+                  0.019270349695162135,
+                  0.12344984027956335
+                ],
+                "people_with_less_error": 21,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 29
+              },
+              "zero": {
+                "gain_N_s": 1.617971074789156,
+                "percent_gain": 67.04243215962192,
+                "interval_95_N_s": [
+                  1.4834565873942016,
+                  1.768814359504398
+                ],
+                "people_with_less_error": 29,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 0.07361967116377485,
+              "percent_gain": 8.47174560761801,
+              "interval_95_N_s": [
+                0.019270349695162135,
+                0.12344984027956335
+              ],
+              "people_with_less_error": 21,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 1.7751588429710237,
+              "trend": 2.151447192300487,
+              "zero": 2.4133537860573346,
+              "walking_attention": 14.502361011819424,
+              "mixed_attention": 20.632453191191118,
+              "switch": 1.6837061933433228,
+              "shared_blend": 1.673189391084838,
+              "phase_blend": 1.662785731551341,
+              "selected_blend": 1.673189391084838
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.010516802258484602,
+                "percent_gain": 0.6246221757729279,
+                "interval_95_N_s": [
+                  0.001537742578504422,
+                  0.018702073583024295
+                ],
+                "people_with_less_error": 20,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": 0.10196945188618542,
+                "percent_gain": 5.744243806121743,
+                "interval_95_N_s": [
+                  0.07050510179514871,
+                  0.13529438374144723
+                ],
+                "people_with_less_error": 28,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.4782578012156493,
+                "percent_gain": 22.22958587722809,
+                "interval_95_N_s": [
+                  0.3456933260776311,
+                  0.6277260536428749
+                ],
+                "people_with_less_error": 25,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 0.7401643949724966,
+                "percent_gain": 30.66953545098308,
+                "interval_95_N_s": [
+                  0.6232567253595784,
+                  0.8644297556973748
+                ],
+                "people_with_less_error": 29,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 0.09145264962770075,
+              "percent_gain": 5.15180092135527,
+              "interval_95_N_s": [
+                0.05839293943156132,
+                0.12640049880772167
+              ],
+              "people_with_less_error": 28,
+              "people_tied": 0
+            }
+          }
+        }
+      },
+      "recently_loaded": {
+        "people": 29,
+        "rows": 887,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 12.199411422620095,
+              "trend": 10.756773125060976,
+              "zero": 40.72255427522904,
+              "walking_attention": 12.56832927634954,
+              "mixed_attention": 12.203420804880498,
+              "switch": 10.756773125060976,
+              "shared_blend": 10.756773125060976,
+              "phase_blend": 10.756773125060976,
+              "selected_blend": 10.756773125060976
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 29
+              },
+              "hold": {
+                "gain_N_s": 1.4426382975591183,
+                "percent_gain": 11.825474587111513,
+                "interval_95_N_s": [
+                  0.645609860876473,
+                  2.235247862117565
+                ],
+                "people_with_less_error": 24,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 29
+              },
+              "zero": {
+                "gain_N_s": 29.965781150168063,
+                "percent_gain": 73.58521999293112,
+                "interval_95_N_s": [
+                  28.24902439682319,
+                  31.772286419192103
+                ],
+                "people_with_less_error": 29,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 1.4426382975591183,
+              "percent_gain": 11.825474587111513,
+              "interval_95_N_s": [
+                0.645609860876473,
+                2.235247862117565
+              ],
+              "people_with_less_error": 24,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 27.529783880231353,
+              "trend": 35.331667632714115,
+              "zero": 40.72255427522904,
+              "walking_attention": 26.1392481221433,
+              "mixed_attention": 25.66930308385046,
+              "switch": 25.66930308385046,
+              "shared_blend": 25.432501943704782,
+              "phase_blend": 25.232658575842784,
+              "selected_blend": 25.432501943704782
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.23680114014568088,
+                "percent_gain": 0.9225070870531796,
+                "interval_95_N_s": [
+                  0.05366597168660786,
+                  0.4073124305832371
+                ],
+                "people_with_less_error": 20,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": 2.0972819365265627,
+                "percent_gain": 7.618228844987714,
+                "interval_95_N_s": [
+                  1.4496967999028771,
+                  2.751828819056439
+                ],
+                "people_with_less_error": 28,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 9.899165689009337,
+                "percent_gain": 28.017827496609733,
+                "interval_95_N_s": [
+                  7.382523393103585,
+                  12.578384154561144
+                ],
+                "people_with_less_error": 25,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 15.290052331524256,
+                "percent_gain": 37.546889196056604,
+                "interval_95_N_s": [
+                  13.163021857652389,
+                  17.434770250340563
+                ],
+                "people_with_less_error": 29,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 1.8604807963808814,
+              "percent_gain": 6.758065390105948,
+              "interval_95_N_s": [
+                1.1933368596446723,
+                2.5541300163196246
+              ],
+              "people_with_less_error": 28,
+              "people_tied": 0
+            }
+          }
+        }
+      },
+      "quiet": {
+        "people": 29,
+        "rows": 18959,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 0.30099554545867374,
+              "trend": 0.29142824273811985,
+              "zero": 0.47440978728306393,
+              "walking_attention": 8.611582833192825,
+              "mixed_attention": 7.948447436082121,
+              "switch": 0.29142824273811985,
+              "shared_blend": 0.29142824273811985,
+              "phase_blend": 0.29142824273811985,
+              "selected_blend": 0.29142824273811985
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 29
+              },
+              "hold": {
+                "gain_N_s": 0.009567302720553861,
+                "percent_gain": 3.1785529270789286,
+                "interval_95_N_s": [
+                  -0.019274477174100677,
+                  0.03642716253679468
+                ],
+                "people_with_less_error": 18,
+                "people_tied": 1
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 29
+              },
+              "zero": {
+                "gain_N_s": 0.18298154454494409,
+                "percent_gain": 38.570356145659645,
+                "interval_95_N_s": [
+                  0.14654667511114775,
+                  0.2189601743873612
+                ],
+                "people_with_less_error": 28,
+                "people_tied": 1
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 0.009567302720553861,
+              "percent_gain": 3.1785529270789286,
+              "interval_95_N_s": [
+                -0.019274477174100677,
+                0.03642716253679468
+              ],
+              "people_with_less_error": 18,
+              "people_tied": 1
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 0.4748060835817206,
+              "trend": 0.479179828558846,
+              "zero": 0.47440978728306393,
+              "walking_attention": 13.92055543386239,
+              "mixed_attention": 20.38441508611407,
+              "switch": 0.4748060835817206,
+              "shared_blend": 0.4748060835817206,
+              "phase_blend": 0.4748060835817206,
+              "selected_blend": 0.4748060835817206
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 29
+              },
+              "hold": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 29
+              },
+              "trend": {
+                "gain_N_s": 0.004373744977125451,
+                "percent_gain": 0.912756488577509,
+                "interval_95_N_s": [
+                  -0.0021869950363393245,
+                  0.013720993515860678
+                ],
+                "people_with_less_error": 8,
+                "people_tied": 6
+              },
+              "zero": {
+                "gain_N_s": -0.0003962962986565784,
+                "percent_gain": -0.08353459588727288,
+                "interval_95_N_s": [
+                  -0.0011527261013640623,
+                  0.00022034499484887334
+                ],
+                "people_with_less_error": 6,
+                "people_tied": 13
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 0.0,
+              "percent_gain": 0.0,
+              "interval_95_N_s": [
+                0.0,
+                0.0
+              ],
+              "people_with_less_error": 0,
+              "people_tied": 29
+            }
+          }
+        }
+      },
+      "rising_or_level": {
+        "people": 29,
+        "rows": 503,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 17.21756612249806,
+              "trend": 15.908069838744515,
+              "zero": 50.80466574183758,
+              "walking_attention": 13.243934881423332,
+              "mixed_attention": 12.781112291562811,
+              "switch": 15.908069838744515,
+              "shared_blend": 15.908069838744515,
+              "phase_blend": 15.908069838744515,
+              "selected_blend": 15.908069838744515
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 29
+              },
+              "hold": {
+                "gain_N_s": 1.3094962837535467,
+                "percent_gain": 7.60558301003089,
+                "interval_95_N_s": [
+                  -0.07114313916384367,
+                  2.6551704445156563
+                ],
+                "people_with_less_error": 18,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 29
+              },
+              "zero": {
+                "gain_N_s": 34.89659590309307,
+                "percent_gain": 68.68777777304766,
+                "interval_95_N_s": [
+                  32.30513431027829,
+                  37.428442080686956
+                ],
+                "people_with_less_error": 29,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 1.3094962837535467,
+              "percent_gain": 7.60558301003089,
+              "interval_95_N_s": [
+                -0.07114313916384367,
+                2.6551704445156563
+              ],
+              "people_with_less_error": 18,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 30.288695944004438,
+              "trend": 49.69473150985094,
+              "zero": 50.80466574183758,
+              "walking_attention": 25.616368124376173,
+              "mixed_attention": 24.605450657290895,
+              "switch": 24.605450657290895,
+              "shared_blend": 25.01660819775828,
+              "phase_blend": 24.605450657290895,
+              "selected_blend": 25.01660819775828
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": -0.41115754046738057,
+                "percent_gain": -1.671001869439646,
+                "interval_95_N_s": [
+                  -0.7332032887347542,
+                  -0.1068939828547853
+                ],
+                "people_with_less_error": 11,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": 5.272087746246156,
+                "percent_gain": 17.406123248068564,
+                "interval_95_N_s": [
+                  4.437204464938575,
+                  6.0204987098891944
+                ],
+                "people_with_less_error": 28,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 24.678123312092648,
+                "percent_gain": 49.65943584422169,
+                "interval_95_N_s": [
+                  20.53730237060835,
+                  29.025348043379562
+                ],
+                "people_with_less_error": 29,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 25.788057544079297,
+                "percent_gain": 50.75923080592746,
+                "interval_95_N_s": [
+                  22.54817319092468,
+                  29.130719039616643
+                ],
+                "people_with_less_error": 29,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 5.683245286713537,
+              "percent_gain": 18.763585257088362,
+              "interval_95_N_s": [
+                4.858457232972706,
+                6.481793232571891
+              ],
+              "people_with_less_error": 28,
+              "people_tied": 0
+            }
+          }
+        }
+      },
+      "falling": {
+        "people": 29,
+        "rows": 384,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 5.636444900120245,
+              "trend": 4.056626915482353,
+              "zero": 27.72504135122866,
+              "walking_attention": 11.541037929094227,
+              "mixed_attention": 11.31553509568601,
+              "switch": 4.056626915482353,
+              "shared_blend": 4.056626915482353,
+              "phase_blend": 4.056626915482353,
+              "selected_blend": 4.056626915482353
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 29
+              },
+              "hold": {
+                "gain_N_s": 1.5798179846378928,
+                "percent_gain": 28.028624649629588,
+                "interval_95_N_s": [
+                  0.9157899198302237,
+                  2.2498283192335378
+                ],
+                "people_with_less_error": 22,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 29
+              },
+              "zero": {
+                "gain_N_s": 23.668414435746314,
+                "percent_gain": 85.36836477864234,
+                "interval_95_N_s": [
+                  21.443196084042434,
+                  26.03123387008897
+                ],
+                "people_with_less_error": 29,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 1.5798179846378928,
+              "percent_gain": 28.028624649629588,
+              "interval_95_N_s": [
+                0.9157899198302237,
+                2.2498283192335378
+              ],
+              "people_with_less_error": 22,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 24.044620786005982,
+              "trend": 17.190639199774147,
+              "zero": 27.72504135122866,
+              "walking_attention": 26.84255933361688,
+              "mixed_attention": 27.084620073599343,
+              "switch": 27.084620073599343,
+              "shared_blend": 26.069868551805907,
+              "phase_blend": 26.069868551805907,
+              "selected_blend": 26.069868551805907
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 1.0147515217934322,
+                "percent_gain": 3.746596847347172,
+                "interval_95_N_s": [
+                  0.8603835116386117,
+                  1.151284816112482
+                ],
+                "people_with_less_error": 28,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": -2.025247765799926,
+                "percent_gain": -8.422872557751562,
+                "interval_95_N_s": [
+                  -2.7362116876383604,
+                  -1.2435217367426616
+                ],
+                "people_with_less_error": 5,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": -8.879229352031762,
+                "percent_gain": -51.65153691404576,
+                "interval_95_N_s": [
+                  -11.276791772709446,
+                  -6.48735581048724
+                ],
+                "people_with_less_error": 2,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 1.6551727994227552,
+                "percent_gain": 5.969956107385227,
+                "interval_95_N_s": [
+                  -1.578977305145816,
+                  4.886789243800759
+                ],
+                "people_with_less_error": 17,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": -3.039999287593359,
+              "percent_gain": -12.643157547165995,
+              "interval_95_N_s": [
+                -3.7725608106371418,
+                -2.220892308169971
+              ],
+              "people_with_less_error": 4,
+              "people_tied": 0
+            }
+          }
+        }
+      }
+    },
+    "WBDS": {
+      "all": {
+        "people": 41,
+        "rows": 6150,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 10.859467037781041,
+              "trend": 10.540779985591488,
+              "zero": 31.314595871178444,
+              "walking_attention": 12.420107351421986,
+              "mixed_attention": 11.731588948981226,
+              "switch": 10.540779985591488,
+              "shared_blend": 10.540779985591488,
+              "phase_blend": 10.540779985591488,
+              "selected_blend": 10.540779985591488
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 41
+              },
+              "hold": {
+                "gain_N_s": 0.3186870521895531,
+                "percent_gain": 2.934647262898012,
+                "interval_95_N_s": [
+                  -0.00030225843210213496,
+                  0.6064382156041606
+                ],
+                "people_with_less_error": 27,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 41
+              },
+              "zero": {
+                "gain_N_s": 20.77381588558695,
+                "percent_gain": 66.33908344545141,
+                "interval_95_N_s": [
+                  19.419648651861866,
+                  22.005301375637163
+                ],
+                "people_with_less_error": 41,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 0.3186870521895531,
+              "percent_gain": 2.934647262898012,
+              "interval_95_N_s": [
+                -0.00030225843210213496,
+                0.6064382156041606
+              ],
+              "people_with_less_error": 27,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 21.643376199711287,
+              "trend": 28.92089887743292,
+              "zero": 31.314595871178444,
+              "walking_attention": 21.955629754208612,
+              "mixed_attention": 22.48007169216952,
+              "switch": 20.888505396260783,
+              "shared_blend": 20.74590844748992,
+              "phase_blend": 20.707799762074803,
+              "selected_blend": 20.74590844748992
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.14259694877086018,
+                "percent_gain": 0.6826575002172546,
+                "interval_95_N_s": [
+                  0.07595755056342629,
+                  0.19958268093121023
+                ],
+                "people_with_less_error": 34,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": 0.8974677522213649,
+                "percent_gain": 4.146616239260013,
+                "interval_95_N_s": [
+                  0.5924235160477674,
+                  1.1916045227919534
+                ],
+                "people_with_less_error": 34,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 8.174990429943001,
+                "percent_gain": 28.266723190688847,
+                "interval_95_N_s": [
+                  6.969951743559765,
+                  9.436537650029718
+                ],
+                "people_with_less_error": 41,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 10.568687423688518,
+                "percent_gain": 33.750036140226236,
+                "interval_95_N_s": [
+                  9.348171746600077,
+                  11.715626539888945
+                ],
+                "people_with_less_error": 41,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 0.7548708034505046,
+              "percent_gain": 3.487768250595645,
+              "interval_95_N_s": [
+                0.4439244161727333,
+                1.0678876179511634
+              ],
+              "people_with_less_error": 30,
+              "people_tied": 0
+            }
+          }
+        }
+      },
+      "recently_loaded": {
+        "people": 41,
+        "rows": 3741,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 11.072594851099597,
+              "trend": 10.650267117748127,
+              "zero": 39.97980505036557,
+              "walking_attention": 10.759709797911428,
+              "mixed_attention": 10.449524356111755,
+              "switch": 10.650267117748127,
+              "shared_blend": 10.650267117748127,
+              "phase_blend": 10.650267117748127,
+              "selected_blend": 10.650267117748127
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 41
+              },
+              "hold": {
+                "gain_N_s": 0.4223277333514702,
+                "percent_gain": 3.814171285329109,
+                "interval_95_N_s": [
+                  0.11773437256307986,
+                  0.7281731045964738
+                ],
+                "people_with_less_error": 27,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 41
+              },
+              "zero": {
+                "gain_N_s": 29.329537932617445,
+                "percent_gain": 73.36088281488321,
+                "interval_95_N_s": [
+                  27.301937401335852,
+                  31.217002137609125
+                ],
+                "people_with_less_error": 41,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 0.4223277333514702,
+              "percent_gain": 3.814171285329109,
+              "interval_95_N_s": [
+                0.11773437256307986,
+                0.7281731045964738
+              ],
+              "people_with_less_error": 27,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 24.132733770016987,
+              "trend": 36.231780938139984,
+              "zero": 39.97980505036557,
+              "walking_attention": 22.92466365745954,
+              "mixed_attention": 22.88970652547631,
+              "switch": 22.889706523496706,
+              "shared_blend": 22.657691939579063,
+              "phase_blend": 22.592291061591904,
+              "selected_blend": 22.657691939579063
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.23201458391764232,
+                "percent_gain": 1.0136197407313854,
+                "interval_95_N_s": [
+                  0.12257298273438547,
+                  0.32506537854265655
+                ],
+                "people_with_less_error": 34,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": 1.4750418304379227,
+                "percent_gain": 6.112203633848336,
+                "interval_95_N_s": [
+                  0.9696518717973073,
+                  1.957073080511807
+                ],
+                "people_with_less_error": 34,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 13.574088998560924,
+                "percent_gain": 37.46459226427905,
+                "interval_95_N_s": [
+                  11.552648284311477,
+                  15.693312983844857
+                ],
+                "people_with_less_error": 41,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 17.322113110786503,
+                "percent_gain": 43.327157521064784,
+                "interval_95_N_s": [
+                  15.360611930143763,
+                  19.132394289510174
+                ],
+                "people_with_less_error": 41,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 1.24302724652028,
+              "percent_gain": 5.150793351330313,
+              "interval_95_N_s": [
+                0.7288744650357772,
+                1.7563813994410788
+              ],
+              "people_with_less_error": 30,
+              "people_tied": 0
+            }
+          }
+        }
+      },
+      "quiet": {
+        "people": 41,
+        "rows": 2409,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 10.54284821580183,
+              "trend": 10.378974100951485,
+              "zero": 17.743429719947624,
+              "walking_attention": 14.982410612341516,
+              "mixed_attention": 13.713062066454263,
+              "switch": 10.378974100951485,
+              "shared_blend": 10.378974100951485,
+              "phase_blend": 10.378974100951485,
+              "selected_blend": 10.378974100951485
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 41
+              },
+              "hold": {
+                "gain_N_s": 0.16387411485034678,
+                "percent_gain": 1.5543628391114368,
+                "interval_95_N_s": [
+                  -0.3680602693103147,
+                  0.65961391066484
+                ],
+                "people_with_less_error": 25,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 41
+              },
+              "zero": {
+                "gain_N_s": 7.364455618996138,
+                "percent_gain": 41.50525425598427,
+                "interval_95_N_s": [
+                  6.623241849307776,
+                  8.16660111575739
+                ],
+                "people_with_less_error": 41,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 0.16387411485034678,
+              "percent_gain": 1.5543628391114368,
+              "interval_95_N_s": [
+                -0.3680602693103147,
+                0.65961391066484
+              ],
+              "people_with_less_error": 25,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 17.76227918776172,
+              "trend": 17.6616688819255,
+              "zero": 17.743429719947624,
+              "walking_attention": 20.43229157068191,
+              "mixed_attention": 21.839410158058747,
+              "switch": 17.76227918776172,
+              "shared_blend": 17.76227918776172,
+              "phase_blend": 17.76227918776172,
+              "selected_blend": 17.76227918776172
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 41
+              },
+              "hold": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 41
+              },
+              "trend": {
+                "gain_N_s": -0.1006103058362176,
+                "percent_gain": -0.5696534484302309,
+                "interval_95_N_s": [
+                  -0.1348834639512913,
+                  -0.06948519321192831
+                ],
+                "people_with_less_error": 2,
+                "people_tied": 1
+              },
+              "zero": {
+                "gain_N_s": -0.018849467814098974,
+                "percent_gain": -0.10623350790466352,
+                "interval_95_N_s": [
+                  -0.02748521775989602,
+                  -0.011098040511348889
+                ],
+                "people_with_less_error": 4,
+                "people_tied": 8
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 0.0,
+              "percent_gain": 0.0,
+              "interval_95_N_s": [
+                0.0,
+                0.0
+              ],
+              "people_with_less_error": 0,
+              "people_tied": 41
+            }
+          }
+        }
+      },
+      "rising_or_level": {
+        "people": 41,
+        "rows": 2140,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 14.918156198707205,
+              "trend": 15.136191160477308,
+              "zero": 45.4887699973074,
+              "walking_attention": 11.135763988712357,
+              "mixed_attention": 10.884918940768403,
+              "switch": 15.136191160477308,
+              "shared_blend": 15.136191160477308,
+              "phase_blend": 15.136191160477308,
+              "selected_blend": 15.136191160477308
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 41
+              },
+              "hold": {
+                "gain_N_s": -0.21803496177010134,
+                "percent_gain": -1.4615409496047245,
+                "interval_95_N_s": [
+                  -0.6323762079106827,
+                  0.18912427123069375
+                ],
+                "people_with_less_error": 17,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 41
+              },
+              "zero": {
+                "gain_N_s": 30.35257883683009,
+                "percent_gain": 66.72543319730724,
+                "interval_95_N_s": [
+                  27.379483505469665,
+                  33.09864454451025
+                ],
+                "people_with_less_error": 41,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": -0.21803496177010134,
+              "percent_gain": -1.4615409496047245,
+              "interval_95_N_s": [
+                -0.6323762079106827,
+                0.18912427123069375
+              ],
+              "people_with_less_error": 17,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 25.50782606087568,
+              "trend": 48.71208966402223,
+              "zero": 45.4887699973074,
+              "walking_attention": 21.908035480342875,
+              "mixed_attention": 21.735336825340063,
+              "switch": 21.73533682195674,
+              "shared_blend": 21.852634461558967,
+              "phase_blend": 21.73533682195674,
+              "selected_blend": 21.852634461558967
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": -0.11729763960222354,
+                "percent_gain": -0.5396633167595134,
+                "interval_95_N_s": [
+                  -0.29658509309343534,
+                  0.03828109251426046
+                ],
+                "people_with_less_error": 17,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": 3.6551915993167183,
+                "percent_gain": 14.329686859999061,
+                "interval_95_N_s": [
+                  2.9876149654300805,
+                  4.309856000760504
+                ],
+                "people_with_less_error": 39,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 26.859455202463266,
+                "percent_gain": 55.139197245937744,
+                "interval_95_N_s": [
+                  23.941519686342282,
+                  30.002048272201172
+                ],
+                "people_with_less_error": 41,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 23.636135535748434,
+                "percent_gain": 51.96037513686899,
+                "interval_95_N_s": [
+                  20.145790418428405,
+                  26.790283780641346
+                ],
+                "people_with_less_error": 41,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 3.772489238918941,
+              "percent_gain": 14.78953647369129,
+              "interval_95_N_s": [
+                3.1031045400141126,
+                4.4425198709069464
+              ],
+              "people_with_less_error": 40,
+              "people_tied": 0
+            }
+          }
+        }
+      },
+      "falling": {
+        "people": 41,
+        "rows": 1601,
+        "gaps": {
+          "0": {
+            "mae_N_s": {
+              "hold": 6.002008850209407,
+              "trend": 4.677230367141974,
+              "zero": 32.51774946199957,
+              "walking_attention": 10.26573923121434,
+              "mixed_attention": 9.871035999425231,
+              "switch": 4.677230367141974,
+              "shared_blend": 4.677230367141974,
+              "phase_blend": 4.677230367141974,
+              "selected_blend": 4.677230367141974
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 41
+              },
+              "hold": {
+                "gain_N_s": 1.324778483067433,
+                "percent_gain": 22.072251409979376,
+                "interval_95_N_s": [
+                  0.7994464033951975,
+                  1.853854611134068
+                ],
+                "people_with_less_error": 34,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": 0.0,
+                "percent_gain": 0.0,
+                "interval_95_N_s": [
+                  0.0,
+                  0.0
+                ],
+                "people_with_less_error": 0,
+                "people_tied": 41
+              },
+              "zero": {
+                "gain_N_s": 27.840519094857598,
+                "percent_gain": 85.61637737996656,
+                "interval_95_N_s": [
+                  26.368426729467057,
+                  29.224677425248583
+                ],
+                "people_with_less_error": 41,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": 1.324778483067433,
+              "percent_gain": 22.072251409979376,
+              "interval_95_N_s": [
+                0.7994464033951975,
+                1.853854611134068
+              ],
+              "people_with_less_error": 34,
+              "people_tied": 0
+            }
+          },
+          "80": {
+            "mae_N_s": {
+              "hold": 22.428225194040724,
+              "trend": 19.972055540010864,
+              "zero": 32.51774946199957,
+              "walking_attention": 24.401826059250638,
+              "mixed_attention": 24.55331839801475,
+              "switch": 24.55331839801475,
+              "shared_blend": 23.85801256327614,
+              "phase_blend": 23.85801256327614,
+              "selected_blend": 23.85801256327614
+            },
+            "selected_blend_gain_over": {
+              "switch": {
+                "gain_N_s": 0.6953058347386084,
+                "percent_gain": 2.8318202186260377,
+                "interval_95_N_s": [
+                  0.6313748957235137,
+                  0.7604699679849973
+                ],
+                "people_with_less_error": 41,
+                "people_tied": 0
+              },
+              "hold": {
+                "gain_N_s": -1.4297873692354173,
+                "percent_gain": -6.374946554466191,
+                "interval_95_N_s": [
+                  -1.8640541096817653,
+                  -0.9902905044821718
+                ],
+                "people_with_less_error": 6,
+                "people_tied": 0
+              },
+              "trend": {
+                "gain_N_s": -3.8859570232652767,
+                "percent_gain": -19.456970843488666,
+                "interval_95_N_s": [
+                  -5.2956266503413625,
+                  -2.3855965064211326
+                ],
+                "people_with_less_error": 13,
+                "people_tied": 0
+              },
+              "zero": {
+                "gain_N_s": 8.65973689872343,
+                "percent_gain": 26.630800230634804,
+                "interval_95_N_s": [
+                  6.987190643086268,
+                  10.276226398361858
+                ],
+                "people_with_less_error": 39,
+                "people_tied": 0
+              }
+            },
+            "current_switch_gain_over_hold": {
+              "gain_N_s": -2.125093203974026,
+              "percent_gain": -9.47508412096144,
+              "interval_95_N_s": [
+                -2.5614974623482167,
+                -1.681864501616775
+              ],
+              "people_with_less_error": 5,
+              "people_tied": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

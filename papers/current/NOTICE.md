@@ -76,7 +76,7 @@ These papers contain no recordings. For each dataset below, this work selected t
 - Made by: Billur Barshan and Kerem Altun
 - Version and where: UCI Machine Learning Repository, <https://doi.org/10.24432/C5C59F>
 - Licence: CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/>
-- Used for: The walking study (NeuroTranslation section 3.1 (Simple English Edition: 3.2), Brain2Body section 4.3) and the walking fits of NeuroTranslate 0.0, the general model (NeuroTranslation section 7.4). Two walking activities and the accelerometer axes of the right arm or of all five sensor units were selected, windows of 16 readings with the reading 120 ms later were cut, forecasts were fitted and errors calculated.
+- Used for: The walking study (NeuroTranslation section 3.1 (Simple: 3.2), Brain2Body section 4.3) and the walking fits of NeuroTranslate 0.0, the general model (NeuroTranslation section 7.4). Two walking activities and the accelerometer axes of the right arm or of all five sensor units were selected, windows of 16 readings with the reading 120 ms later were cut, forecasts were fitted and errors calculated.
 
 ### Attempted finger movements recorded from two participants (Finger_RL) (N, B)
 

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pressure under a bare hand · NeuroTranslate</title><link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+  <nav aria-label="Study guides"><a href="simple.html">Simple</a><a href="technical.html">Technical</a><a href="credits.html">Sources</a></nav>
+  <h1>Pressure under a bare hand</h1>
+  <p>Choose a recorded action. Compare what a camera can predict with what a pressure pad measured under the hand.</p>
+  <div class="controls">
+    <label>Action<select id="case"></select></label>
+    <label>Camera view<select id="view"></select></label>
+    <label>Forecast inputs<select id="mode"><option value="image">Camera images</option><option value="pressure">Earlier pad readings</option><option value="both">Camera and pad</option><option value="hold">Repeat the last pad reading</option><option value="motion">Image motion and elapsed time</option></select></label>
+    <label>Time ahead<select id="lead"><option value="1">One third of a second</option><option value="3">One second</option></select></label>
+  </div>
+  <section class="trial" aria-label="Recorded movement and forecast">
+    <div><h2>Hand at the time of the forecast</h2>
+      <canvas id="hand" width="392" height="224" aria-label="Camera image of the recorded hand with the pad boundary outlined"></canvas>
+      <label class="clock">Time in the recording <input id="time" type="range" min="0" max="5" step="1" value="0"><output id="clock" for="time"></output></label>
+      <p id="context"></p>
+    </div>
+    <div><h2>Load on the pad</h2>
+      <p id="input-summary"></p>
+      <dl><dt>Forecast load</dt><dd id="estimate">—</dd><dt>Chance of at least 1 N</dt><dd id="probability">—</dd><dt>Later measured load</dt><dd id="later">Hidden</dd></dl>
+      <button type="button" id="reveal" disabled>Reveal later measurement</button>
+    </div>
+  </section>
+  <section><h2>Where the hand presses</h2>
+    <p>Each tile covers part of the same pad. Its colour shows the average pressure within that area.</p>
+    <div class="maps"><figure><figcaption>Forecast pressure</figcaption><canvas id="forecast-map" width="320" height="179" aria-label="Predicted pressure in forty pad regions"></canvas></figure>
+      <figure><figcaption>Measured pressure</figcaption><canvas id="measured-map" width="320" height="179" aria-label="Later measured pressure is hidden until revealed"></canvas></figure></div>
+    <div class="legend"><span>0</span><i aria-hidden="true"></i><span>12 kPa and above</span></div>
+    <details id="readings"><summary>Read the numerical pressure values</summary><p>Regional averages are in kilopascals (kPa). Rows run from the top of the displayed pad to the bottom.</p><div class="tables" id="tables"></div></details>
+  </section>
+  <section><h2>Four cameras around one pad</h2>
+    <p>The diagram uses the released camera positions for this recording. Short outlined cones show where the cameras point. Drag or use the arrow keys to rotate the view.</p>
+    <canvas id="rig" tabindex="0" aria-label="Rotate the calibrated camera and pressure-pad layout"></canvas>
+    <p><a id="rig-file" download>Download this 3D camera layout</a></p>
+  </section>
+  <details id="flows"><summary>Word flows in this experiment</summary>
+    <p><strong>Form → Function → Feature.</strong> The palm and fingers can press on a surface. The pad records how much load reaches each region.</p>
+    <p><strong>Representation → Context → Grounding.</strong> Camera pixels represent the hand. Its position relative to a known pad gives the image context. The later, separately measured load checks the forecast.</p>
+    <p><strong>NeuroTranslate → NeuroReplay → NeuroTransfer.</strong> The model translates earlier observations into a forecast. The photographs replay the observed positions. A separate comparison measures transfer to new people, actions and camera views. Skill transfer would require a later test with a learner.</p>
+  </details>
+  <p id="status" role="status"></p>
+</main><script type="module" src="viewer.mjs"></script></body></html>

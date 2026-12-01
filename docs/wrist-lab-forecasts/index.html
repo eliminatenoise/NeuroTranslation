@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wrist torque forecasts · NeuroTranslate</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="view.js"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <nav aria-label="Guide editions">
+        <a href="simple.html">Simple</a>
+        <a href="technical.html">Technical</a>
+        <a id="download" href="NeuroTranslate-Wrist-Lab-Forecasts.zip" hidden>Download ZIP</a>
+      </nav>
+      <h1>Wrist torque forecasts</h1>
+      <p>Choose a lab and leave out the newest readings. Compare what each model forecasts with the torque measured later.</p>
+    </header>
+
+    <p id="notice" role="status">Loading the recorded comparisons.</p>
+    <div id="reader" hidden>
+      <section class="controls" aria-label="Forecast controls">
+        <label>Recording setup
+          <select id="site">
+            <option value="bham">BHaM rig</option>
+            <option value="borner">Börner rig</option>
+          </select>
+        </label>
+        <label>Recorded angle
+          <select id="direction">
+            <option value="increasing">Increasing</option>
+            <option value="decreasing">Decreasing</option>
+          </select>
+        </label>
+        <label>Newest torque left out
+          <select id="gap">
+            <option value="50">50 ms</option>
+            <option value="100">100 ms</option>
+            <option value="150">150 ms</option>
+            <option value="200">200 ms</option>
+          </select>
+        </label>
+        <label>Time ahead
+          <select id="lead">
+            <option value="100">100 ms</option>
+            <option value="300" selected>300 ms</option>
+            <option value="600">600 ms</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel forecast" aria-labelledby="chart-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="chart-title">Recorded torque and forecasts</h2>
+            <p id="population"></p>
+          </div>
+          <button id="reveal" type="button" aria-pressed="false">Show measured outcome</button>
+        </div>
+        <p id="lab-fact"></p>
+        <div class="legend" aria-label="Lines shown in the chart" id="legend"></div>
+        <canvas id="torque" role="img" aria-describedby="chart-description" aria-label="Wrist torque across the recording and forecast"></canvas>
+        <p id="chart-description" class="caption">Time zero is when the forecasts were issued. The dark line shows the earlier readings. Coloured dots mark forecasts. Squares mark the later measurements after you reveal them. Torque is the turning effect of a force, measured here in newton-metres (N·m).</p>
+        <div class="motion">
+          <h3>Recorded angle pattern</h3>
+          <canvas id="motion" role="img" aria-label="Relative angle in the earlier recorded samples"></canvas>
+          <p class="caption">The angle is scaled within each reading window so recordings from the two rigs can be shown on the same scale.</p>
+        </div>
+      </section>
+
+      <section class="panel results" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">Compare at <span id="time-heading">300 ms</span></h2>
+        <p id="measured" aria-live="polite">The measured average is hidden.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Method</th>
+                <th scope="col">Example forecast<br><span>N·m</span></th>
+                <th scope="col">Distance from the measured average<br><span>N·m</span></th>
+                <th scope="col">Average development error<br><span>N·m</span></th>
+              </tr>
+            </thead>
+            <tbody id="numbers"></tbody>
+          </table>
+        </div>
+        <p id="score-scope" class="caption"></p>
+        <details>
+          <summary>Read the earlier measurements as numbers</summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Time before the forecast</th><th scope="col">Torque (N·m)</th><th scope="col">Relative angle</th></tr></thead>
+              <tbody id="earlier"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <footer>
+      <p>NeuroTranslate 0.1 development comparison. The browser replays saved forecasts from recorded data.</p>
+      <p><a href="https://doi.org/10.34740/kaggle/ds/7895310">BHaM dataset</a> · <a href="https://doi.org/10.6084/m9.figshare.21750335.v1">Börner dataset</a> · <a href="technical.html#sources">Attribution</a> · <a href="https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model">Interoceptomics experiment guide</a></p>
+    </footer>
+  </main>
+</body>
+</html>

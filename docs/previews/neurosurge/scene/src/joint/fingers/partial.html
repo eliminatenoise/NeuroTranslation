@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finger forecasts with part of the hand out of view</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><a href="index.html">Back to finger recordings</a>
+<h1>Finger forecasts with part of the hand out of view</h1>
+<p>Choose a recorded example and compare its forecast with the angles measured 0.30 seconds later. Each group contains two separate moments.</p></header>
+<div class="controls">
+<label>Recording<select id="person"></select></label>
+<label>Example group<select id="condition"></select></label>
+<label>Forecast method<select id="method"><option value="last">Hold the last bend</option><option value="selected">Trained mixture</option><option value="masked_attention">Attention model</option><option value="joint_linear">One-joint linear model</option><option value="cross_joint_linear">Cross-joint linear model</option></select></label>
+<label>Finger joint<select id="joint"></select></label>
+</div>
+<details id="alternate"><summary>Change the missing points at this time</summary>
+<p>These controls keep the recording and time fixed. They change which earlier readings enter the model.</p>
+<div class="controls"><label>Loss pattern for this sample<select id="override"></select></label>
+<label>First finger to hide<select id="digit" disabled></select></label></div></details>
+<p id="coverage"></p>
+<div class="hands"><figure><figcaption>Hand from the later recording</figcaption><canvas id="actual" tabindex="0" aria-label="Rotate the hand from the later recording"></canvas></figure>
+<figure><figcaption>Forecast for the same time</figcaption><canvas id="predicted" tabindex="0" aria-label="Rotate the forecast hand"></canvas></figure></div>
+<label><input id="hidden" type="checkbox"> Show estimated bones whose pose depends on a hidden bend</label>
+<div class="playback"><label for="sample">Sample</label><input id="sample" type="range" min="0" max="1" value="0" step="1"><output id="clock"></output></div>
+<div class="readings"><div><h2>Selected joint</h2><dl id="angles"></dl></div><div><h2>Forecast error</h2><dl id="errors"></dl></div></div>
+<p>The model runs here on the eight earlier observations. Blue bones, when shown, use estimates for missing input. The tracker measures fifteen bends. Fourteen move joints in this reference hand. The base of the thumb appears as a number.</p>
+<footer><a href="simple.html#partial-hand">Simple guide</a><a href="technical.html#partial-hand">Technical guide</a><a href="credits.html">Recording and anatomy credits</a></footer>
+<p id="status" role="status">Opening the recorded hand and model…</p></main><script type="module" src="partial-view.mjs"></script></body></html>

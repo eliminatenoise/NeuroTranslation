@@ -1,0 +1,219 @@
+{
+  "version": "NeuroTranslate 0.1 · Pressure under a bare hand",
+  "history": "Four complete camera observations, with changes calculated only inside that window. Synchronous pad readings are optional by input mode.",
+  "history_frames": 4,
+  "native_hz": 3,
+  "lead_frames": [
+    0,
+    1,
+    3
+  ],
+  "defaults": {
+    "image": "expanded",
+    "pressure": "expanded",
+    "both": "expanded"
+  },
+  "editions": {
+    "strict": {
+      "source_counts": {
+        "fit": 93,
+        "development": 47
+      },
+      "networks": {
+        "aligned-fresh": {
+          "kind": "aligned",
+          "static": false,
+          "depth": 1,
+          "parameters": 70947,
+          "precision": "FP32",
+          "weights_sha256": "5f5d262d9aae9ede308c13e91c29267763ccc0570aecba39483abb95bd4fb164",
+          "file": "weights/aligned-fresh.safetensors"
+        },
+        "aligned-inherit": {
+          "kind": "aligned",
+          "static": false,
+          "depth": 2,
+          "parameters": 70947,
+          "precision": "FP32",
+          "weights_sha256": "609ba2bdedab08b9f0330385ec94653d5122cd5f32a81df310c1e1f450c3ed7b",
+          "file": "weights/aligned-inherit.safetensors"
+        },
+        "aligned-static": {
+          "kind": "aligned",
+          "static": true,
+          "depth": 2,
+          "parameters": 70947,
+          "precision": "FP32",
+          "weights_sha256": "806f4a5a3579182a7fcbd5a10f1e6d76682f8ac7ae1c49daa79d0fca21dfd931",
+          "file": "weights/aligned-static.safetensors"
+        },
+        "crop-inherit": {
+          "kind": "crop",
+          "static": false,
+          "depth": 2,
+          "parameters": 70947,
+          "precision": "FP32",
+          "weights_sha256": "7578b485fee58d082b50549426957355c7c434789d32ec57aa5f5a466e44254c",
+          "file": "weights/crop-inherit.safetensors"
+        }
+      },
+      "selected": {
+        "image": {
+          "aligned-fresh": 0.25,
+          "crop-inherit": 0.75
+        },
+        "pressure": {
+          "aligned-inherit": 1.0
+        },
+        "both": {
+          "aligned-linear-history": 0.25,
+          "aligned-static": 0.75
+        }
+      },
+      "files": {
+        "projection-aligned.npz": "ab31ed87765e16e7c99afd360e5f1f97908720cf08e4c53776a18ed562b1a332",
+        "projection-crop.npz": "7b4e24eb86fe17a3d752d2f60bdae17b5c3ae785fa0e300d05c4f707a67b7740",
+        "weights/aligned-fresh.safetensors": "5f5d262d9aae9ede308c13e91c29267763ccc0570aecba39483abb95bd4fb164",
+        "weights/aligned-inherit.safetensors": "609ba2bdedab08b9f0330385ec94653d5122cd5f32a81df310c1e1f450c3ed7b",
+        "weights/aligned-static.safetensors": "806f4a5a3579182a7fcbd5a10f1e6d76682f8ac7ae1c49daa79d0fca21dfd931",
+        "weights/crop-inherit.safetensors": "7578b485fee58d082b50549426957355c7c434789d32ec57aa5f5a466e44254c",
+        "controls/aligned/image-time.npz": "50894418a9c030842edb7e31e1f979173b1b90ce7e8c5a6dba26eb800e3434fa",
+        "controls/aligned/image-motion-time.npz": "9ebf0a455049cd6bb68a89e83120b6610005ed0897a40b3c0bfb74469c0314a1",
+        "controls/aligned/image-static.npz": "270193464833ae874128eb6ee378da322d1865e9af7db82ab8f2073a92754bf3",
+        "controls/aligned/image-history.npz": "8f779837f77d080d2c7d0716e3046c9ff0afcd0bc96cbd45fb7b6bdf3e4a176e",
+        "controls/aligned/pressure-static.npz": "be592714e8c96a31d649f69271551b1af224587a55d5896ab284cf684aed0341",
+        "controls/aligned/pressure-history.npz": "bb4461c608b33e7a0c4601a16943f21564a7cd291d3a1ac1abad9fc223b2350f",
+        "controls/aligned/both-static.npz": "a50443768b000c7830d6c8e6463762b8fa12205d261601cb8300f1bb68cee079",
+        "controls/aligned/both-history.npz": "6e12820ea3dcd868528a52a88b21cb494fc7d510aa6a52a9a08a04d06f293d72",
+        "controls/aligned/FIT.json": "99bd0b0b162d7776afb1d787e2d19d79a52b493a913bfd1eb8eb4c339658075a",
+        "controls/crop/image-time.npz": "50894418a9c030842edb7e31e1f979173b1b90ce7e8c5a6dba26eb800e3434fa",
+        "controls/crop/image-motion-time.npz": "5cc4caa1f5c9f95b8a6d21897f190d51dae6cada6662bbb45751251a3ed967d5",
+        "controls/crop/image-static.npz": "ac5e392f7f5a252471002ff0c3eafd37db60e793d97fc49d8d2b109e3a48c448",
+        "controls/crop/image-history.npz": "8d89c02f15cb716984b66d3cd77c7c46258b8385b940ea1364779b639c392508",
+        "controls/crop/pressure-static.npz": "be592714e8c96a31d649f69271551b1af224587a55d5896ab284cf684aed0341",
+        "controls/crop/pressure-history.npz": "bb4461c608b33e7a0c4601a16943f21564a7cd291d3a1ac1abad9fc223b2350f",
+        "controls/crop/both-static.npz": "1b578710f921ec49890f0325c2081421c2fe7aeb444a022d4e24274f6ede10ce",
+        "controls/crop/both-history.npz": "2e051b77e2549553881a8d57ea6940e3055a114f6178fdab818f20884023b82b",
+        "controls/crop/FIT.json": "2544f3f7cc35812674e88be3491554ac3d8e8ddb4f01707d55d6e3a0d744e51c"
+      }
+    },
+    "expanded": {
+      "source_counts": {
+        "fit": 288,
+        "development": 142
+      },
+      "networks": {
+        "aligned-fresh": {
+          "kind": "aligned",
+          "static": false,
+          "depth": 2,
+          "parameters": 70947,
+          "precision": "FP32",
+          "weights_sha256": "64da0f8ed30bcafee55a15d90717e63d81b7e3a23abafc83d729320938d4369e",
+          "file": "weights/aligned-fresh.safetensors"
+        },
+        "aligned-inherit": {
+          "kind": "aligned",
+          "static": false,
+          "depth": 1,
+          "parameters": 70947,
+          "precision": "FP32",
+          "weights_sha256": "13457f04dd2ac8974fd36e5db284b3405ec0be14e04d8befdd7b75bea68c49ef",
+          "file": "weights/aligned-inherit.safetensors"
+        },
+        "aligned-static": {
+          "kind": "aligned",
+          "static": true,
+          "depth": 2,
+          "parameters": 70947,
+          "precision": "FP32",
+          "weights_sha256": "4d0d6a52956c6117f4a3226f6f510ae66ad5a88a59394dffc210996e7c6ae9ef",
+          "file": "weights/aligned-static.safetensors"
+        },
+        "crop-inherit": {
+          "kind": "crop",
+          "static": false,
+          "depth": 2,
+          "parameters": 70947,
+          "precision": "FP32",
+          "weights_sha256": "3e58826522a7a63584802bccc2031713ab890f53ce3ef96be0ddd5e8f859763e",
+          "file": "weights/crop-inherit.safetensors"
+        }
+      },
+      "selected": {
+        "image": {
+          "aligned-fresh": 0.5,
+          "crop-inherit": 0.5
+        },
+        "pressure": {
+          "aligned-inherit": 0.5,
+          "aligned-fresh": 0.5
+        },
+        "both": {
+          "crop-inherit": 0.5,
+          "aligned-static": 0.5
+        }
+      },
+      "files": {
+        "projection-aligned.npz": "dc7be8e4e3afbd2a3da79f283283338f570ef7d16b6bb466a29430c8acc56b90",
+        "projection-crop.npz": "25e82d2de8dc341c5672cec232e250472fa750c587475c67cfe81f0cdca94b2f",
+        "weights/aligned-fresh.safetensors": "64da0f8ed30bcafee55a15d90717e63d81b7e3a23abafc83d729320938d4369e",
+        "weights/aligned-inherit.safetensors": "13457f04dd2ac8974fd36e5db284b3405ec0be14e04d8befdd7b75bea68c49ef",
+        "weights/aligned-static.safetensors": "4d0d6a52956c6117f4a3226f6f510ae66ad5a88a59394dffc210996e7c6ae9ef",
+        "weights/crop-inherit.safetensors": "3e58826522a7a63584802bccc2031713ab890f53ce3ef96be0ddd5e8f859763e",
+        "controls/aligned/image-time.npz": "d7c0e17a8f63b8506b770ce59b6705c7ea66197639e70019e8c3ac4777f9b5be",
+        "controls/aligned/image-motion-time.npz": "2d8aaa14f88c7cb7d99d93cb1b47215afca5e4b8c9d8ad460f1ae102062d3040",
+        "controls/aligned/image-static.npz": "10f88835e7fb704931967fdd1b560776a005e9c9c8d848c16624cf875f23a8fd",
+        "controls/aligned/image-history.npz": "ba87286b045c3e29f280e5d5b05796cdd5d805b142af9cc0932cab3e76713929",
+        "controls/aligned/pressure-static.npz": "568d1bbe20f0ac14d7ee916690a0d72299ccc02bc3d2bebb97dcdec38764e505",
+        "controls/aligned/pressure-history.npz": "451be9e6d06210ab30226429480c6ad9735dd61af2b9d1a8e12640bce6f91a71",
+        "controls/aligned/both-static.npz": "9a74fea2a89aa0d965bd8105358a02ff7cdf8a9f16de2fbf42821ff78661f43f",
+        "controls/aligned/both-history.npz": "f164596e802ed36aa8369e048a92de7e909225f154f7c009d16a4cd3829b6e8b",
+        "controls/aligned/FIT.json": "8cb105e23d7ff029c80d7ab4b4d08939c8aa8a0f7c3047118c21207cf16ec6b9",
+        "controls/crop/image-time.npz": "d7c0e17a8f63b8506b770ce59b6705c7ea66197639e70019e8c3ac4777f9b5be",
+        "controls/crop/image-motion-time.npz": "ab98696b5377a355fa3dd4628fd5a84ac69e0c41652433c1b76d7983d10f2058",
+        "controls/crop/image-static.npz": "d8a51996d1323bd8422fa4a51b5571d0b4207b3d1ca479321877eba1fb220b50",
+        "controls/crop/image-history.npz": "6079fedadd289747ba14c1020b9e7fe4af4ad3514cd18b94dc9c777e41cffac5",
+        "controls/crop/pressure-static.npz": "568d1bbe20f0ac14d7ee916690a0d72299ccc02bc3d2bebb97dcdec38764e505",
+        "controls/crop/pressure-history.npz": "451be9e6d06210ab30226429480c6ad9735dd61af2b9d1a8e12640bce6f91a71",
+        "controls/crop/both-static.npz": "7c475517461d331e311546412bad1c37f00311d00070d875c9404bbf46cb76f3",
+        "controls/crop/both-history.npz": "f82b5f1f22117758a19cb893f9b64568509b61d39dec9152d7c1dba48665edc2",
+        "controls/crop/FIT.json": "148cf1b9838ac9d1a26e61f7b3475a1472c22cc1c04b1f3476f739cc66090122"
+      }
+    }
+  },
+  "vision": {
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "licence": "Apache-2.0",
+    "files": {
+      "config.json": {
+        "sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+        "url": "https://huggingface.co/facebook/dinov2-small/resolve/ed25f3a31f01632728cabb09d1542f84ab7b0056/config.json"
+      },
+      "model.safetensors": {
+        "sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+        "url": "https://huggingface.co/facebook/dinov2-small/resolve/ed25f3a31f01632728cabb09d1542f84ab7b0056/model.safetensors"
+      },
+      "preprocessor_config.json": {
+        "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828",
+        "url": "https://huggingface.co/facebook/dinov2-small/resolve/ed25f3a31f01632728cabb09d1542f84ab7b0056/preprocessor_config.json"
+      }
+    }
+  },
+  "training": {
+    "url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/pressure-pad-2026-11-30/NeuroTranslate-Pressure-Pad-Training.zip",
+    "sha256": "e93a52f8dcad5883ed1d8334cdde0e8c83047bcbd974b45f80404fb819c8808a",
+    "bytes": 297302837,
+    "cohorts": {
+      "strict": {
+        "fit": 93,
+        "development": 47
+      },
+      "expanded": {
+        "fit": 288,
+        "development": 142
+      }
+    }
+  },
+  "physical_units": "Total normal load in N; 5×8 regional sums in N; threshold at least 1 N. The surface area uses 185×105 sensels at 1.25 mm pitch. Camera and pad coordinate registration comes from the publisher or four explicitly supplied pad corners."
+}
