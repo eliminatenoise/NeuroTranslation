@@ -54,11 +54,12 @@ const LandmarkScene = (() => {
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
     const {sample,delta,yaw,tilt,selected}=state;
     const root=sample.body.pelvis, center=[root[0]+22,root[1],825];
-    const scale=Math.min((h-35)/1700,(w-22)/1920);
+    const nav=state.navigation ?? {};
+    const scale=(nav.zoom ?? 1)*Math.min((h-35)/1700,(w-22)/1920);
     const sx=[Math.cos(yaw),Math.sin(yaw),0], horizontal=[-sx[1],sx[0],0];
     const sy=[-horizontal[0]*Math.sin(tilt),-horizontal[1]*Math.sin(tilt),Math.cos(tilt)];
     const sz=cross(sy,sx);
-    const project=p=>{const d=minus(p,center);return [w*.5+scale*dot(d,sx),h*.52-scale*dot(d,sy),dot(d,sz)]};
+    const project=p=>{const d=minus(p,center);return [w*.5+(nav.panX ?? 0)+scale*dot(d,sx),h*.52+(nav.panY ?? 0)-scale*dot(d,sy),dot(d,sz)]};
     function line2(a,b,c,l=1,dash=[]) {
       ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=c;ctx.lineWidth=l;ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);
     }

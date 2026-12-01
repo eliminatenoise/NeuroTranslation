@@ -1,5 +1,6 @@
 import { DEFAULT_VIEW, markerName, prepareClip, readManifest, readMotion, sourceFrame } from './spatial-recording.mjs';
 import { drawFrame } from './spatial-view.mjs';
+import { bindMovementView } from './view-controls.mjs';
 import { markup } from './spatial-template.mjs';
 
 export function mountSpatialReplay(panel, {baseUrl, fetchImpl} = {}) {
@@ -14,7 +15,7 @@ export function mountSpatialReplay(panel, {baseUrl, fetchImpl} = {}) {
   const follow = q('follow'), lines = q('lines'), yaw = q('yaw'), pitch = q('pitch');
   const markerDetails = marker.closest('details');
   let active = false, disposed = false, request = 0, index = 0, animation = 0;
-  let manifest, model, drag, width = 0, height = 0;
+  let manifest, model, width = 0, height = 0;
   const clock = q('clock'), count = q('count'), coordinates = q('coordinates'), view = q('view');
   function setText(node,text) { if (node.textContent !== text) node.textContent = text; }
   function stop() {
@@ -26,7 +27,7 @@ export function mountSpatialReplay(panel, {baseUrl, fetchImpl} = {}) {
     if (!active || !model) return;
     drawFrame(canvas,model,index,{
       width,height,dpr:Math.min(2,win.devicePixelRatio || 1), yaw:Number(yaw.value),pitch:Number(pitch.value),
-      follow:follow.checked,lines:lines.checked,selected:markerDetails.open ? marker.selectedIndex : -1
+      navigation:controls.state,follow:follow.checked,lines:lines.checked,selected:markerDetails.open ? marker.selectedIndex : -1
     });
   }
   function update() {
@@ -96,6 +97,7 @@ export function mountSpatialReplay(panel, {baseUrl, fetchImpl} = {}) {
       seek.max = clip.frames.length-1;
       body.hidden = false;
       status.textContent = '';
+      controls.resetOffsets();
       setAngles(DEFAULT_VIEW.yaw,DEFAULT_VIEW.pitch);
       const box = canvas.getBoundingClientRect(); width = box.width; height = box.height;
       update();
@@ -107,7 +109,7 @@ export function mountSpatialReplay(panel, {baseUrl, fetchImpl} = {}) {
     }
   }
   function hide() {
-    active = false; request++; drag = null; stop();
+    active = false; request++; controls.cancel(); stop();
   }
   on(select,'change',() => show(select.value));
   on(retry,'click',() => show(select.value));
@@ -129,23 +131,19 @@ export function mountSpatialReplay(panel, {baseUrl, fetchImpl} = {}) {
   });
   on(yaw,'input',() => setAngles(yaw.value,pitch.value));
   on(pitch,'input',() => setAngles(yaw.value,pitch.value));
-  on(q('reset'),'click',() => { follow.checked = false; setAngles(DEFAULT_VIEW.yaw,DEFAULT_VIEW.pitch); update(); });
+  const controls = bindMovementView(canvas, {
+    signal:events.signal, enabled:()=>active && !!model, draw,
+    orbit(dx,dy) {
+      const a = ((Math.round(Number(yaw.value)+dx)+180)%360+360)%360-180;
+      setAngles(a,Math.max(-89,Math.min(89,Math.round(Number(pitch.value)+dy))));
+    },
+    home() { follow.checked=false;setAngles(DEFAULT_VIEW.yaw,DEFAULT_VIEW.pitch);update(); },
+    resetButton:q('reset')
+  });
   on(lines,'change',draw);
   on(follow,'change',update);
   on(marker,'change',update);
   on(markerDetails,'toggle',draw);
-  on(canvas,'pointerdown',e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    drag = {id:e.pointerId,x:e.clientX,y:e.clientY,yaw:Number(yaw.value),pitch:Number(pitch.value)};
-    canvas.setPointerCapture(e.pointerId);
-  });
-  on(canvas,'pointermove',e => {
-    if (drag?.id !== e.pointerId) return;
-    let a = Math.round(drag.yaw+(e.clientX-drag.x)*.5);
-    a = ((a+180)%360+360)%360-180;
-    setAngles(a,Math.max(-75,Math.min(75,Math.round(drag.pitch+(e.clientY-drag.y)*.35))));
-  });
-  on(canvas,'lostpointercapture',() => { drag = null; });
   const observer = new win.ResizeObserver(([entry]) => {
     width = entry.contentRect.width; height = entry.contentRect.height;
     draw();

@@ -25,7 +25,7 @@ def build(model, out):
                "refs": refs, "study": json.loads((SRC / "study.json").read_bytes())}
     data = json.dumps(payload, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
     runtime = verified("inference.mjs").replace("export function ", "function ")
-    slots = {"STYLE": "view.css", "CAMERA": "scene.js", "VIEWER": "view.js"}
+    slots = {"STYLE": "view.css", "CAMERA": "scene.js", "VIEWER": "view.js", "CONTROLS": "view-controls.js"}
     replacements = {key: (SRC/file).read_text() for key,file in slots.items()}
     replacements.update(DATA=data, INFERENCE=runtime)
     page = (SRC / "page.html").read_text()

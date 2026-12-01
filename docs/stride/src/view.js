@@ -6,7 +6,7 @@
   const parameters={};
   function weights(id) {return parameters[id] ??= loadParameters(pack.models[id]);}
   const state={frame:16,point:15,yaw:-35,pitch:12,last:true,model:true,alternative:false,reference:false};
-  let scene=null,clock=0,drag=null,revision=0,activeExample=null,playFromStart=true;
+  let scene=null,clock=0,revision=0,activeExample=null,playFromStart=true;
   let activeTick=null;
   const layers=['last','model','alternative','reference'];
   const activity=word=>word[0].toUpperCase()+word.slice(1);
@@ -159,19 +159,12 @@
     activeTick=tick;
     clock=requestAnimationFrame(tick);
   });
-  const turn=(y,p)=>{state.yaw=((y%360)+360)%360;state.pitch=Math.max(-65,Math.min(65,p));draw();};
-  el('reset').addEventListener('click',()=>turn(-35,12));
-  box.addEventListener('keydown',e=>{
-    if(!scene || !['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;
-    e.preventDefault();
-    if(e.key==='Home'){turn(-35,12);return;}
-    const s=e.shiftKey?15:5;
-    turn(state.yaw+(e.key==='ArrowRight'?s:e.key==='ArrowLeft'?-s:0),state.pitch+(e.key==='ArrowUp'?s:e.key==='ArrowDown'?-s:0));
+  const turn=(y,p)=>{state.yaw=((y%360)+360)%360;state.pitch=Math.max(-89,Math.min(89,p));draw();};
+  const controls=bindMovementView(box,{
+    enabled:()=>!!scene,draw:draw,resetButton:el('reset'),
+    orbit:(dx,dy)=>turn(state.yaw+dx,state.pitch+dy),home:()=>turn(-35,12)
   });
-  box.addEventListener('pointerdown',e=>{if(!scene || !e.isPrimary || e.button!==0)return;
-    box.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:state.yaw,b:state.pitch};});
-  box.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId)turn(drag.a+(e.clientX-drag.x)*.5,drag.b+(e.clientY-drag.y)*.35);});
-  box.addEventListener('lostpointercapture',()=>{drag=null;});
+  state.navigation=controls.state;
   new ResizeObserver(draw).observe(box);window.addEventListener('pagehide',stop);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   el('sample').addEventListener('click',()=>{

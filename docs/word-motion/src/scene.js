@@ -31,15 +31,15 @@ function sceneBounds(...motions) {
   return {lo,hi};
 }
 
-function camera(bounds,width,height,yaw,pitch) {
+function camera(bounds,width,height,yaw,pitch,navigation={}) {
   const {right,down,near} = viewBasis(yaw,pitch);
   const centre = bounds.hi.map((v,i) => (v+bounds.lo[i])/2);
   const half = bounds.hi.map((v,i) => (v-bounds.lo[i])/2);
   const span = axis => 2 * axis.reduce((s,v,i) => s + Math.abs(v)*half[i],0);
-  const scale = Math.min((width-42)/Math.max(100,span(right)),(height-30)/Math.max(100,span(down)));
+  const scale = (navigation.zoom ?? 1)*Math.min((width-42)/Math.max(100,span(right)),(height-30)/Math.max(100,span(down)));
   const dot = (point,axis) => axis.reduce((sum,v,i) => sum+v*(point[i]-centre[i]),0);
   return {
-    project:point => [width/2+dot(point,right)*scale,height/2+dot(point,down)*scale,dot(point,near)],
+    project:point => [width/2+(navigation.panX ?? 0)+dot(point,right)*scale,height/2+(navigation.panY ?? 0)+dot(point,down)*scale,dot(point,near)],
     right,down
   };
 }
@@ -54,7 +54,7 @@ function drawMovement(canvas, scene, state) {
   if (!ctx) throw Error('This browser could not open the drawing surface.');
   ctx.setTransform(w/width,0,0,h/height,0,0);
   ctx.clearRect(0,0,width,height);
-  const {project,right,down} = camera(scene.bounds,width,height,state.yaw,state.pitch);
+  const {project,right,down} = camera(scene.bounds,width,height,state.yaw,state.pitch,state.navigation);
   function line(a,b,colour,thickness,dash=[]) {
     ctx.strokeStyle=colour;ctx.lineWidth=thickness;ctx.setLineDash(dash);
     ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();

@@ -17,7 +17,7 @@ def build():
     bundle = "const WALK_DATA=" + json.dumps(
         {"report": report, "weights": weights, "direction": json.loads((DATA / "direction-results.json").read_bytes())}, separators=(",", ":"), allow_nan=False
     ) + ";\n"
-    scripts = ["example.js", "predict.js", "scene.js", "app.js"]
+    scripts = ["example.js", "predict.js", "scene.js", "view-controls.js", "app.js"]
     bundle += "\n".join((SRC / script).read_text() for script in scripts)
     if "</script" in bundle.lower():
         raise ValueError("Embedded script contains an HTML end tag.")
