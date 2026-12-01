@@ -131,6 +131,7 @@ export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,
       const tr=stream.getVideoTracks()[0];
       if(!tr || tr.readyState==='ended') throw Error('No camera video track was available.');
       tr.addEventListener('ended',()=>fail(Error('Camera disconnected.')), {once:true});
+      stream.addEventListener('inactive',()=>fail(Error('Camera off. The video stream ended.')), {once:true});
       tr.addEventListener('mute',()=>{if(!closed)reset('Camera paused. Waiting for fresh observations.');});
       video.srcObject=stream;
     }

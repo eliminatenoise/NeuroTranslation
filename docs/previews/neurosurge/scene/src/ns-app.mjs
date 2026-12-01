@@ -69,7 +69,7 @@ import {bindJointView} from './joint/view.mjs';
 import {movementMirrorBackend} from './joint/route.mjs';
 import { createCameraCapture } from './camera.mjs';
 import { rightHandTargets } from './camera/hand-pose.mjs';
-import { createControls, bindDom, CONTROL_CODES, MOVE_CODES, moveKeyNumber, AREA_CODES, areaKeyDir, LOOK_CODES, isPanelShortcut } from './ns-controls.mjs';
+import { createControls, bindDom, CONTROL_CODES, MOVE_CODES, moveKeyNumber, AREA_CODES, areaKeyDir, LOOK_CODES, VIEW_CODE, EMAP_CODE, DETAIL_CODE, isPanelShortcut } from './ns-controls.mjs';
 import { bindDeviceControls } from './ns-device-controls.mjs';
 import { walkQuietStep, walkUiEvent, AREA_WALK_QUIET, bindFocusRing } from './ns-look-calm.mjs'; // 22 November 2026 (LOOK2)
 import {
@@ -8522,10 +8522,18 @@ export function start(params = {}) {
     replayTake: (take, label, interval) => { if (gameReady() && shellIsPlaying(shellState)) motionCamera?.replayTake(take, label, interval); },
     replayTakes: steps => { if (gameReady() && shellIsPlaying(shellState)) motionCamera?.replayTakes(steps); }
   }) : null;
-  // Returning to a game control gives the player back the remaining steps.
+  // Players can inspect a movement from either camera and switch its display while a command runs.
   const manualOverride = () => { if (actionSequence) endActionSequence(); };
-  listen(view, 'keydown', manualOverride, true);
-  listen(view, 'pointerdown', manualOverride, true);
+  const displayAndFocusKeys = new Set([VIEW_CODE, EMAP_CODE, DETAIL_CODE, 'Tab', 'ShiftLeft', 'ShiftRight']);
+  const isDisplayButton = target => target?.closest?.('#ns-electrical-toggle, #ns-device-toggle, [data-control="view"]');
+  listen(view, 'keydown', event => {
+    if (displayAndFocusKeys.has(event.code)) return;
+    if ((event.key === 'Enter' || event.key === ' ') && isDisplayButton(event.target)) return;
+    manualOverride();
+  }, true);
+  listen(view, 'pointerdown', event => {
+    if (!isDisplayButton(event.target)) manualOverride();
+  }, true);
   const disposeActivity = activityDialog && activityOpen ? bindActivityMap({
     ...dialogControls, dialog: activityDialog, trigger: activityOpen, keyboardShortcut: false,
     getCurrentRegion: () => simState?.gaze?.regionId || simState?.rawGaze?.regionId
@@ -9157,7 +9165,7 @@ export function start(params = {}) {
               return;
             }
             if (!shellIsPlaying(shellState)) return;
-            if (action !== 'grip' || value) manualOverride();
+            if (action !== 'view' && action !== 'map' && (action !== 'grip' || value)) manualOverride();
             if (action === 'look') cs = gated.pointerMove(base.pointerLeave(cs), value[0], value[1], at);
             if (action === 'up' || action === 'down') cs = gated.lookKey(base.pointerLeave(cs), action === 'up' ? 1 : -1, at);
             if (action === 'previous' || action === 'next') cs = gated.areaKey(base.pointerLeave(cs), action === 'next' ? 1 : -1, at);
