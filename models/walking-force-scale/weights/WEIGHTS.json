@@ -12,10 +12,19 @@
  "further_checks": {
   "date": "2026-12-01",
   "what": "The published files were run again on the 17,888 issued evaluation rows with other numbers of rows per batch or per call and with one, two and four threads, to find whether the forecasts depend on them. For M3 the impulse was also formed with the 32-bit column 184 of the graph input as the impulse base. The results are under models: batches_and_threads (M1), rows_per_call_and_threads (M2), threads_and_rows_per_call and impulse_base (M3).",
-  "files_changed": "The three sidecars and WEIGHTS.json gained these results on that date. The safetensors file, the npz file, the two ONNX graphs, EXAMPLE.json and weights_check.py were not changed.",
+  "files_changed": "The three sidecars and WEIGHTS.json gained these results on that date. The further check wrote no other file. The safetensors file, the npz file, the two ONNX graphs and weights_check.py are as exported; EXAMPLE.json was corrected on the same date, as recorded under corrections.",
   "data_opened": "The evaluation inputs, the sealed forecasts and the sealed fit file of M3; for the training rows of M3, the training arrays. The evaluation targets were not opened. No model was fitted and no result was issued or changed.",
   "limits": "Only the settings listed were tried, on one computer in the runtimes of the export. No rule for which settings give the same bits was established."
  },
+ "corrections": [
+  {
+   "date": "2026-12-01",
+   "file": "EXAMPLE.json",
+   "what": "The reasons given with the tolerances of M1 and M3 quoted three largest differences rounded to the nearest, which here lay slightly below the exact values: 0.0000000066 for M1, and 0.00000298 N s and 0.0000000633 for M3. They now quote 0.0000000067, 0.00000299 N s and 0.0000000634, rounded upward in the last digit like the largest differences in the sidecars, and say so.",
+   "exact_values": "under models, in the checks of M1 and M3 against the values stored in EXAMPLE.json",
+   "not_changed": "The input rows, the stored forecasts and the tolerances of EXAMPLE.json. The entry of EXAMPLE.json under files gives the size and sha256 of the corrected file."
+  }
+ ],
  "sealed_records_sha256": {
   "PROTOCOL.json": "1768c4df8553095b2cd2a49c8f5297cd507fe90008d240bb3b189e526a447b33",
   "ALLOCATION.json": "d1f28610855bf01587bf6286e50f2596bc67fafc6d99dc020459b63553822e08",
@@ -163,8 +172,8 @@
   },
   {
    "file": "EXAMPLE.json",
-   "bytes": 25949,
-   "sha256": "a7122e749756d01ed21556604b5cda720f8b11771ac9bcc1b7db0a3158e9a58d",
+   "bytes": 25983,
+   "sha256": "d9ef70e70b03cec548cd8c51e7f697835456449914945d7c15151f1290dd4205",
    "role": "synthetic input rows with the expected forecasts and the tolerances",
    "model": null,
    "fit_id": null,

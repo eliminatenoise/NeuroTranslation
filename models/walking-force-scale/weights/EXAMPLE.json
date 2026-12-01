@@ -1813,7 +1813,7 @@
   "M1": {
    "new_load_probability": 1e-06,
    "impulse_ns": 0.001,
-   "reason": "weights_check.py computes the forward pass in NumPy at 32-bit precision, in another order of operations than PyTorch. Largest differences seen at the export: on these rows 0.0000129 N s and 0.0000000066; on the 17,888 evaluation rows and the 40,620 training rows 0.0000525 N s and 0.0000000420. The tolerance is about 20 times the largest of these. Through PyTorch 2.14.1+cpu on one thread the stored values were reproduced exactly; another PyTorch build may differ within the same tolerance."
+   "reason": "weights_check.py computes the forward pass in NumPy at 32-bit precision, in another order of operations than PyTorch. Largest differences seen at the export (rounded upward): on these rows 0.0000129 N s and 0.0000000067; on the 17,888 evaluation rows and the 40,620 training rows 0.0000525 N s and 0.0000000420. The tolerance is about 20 times the largest of these. Through PyTorch 2.14.1+cpu on one thread the stored values were reproduced exactly; another PyTorch build may differ within the same tolerance."
   },
   "M2": {
    "new_load_probability": 1e-09,
@@ -1823,7 +1823,7 @@
   "M3": {
    "new_load_probability": 2.6e-07,
    "impulse_ns": 1.7e-05,
-   "reason": "The tolerances of the export check of protocol section 8 (F2 against M3). The ONNX graphs work at 32-bit precision and scikit-learn at 64-bit precision. Largest differences seen on these rows at the export: 0.00000298 N s and 0.0000000633. None of these rows has an input so close to a tree threshold that the two precisions take different branches; in the recordings a few rows do (WEIGHTS.json gives the counts)."
+   "reason": "The tolerances of the export check of protocol section 8 (F2 against M3). The ONNX graphs work at 32-bit precision and scikit-learn at 64-bit precision. Largest differences seen on these rows at the export (rounded upward): 0.00000299 N s and 0.0000000634. None of these rows has an input so close to a tree threshold that the two precisions take different branches; in the recordings a few rows do (WEIGHTS.json gives the counts)."
   }
  },
  "note": "M3 was fitted and evaluated only on rows in which the other plate was available. The rows with null test the arithmetic of that case, not a use that was evaluated."
