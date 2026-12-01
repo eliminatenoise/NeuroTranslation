@@ -205,7 +205,7 @@ Record: [`s0/S0-OUTCOME.json`](s0/S0-OUTCOME.json), block `generators`.
 The steps after S0 need a generator that passes. None passed.
 
 - Steps S1 to S6 were not started. There is no simulated training corpus, no fit (no model was trained), no test and no forecast score. No model weights were trained; weights are the numbers a trained model consists of. Nothing was downloaded for these steps.
-- The binding file is not in this folder and not on the main branch of the repository. The binding file is the file that fixes the last details of the test before it is run. Step S1 would have completed it and put it before a separate reviewer for admission, which is that reviewer's acceptance before the next step may start. A draft of revision 1 exists at commit `d3ec3bb`; a commit is a saved state of the repository. `s0/LEAD-DECISIONS.json` names this commit, and `s0/FEASIBILITY.json` calls the file a draft binding. The records give the test group as not bound.
+- The binding file is not in this folder and not on the main branch of the repository. The binding file is the file that fixes the last details of the test before it is run. Step S1 would have completed it and put it before a separate reviewer for admission, which is that reviewer's acceptance before the next step may start. A draft of revision 1 exists as commit `d3ec3bb`; a commit is a saved state of the repository. That commit lies on a branch that was never published, so it is not in the public repository and readers cannot open it. `s0/LEAD-DECISIONS.json` names the commit, and `s0/FEASIBILITY.json` calls the file a draft binding. The records give the test group as not bound.
 - This track opened 0 bytes of the measured test group. The group is the 10 people (30 walks) that another track of the project, the walking-scale track, reserves for physics-source in its allocation. The walking-scale track reports that it read only header bytes of these people's files, the bytes at the start of a file that describe its contents, and no sample byte of a recording. This result assigns the group to no other use.
 
 Records: [`s0/S0-OUTCOME.json`](s0/S0-OUTCOME.json), blocks `test_group` and `steps_after_s0`; [`s0/S0-PART-0F-RECORD.json`](s0/S0-PART-0F-RECORD.json); [`../walking-force-scale/ALLOCATION.json`](../walking-force-scale/ALLOCATION.json) and [`../walking-force-scale/README.md`](../walking-force-scale/README.md) for the group and the header reads.
@@ -229,17 +229,23 @@ The controller that was judged is the part named `TrackerWB` of the program [`s0
 
 The controller that was judged therefore matches accelerations directly. It does not first work out joint torques and then run a separate static optimisation. The header of the code states that no quantity of the gate enters the cost, and that the only measured data in it are the movements of the reference (the reference kinematics).
 
-**The residual force caps were 3% of body weight in each horizontal direction and 2.5% vertically.** The controller's design values are 6%, 6% and 5%, and setting B52 halves them. The caps on the moments are unchanged at 0.0577 × body weight × 1 m for each axis. The header of the code states that with the design values the residual stays within the protocol's 10% cap. The three records `S0-OUTCOME.json`, `S0-PART-0F-RECORD.json` and `G4-GENERATION-PLAN.json` describe the caps of B52 as "half the protocol caps". The values given here are those of [`s0/G4C-ENGINEERING.json`](s0/G4C-ENGINEERING.json), `g4c_control.py` and `G4-SETTING-B52.json`.
+**The residual force caps were 3% of body weight in each horizontal direction and 2.5% vertically, and the setting that fixes them was chosen because of a limit of the gate.** The controller's design values are 6%, 6% and 5%. Setting B52 halves them through a setting called the force-cap scale, `cap_scale_f`, which is 0.5. The caps on the moments are unchanged at 0.0577 × body weight × 1 m for each axis.
 
-**The residual sat at its cap.** In the passing walks the residual was at one of its caps in a median of 97.6% of the control steps. In nearly every control step, at least one part of the residual was as large as it was allowed to be. This figure is the reviewer's own count, quoted in `S0-OUTCOME.json`; no committed record holds it. One consequence follows from the caps. The residual force can be at most √(3² + 3² + 2.5²) = 4.92% of body weight at any step. The gate's limit on its RMS is 5%. A walk of this controller that lasts 12 seconds therefore meets the tracking-residual criterion by the way the controller is built: 0 of the 1,089 lasting walks failed it.
+The header of the code, the explanation at the top of [`s0/g4c_control.py`](s0/g4c_control.py), gives the reasons for both values (lines 26-27). With the design values the residual stays within the protocol's 10% cap. With the scale 0.5 the residual force stays within 5% of body weight at every step, which the header calls "the gate's limit on its root mean square": the gate's tracking-residual criterion allows an RMS of at most 5% of body weight (section 3.2). The value 0.5 was therefore chosen because of a limit of the gate.
+
+The scale first appeared in engineering attempt B02 on 27 November 2026 at 21:51 UTC. That was before the table run and before lead decision 11. Every later engineering attempt kept it, B52 included, and so did every setting of the further attempt (section 6).
+
+The three records `S0-OUTCOME.json`, `S0-PART-0F-RECORD.json` and `G4-GENERATION-PLAN.json` describe the caps of B52 as "half the protocol caps". They are in fact half the controller's design values; the protocol's cap is 10%. `S0-OUTCOME.json` corrects this in its block `appended_notes`. The values given here are those of [`s0/G4C-ENGINEERING.json`](s0/G4C-ENGINEERING.json), `g4c_control.py` and `G4-SETTING-B52.json`.
+
+**The residual sat at its cap.** In the simulated passing walks the residual was at one of its caps in a median of 97.6% of the control steps. In nearly every control step, at least one part of the residual was as large as it was allowed to be. This figure is the reviewer's own count, quoted in `S0-OUTCOME.json`; no committed record holds it. One consequence follows from the caps. The residual force can be at most √(3² + 3² + 2.5²) = 4.92% of body weight at any step. That is below the gate's limit of 5% on its RMS, the limit for which the scale 0.5 was chosen. A walk of this controller that lasts 12 seconds therefore meets the tracking-residual criterion by the way the controller is built: 0 of the 1,089 simulated lasting walks failed it.
 
 **The references came from 54 walks.** The draft binding file lists 159 candidate reference walks: the 54 walks of the 18 training people, and 105 walks of people added from the walking-scale allocation. References had been built only for the 54, so the run applied the hash rule to those 54 ([`s0/G4-GENERATION-PLAN.json`](s0/G4-GENERATION-PLAN.json), block `protocol_run`).
 
 **Both body counts apply:** 11 by the protocol's rule, and 8 with a repeated reference counted once (section 3.1).
 
-**One run was judged, early in the time box.** The judged run ended 10.88 hours into the 48-hour time box. Setting B52 came out of 83 recorded engineering attempts on the nominal body. No objective of a search in these attempts held a threshold of the gate or a measured force. The gate result of every attempt was logged beside the objective, and a setting that was picked by looking at a logged gate result says so in its note ([`s0/G4C-ENGINEERING.json`](s0/G4C-ENGINEERING.json), field `choice_note`). On the nominal body with all 54 references, B52 gave 46 lasting and 6 passing walks. A second setting, B53, gave 42 lasting and 7 passing walks.
+**One run was judged, early in the time box.** The judged run ended 10.88 hours into the 48-hour time box. Setting B52 came out of 83 recorded engineering attempts on the nominal body. No objective of a search in these attempts held a threshold of the gate or a measured force. The gate result of every attempt was logged beside the objective, and a setting that was picked by looking at a logged gate result says so in its note ([`s0/G4C-ENGINEERING.json`](s0/G4C-ENGINEERING.json), field `choice_note`). On the nominal body with all 54 references, B52 gave 46 lasting and 6 passing simulated walks. A second setting, B53, gave 42 lasting and 7 passing simulated walks.
 
-A pilot, which is a small trial run, chose between the two settings. It used the development bodies B0600 to B0663: 64 bodies of the table outside the 600, kept for development. Each setting made 192 walks, judged with the same gate. The rule for the choice was written before the pilot and counts passing bodies first. B52 had 116 lasting walks, 6 passing walks and 1 passing body. B53 had 120 lasting walks, 12 passing walks on 12 different bodies and 0 passing bodies. B52 was chosen. The pilot walks are development walks and enter no count ([`s0/G4-PILOT.json`](s0/G4-PILOT.json)).
+A pilot, which is a small trial run, chose between the two settings. It used the development bodies B0600 to B0663: 64 bodies of the table outside the 600, kept for development. Each setting made 192 walks, judged with the same gate. The rule for the choice was written before the pilot and counts passing bodies first. The simulated results were these. B52 had 116 lasting walks, 6 passing walks and 1 passing body. B53 had 120 lasting walks, 12 passing walks on 12 different bodies and 0 passing bodies. B52 was chosen. The pilot walks are development walks and enter no count ([`s0/G4-PILOT.json`](s0/G4-PILOT.json)).
 
 **The G1-cal objective was length-first** (section 3.3).
 
@@ -248,7 +254,7 @@ A pilot, which is a small trial run, chose between the two settings. It used the
 | Decision | Departure |
 | --- | --- |
 | 2 | The early G1-cal run is not counted, and one further try was made with a corrected objective. The protocol allows one G1-cal try, run only after G4 and G1 fail. |
-| 3 | The gate uses force plates 1 and 2 only. These are the plates scored by the walking-scale adapter, the program of the walking-scale track that turns a walk into the inputs and targets of the forecast. The earlier gate file for plates 1 to 4 is kept as a record; the nine G1 walks were judged with it (section 3.3). |
+| 3 | The gate uses force plates 1 and 2 only. These are the plates scored by the walking-scale adapter, the program of the walking-scale track that turns a walk into the inputs and targets of the forecast. The earlier gate file for plates 1 to 4, `GATE-THRESHOLDS.json`, whose sha256 begins `85829a62`, is kept as a private record of the track; it is not in the repository. The nine G1 walks were judged with it (section 3.3). |
 | 4 | Three engineered changes to the body-scaling engine, the program that scales the body model to each body of the table: an exact split of leg length between thigh and shank at constant leg length, the length range of each muscle scaled by a median length ratio for that muscle, and the maximum shortening velocity written in MuJoCo's unit. |
 | 7 | A body height recorded in the standing (static) trial that lies more than 10% from the stature estimated from the motion-capture markers is replaced by that estimate. This applies to 1 of the 18 training people. For a second person, a recorded 164.5 is read as centimetres. |
 | 8 | Marker variant K is a variant of the model's inputs that adds heel and toe markers. It reads markers ending at or before 160 milliseconds before the moment of the forecast (the issue time), not the 100 milliseconds of protocol section 6. |
@@ -259,13 +265,28 @@ Lead decision 11 was recorded on 28 November 2026 at 01:15 UTC. It allowed one f
 
 The attempt ran on 28 November 2026 from 01:18 to 02:53 UTC and then stopped. Decision 12 gives the cause as the lead's statement: the work was interrupted for a reason unrelated to any result. The run records show the times of the first and the last run and no later run.
 
-By then 26 development runs and 1 regression run had been made on development bodies. A regression run is a re-run that checks that the code still gives the earlier results. Of the 26 development runs, 2 used all 64 bodies and 24 used 16 of them. By the protocol's body rule, 16 of the 26 runs had 0 passing bodies, 7 had 1, 2 had 2 and 1 had 3. No setting was frozen and no plan record was committed. No confirmation walk and no table-body walk was made.
+By then 26 development runs and 1 regression run had been made on development bodies. A regression run is a re-run that checks that the code still gives the earlier results. Of the 26 development runs, 2 used all 64 bodies and 24 used 16 of them. Every value of these runs is simulated.
+
+Decision 11 asks for every count in two ways, so the runs are counted both ways here.
+
+- By the protocol's body rule, 16 of the 26 runs had 0 passing bodies, 7 had 1, 2 had 2 and 1 had 3.
+- With a repeated reference counted once, 16 runs had 0 passing bodies, 8 had 1, 1 had 2 and 1 had 3.
+
+The two counts differ for one run only, the run labelled C18. By the rule it had 2 passing bodies. One of them, body B0644, passed only because the hash rule gave two of its walks the same reference, and those two walks are identical. Counted once, that body has a single passing walk and does not pass, so C18 has 1 passing body. For the best run (C21: 3 passing bodies of 16) and for the first run's controller (C01: 1 passing body of 64, and none of the 16) the two counts are the same.
+
+No setting was frozen and no plan record was committed. No confirmation walk and no table-body walk was made.
+
+The attempt also ran two kinds of simulation outside the 27 runs. It made 41 trace files of single walks, between 01:26 and 02:30 UTC. A trace records one walk in fine detail, every millisecond; the 41 files hold 20 distinct simulated walks of 18 development bodies on training references. It also made 32 tables of the upward force that the references' own movements ask for, for the 16 bodies of the shorter runs and 4 settings. These tables come from the movements alone, with no physics walk. All of this used development bodies only and enters no count.
+
+Decision 11 also forbids setting a constant of the controller, of the reference builder or of a search objective from a threshold of the gate or from a measured force. The recorder, who keeps the records of the track, checked this. The recorder took every number written in the added code and every settings value that the attempt changed, compared each with every number of the gate file, and found no constant set from one ([`s0/G4D-DEVELOPMENT.json`](s0/G4D-DEVELOPMENT.json), block `constants_check`).
+
+That check did not look at values that the attempt took over unchanged from B52, and one of them is an exception to the ban. It is the force-cap scale 0.5, which the header of the code says was chosen to keep the residual within the gate's 5% limit (section 5). It was set before decision 11 existed, and all 36 settings files of the attempt kept it, among them the settings of all 27 runs. `G4D-DEVELOPMENT.json` still says that no constant is taken from a threshold of the gate. Decision 12 pins that file by its sha256, so it is not changed. `S0-OUTCOME.json` records the correction in its block `appended_notes`.
 
 Work resumed on 1 December 2026. By then both limits of decision 11 had passed. Engineering had to end by 28 November 2026 at 20:00 UTC, and all computing had to end before 29 November 2026 at 13:49 UTC. Decision 12 applied the limits as written, closed the time box and let the result of the first run stand.
 
-These runs support no claim. The best run had 3 passing bodies of 16. The first run's controller had 0 passing bodies on the same 16 and 1 on all 64 development bodies. The best run is the best of 26 runs on few bodies. Its settings were chosen with the gate's verdicts in view, and no confirmation walk tested it.
+These simulated development runs support no claim. The best run had 3 passing bodies of 16. The first run's controller had 0 passing bodies on the same 16 and 1 on all 64 development bodies. The best run is the best of 26 runs on few bodies. Its settings were chosen with the gate's verdicts in view, and no confirmation walk tested it.
 
-Records: [`s0/G4D-DEVELOPMENT.json`](s0/G4D-DEVELOPMENT.json); [`s0/S0-OUTCOME.json`](s0/S0-OUTCOME.json), blocks `time_box` and `development_attempt`.
+Records: [`s0/G4D-DEVELOPMENT.json`](s0/G4D-DEVELOPMENT.json), blocks `runs`, `constants_check` and `diagnostics_beside_the_runs`; [`s0/S0-OUTCOME.json`](s0/S0-OUTCOME.json), blocks `time_box`, `development_attempt` and `appended_notes`.
 
 ## 7. Limits of the result
 
@@ -276,7 +297,7 @@ Records: [`s0/G4D-DEVELOPMENT.json`](s0/G4D-DEVELOPMENT.json); [`s0/S0-OUTCOME.j
 - **The counts come from one run.** The controller is deterministic and was run once, on one body table, with one setting. The counts carry no estimate of how another setting, another body table or another pool of references would fare.
 - **The judge sets no shortest length for a stance.** It counts every complete loaded period of a foot as one stance and one step ([`s0/gate_apply.py`](s0/gate_apply.py)). If a foot loses contact with the floor for a moment in the middle of a stance, the judge counts two short stances. That raises the cadence and shortens the stance times. The records do not say how many of the cadence and stance-time failures arise in this way.
 - **The plate 2 onset criterion was missed narrowly.** There were 54 onsets in 49 traversals, against a maximum of 1.1 per traversal. With 53 onsets the criterion would have been met. The body count, 11 against 128, decides the outcome.
-- **Some inputs are private.** Two inputs of the gate file (the training people's body descriptors, which are their body measurements, and the facts about the laboratory) and the source records of G1 are private records. The repository names them by sha256 only, so the gate limits cannot be recomputed from the repository alone.
+- **Some inputs are private.** The program that froze the gate file reads three private records. They are the training people's body descriptors, which are their body measurements; the facts about the laboratory; and the earlier gate file for plates 1 to 4, `GATE-THRESHOLDS.json`, which also judged the nine G1 walks. The gate file `s0/GATE-THRESHOLDS-P12.json` names all three by their sha256. The source records of G1 are private as well, and `s0/FEASIBILITY.json` names them by file name. None of these files is in the repository, so the gate limits cannot be recomputed from the repository alone.
 
 ## 8. What a later version would have to change
 
@@ -299,7 +320,7 @@ The run records point to the engineering that a later version would have to chan
 
 ## 9. Three statements in the protocol files are out of date
 
-The protocol files are not edited, because `S0-OUTCOME.json` pins each of them by its sha256. Three of their statements no longer hold.
+The protocol files are the published protocol version 1, and they are not edited. Two records fix them by sha256. `PROTOCOL.json` pins `PROTOCOL.md` in its field `companion_files`. The protocol block of `s0/LEAD-DECISIONS.json` pins both `PROTOCOL.json` and `PROTOCOL.md`. `PROTOCOL-SIMPLE.md` was published together with them, and `S0-OUTCOME.json` records the sha256 of all three files. Three of their statements no longer hold.
 
 - Section 4 of [`PROTOCOL.md`](PROTOCOL.md) and section 5 of [`PROTOCOL-SIMPLE.md`](PROTOCOL-SIMPLE.md) say: "When this version was written, the walking-scale protocol was not yet committed." The walking-scale protocol has since been committed and published.
 - The same sections place that protocol on a branch named `walking-scale-protocol`. A branch is a separate line of work in the repository. The protocol and its results are now on the main branch: [`../walking-force-scale/PROTOCOL.md`](../walking-force-scale/PROTOCOL.md) and [`../walking-force-scale/README.md`](../walking-force-scale/README.md).
@@ -311,7 +332,7 @@ All of these files are in the folder [`s0/`](s0/).
 
 | Record | What it holds |
 | --- | --- |
-| `S0-OUTCOME.json` | The outcome, each number with the record it is copied from, and the sha256 of every record |
+| `S0-OUTCOME.json` | The outcome, each number with the record it is copied from, the sha256 of every record, and notes added after a review |
 | `FEASIBILITY.json` | The go/no-go as it was recorded on 28 November 2026, the results of each generator and the G4 diagnostics |
 | `GATE-THRESHOLDS-P12.json`, `gate_apply_p12.py`, `gate_apply.py` | The frozen gate (the limits for one walk, the limits for the corpus and the go/no-go rule) and the judge |
 | `G4-GENERATION-PLAN.json`, `G4-PILOT.json`, `G4-GENERATION-RESULT.json`, `BODY-PASS-REGISTER.json` | The plan, the pilot, the result and the body-by-body register of the G4 table run |

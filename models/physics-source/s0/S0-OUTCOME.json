@@ -503,5 +503,89 @@
   "GENERATORS-PASSED.json": "22cfa55838622b38dd3dc5a94876b528c3f2caeec7dd72a412f0c3806d3b6268",
   "LEAD-DECISIONS.json": "2256b3aa5b560abb8a18304cebb0dc810cb46fc252653f9b6f8ab4f7b8d9d68b",
   "S0-PART-0F-RECORD.json": "c948c5c8e4c93519194d22117fcd9b7042c7e338411e8106dc7e0b88c0f25ffd"
+ },
+ "appended_notes": {
+  "appended_utc": "2026-12-01T11:30:16Z",
+  "what": "Notes appended on 1 December 2026, before publication, after a separate review of this record and of the two editions of the result text. They correct or complete statements of this file and of records pinned elsewhere. Nothing above this block is changed, and no count or outcome changes. make_s0_outcome.py wrote this file without this block. Every walk value is simulated.",
+  "notes": [
+   {
+    "about": "a controller constant chosen from a gate threshold (the ban of lead decision 11)",
+    "corrects": "G4D-DEVELOPMENT.json, constants_check.found: 'No constant of the controller, the reference builder or the search objective is taken from a gate threshold or from a measured force.' The first version of the notes under decision 12 in LEAD-DECISIONS.md and LEAD-DECISIONS-SIMPLE.md said the same.",
+    "fact": "Setting B52 and every setting of the further attempt have tracker_kw.cap_scale_f = 0.5, which halves the residual force caps of g4c_control.py (6%, 6% and 5% of body weight) to 3%, 3% and 2.5%. The header of g4c_control.py, lines 26-27, gives the reason: '0.5 on the forces keeps the residual force within 5% of body weight at every step, the gate's limit on its root mean square'. The value was therefore chosen from a gate threshold.",
+    "code_header_lines_26_27_same_in": [
+     "40ee2fd (the first run's code)",
+     "644d329 (the development code of the further attempt)"
+    ],
+    "when_set": "engineering attempt B02-g10i2-fcap05, started 2026-11-27T21:51:51Z, before the first table run and before lead decision 11 (recorded 2026-11-28T01:15:58Z); no attempt before it set the scale, and every later engineering attempt kept 0.5, B52 included",
+    "in_the_further_attempt": "all 36 settings files of the attempt, among them the settings of all 27 runs, have cap_scale_f = 0.5; the setting of no run differs from B52 in it",
+    "why_the_check_missed_it": "the recorder's check compared, for equality with the numbers of the gate file, only the numeric literals of added code lines and the changed setting values (G4D-DEVELOPMENT.json, constants_check.read); values inherited unchanged from B52 were not covered",
+    "consequence": "with these caps the residual force is at most 4.92% of body weight at any step, so a walk that lasts 12 s cannot fail the gate's 5% tracking-residual criterion; 0 of the 1089 lasting walks of the table run failed it",
+    "pinned_record_not_changed": "G4D-DEVELOPMENT.json, pinned by lead decision 12 (sha256 in block sources)",
+    "source": "g4c_control.py; G4-SETTING-B52.json; G4C-ENGINEERING.json, attempts; G4D-DEVELOPMENT.json, runs and constants_check; the 36 settings files are private records of the track, listed with their sha256 in a private checksum list that G4D-DEVELOPMENT.json names"
+   },
+   {
+    "about": "the development runs counted both ways, as lead decision 11 requires",
+    "development_runs_by_bodies_passing_protocol_rule": {
+     "0": 16,
+     "1": 7,
+     "2": 2,
+     "3": 1
+    },
+    "development_runs_by_bodies_passing_repeated_reference_counted_once": {
+     "0": 16,
+     "1": 8,
+     "2": 1,
+     "3": 1
+    },
+    "runs_whose_two_counts_differ": {
+     "C18-ff10-zacc030-dev16": {
+      "bodies_passing_protocol_rule": 2,
+      "bodies_passing_repeated_reference_counted_once": 1,
+      "why": "body B0644 passes only through a repeated reference"
+     }
+    },
+    "same_by_both_counts": "the best run C21 (3 passing bodies of 16) and the first run's controller C01 (1 of 64; 0 on the 16 screening bodies)",
+    "completes": "block development_attempt, which gives the distribution by the protocol's rule only",
+    "derived_from": "G4D-DEVELOPMENT.json, runs: bodies_passing_protocol_rule and bodies_passing_repeated_reference_counted_once of the 26 runs with role 'development run'"
+   },
+   {
+    "about": "simulation of the further attempt outside the 27 runs",
+    "single_walk_traces": {
+     "files": 41,
+     "distinct_walks": 20,
+     "development_bodies": 18,
+     "file_times_utc": "2026-11-28T01:26Z to 02:30Z"
+    },
+    "reference_force_tables": {
+     "files": 32,
+     "what": "for the 16 screening bodies and 4 settings, the total vertical force each reference's own kinematics ask for (kinematics only: no physics walk, no force data)",
+     "file_times_utc": "2026-11-28T02:35Z to 02:40Z"
+    },
+    "enters_no_count": true,
+    "source": "G4D-DEVELOPMENT.json, diagnostics_beside_the_runs"
+   },
+   {
+    "about": "two statements in g4.controller_departs_from_the_protocol_text, copied from G4-GENERATION-PLAN.json (controller.departures_from_protocol_text; pinned in block sources and not changed)",
+    "statement_1": "its residual caps are half the protocol caps",
+    "correction_1": "the caps are 3%, 3% and 2.5% of body weight: half the controller's design values (6%, 6% and 5%), not half the protocol's 10% cap",
+    "statement_2": "whether this needs protocol version 2 is for the separate reviewer",
+    "now_2": "the separate review of the first table run has ruled: the G4 controller as built needs protocol version 2 (block review_of_the_first_table_run, a_later_version_needs)"
+   },
+   {
+    "about": "the recording time of decisions 1 to 10",
+    "statement": "LEAD-DECISIONS.json says that decisions 1 to 10 were recorded and committed before any G4 walk is generated, and its state_when_recorded gives G4_walks_generated 0",
+    "fact": "the part 0e controller trials on the nominal body (five tracking designs with three references; falls between 0.51 and 2.02 s; none judged against a gate file) existed when decisions 1 to 10 were recorded at 2026-11-27T14:54:53Z; the note under decision 1 lists them",
+    "pinned_record_not_changed": "LEAD-DECISIONS.json (sha256 in blocks lead_decisions and sources)",
+    "edited_instead": "the header of LEAD-DECISIONS.md, which no record pins, was edited on 2026-12-01 in a declared, dated edit to say this"
+   }
+  ],
+  "sources_of_these_notes": {
+   "g4c_control.py": "66988a713e016386b80b847e229302f6db8f45b29dc5192021a78cf80c936216",
+   "G4-SETTING-B52.json": "d1e167000b592745641e424ea66d2ee9aed27e719d141e014781ecef09a288be",
+   "G4C-ENGINEERING.json": "65b85af429f038a643b50f7ce2150878df2ef9dd4de222127ac27e5c32414239",
+   "G4D-DEVELOPMENT.json": "0057821f141051c914b1be2305afb9079a9229394b103482e32fc39b3f6bb48e",
+   "G4-GENERATION-PLAN.json": "0d157b66f49c9b36b1276c5abb3cff55a48747c648f30d6c39fc782e12257e77",
+   "LEAD-DECISIONS.json": "2256b3aa5b560abb8a18304cebb0dc810cb46fc252653f9b6f8ab4f7b8d9d68b"
+  }
  }
 }

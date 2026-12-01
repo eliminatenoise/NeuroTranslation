@@ -1,8 +1,12 @@
 # Physics-source step S0: the lead's decisions
 
-Recorded 2026-11-27T14:54:53Z, before any G4 walk was generated. Protocol version 1 (`PROTOCOL.json` sha256 `6dc2af9f…`, commit `e01ae83`). These decisions enter `BINDING.json` revision 2. [Machine-readable record](LEAD-DECISIONS.json)
+Technical edition · [Simple edition](LEAD-DECISIONS-SIMPLE.md) · [Machine-readable record](LEAD-DECISIONS.json)
 
-The ten decisions are copied word for word. The notes under each one point to the S0 records it settles; they add no rule. Decision 11 was appended on 28 November 2026, after the first G4 table run; its section gives its own recording time.
+Decisions 1 to 10 were recorded at 2026-11-27T14:54:53Z under protocol version 1 (`PROTOCOL.json` sha256 `6dc2af9f…`, commit `e01ae83`); they enter `BINDING.json` revision 2. The record gives that time as before any G4 walk was generated. The G4 controller trials of part 0e already existed: five tracking designs on the nominal body with three references, each trial falling between 0.51 and 2.02 s, none judged against a gate file (note under decision 1).
+
+The twelve decisions are copied word for word from `LEAD-DECISIONS.json`. Decision 11 was appended on 28 November 2026, after the first G4 table run, and decision 12 on 1 December 2026, when it closed step S0 with NO-GO; each of the two sections gives its own recording time. The notes under each decision point to the S0 records it settles and add no rule. Every walk value is simulated.
+
+[Edited 2026-12-01 after a separate review. The edition links and the two paragraphs above replace the original header, which called the decisions "the ten decisions", did not name decision 12, and gave the recording time as before any G4 walk without naming the part 0e trials. In the note under decision 6, "measured" became "computed". The notes under decision 12 were rewritten. Notes that begin "Added 2026-12-01" are new. The decision texts and all other notes are unchanged. Sections 11 and 12 say that the text above them is unchanged; that was true when each was recorded.]
 
 ## 1. G4 time box
 
@@ -22,6 +26,8 @@ The early run (`logs/g1cal/nominal`) stays in the S0 records as a reported run. 
 
 `GATE-THRESHOLDS-P12.json` and the script that computes it are committed after this file. `GATE-THRESHOLDS.json` (plates 1 to 4, sha256 `85829a62…`, frozen 2026-11-27T13:47:39Z) stays as a record.
 
+Added 2026-12-01: `GATE-THRESHOLDS.json` is a private record of the track and is not in the repository. The script that froze `GATE-THRESHOLDS-P12.json` reads it, and the nine G1 walks were judged with it.
+
 ## 4. The scaling engine's three departures
 
 > The scaling engine's three departures are accepted as engineered and recorded (exact constant-leg-length thigh/shank split; length ranges scaled by the per-muscle median length ratio; the third as described in part 0b).
@@ -40,7 +46,7 @@ MyoGen is AGPL-3.0-or-later; its outputs stay out of the public folder.
 
 > CR-EMG is accepted as frozen (9709ac1d); its spectral offset is reported, not tuned.
 
-`cr_emg.py` sha256 `9709ac1db1f3…`. Part 0d measured a simulated median frequency of 86 to 100 Hz against 66 to 94 Hz in the training people: 8 to 30 Hz higher on 9 of 12 channels.
+`cr_emg.py` sha256 `9709ac1db1f3…`. Part 0d computed a simulated median frequency of 86 to 100 Hz against 66 to 94 Hz in the training people: 8 to 30 Hz higher on 9 of 12 channels.
 
 ## 7. Body heights
 
@@ -94,12 +100,14 @@ Recorded 2026-12-01T09:02:45Z, after the code of the further engineering attempt
 
 Notes, which add no rule:
 
-- The runs of the attempt are listed in `G4D-DEVELOPMENT.json`, one entry per run with the sha256 of its private run record (the sha256 of `G4D-DEVELOPMENT.json` itself begins `0057821f`). The outcome of step S0 is in `S0-OUTCOME.json`. Every value is simulated.
-- The cause of the stop is the lead's statement. The run records show that the first run started at 2026-11-28T01:18:47Z, that the last run finished at 2026-11-28T02:53:50Z, and that no later run exists.
-- The best development run (label C21) had 3 passing bodies of 16 by the protocol's rule, and 3 with a repeated reference counted once. The first run's controller on all 64 development bodies had 1 passing body by both counts (B0642). That body is not among the 16 bodies of the shorter runs; on those 16 the first run's controller had no passing body.
-- Every development run was judged with the frozen plates 1-2 gate when it was run, and the later settings were chosen with those verdicts in view.
-- Decision 11 forbids setting a constant of the controller, the reference builder or a search objective from a gate threshold or a measured force. The recorder compared the added code and every settings file of the attempt with every number of the gate file and found no such constant. The force target comes from the body's mass and the reference's own vertical acceleration. `G4D-DEVELOPMENT.json` lists the setting values and code defaults that happen to equal a gate number, with what each one is.
-- Besides the 27 runs, the attempt made 41 single-walk traces on development bodies with training references, and 32 tables of the force that the references' own kinematics ask for (no physics walk). They enter no count; `G4D-DEVELOPMENT.json` describes them.
-- On 1 December 2026, before this decision was recorded, the committed development code was run once with the first run's setting B52 on 8 development bodies (110 s on 4 processor threads), to check that it gives the same walks as the first run's code: 23 of 23 distinct walks were identical. This check was made after decision 11's limit for computing. It is not a development run, it was used for no choice, and it changes no result.
-- `FEASIBILITY.json` and `S0-PART-0F-RECORD.json` describe the time box as it stood when they were written (37 hours left, not used by those records). They are not rewritten; `S0-OUTCOME.json` says how the box closed.
-- `LEAD-DECISIONS.json` with decisions 1 to 11 had sha256 `212a9e4d…`. `GATE-THRESHOLDS-P12.json` and `FEASIBILITY.json` pin the earlier hash of the file with decisions 1 to 10 (`5561873e…`). The gate file and the judge are not changed by this decision.
+- **Records.** `G4D-DEVELOPMENT.json` lists the runs of the attempt, one entry per run with the sha256 of its private run record; the sha256 of `G4D-DEVELOPMENT.json` begins `0057821f`. `S0-OUTCOME.json` holds the outcome of step S0. Every value in both is simulated.
+- **The stop.** Its cause is the lead's statement. The run records show that the first run started at 2026-11-28T01:18:47Z and the last run finished at 2026-11-28T02:53:50Z, and that no later run exists.
+- **Counts.** The best development run, C21, had 3 passing bodies of 16, both by the protocol's rule and with a repeated reference counted once. On all 64 development bodies the first run's controller (run C01, setting B52) had 1 passing body by both counts, B0642. B0642 is not among the 16 bodies of the shorter runs, and on those 16 the first run's controller had no passing body. The decision's "1 passing body of 64 on the same development bodies" therefore refers to the pool B0600 to B0663; on the same 16 bodies the comparison is 3 against 0.
+- **Gate in view.** Each development run was judged with the frozen plates 1-2 gate as it was run, and later settings were chosen with those verdicts in view.
+- **Constants.** Decision 11 forbids setting a constant of the controller, the reference builder or a search objective from a gate threshold or a measured force. The recorder compared each numeric literal of the added code and each changed setting value of the attempt with every number of the gate file, looking for equal numbers, and found none set from a gate number; `G4D-DEVELOPMENT.json` lists the setting values and code defaults that happen to equal a gate number, with what each one is. The check did not cover values inherited unchanged from B52. One of them is an exception to the ban: the force-cap scale `cap_scale_f` = 0.5, which the header of `g4c_control.py` (lines 26-27) gives as chosen to keep the residual force within 5% of body weight at every step, the gate's limit on its root mean square. It was introduced in engineering attempt B02 on 2026-11-27, before decision 11, and all 36 settings files of the attempt kept it. The force target of the attempt comes from the body's mass and the reference's own vertical acceleration.
+- **Simulation outside the runs.** Besides the 26 development runs and the regression run, the attempt made 41 single-walk trace files (20 distinct walks of 18 development bodies on training references) and 32 tables of the vertical force that the references' own kinematics ask for (no physics walk). They enter no count; `G4D-DEVELOPMENT.json` describes them.
+- **Code check after the box.** On 2026-12-01, before this decision was recorded, the committed development code was run once with setting B52 on 8 development bodies (110 s on 4 processor threads) to check that it gives the same walks as the first run's code: 23 of 23 distinct walks were identical. The check ran after decision 11's limit for computing. It is not a development run, was used for no choice and changes no result.
+- **Earlier records.** `FEASIBILITY.json` and `S0-PART-0F-RECORD.json` describe the time box as it stood when they were written (37 hours left, not used by those records). They are not rewritten; `S0-OUTCOME.json` says how the box closed.
+- **File hashes.** `LEAD-DECISIONS.json` with decisions 1 to 11 had sha256 `212a9e4d…`. `GATE-THRESHOLDS-P12.json` and `FEASIBILITY.json` pin the earlier hash of the file with decisions 1 to 10 (`5561873e…`). This decision changes neither the gate file nor the judge.
+- **Added 2026-12-01: correction.** The first version of these notes said that the recorder "found no such constant". The recorder's check covered only added or changed values, so it missed the inherited force-cap scale named under **Constants**. `G4D-DEVELOPMENT.json` (block `constants_check`) makes the same statement; this decision pins that file, so it is not changed. `S0-OUTCOME.json` records the correction in its block `appended_notes`.
+- **Added 2026-12-01: wording.** The decision text says twice that the stop was unrelated to any result ("interrupted for a reason unrelated to any result; the stop had nothing to do with any result"). `S0-OUTCOME.json` pins `LEAD-DECISIONS.json` by sha256, so the text stays as recorded.
