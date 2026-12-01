@@ -4245,6 +4245,10 @@ def render(name):
             raise SystemExit(f'{name}: {{{{ {m.group(1)} }}}} failed: {e!r}')
     out = re.sub(r'\{\{\s*(.*?)\s*\}\}', fill, text, flags=re.S)
     assert '{{' not in out and '}}' not in out, name
+    if name in ('README.md', 'papers-README.md', 'docs-papers-current-index.html'):
+        # Route the online study tables to their current PDFs. Keep the offline editions self-contained.
+        out = re.sub(r'(\]\(|href=")(?:papers/current/|current/)?((?:neurotranslation|brain2body)-(?:technical|simple)\.pdf)(?=[?#)"])',
+                     r'\g<1>https://eliminatenoise.github.io/Papers-and-Publications/papers/\g<2>', out)
     return source_note(name, out)
 
 

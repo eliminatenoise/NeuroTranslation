@@ -15,7 +15,7 @@ Choose NeuroTranslate 0.0 or 0.1 and follow its setup guide.
 
 ### [Read the papers](https://github.com/eliminatenoise/Papers-and-Publications)
 
-Open the Technical or Simple edition of NeuroTranslation and Brain2Body.
+Read [NeuroTranslation](https://github.com/eliminatenoise/Papers-and-Publications#neurotranslation) or [Brain2Body](https://github.com/eliminatenoise/Papers-and-Publications#brain2body) in the Technical or Simple edition.
 
 <a id="choose-how-to-start"></a>
 
@@ -216,8 +216,8 @@ A *straight-line fit* is the plainest kind of model, a weighted sum of its input
 | **The general model's five-sensor walking fit** (scored on the people it was fitted on: not a test) | | | | |
 | 27 · [Walking: the general model's five-sensor fit](benchmarks/daily-sports-limbs/) | nobody new: the 4 people it was fitted on | Straight-line fit made for the left-leg sensor alone: 1.929 | NeuroTranslate 0.0, one fit for all five sensors: 1.837 at the left leg | **Not a test.** It beat repeating the last value at all five sensors and the straight-line fit at four. The rule set before fitting, better for every person, held only at the left leg. |
 | **Reported only in the papers** (units scaled to the data) | | | | |
-| 24 · [Macaque fingers from motor cortex (LINK)](papers/current/neurotranslation-technical.pdf#nameddest=appendix.A) | 1 macaque | Straight-line fit on the latest brain sample: 0.03150 | The better of two networks that read recent brain history: 0.02996 | **Both failed their pass rule.** Lower on average, but worse for the index finger on the second test day. All five further claims failed too. |
-| 25 · [One network shared by two signals: first run](papers/current/neurotranslation-technical.pdf#nameddest=sec:self-forecast) | nobody held out | Repeat the last value: 0.0245 | One network shared by a muscle signal and a glove signal, after 990 training steps: 0.372 | **Repeating the last value**, on the network's own training recording. |
+| 24 · [Macaque fingers from motor cortex (LINK)](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.pdf#nameddest=appendix.A) | 1 macaque | Straight-line fit on the latest brain sample: 0.03150 | The better of two networks that read recent brain history: 0.02996 | **Both failed their pass rule.** Lower on average, but worse for the index finger on the second test day. All five further claims failed too. |
+| 25 · [One network shared by two signals: first run](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.pdf#nameddest=sec:self-forecast) | nobody held out | Repeat the last value: 0.0245 | One network shared by a muscle signal and a glove signal, after 990 training steps: 0.372 | **Repeating the last value**, on the network's own training recording. |
 
 Two more counts. Adjusting a model to one person, one day or one group lowered the error in 5 of 6 comparisons, but in only 1 of them by more than 1% of the error. And 12 studies fixed a pass rule before any scoring: 8 failed it, 2 gave a split answer, 1 passed by a margin too small to tell from zero, and 1 passed on a question about band widths. Rows 27 and 29 are not among them: each set its rule before fitting, but scored it on people already used for fitting. No rule about adding a signal to a forecast was passed outright.
 
@@ -317,8 +317,8 @@ Start with Simple for a step-by-step explanation. Technical gives the methods an
 
 | | Technical | Simple |
 | --- | --- | --- |
-| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, 60 pages](papers/current/neurotranslation-technical.pdf) | [PDF, 67 pages](papers/current/neurotranslation-simple.pdf) |
-| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, 31 pages](papers/current/brain2body-technical.pdf) | [PDF, 35 pages](papers/current/brain2body-simple.pdf) |
+| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, 60 pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.pdf) | [PDF, 67 pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.pdf) |
+| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, 31 pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.pdf) | [PDF, 35 pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.pdf) |
 
 The first paper asks what a recording of brain or muscle adds once a model already knows how the body has been moving. It reports every row of the numbered table above, with the macaque study told in full, and [the papers page](papers/README.md) links each study to its place in it. The second asks what a person keeps when a machine guides their hand through a skill and then stops. It is a proposal: it reports no experiment of its own on that question. Brain2Body is also the name of the whole programme, of which NeuroTranslation is one part.
 

@@ -14,7 +14,7 @@ Choose NeuroTranslate 0.0 or 0.1 and follow its setup guide.
 
 ### [Read the papers](https://github.com/eliminatenoise/Papers-and-Publications)
 
-Open the Technical or Simple edition of NeuroTranslation and Brain2Body.
+Read [NeuroTranslation](https://github.com/eliminatenoise/Papers-and-Publications#neurotranslation) or [Brain2Body](https://github.com/eliminatenoise/Papers-and-Publications#brain2body) in the Technical or Simple edition.
 
 <a id="choose-how-to-start"></a>
 
@@ -306,8 +306,8 @@ Start with Simple for a step-by-step explanation. Technical gives the methods an
 
 | | Technical | Simple |
 | --- | --- | --- |
-| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, {{ pages(0) }} pages](papers/current/neurotranslation-technical.pdf) | [PDF, {{ pages(1) }} pages](papers/current/neurotranslation-simple.pdf) |
-| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, {{ pages(2) }} pages](papers/current/brain2body-technical.pdf) | [PDF, {{ pages(3) }} pages](papers/current/brain2body-simple.pdf) |
+| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, {{ pages(0) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.pdf) | [PDF, {{ pages(1) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.pdf) |
+| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, {{ pages(2) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.pdf) | [PDF, {{ pages(3) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.pdf) |
 
 The first paper asks what a recording of brain or muscle adds once a model already knows how the body has been moving. It reports every row of the numbered table above, with the macaque study told in full, and [the papers page](papers/README.md) links each study to its place in it. The second asks what a person keeps when a machine guides their hand through a skill and then stops. It is a proposal: it reports no experiment of its own on that question. Brain2Body is also the name of the whole programme, of which NeuroTranslation is one part.
 

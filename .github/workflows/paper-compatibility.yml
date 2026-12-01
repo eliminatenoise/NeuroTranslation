@@ -1,0 +1,15 @@
+name: Check paper compatibility copies
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/current/*.pdf'
+      - 'docs/papers/current/*.pdf'
+      - 'papers/downloads/*.zip'
+      - '.github/workflows/paper-compatibility.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: eliminatenoise/Papers-and-Publications/.github/workflows/paper-release.yml@main
