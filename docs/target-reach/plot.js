@@ -1,17 +1,23 @@
-/* Orthographic views of the same three measured world coordinates. */
+/* Orthographic views of the same three measured world coordinates.
+   A turned oblique view uses yaw and pitch in radians. Zoom and pan come from the shared view controls. */
 (() => {
   "use strict";
-  function project(p, view) {
+  function project(p, view, turn) {
     if (view === "xy") return [p[0], -p[1]];
     if (view === "xz") return [p[0], -p[2]];
     if (view === "yz") return [p[1], -p[2]];
+    if (turn) {
+      const [a, b] = turn;
+      return [Math.cos(a) * p[0] - Math.sin(a) * p[1],
+              Math.sin(a) * Math.sin(b) * p[0] + Math.cos(a) * Math.sin(b) * p[1] - Math.cos(b) * p[2]];
+    }
     return [(p[0] - p[1]) / Math.sqrt(2), (p[0] + p[1] - 2 * p[2]) / Math.sqrt(6)];
   }
   function niceScale(target) {
     const magnitude = 10 ** Math.floor(Math.log10(target));
     return [1, 2, 5, 10].filter(n => n * magnitude <= target).at(-1) * magnitude;
   }
-  function draw(canvas, traces, horizon, view) {
+  function draw(canvas, traces, horizon, view, turn = null, navigation = {}) {
     const box = canvas.getBoundingClientRect();
     const width = Math.max(16, box.width), height = Math.max(16, box.height);
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -21,16 +27,16 @@
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     const zero = [0,0,0];
     const points = [zero, ...traces.flatMap(trace => trace.points.filter(Boolean))];
-    const uv = points.map(p => project(p, view));
+    const uv = points.map(p => project(p, view, turn));
     const xs = uv.map(p=>p[0]), ys = uv.map(p=>p[1]);
     const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
     const padX = Math.min(50, width * .13), padY = 30;
     const span = Math.max(maxX-minX,maxY-minY,1e-8);
-    const scale = Math.min((width - 2 * padX) / Math.max(maxX-minX, span*.15),
+    const scale = (navigation.zoom ?? 1) * Math.min((width - 2 * padX) / Math.max(maxX-minX, span*.15),
                            (height - 2 * padY - 24) / Math.max(maxY-minY, span*.15));
     function screen(point) {
-      const [u,v] = project(point,view);
-      return [width/2+(u-(minX+maxX)/2)*scale, (height-18)/2+(v-(minY+maxY)/2)*scale];
+      const [u,v] = project(point,view,turn);
+      return [width/2+(navigation.panX ?? 0)+(u-(minX+maxX)/2)*scale, (height-18)/2+(navigation.panY ?? 0)+(v-(minY+maxY)/2)*scale];
     }
     function line(a,b,color,thickness=1) {
       ctx.strokeStyle=color; ctx.lineWidth=thickness; ctx.beginPath();
@@ -77,7 +83,7 @@
     // The axis key shows camera directions, independent of the display's scale bar.
     const axisAt=[width-51,height-28];
     [[1,0,0],[0,1,0],[0,0,1]].forEach((p,i)=>{
-      const a=project(p,view);
+      const a=project(p,view,turn);
       if(Math.hypot(...a)<.1)return;
       const end=[axisAt[0]+a[0]*22,axisAt[1]+a[1]*22];
       line(axisAt,end,"#a6c4c5");ctx.fillText(["X","Y","Z"][i],end[0]+a[0]*5-3,end[1]+a[1]*5+3);

@@ -36,18 +36,24 @@
     const mantissa = value / power;
     return power * (mantissa <= 1 ? 1 : mantissa <= 2 ? 2 : mantissa <= 5 ? 5 : 10);
   }
-  function drawPath(canvas, input, j, b, view, sample) {
+  // A turned 3D view uses yaw and pitch in radians about the vertical SI axis.
+  // Zoom and pan come from the shared view controls.
+  function drawPath(canvas, input, j, b, view, sample, turn = null, navigation = {}) {
     const surfaceInfo = surface(canvas);
     if (!surfaceInfo) return;
     const {ctx, w, h} = surfaceInfo;
     const last = input.sacrum_mm.at(-1);
     const past = input.sacrum_mm.slice(-33).map(row => row.map((v, k) => v - last[k]));
-    const project = view === '3d' ? ([x, y, z]) => [(x - z) / Math.SQRT2, (x + z) / Math.sqrt(6) - 2 * y / Math.sqrt(6)] : row => [row[Number(view[0])], -row[Number(view[1])]];
+    const project = view === '3d' && turn
+      ? ([x, y, z]) => [Math.cos(turn[0]) * x - Math.sin(turn[0]) * z,
+        Math.sin(turn[0]) * Math.sin(turn[1]) * x + Math.cos(turn[0]) * Math.sin(turn[1]) * z - Math.cos(turn[1]) * y]
+      : view === '3d' ? ([x, y, z]) => [(x - z) / Math.SQRT2, (x + z) / Math.sqrt(6) - 2 * y / Math.sqrt(6)] : row => [row[Number(view[0])], -row[Number(view[1])]];
     const points = [...past, ...j, ...b].map(project);
     const [minX, maxX, minY, maxY] = [Math.min(...points.map(p => p[0])), Math.max(...points.map(p => p[0])), Math.min(...points.map(p => p[1])), Math.max(...points.map(p => p[1]))];
     const left = 12, right = w - 50, top = 13, bottom = h - 28;
-    const scale = Math.min((right - left) / Math.max(0.001, maxX - minX), (bottom - top) / Math.max(0.001, maxY - minY)) * .88;
-    const toPx = ([x, y]) => [(left + right) / 2 + (x - (minX + maxX) / 2) * scale, (top + bottom) / 2 + (y - (minY + maxY) / 2) * scale];
+    const scale = Math.min((right - left) / Math.max(0.001, maxX - minX), (bottom - top) / Math.max(0.001, maxY - minY)) * .88 * (navigation.zoom ?? 1);
+    const panX = navigation.panX ?? 0, panY = navigation.panY ?? 0;
+    const toPx = ([x, y]) => [(left + right) / 2 + panX + (x - (minX + maxX) / 2) * scale, (top + bottom) / 2 + panY + (y - (minY + maxY) / 2) * scale];
     const pp = row => toPx(project(row));
     const origin = toPx([0,0]);
     const step = tickStep(24 / scale), stepPx = step * scale;

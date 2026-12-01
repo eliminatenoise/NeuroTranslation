@@ -8,7 +8,7 @@
     const forced = matchMedia('(forced-colors: active)');
     let model, state, frame, frameKey, queued = false;
     let [yaw, pitch] = geometry.presets.oblique;
-    let gesture;
+    let navigation = {};
     let colors = {};
     function palette() {
       const style = getComputedStyle(document.documentElement);
@@ -99,7 +99,7 @@
         frame = geometry.framing(markers, state.reveal);
         frameKey = key;
       }
-      const cam = geometry.camera(frame, yaw, pitch, w, h);
+      const cam = geometry.camera(frame, yaw, pitch, w, h, navigation);
       const count = state.horizon + 1;
       const projected = path => path.slice(0, count).map(cam.project);
       guides(cam, w, h);
@@ -149,27 +149,14 @@
       onViewChange('custom');
       schedule();
     }
-    canvas.addEventListener('pointerdown', e => {
-      if (!e.isPrimary || e.button !== 0) return;
-      gesture = [e.pointerId, e.clientX, e.clientY];
-      canvas.setPointerCapture(e.pointerId);
-    });
-    canvas.addEventListener('pointermove', e => {
-      if (!gesture || gesture[0] !== e.pointerId) return;
-      rotate((e.clientX - gesture[1]) * .013, (gesture[2] - e.clientY) * .013);
-      gesture = [e.pointerId, e.clientX, e.clientY];
-    });
-    canvas.addEventListener('lostpointercapture', () => { gesture = null; });
-    canvas.addEventListener('keydown', e => {
-      const arrows = { ArrowLeft: [-.12,0], ArrowRight: [.12,0], ArrowUp: [0,.12], ArrowDown: [0,-.12] };
-      if (Object.hasOwn(arrows, e.key)) {
-        e.preventDefault();
-        rotate(...arrows[e.key]);
-      } else if (e.key === 'Home') {
-        e.preventDefault();
-        preset('oblique');
-      }
-    });
+    // The shared view controls turn the view in degrees and add pan, zoom and reset.
+    navigation = bindMovementView(canvas, {
+      draw: schedule,
+      orbit: (dx, dy) => rotate(dx * Math.PI / 180, dy * Math.PI / 180),
+      home: () => preset('oblique'),
+    }).state;
+    // The canvas fills its frame, so the controls sit below the plot panel.
+    canvas.closest('.plot-panel').after(canvas.nextElementSibling);
     new ResizeObserver(schedule).observe(canvas);
     forced.addEventListener('change', () => { palette(); schedule(); });
     return {

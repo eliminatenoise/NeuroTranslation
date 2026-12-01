@@ -165,6 +165,18 @@ h4 {
 svg text {
   font-family: inherit;
 }
+.plotcard > [role="group"] {
+  padding: 0 1.25rem;
+}
+.plotcard > [role="group"] button[aria-pressed="true"] {
+  background: #006e58;
+  border-color: #006e58;
+  color: #fffef9;
+}
+#trajectory:focus-visible {
+  outline: 3px solid #227d9c;
+  outline-offset: -3px;
+}
 .chartfooter {
   display: flex;
   justify-content: space-between;

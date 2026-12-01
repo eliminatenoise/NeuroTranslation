@@ -6,6 +6,13 @@
   const signed = (n) => (n > 0 ? "+" : "") + n.toFixed(2).replace("-", "−");
   const vector = (xyz) => xyz.map(signed).join(" / ");
   let current, dirty = false, custom = false, shown = null;
+  // The 3D view opens with its original oblique projection. Turning it starts
+  // from the same camera angles, in degrees, and the shared controls add zoom and pan.
+  const startAngles = [
+    Math.atan2(.555, .832) * 180 / Math.PI,
+    Math.atan2(Math.hypot(.303, .454), .838) * 180 / Math.PI,
+  ];
+  let angles = null, navigation = { zoom: 1, panX: 0, panY: 0 };
   function element(tag, attrs = {}, text) {
     const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
     for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
@@ -25,7 +32,15 @@
       height = Math.max(170, Math.round(svg.clientHeight));
     svg.setAttribute("viewBox", "0 0 " + width + " " + height);
     const axes = view === "xyz" ? [0, 1, 2] : ({ xz: [0, 2], xy: [0, 1], yz: [1, 2] })[view];
+    const turn = angles && angles.map((v) => v * Math.PI / 180);
     function project([x, y, z]) {
+      if (view === "xyz" && turn) {
+        const [a, b] = turn;
+        return [
+          Math.cos(a) * x - Math.sin(a) * y,
+          Math.sin(a) * Math.sin(b) * x + Math.cos(a) * Math.sin(b) * y - Math.cos(b) * z,
+        ];
+      }
       return view === "xyz"
         ? [.832 * x - .555 * y, .303 * x + .454 * y - .838 * z]
         : view === "xz"
@@ -48,11 +63,14 @@
     const points = [...visible, ...axisEnds].map(project);
     const x0 = Math.min(...points.map((p) => p[0])), x1 = Math.max(...points.map((p) => p[0]));
     const y0 = Math.min(...points.map((p) => p[1])), y1 = Math.max(...points.map((p) => p[1]));
-    const zoom = Math.min(
+    const zoom = navigation.zoom * Math.min(
       (width - 68) / Math.max(.01, x1 - x0),
       (height - 48) / Math.max(.01, y1 - y0),
     );
-    const ox = width / 2 - (x0 + x1) * zoom / 2, oy = height / 2 - (y0 + y1) * zoom / 2;
+    // Pan offsets arrive in screen pixels. The drawing uses viewBox units.
+    const units = Math.max(width / Math.max(1, svg.clientWidth), height / Math.max(1, svg.clientHeight));
+    const ox = width / 2 + navigation.panX * units - (x0 + x1) * zoom / 2,
+      oy = height / 2 + navigation.panY * units - (y0 + y1) * zoom / 2;
     const pixel = (v) => {
       const [x, y] = project(v);
       return [ox + x * zoom, oy + y * zoom];
@@ -299,6 +317,21 @@
       predict();
     } else preset();
   });
+  navigation = bindMovementView($("trajectory"), {
+    draw: drawPlot,
+    // Rotation applies to the 3D view. The flat views keep their axes and still zoom and pan.
+    orbit(dx, dy) {
+      if ($("view").value !== "xyz") return;
+      const [yaw, pitch] = angles ?? startAngles;
+      angles = [((yaw + dx) % 360 + 540) % 360 - 180, Math.max(-89, Math.min(89, pitch + dy))];
+      if (angles.every((v, i) => Math.abs(v - startAngles[i]) < 1e-9)) angles = null;
+      drawPlot();
+    },
+    home() {
+      angles = null;
+      drawPlot();
+    },
+  }).state;
   $("view").addEventListener("change", drawPlot);
   $("range").addEventListener("change", drawPlot);
   new ResizeObserver(drawPlot).observe($("trajectory"));

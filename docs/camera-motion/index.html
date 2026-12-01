@@ -9,7 +9,7 @@
 <div class="buttons"><button id="left" type="button">Turn left</button><button id="right" type="button">Turn right</button><button id="reset" type="button">Reset view</button></div></section>
 <section class="values"><h2>Image position</h2><p id="forecast" class="value" aria-live="polite"></p><button id="reveal" type="button" aria-pressed="false">Reveal later position</button><p id="observed" aria-live="polite"></p>
 <label>Recorded time <output id="time"></output><input type="range" id="frame" min="4" value="4" step="1"></label><button id="play" type="button">Play recording</button>
-<p>These views are projections of optical markers recorded at Carnegie Mellon. Coordinates and errors are in pixels on this plot. Turning the view changes the projection.</p><a id="source" href="https://mocap.cs.cmu.edu/">Original recording</a></section></div>
+<p>These views are projections of optical markers recorded at Carnegie Mellon. Coordinates and errors are in pixels on this plot at 100% magnification. Turning or tilting the view changes the projection. Zooming and panning leave the values unchanged.</p><a id="source" href="https://mocap.cs.cmu.edu/">Original recording</a></section></div>
 <p id="status" role="status"></p>
 <section><h2>Use a camera or your own video</h2><p>In NeuroSurge, press <strong>C</strong> and choose <strong>Forecast a tracked point</strong>, or press <strong>F</strong> and type <strong>forecast a tracked point</strong>. Choose a body point and a forecast method. Start the camera when ready, or select a local video or timestamped images. The game computes the forecast on your device.</p></section>
 </main><script type="module" src="demo.mjs"></script></body></html>

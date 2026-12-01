@@ -52,7 +52,8 @@
     return { center, centered, radius, low };
   }
 
-  function camera(frame, yaw, pitch, width, height) {
+  // Zoom and pan come from the shared view controls. The ruler uses the zoomed scale.
+  function camera(frame, yaw, pitch, width, height, navigation = {}) {
     const x = [Math.cos(yaw), Math.sin(yaw), 0];
     const y = [-Math.sin(yaw) * Math.sin(pitch), Math.cos(yaw) * Math.sin(pitch), Math.cos(pitch)];
     const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -62,14 +63,15 @@
       halfY = Math.max(halfY, Math.abs(dot(p, y)));
     }
     const padX = width < 400 ? 25 : 48, padY = height < 280 ? 42 : 60;
-    const pxPerMm = Math.max(0.001, Math.min(
+    const pxPerMm = (navigation.zoom ?? 1) * Math.max(0.001, Math.min(
       (width - 2 * padX) / (2 * halfX),
       (height - 2 * padY) / (2 * halfY),
       2 * (height - 2 * padY) / frame.radius
     ));
+    const panX = navigation.panX ?? 0, panY = navigation.panY ?? 0;
     function project(p) {
       const d = [p[0] - frame.center[0], p[1] - frame.center[1], p[2] - frame.center[2]];
-      return [width / 2 + dot(d, x) * pxPerMm, height / 2 - dot(d, y) * pxPerMm];
+      return [width / 2 + panX + dot(d, x) * pxPerMm, height / 2 + panY - dot(d, y) * pxPerMm];
     }
     return { x, y, pxPerMm, project };
   }

@@ -7,6 +7,9 @@
   const compareNames = {specialists:'Specialists',repeat:'Repeat',stationary:'Stationary',velocity16:'16-step velocity',velocity32:'32-step velocity'};
   const n = (v, places = 2) => (Math.abs(v) < 0.5 * 10 ** -places ? 0 : v).toFixed(places);
   let base, current, joint, specialists, other;
+  // The 3D view opens on its original isometric camera. Angles are in degrees.
+  const startAngles = [45, Math.atan(Math.SQRT1_2) * 180 / Math.PI];
+  let angles = null, navigation = {zoom: 1, panX: 0, panY: 0};
   function drawPlots() {
     if (!current || !joint || !other) return;
     const i = Number($('sample').value), row = joint.future_path_mm[i-1];
@@ -14,7 +17,8 @@
     $('coordinates').replaceChildren(...E.axes.map((a, k) => {
       const s = document.createElement('span'); s.textContent = a + ' ' + n(row[k]) + ' mm'; return s;
     }));
-    plots.drawPath($('path-plot'),current,joint.future_path_mm,other.future_path_mm,$('view').value,i);
+    plots.drawPath($('path-plot'),current,joint.future_path_mm,other.future_path_mm,$('view').value,i,
+      angles && angles.map(v => v * Math.PI / 180),navigation);
     plots.drawSignal($('signal-plot'),current,Number($('channel').value));
   }
   function meshTable(id,rows) {
@@ -108,6 +112,18 @@
     for (const id of ['sample','view','channel']) $(id).addEventListener('input',drawPlots);
     $('signal-plot').closest('details').addEventListener('toggle',drawPlots);
     $('reset').addEventListener('click',reset);$('apply').addEventListener('click',apply);
+    navigation = bindMovementView($('path-plot'), {
+      draw: drawPlots,
+      // Rotation applies to the 3D view. The planes keep their axes and still zoom and pan.
+      orbit(dx, dy) {
+        if ($('view').value !== '3d') return;
+        const [yaw, pitch] = angles ?? startAngles;
+        angles = [((yaw + dx) % 360 + 540) % 360 - 180, Math.max(-89, Math.min(89, pitch + dy))];
+        if (angles.every((v, k) => Math.abs(v - startAngles[k]) < 1e-9)) angles = null;
+        drawPlots();
+      },
+      home() { angles = null; drawPlots(); }
+    }).state;
     const observer=new ResizeObserver(drawPlots);
     observer.observe($('path-plot'));observer.observe($('signal-plot'));
     reset();

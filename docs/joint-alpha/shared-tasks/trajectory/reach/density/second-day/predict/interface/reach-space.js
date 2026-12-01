@@ -8,7 +8,6 @@
     input: "Input positions", absolute: "Recorded-position model",
     relative: "Relative-position model", velocity: "Constant velocity"
   };
-  const arrows = {ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .12], ArrowDown: [0, -.12]};
 
   function svg(tag, attributes = {}, text = "") {
     const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -39,20 +38,22 @@
     return {center, centered, radius, minZ: bounds[2][0]};
   }
 
-  function camera(frame, yaw, pitch, width, height) {
+  // Zoom and pan come from the shared view controls. The ruler uses the zoomed scale.
+  function camera(frame, yaw, pitch, width, height, navigation = {}) {
     const x = [Math.cos(yaw), Math.sin(yaw), 0];
     const y = [-Math.sin(yaw) * Math.sin(pitch), Math.cos(yaw) * Math.sin(pitch), Math.cos(pitch)];
     const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
     const extent = basis => Math.max(frame.radius * .16, ...frame.centered.map(p => Math.abs(dot(p, basis))));
     const padX = Math.min(width * .16, width < 400 ? 23 : 44);
     const padY = Math.min(height * .22, 49);
-    const pixelsPerMm = Math.min(
+    const pixelsPerMm = (navigation.zoom ?? 1) * Math.min(
       (width - 2 * padX) / (2 * extent(x)), (height - 2 * padY) / (2 * extent(y)),
       2 * (height - 2 * padY) / frame.radius
     );
+    const panX = navigation.panX ?? 0, panY = navigation.panY ?? 0;
     function project(point) {
       const p = point.map((value, i) => value - frame.center[i]);
-      return [width / 2 + dot(p, x) * pixelsPerMm, height / 2 - dot(p, y) * pixelsPerMm];
+      return [width / 2 + panX + dot(p, x) * pixelsPerMm, height / 2 + panY - dot(p, y) * pixelsPerMm];
     }
     return {x, y, pixelsPerMm, project};
   }
@@ -146,7 +147,7 @@
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const savedSteps = new WeakMap();
     let [yaw, pitch] = angles.oblique;
-    let sites = [], visible = [], lines = [], labels = [], times = {}, frame, guideLayer, gesture;
+    let sites = [], visible = [], lines = [], labels = [], times = {}, frame, guideLayer, navigation = {};
     let selection = "", preferredSeries = "input", drawRequest = 0;
     let readingsInView = null, instants = [], step = 0, playTimer = 0, projection = null;
 
@@ -218,7 +219,7 @@
       const w = plot.clientWidth, h = plot.clientHeight;
       if (!frame || !w || !h) return;
       plot.setAttribute("viewBox", `0 0 ${w} ${h}`);
-      const view = camera(frame, yaw, pitch, w, h);
+      const view = camera(frame, yaw, pitch, w, h, navigation);
       const nextGuides = guides(frame, view, w, h);
       guideLayer.replaceWith(nextGuides);
       guideLayer = nextGuides;
@@ -322,27 +323,12 @@
       schedule();
     }
 
-    plot.addEventListener("keydown", event => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (Object.hasOwn(arrows, event.key)) {
-        event.preventDefault();
-        rotate(...arrows[event.key]);
-      } else if (event.key === "Home") {
-        event.preventDefault();
-        setAngle("oblique");
-      }
-    });
-    plot.addEventListener("pointerdown", event => {
-      if (!event.isPrimary || event.button !== 0) return;
-      gesture = [event.pointerId, event.clientX, event.clientY];
-      plot.setPointerCapture(event.pointerId);
-    });
-    plot.addEventListener("pointermove", event => {
-      if (gesture?.[0] !== event.pointerId) return;
-      rotate((event.clientX - gesture[1]) * .013, (gesture[2] - event.clientY) * .013);
-      gesture = [event.pointerId, event.clientX, event.clientY];
-    });
-    plot.addEventListener("lostpointercapture", () => { gesture = null; });
+    // The shared view controls turn the view in degrees and add pan, zoom and reset.
+    navigation = bindMovementView(plot, {
+      draw: schedule,
+      orbit: (dx, dy) => rotate(dx * Math.PI / 180, dy * Math.PI / 180),
+      home: () => setAngle("oblique")
+    }).state;
     focus.addEventListener("change", setMarkers);
     angle.addEventListener("change", () => { if (Object.hasOwn(angles, angle.value)) setAngle(angle.value); });
     details.addEventListener("toggle", readout);
@@ -397,7 +383,7 @@
         pause();
         if (drawRequest) cancelAnimationFrame(drawRequest);
         drawRequest = 0;
-        sites = []; visible = []; lines = []; labels = []; times = {}; frame = null; gesture = null;
+        sites = []; visible = []; lines = []; labels = []; times = {}; frame = null;
         readingsInView = null; instants = []; projection = null; step = 0;
         slider.value = "0";
         slider.removeAttribute("aria-valuetext");

@@ -15,6 +15,9 @@
   const unitTime = t => t.toFixed(3)+" s";
   const msKeys=["400","600","800"];
   let target=5, currentPlot, recording;
+  // The oblique view opens on its original isometric camera. Angles are in degrees.
+  const startAngles=[45, Math.atan(Math.SQRT1_2)*180/Math.PI];
+  let angles=null, navigation={zoom:1,panX:0,panY:0};
   function row(table, label, values, active=false) {
     const tr=document.createElement("tr");
     const th=document.createElement("th");th.scope="row";th.textContent=label;tr.append(th);
@@ -35,7 +38,8 @@
     return TargetReach.baseline(method,history,TargetReachData.means[align]);
   }
   function chart() {
-    if (currentPlot) TargetReachPlot.draw(el("chart"),currentPlot.traces,currentPlot.horizon,el("projection").value);
+    if (currentPlot) TargetReachPlot.draw(el("chart"),currentPlot.traces,currentPlot.horizon,el("projection").value,
+      angles && angles.map(v=>v*Math.PI/180),navigation);
   }
   function render() {
     const clock=el("alignment").value, method=el("method").value, h=Number(el("horizon").value);
@@ -133,6 +137,20 @@
     el("trial").addEventListener("change",selectCase);
     for(const id of ["method","seed","horizon","group"]) el(id).addEventListener("change",render);
     el("projection").addEventListener("change",chart);
+    navigation=bindMovementView(el("chart"),{
+      draw:chart,
+      // Rotation applies to the oblique view. The planes keep their axes and still zoom and pan.
+      orbit(dx,dy){
+        if(el("projection").value!=="oblique")return;
+        const [yaw,pitch]=angles??startAngles;
+        angles=[((yaw+dx)%360+540)%360-180,Math.max(-89,Math.min(89,pitch+dy))];
+        if(angles.every((v,i)=>Math.abs(v-startAngles[i])<1e-9))angles=null;
+        chart();
+      },
+      home(){angles=null;chart();}
+    }).state;
+    // Below the chart card, the controls leave the chart's fitted height unchanged.
+    el("chart").closest(".chartCard").after(el("chart").nextElementSibling);
     loadCases();
     if (typeof ResizeObserver==="function") new ResizeObserver(chart).observe(el("chart"));
     else window.addEventListener("resize",chart);
