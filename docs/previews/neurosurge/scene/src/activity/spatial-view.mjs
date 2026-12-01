@@ -8,7 +8,7 @@ function stroke(ctx, a, b) {
   ctx.stroke();
 }
 
-export function drawFrame(canvas, model, index, {width,height,dpr,yaw,pitch,follow,lines,selected}) {
+export function drawFrame(canvas, model, index, {width,height,dpr,yaw,pitch,navigation,follow,lines,selected}) {
   if (width < 32 || height < 40) return;
   const px = Math.round(width*dpr), py = Math.round(height*dpr);
   if (canvas.width !== px || canvas.height !== py) { canvas.width = px; canvas.height = py; }
@@ -16,7 +16,7 @@ export function drawFrame(canvas, model, index, {width,height,dpr,yaw,pitch,foll
   if (!ctx) return;
   ctx.setTransform(px/width,0,0,py/height,0,0);
   ctx.clearRect(0,0,width,height);
-  const {project,right,down} = makeCamera(model,index,follow,width,height,yaw,pitch);
+  const {project,right,down} = makeCamera(model,index,follow,width,height,yaw,pitch,navigation);
   const {lab, clip, edges} = model;
   // A fixed half-metre lab grid reveals horizontal travel even with a
   // following camera. The recorded coordinates always remain in lab space.

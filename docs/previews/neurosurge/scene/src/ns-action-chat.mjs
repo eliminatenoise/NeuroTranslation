@@ -1,13 +1,7 @@
-import {practiceTarget as graspCameraTarget, take as graspLoadTake} from './joint/grasp-load/recording.mjs';
-import {archivedHand} from './joint/untimed-hand/recording.mjs';
-import {gloveTake,targetForCamera} from './joint/glove/recording.mjs';
 import {gripRequest,gripTake} from './joint/grips/recording.mjs';
 import {fingerRequest,fingerTake} from './joint/fingers/recording.mjs';
-import {bindGraspPanel} from './joint/grasp-panel.mjs';
 import {parseGoal} from './joint/landmark.mjs';
 import {bindGripPreview, gripCommand} from './grip-preview/panel.mjs';
-import {bindWristForecast} from './camera/wrist-forecast/panel.mjs';
-import {bindReachStudy} from './camera/reach-study/panel.mjs';
 import {sideArmParts, sideLegs, trackingChoices} from './camera/limb-pose.mjs';
 import {comparisonNames} from './camera/take-comparison.mjs';
 import {bindNamedTakes, namedReplayRequest, namedIntervalRequest, resolveTakeInterval, resolveTakeSequence, takeSeconds} from './camera/named-takes.mjs';
@@ -85,6 +79,28 @@ import {archiveTake, replayRequest} from './joint/movement/bends/recorded-motion
 import {isTouchQuestion} from './joint/touch.mjs';
 import {bindLocalVoice} from './ns-local-voice.mjs';
 
+// The browser can remember a failed module fetch. A new URL lets the player
+// retry a study after the connection returns without restarting play.
+function optionalModule(path) {
+  let request;
+  let attempts = 0;
+  return () => {
+    if (request) return request;
+    const url = new URL(path, import.meta.url);
+    if (attempts) url.searchParams.set('retry', String(attempts));
+    attempts++;
+    request = import(url.href).catch(error => {
+      request = null;
+      throw error;
+    });
+    return request;
+  };
+}
+
+const graspRecording = optionalModule('./joint/grasp-load/recording.mjs');
+const continuousRecording = optionalModule('./joint/untimed-hand/recording.mjs');
+const gloveRecording = optionalModule('./joint/glove/recording.mjs');
+
 export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume, getBodyMap, hasAvatarRig, getLatestTake, replayTake, replayTakes, canReplayArchive, runJointGoal, askTouch, openMovementForecast, openHandCue, openGlovePractice, openPersonalHand, openPointView, latestPersonalReplay, takeRecorderInstruction = 'Press C to open the recorder.' }) {
   const win = dialog.ownerDocument.defaultView;
   const field = dialog.querySelector('input');
@@ -104,6 +120,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
   let lastVirtualSteps = null;
   let manifestRequest;
   let searchVersion = 0;
+  let cancelPendingStudy;
   const generated = bindWordMotion(dialog.querySelector('[data-word-motion]'), () => dismiss());
 
   async function playArchive(request, reply) {
@@ -114,7 +131,9 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
       if (canReplayArchive && !canReplayArchive()) throw new Error('Stop the current camera or replay before playing an archive.');
       if(request.kind==='glove-practice'||request.kind==='grasp-load-practice'){
         if(!openGlovePractice)throw Error('The camera comparison is unavailable in this build.');
-        const target=request.kind==='grasp-load-practice'?await graspCameraTarget(request):await targetForCamera(request.id,request.horizon);
+        const target=request.kind==='grasp-load-practice'
+          ? await (await graspRecording()).practiceTarget(request)
+          : await (await gloveRecording()).targetForCamera(request.id, request.horizon);
         if(!dialog.open||version!==searchVersion)return;
         if(canReplayArchive&&!canReplayArchive())throw Error('Finish the current recording or replay first.');
         dismiss(()=>openGlovePractice(target));return;
@@ -126,7 +145,15 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
         if(canReplayArchive && !canReplayArchive())throw Error('Finish the current recording or replay first.');
         dismiss(()=>openHandCue(side));return;
       }
-      const openTake = {'grasp-load-replay':graspLoadTake,'continuous-hand':archivedHand,'glove-trajectory':gloveTake,'recorded-grip':gripTake,'recorded-fingers':fingerTake,'movement-cue':cueTake,'estimated-movement-cue':cueTake}[request.kind] ?? archiveTake;
+      const openTake = {
+        'grasp-load-replay': async r => (await graspRecording()).take(r),
+        'continuous-hand': async r => (await continuousRecording()).archivedHand(r),
+        'glove-trajectory': async r => (await gloveRecording()).gloveTake(r),
+        'recorded-grip': gripTake,
+        'recorded-fingers': fingerTake,
+        'movement-cue': cueTake,
+        'estimated-movement-cue': cueTake
+      }[request.kind] ?? archiveTake;
       const {take, label} = await openTake(request);
       if (!dialog.open || version !== searchVersion) return;
       if (canReplayArchive && !canReplayArchive()) throw new Error('The recorder is busy. Stop it before playing an archive.');
@@ -138,13 +165,74 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
       else field.focus();
     }
   }
-  const graspStudy = bindGraspPanel(dialog, () => dismiss(), playArchive);
-  const reachStudy = bindReachStudy(dialog.querySelector('[data-reach-study]'), getLatestTake, () => dismiss(), takeRecorderInstruction);
+  // Let the command dialog open and accept ordinary movements without fetching
+  // the study viewers, building their hidden panels, or attaching study handlers.
+  function deferredStudy(path, bind) {
+    const load = optionalModule(path);
+    let panel;
+    let notice;
+    let visit = 0, failures = 0;
+
+    function cancel() {
+      visit++;
+      notice?.remove();
+      notice = null;
+      if (cancelPendingStudy === cancel) cancelPendingStudy = null;
+    }
+
+    async function open(...args) {
+      cancelPendingStudy?.();
+      if (panel) return panel.open(...args);
+      const current = ++visit;
+      cancelPendingStudy = cancel;
+      notice = dialog.ownerDocument.createElement('p');
+      notice.setAttribute('role', 'status');
+      notice.textContent = 'Opening study… ';
+      const back = dialog.ownerDocument.createElement('button');
+      back.type = 'button';
+      back.textContent = 'Back';
+      back.onclick = () => dismiss();
+      notice.append(back);
+      dialog.append(notice);
+      back.focus();
+      try {
+        const module = await load();
+        if (visit !== current || !dialog.open) return;
+        panel = bind(module);
+        failures = 0;
+        cancel();
+        return panel.open(...args);
+      } catch {
+        if (visit !== current || !dialog.open) return;
+        cancel();
+        form.hidden = false;
+        dialog.setAttribute('aria-labelledby', 'ns-chat-label');
+        dialog.setAttribute('aria-describedby', 'ns-chat-help');
+        failures++;
+        message.textContent = failures > 1
+          ? 'The study still cannot open. Reload the game to try again.'
+          : 'The study could not open. Choose it again to retry.';
+        field.focus();
+      }
+    }
+
+    return {
+      open,
+      reset() { cancel(); panel?.reset(); },
+      dispose() { cancel(); panel?.dispose(); }
+    };
+  }
+
+  const graspStudy = deferredStudy('./joint/grasp-panel.mjs',
+    module => module.bindGraspPanel(dialog, () => dismiss(), playArchive));
+  const reachStudy = deferredStudy('./camera/reach-study/panel.mjs',
+    module => module.bindReachStudy(dialog.querySelector('[data-reach-study]'), getLatestTake, () => dismiss(), takeRecorderInstruction));
 
   const gripPanel = dialog.querySelector('[data-grip-preview]');
   const grip = bindGripPreview(gripPanel, () => dismiss());
   const wristPanel = dialog.querySelector('[data-wrist-forecast]');
-  const wristForecast = bindWristForecast(wristPanel, getLatestTake, () => dismiss(), takeRecorderInstruction);
+  const wristForecast = deferredStudy('./camera/wrist-forecast/panel.mjs',
+    module => module.bindWristForecast(wristPanel, getLatestTake, () => dismiss(), takeRecorderInstruction));
 
   function clearSearch() {
     searchVersion++;
@@ -772,7 +860,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     clearSearch();
     field.value = '';
     message.textContent = '';
-    if (dialog.open && (!gripPanel.hidden || !wristPanel.hidden || !dialog.querySelector('[data-reach-study]').hidden)) dismiss(null, false);
+    if (dialog.open && (cancelPendingStudy || !gripPanel.hidden || !wristPanel.hidden || !dialog.querySelector('[data-reach-study]').hidden)) dismiss(null, false);
     named.clear();
   }
   on(win, 'pagehide', clearSession);

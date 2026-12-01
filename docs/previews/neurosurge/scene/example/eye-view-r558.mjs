@@ -12,13 +12,12 @@ import { start, startFullBodyStream, startFaceStream, BRAIN_START_MOTOR_FRAC } f
 import { PAGE, SHELL } from '../src/ns-text.mjs';
 import { DEG } from '../src/ns-math.mjs';
 import { R5_BIGBRAIN } from '../src/ns-scene-three.mjs';
-import { startAssembly, ASSEMBLY_EXPECTED_FILES, LOADING_PICTURE } from '../src/ns-assembly.mjs';
 import { bodyMuscleLayer } from '../src/ns-body.mjs';
 import { showControlsCard } from '../src/ns-controls-card.mjs';
 import { createLoadBar } from '../src/ns-load-progress.mjs';
 import { installLoadGuard, ADDRESS_REFUSED } from '../src/ns-load-guard.mjs';
 import { startPackLoader, readAll } from '../src/ns-pack-loader.mjs';
-import { editionPacks, editionOf } from './edition.mjs';
+import { editionPacks, editionOf, graphicsProfile } from './edition.mjs';
 import { packKeyOfUrl } from '../src/ns-pack.mjs';
 
 
@@ -112,8 +111,11 @@ if ([...params.keys()].some(k => TEST_SWITCH.test(k)) || !['boot', 'stop-during-
     || edition === 'unknown' || (lite && mode !== 'boot')) {
   throw new Error(ADDRESS_REFUSED); // (the load guard then offers the game's usual address, not the same one again)
 }
+const selectedGraphics = graphicsProfile(params);
 const packProfile = editionPacks(params);
+document.body.dataset.graphicsProfile = selectedGraphics;
 document.title = lite ? 'NeuroSurge Lite' : 'NeuroSurge';
+if (selectedGraphics === 'standard' && lite) document.title += ' · Detailed graphics';
 document.body.dataset.edition = lite ? 'lite' : 'full';
 document.body.dataset.meshCompression = packProfile.codec || 'gzip';
 const app = document.getElementById('ns-app');
@@ -140,7 +142,9 @@ const ownedBodyJobs = [], ownedFaceJobs = [], ownedStreamBindings = [];
 // the same card over (shared: true), tells the picture the game's first view and the game's own layer of each muscle,
 // and goes on feeding it what it fetches; a mesh the picture has already drawn is not drawn twice.
 const earlyStart = mode === 'boot' && window.__nsEarly ? window.__nsEarly : null;
-const assembly = mode === 'boot' && LOADING_PICTURE ? startAssembly({ host: app, room: { fovYDeg: EYE_FOV_Y_DEG, pitchDeg: START_LOOK_PITCH_DEG }, shared: true }) : null;
+const assemblyModule = mode === 'boot' && selectedGraphics !== 'compact' ? await import('../src/ns-assembly.mjs') : null;
+const ASSEMBLY_EXPECTED_FILES = assemblyModule?.ASSEMBLY_EXPECTED_FILES || 611;
+const assembly = assemblyModule?.LOADING_PICTURE ? assemblyModule.startAssembly({ host: app, room: { fovYDeg: EYE_FOV_Y_DEG, pitchDeg: START_LOOK_PITCH_DEG }, shared: true }) : null;
 if (assembly) assembly.useMuscleLayer(bodyMuscleLayer);
 if (mode === 'boot') app.dataset.nsPhase = 'loading';
 const controlsCard = mode === 'boot' ? (earlyStart && earlyStart.controlsCard) || showControlsCard({ host: document.body }) : null;
@@ -408,7 +412,7 @@ const streamFace = opts => {
 };
 let ready;
 try {
-  scene = start({ THREE, canvas, hudRoot, shellRoot, manifestUrl: app.dataset.manifestUrl,
+  scene = start({ THREE, canvas, graphicsProfile: selectedGraphics, drawingBackend: window.__nsDrawingBackend, hudRoot, shellRoot, manifestUrl: app.dataset.manifestUrl,
     packetBases: { 'pov-demo-assets': app.dataset.packetPovDemoAssets, 'pov-demo-assets-r2': app.dataset.packetPovDemoAssetsR2 },
     movementMapUrl: app.dataset.movementMapUrl, fetchText, sha256Hex, fetchBytes, sha256HexBytes,
     placeholder: false, qa: false, storage, streamBody, streamFace, viewGraph,
@@ -417,6 +421,17 @@ try {
     const status = scene.status();
     const phase = status.stopped && !status.failed ? 'stopped' : r.ok === true && status.phase === 'running' ? 'playing' : 'error';
     finishLoading(phase, r && r.ok !== true ? r.error || status.error || null : null);
+    if (phase === 'playing') {
+      // Keep the tab's interrupted-start checkpoint through the first real game frames.
+      let checks = 0;
+      const stable = () => {
+        const current = scene.status();
+        if (current.failed || current.stopped) return;
+        if (current.frames >= 6) window.dispatchEvent(new Event('neurosurge-stable-play'));
+        else if (++checks < 15) window.setTimeout(stable, 1000);
+      };
+      window.setTimeout(stable, 1500);
+    }
     observations.ready = copy(r);
     observations.firstReadyReadback = summarizeInspect(scene.inspect());
     return r;

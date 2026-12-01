@@ -2,9 +2,11 @@
 
 **Technical**
 
-Both Full and Lite entry points select a compact renderer on phones and low-memory browsers. The 371-part, 15,592-triangle specimen uses the existing movement parser, simulated motor-region actions and joint transforms. Select a part and **Activate** a movement, or submit a sequence such as **bend my left knee then bend my right knee**. The selected hand can grasp. Mirror, Electrical map, drag orbit, two-finger pan and pinch zoom are available with touch, alongside keyboard and standard gamepad controls.
+Full and Lite run the same tutorial, camera, motor-area selection, movement simulation and grasp controls. Graphics settings change how the scene is drawn. The lightweight anatomy retains all 611 sets of source coordinates in order, the joint rig and all 142 arm and brain surfaces from the detailed arm-and-brain pack. The five lightweight packs contain 349,454 triangles. The detailed packs contain 1,048,620. The packs, index and rig total 4,205,636 bytes for lightweight graphics and 5,995,969 bytes for detailed graphics. Those sizes exclude scripts, studies and the optional local camera tracker.
 
-The compact renderer starts without either detailed mesh pack. A lost or unavailable WebGL context switches the compact view to Canvas 2D. Local dictation requires browser support and an explicit **Move** to submit the text. Opening **Camera controls** leaves video off until **Start camera**. **Load detailed graphics** opens the larger scene and study panels. Linux Chromium and WebKitGTK both opened the compact game through the two ordinary links, played left and right movements, and exercised Canvas 2D with WebGL disabled. In a separate Chromium test, play continued after an active WebGL context was lost. Physical iOS Safari and Android devices remain unverified.
+Lightweight WebGL limits the drawing buffer to about 230,400 pixels. **Software drawing** projects the same posed scene onto a 2D canvas with simpler shading and textures. It is the initial setting on iPhones, iPads and devices reporting 4 GB of memory or less. Motor-area selection and held objects use the shared game's geometry in either mode. Both downloads include the tracker for local camera input. Choose **Start camera** to use it. The Full ZIP adds the detailed mesh set for offline use. Physical iOS Safari and Android devices remain unverified.
+
+The recorded whole-body and generated walk and run panels support orbit, screen-plane pan and magnification. Drag to orbit, Shift-drag to pan, and use the wheel to zoom. With the canvas focused, use the arrow keys to orbit, Shift plus the arrow keys to pan, plus and minus to zoom, and Home to reset the view. Camera navigation preserves the selected frame and marker coordinates.
 
 Full and Lite render a bloodless specimen with a directional fibre texture, revised cortical shading and a dim room. Press **F**, enter **bend my left elbow** and press **Enter** to activate a movement. Simulated activity spreads through the active tissue in the player and mirror, with a single lightning strand per connected pair, transient surface arcs and eye illumination. A grasp triggers short fingertip and toe sparks. Animation follows game time. Reduced motion steadies the tissue light and suppresses the flying sparks.
 
@@ -136,7 +138,7 @@ Press **C** and choose **Forecast a tracked point** in the idle live-camera reco
 
 ## Keyboard focus and aiming
 
-Full and Lite use the same game controls. Lite uses Brotli compression for the same anatomical meshes as Full. Both ZIPs include the local launcher and their edition’s mesh packs. Extract the ZIP and use Node.js 18 or later. Run the launcher for Windows, macOS or Linux from `full` for Full or `lite` for Lite.
+Full and Lite use the same game controls. Lite loads reduced body surfaces and uses the same joint rig and motor targets. Both ZIPs include the local launcher and their edition’s mesh packs. Extract the ZIP and use Node.js 18 or later. Run the launcher for Windows, macOS or Linux from `full` for Full or `lite` for Lite.
 
 When the game canvas has keyboard focus, **Left Arrow** and **Right Arrow** step through the motor areas. **Up Arrow** and **Down Arrow** change the vertical look angle. In the eye view, this input also moves the selected arm at the shoulder or the selected leg at the hip. Press **4** and then **Up Arrow** to test that response on the right arm.
 
@@ -146,7 +148,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-mobile/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-mobile/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-shared-game/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-shared-game/NeuroSurge-Full.zip)
 
 ## Input and movement
 
@@ -233,6 +235,6 @@ A take needs two accepted observations of any one selected part. It keeps per-pa
 
 ## Shared engine and assets
 
-Both editions use the same simulation, region picking, body rig, materials, tutorial and camera. Lite’s compressed files reduce transfer by 996,262 bytes across the five mesh packs, index and rig. The separate decoder adds 142,385 bytes when the browser lacks built-in support. The decoded bytes are identical. [Pack checks and local launchers](lite/README.md).
+Both editions use the original simulation, joint rig, motor-area selection and tutorial. The lightweight setting reduces body triangles and drawing resolution. [Pack checks and local launchers](lite/README.md).
 
 Joint and muscle behaviour approximates the displayed anatomy. The electrical activity is illustrative and unitless. It comes from the simulation and is not a recorded brain signal. [Credits and licences](CREDITS-AND-LICENCES.md).
