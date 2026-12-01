@@ -12561,6 +12561,10 @@ export function start(params = {}) {
       function bodyReachForward() {
         if (reachForward) return reachForward;
         if (!canSolveLimbs() || !anatomy) return null;
+        // (2 December 2026, start-up memory) the left shoulder and its reach sphere are asked for first: on the first
+        // posed frame the arm fit has no shoulder yet, and the whole pose search below ran only to return null at its
+        // end, then ran again on a later frame. The search changes nothing they read, so the answer is the same.
+        if (!shoulderWorld() || !reachItem()) return null;
         const items = collideItems();
         if (!items || !items.own) return null;
         const B = items.bodyFrame, lim = limbLimits();
