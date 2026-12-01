@@ -5,22 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'none'">
 <title>NeuroSurge — Experimental preview</title>
-<link rel="stylesheet" href="./neurosurge.css">
-<link rel="stylesheet" href="./loading-r302.css">
+<script src="./graphics-route.js"></script>
+<link data-ns-style="./neurosurge.css">
+<link data-ns-style="./loading-r302.css">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./preview.css">
-<link rel="stylesheet" href="./assembly.css">
-<link rel="stylesheet" href="./quiet.css">
-<link rel="stylesheet" href="./guide-cues.css">
-<link rel="stylesheet" href="../src/joint/view.css">
-<link rel="stylesheet" href="./action-chat.css">
-<link rel="stylesheet" href="./activity-map.css">
-<link rel="stylesheet" href="../src/hand-search/hand-search.css">
-<link rel="stylesheet" href="../src/hand-search/hand-replay.css">
+<link data-ns-style="./preview.css">
+<link data-ns-style="./assembly.css">
+<link data-ns-style="./quiet.css">
+<link data-ns-style="./guide-cues.css">
+<link data-ns-style="../src/joint/view.css">
+<link data-ns-style="./action-chat.css">
+<link data-ns-style="./activity-map.css">
+<link data-ns-style="../src/hand-search/hand-search.css">
+<link data-ns-style="../src/hand-search/hand-replay.css">
 </head>
 <body>
+<a id="ns-compact-recovery" href="../../mobile/index.html" style="position:fixed;right:8px;bottom:8px;z-index:2147483000;padding:.5rem .75rem;background:#14252d;color:#e5f6f7;font:14px system-ui,sans-serif;border-radius:5px">Open the compact game</a>
 <aside class="preview-note" aria-label="Game links and controls" data-ns-panel-shortcuts>
-  Simulated activity · <a href="../../">Game editions</a> · <a href="../../PREVIEW-NOTES.html" target="_blank" rel="noopener">Notes and credits</a>
+  Simulated activity · <a href="../../">Game editions</a> · <a id="ns-compact-link" href="../../mobile/index.html">Compact game</a> · <a href="../../PREVIEW-NOTES.html" target="_blank" rel="noopener">Notes and credits</a>
   · <button type="button" class="ns-chat-open" id="ns-chat-open" aria-haspopup="dialog" aria-keyshortcuts="F" disabled>F · Command box</button>
   · <button type="button" class="ns-chat-open" id="ns-camera-open" aria-keyshortcuts="C" disabled>C · Follow movement</button>
   <button type="button" class="ns-chat-open" id="ns-original-camera" hidden>Record a limb take</button>
@@ -726,8 +728,8 @@
   <div class="ns-load-track"><div class="ns-load-fill"></div></div>
 </div>
 <!-- First, and needing no other file: the guard that says so, with "Try again", when loading fails or stops. -->
-<script type="module" async src="../src/ns-load-guard.mjs"></script>
-<script type="module" src="./early-load.mjs"></script>
-<script type="module" src="./eye-view-r558.mjs" data-ns-needed></script>
+
+
+
 </body>
 </html>

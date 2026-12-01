@@ -2,6 +2,10 @@
 
 **Simple**
 
+On a phone, choose **Play Full** or **Play Lite**. Both start the compact 3D game. If hardware graphics are unavailable, the browser draws the same shape on a 2D canvas. You can still turn it and play. Tap a body part, or choose one from **Body region**. Pick a movement and select **Activate**. To try a sequence, type **bend my left knee then bend my right knee** and select **Move**. **Hold to grasp** uses the hand on the selected side. Use **Mirror** to see a reflected copy and **Electrical map** to see simulated activation. Drag to turn the specimen. Use two fingers to move the view or pinch to zoom.
+
+The compact specimen uses 371 anatomical parts and 15,592 triangles. It shares movement commands with the detailed game. You can play with touch, a keyboard or a standard gamepad. Local voice dictation, when supported, fills the command field for you to review and submit. **Camera controls** opens the panel. **Start camera** is a separate choice. Under **More controls and graphics**, choose **Load detailed graphics** for the larger scene and study panels. On Linux, Chromium and WebKitGTK both started the game from the Full and Lite links and played movements. Each also played with hardware graphics disabled. Physical iOS Safari and Android devices remain unverified.
+
 Open Full or Lite. At rest, pale muscle fibres and tendons stand out against a dim room. Press **F**, enter **bend my left elbow** and press **Enter**. Watch the light spread across the active tissue in the body and its mirror. Each connected pair has one lightning strand. The eyes light up during activation. A grasp sends brief sparks from the fingertips and toes. These effects illustrate simulated activity. With reduced motion on, the tissue light stays steadier and the flying sparks are hidden.
 
 To move the body with a camera, press **C** and choose **Full body (live)**. Select a camera your browser can see, then **Start camera**. Face it and keep your shoulders, wrists, hips and feet in view. Bend each knee to calibrate it. The avatar follows the arms, hips and knees the tracker can see. Choose **Stop camera** to finish. Video stays on this device. This live mode does not save a motion take. We checked it with recorded colour video in Chromium on Linux. Built-in, USB and phone cameras still need testing on physical devices.
@@ -150,7 +154,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-specimen/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-specimen/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-mobile/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-mobile/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
