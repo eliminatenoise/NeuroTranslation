@@ -53,7 +53,7 @@
   const options=()=>Object.fromEntries(['phase','speed','cadence','gain'].map(k=>[k,Number(el(k).value)]));
   function draw() {
     frame=0;if(!state.sample)return;
-    LandmarkScene.render(canvas,{...state,yaw,tilt,navigation:controls.state,selected:Number(el('landmark').value),trails:el('trails').checked,
+    LandmarkScene.render(canvas,{...state,yaw,tilt,navigation:controls.state,showPoints:controls.showPoints,selected:Number(el('landmark').value),trails:el('trails').checked,
       forecasts:el('forecasts').checked,future:el('future').checked});
   }
   function drawSoon(){if(!frame)frame=requestAnimationFrame(draw)}
@@ -95,6 +95,7 @@
   el('model').addEventListener('change',update);el('landmark').addEventListener('change',numbers);
   for(const id of ['trails','forecasts','future'])el(id).addEventListener('change',drawSoon);
   const controls=bindMovementView(canvas,{
+    pointName:i=>Walk.names[i], selectPoint(i) {el('landmark').value=i;numbers();},
     draw:drawSoon,orbit:(dx,dy)=>orbit(dx*Math.PI/180,dy*Math.PI/180),
     home:()=>selectView('Oblique')
   });

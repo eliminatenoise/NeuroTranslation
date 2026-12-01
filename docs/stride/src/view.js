@@ -161,10 +161,12 @@
   });
   const turn=(y,p)=>{state.yaw=((y%360)+360)%360;state.pitch=Math.max(-89,Math.min(89,p));draw();};
   const controls=bindMovementView(box,{
+    pointName:i=>el('point').options[i].textContent,
+    selectPoint(i) { el('point').value=i; el('point').closest('details').open=true; state.point=i; draw(); },
     enabled:()=>!!scene,draw:draw,resetButton:el('reset'),
     orbit:(dx,dy)=>turn(state.yaw+dx,state.pitch+dy),home:()=>turn(-35,12)
   });
-  state.navigation=controls.state;
+  state.navigation=controls.state;state.showPoints=controls.showPoints;
   new ResizeObserver(draw).observe(box);window.addEventListener('pagehide',stop);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   el('sample').addEventListener('click',()=>{

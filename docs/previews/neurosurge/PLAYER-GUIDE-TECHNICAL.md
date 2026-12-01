@@ -2,6 +2,12 @@
 
 **Technical**
 
+In Full or Lite, **Command** accepts **replay forward jump** for the recorded markers and **generate walk** for the generated trajectory. Enter **forecast in 3D**, choose **Open the recorded 3D study**, select a recording and point, then choose **Reveal later measurement** to compare the 120 ms forecast with the later optical measurement. Advance with **Play recording** or the time slider. Point, click, tap or use the landmark menu to inspect XYZ coordinates in millimetres. Labels distinguish recorded positions, forecasts, generated trajectories and the simulated walking example. Drag to rotate and use **Pan** to translate the projection.
+
+The point ring pulses independently of the camera, frame index and source coordinates. Switch off **Pulse selected point** in the optical study or **Marker glow** in the replay, word-motion and four standalone viewers for a steady marker. Reduced-motion settings also suppress the pulse. Click or tap a word to underline it and press Escape to clear the mark. The game adds slow specimen-light changes at rest.
+
+The whole-body HTML file runs offline. Extract the stride-continuation, walking-landmarks or word-motion ZIP and open its page for the corresponding offline viewer. The optical study is included in Full and Lite. For its independent package, extract **NeuroTranslate-Spatial-Motion.zip** from this release and open its operating-system launcher with Node.js 18 or later installed. The archive supplies the browser viewer, forecast model, recordings and source notices.
+
 The game now loads the glove and grasp camera comparison when a player requests it. A temporary failure of that file leaves the game and the ordinary motion recorder available. In Chromium on Linux, a test server returned HTTP 503 on the first comparison request. **Retry comparison** loaded the recorded four-finger target at 300 ms without reloading the game or starting the camera. The portrait layout keeps movement controls available alongside the selected motor area’s information.
 
 Full and Lite run the same tutorial, camera, motor-area selection, movement simulation and grasp controls. Graphics settings change how the scene is drawn. The lightweight anatomy retains all 611 sets of source coordinates in order, the joint rig and all 142 arm and brain surfaces from the detailed arm-and-brain pack. The five lightweight packs contain 349,454 triangles. The detailed packs contain 1,048,620. The packs, index and rig total 4,205,636 bytes for lightweight graphics and 5,995,969 bytes for detailed graphics. Those sizes exclude scripts, studies and the optional local camera tracker.
@@ -150,7 +156,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-phone-controls/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-phone-controls/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurotranslation-movement-views-20261201/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurotranslation-movement-views-20261201/NeuroSurge-Full.zip)
 
 ## Input and movement
 

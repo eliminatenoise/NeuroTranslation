@@ -40,7 +40,7 @@
     play.textContent=scene && state.frame===scene.gen.length-1 ? 'Replay':'Play';
   }
   function clearScene(message,error=false) {
-    halt();scene=null;state.frame=0;slider.value=0;get('time').textContent='—';
+    halt();scene=null;state.showPoints([], -1);state.frame=0;slider.value=0;get('time').textContent='—';
     const ctx=canvas.getContext('2d');if(ctx) {ctx.save();ctx.resetTransform();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();}
     get('motion-title').textContent='No movement selected';get('layer-caption').replaceChildren();get('readout').replaceChildren();
     get('reference-caption').textContent='';get('coordinate-note').textContent='';
@@ -107,10 +107,12 @@
     state.yaw=((yaw+180)%360+360)%360-180;state.pitch=Math.max(-89,Math.min(89,pitch));render();
   }
   const controls=bindMovementView(canvas,{
+    pointName:i=>points.options[i].textContent,
+    selectPoint(i) {points.selectedIndex=i;details.open=true;render();},
     enabled:()=>!!scene,draw:render,resetButton:get('reset'),
     orbit:(dx,dy)=>turn(state.yaw+dx,state.pitch+dy),home:()=>turn(-31,10)
   });
-  state.navigation=controls.state;
+  state.navigation=controls.state;state.showPoints=controls.showPoints;
   new ResizeObserver(render).observe(canvas);
   window.addEventListener('pagehide',halt);document.addEventListener('visibilitychange',()=>{if(document.hidden)halt();});
   get('scope').textContent=study.scope;get('bench-note').textContent=study.metric;

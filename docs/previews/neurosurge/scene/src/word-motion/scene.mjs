@@ -65,7 +65,7 @@ function drawMovement(canvas, scene, state) {
   for (let x=from[0];x<=to[0];x+=step) line(project([x,from[1],z]),project([x,to[1],z]),'#29423b',1);
   for (let y=from[1];y<=to[1];y+=step) line(project([from[0],y,z]),project([to[0],y,z]),'#29423b',1);
 
-  const items = [];
+  const items = [], points = [];
   const radius = Math.min(4.6,Math.max(3,width/150));
   function layer(kind,frames) {
     const recorded = kind === 'recorded', colour = recorded ? '#87dbff' : '#e0ed8d';
@@ -74,6 +74,7 @@ function drawMovement(canvas, scene, state) {
       for(let i=1;i<path.length;i++)line(path[i-1],path[i],recorded?'#5f9db1':'#8fa25a',1.2,recorded?[3,3]:[]);
     }
     const dots = frames[state.frame].map(project);
+    dots.forEach((screen,index)=>points.push({screen,index,layer:recorded?'Recorded':'Generated',xyz:frames[state.frame][index]}));
     const dash = recorded && state.mode==='overlay' ? [5,4] : [];
     for (const [a,b] of scene.edges) {
       const depth = (dots[a][2]+dots[b][2])/2;
@@ -95,6 +96,7 @@ function drawMovement(canvas, scene, state) {
   }
   if (state.mode !== 'recorded') layer('generated',scene.gen);
   if (state.mode !== 'generated') layer('recorded',scene.rec);
+  state.showPoints?.(points,state.selected);
   ctx.lineCap='round'; items.sort((a,b)=>a.depth-b.depth);
   for (const item of items) item.draw();
   const ox=36,oy=37;
