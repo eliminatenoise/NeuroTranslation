@@ -1,6 +1,6 @@
 {
   "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
-  "os": "Linux 7.2.8-9-omarchy",
+  "os": "Linux-7.2-x86_64",
   "python": "3.12.14",
   "allowed_logical_cpus": 32,
   "method": "One CPU process. Fifty cached calls per invented case, batch size one. Four candidates in the rank example. RSS includes Python and NumPy. CLI wall time includes process and JSON I/O. Host background activity was not isolated. No GPU inference was used.",

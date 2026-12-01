@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import statistics
 import subprocess
 import sys
@@ -12,6 +13,14 @@ import time
 
 HERE = Path(__file__).resolve().parent
 MODEL = HERE.parents[1] / "models" / "neurotranslate-0.0"
+
+
+def system_label():
+    """System name, kernel major.minor and machine architecture, e.g. Linux-7.2-x86_64.
+
+    The full kernel release can carry the build machine's name, so it is not recorded."""
+    release = re.match(r"\d+(?:\.\d+)?", platform.release())
+    return "-".join(part for part in (platform.system(), release.group() if release else "", platform.machine()) if part)
 
 
 def worker():
@@ -56,7 +65,7 @@ def main():
     cpu = platform.processor() or platform.machine()
     if Path("/proc/cpuinfo").exists():
         cpu = next(x.split(":", 1)[1].strip() for x in Path("/proc/cpuinfo").read_text().splitlines() if x.startswith("model name"))
-    result = {"cpu": cpu, "os": platform.system()+" "+platform.release(), "python": platform.python_version(),
+    result = {"cpu": cpu, "os": system_label(), "python": platform.python_version(),
               "allowed_logical_cpus": len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count(),
               "method": "One CPU process. Fifty cached calls per invented case, batch size one. Four candidates in the rank example. RSS includes Python and NumPy. CLI wall time includes process and JSON I/O. Host background activity was not isolated. No GPU inference was used.", "threads": {}}
     for count in (1, 2):
