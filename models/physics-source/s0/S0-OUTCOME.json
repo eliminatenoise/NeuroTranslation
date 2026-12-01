@@ -558,11 +558,13 @@
     },
     "reference_force_tables": {
      "files": 32,
-     "what": "for the 16 screening bodies and 4 settings, the total vertical force each reference's own kinematics ask for (kinematics only: no physics walk, no force data)",
-     "file_times_utc": "2026-11-28T02:35Z to 02:40Z"
+     "what": "the total vertical force each reference's own kinematics ask for (kinematics only: no physics walk, no force data), in 8 tables for each of 4 settings: setting B52 on all 64 development bodies B0600-B0663, and settings Z03, Z10 and Z30 each on the 16 screening bodies, the bodies of the shorter runs",
+     "file_times_utc": "2026-11-28T02:35Z to 02:40Z",
+     "corrects": "G4D-DEVELOPMENT.json, diagnostics_beside_the_runs.reference_force_tables.what: 'for the 16 screening bodies and 4 settings, the total vertical force each reference's own kinematics ask for (kinematics only: no physics walk, no force data)'. That is wrong for setting B52, whose 8 tables cover all 64 development bodies. G4D-DEVELOPMENT.json is pinned by lead decision 12 (sha256 in block sources) and is not changed. The first version of this note, appended at 2026-12-01T11:30:16Z, copied the error; it was corrected at 2026-12-01T11:49:40Z, before this file was published.",
+     "body_coverage_read_from": "the 32 tables themselves, private records of the track, listed with their sha256 in the private checksum list SHA256SUMS-diag.txt, whose sha256 G4D-DEVELOPMENT.json gives (diagnostics_beside_the_runs.checksum_list)"
     },
     "enters_no_count": true,
-    "source": "G4D-DEVELOPMENT.json, diagnostics_beside_the_runs"
+    "source": "G4D-DEVELOPMENT.json, diagnostics_beside_the_runs; the body coverage of the reference-force tables from the tables themselves (reference_force_tables.body_coverage_read_from)"
    },
    {
     "about": "two statements in g4.controller_departs_from_the_protocol_text, copied from G4-GENERATION-PLAN.json (controller.departures_from_protocol_text; pinned in block sources and not changed)",
