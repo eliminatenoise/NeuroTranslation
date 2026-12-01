@@ -68,7 +68,8 @@ export function observeTarget(comparison, frame) {
 
 export function parseGoal(text) {
   const s=text.trim().toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
-  const m=/^(?:(?:please|can you|could you) )?(?:(?:raise|lift|move|bring|put|get) (?:my |your |the |the avatar['’]s )?(left|right) (?:hand|wrist|arm) (?:up )?(?:above|over|higher than) (?:my |your |the |its |that |the same |the avatar['’]s )?(?:(left|right) )?shoulder)(?: please)?$/.exec(s);
+  // (\u2019: the right single quote of "avatar’s", escaped so the game's bundle stays Latin-1)
+  const m=/^(?:(?:please|can you|could you) )?(?:(?:raise|lift|move|bring|put|get) (?:my |your |the |the avatar['\u2019]s )?(left|right) (?:hand|wrist|arm) (?:up )?(?:above|over|higher than) (?:my |your |the |its |that |the same |the avatar['\u2019]s )?(?:(left|right) )?shoulder)(?: please)?$/.exec(s);
   if (!m || (m[2] && m[1]!==m[2])) return null;
   return {effector:m[1]+' wrist',side:m[1],relation:'above ipsilateral shoulder',targetClearancePx:48,tolerancePx:4,targetClearanceM:.05,toleranceM:.005,frame:'640 × 480 virtual frontal plane'};
 }

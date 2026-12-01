@@ -15,7 +15,7 @@ const byPhrase=new Map(Object.entries(musclePhrases).flatMap(([id,phrases])=>
   [id.toLowerCase(),...phrases].map(phrase=>[phrase,id])));
 export function gripRequest(input) {
   if(typeof input!=='string' || input.length>150)return null;
-  const text=input.toLowerCase().trim().replace(/[.!?]+$/,'').replace(/[-–]/g,' ').replace(/\s+/g,' ');
+  const text=input.toLowerCase().trim().replace(/[.!?]+$/,'').replace(/[-\u2013]/g,' ').replace(/\s+/g,' '); // (\u2013: the en dash, escaped so the game's bundle stays Latin-1)
   const match=/^(?:please )?(?:play|replay|show) (?:the |a )?(?:recorded )?(?:(left|right) )?(.+)$/.exec(text);
   if(!match)return null;
   const [grip,selected,...rest]=match[2].split(/ (?:with|showing) (?:the )?/);

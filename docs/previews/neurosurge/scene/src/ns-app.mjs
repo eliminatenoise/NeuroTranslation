@@ -5636,7 +5636,9 @@ export function buildKeyboardPicture(doc, parent, text) {
  * the letters). The class of a key cell whose words are arrow signs only ('← → / ↑ ↓', '↑ / ↓'): 'ns-keys-arrows', which
  * draws them larger (quiet.css, loading-r302.css); '' for any other. */
 export function arrowKeysClass(words) {
-  return /^[\s/←→↑↓]*[←→↑↓][\s/←→↑↓]*$/.test(String(words)) ? 'ns-keys-arrows' : '';
+  // (2 December 2026, start-up memory) the arrow signs as \u escapes (left, right, up, down), so the game's bundle is
+  // all Latin-1 text and the browser keeps it at one byte per character
+  return /^[\s/\u2190\u2192\u2191\u2193]*[\u2190\u2192\u2191\u2193][\s/\u2190\u2192\u2191\u2193]*$/.test(String(words)) ? 'ns-keys-arrows' : '';
 }
 
 
