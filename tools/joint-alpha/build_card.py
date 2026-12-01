@@ -22,6 +22,14 @@ def fmt(value):
     return "—" if value is None else f"{value:,.4g}"
 
 
+def system_prose(label):
+    """Linux-7.2-x86_64 (system, kernel major.minor, architecture) as prose: Linux 7.2 (x86-64)."""
+    parts = label.split("-")
+    if len(parts) != 3:
+        return label
+    return f'{parts[0]} {parts[1]} ({parts[2].replace("_", "-")})'
+
+
 def table(caption, labels, rows):
     heads = "".join(f'<th scope="col">{escape(s)}</th>' for s in labels)
     body = "".join("<tr>" + "".join(f"<td>{escape(str(v))}</td>" for v in row) + "</tr>" for row in rows)
@@ -118,7 +126,7 @@ def build():
     page += table("Primary error by task and held split",["Task","Split","Groups","Error measure","Joint","Single-task","Source reference","Smoothed rate","Earlier specialist","Mean or uniform"],rows)
     page += f'<p>For uncertainty, missing-target support, paired differences and scores beyond the primary outcome, inspect <a href="{SRC}/results.json">the full results</a>.</p></section>'
     run = runtime["threads"]["1"]
-    page += (f'<section><h2>How much memory and time?</h2><p>On a {escape(runtime["cpu"])} running {escape(runtime["os"])}, Python {escape(runtime["python"])} and NumPy {escape(run["numpy"])}, '
+    page += (f'<section><h2>How much memory and time?</h2><p>On a {escape(runtime["cpu"])} running {escape(system_prose(runtime["os"]))}, Python {escape(runtime["python"])} and NumPy {escape(run["numpy"])}, '
              f'the selected {escape(specs["training_device"])} training run took {fmt(specs["fit_seconds"])} s. Its process peaked at {fmt(specs["process_peak_rss_through_fit_kib"]/1024)} MiB, including data and optimizer state. '
              f'The median fresh-process default CLI forecast took {fmt(run["fresh_cli_median_ms"])} ms across five launches. '
              f'The warm product test peaked at {fmt(run["process_peak_RSS_MiB"])} MiB resident memory, including Python and NumPy. The launcher requests one mathematical-library thread.</p>')

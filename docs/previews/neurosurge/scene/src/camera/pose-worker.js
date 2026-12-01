@@ -34,10 +34,27 @@ self.onmessage = async ({ data }) => {
         minHandDetectionConfidence: .6, minHandPresenceConfidence: .6, minTrackingConfidence: .6
       });
       let handBytes;
-      const loadHandWeights = () => handBytes ??= fetch(asset('vendor/hand_landmarker.task')).then(async response => {
-        if (!response.ok) throw new Error('Hand model could not be opened.');
-        return new Uint8Array(await response.arrayBuffer());
-      });
+      async function readHandWeights() {
+        const url = asset('vendor/hand_landmarker.task');
+        for (let attempt = 0; attempt < 2; attempt++) {
+          let response;
+          try {
+            response = await fetch(url, attempt ? {cache: 'reload'} : undefined);
+            if (response.ok) {
+              const bytes = new Uint8Array(await response.arrayBuffer());
+              if (bytes.length) return bytes;
+              throw new Error('Hand model could not be opened.');
+            }
+          } catch (error) {
+            if (attempt || error?.name === 'AbortError') throw error;
+            continue;
+          }
+          if (attempt || response.headers.has('Retry-After') || ![408, 500, 502, 503, 504].includes(response.status)) break;
+          try { await response.body?.cancel(); } catch { /* Body may already have closed. */ }
+        }
+        throw new Error('Hand model could not be opened.');
+      }
+      const loadHandWeights = () => handBytes ??= readHandWeights();
       const loadHand = async (delegate, canvas) => {
         const options = handOptions(delegate);
         options.baseOptions.modelAssetBuffer = (await loadHandWeights()).slice();
