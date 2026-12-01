@@ -5364,7 +5364,7 @@ export function glowHalo(r) {
 export function createScene({
   THREE, canvas, fovYDeg = CAMERA.fovYDeg, near = CAMERA.near, far = CAMERA.far, maxPixelRatio = 2,
   glassXray: glassXrayMode = GLASS_XRAY, adaptivePixelRatio = true, shimmer = 'auto', armGhost = 'auto',
-  onOrbit = null, overlayRoot = null, faceView = 'off', quality = 'auto', brainDistanceScale = 1, antialias = 'auto'
+  activitySeconds = null, onOrbit = null, overlayRoot = null, faceView = 'off', quality = 'auto', brainDistanceScale = 1, antialias = 'auto'
 } = {}) {
   requireThree(THREE);
   if (!canvas || typeof canvas.addEventListener !== 'function' || !canvas.ownerDocument) {
@@ -7028,7 +7028,7 @@ export function createScene({
   };
   for (const m of [boneMaterial, bodyBoneMaterial, torsoBoneMaterial, legBoneMaterial]) comicPatch(m, 'bone');
 
-  // One clock uniform (x = seconds since this scene was made, y = 1 under prefers-reduced-motion) shared by every muscle,
+  // One clock uniform (x = elapsed activity seconds, y = 1 under prefers-reduced-motion) shared by every muscle,
   // motor area and halo, and ONE start time per AREA: the area on the brain, the muscles it drives on your body and the
 
   // first of its muscles, begins to glow; a muscle that begins to glow while its area glows, or within POWER_UP_JOIN_S
@@ -7038,7 +7038,8 @@ export function createScene({
   const powerUp = { applied: null, materials: 0, starts: 0, settledStarts: 0, recharges: 0, lastStart: null, lastStartArea: null, byArea: new Map() };
   const powerUpSettled = new Set(); // setSettledRegions
   const powerUpClock = { value: new THREE.Vector4(0, reducedMotion ? 1 : 0, 0, 0) };
-  const powerUpNow = () => (nowMs() - powerUpEpoch) / 1000;
+  // The game freezes its activation clock in menus. Standalone scenes use elapsed wall time.
+  const powerUpNow = activitySeconds ?? (() => (nowMs() - powerUpEpoch) / 1000);
   const noSweep = { value: new THREE.Vector2(0, 0.5) };
   /** Per-mesh sweep uniform of the power-up front (shared by a mesh's own, mirror and in-place materials and halos). */
   const sweepUniform = (positions, fibre) => {
@@ -15929,12 +15930,11 @@ export function createScene({
     // live play and QA step frames). A link that leaves the list is gone at once (it is below GLOW_LINK.minLevel then).
     glowState.eased.clear();
     glowOwn.n = 0; glowMirror.n = 0; beamOwn.n = 0; beamMirror.n = 0;
-    const beamT = reducedMotion ? NaN : nowMs() / 1000; // the rays' clock (still under reduced motion)
+    const nowS = powerUpNow();
+    const beamT = reducedMotion ? NaN : nowS;
     let rimMuscles = 0, rimAreas = 0, topLevel = 0, topRegion = null;
     const regionIds = [], targets = [];
-    const phase = reducedMotion ? NaN : ((nowMs() / 1000) / GLOW_LINK.pulseS) % 1; // no travelling pulse under reduced motion
     // R558: one entry per lit area (its strongest link level, all its links' targets), so an area gets at most ONE line.
-    const now = nowMs();
     const byArea = new Map();
     for (const link of glowState.links) {
       const lv = link.level;
@@ -15958,14 +15958,14 @@ export function createScene({
     }
     // The age of each lit area's line (from the frame it lit); an area that goes dark forgets it.
     for (const id of [...glowState.lineStart.keys()]) if (!byArea.has(id)) glowState.lineStart.delete(id);
-    for (const id of byArea.keys()) if (!glowState.lineStart.has(id)) glowState.lineStart.set(id, now);
+    for (const id of byArea.keys()) if (!glowState.lineStart.has(id)) glowState.lineStart.set(id, nowS);
 
     // pose matrix of their own-body mesh).
     const mirrorOn = GLOW_LINK.mirror === true && byArea.size > 0 && mirrorRoot.visible && mirror.transform !== null;
     if (mirrorOn) { mirrorRoot.updateWorldMatrix(true, false); mirrorBodyGroup.updateWorldMatrix(false, false); mirrorArmGroup.updateWorldMatrix(false, false); }
     for (const [regionId, e] of byArea) {
       const lv = e.level, rec = e.rec;
-      let env = glowLineEnvelope((now - glowState.lineStart.get(regionId)) / 1000);
+      let env = glowLineEnvelope(nowS - glowState.lineStart.get(regionId));
       if (!(env > 0)) continue;
       // 18 November (MAP): a lit link blinks with its area and muscles (the area's power-up start, ns-colors powerUpBlink)
       // and a pulse runs along it from the strip at the switch-on (ns-links linkPulsePhase); a looked-at link is soft and
@@ -16721,7 +16721,7 @@ export function createScene({
     if (lost || disposed) return;
     renderSerial++; // (22 November 2026, ARROW_REPLAN.spreadFrames / hudReadLag: frames counted by drawing)
     const now = nowMs();
-    powerUpClock.value.x = (now - powerUpEpoch) / 1000;
+    powerUpClock.value.x = powerUpNow();
     powerUpClock.value.z = cssH > 0 ? 1 / cssH : 0; // 18 November (MAP): CSS px -> view size, for the shudder
     const notLive = Boolean(opts && opts.live === false);
     const dtMs = lastRenderAt === null ? 0 : now - lastRenderAt; // eases (held cue, ghosts): every drawn frame

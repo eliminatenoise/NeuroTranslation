@@ -84,10 +84,14 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
     });
   }
 
-  function cancel() {
+  function clearTouchContacts() {
     pointers.clear();
     lookContact = null;
     touchAxes = REST;
+  }
+
+  function cancel() {
+    clearTouchContacts();
     grip = false;
     gripButton?.setAttribute('aria-pressed', 'false');
     resetPad();
@@ -96,7 +100,10 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
   if (panel && toggle) {
     listen(toggle, 'click', () => {
       touchShown = !touchShown;
-      if (!touchShown && (pointers.size || lookContact)) perform('cancel');
+      if (!touchShown) {
+        clearTouchContacts();
+        syncGrip();
+      }
       updateTouch(scope());
     });
     listen(panel, 'pointerdown', event => {
@@ -122,23 +129,15 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
       lookContact.y = event.clientY;
       if (dx || dy) perform('look', [dx, dy]);
     });
-    listen(view, 'pointerup', event => {
+    const releasePointer = event => {
       if (lookContact?.id === event.pointerId) lookContact = null;
       if (!pointers.delete(event.pointerId)) return;
       updateTouchAxes();
       syncGrip();
-    });
-    const cancelPointer = event => {
-      if (lookContact?.id === event.pointerId) lookContact = null;
-      if (!pointers.has(event.pointerId)) return;
-      if (pointers.get(event.pointerId) === 'grip') perform('cancel');
-      else {
-        pointers.delete(event.pointerId);
-        updateTouchAxes();
-      }
     };
-    listen(view, 'pointercancel', cancelPointer);
-    listen(panel, 'lostpointercapture', cancelPointer);
+    listen(view, 'pointerup', releasePointer);
+    listen(view, 'pointercancel', releasePointer);
+    listen(panel, 'lostpointercapture', releasePointer);
     listen(panel, 'click', event => {
       if (scope() !== 'game') return;
       const key = event.target.closest('button[data-control]');

@@ -7029,6 +7029,7 @@ export function start(params = {}) {
   let cameraOpenAfterUnlock = null;
   let dialogResumeAfterUnlock = null;
   let tick = null, controlsApi = null, cs = null, sim = null, simState = null;
+  const activitySeconds = () => simState?.t ?? 0;
   let deviceInputs = null;
   const frameTimer = createFrameTimer(); // 18 November 2026 (performance): frame time by part (ns-perf; inspect().perf)
   /* 19 November 2026 (performance): what is under the crosshair (targetsAt: a ray against every drawn mesh, 2 to 6 ms)
@@ -8210,7 +8211,7 @@ export function start(params = {}) {
       if (!(emapOn || emapView.amount > 0)) return;
       // (one object, refilled: nothing is allocated for the map in a frame)
       const A = emapArgs;
-      A.nowMs = now; A.links = emapLinks; A.sources = glowData ? glowData.links : null; A.areas = glowData ? glowData.areas : null; A.marks = out ? out.marks : null; A.segments = emapSegments;
+      A.nowMs = activitySeconds() * 1000; A.links = emapLinks; A.sources = glowData ? glowData.links : null; A.areas = glowData ? glowData.areas : null; A.marks = out ? out.marks : null; A.segments = emapSegments;
       A.headInPlace = camPose && Number.isFinite(camPose.headInPlace) ? camPose.headInPlace : 0; A.reduced = Boolean(emapReduced && emapReduced.matches);
       { const g = out && out.gaze; A.lookArea = g && g.target === 'region' && typeof g.regionId === 'string' ? g.regionId : null; } // (part 3: storms start there now and then)
       emapView.frame(A);
@@ -8745,7 +8746,7 @@ export function start(params = {}) {
       let bodyDrawnKey = null, reachSent = false;
       // R4-integrator (D8): the saved Picture quality is known before the WebGL context exists (MSAA is decided then).
       // Under ?qa=1 the scene picks its own deterministic default (High on a real GPU), unless QA settings() set one.
-      scene = createScene({ THREE, canvas, onOrbit: orbitHandler, ...(graphOptionPreflight ? { fovYDeg: graphOptionPreflight.fovYDeg } : {}), ...(qaEnabled ? {} : { quality: settings.quality }) });
+      scene = createScene({ THREE, canvas, activitySeconds, onOrbit: orbitHandler, ...(graphOptionPreflight ? { fovYDeg: graphOptionPreflight.fovYDeg } : {}), ...(qaEnabled ? {} : { quality: settings.quality }) });
       applyMirrorView();
       if (qaEnabled && sceneFn('qualityState')) {
         // QA: the Esc page shows the mode the scene really started in (not persisted).
@@ -14384,7 +14385,7 @@ export function start(params = {}) {
         // 21 November 2026 (EMAP, section 192): the electrical map's part of the frame. Nothing while it is off and built.
         if (live && emapFrames++ === 0) setEmap(emapOn); // (the root carries data-ns-emap from the first frame of play)
         if (emapOn || (emapView ? !emapView.built || emapView.amount > 0 : !EMAP_BUILD.onPress)) { if (!emapNote) emapFrame(now, out); }
-        if (ambientEmap) ambientEmap.frame({ nowMs: now, enabled: ambientEnabled && !emapOn && !(emapView?.amount > 0), reduced: prefersReducedMotion() });
+        if (ambientEmap) ambientEmap.frame({ nowMs: activitySeconds() * 1000, enabled: ambientEnabled && !emapOn && !(emapView?.amount > 0), reduced: prefersReducedMotion() });
         frameTimer.mark('glow');
         if (aimPractice && (simState.activity?.moveSeq !== aimPractice.moveSeq || simState.t > aimPractice.until)) aimPractice = null;
         if (aimPractice) {
