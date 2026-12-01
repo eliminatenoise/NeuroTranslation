@@ -19,6 +19,7 @@ Protocol version 1 ([PROTOCOL.json](PROTOCOL.json)) fixes the data, the split of
 - **F4**: the published force baselines (`common-six.npz`), straight-line models stored with four penalty settings each; one setting is chosen on the training-pool people (protocol section 8). Its two earlier-EMG arms, one for impulse and one for new load, use an EMG window that ends 500 ms before the issue.
 - **EMG**: muscle voltage measured on the skin. It is not a nerve recording.
 - **Fit**: one model trained once on one training set. The run made 1,742 fits; FIT-COMPLETE.json lists each with the sha256 of its file. **Seed**: the number that fixes the random choices of a fit. **Weights**: the numbers a fitted model consists of.
+- **Sidecar**: the protocol's word for the JSON file beside a weight file that describes it (item 19). The Simple editions of the results and of the run-code guide call it a description file.
 - **safetensors**, **npz**, **ONNX**: three open file formats. A safetensors file holds named arrays of numbers and no program code. An npz file is NumPy's archive of named arrays. An ONNX file holds a fitted model as a graph of standard operations, so that programs other than the one that fitted it can run it.
 
 ## When these choices were fixed
