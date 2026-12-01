@@ -132,6 +132,13 @@ function sideCompletions(command, bodyMap) {
   return choices?.every(phrase => resolveAction(phrase, bodyMap)) ? choices : null;
 }
 
+const browsableMovements = {
+  arm: [['raise', 'arm'], ['lower', 'arm'], ['swing', 'arm out to the side'], ['bend', 'elbow'], ['straighten', 'elbow']],
+  hand: [['bend', 'wrist'], ['straighten', 'wrist'], ['turn', 'palm down'], ['open', 'hand'], ['close', 'hand'], ['spread', 'fingers'], ['bend', 'index finger']],
+  leg: [['lift', 'thigh'], ['lower', 'thigh'], ['turn', 'thigh outward'], ['bend', 'knee'], ['straighten', 'knee']],
+  foot: [['pull', 'foot up'], ['point', 'foot down'], ['turn', 'sole inward'], ['turn', 'sole outward'], ['curl', 'big toe'], ['lift', 'small toes']]
+};
+
 const continuingVerbs = {
   bending: 'bend', flexing: 'flex', straightening: 'straighten', extending: 'extend',
   pronating: 'pronate', supinating: 'supinate', opening: 'open', closing: 'close',
@@ -237,6 +244,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
   const message = dialog.querySelector('[role=status]');
   const form = dialog.querySelector('form');
   const sidePicker = form.querySelector('[data-command-sides]');
+  const movementPicker = form.querySelector('[data-movement-picker]');
   const results = dialog.querySelector('[data-body-results]');
   const speak = dialog.querySelector('[data-speak]');
   const close = dialog.querySelector('[data-close]');
@@ -350,6 +358,10 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     if (dialog.open || !canOpen()) return;
     pause();
     named.reset();
+    if (movementPicker) {
+      movementPicker.open = false;
+      renderMovementChoices();
+    }
     dialog.showModal();
     clearSearch();
     field.value = '';
@@ -844,6 +856,25 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     target.addEventListener(type, fn, capture);
     listeners.push(() => target.removeEventListener(type, fn, capture));
   }
+  function renderMovementChoices() {
+    const area = movementPicker.querySelector('#ns-movement-area').value;
+    const side = movementPicker.querySelector('#ns-movement-side').value;
+    const choices = movementPicker.querySelector('[data-movement-choices]');
+    const doc = dialog.ownerDocument;
+    const bodyMap = getBodyMap();
+    const buttons = [];
+    for (const [verb, part] of browsableMovements[area]) {
+      const phrase = `${verb} my ${side} ${part}`;
+      if (!resolveAction(phrase, bodyMap)) continue;
+      const button = doc.createElement('button');
+      button.type = 'button';
+      button.dataset.commandExample = phrase;
+      button.textContent = phrase[0].toUpperCase() + phrase.slice(1);
+      buttons.push(button);
+    }
+    choices.replaceChildren(...buttons);
+    if (!buttons.length) choices.textContent = 'No movements available for this area and side.';
+  }
   on(win, 'keydown', shortcut, true);
   on(trigger, 'click', open);
   on(close, 'click', () => dismiss());
@@ -859,12 +890,13 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     message.textContent = 'Press Enter or choose Move.';
     field.focus();
   });
-  const examples = form.querySelector('[data-command-examples]');
-  if (examples) on(examples, 'click', event => {
+  if (movementPicker) on(movementPicker, 'change', renderMovementChoices);
+  on(form, 'click', event => {
     const button = event.target.closest('button[data-command-example]');
     if (!button) return;
     stopVoice();
     clearSearch();
+    if (movementPicker) movementPicker.open = false;
     field.value = button.dataset.commandExample;
     message.textContent = 'Press Enter or choose Move.';
     field.focus();

@@ -175,8 +175,9 @@ import {
 
   POWER_UP, powerUpGlsl, glowIntensity,
   // 18 November (MAP): the shudder of a switched-on area's tissue and the blink of its light (shared with the links).
-  shudderGlsl, powerUpEnvelope, powerUpBlink
+  shudderGlsl, powerUpEnvelope
 } from './ns-colors.mjs';
+import { ACTIVATION_WAVE_SECONDS, activationSurfaceDistances, activationWaveGain, activationWaveMask, activationWaveRadius } from './ns-activation-wave.mjs';
 // 18 November (MAP): the links between an area and its body part (looked at, switched on, named from a muscle).
 import { LINKS, linkPulsePhase, midlineCrossing, crossKnotWeight, LIGHT_BEAM, beamAcross, beamAlong, beamHalfWidth, extentAlong, beamShare, beamShareAt, beamKeySeen, beamHalfCapM } from './ns-links.mjs';
 
@@ -199,8 +200,8 @@ import { createGhostPass, seeAreaCode } from './ns-see.mjs'; // 18 November 2026
 import { BRAIN_KEYS, BRAIN_INK, foldDepth, foldGrid, foldShade, envelopeNormals, reliefDepth, reliefShare, stripCover, patchAreaInkShaders, areaInkUniformValues, glassInkGlsl, glassInkUniformValues, GLASS_INK_HEAD, BRAIN_FLESH, BRAIN_FLESH_LOOK, cortexFleshGlsl, CORTEX_FLESH_HEAD, brainPickGainInto } from './ns-brain-ink.mjs';
 
 // 18 November (the living brain): the beat, the blooms round switched-on areas and the wobble when it is handled.
-import { BRAIN_LIVE, createBrainLive, stepBeat, stepBlooms, stepWobble, bloomOn, bloomOff, bloomPulse, bloomCentreOf, writeLiveUniforms, beatCentre, patchLiveVertex, liveFragmentHead } from './ns-brain-live.mjs';
-import { AREA_HALO, AREA_LIT, LOOK_GLOW, ABYSS_EDGE, shownActivity, haloParts, pickTintWant, keyPressed, clickedArea, clickGlow, areaFlares, blockSamplePoints, haloShape, haloFitWidths, createHalo, haloSet, stepHalo, writeHaloUniforms, areaHaloState, areaHaloRecords, abyssEdgeLinear, haloFragmentHead, patchAreaHaloShaders } from './ns-area-halo.mjs';
+import { BRAIN_LIVE, createBrainLive, stepBeat, stepBlooms, stepWobble, bloomOn, bloomOff, bloomCentreOf, writeLiveUniforms, beatCentre, patchLiveVertex, liveFragmentHead } from './ns-brain-live.mjs';
+import { AREA_HALO, AREA_LIT, LOOK_GLOW, ABYSS_EDGE, shownActivity, haloParts, pickTintWant, keyPressed, clickedArea, areaFlares, blockSamplePoints, haloShape, haloFitWidths, createHalo, haloSet, stepHalo, writeHaloUniforms, areaHaloState, areaHaloRecords, abyssEdgeLinear, haloFragmentHead, patchAreaHaloShaders } from './ns-area-halo.mjs';
 /** ns-area-halo ABYSS_EDGE.colour in linear light: the one cool pale colour of the black blocks' edge glow and halo. */
 const ABYSS_EDGE_LINEAR = Object.freeze(abyssEdgeLinear());
 import { brainBeatClock } from './ns-assembly-core.mjs';
@@ -4581,22 +4582,20 @@ export function patchPowerUpShaders(vertexShader, fragmentShader, kind = 'muscle
   const H = POWER_UP_HOOKS;
   if (!fragmentShader.includes(H.color) || !fragmentShader.includes(H.light) || !fragmentShader.includes('totalEmissiveRadiance')) return null;
   const muscle = kind === 'muscle';
-  let u = '0.5';
-  if (muscle && fragmentShader.includes('varying vec3 vNsFib') && fragmentShader.includes('uniform vec4 nsFibre')) u = 'dot( vNsFib, nsFibre.xyz ) * nsSweep.x + nsSweep.y';
-  else if (!muscle && fragmentShader.includes('float nsSv') && fragmentShader.includes('nsHiS')) {
-    u = 'abs( nsSv - 0.5 * ( clamp( nsLo, 0.0, 1.0 ) + clamp( nsHiS, 0.0, 1.0 ) ) ) / max( 0.5 * ( clamp( nsHiS, 0.0, 1.0 ) - clamp( nsLo, 0.0, 1.0 ) ), 1e-4 )';
-  }
-  const color = `${H.color}\n\tvec4 nsPu = nsCharge.z > 0.5 ? nsPowerUp( nsClock.x - nsCharge.x, ${u}, nsCharge.y, nsClock.y ) : vec4( 1.0, 0.0, 1.0, 1.0 );` +
-    (muscle ? '\n\tdiffuseColor.rgb = mix( nsChargeRest, diffuseColor.rgb, nsPu.w );' : '');
+  const anchor = 'void main() {';
+  if (!vertexShader.includes(anchor)) return null;
+  const vertex = 'attribute float nsActivationDistance;\nvarying float vNsActivationDistance;\n'
+    + vertexShader.replace(anchor, anchor + '\n\tvNsActivationDistance = nsActivationDistance;');
+  const color = H.color + '\n\tvec4 nsPu = nsCharge.z > 0.5 ? nsPowerUp( nsClock.x - nsCharge.x, vNsActivationDistance, nsCharge.y, nsClock.y ) : vec4( 1.0, 0.0, 1.0, 1.0 );'
+    + '\n\tdiffuseColor.rgb = mix( nsChargeRest, diffuseColor.rgb, nsPu.w );';
   const light = '\tif ( nsCharge.z > 0.5 ) {\n' +
     '\t\tfloat nsPuL = dot( totalEmissiveRadiance, vec3( 0.2126, 0.7152, 0.0722 ) );\n' +
     '\t\ttotalEmissiveRadiance = mix( vec3( nsPuL ), totalEmissiveRadiance, nsPu.z ) * nsPu.x;\n' +
     `\t\ttotalEmissiveRadiance = mix( totalEmissiveRadiance, vec3( max( totalEmissiveRadiance.r, max( totalEmissiveRadiance.g, totalEmissiveRadiance.b ) ) ), clamp( nsPu.y${muscle ? '' : ` * ${POWER_UP.areaWhiteScale.toFixed(4)}`}, 0.0, 1.0 ) );\n` +
     `\t}\n${H.light}`;
-  // (22 November 2026, LOOK2, POWER_UP.areaStrikeFloor: an area's light starts from what the block already shows: the
-  // uniform nsPuFloor, set per area at each new start, 0 for a block not under the look; second pass)
-  const head = 'uniform vec4 nsClock;\nuniform vec4 nsCharge;\n' + (muscle ? 'uniform vec3 nsChargeRest;\nuniform vec2 nsSweep;\n' : 'uniform float nsPuFloor;\n') + powerUpGlsl('nsPowerUp', POWER_UP, { floor: muscle ? 0 : 'nsPuFloor' }) + '\n';
-  return { vertexShader: patchShudderVertex(vertexShader, muscle), fragmentShader: head + fragmentShader.replace(H.color, color).replace(H.light, light) };
+  const head = 'uniform vec4 nsClock;\nuniform vec4 nsCharge;\nuniform vec3 nsChargeRest;\nvarying float vNsActivationDistance;\n'
+    + (muscle ? 'uniform vec2 nsSweep;\n' : '') + powerUpGlsl('nsPowerUp') + '\n';
+  return { vertexShader: vertex, fragmentShader: head + fragmentShader.replace(H.color, color).replace(H.light, light) };
 }
 
 
@@ -6102,6 +6101,7 @@ export function createScene({
   const doc = canvas.ownerDocument;
   const hasLines = typeof THREE.LineSegments === 'function' && typeof THREE.LineBasicMaterial === 'function';
   const shadeScratch = { tint: [0, 0, 0], albedo: [0, 0, 0], emission: [0, 0, 0], opacity: 0, glow: 0, activated: false };
+  const waveRestScratch = { tint: [0, 0, 0], albedo: [0, 0, 0], emission: [0, 0, 0], rim: [0, 0, 0] };
   const muscleShade = { albedo: [0, 0, 0], emission: [0, 0, 0], glow: 0 };
   const regionStyle = regionStyleConstants();
   /** Region mode: one record per body-map region { region, index, material, meshes, depthMeshes, outline, key }. */
@@ -7046,20 +7046,28 @@ export function createScene({
     const s = f && positions ? powerUpSweep(positions, f) : null;
     return { value: s ? new THREE.Vector2(s[0], s[1]) : new THREE.Vector2(0, 0.5) };
   };
+  function attachActivationDistances(geometries, rest = null) {
+    const fields = activationSurfaceDistances(rest || geometries.map(geometry => geometry.attributes.position.array));
+    for (let i = 0; i < geometries.length; i++) {
+      geometries[i].setAttribute('nsActivationDistance', new THREE.BufferAttribute(fields[i], 1));
+    }
+  }
+
   const powerUpPatch = (m, kind) => {
     const u = { value: new THREE.Vector4(-1e4, 0, 0, 0) };
     m.userData.nsCharge = u;
-    if (kind === 'muscle') m.userData.nsChargeRest = { value: new THREE.Vector3(0, 0, 0) };
-    else m.userData.nsPuFloor = { value: 0 }; // 22 November 2026 (LOOK2 second pass: the strike's floor, per area)
+    m.userData.nsChargeRest = { value: new THREE.Vector3(0, 0, 0) };
     powerUp.materials++;
     return composePatch(m, `ns-power-up-r558-${kind}`, shader => {
       const p = patchPowerUpShaders(shader.vertexShader, shader.fragmentShader, kind);
       powerUp.applied = p !== null && powerUp.applied !== false;
       if (!p) return;
+      shader.vertexShader = p.vertexShader;
       shader.fragmentShader = p.fragmentShader;
-      shader.uniforms.nsClock = powerUpClock; shader.uniforms.nsCharge = u;
-      if (kind === 'muscle') { shader.uniforms.nsChargeRest = m.userData.nsChargeRest; shader.uniforms.nsSweep = m.userData.nsSweep || noSweep; }
-      else shader.uniforms.nsPuFloor = m.userData.nsPuFloor;
+      shader.uniforms.nsClock = powerUpClock;
+      shader.uniforms.nsCharge = u;
+      shader.uniforms.nsChargeRest = m.userData.nsChargeRest;
+      if (kind === 'muscle') shader.uniforms.nsSweep = m.userData.nsSweep || noSweep;
     });
   };
   /** The shared charge record of area `id` (null id: the neutral glow of a muscle no area claims). members: the charge
@@ -7075,7 +7083,6 @@ export function createScene({
    * the muscles' uniforms), unless the last start is less than POWER_UP.rechargeS old. Returns whether it charged. */
   function powerUpRecharge(id, areaU) {
     const c = powerUpArea(id), now = powerUpNow();
-    if (!(now - c.t0 >= POWER_UP.rechargeS)) return false;
     c.t0 = now; powerUp.starts++; powerUp.recharges++; powerUp.lastStart = now; powerUp.lastStartArea = id || null;
     if (areaU) areaU.value.x = now;
     for (const u of c.members) u.value.x = now;
@@ -7585,6 +7592,7 @@ export function createScene({
       tendonAttr(geo);
       if (m.softTissue === true) softTissueTone(geo); // package BULK: a digit pad
       hatchAttr(geo, m.positions, 'muscle', m.id);
+      attachActivationDistances([geo], [m.positions]);
 
       geo.setAttribute('nsRest', new THREE.BufferAttribute(m.positions instanceof Float32Array ? m.positions : Float32Array.from(m.positions), 3));
       const armFibre = fibreUniform(m.positions);
@@ -8608,6 +8616,9 @@ export function createScene({
       haloStats.blocks = regions.map(rec => (rec.halo ? { id: rec.id, kind: rec.halo.kind, widthMm: Math.round(rec.halo.width * 100) / 100, reachMm: Math.round(rec.halo.reach * 100) / 100, lengthMm: Math.round(rec.halo.length * 10) / 10 } : { id: rec.id, kind: null })); // (QA, made once)
     }
     if (border) buildRegionFills(seg, border, still);
+    for (const rec of regions) {
+      attachActivationDistances([...rec.meshes, ...rec.fillMeshes].map(mesh => mesh.geometry));
+    }
 
     // silhouette (seen from above: the central and precentral sulci that bound it), drawn after the areas.
     {
@@ -8741,6 +8752,11 @@ export function createScene({
     rec.key = key;
     rec.activity = a; rec.activated = n; rec.hovered = hovered;
     const s = regionDisplayStyle(rec.region, { activity: q / REGION_RENDER.quantize, activatedCount: n, hovered, posture }, shadeScratch, regionStyle);
+    const rest = rec.material.userData.nsChargeRest;
+    if (rest) {
+      const r = regionDisplayStyle(rec.region, { activatedCount: n, hovered }, waveRestScratch, regionStyle);
+      rest.value.set(r.albedo[0], r.albedo[1], r.albedo[2]);
+    }
     rec.material.color.setRGB(s.albedo[0], s.albedo[1], s.albedo[2]);
     rec.material.emissive.setRGB(s.emission[0], s.emission[1], s.emission[2]);
 
@@ -9926,6 +9942,14 @@ export function createScene({
       const cr = mat.userData.nsChargeRest;
       if (cr) cr.value.set(muscleShade.albedo[0], muscleShade.albedo[1], muscleShade.albedo[2]);
       const on = glowIntensity(t) > 0;
+      const age = powerUpNow() - cu.value.x;
+      const retreat = !hint && !on && age >= 0 && age < ACTIVATION_WAVE_SECONDS
+        && glowIntensity(mat.userData.nsWaveLevel) > 0;
+      if (on && !hint) mat.userData.nsWaveLevel = t;
+      if (retreat) {
+        t = mat.userData.nsWaveLevel;
+        areaId = mat.userData.nsChargeArea;
+      }
       // A change of owning area while glowing (the first frame often shades with the body-part fallback area before the
       // links name the real one) takes the new area's start as well.
       // While it glows on a start the muscle is one of its area's members, so a recharge of the area (a second click,
@@ -9941,8 +9965,8 @@ export function createScene({
       }
       mat.userData.nsChargeOn = on && !hint;
       mat.userData.nsChargeArea = areaId;
-      cu.value.y = hint ? 1 : 0;
-      cu.value.z = on ? 1 : 0;
+      cu.value.y = hint || powerUpSettled.has(areaId) ? 1 : 0;
+      cu.value.z = on || retreat ? 1 : 0;
       cu.value.w = on && !hint ? glowIntensity(t) : 0; // 18 November (MAP): the shudder's strength (patchShudderVertex)
     }
     activityShadeInto(base, hint ? MUSCLE_REST_DRIVE : t, muscleShade);
@@ -9994,7 +10018,7 @@ export function createScene({
 
   // uniforms and the shared clock): the same strike and flash, and at the peak the shell flares outward by
   // POWER_UP.haloBurst of its width, settling back with the flash.
-  const HALO_PU = 'uniform vec4 nsClock;\nuniform vec4 nsCharge;\nuniform vec4 nsFibre;\nuniform vec2 nsSweep;\n' + powerUpGlsl('nsPowerUp') + '\n';
+  const HALO_PU = 'uniform vec4 nsClock;\nuniform vec4 nsCharge;\n' + powerUpGlsl('nsPowerUp') + '\n';
   // 18 November (third round): the shell of a belly sheet takes the sheet's own depth preference (ns-flesh
   // BODY_DEPTH_PREFERENCE, the attribute nsLift of the host's geometry). Without it the shell's far side, which lies
   // a few millimetres behind the sheet, came IN FRONT of the part of the sheet that is drawn further back in the
@@ -10016,10 +10040,9 @@ export function createScene({
     '  vec3 nsHaloP = ( bindMatrixInverse * ( boneMatX * nsSv * skinWeight.x + boneMatY * nsSv * skinWeight.y + boneMatZ * nsSv * skinWeight.z + boneMatW * nsSv * skinWeight.w ) ).xyz;\n' +
     '  mat4 nsSkM = bindMatrixInverse * ( skinWeight.x * boneMatX + skinWeight.y * boneMatY + skinWeight.z * boneMatZ + skinWeight.w * boneMatW ) * bindMatrix;\n' +
     '  vec3 nsHaloN = ( nsSkM * vec4( nsSkinRestN, 0.0 ) ).xyz;\n  #define position nsHaloP\n  #define normal nsHaloN\n#endif\n';
-  const HALO_VS = 'uniform vec2 nsHaloShape;\n' + HALO_PU + FLESH_DEPTH_LIFT_PARS_GLSL + HALO_SKIN_PARS + '#ifdef NS_FIBRE_REST\nattribute vec3 nsRest;\n#endif\nvarying vec3 vNsN;\nvarying vec3 vNsV;\nvarying float vNsU;\nvoid main() {\n' + HALO_SKIN_MAIN +
-    '  float flash = nsCharge.z > 0.5 ? nsPowerUpFlash( nsClock.x - nsCharge.x, nsCharge.y, nsClock.y ) : 0.0;\n' +
-    `  vec3 p = position + normalize( normal ) * nsHaloShape.x * ( 1.0 + ${POWER_UP.haloBurst.toFixed(4)} * flash );\n` +
-    '#ifdef NS_FIBRE_REST\n  vNsU = dot( nsRest, nsFibre.xyz ) * nsSweep.x + nsSweep.y;\n#else\n  vNsU = dot( position, nsFibre.xyz ) * nsSweep.x + nsSweep.y;\n#endif\n' +
+  const HALO_VS = 'uniform vec2 nsHaloShape;\n' + FLESH_DEPTH_LIFT_PARS_GLSL + HALO_SKIN_PARS +
+    'attribute float nsActivationDistance;\nvarying vec3 vNsN;\nvarying vec3 vNsV;\nvarying float vNsU;\nvoid main() {\n' + HALO_SKIN_MAIN +
+    '  vec3 p = position + normalize( normal ) * nsHaloShape.x;\n  vNsU = nsActivationDistance;\n' +
     '  vec4 mv = modelViewMatrix * vec4( p, 1.0 );\n' +
     '  vNsN = normalize( normalMatrix * normal );\n  vNsV = - mv.xyz;\n  gl_Position = projectionMatrix * mv;\n' + FLESH_DEPTH_LIFT_GLSL + '\n}';
   const HALO_FS = 'uniform vec3 nsHaloColor;\nuniform vec2 nsHaloShape;\n' + HALO_PU + 'varying vec3 vNsN;\nvarying vec3 vNsV;\nvarying float vNsU;\nvoid main() {\n' +
@@ -10040,7 +10063,7 @@ export function createScene({
     const hm = keep(new THREE.ShaderMaterial({
       uniforms: { nsHaloColor: { value: new THREE.Vector3(0, 0, 0) }, nsHaloShape: { value: new THREE.Vector2(offset, MUSCLE_HALO.power) },
 
-        nsClock: powerUpClock, nsCharge: ud.nsCharge || { value: new THREE.Vector4(-1e4, 0, 0, 0) }, nsFibre: ud.nsFibre || noFibre, nsSweep: ud.nsSweep || noSweep },
+        nsClock: powerUpClock, nsCharge: ud.nsCharge || { value: new THREE.Vector4(-1e4, 0, 0, 0) } },
       vertexShader: HALO_VS, fragmentShader: HALO_FS, transparent: true, depthWrite: false, side: THREE.BackSide,
       blending: THREE.AdditiveBlending, toneMapped: false
     }));
@@ -10078,7 +10101,11 @@ export function createScene({
   let recordedLevel=0;
   const recordedAmber=new THREE.Color(0xf68a39);
   function tintRecorded(mat,id){
-    if(recordedElements.has(id)&&mat?.color)mat.color.lerp(recordedAmber,.16+.76*recordedLevel);
+    if (recordedElements.has(id) && mat?.color) {
+      mat.color.lerp(recordedAmber, .16 + .76 * recordedLevel);
+      // Keep the recorded colour visible even where the display wave has receded.
+      mat.userData.nsChargeRest?.value.copy(mat.color);
+    }
   }
   function setRecordedMuscle(elementIds,amplitude){
     if(!recordedElements.size&&!elementIds?.length)return {own:0,mirror:0};
@@ -10217,42 +10244,35 @@ export function createScene({
     for (const rec of regions) {
       // 21 November 2026 (ns-area-halo areaFlares): a black block moves nothing, so it is never drawn switched on (no
       // white fill, no one-second flash, no relight at each small look movement); the look gives it its soft glow.
-      const a = shownActivity(regionActivity ? regionActivity[rec.id] : 0, rec.region, rec.scan);
-      const n = activatedRegions ? activatedRegions[rec.id] : 0;
-      if (applyRegionStyle(rec, Number.isFinite(a) ? a : 0, Number.isFinite(n) ? n : 0, rec.id === hoveredRegionId, false, powerUpSettled.has(rec.id))) changed++;
-      // 22 November 2026 (ns-area-halo keyPressed, CLICK_GLOW): was this area clicked in this step (null: no marks handed)
+      const shown = shownActivity(regionActivity ? regionActivity[rec.id] : 0, rec.region, rec.scan);
       const clicked = Array.isArray(marks) ? marks.length > 0 && clickedArea(marks, rec.id) : null;
+      const n = activatedRegions ? activatedRegions[rec.id] : 0;
+      const area = powerUpArea(rec.id);
+      const age = powerUpNow() - area.t0;
+      // The visual wave follows the press, even when the simulated drive rises on the next frame.
+      // Let a short action finish its visible retreat before going back to its resting shade.
+      const restingTail = rec.flares && shown === 0 && age >= 0 && age < ACTIVATION_WAVE_SECONDS ? rec.waveLevel || 0 : 0;
+      const a = Math.max(shown, restingTail, rec.flares && clicked ? 0.24 : 0);
+      rec.waveLevel = a;
+      if (applyRegionStyle(rec, a, Number.isFinite(n) ? n : 0, rec.id === hoveredRegionId, false, powerUpSettled.has(rec.id))) changed++;
       if (clicked && !rec.flares) rec.clickAt = powerUpNow();
-      // 21 November 2026 (ns-area-halo AREA_HALO): the block's halo: the look's part while the look rests on it, the
-      // lit part with its glow (not for a held posture's calm light); written only when one of them changed.
-      if (rec.halo) {
-        const hi = haloInScratch; // (one kept record: nothing is allocated per area per frame)
-        hi.glow = Math.round(glowIntensity(a) * 50) / 50; hi.looked = rec.id === hoveredRegionId; hi.held = liveHeld(rec.id); hi.posture = powerUpSettled.has(rec.id); hi.scan = rec.scan;
-        hi.click = rec.flares ? 0 : Math.round(clickGlow(powerUpNow() - rec.clickAt, reducedMotion) * 50) / 50;
-        const hp = haloParts(hi, haloPartsScratch);
-        if (hp.lit !== rec.haloLit || hp.look !== rec.haloLook) {
-          rec.haloLit = hp.lit; rec.haloLook = hp.look;
-          const ar = rec.scan ? null : areaRecord(rec.id), gl = ar ? ar.glowLinear : ABYSS_EDGE_LINEAR; // (a black block: its edge glow's light blue)
-          haloSet(areaHalo, rec.id, rec.halo, gl[0], gl[1], gl[2], hp.lit, hp.look, rec.index);
-        }
-      }
 
       const cu = rec.material.userData && rec.material.userData.nsCharge;
       if (cu) {
         const on = glowIntensity(Number.isFinite(a) ? a : 0) > 0;
         const count = Number.isFinite(n) ? n : 0;
-        // (22 November 2026, LOOK2 second pass, POWER_UP.areaStrikeFloor: at a NEW start the strike starts from the
-        // look's light when the block is under the look, from nothing when it is not; a new start of a block that
-        // still glows, from the floor)
-        const fu = rec.material.userData.nsPuFloor;
-        if (on !== (rec.puOn === true)) {
-          rec.puOn = on;
-          const c = powerUpArea(rec.id);
-          if (on) { const s0 = powerUp.starts; cu.value.x = powerUpJoin(rec.id); if (fu && powerUp.starts !== s0) fu.value = rec.hovered === true ? POWER_UP.areaStrikeFloor : 0; }
+        const c = powerUpArea(rec.id);
+        if (rec.flares && (clicked === true || (on && clicked === null && Number.isFinite(rec.puCount) && count > rec.puCount))) {
+          // Every deliberate press replaces the previous wave, even if the area is still active.
+          powerUpRecharge(rec.id, cu);
+        } else if (on !== (rec.puOn === true)) {
+          if (on) cu.value.x = powerUpJoin(rec.id);
           else c.offAt = powerUpNow();
-          c.on = on;
-          cu.value.z = on ? 1 : 0;
-        } else if (on && Number.isFinite(rec.puCount) && count > rec.puCount) { if (powerUpRecharge(rec.id, cu) && fu) fu.value = POWER_UP.areaStrikeFloor; } // a second click while it glows
+        }
+        rec.puOn = on;
+        c.on = on;
+        cu.value.y = powerUpSettled.has(rec.id) && clicked !== true ? 1 : 0;
+        cu.value.z = on ? 1 : 0;
         cu.value.w = on && !powerUpSettled.has(rec.id) ? glowIntensity(Number.isFinite(a) ? a : 0) : 0; // 18 November (MAP): the key's shudder
         // 17 November (BRAIN_KEYS): every new activation count (a click, a number key, a held look) presses the key down.
         // (22 November 2026, ns-area-halo keyPressed: not a count that comes just after the area's light ended, a look's
@@ -10261,6 +10281,37 @@ export function createScene({
         rec.puCount = count;
         if (on && !powerUpSettled.has(rec.id)) anyOn = true;
       }
+      const waveAge = powerUpNow() - powerUpArea(rec.id).t0;
+      const clickAge = powerUpNow() - rec.clickAt;
+      const clickCue = !rec.flares && clickAge >= 0 && clickAge < ACTIVATION_WAVE_SECONDS;
+      if (clickCue && cu) {
+        // A quiet click still gets local feedback on an area without a movement.
+        cu.value.set(rec.clickAt, 0, 1, 0);
+        rec.material.emissive.setRGB(0.20 * ABYSS_EDGE_LINEAR[0], 0.20 * ABYSS_EDGE_LINEAR[1], 0.20 * ABYSS_EDGE_LINEAR[2]);
+      } else if (rec.clickCue) {
+        applyRegionStyle(rec, a, n, rec.id === hoveredRegionId, true, powerUpSettled.has(rec.id));
+      }
+      rec.clickCue = clickCue;
+      const edgeGain = powerUpSettled.has(rec.id) ? 0 : activationWaveGain(1, waveAge, reducedMotion);
+      const edge = glowIntensity(a) * edgeGain;
+      const ownHalo = rec.material.userData.nsAreaHalo;
+      const keyGlow = rec.material.userData.nsKey;
+      if (ownHalo) ownHalo.own.value.w = edge;
+      if (keyGlow) keyGlow.value.w = edge;
+      // 21 November 2026 (ns-area-halo AREA_HALO): the block's halo: the look's part while the look rests on it, the
+      // lit part with its glow (not for a held posture's calm light); written only when one of them changed.
+      if (rec.halo) {
+        const hi = haloInScratch; // (one kept record: nothing is allocated per area per frame)
+        hi.glow = Math.round(edge * 50) / 50; hi.looked = rec.id === hoveredRegionId; hi.held = liveHeld(rec.id); hi.posture = powerUpSettled.has(rec.id); hi.scan = rec.scan;
+        hi.click = clickCue ? Math.round(activationWaveGain(1, clickAge, reducedMotion) * 15) / 50 : 0;
+        const hp = haloParts(hi, haloPartsScratch);
+        if (hp.lit !== rec.haloLit || hp.look !== rec.haloLook) {
+          rec.haloLit = hp.lit; rec.haloLook = hp.look;
+          const ar = rec.scan ? null : areaRecord(rec.id), gl = ar ? ar.glowLinear : ABYSS_EDGE_LINEAR; // (a black block: its edge glow's light blue)
+          haloSet(areaHalo, rec.id, rec.halo, gl[0], gl[1], gl[2], hp.lit, hp.look, rec.index);
+        }
+      }
+
       // 18 November (ns-brain-live): the tissue round an area reacts (not to a held posture's glow):
       //  - under the crosshair: the tissue gives (a dimple) and flushes faintly; an area the look only crossed keeps
       //    that faint flush while its glow fades;
@@ -10278,7 +10329,7 @@ export function createScene({
         else if (rec.liveOn) { rec.liveOn = false; rec.livePressed = false; rec.liveQuiet = false; rec.livePulse = false; }
         else if (rec.livePressed && !(--rec.livePend > 0)) { rec.livePressed = false; rec.livePulse = false; }
         const hovered = rec.id === hoveredRegionId;
-        const level = rec.liveQuiet ? glow * B.holdLevel : Math.max(glow * (rec.livePressed ? 1 : B.lookLevel), hovered ? B.lookLevel : 0);
+        const level = rec.liveQuiet ? glow * B.holdLevel : Math.max(glow * activationWaveGain(0.65, waveAge, reducedMotion) * (rec.livePressed ? 1 : B.lookLevel), hovered ? B.lookLevel : 0);
         const lift = rec.liveQuiet ? 0 : rec.livePressed && glow > 0 ? B.swellMm * glow : hovered ? -B.dipMm : 0;
         const key = `${level}|${lift}`;
         if (key !== rec.liveKey) {
@@ -10288,7 +10339,7 @@ export function createScene({
           const ar = areaRecord(rec.id), e = ar ? ar.glowLinear : null, er = e ? e[0] : rec.material.emissive.r, eg = e ? e[1] : rec.material.emissive.g, eb = e ? e[2] : rec.material.emissive.b;
           for (const b of rec.liveBlooms) { if (level > 0 || lift !== 0) bloomOn(brainLive, b.id, b.c[0], b.c[1], b.c[2], er, eg, eb, level, lift); else bloomOff(brainLive, b.id); }
         }
-        if (rec.livePulse && glow > 0) { rec.livePulse = false; for (const b of rec.liveBlooms) bloomPulse(brainLive, b.id); }
+        if (rec.livePulse && glow > 0) rec.livePulse = false;
       }
     }
     keyFocus.target = anyOn ? 1 : 0; // 17 November (BRAIN_KEYS focus): the other keys dim while an area is switched on
@@ -10835,6 +10886,7 @@ export function createScene({
       if (kind === 'muscle') {
         material = keep(new THREE.MeshStandardMaterial({ color: MATERIAL.muscleBase, roughness: MUSCLE_LOOK.roughness, metalness: 0 }));
         tendonAttr(geo);
+        attachActivationDistances([geo]);
         if (entry.soft_tissue === true) softTissueTone(geo); // package BULK: a digit pad
         setMuscleBase(material, id);
         depthLift(geo, material, id); // 18 November: the depth preference round rectus abdominis (ns-flesh BODY_DEPTH_PREFERENCE)
@@ -15498,7 +15550,7 @@ export function createScene({
   /** Fill one ribbon (curve a -> b, camera-facing, constant on-screen width) into buf at its next slot. */
   const lineStyle = { halo: [0, 0, 0], core: [0, 0, 0], intensity: 0, K: GLOW_K };
   const ribbonSide = new Float64Array(GLOW_LINK.segments + 1); // 18 November (MAP): brain-local side of the midline per sample
-  function emitRibbon(buf, a, b, level, phase, alphaMul, regionId = null) {
+  function emitRibbon(buf, a, b, level, phase, alphaMul, regionId, wave) {
     if (buf.n >= GLOW_LINK.maxLinks) return false;
     // R558: the line takes its AREA's glow colour (core whitened by GLOW_LINK.coreWhite); strength from the level.
     let st = lineStyle;
@@ -15536,7 +15588,7 @@ export function createScene({
       const s = i / nS;
       const knot = crossKnotWeight(s, sc); // 18 November (MAP)
       const halfM = GLOW_LINK.haloPx * d * tanPx * (1 + LINKS.crossKnot.width * knot);
-      const along = (d < GLOW_LINK.nearClipM ? 0 : glowAlongAlpha(s, phase)) * alphaMul * st.intensity * (1 + LINKS.crossKnot.light * knot);
+      const along = (d < GLOW_LINK.nearClipM ? 0 : glowAlongAlpha(s, phase) * activationWaveMask(s, wave)) * alphaMul * st.intensity * (1 + LINKS.crossKnot.light * knot);
       let over = false;
       if (hull) {
         pv.set(px0, py0, pz0).applyMatrix4(vi);
@@ -15627,7 +15679,7 @@ export function createScene({
   /** One cone of light from the key (beamKeyW, nk points, mean beamA) to the muscle (beamMusW, nm points, mean B) into
    * buf: straight, facing the eye, as wide at each end as the key and the muscle are seen across it, and lying over
    * both. level: the link's level; phase: the running band (NaN: none); tS: the rays' clock (NaN: still). */
-  function emitBeam(buf, nk, nm, B, level, phase, alphaMul, regionId, tS, share = 1) {
+  function emitBeam(buf, nk, nm, B, level, phase, alphaMul, regionId, tS, share, wave) {
     if (buf.n >= LIGHT_BEAM.maxBeams || nk < 1 || nm < 1) return false;
     const rc = regionId ? areaRecord(regionId) : null;
     const st = glowStyle(level), hue = rc ? rc.glowLinear : st.halo, k = st.intensity * alphaMul;
@@ -15671,7 +15723,7 @@ export function createScene({
       const px0 = A[0] + dx * t + sx * off, py0 = A[1] + dy * t + sy * off, pz0 = A[2] + dz * t + sz * off;
       const hw = beamHalfCapM(beamHalfWidth(s, sA, sB, hwA, hwB), (px0 - cx) * fx + (py0 - cy) * fy + (pz0 - cz) * fz, mPerPx1);
       const d = Math.hypot(px0 - cx, py0 - cy, pz0 - cz);
-      let along = d < GLOW_LINK.nearClipM ? 0 : beamAlong(s, sA, sB, phase) * k * beamShareAt(share, f);
+      let along = d < GLOW_LINK.nearClipM ? 0 : beamAlong(s, sA, sB, phase) * activationWaveMask(s, wave) * k * beamShareAt(share, f);
       if (along > 0 && hull) {
         pv.set(px0, py0, pz0).applyMatrix4(vi);
         if (pv.z < -camera.near) { pv.applyMatrix4(pm); if (hullSignedDistance(hull, (pv.x + 1) * 0.5 * cssW, (1 - pv.y) * 0.5 * cssH) <= 0) { along *= LIGHT_BEAM.overBrain; glowState.overSamples++; } }
@@ -15692,7 +15744,7 @@ export function createScene({
    * muscle that link drives, on the mirror body and (where the muscle is in the picture) on your own. Returns the
    * number of muscles reached. */
   const beamTargets = [];
-  function emitAreaBeams(regionId, e, env, phase, mirrorOn, tS) {
+  function emitAreaBeams(regionId, e, env, phase, mirrorOn, tS, wave) {
     const rec = e.rec;
     let reached = 0;
     brainGroup.updateMatrixWorld(true);
@@ -15730,7 +15782,7 @@ export function createScene({
         // the mirror body
         if (mirrorOn && (tg.m || tg.b.mirror)) {
           const n = tg.m ? beamArmWorld(tg.m, true, beamB) : beamBodyWorld(tg.b, mirrorBodyGroup, beamB);
-          if (n) emitBeam(beamMirror, nk, n, beamB, lv, phase, aBase * GLOW_LINK.mirrorAlpha, regionId, tS, share);
+          if (n) emitBeam(beamMirror, nk, n, beamB, lv, phase, aBase * GLOW_LINK.mirrorAlpha, regionId, tS, share, wave);
         }
         // your own body: only a muscle the view draws, in the picture and not right at the eye
         if ((GLOW_LINK.own === true || (GLOW_LINK.own === 'no-mirror' && !mirrorOn)) && ownN < ownMax) {
@@ -15739,7 +15791,7 @@ export function createScene({
           if (tg.b && (!tg.b.mesh.visible || !(tg.b.face ? camState.headInPlace : firstPersonShareAt(beamB[0], beamB[1], beamB[2], tg.b.anatomicalPart === 'legs') >= FIRST_PERSON_BODY.pickFrom))) continue; // (20 November 2026: a mesh the eye view does not draw, EYE_COLLAR.hide, gets no beam)
           if (Math.hypot(beamB[0] - camera.position.x, beamB[1] - camera.position.y, beamB[2] - camera.position.z) < GLOW_LINK.minTargetM || !inPicture(beamB)) continue;
           // (one cone carries one cone's light: the share is for cones that leave the key together)
-          if (emitBeam(beamOwn, nk, n, beamB, lv, phase, aBase * LIGHT_BEAM.ownAlpha, regionId, tS, ownMax === 1 ? 1 : share)) ownN++;
+          if (emitBeam(beamOwn, nk, n, beamB, lv, phase, aBase * LIGHT_BEAM.ownAlpha, regionId, tS, ownMax === 1 ? 1 : share, wave)) ownN++;
         }
       }
     }
@@ -15920,10 +15972,13 @@ export function createScene({
       // steady.
       const puAge = powerUpNow() - powerUpArea(regionId).t0;
       const areaPhase = reducedMotion ? NaN : linkPulsePhase(puAge, { hover: e.hover, pulseS: GLOW_LINK.pulseS });
-      env *= e.hover ? LINKS.hoverAlpha : powerUpBlink(puAge, { reduced: reducedMotion });
+      const wave = e.hover || reducedMotion ? 2 : activationWaveRadius(puAge);
+      if (wave < 0) continue;
+      env *= e.hover ? LINKS.hoverAlpha : reducedMotion ? activationWaveGain(0, puAge, true) : 1;
+      if (!(env > 0)) continue;
       // 19 November 2026 (ns-links LIGHT_BEAM): cones of light, one from the movement's key to each muscle it drives,
       // in place of the one curved line to the middle of a muscle group.
-      if (LIGHT_BEAM.on) { rimMuscles += emitAreaBeams(regionId, e, env, areaPhase, mirrorOn, beamT); continue; }
+      if (LIGHT_BEAM.on) { rimMuscles += emitAreaBeams(regionId, e, env, areaPhase, mirrorOn, beamT, wave); continue; }
       pv.set(rec.markCentre[0], rec.markCentre[1], rec.markCentre[2]).applyMatrix4(brainGroup.matrixWorld);
       const a = [pv.x, pv.y, pv.z];
       // targets -> groups (part + side), weighted centres in the player's world. R558 (FIRST_PERSON_BODY): only muscles of
@@ -15978,11 +16033,11 @@ export function createScene({
       // your own body is drawn only when there is no mirror body (GLOW_LINK.own 'no-mirror'): from the eyes it was a
       // long streak toward the bottom of the screen.
       const toMirror = mirrorOn && bestM;
-      if (toMirror) emitRibbon(glowMirror, a, [bestM.mx / bestM.mw, bestM.my / bestM.mw, bestM.mz / bestM.mw], lv, areaPhase, env * GLOW_LINK.mirrorAlpha, regionId);
+      if (toMirror) emitRibbon(glowMirror, a, [bestM.mx / bestM.mw, bestM.my / bestM.mw, bestM.mz / bestM.mw], lv, areaPhase, env * GLOW_LINK.mirrorAlpha, regionId, wave);
       const ownOn = GLOW_LINK.own === true || (GLOW_LINK.own === 'no-mirror' && !toMirror);
       // 18 November (MAP): to your own body only where the part is in the picture
       if (ownOn && b && Math.hypot(b[0] - camera.position.x, b[1] - camera.position.y, b[2] - camera.position.z) >= GLOW_LINK.minTargetM && (GLOW_LINK.own !== true || inPicture(b))) {
-        emitRibbon(glowOwn, a, b, lv, areaPhase, env * (GLOW_LINK.own === true ? LINKS.ownAlpha : 1), regionId);
+        emitRibbon(glowOwn, a, b, lv, areaPhase, env * (GLOW_LINK.own === true ? LINKS.ownAlpha : 1), regionId, wave);
       }
     }
     applyPartGlows();
@@ -16429,7 +16484,9 @@ export function createScene({
     const sulc = geo.attributes.nsSulc ? geo.attributes.nsSulc.array : null;
     const near = geo.attributes.nsNear ? geo.attributes.nsNear.array : null; // R558: glass clearing (GLASS_CLEAR)
     const tend = geo.attributes.nsTendon ? geo.attributes.nsTendon.array : null;
-    const carry = sulc || near || tend ? { ...(sulc ? { nsSulc: sulc } : {}), ...(near ? { nsNear: near } : {}), ...(tend ? { nsTendon: tend } : {}) } : null;
+    const wave = geo.attributes.nsActivationDistance?.array;
+    const carry = sulc || near || tend || wave ? { ...(sulc ? { nsSulc: sulc } : {}), ...(near ? { nsNear: near } : {}),
+      ...(tend ? { nsTendon: tend } : {}), ...(wave ? { nsActivationDistance: wave } : {}) } : null;
     const d = clusterDecimate(pos.array, idx.array, cell, carry);
     lod = keep(indexedGeometry(d.positions, d.indices));
     for (const name of Object.keys(geo.attributes)) if (geo.attributes[name].isInterleavedBufferAttribute) lod.setAttribute(name, geo.attributes[name]); // R558: value rows
@@ -16437,6 +16494,7 @@ export function createScene({
     if (d.attrs && d.attrs.nsSulc) lod.setAttribute('nsSulc', new THREE.BufferAttribute(d.attrs.nsSulc, 1));
     if (d.attrs && d.attrs.nsNear) lod.setAttribute('nsNear', new THREE.BufferAttribute(d.attrs.nsNear, 1));
     if (d.attrs && d.attrs.nsTendon) lod.setAttribute('nsTendon', new THREE.BufferAttribute(d.attrs.nsTendon, 1));
+    if (d.attrs?.nsActivationDistance) lod.setAttribute('nsActivationDistance', new THREE.BufferAttribute(d.attrs.nsActivationDistance, 1));
     if (typeof lod.computeBoundingSphere === 'function') lod.computeBoundingSphere();
     lod.userData.nsLodStat = { stat, full: idx.count / 3, lod: d.triangles };
     stat[0] += idx.count / 3; stat[1] += d.triangles;

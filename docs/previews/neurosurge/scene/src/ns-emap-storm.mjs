@@ -23,6 +23,8 @@
 
 
 
+import { activationWaveRadius, activationWaveMask } from './ns-activation-wave.mjs';
+
 const freeze = Object.freeze;
 
 
@@ -148,7 +150,7 @@ export function createStorms({ regions = [], links = [], basePts = null, seed = 
     slots: [], nextAt: 0.6, nextMinorAt: 0.3, started: 0, minorStarted: 0, hopsStarted: 0, cordVolleys: 0, now: 0, reduced: false, eye: null,
     base: new Float32Array(4 * nB), baseSrc: [],
     storm0: new Float32Array(4 * K), storm1: new Float32Array(4 * K), storm2: new Float32Array(4 * K),
-    act: new Float32Array(4 * nA), nAct: 0, nOn: 0, tmp4: [0, 0, 0, 0]
+    act: new Float32Array(4 * nA), actRadius: new Float32Array(nA), nAct: 0, nOn: 0, tmp4: [0, 0, 0, 0]
   };
   for (const l of links) { if (S.near[l.a] && S.near[l.b]) { S.near[l.a].push({ to: l.b, mm: l.lenMm }); S.near[l.b].push({ to: l.a, mm: l.lenMm }); } }
   for (let i = 0; i < K; i++) S.slots.push({ on: false, region: -1, c: [0, 0, 0], t0: 0, s: 0, fadeS: 1, hop: 0, send: false, cord: false });
@@ -297,30 +299,39 @@ export function stepStorms(S, now, { lookRegion = -1, reduced = false, eye = nul
   return S;
 }
 
-/** One activation source into the array at k (when there is room and it is lit); returns the next k. */
-function putAct(A, n, k, p, level) {
-  if (k >= n || !p || !(level > 0.01)) return k;
-  A[4 * k] = p[0]; A[4 * k + 1] = p[1]; A[4 * k + 2] = p[2]; A[4 * k + 3] = level;
+/** The -2 sentinel selects the steady Gaussian for held movement and reduced motion. */
+function putAct(S, k, p, level, age, wave) {
+  if (k >= S.o.act.n || !p || !(level > 0.01)) return k;
+  const radius = wave ? activationWaveRadius(age) : -2;
+  if (wave && radius === -1) return k;
+  S.act.set(p, 4 * k);
+  S.act[4 * k + 3] = level;
+  S.actRadius[k] = radius;
   return k + 1;
 }
 
-/** The activations' sources from the map's state (ns-emap: the lit areas' slots): each lit area's own place at its
- * level, its linked regions at `link` of it, the feeling strip behind it once the report is back. No allocation. */
+/** Give the active motor centres room before adding the returning sensory and linked sources.
+ * Each local wave uses its parent slot's current start, including sources with delayed onset. */
 export function stormActs(S, model, st, now) {
-  const o = S.o, A = S.act, n = o.act.n;
+  const o = S.o, n = o.act.n, nArea = model.o.slots - model.o.sparkSlots;
   let k = 0;
-  const nArea = model.o.slots - model.o.sparkSlots;
+  for (let i = 0; i < nArea && k < n; i++) {
+    const s = st.slots[i];
+    if (s.mode !== 1 || s.area < 0) continue;
+    k = putAct(S, k, s.origin || model.areas[s.area].centre, s.level * o.act.level, now - s.t0, s.wave && !st.reduced);
+  }
   for (let i = 0; i < nArea && k < n; i++) {
     const s = st.slots[i];
     if (s.mode !== 1 || s.area < 0 || !(s.level > 0.01)) continue;
-    const rec = model.areas[s.area];
-    k = putAct(A, n, k, rec.centre, s.level * o.act.level);
-    const back = s.arrivalS > 0 ? (now - s.t0) - s.arrivalS * (1 + 1 / model.kUp) * 0.6 : -1;
-    if (rec.sens && back > 0) k = putAct(A, n, k, rec.sens, s.level * o.act.sens * sm(0, 0.4, back));
-    const ends = rec.linkEnds || [];
-    for (let j = 0; j < ends.length && k < n; j++) k = putAct(A, n, k, ends[j], s.level * o.act.link * sm(0.1, 0.6, now - s.t0));
+    const rec = model.areas[s.area], age = now - s.t0, wave = s.wave && !st.reduced;
+    const back = s.arrivalS > 0 ? age - s.arrivalS * (1 + 1 / model.kUp) * 0.6 : -1;
+    if (back > 0) k = putAct(S, k, rec.sens, s.level * o.act.sens * sm(0, 0.4, back), back, wave);
+    for (const end of rec.linkEnds || []) {
+      if (k >= n) break;
+      k = putAct(S, k, end, s.level * o.act.link * sm(0.1, 0.6, age), age - 0.1, wave);
+    }
   }
-  for (let j = k; j < n; j++) A[4 * j + 3] = 0;
+  for (let j = k; j < n; j++) S.act[4 * j + 3] = 0;
   S.nAct = k;
   return k;
 }
@@ -339,7 +350,11 @@ export function scanHeatAt(S, p) {
   }
   h = o.floor + (h - o.floor) * sm(o.midFadeMm[0], o.midFadeMm[1], Math.abs(p[0]));
   // (the activation after the fade: an area near the midline keeps its own heat)
-  for (let j = 0; j < o.act.n; j++) h += S.act[4 * j + 3] * g(d3(S.act, 4 * j), o.act.radiusMm);
+  for (let j = 0; j < S.nAct; j++) {
+    const d = d3(S.act, 4 * j), r = S.actRadius[j];
+    const mask = r === -2 ? 1 : activationWaveMask(d / (2 * o.act.radiusMm), r);
+    h += mask * S.act[4 * j + 3] * g(d, o.act.radiusMm);
+  }
   return h;
 }
 

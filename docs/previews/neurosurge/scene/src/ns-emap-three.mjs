@@ -21,6 +21,7 @@
 
 
 
+import { ACTIVATION_WAVE, ACTIVATION_WAVE_GLSL } from './ns-activation-wave.mjs';
 import { EMAP, EMAP_FLAG, EMAP_MODE, buildEmapSteps, brainBoxesFromPositions, createEmapState, createEmapFrame, emapStep, emapLastVolley, EMAP_BRAIN_MESH } from './ns-emap.mjs';
 import { EMAP_STORM, createStorms, stepStorms, stormAt, stormActs, scanRampGlsl, restartStorms } from './ns-emap-storm.mjs';
 import { brainGapGlsl, brainGapUniformValue } from './ns-brain-gap.mjs';
@@ -101,6 +102,7 @@ varying vec4 vUp;
 varying vec4 vColD;
 varying vec3 vColU;
 varying vec4 vAux;
+varying vec3 vRoute;
 varying vec4 vLine;
 varying vec4 vMisc;
 varying vec2 vDot;
@@ -201,12 +203,14 @@ void main() {
 	vColD = vec4( 0.0 );
 	vColU = vec3( 0.0 );
 	vAux = vec4( 0.0 );
+	vRoute = vec3( -1.0, -1.0, 0.0 );
 	if ( W.x > 0.5 ) {
 		int s = int( W.x - 0.5 );
 		vec4 c = texelFetch( uSlot, ivec2( 0, s ), 0 );
 		vec4 q = texelFetch( uSlot, ivec2( 1, s ), 0 );
 		vAux = texelFetch( uSlot, ivec2( 2, s ), 0 );
 		vColD = vec4( c.rgb, q.z );
+		vRoute.x = q.w;
 		vDn = vec4( c.a, uTime - q.x, q.y, W.y );
 	}
 	if ( W.z > 0.5 ) {
@@ -214,6 +218,7 @@ void main() {
 		vec4 c = texelFetch( uSlot, ivec2( 0, s ), 0 );
 		vec4 q = texelFetch( uSlot, ivec2( 1, s ), 0 );
 		vColU = c.rgb;
+		vRoute.yz = q.wy;
 		vUp = vec4( c.a, uTime - q.x, W.w, q.z );
 	}
 }`;
@@ -239,11 +244,17 @@ varying vec4 vUp;
 varying vec4 vColD;
 varying vec3 vColU;
 varying vec4 vAux;
+varying vec3 vRoute;
 varying vec4 vLine;
 varying vec4 vMisc;
 varying vec2 vDot;
 float nsSq( float x ) { return x * x; }
 float nsBead( float p ) { return exp( - p * ${f(B.tail)} ) + exp( - ( 1.0 - p ) * ${f(B.lead)} ); }
+${ACTIVATION_WAVE_GLSL}
+float nsRouteMask( float fraction, float age, float reachedBy ) {
+	float spread = ${f(ACTIVATION_WAVE.spread)};
+	return nsWaveMask( clamp( fraction, 0.0, 1.0 ), nsWaveRadius( max( spread, age - max( 0.0, reachedBy - spread ) ) ) );
+}
 float nsProfile( float dist, float core ) { float x = dist / max( core, 1.0e-3 ); return exp( - x * x * 1.3 ) + 0.1 * exp( - x * x * 0.17 ); }
 ${scanRampGlsl()}
 void main() {
@@ -281,6 +292,17 @@ void main() {
 				}
 			}
 		}
+		if ( !red && mode == ${f(EMAP_MODE.area)} && vRoute.x >= 0.0 ) {
+			if ( isDot ) {
+				float delay = ( fl & ${F.dotMuscle} ) != 0 ? a - a0 : 0.0;
+				dn *= nsWaveMask( length( vDot ), nsWaveRadius( t - delay ) );
+			} else if ( ( fl & ${F.link} ) != 0 ) {
+				dn += t >= a ? level * ${f(K.gain * K.steady)} : 0.0;
+				dn *= nsRouteMask( a / ${f(K.travelS)}, t, ${f(K.travelS)} );
+			} else {
+				dn *= nsRouteMask( ( a - a0 ) / max( 1.0e-6, vRoute.x ), t, vRoute.x * ${f(1 + 1 / o.upShare)} );
+			}
+		}
 	}
 	float up = 0.0;
 	if ( vUp.x > 0.0 && vUp.w > 0.5 && vUp.w < 1.5 && ( fl & ${F.link | F.dotMuscle | F.dotBlock} ) == 0 ) {
@@ -296,6 +318,10 @@ void main() {
 				float p = fract( a * scale / ${f(B.upSpanS)} + uTime * ${f(B.upHz)} );
 				up = level * ( ${f(L.holdUp)} + ( red ? ${f(L.steady)} : ${f(B.gainUp)} * nsBead( p ) ) + hu );
 			}
+		}
+		if ( !red && vRoute.y >= 0.0 ) {
+			if ( isDot ) up *= nsWaveMask( length( vDot ), nsWaveRadius( t - ( upU - a / ${f(o.upShare)} ) ) );
+			else up *= nsRouteMask( ( a - vRoute.z ) / max( 1.0e-6, vRoute.y ), t, vRoute.y * ${f(1 + 1 / o.upShare)} );
 		}
 	}
 	// part 3: the storms' fronts along the network's fibres, the volley down the cord, the traffic on every wire
@@ -396,6 +422,8 @@ uniform vec4 uBase[ ${S.base.n} ];
 uniform vec4 uSt0[ ${S.slots} ];
 uniform vec4 uSt1[ ${S.slots} ];
 uniform vec4 uAct[ ${S.act.n} ];
+uniform float uActRadius[ ${S.act.n} ];
+${ACTIVATION_WAVE_GLSL}
 attribute float nsSulc;
 attribute vec2 nsGap;
 varying vec3 vN;
@@ -425,7 +453,13 @@ void main() {
 		}
 		h = ${f(S.floor)} + ( h - ${f(S.floor)} ) * smoothstep( ${f(S.midFadeMm[0])}, ${f(S.midFadeMm[1])}, abs( P.x ) );
 		// (the activation after the fade: an area near the midline, a leg's or a foot's, keeps its own heat)
-		for ( int j = 0; j < ${S.act.n}; j ++ ) { if ( float( j ) >= uNAct ) break; vec3 d = P - uAct[ j ].xyz; h += uAct[ j ].w * exp( - dot( d, d ) / ${f(S.act.radiusMm * S.act.radiusMm)} ); }
+		for ( int j = 0; j < ${S.act.n}; j ++ ) {
+			if ( float( j ) >= uNAct ) break;
+			vec3 d = P - uAct[ j ].xyz;
+			float r = uActRadius[ j ];
+			float mask = r == -2.0 ? 1.0 : nsWaveMask( length( d ) / ${f(2 * S.act.radiusMm)}, r );
+			h += mask * uAct[ j ].w * exp( - dot( d, d ) / ${f(S.act.radiusMm * S.act.radiusMm)} );
+		}
 		vH = h;
 	}
 }`;
@@ -661,7 +695,7 @@ export function createEmapView({ THREE, objects, o = EMAP, look = EMAP_LOOK, str
     // dark ground and before the lines; it rides the brain group (its world matrix, copied when it is drawn)
     const ssh = emapScanShaders();
     scanMat = new THREE.ShaderMaterial({
-      uniforms: { uCover: { value: 0 }, uHeat: { value: 1 }, uInflate: { value: look.scanInflateMm }, uBase: { value: storms.base }, uSt0: uniforms.uSt0, uSt1: uniforms.uSt1, uAct: { value: storms.act }, uNSt: uniforms.uNSt, uNAct: { value: 0 },
+      uniforms: { uCover: { value: 0 }, uHeat: { value: 1 }, uInflate: { value: look.scanInflateMm }, uBase: { value: storms.base }, uSt0: uniforms.uSt0, uSt1: uniforms.uSt1, uAct: { value: storms.act }, uActRadius: { value: storms.actRadius }, uNSt: uniforms.uNSt, uNAct: { value: 0 },
         nsGapCut: { value: new THREE.Vector4(...brainGapUniformValue()) } },
       vertexShader: ssh.vertexShader, fragmentShader: ssh.fragmentShader, transparent: true, depthWrite: false, depthTest: true, depthFunc: THREE.LessEqualDepth, toneMapped: false, side: THREE.FrontSide,
       polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
@@ -779,6 +813,7 @@ export function createEmapView({ THREE, objects, o = EMAP, look = EMAP_LOOK, str
     if (f.segments) segs = f.segments;
     frame.now = (nowMs - clock0) / 1000; frame.reduced = reduced; frame.nLinks = 0; frame.nLit = 0;
     const links = f.links, marks = f.marks, sources = f.sources;
+    frame.marks = marks;
     if (Array.isArray(links)) for (let i = 0; i < links.length && frame.nLinks < frame.maxLinks; i++) {
       const l = links[i];
       if (!l || typeof l.regionId !== 'string' || !(l.level > 0.02)) continue;
@@ -791,7 +826,7 @@ export function createEmapView({ THREE, objects, o = EMAP, look = EMAP_LOOK, str
       L.pulse = false;
       if (Array.isArray(sources)) for (let k = 0; k < sources.length; k++) { const q = sources[k]; if (q && q.key === l.key) { L.pulse = q.source === 'look' || q.source === 'click'; break; } }
       L.restart = false;
-      if (Array.isArray(marks) && L.action !== null) for (let k = 0; k < marks.length; k++) if (marks[k] && marks[k].actionId === L.action) { L.restart = true; break; }
+      if (Array.isArray(marks) && L.action !== null) for (let k = 0; k < marks.length; k++) if (marks[k] && !marks[k].regionId && !marks[k].armed && marks[k].actionId === L.action) { L.restart = true; break; }
     }
     const areas = f.areas;
     if (Array.isArray(areas)) for (let i = 0; i < areas.length && frame.nLit < frame.lit.length; i++) {
@@ -802,15 +837,14 @@ export function createEmapView({ THREE, objects, o = EMAP, look = EMAP_LOOK, str
       const q = frame.lit[frame.nLit++]; q.area = ai; q.level = a.level > 1 ? 1 : a.level;
     }
     lit = emapStep(model, st, frame);
-    // part 3: a new volley starts a storm on its block (its links fire, its regions flare); the storms and the scan's
-    // sources for this frame (ns-emap-storm; the shaders read the arrays as they are)
+    // A pulse has its own restartable scan sources. Only ordinary movements start an additional storm.
     for (let i = 0; i < o.slots - o.sparkSlots; i++) {
       const s = st.slots[i];
       if (s.mode !== EMAP_MODE.area || s.hint || s.area < 0) { keptT0[i] = NaN; continue; }
       if (keptT0[i] === s.t0) continue;
       keptT0[i] = s.t0;
       const rec = model.areas[s.area];
-      if (!reduced && rec.region >= 0) stormAt(storms, frame.now, rec.region, rec.centre, EMAP_STORM.area, { send: true, cord: false, fadeS: 1.4 });
+      if (!s.wave && !reduced && rec.region >= 0) stormAt(storms, frame.now, rec.region, rec.centre, EMAP_STORM.area, { send: true, cord: false, fadeS: 1.4 });
     }
     {
       const la = typeof f.lookArea === 'string' ? model.areaIndex.get(f.lookArea) : undefined;
@@ -843,7 +877,7 @@ export function createEmapView({ THREE, objects, o = EMAP, look = EMAP_LOOK, str
   function reset() {
     if (!built) return;
     st.wireTex.fill(0); st.slotTex.fill(0);
-    for (const s of st.slots) { s.mode = 0; s.area = -1; s.nWires = 0; s.nSigs = 0; s.level = 0; s.target = 0; s.seen = false; s.wasSeen = false; s.hint = false; }
+    for (const s of st.slots) { s.mode = 0; s.area = -1; s.nWires = 0; s.nSigs = 0; s.level = 0; s.target = 0; s.seen = false; s.wasSeen = false; s.hint = false; s.pulse = false; s.pulseWas = false; s.wave = false; s.waitingForLight = false; }
     st.areaSlot.fill(-1); st.active = 0; st.maxLevel = 0; st.sparks = 0; st.lastNow = NaN; st.nextSparkAt = 0; focus = 0;
     if (storms) { restartStorms(storms); storms.storm0.fill(0); storms.storm2.fill(0); for (let k = 0; k < storms.slots.length; k++) { storms.storm1[4 * k] = 0; storms.storm1[4 * k + 1] = 0; storms.storm1[4 * k + 2] = -1; storms.storm1[4 * k + 3] = -1; } storms.act.fill(0); }
     if (keptT0) keptT0.fill(NaN);

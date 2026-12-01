@@ -1,3 +1,4 @@
+import { activationWaveGain, ACTIVATION_WAVE_GLSL } from './ns-activation-wave.mjs';
 
 
 
@@ -1712,23 +1713,10 @@ export function powerUpFlash(ageS, { calm = false, reduced = false } = {}, p = P
   const a = Number.isFinite(ageS) ? Math.max(0, ageS) : 1e3;
   return a < p.strikeS ? a / p.strikeS : Math.exp(-(a - p.strikeS) / p.flashTau);
 }
-/** Neon-flash envelope at ageS seconds after the activation started: { gain (x the settled glow emission), white (0..1
- * toward white of the same brightness), sat (colour saturation, always 1), albedo (0..1: share of the glow-tinted
- * surface colour, the rest the resting tissue colour), flash (0..1) }. `u` (the place along the muscle or across the
- * area's band) is not used: the whole muscle / area lights at once; the argument stays so the callers and the shaders
- * keep one interface. calm: an opposing-action hint (always the settled glow); reduced: prefers-reduced-motion (a calm
- * ramp). Pure. */
-export function powerUpEnvelope(ageS, u = 0.5, { calm = false, reduced = false, floor = 0 } = {}, p = POWER_UP) {
-  if (calm) return { gain: 1, white: 0, sat: 1, albedo: 1, flash: 0 };
-  const a = Number.isFinite(ageS) ? Math.max(0, ageS) : 1e3;
-  // 22 November 2026 (LOOK2, POWER_UP.areaStrikeFloor): `floor` (0..1) is where the light starts (an area: the light it
-  // already shows); the strike and the reduced ramp rise from there, never from below it.
-  const f = Number.isFinite(floor) ? Math.min(1, Math.max(0, floor)) : 0;
-  if (reduced) { const r = smoothstep(0, p.reducedRampS, a); return { gain: f + (1 - f) * r, white: 0, sat: 1, albedo: r, flash: 0 }; }
-  const flash = powerUpFlash(a, {}, p);
-  const on = a < p.strikeS ? f + (1 - f) * a / p.strikeS : 1;
-  // 18 November (MAP): the neon blink (powerUpBlink) scales the light; the surface colour stays (albedo).
-  return { gain: on * (1 + p.flashGain * flash) * powerUpBlink(a), white: p.flashWhite * flash, sat: 1, albedo: p.strikeAlbedo + (1 - p.strikeAlbedo) * on, flash };
+/** Display gain and surface tint for one point of a simulated activation. */
+export function powerUpEnvelope(ageS, distance = 0.5, { calm = false, reduced = false } = {}) {
+  const gain = calm ? 1 : activationWaveGain(distance, ageS, reduced);
+  return { gain, white: 0, sat: 1, albedo: gain, flash: 0 };
 }
 
 
@@ -1792,26 +1780,14 @@ export function shudderGlsl(name = 'nsShudder', o = SHUDDER) {
     `  float ky = 0.62 * sin( ${f(tau * o.hz1 * 1.11)} * t + 2.9 ) + 0.38 * sin( ${f(tau * o.hz2 * 0.93)} * t + 0.4 );\n` +
     `  return vec3( n, kx * ${f(o.keyScale)}, ky * ${f(o.keyScale)} ) * amp;\n}`;
 }
-/** GLSL of the neon flash: `vec4 <name>( float age, float u, float calm, float reduced )` -> (gain, white, sat, albedo),
- * the same rule as powerUpEnvelope, and `float <name>Flash( float age, float calm, float reduced )` (powerUpFlash). */
-export function powerUpGlsl(name = 'nsPowerUp', p = POWER_UP, { floor = 0 } = {}) {
+/** GLSL equivalent of powerUpEnvelope, with the existing material interface. */
+export function powerUpGlsl(name = 'nsPowerUp') {
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) throw new Error('ns:colors_glsl: name must be a GLSL identifier');
-  const f = glslFloat;
-  // 22 November 2026 (LOOK2): the light's starting floor (POWER_UP.areaStrikeFloor on an area), as powerUpEnvelope: a
-  // number, or (second pass) the name of a float uniform set per area as its light starts
-  const flU = typeof floor === 'string' && /^[A-Za-z_][A-Za-z0-9_]*$/.test(floor) ? floor : null;
-  const fl = flU ? 0 : Number.isFinite(floor) ? Math.min(1, Math.max(0, floor)) : 0;
-  const from = (x) => (flU ? `${flU} + ( 1.0 - ${flU} ) * ${x}` : `${f(fl)} + ${f(1 - fl)} * ${x}`);
   return [
-    powerUpBlinkGlsl(`${name}Blink`), // 18 November (MAP): the neon blink
-    `float ${name}Flash( float age, float calm, float reduced ) { if ( calm > 0.5 || reduced > 0.5 ) return 0.0; float a = max( age, 0.0 ); return a < ${f(p.strikeS)} ? a / ${f(p.strikeS)} : exp( -( a - ${f(p.strikeS)} ) / ${f(p.flashTau)} ); }`,
-    `vec4 ${name}( float age, float u, float calm, float reduced ) {`,
-    '  if ( calm > 0.5 ) return vec4( 1.0, 0.0, 1.0, 1.0 );',
-    '  float a = max( age, 0.0 );',
-    `  if ( reduced > 0.5 ) { float r = smoothstep( 0.0, ${f(p.reducedRampS)}, a ); return vec4( ${from('r')}, 0.0, 1.0, r ); }`,
-    `  float flash = ${name}Flash( a, 0.0, 0.0 );`,
-    `  float on = a < ${f(p.strikeS)} ? ${from(`a / ${f(p.strikeS)}`)} : 1.0;`,
-    `  return vec4( on * ( 1.0 + ${f(p.flashGain)} * flash ) * ${name}Blink( a ), ${f(p.flashWhite)} * flash, 1.0, ${f(p.strikeAlbedo)} + ${f(1 - p.strikeAlbedo)} * on );`,
+    ACTIVATION_WAVE_GLSL,
+    'vec4 ' + name + '( float age, float distance, float calm, float reduced ) {',
+    '  float gain = calm > 0.5 ? 1.0 : reduced > 0.5 ? nsWaveReducedGain( age ) : nsWaveMask( distance, nsWaveRadius( age ) );',
+    '  return vec4( gain, 0.0, 1.0, gain );',
     '}'
   ].join('\n');
 }

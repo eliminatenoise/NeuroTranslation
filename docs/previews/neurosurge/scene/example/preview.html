@@ -39,7 +39,7 @@
   <canvas id="ns-canvas" class="ns-canvas" tabindex="0"
           aria-label="NeuroSurge game view. You move a simulated body and brain with game controls (no real stimulation or decoding)."
           aria-describedby="ns-game-keys"></canvas>
-  <p id="ns-game-keys" class="ns-sr-only">Press F to open the Command box. Type a movement or ask for recorded brain activity. <span id="ns-camera-key-help">Press C to open the recorder. Choose Live camera, Recorded video or Timed pictures.</span> Choose Electrical activity or press M to show the simulated signal paths. Press Escape for controls and settings.</p>
+  <p id="ns-game-keys" class="ns-sr-only">Press F to open the Command box. Type a movement, choose Browse movements or ask for recorded brain activity. <span id="ns-camera-key-help">Press C to open the recorder. Choose Live camera, Recorded video or Timed pictures.</span> Choose Electrical activity or press M to show the simulated signal paths. Press Escape for controls and settings.</p>
   <div id="ns-hud" class="ns-hud-root"></div>
   <div id="ns-device-touch" class="ns-device-touch" role="group" aria-label="Touch controls" hidden>
     <div class="ns-device-motion" role="group" aria-label="Move the selected limb">
@@ -83,6 +83,30 @@
       <button type="submit">Move</button>
       <button type="button" data-speak aria-describedby="ns-voice-help">Use voice</button>
       <button type="button" data-close>Cancel</button>
+    </menu>
+    <details data-movement-picker>
+      <summary>Browse movements</summary>
+      <div data-movement-filters>
+        <div>
+          <label for="ns-movement-area">Body area</label>
+          <select id="ns-movement-area">
+            <option value="arm">Shoulder and elbow</option>
+            <option value="hand">Wrist and fingers</option>
+            <option value="leg">Hip and knee</option>
+            <option value="foot">Ankle and toes</option>
+          </select>
+        </div>
+        <div>
+          <label for="ns-movement-side">Side</label>
+          <select id="ns-movement-side">
+            <option value="right">Right</option>
+            <option value="left">Left</option>
+          </select>
+        </div>
+      </div>
+      <div data-movement-choices role="group" aria-label="Movements for the selected area and side"></div>
+    </details>
+    <menu>
       <button type="submit" data-find-body>Find body recording</button>
       <button type="submit" data-find-hand>Find hand recording</button>
       <button type="submit" data-grip-command>Preview grip</button>
@@ -100,7 +124,7 @@
       <button type="submit" data-match-reach>Match my arm reach</button>
     </menu>
     <div data-body-results role="group" aria-label="Matching whole-body recordings" hidden></div>
-    <details><summary>Command examples</summary>
+    <details><summary>More command help</summary>
       <p>Type “bend my left index finger”, “curl my right big toe” or “turn my left palm down”. Use “both” for the same movement on both sides. Use “while” to move different parts together and “then” to move in order. You can join up to four steps. A new command or a movement key stops the remaining steps.</p>
       <p>“Repeat last virtual command” runs your last movement or sequence from the body’s current pose. “Replay my take” plays a saved recording.</p>
       <p>For the shoulder or hip, try “raise my right arm” or “lift my left thigh”. You can also say “swing my right arm out to the side”, “swing my left thigh down and back” or “turn my left thigh outward”.</p>
