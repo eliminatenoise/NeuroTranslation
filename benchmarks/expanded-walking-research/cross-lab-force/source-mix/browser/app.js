@@ -178,6 +178,11 @@ if (location.protocol === "file:") document.querySelector("#download").hidden = 
 select.addEventListener("change", restore);
 document.querySelector("#reset").addEventListener("click", restore);
 testGroup.addEventListener("change", updateBenchmarks);
+// On Back or Forward, the browser may restore form values after the initial render.
+window.addEventListener("pageshow", () => requestAnimationFrame(() => {
+  updateForecast();
+  updateBenchmarks();
+}));
 new ResizeObserver(draw).observe(canvas);
 restore();
 updateBenchmarks();

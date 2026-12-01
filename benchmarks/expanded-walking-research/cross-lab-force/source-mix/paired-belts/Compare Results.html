@@ -1543,6 +1543,8 @@ function refresh() {
 }
 endpoint.addEventListener('change', refresh);
 head.addEventListener('change', refresh);
+// Read the controls again after the browser has restored a history entry.
+window.addEventListener('pageshow', () => requestAnimationFrame(refresh));
 refresh();
 </script>
 </body>
