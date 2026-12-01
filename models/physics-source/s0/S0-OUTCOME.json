@@ -1,0 +1,507 @@
+{
+ "schema": "physics-source-s0-outcome",
+ "recorded_utc": "2026-12-01T09:12:55Z",
+ "kind": "outcome record of step S0. Every walk value in it is simulated: a body model in a physics engine. No measured value of the test group was read.",
+ "what_this_is": "The outcome of step S0 (feasibility) of the physics-source protocol, version 1, after lead decision 12 closed the G4 time box. Each number is copied from the record named beside it; the sha256 of every record is in the block sources. This file adds no result and changes no earlier record.",
+ "protocol": {
+  "version": 1,
+  "PROTOCOL.json_sha256": "6dc2af9f1b77c7e86ba86a607a57bccfb6de3da408571fb289a9f654cae4e13b",
+  "PROTOCOL.md_sha256": "a8a575d3a97a199967a653617e647f34aa4cf60c87d65c2ac87501a46fc499ef",
+  "PROTOCOL-SIMPLE.md_sha256": "9b94c504defb590af4a1cf345abf66a59c1d33b092ff5e84c5408d417ac73d69",
+  "go_no_go_section": "7.7 go/no-go and 12 steps",
+  "source": "PROTOCOL.json; FEASIBILITY.json"
+ },
+ "outcome": {
+  "step": "S0",
+  "result": "NO-GO for protocol version 1",
+  "go_no_go_of_the_feasibility_record": "no-go: negative feasibility result (PROTOCOL.md 7.7 stop rule)",
+  "rule": ">= 128 distinct passing bodies from one clean generator (G4, G1 or G1-cal) meeting the corpus criteria and covering >= 80% of every factor range; G3c/G3f need >= 75% of their bodies passing; else G1-cal once; else stop, keep the test group sealed, publish the negative feasibility result",
+  "rule_source": "GATE-THRESHOLDS-P12.json, field go_no_go; PROTOCOL.md section 7.7",
+  "passing_bodies_needed": 128,
+  "generators_passed": [],
+  "passing_bodies": {
+   "G4": 11,
+   "G1": 0,
+   "G1-cal": 0
+  },
+  "stop_rule_state": {
+   "G4": "fails: 11 passing bodies of 600 (rule: at least 128), one run inside its time box",
+   "G1": "fails (part 0c): the nominal body never walks, no body solved",
+   "G1-cal": "fails: the one proper try (lead decision 2) does not walk the nominal body for 12 s",
+   "G1-cal early run (part 0e)": "reported, not counted (lead decision 2)",
+   "G3c": "not run: it runs only if G4 passes",
+   "result": "the work stops; the test group stays sealed; the negative feasibility result is published by the lead"
+  },
+  "decided_by": "the one G4 table run, the G1 result and the one G1-cal try, as recorded in FEASIBILITY.json at 2026-11-28T00:46:26Z; made final by lead decision 12, recorded 2026-12-01T09:02:45Z, which closed the G4 time box without a further table run",
+  "steps_after_s0": "not started",
+  "test_group": "sealed and unread",
+  "source": "FEASIBILITY.json; GENERATORS-PASSED.json; GATE-THRESHOLDS-P12.json; LEAD-DECISIONS.json"
+ },
+ "g4": {
+  "kind": "simulated, reference-tracking",
+  "what": "muscle-driven tracking of reference walks of the training people; one table run, judged once",
+  "pass": false,
+  "run": {
+   "bodies": "B0000-B0599",
+   "bodies_run": 600,
+   "walks": 1800,
+   "walk_s": 12,
+   "setting": "B52",
+   "setting_sha256": "d1e167000b592745641e424ea66d2ee9aed27e719d141e014781ecef09a288be",
+   "mujoco": "3.17.0",
+   "reference_pool_walks": 54,
+   "plan": "G4-GENERATION-PLAN.json",
+   "pilot": "G4-PILOT.json",
+   "result": "G4-GENERATION-RESULT.json",
+   "result_sha256": "14cb0247ba7d8bad5934f7ac537dba4481762e48bbc542f8b5702e8282a2ff9e"
+  },
+  "bodies_run": 600,
+  "walks": 1800,
+  "walks_lasting_12_s": 1089,
+  "walks_passing": 97,
+  "bodies_by_passing_walks": {
+   "0": 516,
+   "1": 73,
+   "2": 9,
+   "3": 2
+  },
+  "body_rule": "a body passes if at least 2 of its walks pass the per-walk gate; only passing walks enter the corpus",
+  "bodies_passing_protocol_rule": 11,
+  "passing_bodies_protocol_rule": [
+   "B0030",
+   "B0086",
+   "B0110",
+   "B0118",
+   "B0170",
+   "B0230",
+   "B0282",
+   "B0343",
+   "B0394",
+   "B0402",
+   "B0428"
+  ],
+  "bodies_passing_repeated_reference_counted_once": 8,
+  "passing_bodies_repeated_reference_counted_once": [
+   "B0030",
+   "B0086",
+   "B0170",
+   "B0282",
+   "B0343",
+   "B0394",
+   "B0402",
+   "B0428"
+  ],
+  "bodies_passing_only_by_a_repeated_reference": [
+   "B0110",
+   "B0118",
+   "B0230"
+  ],
+  "repeated_reference": {
+   "what": "the hash rule of the protocol can draw one reference walk for two of the three walks of a body; the controller is deterministic, so those two walks are one walk counted twice",
+   "bodies_with_a_repeated_reference": 33,
+   "of_bodies": 600,
+   "derived_from": "BODY-PASS-REGISTER.json: the three references of each body in failure_register, and the references of the passing walks of the passing bodies",
+   "the_review_counted": "33 of 600",
+   "agrees_with_the_review": true
+  },
+  "passing_bodies_needed": 128,
+  "rules": {
+   "passing_bodies_at_least_128": false,
+   "coverage_at_least_80_percent_of_every_factor_range": false,
+   "corpus_criteria": false
+  },
+  "reference_pool_walks": 54,
+  "reference_people_with_a_passing_walk": 13,
+  "failed_criteria_counts_over_all_walks": {
+   "no_fall": 711,
+   "speed": 590,
+   "cadence": 1166,
+   "peak_force": 1582,
+   "stance_time": 1454,
+   "double_support": 804,
+   "flight": 759,
+   "closure": 302,
+   "tracking_residual": 302,
+   "error": 0
+  },
+  "failed_criteria_counts_over_walks_lasting_12_s": {
+   "no_fall": 0,
+   "speed": 35,
+   "cadence": 460,
+   "peak_force": 871,
+   "stance_time": 743,
+   "double_support": 251,
+   "flight": 76,
+   "closure": 0,
+   "tracking_residual": 0,
+   "error": 0
+  },
+  "medians_over_walks_lasting_12_s": {
+   "stance_peak_median_bw": 1.2839409131867883,
+   "stance_peak_p99_bw": 1.8891985216476195,
+   "speed_m_s": 1.1000416476164652,
+   "cadence_steps_min": 126.0,
+   "double_support_median": 0.25539482921244094,
+   "residual_force_rms_bw": 0.04576399975479919
+  },
+  "corpus_over_passing_walks_of_passing_bodies": {
+   "rows": 4022,
+   "traversals": 49,
+   "joint_box_share": 0.8856290402784684,
+   "onset_rate_per_plate": {
+    "1": 0.9387755102040817,
+    "2": 1.1020408163265305
+   },
+   "onset_rate_ok_per_plate": {
+    "1": true,
+    "2": false
+   },
+   "criteria": {
+    "joint_box": true,
+    "onset_rate": false
+   },
+   "pass": false
+  },
+  "first_walk_finished_utc": "2026-11-27T23:56:07Z",
+  "last_walk_finished_utc": "2026-11-28T00:41:50Z",
+  "core_hours": 5.71,
+  "pilot_before_the_run_on_64_development_bodies": {
+   "B52": {
+    "walks": 192,
+    "walks_lasting_12_s": 116,
+    "walks_passing": 6,
+    "bodies_passing": 1
+   },
+   "B53": {
+    "walks": 192,
+    "walks_lasting_12_s": 120,
+    "walks_passing": 12,
+    "bodies_passing": 0
+   }
+  },
+  "controller_departs_from_the_protocol_text": "the protocol describes proportional-derivative joint torques followed by static optimisation; the controller that walks solves one bounded least-squares problem for the 80 activations and the 6 root residual components every 10 ms, with foot-placement feedback, and its residual caps are half the protocol caps. Recorded in G4C-ENGINEERING.json; whether this needs protocol version 2 is for the separate reviewer.",
+  "blocker": "three things together. 711 of 1800 walks fall before 12 s. Among the 1089 walks that last, the stance peak force is outside its limit for 871 (the tracked walks land harder than the gate allows: median stance peak 1.00-1.30 body weights and 99th percentile at most 1.50), the stance time for 743 and the cadence for 460. Leaving out the peak-force criterion alone would give 60 bodies with 2 walks that fail nothing else, still under 128 (diagnostics; arithmetic, not a gate result). The falls grow with the walking-speed factor: 80% of the walks last in the lowest third of the speed factor and 39% in the highest third.",
+  "source": "FEASIBILITY.json, per_generator.G4; G4-GENERATION-RESULT.json; BODY-PASS-REGISTER.json; G4-GENERATION-PLAN.json; G4-PILOT.json"
+ },
+ "coverage": {
+  "what": "share of each factor range covered by the passing bodies of the G4 table run (simulated bodies)",
+  "needed_share_of_every_range": 0.8,
+  "share_of_range": {
+   "stature": 0.5614908839999999,
+   "bmi": 0.9333815480000001,
+   "thigh_shank_ratio": 0.869056693,
+   "foot_length": 0.852447155,
+   "pelvis_width": 0.887161008,
+   "strength_base": 0.728645341,
+   "vmax": 0.970904576,
+   "contact_time_constant": 0.713124458,
+   "friction": 0.6555183179999999,
+   "speed_factor": 0.752540392
+  },
+  "factors": 10,
+  "factors_at_or_above_the_needed_share": 5,
+  "factors_meeting": [
+   "bmi",
+   "foot_length",
+   "pelvis_width",
+   "thigh_shank_ratio",
+   "vmax"
+  ],
+  "factors_not_meeting": [
+   "contact_time_constant",
+   "friction",
+   "speed_factor",
+   "stature",
+   "strength_base"
+  ],
+  "rule_met": false,
+  "source": "G4-GENERATION-RESULT.json, coverage"
+ },
+ "g1": {
+  "kind": "simulated, generated",
+  "pass": false,
+  "walks_judged": 9,
+  "walks_passing": 0,
+  "failed_criteria_counts": {
+   "no_fall": 9,
+   "speed": 7,
+   "cadence": 9,
+   "peak_force": 8,
+   "stance_time": 8,
+   "double_support": 9,
+   "flight": 9,
+   "closure": 0,
+   "tracking_residual": 0,
+   "external_force": 0
+  },
+  "bodies_run": "nominal only: B0000-B0127 start from the nearest solved body (protocol 7.5) and no body is solved",
+  "best_survival_s_at_the_rollout_cap": 3.1,
+  "best_survival_s_at_16_times_the_cap": 4.18,
+  "core_hours": 3.8372867864468008,
+  "gate_note": "judged in part 0e with the plates 1-4 gate file; all 9 walks fail the no-fall criterion, which does not depend on the plates",
+  "source": "FEASIBILITY.json, per_generator.G1 and decision.why. That record names its own sources (S0-PART-0C-RECORD.json; walks re-recorded and re-judged in GATE-APPLIED-EXISTING.json), which are private records of the track and are not in the repository."
+ },
+ "g1_cal": {
+  "kind": "simulated, generated, calibrated",
+  "pass": false,
+  "tries_allowed_by_the_rule": "once",
+  "rollouts": 6000,
+  "rollout_cap": 6000,
+  "best_rollout_survival_s": 3.83,
+  "max_survival_any_rollout_s": 3.83,
+  "best_rollout_lasts_12_s": false,
+  "per_walk_gate_failed": [
+   "no_fall",
+   "speed",
+   "cadence",
+   "peak_force",
+   "stance_time",
+   "double_support",
+   "flight"
+  ],
+  "nominal_body_passes": false,
+  "table_bodies_run": 0,
+  "objective": "t_s + EPS x Q",
+  "limits_stated_in_the_plan": [
+   "among rollouts that fall, the gate targets act only between rollouts of exactly equal length; the search is in effect a search for a walker that lasts, and the gate targets shape it only once rollouts reach 12 s",
+   "the restart rule counts a gain only above 0.01 in J, so a gain in Q alone does not reset its counter (rule unchanged from G1)",
+   "G1 with its own objective reached 3.1 s in 6,000 rollouts and 4.18 s at 16 times the cap (S0 part 0c)"
+  ],
+  "early_run_reported_not_counted": {
+   "rollouts": 6000,
+   "best_rollout_survival_s": 0.99,
+   "max_survival_any_rollout_s": 2.97,
+   "pass": false,
+   "note": "the penalty units (2 s of survival each) let short rollouts with few stances score well; survival, the binding criterion, never exceeded 3 s, below the 8 s no-fall rule, as for G1"
+  },
+  "source": "G1CAL-PROPER-TRY.json; G1CAL-PROPER-TRY-PLAN.json; FEASIBILITY.json, per_generator"
+ },
+ "generators": {
+  "passed": [],
+  "clean_generators_judged_failed": [
+   "G4",
+   "G1",
+   "G1-cal"
+  ],
+  "not_judged": {
+   "G3c": "runs only if G4 passes (protocol 7.5, lead decision 10); G4 did not pass, so no G3c walk was made",
+   "G3f": "driven by the G4 tracker; private, scores only; not run",
+   "G2": "outside the go/no-go (lead decision 9)",
+   "SLIP": "optional control; not run"
+  },
+  "source": "GENERATORS-PASSED.json; FEASIBILITY.json, per_generator"
+ },
+ "time_box": {
+  "what": "the two days the protocol gives G4 (section 7.5); lead decision 1 gave G4 the rest of it",
+  "began_utc_about": "2026-11-27T13:49Z",
+  "days": 2,
+  "ends_utc_about": "2026-11-29T13:49Z",
+  "first_table_run_last_walk_finished_utc": "2026-11-28T00:41:50Z",
+  "hours_into_the_box_at_that_time_derived": 10.88,
+  "hours_of_the_box": 48.0,
+  "hours_left_at_the_feasibility_record": 37.0,
+  "feasibility_record_utc": "2026-11-28T00:46:26Z",
+  "decision_11": {
+   "recorded_utc": "2026-11-28T01:15:58Z",
+   "allowed": "one further engineering attempt on development material inside the box, a setting frozen in a committed plan record, a confirmation pilot on development bodies B0664 to B0727, and one more table run only with at least 14 passing bodies of 64 in that pilot",
+   "engineering_ends_utc": "2026-11-28T20:00Z",
+   "all_computing_before_utc": "2026-11-29T13:49Z",
+   "confirmation_bodies_needed": 14
+  },
+  "further_attempt": {
+   "first_run_started_utc": "2026-11-28T01:18:47Z",
+   "last_run_finished_utc": "2026-11-28T02:53:50Z",
+   "hours_into_the_box_at_the_last_run_derived": 13.08,
+   "stopped": "the work was interrupted for a reason unrelated to any result (the lead's statement, decision 12); the run records show only that no run exists after the last one",
+   "setting_frozen": false,
+   "plan_record_committed": false,
+   "confirmation_walks_on_B0664_to_B0727": 0,
+   "table_body_walks_after_the_first_table_run": 0
+  },
+  "closed_by": {
+   "lead_decision": 12,
+   "recorded_utc": "2026-12-01T09:02:45Z",
+   "how": "work resumed on 1 December 2026, after both limits of decision 11 had passed; the limits are applied as written and are not extended; no setting had been frozen and no confirmation or table walk had been made, so the first table run's result stands",
+   "settles": "how the G4 time box closed, and the outcome of step S0 for protocol version 1"
+  },
+  "not_used_up": "the box was not used up by work: the last run of the attempt finished 13.08 hours into the 48-hour box, and the rest of the box passed with no run",
+  "code_check_after_the_box": {
+   "started_utc": "2026-12-01T08:41:19Z",
+   "finished_utc": "2026-12-01T08:43:09Z",
+   "wall_s": 110.1,
+   "bodies": 8,
+   "distinct_walks": 23,
+   "walks_identical_to_the_first_run_code": 23,
+   "what": "one run of the committed development code with the first run's setting on development bodies, made after decision 11's limit for computing and before decision 12 was recorded, to check that the code gives the same walks as the first run's code. It is not a development run, was used for no choice and changes no result."
+  },
+  "source": "G4-GENERATION-PLAN.json, time_box; G4-GENERATION-RESULT.json, timing; FEASIBILITY.json, decision.g4_time_box; LEAD-DECISIONS.json, decisions 1, 11 and 12; G4D-DEVELOPMENT.json"
+ },
+ "development_attempt": {
+  "kind": "simulated, reference-tracking; development only",
+  "supports_no_claim": "These records support no claim. They are development numbers of an attempt that was interrupted before any setting was frozen; every value is simulated; every run was judged with the frozen gate in view and later settings were chosen with those verdicts in view; the best run is the best of 26 tries on 16 bodies, so it says nothing reliable about a table run.",
+  "development_runs": 26,
+  "regression_runs": 1,
+  "development_runs_on_64_bodies": 2,
+  "development_runs_on_16_bodies": 24,
+  "development_runs_by_bodies_passing_protocol_rule": {
+   "0": 16,
+   "1": 7,
+   "2": 2,
+   "3": 1
+  },
+  "best_development_run": {
+   "label": "C21-ff10-eventshare-unload50-dev16",
+   "bodies": 16,
+   "bodies_passing_protocol_rule": 3,
+   "bodies_passing_repeated_reference_counted_once": 3,
+   "reading": "the highest of 26 development runs, chosen after seeing them; 16 bodies; no confirmation walk was made"
+  },
+  "first_run_controller_on_the_development_bodies": {
+   "bodies": 64,
+   "bodies_passing_protocol_rule": 1,
+   "bodies_passing_repeated_reference_counted_once": 1,
+   "on_the_16_screening_bodies_bodies_passing_protocol_rule": 0
+  },
+  "setting_keys_changed_from_the_first_run_setting": {
+   "reference_kw.flat_w": 1,
+   "reference_kw.heel_deg": 1,
+   "reference_kw.heel_pre": 1,
+   "reference_kw.td_v_w": 1,
+   "reference_kw.w_zacc": 7,
+   "tracker_kw.az_up_g": 14,
+   "tracker_kw.foot_force_az_up_g": 1,
+   "tracker_kw.foot_force_ramp": 1,
+   "tracker_kw.foot_force_share": 3,
+   "tracker_kw.land_soft_names": 1,
+   "tracker_kw.land_soft_post_s": 1,
+   "tracker_kw.land_soft_pre_s": 1,
+   "tracker_kw.land_soft_w": 1,
+   "tracker_kw.swing_z_ki": 1,
+   "tracker_kw.tick_ms": 2,
+   "tracker_kw.unload_lift_bw": 1,
+   "tracker_kw.unload_lift_frac": 1,
+   "tracker_kw.w_foot_force": 15,
+   "tracker_kw.w_foot_unload": 3,
+   "tracker_kw.w_swing_names": 1
+  },
+  "code_commit": "644d329",
+  "enters_the_outcome": false,
+  "source": "G4D-DEVELOPMENT.json"
+ },
+ "test_group": {
+  "state": "sealed and unread",
+  "feasibility_record": "sealed (not bound; no byte opened)",
+  "bound": false,
+  "test_group_bytes_opened": 0,
+  "reserved_bytes_opened": 0,
+  "at_decision_12": {
+   "test_group_bytes_opened": 0,
+   "reserved_bytes_opened": 0
+  },
+  "in_the_development_attempt": {
+   "test_group_bytes_opened": 0,
+   "reserved_bytes_opened": 0
+  },
+  "source": "S0-PART-0F-RECORD.json; FEASIBILITY.json; LEAD-DECISIONS.json, decision 12; G4D-DEVELOPMENT.json, not_done"
+ },
+ "steps_after_s0": {
+  "steps_of_the_protocol": [
+   "S0",
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "S6"
+  ],
+  "not_started": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "S6"
+  ],
+  "schedule_in_the_feasibility_record": "not scheduled: the go/no-go is no-go. The numbers below say what S2-S5 would cost if a clean generator passed.",
+  "corpus_in_the_feasibility_record": "blocked: no generator passed",
+  "weights_trained_in_the_part_that_made_the_feasibility_record": "none",
+  "downloads_in_that_part": "none",
+  "source": "PROTOCOL.json, steps; FEASIBILITY.json, eta; S0-PART-0F-RECORD.json"
+ },
+ "review_of_the_first_table_run": {
+  "what": "the verdict of a separate reviewer on the first table run and its records, given before decision 11. A private record of the track, not in the repository; it is given here by its sha256, and the sentences below are quoted from it.",
+  "sha256": "1658d8829470546aee8919e1eae43c7a3e6283ef1fc6626d44f2a4430e420695",
+  "pass": true,
+  "problems": 10,
+  "problems_by_severity": {
+   "minor": 10
+  },
+  "a_later_version_needs": [
+   "Decisions 2, 4, 7 and 8: these need protocol version 2.",
+   "BINDING revision 2 cannot carry them, because section 4 limits the binding to seven items and the binding says it may add no rule.",
+   "The G4 controller as built needs version 2 for the same reason.",
+   "Decision 3 is partly covered by section 6 (\"the committed adapter governs\"), but belongs in version 2 too.",
+   "As the outcome is no-go and the test group stays sealed, version 2 is only needed if the track resumes; until then the published negative result must list these as departures.",
+   "A further run needs its own plan record committed first.",
+   "Any pass from it would be a pass chosen after a judged run, would have to say so, and would still need version 2.",
+   "The one G1-cal try is spent."
+  ],
+  "on_the_time_box": "The lead must therefore either record that the box is closed early or wait for it to end before publishing.",
+  "the_published_negative_result_must_say": [
+   "which controller was actually built, with its halved force caps and a residual that sits at its cap;",
+   "that references came from 54 walks;",
+   "that 11 bodies passed, or 8 if a repeated reference is counted once;",
+   "that this was one run after about 11 of 48 hours;",
+   "that the G1-cal objective was length-first;",
+   "that the test group is sealed."
+  ],
+  "the_published_negative_result_may_not_say": "It may not say G4 used up its time box or that the protocol's G4 was the one judged.",
+  "numbers_the_review_gives": {
+   "force_caps_percent_of_body_weight": [
+    3.0,
+    3.0,
+    2.5
+   ],
+   "force_cap_of_the_protocol_percent_of_body_weight": 10.0,
+   "median_share_of_control_steps_with_the_residual_at_a_cap_in_passing_walks_percent": 97.6,
+   "reference_walks_used": 54,
+   "reference_walks_the_binding_lists": 159,
+   "bodies_with_a_repeated_reference": "33 of 600",
+   "passing_bodies_with_a_repeated_reference_counted_once": 8,
+   "plate_2_onsets_per_traversal": "54/49 = 1.1020 against a maximum of 1.1",
+   "note": "these are the reviewer's numbers, simulated values included. The halved force caps are also in G4C-ENGINEERING.json (\"residual force caps halved (3%, 3%, 2.5% of body weight)\"). The share of control steps with the residual at a cap is the reviewer's own count and is in no committed record."
+  },
+  "state_now": "the time box is closed (lead decision 12), so the condition of the review on the unused box is settled; the departures the review lists apply to any published text of this outcome, and a later attempt is a new protocol version with its own admission"
+ },
+ "earlier_records_not_rewritten": {
+  "FEASIBILITY.json": "its g4_time_box block gives the box as it stood at 2026-11-28T00:46:26Z (37.0 hours left, not used by that record). The block is dated and is not false; the file is pinned by S0-PART-0F-RECORD.json and is not changed. Its list ideas_not_tried is as of the same time. Development runs of the later attempt then tried per-foot force rows (w_foot_force), a soft-landing term (land_soft_w), other values of the reference vertical-acceleration weight (w_zacc) and a 5 ms control tick (tick_ms); a search over several development bodies was written (g4d_search.py) and produced no output. All of that is development only.",
+  "S0-PART-0F-RECORD.json": "describes the same state at the same time and is not changed",
+  "LEAD-DECISIONS.json": "decisions 1 to 11 are unchanged; decision 12 was appended",
+  "GATE-THRESHOLDS-P12.json": "not changed; the judge is not changed"
+ },
+ "lead_decisions": {
+  "file": "LEAD-DECISIONS.json",
+  "sha256_with_decision_12": "2256b3aa5b560abb8a18304cebb0dc810cb46fc252653f9b6f8ab4f7b8d9d68b",
+  "decisions": 12,
+  "decision_12_recorded_utc": "2026-12-01T09:02:45Z"
+ },
+ "sources": {
+  "../ALLOCATION.json": "295b01b51bf3dcad7eafe0dbf52dc11814e5bcc90499597994aa14d2c7594d21",
+  "../PROTOCOL-SIMPLE.md": "9b94c504defb590af4a1cf345abf66a59c1d33b092ff5e84c5408d417ac73d69",
+  "../PROTOCOL.json": "6dc2af9f1b77c7e86ba86a607a57bccfb6de3da408571fb289a9f654cae4e13b",
+  "../PROTOCOL.md": "a8a575d3a97a199967a653617e647f34aa4cf60c87d65c2ac87501a46fc499ef",
+  "BODY-PASS-REGISTER.json": "f30ce96862fdcc5890613dae4cd322c83d005cbb5c25a87d553808d64a5037ba",
+  "FEASIBILITY.json": "36cda2a3e7e836fab06f32aaffc80a5cd0523230cec11e2816761e931ec85817",
+  "G1CAL-PROPER-TRY-PLAN.json": "bb8e7dc55dd2da00ca25773efd5c438dc393c3af05449605e21bf27ded919fbe",
+  "G1CAL-PROPER-TRY.json": "31c071c18934f0f88fb69e5d46118595295ae5443fd3895941a740931200d345",
+  "G4-GENERATION-PLAN.json": "0d157b66f49c9b36b1276c5abb3cff55a48747c648f30d6c39fc782e12257e77",
+  "G4-GENERATION-RESULT.json": "14cb0247ba7d8bad5934f7ac537dba4481762e48bbc542f8b5702e8282a2ff9e",
+  "G4-PILOT.json": "da50eab7f27658c8c9e032c1d3f42a981310ffb2986d11b6628fd129113e055d",
+  "G4C-ENGINEERING.json": "65b85af429f038a643b50f7ce2150878df2ef9dd4de222127ac27e5c32414239",
+  "G4D-DEVELOPMENT.json": "0057821f141051c914b1be2305afb9079a9229394b103482e32fc39b3f6bb48e",
+  "GATE-THRESHOLDS-P12.json": "89c9e3e8eaa7e8a2c3a38ac358e66d91d9dc0d10a2e16ee554e3d5a01dc00fc1",
+  "GENERATORS-PASSED.json": "22cfa55838622b38dd3dc5a94876b528c3f2caeec7dd72a412f0c3806d3b6268",
+  "LEAD-DECISIONS.json": "2256b3aa5b560abb8a18304cebb0dc810cb46fc252653f9b6f8ab4f7b8d9d68b",
+  "S0-PART-0F-RECORD.json": "c948c5c8e4c93519194d22117fcd9b7042c7e338411e8106dc7e0b88c0f25ffd"
+ }
+}
