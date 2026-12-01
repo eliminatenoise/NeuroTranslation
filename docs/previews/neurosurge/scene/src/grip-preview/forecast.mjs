@@ -16,9 +16,11 @@ export function fictionalHistory(preset) {
 
 // Mirror the portable scorer: URL/mail-like chunks are removed before lexing,
 // and ASCII words must have complete boundaries even next to Unicode letters.
+// No lookbehind: Safari before 16.4 cannot parse one. The word is captured after
+// the start or one character outside the word set, which gives the same words.
 export function categoriesFor(text, model) {
   const cleaned = text.replaceAll('’', "'").toLowerCase().replace(/\S+(?:@|:\/\/)\S+/gu, ' ');
-  const words = cleaned.match(/(?<![\p{L}\p{N}_'])[a-z]+(?:'[a-z]+)?(?![\p{L}\p{N}_'])/gu) || [];
+  const words = Array.from(cleaned.matchAll(/(?:^|[^\p{L}\p{N}_'])([a-z]+(?:'[a-z]+)?)(?![\p{L}\p{N}_'])/gu), m => m[1]);
   const lookup = new Map(model.categories.flatMap((category, i) =>
     model.vocabulary[category].split(' ').map(word => [word, i])));
   return words.filter(word => lookup.has(word)).map(word => lookup.get(word));

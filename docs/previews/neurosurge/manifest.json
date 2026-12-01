@@ -1208,6 +1208,12 @@
       "source": "reviewed Lite archive"
     },
     {
+      "path": "scene/example/browser-compat.js",
+      "source": "Older browser support",
+      "bytes": 2786,
+      "sha256": "e9fcd73509b99cf1e4a6adab13e5c8ec59f0a307029fa083bcb5975a913513cc"
+    },
+    {
       "path": "scene/example/early-load.mjs",
       "bytes": 4832,
       "sha256": "44b183ee20aa56b049564954263631765c63ee9d1ab3c1374c144b42cc0ab84e",
@@ -1268,10 +1274,10 @@
       "sha256": "a6421e83b3fba0fcf625b1e62cce7aa290b6e8522e5c97908032282b9994bd03"
     },
     {
-      "path": "scene/example/play-62c28ae2a61716005766fe5120879147c8d3536e42c2ed5ffe30b48f194b11a2.mjs",
+      "path": "scene/example/play-e2d752fbad938bc330d30b09549323819d9f3a631c10815e7a17ec9dba3a4afc.mjs",
       "source": "Browser startup",
-      "bytes": 3790801,
-      "sha256": "62c28ae2a61716005766fe5120879147c8d3536e42c2ed5ffe30b48f194b11a2"
+      "bytes": 3795531,
+      "sha256": "e2d752fbad938bc330d30b09549323819d9f3a631c10815e7a17ec9dba3a4afc"
     },
     {
       "path": "scene/example/preview.css",
@@ -1281,8 +1287,8 @@
     },
     {
       "path": "scene/example/preview.html",
-      "bytes": 159146,
-      "sha256": "dde2cbb390a28d8c371868fbd43d39ff568db250f137ee473a76ed0bc0e45613",
+      "bytes": 159293,
+      "sha256": "5adacc855e1f9ba85647dccfa1905112cbe226121d1eb550892a55819e0d06f3",
       "source": "reviewed arm and thigh commands"
     },
     {
@@ -2141,8 +2147,8 @@
     },
     {
       "path": "scene/src/grip-preview/forecast.mjs",
-      "bytes": 4030,
-      "sha256": "60efd496c104f5a3ec8774196f280ab183496925b4d5f7e91eaf1ee4d814e60e",
+      "bytes": 4216,
+      "sha256": "6eed2ecb918caf0f6558c57197f06cec576e44d7c0358a0bfa6152f41e853dbe",
       "source": "reviewed Lite archive"
     },
     {
@@ -4202,8 +4208,8 @@
     {
       "path": "scene/src/ns-scene-canvas.mjs",
       "source": "NeuroSurge movement preview",
-      "bytes": 24152,
-      "sha256": "c944dd43467be7e063c414fab6ef38cd4064b88e3af74b6706cead931ffe3e69"
+      "bytes": 34244,
+      "sha256": "d051f735cea8ed9d3379f63e5ff5af8e6d5fef8f87fa448d36946952745b4621"
     },
     {
       "path": "scene/src/ns-scene-three.mjs",
@@ -4310,8 +4316,8 @@
     {
       "path": "tools/browser-startup/build.mjs",
       "source": "Browser startup",
-      "bytes": 5793,
-      "sha256": "2f9d9b28162f62c53d324659c6eee0dc3d4ec314d13f46dd6b5db104af4aaa60"
+      "bytes": 5806,
+      "sha256": "fb2eecf38a3cfe7483bb632fa68aedd51e0ad6654bd5b3147c641e73ee1cee5b"
     },
     {
       "path": "tools/browser-startup/package-lock.json",
@@ -4335,7 +4341,7 @@
       "path": "tools/browser-startup/sources.json",
       "source": "Browser startup",
       "bytes": 15019,
-      "sha256": "705e0d87ac3f0ab1bfec80c506ad831cf5c02668be2fdab31fa43f367f71dc02"
+      "sha256": "2dbddff256c170219119a1fcb0b37e3d4dd2f3e623353aaeb8833eb1deedd180"
     },
     {
       "path": "tools/browser-startup/test.mjs",
