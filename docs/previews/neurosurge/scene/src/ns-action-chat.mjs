@@ -246,6 +246,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
   const localModelLink = dialog.querySelector('[data-start-local-model]');
   if (localModelLink) localModelLink.hidden = Boolean(askTouch);
   const named = bindNamedTakes(dialog.querySelector('[data-named-takes]'), getLatestTake);
+  let lastVirtualSteps = null;
   let manifestRequest;
   let searchVersion = 0;
   const generated = bindWordMotion(dialog.querySelector('[data-word-motion]'), () => dismiss());
@@ -366,10 +367,9 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     reachStudy.reset();
     graspStudy.reset();
     wristForecast.reset();
-    if (!gripPanel.hidden) {
-      grip.reset();
-      field.value = '';
-    }
+    if (!gripPanel.hidden) grip.reset();
+    field.value = '';
+    message.textContent = '';
     form.hidden = false;
     dialog.setAttribute('aria-labelledby', 'ns-chat-label');
     dialog.setAttribute('aria-describedby', 'ns-chat-help');
@@ -398,10 +398,50 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     open();
   }
 
+  function submitVirtual(intent) {
+    if (!hasAvatarRig()) {
+      message.textContent = 'Wait for the avatar to finish loading.';
+      field.focus();
+      return;
+    }
+    // Remember only parsed muscle events and their grouping. Step labels can contain the player's words.
+    lastVirtualSteps = intent.type === 'muscle'
+      ? [[intent]]
+      : intent.steps.map(step => step.actions ?? [step.action]);
+    dismiss(intent);
+  }
+
+  function repeatVirtual() {
+    clearSearch();
+    if (!lastVirtualSteps) {
+      message.textContent = 'Try a movement first, such as “bend my right knee”. Then you can repeat it.';
+      field.focus();
+      return;
+    }
+    const bodyMap = getBodyMap();
+    const regionFor = id => bodyMap?.regions?.find(region => region.id === id);
+    const steps = [];
+    for (const movements of lastVirtualSteps) {
+      const actions = movements.map(move => regionFor(move.regionId)?.actions?.find(action => action.id === move.actionId));
+      if (actions.some(action => !action) || (movements.length > 1 && combinedMovementIssue(movements, regionFor))) {
+        message.textContent = 'The current body cannot repeat that movement. Enter another movement.';
+        field.focus();
+        return;
+      }
+      const label = actions.map(action => action.plainLabel || action.label).join(' + ');
+      steps.push(movements.length === 1 ? {action: movements[0], label} : {actions: movements, label});
+    }
+    submitVirtual(steps.length === 1 && steps[0].action ? steps[0].action : {type: 'sequence', steps});
+  }
+
   function submit(event) {
     event.preventDefault();
     const direct = !event.submitter || event.submitter === form.querySelector('button[type=submit]');
     const text = direct ? normalize(field.value) : '';
+    if (text === 'repeat last virtual command') {
+      repeatVirtual();
+      return;
+    }
     if(event.submitter?.hasAttribute('data-screen-target')||['touch a screen target','press a virtual pad','practise a screen target'].includes(text)){
       if(openPointView)dismiss(()=>openPointView('target'));
       else message.textContent='Point tracking is unavailable in this edition.';
@@ -698,12 +738,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     const bodyMap = getBodyMap();
     const sequence = resolveActionSequence(field.value, bodyMap);
     if (sequence?.steps) {
-      if (!hasAvatarRig()) {
-        message.textContent = 'Wait for the avatar to finish loading.';
-        field.focus();
-        return;
-      }
-      dismiss({type: 'sequence', steps: sequence.steps});
+      submitVirtual({type: 'sequence', steps: sequence.steps});
       return;
     }
     // Keep free catalogue searches such as “scooping then lifting”. A typed
@@ -797,7 +832,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
       findRecordings(false);
       return;
     }
-    dismiss(action);
+    submitVirtual(action);
   }
 
   function openRecording(clipId) {
@@ -852,7 +887,8 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
   on(dialog, 'cancel', e => { e.preventDefault(); dismiss(); });
   // Editing keys keep their ordinary browser behavior and never reach game handlers on window.
   for (const type of ['keydown', 'keyup']) on(dialog, type, e => e.stopPropagation());
-  function forgetNames() {
+  function clearSession() {
+    lastVirtualSteps = null;
     stopVoice();
     clearSearch();
     field.value = '';
@@ -860,14 +896,14 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     if (dialog.open && (!gripPanel.hidden || !wristPanel.hidden || !dialog.querySelector('[data-reach-study]').hidden)) dismiss(null, false);
     named.clear();
   }
-  on(win, 'pagehide', forgetNames);
+  on(win, 'pagehide', clearSession);
   on(win, 'blur', stopVoice);
   on(dialog.ownerDocument, 'visibilitychange', () => {
     if (dialog.ownerDocument.hidden) stopVoice();
   });
   return () => {
     dismiss(null, false);
-    forgetNames();
+    clearSession();
     voice.dispose();
     named.dispose();
     generated.dispose();

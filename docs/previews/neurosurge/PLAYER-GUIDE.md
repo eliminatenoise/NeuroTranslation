@@ -144,7 +144,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-camera-focus/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-camera-focus/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-repeat-command/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-repeat-command/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
@@ -186,6 +186,7 @@ If you use **Tab** to reach a button at the top of the game, you can press **F**
 1. While playing, press **F** to open the **Command box**. Type a direction such as **bend my right elbow**, then press **Move** or **Enter**.
 2. To move both sides, enter **point both feet down**. To move different parts together, enter **raise both arms while bending both knees**. You can select either example to fill the box, then choose **Move**. Watch the player and mirror move and the matching areas of the motor strip light up.
 3. Use **then** to move in order. For example, enter **bend my left knee then bend my right knee**. You can join up to four steps. The game shows the current step. A movement key or a new command ends the remaining steps.
+4. To do the movement again from the body’s current pose, press **F**, choose **Repeat last virtual command**, then choose **Move**. This also works for a sequence. For a saved recording, use **replay my take**.
 
 You can name a single finger or toe. Type **bend my left index finger** or **curl my right big toe**. Each command moves the joint you named on the virtual body.
 
