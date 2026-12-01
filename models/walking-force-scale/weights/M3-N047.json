@@ -1,0 +1,271 @@
+{
+ "schema": "walking-force-scale-weights-sidecar-v1",
+ "model": "M3, boosted trees (two ONNX graphs)",
+ "protocol_version": 1,
+ "protocol_sha256": "1768c4df8553095b2cd2a49c8f5297cd507fe90008d240bb3b189e526a447b33",
+ "terms": "CC0 1.0 (see ../NOTICE.md)",
+ "files": {
+  "load": "M3-N047-load.onnx",
+  "impulse_residual": "M3-N047-impulse-residual.onnx"
+ },
+ "bytes": {
+  "load": 62188,
+  "impulse_residual": 288120
+ },
+ "sha256": {
+  "load": "2762e55e5697e8644251a7335e896732def75c7db04043c5fad85a079969cd73",
+  "impulse_residual": "b1fb73ae78d81534960638ea45a80db49d1c9aa7b954094b158f287f053fc5d4"
+ },
+ "format": "ONNX",
+ "relation_to_sealed_file": "converted from the two scikit-learn models of the sealed fit file; the sealed file itself (a joblib pickle) is not published",
+ "fit": {
+  "id": "M3|N047|dx",
+  "family": "M3",
+  "record_file_in_fit_complete": "M3/M3_N047_dx.joblib",
+  "sealed_file_sha256": "e652968f1d255be69657318ceaba0695c8ed0333f42d63338663000c23281d1b",
+  "fit_complete_sha256": "7280ea43b4b4ac084e51cc709e7ce6ff059d9fcf49740c6681c852d887bf8b57",
+  "fitted_utc": "2026-11-27T13:45:25.767536+00:00",
+  "prediction_sha256_on_training_rows": "dd00d884fca25b0e1c2bc28d1b54ce708876a91f1f8c00d9594c14c5783de591"
+ },
+ "training_set": {
+  "rung": "N047",
+  "people": 47,
+  "draw": null,
+  "draw_note": "The largest rung has one training set and no draw. In fit ids the place of the draw number holds the letter x (dx).",
+  "composition": "The 12 people of twelve_person_rung and all 35 people of groups.training_pool in ALLOCATION.json; three walks per person (141 walks).",
+  "allocation_sha256": "d1f28610855bf01587bf6286e50f2596bc67fafc6d99dc020459b63553822e08",
+  "walks": 141,
+  "issue_rows": 42030,
+  "impulse_rows": 40620,
+  "new_load_rows": 39729,
+  "positive_new_load_rows": 1339,
+  "distinct_onsets": 274,
+  "source": "Van Criekinge and colleagues, healthy cohort, figshare 10.6084/m9.figshare.24192480.v1, CC0 1.0. No other data entered the fit."
+ },
+ "task": {
+  "issue_times": "every 20 ms, at analog sample t = 199 + 20 k of the stored 1,000 Hz clock, for plate 1 and for plate 2",
+  "analog_sampling_hz": 1000,
+  "history_ms": 200,
+  "history_bins": 10,
+  "history_bin_ms": 20,
+  "horizon_ms": 100,
+  "bin_order": "oldest first: bin b (0 to 9) covers samples t - 199 + 20 b to t - 180 + 20 b",
+  "issued_rows": "A forecast is issued only when all six EMG channels and the target plate are valid (all 20 samples finite) in all ten bins."
+ },
+ "center": [
+  0.04257054405902391,
+  0.016827851694846272,
+  0.044771362363573305,
+  0.02127795403001538,
+  0.03775031366254898,
+  0.017596667547324113,
+  107.46226063467262,
+  107.46226063467259
+ ],
+ "scale": [
+  0.10900436319341122,
+  0.01929122237500363,
+  0.06589943700481792,
+  0.0520665676195887,
+  0.06603573268141667,
+  0.020661749689539072,
+  234.68977544336775,
+  234.68977544336772
+ ],
+ "missing_force_fallback_ns": 0.017856422424316405,
+ "horizon_ms": 100,
+ "history_bin_ms": 20,
+ "history_bins": 10,
+ "channels": [
+  "LBF",
+  "LERS",
+  "LGAS",
+  "LRF",
+  "LST",
+  "RERS",
+  "own_plate_N",
+  "other_plate_N"
+ ],
+ "normalisation_constants": {
+  "center_and_scale": "mean and standard deviation of each of the eight channels over the available bins of the training rows; units V for the six EMG channels and N for the two plates",
+  "missing_force_fallback_ns": "person-equal median impulse of the training rows (N s); the impulse base when the latest own-plate bin is unavailable, which does not occur in an issued row",
+  "persistence_seconds": 0.1
+ },
+ "raw_input": [
+  {
+   "name": "emg_rms_v",
+   "shape": [
+    10,
+    6
+   ],
+   "unit": "V",
+   "meaning": "root mean square of the 20 samples of each bin, per channel; surface EMG, the voltage that muscles produce at the skin (not a nerve recording)",
+   "channels": [
+    "LBF",
+    "LERS",
+    "LGAS",
+    "LRF",
+    "LST",
+    "RERS"
+   ],
+   "archive_labels": [
+    "Voltage.LBF",
+    "Voltage.LERS",
+    "Voltage.LGAS",
+    "Voltage.LRF",
+    "Voltage.LST",
+    "Voltage.RERS"
+   ],
+   "volts": "(stored value - OFFSET) x SCALE x GEN_SCALE of the C3D file; no envelope, no filter, no amplitude normalisation before the RMS"
+  },
+  {
+   "name": "own_plate_force_n",
+   "shape": [
+    10
+   ],
+   "unit": "N",
+   "meaning": "mean vertical force on the target plate over the 20 samples of each bin, upward positive"
+  },
+  {
+   "name": "other_plate_force_n",
+   "shape": [
+    10
+   ],
+   "unit": "N",
+   "meaning": "the same for the other of plates 1 and 2; used only when all ten bins are valid, otherwise the whole channel is entered as 0 with availability 0"
+  }
+ ],
+ "model_input": {
+  "shape": [
+   185
+  ],
+  "dtype": "float32 in the ONNX graphs (float64 in scikit-learn)",
+  "columns": {
+   "0-159": "ten bins, oldest first; per bin 8 scaled values, (value - center) / scale, in the order of channels, then 8 availability flags (1 or 0); an unavailable value is entered as 0",
+   "160-167": "the scaled values of the latest bin",
+   "168-175": "the mean of the scaled values over the ten bins",
+   "176-183": "the scaled values of the latest bin minus those of the oldest bin",
+   "184": "impulse base in N s: latest own-plate bin (N) x 0.1 s"
+  }
+ },
+ "onnx": {
+  "input_name": "histories",
+  "input_shape": [
+   null,
+   185
+  ],
+  "input_dtype": "float32",
+  "opset": {
+   "ai.onnx.ml": 1,
+   "ai.onnx": 18
+  },
+  "ir_version": 8,
+  "load": {
+   "graph_name": "walking-force-scale-M3-N047-load",
+   "tree_node": "TreeEnsembleClassifier",
+   "trees": 128,
+   "nodes": 1664,
+   "leaves": 896,
+   "post_transform": "LOGISTIC",
+   "outputs": [
+    {
+     "name": "label",
+     "shape": [
+      null
+     ]
+    },
+    {
+     "name": "probabilities",
+     "shape": [
+      null,
+      2
+     ]
+    }
+   ],
+   "use": "output probabilities, column 1: probability of a new load"
+  },
+  "impulse_residual": {
+   "graph_name": "walking-force-scale-M3-N047-impulse-residual",
+   "tree_node": "TreeEnsembleRegressor",
+   "trees": 128,
+   "nodes": 7808,
+   "leaves": 3968,
+   "post_transform": "NONE",
+   "outputs": [
+    {
+     "name": "variable",
+     "shape": [
+      null,
+      1
+     ]
+    }
+   ],
+   "use": "output variable: impulse correction in N s; impulse = impulse base + correction"
+  },
+  "converter": {
+   "skl2onnx": "1.20.0",
+   "onnx": "1.23.2",
+   "target_opset": 18,
+   "options": "zipmap off for the load graph",
+   "note": "The missing-value flags of the tree nodes are stored as Booleans by scikit-learn and were written as integers, as the ONNX schema requires. No tree was changed."
+  },
+  "precision_note": "The graphs compare 32-bit inputs with 32-bit thresholds and add 32-bit leaf values; scikit-learn uses 64-bit numbers. A row whose input lies very close to a threshold can take another branch. WEIGHTS.json gives the measured differences.",
+  "impulse_base_note": "The checks and weights_check.py add the correction to the impulse base computed in 64-bit numbers from the raw input (latest own-plate bin in N x 0.1 s), as the scored model does. Column 184 of the graph input holds the same base rounded to a 32-bit number. On the rows checked the two bases differ by at most 0.0000074 N s (rounded upward). With column 184 as the base, 22 instead of 26 of the 17,888 evaluation rows lie beyond 0.000017 N s, and the largest difference from the scored model is 0.065184 instead of 0.065185 N s (rounded upward). On the 40,620 training rows 57 rows lie beyond it with either base.",
+  "threads_note": "The differences and counts in WEIGHTS.json are for ONNX Runtime 1.32.0 on one thread, as weights_check.py sets it. On one thread the outputs were the same for every number of rows per call tried. With two and with four threads, and all rows in one call, the outputs changed by up to 0.000027 and 0.000031 N s and by up to 0.00000042 and 0.00000066 in probability (rounded upward). Beyond the tolerances lay 15 and 5 rows with two threads and 14 and 2 rows with four, instead of 26 and 42. The largest differences from the scored model stayed 0.065185 N s (0.065186 with four threads) and 0.003490."
+ },
+ "outputs": [
+  {
+   "name": "new_load_probability",
+   "unit": "probability, 0 to 1",
+   "meaning": "probability that a new load on the plate begins within the next 100 ms (the vertical force of an unloaded plate crosses +20 N and stays at or above it for the next 19 samples)"
+  },
+  {
+   "name": "impulse_ns",
+   "unit": "N s",
+   "meaning": "signed vertical impulse on the plate over samples t + 1 to t + 100 (sum of the upward force x 0.001 s)"
+  }
+ ],
+ "training": {
+  "iterations": 128,
+  "learning_rate": 0.065,
+  "min_samples_leaf": 24,
+  "l2_regularization": 0.3,
+  "max_bins": 95,
+  "early_stopping": false,
+  "random_state": 20261124,
+  "load": {
+   "loss": "log_loss",
+   "max_leaf_nodes": 7,
+   "rows": 39729
+  },
+  "impulse_residual": {
+   "loss": "absolute_error",
+   "max_leaf_nodes": 31,
+   "rows": 40620,
+   "target": "impulse minus impulse base"
+  },
+  "sample_weight": "person-equal weight x number of rows",
+  "threads": 1,
+  "rows_in_training_table": 40620
+ },
+ "runtime": {
+  "fit": {
+   "python": "3.12.14",
+   "numpy": "2.5.5",
+   "scikit-learn": "1.9.1",
+   "joblib": "1.6.0"
+  },
+  "conversion": {
+   "python": "3.12.14",
+   "numpy": "2.5.5",
+   "scikit-learn": "1.9.1",
+   "skl2onnx": "1.20.0",
+   "onnx": "1.23.2"
+  },
+  "check": {
+   "onnxruntime": "1.32.0",
+   "threads": 1
+  }
+ },
+ "limits": "Fitted on healthy adults walking barefoot overground at their preferred speed in one laboratory, on plates 1 and 2 and on six named surface EMG channels. Not tested on other laboratories, tasks, sensors or patient groups. Published for reuse and for checking the results, not as the best model of the track. In all 40,620 training rows and all 17,888 evaluation rows the other plate was available; the case without it (value 0, flag 0) was neither fitted nor evaluated."
+}

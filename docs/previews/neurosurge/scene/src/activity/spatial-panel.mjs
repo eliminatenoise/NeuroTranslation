@@ -27,7 +27,7 @@ export function mountSpatialReplay(panel, {baseUrl, fetchImpl} = {}) {
     if (!active || !model) return;
     drawFrame(canvas,model,index,{
       width,height,dpr:Math.min(2,win.devicePixelRatio || 1), yaw:Number(yaw.value),pitch:Number(pitch.value),
-      navigation:controls.state,follow:follow.checked,lines:lines.checked,selected:markerDetails.open ? marker.selectedIndex : -1
+      navigation:controls.state,showPoints:controls.showPoints,follow:follow.checked,lines:lines.checked,selected:markerDetails.open ? marker.selectedIndex : -1
     });
   }
   function update() {
@@ -61,7 +61,7 @@ export function mountSpatialReplay(panel, {baseUrl, fetchImpl} = {}) {
     const token = ++request;
     const stale = () => disposed || !active || token !== request;
     stop();
-    model = null;
+    model = null; controls.showPoints([], -1);
     body.hidden = true;
     retry.hidden = true;
     status.textContent = 'Opening the recording…';
@@ -132,7 +132,9 @@ export function mountSpatialReplay(panel, {baseUrl, fetchImpl} = {}) {
   on(yaw,'input',() => setAngles(yaw.value,pitch.value));
   on(pitch,'input',() => setAngles(yaw.value,pitch.value));
   const controls = bindMovementView(canvas, {
-    signal:events.signal, enabled:()=>active && !!model, draw,
+    signal:events.signal, readingRoot:panel, pointName:i=>marker.options[i].textContent,
+    selectPoint(i) { marker.selectedIndex=i; markerDetails.open=true; update(); },
+    enabled:()=>active && !!model, draw,
     orbit(dx,dy) {
       const a = ((Math.round(Number(yaw.value)+dx)+180)%360+360)%360-180;
       setAngles(a,Math.max(-89,Math.min(89,Math.round(Number(pitch.value)+dy))));

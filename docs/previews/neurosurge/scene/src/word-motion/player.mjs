@@ -125,10 +125,12 @@ export function bindWordMotion(panel, returnToGame) {
     state.pitch=Math.max(-89,Math.min(89,pitch));angle.value=state.yaw;render();
   }
   const controls=bindMovementView(canvas,{
-    signal:events.signal,enabled:()=>!!scene,draw:render,
+    signal:events.signal,readingRoot:panel,enabled:()=>!!scene,draw:render,
+    pointName:i=>point.options[i].textContent,
+    selectPoint(i){point.selectedIndex=i;details.open=true;render();},
     orbit:(dx,dy)=>viewAngles(state.yaw+dx,state.pitch+dy),home:()=>viewAngles(-31,10)
   });
-  state.navigation=controls.state;
+  state.navigation=controls.state;state.showPoints=controls.showPoints;
   on(back, 'click', returnToGame);
   on(play, 'click', () => { if (animation) stop(); else start(); });
   on(timeline, 'input', () => { state.frame = Number(timeline.value); stop(); render(); });

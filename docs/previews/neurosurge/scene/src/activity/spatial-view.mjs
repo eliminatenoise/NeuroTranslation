@@ -8,7 +8,7 @@ function stroke(ctx, a, b) {
   ctx.stroke();
 }
 
-export function drawFrame(canvas, model, index, {width,height,dpr,yaw,pitch,navigation,follow,lines,selected}) {
+export function drawFrame(canvas, model, index, {width,height,dpr,yaw,pitch,navigation,follow,lines,selected,showPoints}) {
   if (width < 32 || height < 40) return;
   const px = Math.round(width*dpr), py = Math.round(height*dpr);
   if (canvas.width !== px || canvas.height !== py) { canvas.width = px; canvas.height = py; }
@@ -29,6 +29,7 @@ export function drawFrame(canvas, model, index, {width,height,dpr,yaw,pitch,navi
   for (let y=lo[1]; y<=hi[1]; y+=step) stroke(ctx, project([lo[0],y,0]), project([hi[0],y,0]));
 
   const dots = clip.frames[index].map(p => p && project(p));
+  showPoints?.(dots.flatMap((screen,i)=>screen ? [{screen,index:i,layer:'Recorded',xyz:clip.frames[index][i]}] : []),selected);
   if (lines) {
     ctx.strokeStyle = '#8faab6';
     ctx.lineWidth = 1.7;

@@ -22,7 +22,7 @@ The dataset authors recorded the walks. Everything below is this project's proce
 - **Rows and targets.** Every 20 ms it formed one row per plate from the last 200 ms, in ten 20 ms bins. From the plate force over the next 100 ms it derived the two targets: the signed vertical impulse in newton-seconds and the label of a new load.
 - **Fits and scores.** It fitted 1,742 models on 12 to 47 people, issued their forecasts for the 20 evaluation people and computed the errors that the results editions report.
 
-This folder holds no recording, no extracted array, no forecast and no target. It holds counts, hashes, byte ranges, the channel facts read from the file headers, aggregate results, and per-person errors under the participant codes that the archive itself uses (`SUBJ…`).
+This folder holds no recording, no extracted array, no forecast for a recorded row and no target. It holds counts, hashes, byte ranges, the channel facts read from the file headers, aggregate results, per-person errors under the participant codes that the archive itself uses (`SUBJ…`), and the fitted weights described under [Weights](#weights).
 
 ## Published checkpoints that were scored
 
@@ -35,10 +35,18 @@ The results also score models that the project had published earlier ([protocol]
 
 ## Weights
 
-The protocol (sections 17 and 18) provides for the release of the ladder's weights at 47 people under CC0 1.0 with this notice: the compact recurrent model of seed 20261124, the boosted trees as ONNX, and the ridge and logistic coefficients. They are not published yet, and this folder holds no fitted weights. Those weights were fitted only on Van Criekinge CC0 recordings.
+Weights are the numbers a fitted model consists of. The folder [weights/](weights/) holds one fitted model of each of the ladder's three families at 47 training people, as protocol sections 17 and 18 provide: the compact recurrent model M1 of seed 20261124 (a safetensors file), the boosted trees M3 (two ONNX graphs), and the coefficients of M2's ridge and logistic regressions (an npz file). Each comes with a JSON file that describes it. [DECISIONS.md](DECISIONS.md), item 19, says how these three fits were selected, and [weights/WEIGHTS.json](weights/WEIGHTS.json) lists the files with their sizes, their sha256 values and the checks made on them.
+
+- **Terms.** The project dedicates these weight files, the JSON files beside them and the check program to the public domain under CC0 1.0 Universal, to the extent of its rights. [CC0 dedication](../../LICENSE)
+- **What they were fitted on.** Recordings of the Van Criekinge healthy cohort only (CC0 1.0; the data and the article are cited above): 141 walks of 47 people, which are the 36 walks of the 12 earlier fit people and the 105 walks of the 35 training-pool people. The 20 evaluation people are not among them.
+- **What did not enter.** No other data entered M1, M2 or M3: no other dataset, no weights carried over from an earlier model, and no simulated or generated signal. Each of the three was fitted from its starting values on these recordings alone. The sources that the scored published checkpoints inherit (the İzmir recordings, the worm imaging and the SLEAP sample tracks, named above) are not in these weights.
+- **What the files hold.** Fitted numbers and descriptions; no recorded sample. The 16 input rows in `weights/EXAMPLE.json` were written by fixed arithmetic for the check program. They are not a recording and were not derived from one.
+- **What the files are not.** The dataset authors did not produce these models and have not reviewed them. The inputs are surface EMG, muscle voltage at the skin, and plate force; the models are not models of nerve signals. They were fitted and tested in one laboratory on healthy adults in one walking task, and the results editions state what was and was not tested.
+
+CC0 does not require attribution. The project asks that reuses of the weights credit the dataset and the article above.
 
 ## This folder's own files
 
 The project dedicates its original code, prose and results in this folder to the public domain under CC0 1.0 Universal, to the extent of its rights. Source-derived material retains its applicable attribution terms. CC0 does not require attribution; the project credits the dataset and the article above and asks that reuses of these results do the same. [CC0 dedication](../../LICENSE)
 
-Python, NumPy, PyTorch, safetensors, scikit-learn, joblib and ONNX Runtime are separately installed dependencies under their own terms. [README-CODE.md](README-CODE.md) gives the exact versions.
+Python, NumPy, PyTorch, safetensors, scikit-learn, joblib and ONNX Runtime are separately installed dependencies under their own terms. The two ONNX graphs were written with skl2onnx and onnx, which are likewise separate tools under their own terms and are not needed to run the graphs. [README-CODE.md](README-CODE.md) gives the exact versions.

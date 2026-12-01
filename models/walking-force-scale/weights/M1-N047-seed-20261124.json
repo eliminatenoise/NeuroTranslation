@@ -1,0 +1,228 @@
+{
+ "schema": "walking-force-scale-weights-sidecar-v1",
+ "model": "M1, compact recurrent model (three passes)",
+ "protocol_version": 1,
+ "protocol_sha256": "1768c4df8553095b2cd2a49c8f5297cd507fe90008d240bb3b189e526a447b33",
+ "terms": "CC0 1.0 (see ../NOTICE.md)",
+ "file": "M1-N047-seed-20261124.safetensors",
+ "bytes": 31480,
+ "sha256": "1f46e30366f164c21616c0edffed576668147a7c52c1c72292c8ee19a5ee09e1",
+ "format": "safetensors, 12 tensors of 32-bit floats, no metadata block",
+ "relation_to_sealed_file": "byte-identical copy of the sealed fit file",
+ "tensor_sha256": "ff255e2add9686383c98a3eba86109bede2ae26189d7f369f5209938449f4581",
+ "tensor_sha256_rule": "sha256 over the tensors in sorted name order: name, a zero byte, the text torch.float32, a zero byte, the shape as a JSON list, a zero byte, then the little-endian tensor bytes",
+ "fit": {
+  "id": "M1|N047|dx|r00",
+  "family": "M1",
+  "record_file_in_fit_complete": "M1/M1_N047_dx_r00.safetensors",
+  "sealed_file_sha256": "1f46e30366f164c21616c0edffed576668147a7c52c1c72292c8ee19a5ee09e1",
+  "fit_complete_sha256": "7280ea43b4b4ac084e51cc709e7ce6ff059d9fcf49740c6681c852d887bf8b57",
+  "fitted_utc": "2026-11-27T13:33:12.646547+00:00"
+ },
+ "training_set": {
+  "rung": "N047",
+  "people": 47,
+  "draw": null,
+  "draw_note": "The largest rung has one training set and no draw. In fit ids the place of the draw number holds the letter x (dx).",
+  "composition": "The 12 people of twelve_person_rung and all 35 people of groups.training_pool in ALLOCATION.json; three walks per person (141 walks).",
+  "allocation_sha256": "d1f28610855bf01587bf6286e50f2596bc67fafc6d99dc020459b63553822e08",
+  "walks": 141,
+  "issue_rows": 42030,
+  "impulse_rows": 40620,
+  "new_load_rows": 39729,
+  "positive_new_load_rows": 1339,
+  "distinct_onsets": 274,
+  "source": "Van Criekinge and colleagues, healthy cohort, figshare 10.6084/m9.figshare.24192480.v1, CC0 1.0. No other data entered the fit."
+ },
+ "task": {
+  "issue_times": "every 20 ms, at analog sample t = 199 + 20 k of the stored 1,000 Hz clock, for plate 1 and for plate 2",
+  "analog_sampling_hz": 1000,
+  "history_ms": 200,
+  "history_bins": 10,
+  "history_bin_ms": 20,
+  "horizon_ms": 100,
+  "bin_order": "oldest first: bin b (0 to 9) covers samples t - 199 + 20 b to t - 180 + 20 b",
+  "issued_rows": "A forecast is issued only when all six EMG channels and the target plate are valid (all 20 samples finite) in all ten bins."
+ },
+ "load_prior": 0.03544109228054127,
+ "history_ms": 200,
+ "horizon_ms": 100,
+ "refinement_passes": 3,
+ "architecture": {
+  "width": 24,
+  "refinement_passes": 3,
+  "parameters": 7634,
+  "precision": "float32",
+  "layers": [
+   "conv: 1-D convolution over the bins, 5 input features, 24 output features, kernel 3, two zero bins added before the oldest bin (causal), then SiLU",
+   "recurrent: GRU, input 24, hidden 24, initial state 0, run over the ten bins; the summary is the state after the latest bin",
+   "shared_step: one GRU cell, input 24, hidden 24, applied three times with the summary as input and, as state, first the summary and then its own output",
+   "out: linear, 24 to 2"
+  ],
+  "gate_order_in_weights": "reset, update, new (PyTorch GRU layout)",
+  "tensors": {
+   "conv.bias": [
+    24
+   ],
+   "conv.weight": [
+    24,
+    5,
+    3
+   ],
+   "out.bias": [
+    2
+   ],
+   "out.weight": [
+    2,
+    24
+   ],
+   "recurrent.bias_hh_l0": [
+    72
+   ],
+   "recurrent.bias_ih_l0": [
+    72
+   ],
+   "recurrent.weight_hh_l0": [
+    72,
+    24
+   ],
+   "recurrent.weight_ih_l0": [
+    72,
+    24
+   ],
+   "shared_step.bias_hh": [
+    72
+   ],
+   "shared_step.bias_ih": [
+    72
+   ],
+   "shared_step.weight_hh": [
+    72,
+    24
+   ],
+   "shared_step.weight_ih": [
+    72,
+    24
+   ]
+  }
+ },
+ "raw_input": [
+  {
+   "name": "emg_rms_v",
+   "shape": [
+    10,
+    6
+   ],
+   "unit": "V",
+   "meaning": "root mean square of the 20 samples of each bin, per channel; surface EMG, the voltage that muscles produce at the skin (not a nerve recording)",
+   "channels": [
+    "LBF",
+    "LERS",
+    "LGAS",
+    "LRF",
+    "LST",
+    "RERS"
+   ],
+   "archive_labels": [
+    "Voltage.LBF",
+    "Voltage.LERS",
+    "Voltage.LGAS",
+    "Voltage.LRF",
+    "Voltage.LST",
+    "Voltage.RERS"
+   ],
+   "volts": "(stored value - OFFSET) x SCALE x GEN_SCALE of the C3D file; no envelope, no filter, no amplitude normalisation before the RMS"
+  },
+  {
+   "name": "own_plate_force_n",
+   "shape": [
+    10
+   ],
+   "unit": "N",
+   "meaning": "mean vertical force on the target plate over the 20 samples of each bin, upward positive"
+  }
+ ],
+ "model_input": {
+  "shape": [
+   10,
+   5
+  ],
+  "dtype": "float32",
+  "features_per_bin": [
+   "own-plate force / 800 N",
+   "median, across the usable channels, of log(1 + RMS / baseline)",
+   "80th percentile (linear interpolation), across the usable channels, of log(1 + RMS / baseline)",
+   "force mask (1 in every bin of an issued row)",
+   "EMG-summary mask (1 where at least one channel is usable, otherwise 0 with both summaries 0)"
+  ],
+  "baseline": "per channel, the square root of the mean squared RMS of the earlier bins of the same window",
+  "usable_channel": "bins 3 to 9 only (at least three earlier bins), and baseline above 1e-12 V",
+  "constants": {
+   "force_divisor_n": 800.0,
+   "minimum_earlier_bins": 3,
+   "baseline_floor_v": 1e-12,
+   "quantiles": [
+    0.5,
+    0.8
+   ],
+   "persistence_seconds": 0.1
+  },
+  "channel_names": "do not enter: the summaries are taken across the channels"
+ },
+ "model_outputs": [
+  "column 0: logit of a new load without the prior; probability = 1 / (1 + exp(-(column 0 + log(prior / (1 - prior)))))",
+  "column 1: impulse correction in N s; impulse = persistence + column 1, where persistence = latest bin mean force (N) x 0.1 s"
+ ],
+ "normalisation_constants": {
+  "force_divisor_n": 800.0,
+  "load_prior": 0.03544109228054127,
+  "load_prior_meaning": "person-equal share of positive new-load rows in the training set",
+  "baseline_floor_v": 1e-12,
+  "persistence_seconds": 0.1,
+  "emg": "no fitted constant: each channel is compared with its own earlier bins of the window"
+ },
+ "outputs": [
+  {
+   "name": "new_load_probability",
+   "unit": "probability, 0 to 1",
+   "meaning": "probability that a new load on the plate begins within the next 100 ms (the vertical force of an unloaded plate crosses +20 N and stays at or above it for the next 19 samples)"
+  },
+  {
+   "name": "impulse_ns",
+   "unit": "N s",
+   "meaning": "signed vertical impulse on the plate over samples t + 1 to t + 100 (sum of the upward force x 0.001 s)"
+  }
+ ],
+ "training": {
+  "updates": 900,
+  "batch_rows": 128,
+  "examples_drawn": 115200,
+  "rows_in_training_table": 40620,
+  "impulse_rows": 40620,
+  "sampling": "rows drawn with replacement in proportion to the person-equal impulse weight",
+  "optimizer": "AdamW",
+  "learning_rate": 0.002,
+  "weight_decay": 0.001,
+  "loss": "0.5 x (smooth L1 on the impulse correction + weighted binary cross-entropy on the new-load logit with the prior as offset)",
+  "seed": 20261124,
+  "seed_of_row_sampling": 20261424,
+  "replicate": 0,
+  "last_batch_loss": 1.6986730098724365,
+  "threads": 1,
+  "deterministic_algorithms": true,
+  "note": "One of 50 fits at this rung (seeds 20261124 to 20261173). The published scores of M1 are means over the 50 fits; this file is the first of them."
+ },
+ "runtime": {
+  "python": "3.13.15",
+  "torch": "2.14.1+cpu",
+  "numpy": "2.5.3",
+  "safetensors": "0.8.0",
+  "device": "CPU, one thread, 32-bit floats"
+ },
+ "batch_and_threads": {
+  "sealed_forecasts_issued_with": "PyTorch on one thread with deterministic algorithms, 4,096 rows per batch in the issued order of the rows (the last batch of the 17,888 evaluation rows has 1,504 rows)",
+  "note": "The last digits of a forecast depend on the number of rows per batch and on the number of threads. Run as at the issue, the published file gives the sealed forecasts of this fit in every bit. A further check on 1 December 2026 tried 31 numbers of rows per batch on one thread: 19 gave the same bits and 12 did not, among them one row per batch. With two threads the bits were the same at 4,096 rows per batch; with four threads they were not. The largest differences from the sealed forecasts in any setting tried were 0.000046 N s and 0.00000005 in probability (rounded upward). No rule for which settings give the same bits was established. WEIGHTS.json lists every setting tried.",
+  "numpy_route": "The NumPy route of weights_check.py is not bit for bit in any setting. It stayed within 0.000049 N s and 0.00000005 of the sealed forecasts for every number of rows per call tried."
+ },
+ "limits": "Fitted on healthy adults walking barefoot overground at their preferred speed in one laboratory, on plates 1 and 2 and on six named surface EMG channels. Not tested on other laboratories, tasks, sensors or patient groups. Published for reuse and for checking the results, not as the best model of the track. With 900 updates at every rung M1 is limited by its update budget: the same model with more updates (arm S1) and the frozen checkpoint F1 have lower impulse error (RESULTS.json)."
+}

@@ -23,7 +23,7 @@ function renderScene(canvas,scene,state,schema) {
   const dpr=Math.min(devicePixelRatio || 1,2), w=Math.round(width*dpr), h=Math.round(height*dpr);
   if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h;}
   const ctx=canvas.getContext('2d');ctx.setTransform(w/width,0,0,h/height,0,0);ctx.clearRect(0,0,width,height);
-  if(!scene)return;
+  if(!scene){state.showPoints?.([], -1);return;}
   const {project,right,down}=camera(scene.bounds,width,height,state.yaw,state.pitch,state.navigation);
   function line(p,q,color,thickness,dash=[]) {
     ctx.lineWidth=thickness;ctx.strokeStyle=color;ctx.setLineDash(dash);
@@ -53,8 +53,10 @@ function renderScene(canvas,scene,state,schema) {
     reference:{colour:'#ecfcf1',thick:1.8,dash:[2,3]}
   };
   const r=Math.min(4.8,Math.max(3.2,width/145)),items=[];
+  const points=[], labels={observed:'Observed',last:'Last observed',model:'Forecast',alternative:'Comparison',reference:'Recorded'};
   for(const {kind,index,motion} of ranges) {
     const {colour,thick,dash}=styles[kind],dots=motion[index].map(project);
+    dots.forEach((screen,i)=>points.push({screen,index:i,layer:labels[kind],xyz:motion[index][i]}));
     const path=motion.map(frame=>project(frame[state.point]));
     for(let i=1;i<path.length;i++)line(path[i-1],path[i],colour,.9,[2,3]);
     for (const [a,b] of schema.edges) items.push({z:(dots[a][2]+dots[b][2])/2,paint:()=>line(dots[a],dots[b],colour,thick,dash)});
@@ -69,5 +71,6 @@ function renderScene(canvas,scene,state,schema) {
   const ox=31,oy=33;
   ctx.font='10px Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   for(let i=0;i<3;i++){line([ox,oy],[ox+right[i]*17,oy+down[i]*17],'#cedeD7',1);ctx.fillStyle='#d9e7e0';ctx.fillText('XYZ'[i],ox+right[i]*25,oy+down[i]*25);}
+  state.showPoints(points,state.point);
   return step;
 }

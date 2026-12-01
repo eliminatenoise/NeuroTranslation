@@ -27,8 +27,9 @@ export function rawShade(n, front = true, o = RAW_LOOK) {
 
 export function rawShadeGlsl(name = 'nsRawK', normalExpr = 'normal', viewPosExpr = 'vViewPosition', o = RAW_LOOK) {
   const L = rawLightDir(o), wrap = o.wrap || 0;
+  const direction = o.uniformDirection || `vec3( ${L.map(f).join(', ')} )`;
   const n = o.flat ? `normalize( cross( dFdx( ${viewPosExpr} ), dFdy( ${viewPosExpr} ) ) )` : `normalize( ${normalExpr} )`;
-  return `float ${name} = max( ( dot( ${n}, vec3( ${L.map(f).join(', ')} ) ) + ${f(wrap)} ) / ${f(1 + wrap)}, 0.0 );
+  return `float ${name} = max( ( dot( ${n}, ${direction} ) + ${f(wrap)} ) / ${f(1 + wrap)}, 0.0 );
     ${name} = pow( ( ${f(o.ambient)} + ${f(o.direct)} * ${name} ) * ( gl_FrontFacing ? 1.0 : ${f(o.back)} ), ${f(o.gamma)} );`;
 }
 
@@ -84,7 +85,7 @@ export function patchRawShaders(vertexShader, fragmentShader, o = RAW_LOOK, opts
     float fine = (nsBoneNoise(grainP) - 0.5) * grainFade;
     nsAlbedo *= mix(vec3(0.91, 0.85, 0.73), vec3(1.075, 1.07, 1.06), cloud) * (1.0 + 0.08 * fine);` : ''}
     vec3 nsView = normalize(vViewPosition);
-    vec3 nsLight = vec3(${rawLightDir(o).map(f).join(', ')});
+    vec3 nsLight = ${o.uniformDirection || `vec3(${rawLightDir(o).map(f).join(', ')})`};
     vec3 nsHalf = normalize(nsLight + nsView);
     float nsNH = max(dot(normalize(normal), nsHalf), 0.0);
     float nsExposure = smoothstep(-0.05, 0.38, dot(normalize(normal), nsLight));

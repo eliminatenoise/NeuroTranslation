@@ -75,11 +75,14 @@ const LandmarkScene = (() => {
     polys.sort((a,b)=>a.z-b.z);
     ctx.lineWidth=.6;
     for(const f of polys){ctx.beginPath();ctx.moveTo(f.v[0][0],f.v[0][1]);for(let i=1;i<4;i++)ctx.lineTo(f.v[i][0],f.v[i][1]);ctx.closePath();ctx.fillStyle=f.fill;ctx.fill();ctx.strokeStyle=f.fill;ctx.stroke()}
-    const last=sample.observed[39];
+    const last=sample.observed[39], points=[];
     const sequence=[0,1,2,3,4,5].filter(v=>v!==selected).concat(selected);
     sequence.forEach(i=>{
       const focus=i===selected;ctx.globalAlpha=focus?1:.75;
       const origin=project(last[i]), target=project(plus(last[i],delta[i])), future=project(sample.next[i]);
+      points.push({index:i,screen:origin,xyz:last[i],layer:'Simulated input'});
+      if(state.future)points.push({index:i,screen:future,xyz:sample.next[i],layer:'Simulated future'});
+      if(state.forecasts)points.push({index:i,screen:target,xyz:plus(last[i],delta[i]),layer:'Forecast'});
       if(state.trails){
         ctx.beginPath();ctx.setLineDash([]);ctx.strokeStyle='#78dfbe';ctx.lineWidth=focus?2.8:1.65;
         sample.observed.forEach((f,j)=>{const p=project(f[i]);if(j===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1])});ctx.stroke();
@@ -92,6 +95,7 @@ const LandmarkScene = (() => {
         const bx=right?tx:tx-tw-10;ctx.fillStyle='#18372c';ctx.fillRect(bx,ty-9,tw+10,17);note(label,bx+5,ty+4,'#ecf6df',12);
       }
     });
+    state.showPoints(points,selected);
     ctx.restore();ctx.globalAlpha=1;
     const bar=scale*250;line2([14,26],[14+bar,26],'#9eb6a6',1.1);for(const x of [14,14+bar])line2([x,22],[x,30],'#9eb6a6');note('250 mm',14,17,'#c1d4c5',10);
     if(w>=625) {

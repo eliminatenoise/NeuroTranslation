@@ -20,3 +20,10 @@ html:not([data-ns-input="pointer"]) .ns-canvas:focus-visible { outline: 2px soli
 @media (pointer: coarse) {
   .preview-note .ns-electrical-toggle { min-height: 28px; }
 }
+
+::highlight(ns-ink-hover) { color:#fff7df; background-color:#594329; }
+::highlight(ns-ink-press) { color:#151019; background-color:#ffdc92; }
+@supports not selector(::highlight(ns-ink-hover)) {
+  :is(.preview-note,#ns-hud,#ns-shell-root,#ns-device-touch) :is(a,button,summary,label):hover { text-decoration:underline; }
+  :is(.preview-note,#ns-hud,#ns-shell-root,#ns-device-touch) :is(a,button,summary,label):active { color:#ffe39c; }
+}
