@@ -1,160 +1,100 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// Specimen lighting is expressed in view space, beside the examination lamp.
+// Meshes, teaching colours and the emissive movement pass remain independent.
 export const RAW_LOOK = Object.freeze({
   on: true,
-  light: Object.freeze([0.4, 0.6, 0.7]),
-  ambient: 0.30, direct: 0.70, back: 0.6, gamma: 2.08,
+  light: Object.freeze([-0.42, 0.65, 0.74]),
+  ambient: 0.31, direct: 0.65, wrap: 0.18, back: 0.90, gamma: 1.10,
   flat: false,
   room: Object.freeze([0.0021, 0.0010, 0.0016]), roomPool: Object.freeze([0.0062, 0.0041, 0.0051]),
-  bone: 0xe8e0cd, muscleFloor: 0.01, muscleFloorKeep: 1, muscleFloorRef: 0.0621,
-  ink: Object.freeze({ colour: Object.freeze([0x18 / 255, 0x0d / 255, 0x14 / 255]), hex: 0x180d14, css: 1.4, alpha: 0.88, innerCss: 0.9, innerAlpha: 0.54, farShare: 0.6 })
+  bone: 0xd6c9ac, muscleFloor: 0.01, muscleFloorKeep: 1, muscleFloorRef: 0.0621,
+  ink: Object.freeze({ colour: Object.freeze([0.16, 0.13, 0.10]), hex: 0x292119, css: 0.70, alpha: 0.09, innerCss: 0.50, innerAlpha: 0.035, farShare: 0.4 })
 });
 
-const f = v => (Number.isInteger(v) ? v.toFixed(1) : String(v));
+const f = v => Number.isInteger(v) ? v.toFixed(1) : String(v);
 
-/** The light's unit direction (view space). Pure. */
 export function rawLightDir(o = RAW_LOOK) {
-  const l = o.light, n = Math.hypot(l[0], l[1], l[2]) || 1;
-  return [l[0] / n, l[1] / n, l[2] / n];
+  const l = o.light, n = Math.hypot(...l) || 1;
+  return l.map(x => x / n);
 }
 
-/** The shade of a surface with unit normal n (view space): ambient + direct x |N.L|, x back on a back face; and the
- * factor the game multiplies a LINEAR colour by (the shade to the power gamma). Pure (for tests and checks). */
 export function rawShade(n, front = true, o = RAW_LOOK) {
-  const L = rawLightDir(o);
-  const k = (o.ambient + o.direct * Math.abs(n[0] * L[0] + n[1] * L[1] + n[2] * L[2])) * (front ? 1 : o.back);
-  return { shade: k, linear: Math.pow(k, o.gamma) };
+  const L = rawLightDir(o), wrap = o.wrap || 0;
+  const facing = n[0] * L[0] + n[1] * L[1] + n[2] * L[2];
+  const diffuse = Math.max(0, (facing + wrap) / (1 + wrap));
+  const shade = (o.ambient + o.direct * diffuse) * (front ? 1 : o.back);
+  return { shade, linear: Math.pow(shade, o.gamma) };
 }
 
-/** GLSL that declares `float <name>` = the linear factor of the raw light for the fragment, from the view-space normal
- * expression `normalExpr` (or, with o.flat, the triangle's own normal from the derivatives of `viewPosExpr`). Pure. */
 export function rawShadeGlsl(name = 'nsRawK', normalExpr = 'normal', viewPosExpr = 'vViewPosition', o = RAW_LOOK) {
-  const L = rawLightDir(o);
+  const L = rawLightDir(o), wrap = o.wrap || 0;
   const n = o.flat ? `normalize( cross( dFdx( ${viewPosExpr} ), dFdy( ${viewPosExpr} ) ) )` : `normalize( ${normalExpr} )`;
-  return `float ${name} = max( ( ${f(o.ambient)} + ${f(o.direct)} * abs( dot( ${n}, vec3( ${L.map(f).join(', ')} ) ) ) ) * ( gl_FrontFacing ? 1.0 : ${f(o.back)} ), 0.0 );\n` +
-    `\t${name} = pow( ${name}, ${f(o.gamma)} );`;
+  return `float ${name} = max( ( dot( ${n}, vec3( ${L.map(f).join(', ')} ) ) + ${f(wrap)} ) / ${f(1 + wrap)}, 0.0 );
+    ${name} = pow( ( ${f(o.ambient)} + ${f(o.direct)} * ${name} ) * ( gl_FrontFacing ? 1.0 : ${f(o.back)} ), ${f(o.gamma)} );`;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 export const RAW_HOOKS = Object.freeze({
   ao: '#include <aomap_fragment>', normal: '#include <normal_fragment_begin>',
   lights: Object.freeze(['#include <lights_fragment_begin>', '#include <lights_fragment_maps>', '#include <lights_fragment_end>'])
 });
+
+// Relative broad and narrow reflections of a non-metallic surface under the lamp.
+const REFLECTION = Object.freeze({
+  bone: [0.017, 0.006], muscle: [0.044, 0.030], vessel: [0.046, 0.034],
+  nerve: [0.033, 0.014], eye: [0.065, 0.095], organ: [0.060, 0.035], cap: [0.027, 0.010],
+  other: [0.035, 0.016]
+});
+
+const BONE_NOISE = `vec4 nsBoneHash(vec4 p) {
+  p = fract(p * 0.1031);
+  p *= p + 33.33;
+  return fract(p * (p + p));
+}
+float nsBoneNoise(vec3 p) {
+  vec3 cell = floor(p), t = fract(p);
+  t *= t * (3.0 - 2.0 * t);
+  vec4 lattice = dot(cell, vec3(1., 37., 113.)) + vec4(0., 37., 113., 150.);
+  vec4 h = mix(nsBoneHash(lattice), nsBoneHash(lattice + 1.), t.x);
+  return mix(mix(h.x, h.y, t.y), mix(h.z, h.w, t.y), t.z);
+}\n`;
+
 export function patchRawShaders(vertexShader, fragmentShader, o = RAW_LOOK, opts = {}) {
-  const floor = opts && Number.isFinite(opts.floor) && opts.floor > 0 ? opts.floor : 0;
-  const keep = opts && Number.isFinite(opts.keep) ? Math.min(1, Math.max(0, opts.keep)) : 0, ref = opts && Number.isFinite(opts.ref) && opts.ref > 0 ? opts.ref : 1;
-  if (typeof vertexShader !== 'string' || typeof fragmentShader !== 'string') return null;
-  // (vViewPosition, needed only for flat normals, is declared in the lights' own pars chunk of the lambert and phong
-  // shaders, so it is not in their text before the includes are resolved)
-  if (!fragmentShader.includes(RAW_HOOKS.ao) || !fragmentShader.includes(RAW_HOOKS.normal) || !fragmentShader.includes('reflectedLight') ||
-    fragmentShader.includes('nsRawK')) return null;
-  let fs = fragmentShader;
+  if (typeof vertexShader !== 'string' || typeof fragmentShader !== 'string' ||
+    !fragmentShader.includes(RAW_HOOKS.ao) || !fragmentShader.includes(RAW_HOOKS.normal) ||
+    !fragmentShader.includes('reflectedLight') || fragmentShader.includes('nsRawK')) return null;
+
+  const kind = opts.kind || (opts.floor > 0 ? 'muscle' : 'other');
+  const reflection = REFLECTION[kind] || REFLECTION.other;
+  const muscle = kind === 'muscle' && fragmentShader.includes('float nsFascia');
+  const bone = kind === 'bone' && vertexShader.includes('#include <begin_vertex>');
   const hdrBoost = fragmentShader.includes('vec4 nsPu =') && fragmentShader.includes('uniform vec4 nsCharge');
+  let vs = vertexShader, fs = fragmentShader;
   for (const h of RAW_HOOKS.lights) fs = fs.split(h).join('');
+  if (bone) {
+    vs = 'varying vec3 nsBoneAtlasMm;\n' + vs.replace('#include <begin_vertex>', '#include <begin_vertex>\nnsBoneAtlasMm = position;');
+    fs = 'varying vec3 nsBoneAtlasMm;\n' + BONE_NOISE + fs;
+  }
   fs = fs.replace(RAW_HOOKS.ao, `${RAW_HOOKS.ao}
-	{
-		${rawShadeGlsl('nsRawK', 'normal', 'vViewPosition', o)}${floor ? `
-		{ // the shade floor (opts.floor): never under that luminance (opts.keep: keeping a share of the colours' ratios), a soft maximum
-			${keep >= 1 ? `float nsKf = ${f(Math.min(1, floor / ref))}, nsKw = 0.5 * nsKf;`
-    : keep > 0 ? `float nsKf = min( 1.0, ${f(floor / Math.pow(ref, keep))} * pow( max( dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ), 1e-4 ), ${f(keep - 1)} ) ), nsKw = 0.5 * nsKf;`
-    : `float nsKf = min( 1.0, ${f(floor)} / max( dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ), 1e-4 ) ), nsKw = 0.5 * nsKf;`}
-			nsRawK = min( 0.5 * ( nsRawK + nsKf + sqrt( ( nsRawK - nsKf ) * ( nsRawK - nsKf ) + nsKw * nsKw ) ), 1.0 );
-		}` : ''}
-		${floor ? `// Soft tone bands on the muscles retain the shaded shape between the bands.
-		float nsTone = 0.15 + 0.18 * smoothstep( 0.21, 0.33, nsRawK )
-			+ 0.28 * smoothstep( 0.44, 0.58, nsRawK ) + 0.31 * smoothstep( 0.72, 0.88, nsRawK );
-		nsRawK = mix( nsRawK, nsTone, 0.50 );` : ''}
-		reflectedLight.directDiffuse = diffuseColor.rgb * nsRawK;
-		reflectedLight.indirectDiffuse = vec3( 0.0 );
-		reflectedLight.directSpecular = vec3( 0.0 );
-		reflectedLight.indirectSpecular = vec3( 0.0 );
-	}${hdrBoost ? `
-	if ( nsCharge.z > 0.5 ) totalEmissiveRadiance *= 1.0 + nsHdrBoost.x * max( nsPu.x - nsHdrBoost.y, 0.0 );` : ''}`);
+  {
+    ${rawShadeGlsl('nsRawK', 'normal', 'vViewPosition', o)}
+    ${Number.isFinite(opts.floor) && opts.floor > 0 ? `nsRawK = max(nsRawK, ${f(Math.min(1, opts.floor / (opts.ref || 1)))});` : ''}
+    vec3 nsAlbedo = diffuseColor.rgb;
+    ${bone ? `float cloud = nsBoneNoise(nsBoneAtlasMm * 0.057);
+    vec3 grainP = nsBoneAtlasMm * 0.58;
+    float grainFade = 1.0 - smoothstep(0.38, 1.3, length(fwidth(grainP)));
+    float fine = (nsBoneNoise(grainP) - 0.5) * grainFade;
+    nsAlbedo *= mix(vec3(0.91, 0.85, 0.73), vec3(1.075, 1.07, 1.06), cloud) * (1.0 + 0.08 * fine);` : ''}
+    vec3 nsView = normalize(vViewPosition);
+    vec3 nsLight = vec3(${rawLightDir(o).map(f).join(', ')});
+    vec3 nsHalf = normalize(nsLight + nsView);
+    float nsNH = max(dot(normalize(normal), nsHalf), 0.0);
+    float nsExposure = smoothstep(-0.05, 0.38, dot(normalize(normal), nsLight));
+    float nsShine = ${f(reflection[0])} * pow(nsNH, 13.0) + ${f(reflection[1])} * pow(nsNH, 48.0);
+    ${muscle ? 'nsShine *= mix(0.67, 1.85, max(nsFascia, nsMTd)) * (1.0 - 0.70 * nsMGlow);' : ''}
+    reflectedLight.directDiffuse = nsAlbedo * nsRawK;
+    reflectedLight.indirectDiffuse = vec3(0.0);
+    reflectedLight.directSpecular = vec3(1.0, 0.97, 0.91) * nsShine * nsExposure;
+    reflectedLight.indirectSpecular = vec3(0.0);
+  }${hdrBoost ? '\n  if (nsCharge.z > 0.5) totalEmissiveRadiance *= 1.0 + nsHdrBoost.x * max(nsPu.x - nsHdrBoost.y, 0.0);' : ''}`);
   if (hdrBoost && !/uniform\s+vec4\s+nsHdrBoost\s*;/.test(fs)) fs = 'uniform vec4 nsHdrBoost;\n' + fs;
-  return { vertexShader, fragmentShader: fs, hdrBoost };
+  return { vertexShader: vs, fragmentShader: fs, hdrBoost };
 }

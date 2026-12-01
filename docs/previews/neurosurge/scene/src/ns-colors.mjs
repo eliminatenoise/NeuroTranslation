@@ -948,7 +948,7 @@ export function muscleToneDistance(i, j) {
 export const MUSCLE_LOOK = freeze({
   deepShade: 0.84, intermediateShade: 0.93,
   roughness: 0.36,
-  tendon: freeze(hexToLinear(0xe1e4e7)), tendonMix: 0.9, tendonRoughnessDrop: 0.1,
+  tendon: freeze(hexToLinear(0xdad2bb)), tendonMix: 0.9, tendonRoughnessDrop: 0.1,
   scatterTint: freeze([1.0, 0.62, 0.52]), scatterStrength: 0.16,
   sheenTint: freeze([1.0, 0.95, 0.92]), sheenGain: 0.85,
   creaseStrength: 0.42, creasePower: 2.6, glowCreaseRelief: 1,
@@ -1172,15 +1172,15 @@ export function muscleBaseInto(toneIndex, level, out = [0, 0, 0], look = MUSCLE_
 
 
 export const MUSCLE_GROUP_TONES = freeze({
-  pale: muscleTone('pale', 0.76, 0.12, 22),
-  light: muscleTone('light', 0.71, 0.125, 23),
-  soft: muscleTone('soft', 0.69, 0.13, 20),
-  rose: muscleTone('rose', 0.63, 0.134, 20),
-  deep: muscleTone('deep', 0.58, 0.135, 21),
-  dusk: muscleTone('dusk', 0.53, 0.13, 22),
-  dark: muscleTone('dark', 0.46, 0.125, 22),
-  darkest: muscleTone('darkest', 0.41, 0.115, 22),
-  reference: muscleTone('reference', 0.63, 0.134, 20)
+  pale: muscleTone('pale', 0.76, 0.060, 47),
+  light: muscleTone('light', 0.71, 0.065, 42),
+  soft: muscleTone('soft', 0.69, 0.066, 35),
+  rose: muscleTone('rose', 0.63, 0.079, 38),
+  deep: muscleTone('deep', 0.58, 0.079, 36),
+  dusk: muscleTone('dusk', 0.53, 0.074, 39),
+  dark: muscleTone('dark', 0.46, 0.073, 32),
+  darkest: muscleTone('darkest', 0.41, 0.064, 34),
+  reference: muscleTone('reference', 0.63, 0.079, 38)
 });
 /** The muscle groups (first match wins; tested on the catalogue name in lower case with the side words taken out) and
  * the tone each draws. A muscle no rule names draws the reference tone. */

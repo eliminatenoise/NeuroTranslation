@@ -49,13 +49,12 @@ export const ORGANS = freeze({
   on: true,
   /** The rig segment the organs ride on (ns-body BODY_SEGMENTS): the sixth thoracic vertebra, the middle of the cage. */
   host: 't6',
-  /** sRGB colours: a dark red heart with paler grooves, a red aorta, blue veins and pulmonary arteries, pink-grey lungs
-   * (lighter at the top, a little darker and greyer toward the back and the base), a pale ringed windpipe. */
+  /** Illustrative sRGB tissue colours for the exposed chest. */
   colors: freeze({
-    heart: 0x7c1a22, atrium: 0x5f1722, groove: 0xc9a466, grooveEdge: 0x6a1a1c,
-    aorta: 0xb02a30, pulmonary: 0x4b5b92, vein: 0x46568c,
-    lung: 0xbf8a8f, lungApex: 0xc99a9c, lungDeep: 0x8f6b78, fissure: 0x5e3c48,
-    trachea: 0xe8dac6, tracheaRing: 0xc3ad94
+    heart: 0x915849, atrium: 0x77524d, groove: 0xd2b77d, grooveEdge: 0x85684c,
+    aorta: 0xb69a7e, pulmonary: 0xa78b80, vein: 0x806c70,
+    lung: 0xb19991, lungApex: 0xbfa9a2, lungDeep: 0x907b7c, fissure: 0x716361,
+    trachea: 0xc3ac98, tracheaRing: 0xddd0b6
   }),
   roughness: 0.55,
   /** The heart's swell at the top of a beat (a share of its size; ns-brain-live's beat wave 0..1 times this). */
@@ -147,6 +146,12 @@ export function organLinear(hex) {
 const mix3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const clamp01 = x => (x < 0 ? 0 : x > 1 ? 1 : x);
 const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+// Sample once per rest vertex. Oblique fields avoid horizontal bands along the mesh rings.
+function surfaceVariation([x, y, z]) {
+  return 0.5 * Math.sin(0.070 * x + 0.042 * y - 0.052 * z)
+    + 0.33 * Math.sin(0.105 * y + 0.057 * z + Math.sin(0.061 * x))
+    + 0.17 * Math.cos(0.123 * x - 0.093 * y + 0.11 * z);
+}
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const scale = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
@@ -236,12 +241,15 @@ function heartPoint(F, H, s, phi) {
 export function buildHeart(o = ORGANS) {
   const H = o.heart, C = o.colors, F = heartFrame(o), M = meshOf(), N = H.around, R = H.rings;
   const cHeart = organLinear(C.heart), cAtrium = organLinear(C.atrium), cGroove = organLinear(C.groove), cEdge = organLinear(C.grooveEdge);
-  const colourAt = (groove, atrium) => {
+  const colourAt = ({ groove, atrium, p }) => {
+    const variation = surfaceVariation(p);
     const base = mix3(cHeart, cAtrium, atrium);
-    // a thin darker edge either side of the pale groove, so it reads as a line on the dark muscle
-    return groove > 0.55 ? mix3(cEdge, cGroove, smooth(0.55, 0.9, groove)) : mix3(base, cEdge, smooth(0.2, 0.55, groove) * 0.7);
+    // Small, uneven deposits of buff epicardial fat follow the modelled sulci.
+    const fat = smooth(0.08, 0.72, groove) * (0.78 + 0.2 * variation);
+    const edge = mix3(base, cEdge, smooth(0.04, 0.32, groove) * 0.43);
+    return mix3(scale(edge, 1 + 0.14 * variation), cGroove, fat);
   };
-  const putVertex = q => { M.pos.push(q.p[0], q.p[1], q.p[2]); const c = colourAt(q.groove, q.atrium); M.col.push(c[0], c[1], c[2]); };
+  const putVertex = q => { M.pos.push(q.p[0], q.p[1], q.p[2]); const c = colourAt(q); M.col.push(c[0], c[1], c[2]); };
   // base pole, rings (closer together near the base and the apex, where the profile turns fast), apex pole
   const baseIdx = vcount(M); putVertex({ p: F.base, groove: 0, atrium: 1 });
   const first = vcount(M);
@@ -387,6 +395,7 @@ function addLung(M, o, side, keep) {
     const hgt = clamp01((q[2] - z0) / (zTop - z0)), back = clamp01((q[1] + 160) / 140);
     let c = mix3(cLung, cApex, smooth(0.62, 1, hgt));
     c = mix3(c, cDeep, 0.55 * (1 - smooth(0.0, 0.35, hgt)) + 0.35 * smooth(0.5, 1, back) * (1 - smooth(0.6, 1, hgt)));
+    c = scale(c, 1 + 0.16 * surfaceVariation(q));
     c = mix3(c, cFiss, 0.85 * smooth(0.15, 0.7, f));
     M.pos.push(q[0], q[1], q[2]); M.col.push(c[0], c[1], c[2]);
   };

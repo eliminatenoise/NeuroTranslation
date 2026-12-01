@@ -675,14 +675,14 @@ export const BRAIN_FLESH = Object.freeze({
 
 
 
+// Fixed teaching tissue has a soft broad reflection. The same cortical colour
+// underlies the functional map, whose signal is still supplied by the area atlas.
 export const BRAIN_FLESH_RAW = Object.freeze({
-  ...BRAIN_FLESH,
-  // the crown and the grooves a little lighter and pinker than BRAIN_FLESH's (0.93, 0.74, 0.73 and 0.6, 0.33, 0.36): the
-  // raw light gives a surface facing the viewer 0.76 of its colour (the old key and fill about 1.0), and the brain read
-
-  crown: Object.freeze([0.98, 0.72, 0.73]), groove: Object.freeze([0.67, 0.34, 0.40]),
-  mottle: 0.09, bumpMm: 0, scatter: 0, sheen: 0, glint: 0, rimGain: 0,
-  raw: Object.freeze({ ao: 0, rimFrom: 0.34, rimGain: 2.4 })
+  ...BRAIN_FLESH, raw: null,
+  crown: [0.84, 0.77, 0.685], groove: [0.64, 0.51, 0.435], grooveCurve: 0.9,
+  mottleMm: 10.5, mottleFineMm: 2.1, mottle: 0.10, bumpMm: 0.12,
+  key: 0.68, wrap: 0.18, fill: 0.27, aoMin: 0.65, scatter: 0.038,
+  sheen: 0.056, sheenPower: 17, glint: 0.012, glintPower: 73, rimGain: 0.17
 });
 /** The cortex look in force: BRAIN_FLESH_RAW under the raw look's switch (RAW_LOOK.on), else BRAIN_FLESH. */
 export const BRAIN_FLESH_LOOK = RAW_LOOK.on ? BRAIN_FLESH_RAW : BRAIN_FLESH;

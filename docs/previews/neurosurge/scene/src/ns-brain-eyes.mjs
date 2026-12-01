@@ -68,8 +68,8 @@ export const BRAIN_EYES = freeze({
    * eyeball, an amber-brown iris (no motor area has this colour family at this darkness), a near-black pupil. */
   colors: freeze({
     sclera: 0xfbf4ea, scleraBack: 0xeeb9ad, limbus: 0x3a2413, irisOuter: 0x7c4a1c, irisInner: 0xc98a36, pupil: 0x060406,
-    nerve: 0xf0d6bf, nerveEye: 0xf4c9b6, chiasm: 0xecc8b2,
-    sheath: 0xd6d3da, sheathEdge: 0x8a7b84, strand: 0xf6e2cf, strandSide: 0xe0b9a0, tract: 0xe6c4ad, vessel: 0x9c2f33
+    nerve: 0xe0d6b7, nerveEye: 0xe5d7b8, chiasm: 0xd8d0b4,
+    sheath: 0xd1c9b7, sheathEdge: 0xa19885, strand: 0xe9e0c7, strandSide: 0xc5bda4, tract: 0xd6cbb1, vessel: 0x926953
   }),
   eyeRoughness: 0.14, nerveRoughness: 0.4,
   /** The nerve of the LEFT side from its eyeball to where it comes out into the gap between the halves (x measured

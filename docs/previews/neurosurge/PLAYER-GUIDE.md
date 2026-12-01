@@ -2,6 +2,10 @@
 
 **Simple**
 
+Open Full or Lite. At rest, pale muscle fibres and tendons stand out against a dim room. Press **F**, enter **bend my left elbow** and press **Enter**. Watch the light spread across the active tissue in the body and its mirror. Each connected pair has one lightning strand. The eyes light up during activation. A grasp sends brief sparks from the fingertips and toes. These effects illustrate simulated activity. With reduced motion on, the tissue light stays steadier and the flying sparks are hidden.
+
+To move the body with a camera, press **C** and choose **Full body (live)**. Select a camera your browser can see, then **Start camera**. Face it and keep your shoulders, wrists, hips and feet in view. Bend each knee to calibrate it. The avatar follows the arms, hips and knees the tracker can see. Choose **Stop camera** to finish. Video stays on this device. This live mode does not save a motion take. We checked it with recorded colour video in Chromium on Linux. Built-in, USB and phone cameras still need testing on physical devices.
+
 Press F and choose Compare finger motion to replay a recording or its forecast on either virtual hand. Press C, choose a hand, then select Start camera. Enable Predict finger bends 0.30 s ahead to check predictions against later camera frames. [Open the finger viewer](scene/src/joint/fingers/index.html).
 
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Technical](PLAYER-GUIDE-TECHNICAL.md)
@@ -146,7 +150,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-command-views/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-command-views/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-specimen/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-specimen/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 

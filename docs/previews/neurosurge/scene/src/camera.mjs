@@ -8,7 +8,7 @@ import {bindCuePractice} from './joint/cues/practice.mjs';
 import {bindMovementPaths} from './joint/paths/live.mjs';
 import {createLimbTake, createTakeTimeline, createVideoTakeWindow, pictureOffsetMs, TAKE_LIMIT_MS} from './camera/limb-take.mjs';
 import {createCameraPreview} from './camera/preview.mjs';
-import {ankleNames, calibratedPose, hipJoints, kneeJoints, sideLegs, trackedLimbs, trackingChoices as choices} from './camera/limb-pose.mjs';
+import {ankleNames, calibratedPose, hipJoints, kneeJoints, sideLegs, trackedLimbs, trackingChoices} from './camera/limb-pose.mjs';
 import {captureSource, readKeyframes, MAX_LOCAL_VIDEO_BYTES} from './joint/media.mjs';
 import {handSelections, handTrackingMessages} from './camera/hand-pose.mjs';
 const MAX_FRAME_AGE_MS = 1200;
@@ -18,6 +18,14 @@ const MIN_FRAME_INTERVAL_MS = 50;
 const WAITING_FOR_VIDEO = 'Camera on. Waiting for video.';
 const WAITING_FOR_PERMISSION = 'Allow video to move the avatar. Video stays on this device.';
 const WAITING_FOR_CLIP_FRAME = 'Waiting for a current video frame.';
+const choices = {
+  bodyPose: {
+    name: 'Full body (live)',
+    frame: 'Face the camera with your shoulders, wrists, hips and feet in view. Bend each knee to begin tracking it.',
+    parts: ['leftArm', 'rightArm', 'leftHip', 'rightHip', 'leftLeg', 'rightLeg']
+  },
+  ...trackingChoices
+};
 const partName = limb => ankleNames[limb] ?? choices[limb].name;
 function createTrackingFeedback(document) {
   const list = document.createElement('ul');
@@ -73,7 +81,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   let cameraWrap, cameraSelect, cameraListRequest = 0;
   let sourceMode = 'camera', sourceSelect, fileWrap, fileInput, videoSave, videoSaveStatus, videoTake;
   let pictureWrap, pictureFiles, pictureTimes, pictureNames, pictureSave, pictureTake;
-  let limb = 'rightArm', selection = 0;
+  let limb = 'rightArm', recordableLimb = limb, bodyOption, selection = 0;
   let take, liveBends, fingerFeedback, movementPaths, cuePractice, glovePractice, personalHand, pointView;
   const emit = onPose || (result => onArmPose({joints: result?.joints ?? null}));
   const clearPose = () => { preview?.clear(); feedback?.clear(); emit(null); };
@@ -105,10 +113,11 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   function beforeStart() {
     if (sourceMode === 'stills') return 'Choose two or more pictures and set their times, then select Track pictures.';
     if (sourceMode === 'clip') return 'Choose a video file, then select Play video. The file stays on this device.';
+    if (limb === 'bodyPose') return 'Your camera estimates shoulder, elbow, hip and knee motion. ' + framing() + ' Video stays on this device.';
     return framing() + ' Select Start camera when ready. Video stays on this device.';
   }
   function updateCameraChooser() {
-    cameraWrap.hidden = sourceMode !== 'camera' || (cameraSelect.options.length < 3 && !cameraSelect.value);
+    cameraWrap.hidden = sourceMode !== 'camera' || cameraSelect.options.length < 2;
     cameraSelect.disabled = current !== null;
   }
   async function refreshCameras() {
@@ -135,6 +144,11 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   }
   function trackingMessage(result) {
     if (!result) return framing();
+    if (limb === 'bodyPose') {
+      const count = trackedLimbs(result).length;
+      return count === choices.bodyPose.parts.length ? 'Following both arms, hips and knees.' :
+        'Following ' + count + ' of 6 regions. Check the limbs listed below.';
+    }
     if (limb === 'armsAndKnees' || limb === 'bothHands' || Object.hasOwn(sideLegs, limb)) {
       const visible = trackedLimbs(result).map(side => partName(side).toLowerCase());
       if (visible.length < choices[limb].parts.length) return 'Following ' + visible.join(', ') + '. ' + framing();
@@ -171,9 +185,13 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   }
   function choose(value, fromChooser = false) {
     if (!Object.hasOwn(choices, value) || value === limb) return;
+    if (value === 'bodyPose' && sourceMode !== 'camera') return;
+    // Selecting a limb in the game gives it manual control without changing the camera's field of view.
+    if (limb === 'bodyPose' && !fromChooser) return;
     take?.interrupt('Take cancelled on limb change.');
     if (!current && !fromChooser) return;
     limb = value;
+    if (limb !== 'bodyPose') recordableLimb = limb;
     movementPaths?.source(sourceMode, limb);
     cuePractice?.source(sourceMode, limb);glovePractice?.source(sourceMode, limb);personalHand?.source(sourceMode, limb);
     updateHandSearch();
@@ -237,14 +255,15 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       button = document.createElement('button');
       button.type = 'button';
       button.style.marginTop = '6px';
-      button.addEventListener('click', () => {
+      button.addEventListener('click', event => {
+        const keyboardStop = current?.kind === 'camera' && event.detail === 0;
         if (!current && sourceMode === 'camera') take.clear();
         if (current) stop();
         else {
           clearFiles();
           panel.hidden = true;
         }
-        returnFocus();
+        if (!keyboardStop) returnFocus();
       });
       const sourceLabel = document.createElement('label');
       sourceLabel.style.display = 'block';
@@ -258,7 +277,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         clearVideoTake();
         clearPictureTake();
         sourceMode = sourceSelect.value;
-        show(beforeStart(), false);
+        if (limb === 'bodyPose' && sourceMode !== 'camera') choose(recordableLimb, true);
+        else show(beforeStart(), false);
         refreshCameras();
       });
       sourceLabel.append(sourceSelect);
@@ -270,6 +290,10 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       cameraSelect.add(new Option('Browser default', ''));
       cameraLabel.append(cameraSelect);
       cameraWrap.append(cameraLabel);
+      const cameraHelp = document.createElement('small');
+      cameraHelp.style.display = 'block';
+      cameraHelp.textContent = 'Stop tracking to switch cameras. A connected phone appears here if your browser lists it.';
+      cameraWrap.append(cameraHelp);
       navigator.mediaDevices?.addEventListener?.('devicechange', refreshCameras);
       fileWrap = document.createElement('label');
       fileWrap.append('Local video ');
@@ -333,7 +357,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       label.style.display = 'block';
       label.append('Follow ');
       select = document.createElement('select');
-      for (const [value, choice] of Object.entries(choices)) select.add(new Option(choice.name, value));
+      bodyOption = new Option(choices.bodyPose.name, 'bodyPose');
+      for (const [value, choice] of Object.entries(trackingChoices)) select.add(new Option(choice.name, value));
       select.value = limb;
       let pointerChoice = false;
       select.addEventListener('pointerdown', () => { pointerChoice = true; });
@@ -391,7 +416,11 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       take = createLimbTake({
         panel, emit, returnFocus,
         onFinish: () => stop(),
-        onReplay(side) { limb = side; select.value = side; }
+        onReplay(side) {
+          limb = side;
+          if (Object.hasOwn(trackingChoices, side)) recordableLimb = side;
+          select.value = side;
+        }
       });
       liveBends = bindLiveBends(document);
       fingerFeedback = bindFingerFeedback(document);
@@ -400,6 +429,9 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       panel.append(liveBends.element, fingerFeedback.element, movementPaths.element, cuePractice.element, glovePractice.element, personalHand.element);
       host.appendChild(panel);
     }
+    if (sourceMode === 'camera' && !bodyOption.parentNode) select.add(bodyOption, 0);
+    if (sourceMode !== 'camera' && bodyOption.parentNode) bodyOption.remove();
+    if (select.value !== limb) select.value = limb;
     updateHandSearch();
     panel.hidden = false;
     liveBends.source(sourceMode === 'camera');
@@ -416,16 +448,22 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     pictureWrap.hidden = !pictures;
     pictureFiles.disabled = pictureTimes.disabled = active;
     if (status.textContent !== message) status.textContent = message;
+    // Preserve the keyboard path across a live start or stop, including device loss.
+    const focusStop = sourceMode === 'camera' && active && document.activeElement === startButton;
+    const focusStart = sourceMode === 'camera' && !active && startButton.hidden && document.activeElement === button;
     startButton.textContent = pictures ? 'Track pictures' : recorded ? 'Play video' : 'Start camera';
     startButton.hidden = active;
     startButton.disabled = active;
     if (forecastButton) forecastButton.hidden=active || sourceMode!=='camera' || Boolean(fileInput.files?.length || pictureFiles.files?.length);
     button.textContent = active ? (pictures ? 'Stop tracking' : recorded ? 'Stop video' : 'Stop camera') : 'Dismiss';
+    if (focusStop) button.focus({preventScroll:true});
+    if (focusStart) startButton.focus({preventScroll:true});
     videoSave.hidden = !recorded || (!active && !videoTake?.hasSamples);
     videoSave.disabled = !videoTake?.hasSamples;
     videoSaveStatus.hidden = !recorded;
     pictureSave.hidden = !pictures || !pictureTake;
-    take.setCamera(active && sourceMode === 'camera', limb, choices[limb].name, sourceMode !== 'camera');
+    const canRecord = sourceMode === 'camera' && limb !== 'bodyPose';
+    take.setCamera(active && canRecord, recordableLimb, choices[recordableLimb].name, !canRecord);
   }
 
   function stop(message) {
@@ -639,12 +677,13 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
           if (glovePractice?.wants()) glovePractice.observe(capturedAt, data.fingerAngles);
           if (personalHand?.wants()) personalHand.observe(capturedAt, data.fingerAngles, data.limbPaths);
           if (fingerFeedback?.wants()) result = fingerFeedback.observe(capturedAt, data.fingerAngles, result, data.fingerSources);
-          emit(result, limb);
+          emit(result, limb, capturedAt);
           const paths = movementPaths?.observe(capturedAt, data.limbPaths, ...session.frameSize);
           preview.draw(data.limbPaths, result, ...session.frameSize, paths);
           feedback.show(choices[limb].parts, observed, tracked);
-          if (take.recording && data.wrists) take.observe(tracked, capturedAt, false, data.wrists, data.armGeometry);
-          else take.observe(tracked, capturedAt);
+          if (limb !== 'bodyPose') {
+            take.observe(tracked, capturedAt, false, data.wrists, data.armGeometry);
+          }
           show(handTrackingMessages[data.handStatus] ?? trackingMessage(result), true);
           watchFrame(session, capturedAt);
           waitForFrame(session);
@@ -811,10 +850,21 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   window.addEventListener('pagehide', forget);
   document.addEventListener('visibilitychange', hide);
   return {
+    openBodyPose() {
+      if (disposed || current || take?.playing) return false;
+      sourceMode = 'camera';
+      show(beforeStart(), false);
+      sourceSelect.value = sourceMode;
+      choose('bodyPose', true);
+      refreshCameras();
+      startButton.focus({preventScroll:true});
+      return true;
+    },
     open() {
       if (disposed) return;
       if (current) return;
       show(beforeStart(), false);
+      if (limb === 'bodyPose') choose(recordableLimb, true);
       refreshCameras();
       select.focus({ preventScroll: true });
     },
@@ -861,7 +911,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     get savedTakeName() { return take?.latest?.name; },
     get latestTake() { return take?.latest; },
     saveTake(movement, source) {
-      if (disposed || current || !Object.hasOwn(choices, movement.limb)) return false;
+      if (disposed || current || !Object.hasOwn(trackingChoices, movement?.limb)) return false;
       if (!take) {
         show(beforeStart(), false);
         panel.hidden = true;

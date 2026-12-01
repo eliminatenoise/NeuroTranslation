@@ -2,6 +2,10 @@
 
 **Technical**
 
+Full and Lite render a bloodless specimen with a directional fibre texture, revised cortical shading and a dim room. Press **F**, enter **bend my left elbow** and press **Enter** to activate a movement. Simulated activity spreads through the active tissue in the player and mirror, with a single lightning strand per connected pair, transient surface arcs and eye illumination. A grasp triggers short fingertip and toe sparks. Animation follows game time. Reduced motion steadies the tissue light and suppresses the flying sparks.
+
+Press **C**, select **Full body (live)** and a listed camera, then select **Start camera**. Face the camera with shoulders, wrists, hips and feet visible and bend each knee to calibrate it. The local tracker estimates shoulder, elbow and hip motion from visible landmarks and knee flexion from calibrated image angles. It applies supported regions to the avatar. This live mode does not record takes. **Stop camera** ends tracking. The camera test used recorded colour video in Chromium on Linux. Physical operation with built-in, USB and phone cameras remains unverified.
+
 The compact model issues 300 ms forecasts from eight 50 ms observations. The camera option adjusts the forecast after a later frame supplies the earlier target. The offline recording also includes eight electrical channels and wrist movement. Right and left hands retain separate finger rotations in saved takes. [Open the finger viewer](scene/src/joint/fingers/index.html).
 
 [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Simple](PLAYER-GUIDE.md)
@@ -138,7 +142,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-command-views/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-command-views/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-specimen/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-specimen/NeuroSurge-Full.zip)
 
 ## Input and movement
 

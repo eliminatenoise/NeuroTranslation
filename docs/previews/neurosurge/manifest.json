@@ -33,26 +33,26 @@
     },
     {
       "path": "PLAYER-GUIDE-TECHNICAL.html",
-      "bytes": 46716,
-      "sha256": "02e4de677e3f5eb814538373cde7778d7dab469dcc9e1ad59ce4879594f7f7c1",
+      "bytes": 47915,
+      "sha256": "490262a5d21d3ee37da40386405ee18793d99d6ca9b6f72df6f3ca0126bc38be",
       "source": "Spatial motion forecast"
     },
     {
       "path": "PLAYER-GUIDE-TECHNICAL.md",
-      "bytes": 38139,
-      "sha256": "3e29f805c141df7e1ae0c05a80eb47bc7a9881ee7fed361ce8a9d2dc30965cc5",
+      "bytes": 39235,
+      "sha256": "90c0a5f731bdf17f0c45381ec34dbc2131bf3367de96d2365c1e7b074b8d69ef",
       "source": "Spatial motion forecast"
     },
     {
       "path": "PLAYER-GUIDE.html",
-      "bytes": 57140,
-      "sha256": "ec3f2c0bc889c573df2d6682684863b53fbb851f69956c8389a4e90c7224cbf7",
+      "bytes": 58278,
+      "sha256": "c3b17c0fe51fc376fb09af0a7f84ba83c6799fe93d0bbf7df0e2a2bf8b27124d",
       "source": "Spatial motion forecast"
     },
     {
       "path": "PLAYER-GUIDE.md",
-      "bytes": 46826,
-      "sha256": "a1e9ac765dd3db732b5649649cf9711752b7e269cb4ca0d4ec7c79f863818edf",
+      "bytes": 47861,
+      "sha256": "3b1c0251c77feb5099c5d78dc491f482c6476392d4db673906c918df63ccf530",
       "source": "Spatial motion forecast"
     },
     {
@@ -63,8 +63,8 @@
     },
     {
       "path": "START.html",
-      "bytes": 5922,
-      "sha256": "eecbd6764ba00d065956f04848fcaeba36ed3d7f3df8b60ba9104a706fba2da2",
+      "bytes": 5907,
+      "sha256": "14e51a90ee8fc9a2791bad550ce5cf3d1e8eaf3f85f1c3be7695e7177d7f9783",
       "source": "Spatial motion forecast"
     },
     {
@@ -177,8 +177,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 16222,
-      "sha256": "48f82cc72df8a18bb28de0f21b0b99e8c30a7351414c73980973f112715c91e1",
+      "bytes": 16212,
+      "sha256": "0d72308a2ef3399d5371dab055727a037fff34ee4d756a7f0d8dbbb7fdafa095",
       "source": "Spatial motion forecast"
     },
     {
@@ -225,8 +225,8 @@
     },
     {
       "path": "lite/README.md",
-      "bytes": 14966,
-      "sha256": "3037a2099c2546150d1a8f19488191dd1477fb8628ca64aac8de90882d2a7364",
+      "bytes": 14961,
+      "sha256": "89a4c4256915d739d59ec87d75f91a8707de2bcbb47ec1a93fb97e00c55e36a4",
       "source": "Spatial motion forecast"
     },
     {
@@ -291,14 +291,14 @@
     },
     {
       "path": "lite/simple.html",
-      "bytes": 23235,
-      "sha256": "b6647081286036392228c8dcf402ac29e0f44071263ed2bb1bcac1fa2d01b7fd",
+      "bytes": 24378,
+      "sha256": "81f7844090d498359730504e354df63b939d1cbfd61f6ba7549e7e4c4a4f10d0",
       "source": "Spatial motion forecast"
     },
     {
       "path": "lite/technical.html",
-      "bytes": 20217,
-      "sha256": "dc684751b50f5a38ddbb007f20a42376ecba5099a10ed925513a46ae302ec13b",
+      "bytes": 21421,
+      "sha256": "a268f091b09abb21bae4fb98be3f6c1fd62474f391984c1525e83226c9a57435",
       "source": "Spatial motion forecast"
     },
     {
@@ -1064,6 +1064,12 @@
       "source": "reviewed Full and Lite source"
     },
     {
+      "path": "scene/assets/specimen-fibres.webp",
+      "source": "Original generated fibre texture for the simulated specimen surface",
+      "bytes": 44430,
+      "sha256": "8651cf3f79ec8352e431e3fde20c80f1df91b62e78247b0d71e74904c2513702"
+    },
+    {
       "path": "scene/example/action-chat.css",
       "bytes": 7794,
       "sha256": "d1c5519a80caa639d48927345cf2422095ba9db605cec248b6f29f3922a25cfc",
@@ -1761,8 +1767,8 @@
     },
     {
       "path": "scene/src/camera.mjs",
-      "bytes": 43676,
-      "sha256": "56eb0c85f2ad59b1c5980e1721b68353ddc9b80da7b96e44a568b1dc8f0ef547",
+      "bytes": 46342,
+      "sha256": "4d7dfc3cb864596553133691953be495bd3d8241fd632d9ec408bf1a7544ab4f",
       "source": "Human motion forecast update"
     },
     {
@@ -1776,6 +1782,12 @@
       "bytes": 1046,
       "sha256": "431b898129ce1ba1e47a257f2676395feba3b3dd2dd366ee8b40d915e20174f4",
       "source": "reviewed Lite archive"
+    },
+    {
+      "path": "scene/src/camera/body-pose.mjs",
+      "source": "Live camera pose estimates",
+      "bytes": 5647,
+      "sha256": "6a4d19a04ed3d8bf7cff21ce7f35834814cb45ec7559970cd6f22c505ffd22e5"
     },
     {
       "path": "scene/src/camera/hand-history.mjs",
@@ -1808,8 +1820,8 @@
     },
     {
       "path": "scene/src/camera/limb-pose.mjs",
-      "bytes": 21286,
-      "sha256": "043f7809ce58f79e854217ac30ab54faee62a72b2d86d80b1e6a63c7a73b9f10",
+      "bytes": 21559,
+      "sha256": "60813ab315d7fcb6559cef16152405e1cfb306db9de6a75673722b7a826b0aa4",
       "source": "NeuroSurge same-side camera tracking"
     },
     {
@@ -1836,8 +1848,8 @@
     },
     {
       "path": "scene/src/camera/pose-worker.js",
-      "bytes": 10081,
-      "sha256": "84b3edb1a91e2a9fcf169fa8faed2e0f74f520d1da1bfac173b048cec9c7f84e",
+      "bytes": 10424,
+      "sha256": "fb595302d64ae973f14ecfaca5e7a2f52f93d041687b909521d5d4048491d759",
       "source": "Spatial motion forecast"
     },
     {
@@ -3597,8 +3609,8 @@
     },
     {
       "path": "scene/src/ns-app.mjs",
-      "bytes": 1140746,
-      "sha256": "e2af4b60e0a5dbe1e7db64db55688115794733b65ec553af0749843c7da7ee84",
+      "bytes": 1143195,
+      "sha256": "ce56bd6591bb0abf625d12d8b456231077089968fdd223ad7454a4e1d4a5c598",
       "source": "Spatial motion forecast"
     },
     {
@@ -3682,7 +3694,7 @@
     {
       "path": "scene/src/ns-brain-eyes.mjs",
       "bytes": 23093,
-      "sha256": "c9ae528b7b19041e47a2b3285cc8da508106bcd3c8a355e73a0317f3bda995fd",
+      "sha256": "c74787432f943b6280d04b9972cc67412dcb1ad46c9820a2abeb7bbbc688a251",
       "source": "reviewed Lite archive"
     },
     {
@@ -3693,8 +3705,8 @@
     },
     {
       "path": "scene/src/ns-brain-ink.mjs",
-      "bytes": 50055,
-      "sha256": "fc7f4e4ab8244a6f3504535023f3a1f440f1fe030ca576fd31e575388332905d",
+      "bytes": 50049,
+      "sha256": "35044ce26559bf95aa85a8cb22740701dca0661be0bb25b98924e1050fa8a9b7",
       "source": "reviewed Lite archive"
     },
     {
@@ -3729,8 +3741,8 @@
     },
     {
       "path": "scene/src/ns-colors.mjs",
-      "bytes": 108773,
-      "sha256": "e5b255a072d7386688db996b167f41c4d505ce7d7bb70ba8fa7acb81dba40a29",
+      "bytes": 108776,
+      "sha256": "bb333749abcfc05f4a7aabc872af540c146631abe036eca20a62a24a8b233745",
       "source": "reviewed Lite archive"
     },
     {
@@ -3779,6 +3791,12 @@
       "path": "scene/src/ns-device-controls.mjs",
       "sha256": "17c455bf3440f4fcc80ce5ab873b284936a688aa6cd1920d04d1060c6e9dc766",
       "bytes": 7718
+    },
+    {
+      "path": "scene/src/ns-electricity.mjs",
+      "source": "Simulated activation display",
+      "bytes": 8498,
+      "sha256": "ec8e379aa2c289ca7a6cf33198887919fc7122a387828ea5be5339cfcf678e68"
     },
     {
       "path": "scene/src/ns-emap-ambient.mjs",
@@ -3919,8 +3937,8 @@
     },
     {
       "path": "scene/src/ns-organs.mjs",
-      "bytes": 25400,
-      "sha256": "8b795e9747e98fc9530486fe8a0014f74d16e8ce3d3ac5535be49d53a2fbc199",
+      "bytes": 25692,
+      "sha256": "ced3319188abbee96e8339004748a790c685c5ce795b69247091587b4e8ac60d",
       "source": "reviewed Lite archive"
     },
     {
@@ -3967,8 +3985,8 @@
     },
     {
       "path": "scene/src/ns-raw-look.mjs",
-      "bytes": 4946,
-      "sha256": "3e4e46f9761694a2975d782a94425a6035c2744b9d727b2bdd9ab8236fa85e31",
+      "bytes": 5481,
+      "sha256": "1167210d2618fc20f306e816f2d0c61704508fdbdbb24eb814c73b71bf5c2b55",
       "source": "reviewed Lite archive"
     },
     {
@@ -3997,8 +4015,8 @@
     },
     {
       "path": "scene/src/ns-room.mjs",
-      "bytes": 32826,
-      "sha256": "0aa1cfaddde1868ed48501ff548cd28413997e27b87b18d01fa0a074ac1f8f9c",
+      "bytes": 36271,
+      "sha256": "a063b3b85b90c52a952978aedb1ec4e0d5d46c42eda1d3d210343858035bcaf4",
       "source": "reviewed Lite archive"
     },
     {
@@ -4009,8 +4027,8 @@
     },
     {
       "path": "scene/src/ns-scene-three.mjs",
-      "bytes": 1267314,
-      "sha256": "def805f8cd8a8a304ff9035f934d647b395f8a6f35557a191b248447a93b62b7",
+      "bytes": 1279429,
+      "sha256": "5d0b33a675841931338fcabfacb37307f3fa949993187f27cd5b2e005b11ebbc",
       "source": "NeuroSurge Body updates 77–81"
     },
     {
@@ -4020,6 +4038,12 @@
       "source": "reviewed Lite archive"
     },
     {
+      "path": "scene/src/ns-specimen-geometry.mjs",
+      "source": "Cortical surface rendering",
+      "bytes": 74447,
+      "sha256": "adb2c454786689b55521a3eb600dc042dad8309002cebb58565830a9bddce59c"
+    },
+    {
       "path": "scene/src/ns-text.mjs",
       "bytes": 142720,
       "sha256": "50ac2057c2610503c22c24542e2522fcda4ec6fe48560f797f317e1f792826b7",
@@ -4027,8 +4051,8 @@
     },
     {
       "path": "scene/src/ns-vessels.mjs",
-      "bytes": 44652,
-      "sha256": "a1295540f744984c6bdd47926cbc9f00bd67c852939fdb797387515b13bc0e52",
+      "bytes": 44378,
+      "sha256": "042a8252f9b43325ae9ab6a862dca488f9e83094af7a76a026a8535e1c80dcab",
       "source": "reviewed Lite archive"
     },
     {
@@ -4093,8 +4117,8 @@
     },
     {
       "path": "technical.html",
-      "bytes": 13637,
-      "sha256": "50b1176e930bf814d39a9e78a8f0bb37f34211c4d6ee5b375b6375dbc9f93ed6",
+      "bytes": 13627,
+      "sha256": "1f98eef5c2db96b0c62d0d694ffe8c8f9f9e5225cfb285abfa2512aab9fc52ca",
       "source": "Spatial motion forecast"
     },
     {
@@ -4113,10 +4137,10 @@
   "archive_source_commit": "bad0888e0ab3e0bb7dac523e3cc59a102e935055",
   "offline_movement_preview": {
     "lead_source_commit": "e1d10292760d4aa9b9cec63071072353843f1984",
-    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-command-views/NeuroSurge-Lite.zip",
-    "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neurosurge-movement-mirror-20261201-command-views",
-    "sha256": "43bf15115faee2e9df7368da78de3c372678f5de13dc8e7dc60e4d15a98f5e1c",
-    "bytes": 40894402
+    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-specimen/NeuroSurge-Lite.zip",
+    "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neurosurge-movement-mirror-20261201-specimen",
+    "sha256": "7680a18830066cb6caff65a8116f9717361772b36f94dc2c71caed2830da9240",
+    "bytes": 41006837
   },
   "source_update": {
     "lead_revision": "879a6a296d096dc372d6e6475e659544e0f0d717",
@@ -4125,10 +4149,10 @@
   },
   "previous_offline_movement_preview": {
     "lead_source_commit": "e1d10292760d4aa9b9cec63071072353843f1984",
-    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-movement-clock/NeuroSurge-Lite.zip",
-    "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neurosurge-movement-mirror-20261201-movement-clock",
-    "sha256": "86cde531ef15e6a43635763f5dde20993c4c2890e25a66c72e94bc415174d41e",
-    "bytes": 40894157
+    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-command-views/NeuroSurge-Lite.zip",
+    "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neurosurge-movement-mirror-20261201-command-views",
+    "sha256": "43bf15115faee2e9df7368da78de3c372678f5de13dc8e7dc60e4d15a98f5e1c",
+    "bytes": 40894402
   },
   "keyboard_accessibility_update": {
     "browser_source_commit": "6ee56955a50e9dc8462a3bac027368c1c8c3df48",
@@ -4543,17 +4567,17 @@
   },
   "offline_full_movement_preview": {
     "lead_source_commit": "e1d10292760d4aa9b9cec63071072353843f1984",
+    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-specimen/NeuroSurge-Full.zip",
+    "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neurosurge-movement-mirror-20261201-specimen",
+    "sha256": "426a91908716371fff0fc602c01a39aa6b2fb31d05ae1b970f2be42b55a4b477",
+    "bytes": 46785334
+  },
+  "previous_offline_full_movement_preview": {
+    "lead_source_commit": "e1d10292760d4aa9b9cec63071072353843f1984",
     "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-command-views/NeuroSurge-Full.zip",
     "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neurosurge-movement-mirror-20261201-command-views",
     "sha256": "4b5ba6dfe0772fcf46f015c7a4d6431361e4767d3204bcb924f522c9ca49e1bd",
     "bytes": 46672977
-  },
-  "previous_offline_full_movement_preview": {
-    "lead_source_commit": "e1d10292760d4aa9b9cec63071072353843f1984",
-    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-movement-clock/NeuroSurge-Full.zip",
-    "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neurosurge-movement-mirror-20261201-movement-clock",
-    "sha256": "f941083859c7db99deed3fa85fe1b574f86dc51b34e8ba6c694b04f9280216e6",
-    "bytes": 46672745
   },
   "camera_focus_update": {
     "release": "neurosurge-movement-mirror-20261201-camera-focus",

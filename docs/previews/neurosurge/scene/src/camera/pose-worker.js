@@ -1,6 +1,6 @@
 // Classic worker because the official WASM loader uses importScripts.
 let detector;
-let poseForSelection, observedWrists, observedArmGeometry, observedLimbPaths, limbVisible;
+let bodyPose, poseForSelection, observedWrists, observedArmGeometry, observedLimbPaths, limbVisible;
 let handDetector, loadHandDetector, followHands, handSelections;
 let startingHandDetector, handUnavailable = false;
 let handRecovery, handHistory, loadHandAnchors, startingHandAnchors, handAnchors;
@@ -122,7 +122,7 @@ self.onmessage = async ({ data }) => {
         }
         // An occluded knee can inherit the other shin's position from VIDEO
         // tracking across frames. Identify the two knees anew in each image.
-        const checkBothFeet = limb === 'bothKnees' || limb === 'armsAndKnees';
+        const checkBothFeet = limb === 'bothKnees' || limb === 'armsAndKnees' || limb === 'bodyPose';
         const mode = checkBothFeet || data.independent ? 'IMAGE' : 'VIDEO';
         if (runningMode !== mode) {
           await detector.setOptions({runningMode: mode});
@@ -142,8 +142,14 @@ self.onmessage = async ({ data }) => {
           hands = handHistory.keep(hands, frame, limb, selection, timestamp, data.fingerAngles === true);
         if (data.searchHands) hands = handSearch.search(hands,frame,limb,selection,timestamp,handDetector,data.fingerAngles === true);
         }
-        const result = wantsHands ? hands?.pose ?? null : selectedPose(limb);
+        let body;
+        if (limb === 'bodyPose') {
+          bodyPose ??= (await import('./body-pose.mjs')).bodyPose;
+          body = bodyPose(points, pose.worldLandmarks?.[0], frame.width, frame.height, hasDetail);
+        }
+        const result = body ? body.result : wantsHands ? hands?.pose ?? null : selectedPose(limb);
         const message = {type: 'pose', result, selection, timestamp};
+        if (body) message.bodyConfidence = body.confidence;
         if (hands?.fingerAngles) { message.fingerAngles = hands.fingerAngles; message.fingerSources = hands.fingerSources; }
         if (handStatus) message.handStatus = handStatus;
         if (data.limbPaths === true && result) message.limbPaths = hands ? hands.paths : observedLimbPaths(points, result);

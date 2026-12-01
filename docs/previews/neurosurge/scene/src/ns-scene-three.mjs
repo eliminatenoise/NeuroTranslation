@@ -177,9 +177,10 @@ import {
   // 18 November (MAP): the shudder of a switched-on area's tissue and the blink of its light (shared with the links).
   shudderGlsl, powerUpEnvelope
 } from './ns-colors.mjs';
+import { STRAND, strikeLinks, strandSeed, strandPath, surfaceContact, burstPhase, digitPart, digitSurface, graspFlight, INFUSION_GLSL, patchElectricEye } from './ns-electricity.mjs';
 import { ACTIVATION_WAVE_SECONDS, activationSurfaceDistances, activationWaveGain, activationWaveMask, activationWaveRadius } from './ns-activation-wave.mjs';
 // 18 November (MAP): the links between an area and its body part (looked at, switched on, named from a muscle).
-import { LINKS, linkPulsePhase, midlineCrossing, crossKnotWeight, LIGHT_BEAM, beamAcross, beamAlong, beamHalfWidth, extentAlong, beamShare, beamShareAt, beamKeySeen, beamHalfCapM } from './ns-links.mjs';
+import { LINKS, linkPulsePhase, midlineCrossing, crossKnotWeight, LIGHT_BEAM, beamKeySeen } from './ns-links.mjs';
 
 import * as NsText from './ns-text.mjs';
 // R5-scene: the fluorescent glow variant of the shared ramp (R5-access; feature-detected: glowColor / glowIntensity / GLOW).
@@ -227,6 +228,7 @@ import { hemisphereSideOf, partedPositions, partedOnBrain, partedBridging } from
 import { smoothNormalField, boneEndWeights } from './ns-detail.mjs';
 
 import { RAW_LOOK, patchRawShaders } from './ns-raw-look.mjs';
+import { applySpecimenNormals } from './ns-specimen-geometry.mjs';
 import { seenContactMap, seenLightMap } from './ns-muscle-seen.mjs'; // 21 November 2026 (section 188): the muscles seen side by side, and the light seen on each
 import { FACE_MOVE, FACE_SHAPE_KEYS, buildFaceMoves, applyFaceMoves, faceWeightsKey, faceMuscleOf } from './ns-face-move.mjs'; // 20 November 2026 (FACE): face movements you can see
 // R558 round 3 (the display fill): the largest displacement the stack display may give a vertex of a muscle it does
@@ -714,6 +716,13 @@ export const SIMPLE_LOOK = false;
 
 
 
+// Fixed tissue has no pulsatile perfusion. Movement feedback still uses the
+// motor area's assigned colour, including any light it casts over nearby folds.
+const CORTEX_FEEDBACK = RAW_LOOK.on ? {
+  ...BRAIN_LIVE,
+  beat: { ...BRAIN_LIVE.beat, flush: 0, slide: 0, breathSlide: 0 },
+  bloom: { ...BRAIN_LIVE.bloom, flush: 0 }
+} : BRAIN_LIVE;
 export const BODY_STYLE = RAW_LOOK.on ? 'raw' : 'cel';
 
 
@@ -1404,7 +1413,7 @@ export function patchGlassReadShaders(vertexShader, fragmentShader, { flesh = Bo
       // 17 November: the shell is shaded as living cortex (ns-brain-ink cortexFleshGlsl) instead of inked glass; `flesh`
       // false gives the glass back (glassInkGlsl), for the engineering pages.
       fragmentShader.slice(0, f) + (G ? 'if ( nsGapIn( vNsObj, vNsGap ) > 0.5 ) discard;\n' : '') + glassReadGlsl(null) + '\n' +
-      (flesh ? cortexFleshGlsl(GLASS_READ.lightDir, undefined, undefined, { albedo: G ? brainGapAlbedoGlsl() : '' }) : glassInkGlsl(GLASS_READ.lightDir)) + '\n' + fragmentShader.slice(f)
+      (flesh ? cortexFleshGlsl(RAW_LOOK.on ? RAW_LOOK.light : GLASS_READ.lightDir, BRAIN_FLESH_LOOK, CORTEX_FEEDBACK, { albedo: G ? brainGapAlbedoGlsl() : '' }) : glassInkGlsl(GLASS_READ.lightDir)) + '\n' + fragmentShader.slice(f)
   };
   if (!G) return out;
   const vs = brainGapShellVertex(out.vertexShader);
@@ -2091,7 +2100,7 @@ export const REGION_OUTLINE = Object.freeze({ iterations: 2, liftMm: 0.8, minCha
 
 
 
-export const REGION_SLICE = Object.freeze({ on: true, halfS: NsBrain.SEGMENT_DEFAULTS.sliceHalfS, minCss: 1.0, colour: Object.freeze([0.0012, 0.0011, 0.0013]) });
+export const REGION_SLICE = Object.freeze({ on: true, halfS: NsBrain.SEGMENT_DEFAULTS.sliceHalfS, minCss: 0.35, colour: Object.freeze([0.167, 0.135, 0.105]) });
 export const REGION_BORDER = Object.freeze({
   /** Owner lookup resolution (texels over s 0..1; every run of the body map is wider than 0.02). */
   texels: 2048,
@@ -2103,7 +2112,7 @@ export const REGION_BORDER = Object.freeze({
   // area is a separate key (ns-brain-ink BRAIN_KEYS draws the bevel inside it).
 
   // (1.1 px a side at 0.92 -> 0.45 px at 0.4): neighbours part by their colours; only the gaps between body parts stay dark.
-  seamColor: Object.freeze([0.0033, 0.0024, 0.0027]), seamAlpha: 0.4, seamPx: 0.45,
+  seamColor: Object.freeze([0.23, 0.18, 0.14]), seamAlpha: 0.15, seamPx: 0.35,
   /** Line between two body parts (or at a map gap): warm ivory, the left-arm side in the territory cyan. */
   // R558 BB: between body parts an ink line one step bolder than the seams (1.5 CSS px, 0.85), no glow; the left-arm
   // territory keeps its cyan identity line (leftArmAlpha, leftArmGlow).
@@ -2113,7 +2122,7 @@ export const REGION_BORDER = Object.freeze({
   // 18 November (MAP, visual chunking): the line between two CHUNKS (regionChunkKey: leg | trunk | arm | hand | neck |
   // face | mouth) is a wide dark gap (1.6 -> 3.2 px a side), twice and more the seam between keys of one chunk, so the
   // strip reads in groups of keys, like the W A S D pyramid apart from E and R on a keyboard.
-  territoryColor: Object.freeze([0.0033, 0.0024, 0.0027]), territoryAlpha: 0.9, territoryPx: 2.2, territoryGlow: 0,
+  territoryColor: Object.freeze([0.23, 0.18, 0.14]), territoryAlpha: 0.18, territoryPx: 0.6, territoryGlow: 0,
   leftArmCyan: false, leftArmAlpha: 0.9, leftArmGlow: 0.35,
   /** Hovered / switched-on area: outlined from the inside (hover colour / the gold mark colour), half-width CSS px. */
   // 17 November (keys): the hovered key's frame is wider and brighter (1.8 -> 2.8 px, glow 0.55 -> 1); the gold mark
@@ -2291,7 +2300,7 @@ export function patchRegionBorderShaders(vertexShader, fragmentShader) {
     '\tdiffuseColor.rgb = mix( diffuseColor.rgb, nsTerr.rgb, nsTerrCov * nsTerr.a );',
     '\tdiffuseColor.rgb = mix( diffuseColor.rgb, nsHi.rgb, nsHiCov );',
     '\tdiffuseColor.a = max( max( diffuseColor.a + nsHintAmt * nsHint.w, nsHiCov ), max( nsSeamCov * nsSeam.a, nsTerrCov * nsTerr.a ) );',
-    '\tdiffuseColor.rgb = mix( diffuseColor.rgb, nsGapCol, nsGapCov ); diffuseColor.a = max( diffuseColor.a, nsGapCov );'
+    '\tdiffuseColor.rgb = mix( diffuseColor.rgb, nsGapCol, 0.23 * nsGapCov ); diffuseColor.a = max( diffuseColor.a, nsGapCov );'
   ].join('\n');
   const emissive = [
     '\ttotalEmissiveRadiance *= 1.0 - 0.75 * max( nsSeamCov * nsSeam.a, nsTerrCov * nsTerr.a );',
@@ -2462,10 +2471,15 @@ export function regionDisplayStyle(region, { activity = 0, activatedCount = 0, h
     // emitted about what an untried area shows at rest, on 30 % of its colour. The dimming comes back when the look leaves.
     const seen = activated && !(hovered && LOOK_GLOW.unvisit) ? NsColors.VISITED : null, sv = seen ? seen.areaValue + (1 - seen.areaValue) * k : 1;
     const d = (1 - AREA_LOOK.areaDarken * k) * (Number.isFinite(AREA_LOOK.restValue) ? AREA_LOOK.restValue : 1) * sv;
-    for (let i = 0; i < 3; i++) o.albedo[i] = o.tint[i] * d;
-
-    const lift = (Number.isFinite(AREA_LOOK.restLift) ? AREA_LOOK.restLift : 0) * (1 - k) * (seen ? seen.areaLift : 1);
-    for (let i = 0; i < 3; i++) o.emission[i] += o.tint[i] * lift;
+    // Keep the identity tint for the cues and bring it into the tissue on use.
+    // At rest each territory reads as cortex under the same examination light.
+    const mapShare = BODY_STYLE === 'raw' ? Math.max(hovered ? 0.43 : 0.075, k) : 1;
+    const lift = BODY_STYLE === 'raw' ? 0 : (AREA_LOOK.restLift || 0) * (1 - k) * (seen ? seen.areaLift : 1);
+    for (let i = 0; i < 3; i++) {
+      const tissue = SCAN_BRAIN_LINEAR[i] * (seen ? 0.86 : 1);
+      o.albedo[i] = tissue * (1 - mapShare) + o.tint[i] * d * mapShare;
+      o.emission[i] += o.tint[i] * lift;
+    }
     o.glow = k;
   } else {
     // An id outside the area table (not expected): the older shared-ramp rule.
@@ -4520,12 +4534,52 @@ export function patchMuscleLookShaders(vertexShader, fragmentShader, tendonCut =
     || !fragmentShader.includes('uniform vec3 emissive') || !fragmentShader.includes('vViewPosition') || !fragmentShader.includes('reflectedLight')) return null;
   const vs = 'attribute float nsTendon;\nvarying float vNsTendon;\nvarying vec3 vNsFib;\n#ifdef NS_FIBRE_REST\nattribute vec3 nsRest;\n#endif\n' +
     vertexShader.replace(H.vertex, `${H.vertex}\n\tvNsTendon = nsTendon;\n#ifdef NS_FIBRE_REST\n\tvNsFib = nsRest;\n#else\n\tvNsFib = position;\n#endif`);
+  const specimen = Array.isArray(tendonCut);
   const color = `${H.color}
 	float nsMGlow = smoothstep( 0.02, 0.2, max( emissive.r, max( emissive.g, emissive.b ) ) );
 	float nsMTd = ${Array.isArray(tendonCut) ? `smoothstep( ${glslFloat(tendonCut[0])}, ${glslFloat(tendonCut[1])}, vNsTendon )` : 'clamp( vNsTendon, 0.0, 1.0 )'} * nsMuscleTendon.a * ( 1.0 - 0.5 * nsMGlow );
 	nsMTd *= 1.0 - smoothstep( ${glslFloat(MUSCLE_TENDON_FADE.fullM)}, ${glslFloat(MUSCLE_TENDON_FADE.noneM)}, length( fwidth( vViewPosition ) ) );
 	float nsFh = 0.0;
-	if ( nsFibre.w > 0.0 && nsMuscleFibre.x > 0.0 ) {
+	${specimen ? `
+    float nsFascia = 0.0;
+    // Atlas millimetres at rest stay attached to the posed muscle. The display
+    // grain follows its estimated long axis. It is not a measured fibre map.
+    if (nsFibre.w > 0.0) {
+      vec3 axis = nsFibre.xyz;
+      vec3 u = normalize(cross(axis, abs(axis.y) < 0.9 ? vec3(0,1,0) : vec3(1,0,0)));
+      vec3 v = cross(axis, u);
+      vec2 crossMm = vec2(dot(vNsFib,u), dot(vNsFib,v));
+      float alongMm = dot(vNsFib,axis);
+      float veil = nsVNoise(vec3(crossMm * 0.063, alongMm * 0.024));
+      float bundles = nsVNoise(vec3(crossMm * 0.43 + veil, alongMm * 0.041));
+      float footprint = length(fwidth(crossMm));
+      float visible = 1.0 - smoothstep(1.2, 5.4, footprint);
+      float quiet = 1.0 - nsMGlow;
+      float fibre = bundles - 0.5;
+      if (nsSpecimenMapReady > 0.5) {
+        // Two cylindrical projections cover a round belly without a UV seam.
+        // Surface derivatives choose the projection with more resolved width.
+        vec2 widths = abs(dFdx(crossMm)) + abs(dFdy(crossMm));
+        vec2 projected = clamp(widths, vec2(0.001), vec2(4.0));
+        float share = projected.x / (projected.x + projected.y);
+        vec2 q = vec2(crossMm.x / 30.0 + veil * 0.032, alongMm / 61.0);
+        vec2 r = vec2(crossMm.y / 30.0 - veil * 0.028, alongMm / 61.0 + 0.31);
+        float fine = mix(texture2D(nsSpecimenMap, r).r, texture2D(nsSpecimenMap, q).r, share);
+        fibre += (fine - 0.5) * 0.82;
+      }
+      nsFascia = smoothstep(0.52, 0.88, veil + 0.14 * fibre * visible) * quiet;
+      float marbling = 1.0 + quiet * (0.18 * (veil - 0.5) + 0.29 * fibre * visible);
+      diffuseColor.rgb *= marbling;
+      diffuseColor.rgb = mix(diffuseColor.rgb, nsMuscleTendon.rgb, nsFascia * (0.075 + 0.12 * vNsTendon));
+      nsFh = 0.00019 * fibre * visible * quiet * (1.0 - 0.72 * nsMTd);
+    }
+    #ifdef NS_SPECIMEN_PAD
+      float lobe = nsVNoise(vNsFib * 0.32);
+      vec3 pad = mix(vec3(0.46,0.32,0.16), vec3(0.68,0.55,0.34), lobe);
+      diffuseColor.rgb = mix(diffuseColor.rgb, pad, 0.92 * (1.0 - nsMGlow));
+      nsMTd = 0.0; nsFh = 0.0; nsFascia = 0.0;
+    #endif
+    ` : `if ( nsFibre.w > 0.0 && nsMuscleFibre.x > 0.0 ) {
 		vec3 nsFa = nsFibre.xyz;
 		vec3 nsFu = normalize( cross( nsFa, abs( nsFa.y ) < 0.9 ? vec3( 0.0, 1.0, 0.0 ) : vec3( 1.0, 0.0, 0.0 ) ) );
 		vec3 nsFv = cross( nsFa, nsFu );
@@ -4535,16 +4589,17 @@ export function patchMuscleLookShaders(vertexShader, fragmentShader, tendonCut =
 		float nsFfade = ( 1.0 - smoothstep( nsMuscleFibre.z, 2.5 * nsMuscleFibre.z, length( fwidth( nsFc ) ) ) ) * ( 1.0 - nsMTd ) * ( 1.0 - nsMGlow );
 		diffuseColor.rgb *= 1.0 + nsMuscleFibre.x * ( nsFn * 2.0 - 1.0 ) * nsFfade;
 		nsFh = nsMuscleFibre.w * nsFn * nsFfade;
-	}
+	}`}
 	diffuseColor.rgb = mix( diffuseColor.rgb, nsMuscleTendon.rgb, nsMTd );`;
   const rough = `${H.roughness}
 	roughnessFactor = max( 0.2, roughnessFactor - nsMuscleShade.w * nsMTd );`;
-  const bump = `if ( nsFibre.w > 0.0 && nsMuscleFibre.w > 0.0 ) {
+  const bump = `if ( nsFibre.w > 0.0 ${specimen ? '' : '&& nsMuscleFibre.w > 0.0'} ) {
 		vec3 nsSx = dFdx( - vViewPosition ), nsSy = dFdy( - vViewPosition );
 		vec3 nsR1 = cross( nsSy, normal ), nsR2 = cross( normal, nsSx );
 		float nsDet = dot( nsSx, nsR1 );
 		vec3 nsGrad = sign( nsDet ) * ( dFdx( nsFh ) * nsR1 + dFdy( nsFh ) * nsR2 );
-		normal = normalize( abs( nsDet ) * normal - nsGrad );
+		vec3 nsTilt = nsGrad / max(abs(nsDet), 1e-15);
+		normal = normalize(normal - nsTilt * min(1.0, 0.28 / max(length(nsTilt), 1e-6)));
 	}
 	${H.normal}`;
   const light = `{
@@ -4556,7 +4611,7 @@ export function patchMuscleLookShaders(vertexShader, fragmentShader, tendonCut =
 		reflectedLight.directSpecular *= nsMSh; reflectedLight.indirectSpecular *= nsMSh;
 	}
 	${H.light}`;
-  const fs = 'uniform vec4 nsMuscleTendon;\nuniform vec4 nsMuscleShade;\nuniform vec4 nsMuscleScatter;\nuniform vec4 nsMuscleSheen;\nuniform vec4 nsMuscleFibre;\nuniform vec4 nsFibre;\n' +
+  const fs = (specimen ? 'uniform sampler2D nsSpecimenMap;\nuniform float nsSpecimenMapReady;\n' : '') + 'uniform vec4 nsMuscleTendon;\nuniform vec4 nsMuscleShade;\nuniform vec4 nsMuscleScatter;\nuniform vec4 nsMuscleSheen;\nuniform vec4 nsMuscleFibre;\nuniform vec4 nsFibre;\n' +
     'varying float vNsTendon;\nvarying vec3 vNsFib;\n' + MUSCLE_FIBRE_NOISE_GLSL +
     fragmentShader.replace(H.color, color).replace(H.roughness, rough).replace(H.normal, bump).replace(H.light, light);
   return { vertexShader: vs, fragmentShader: fs };
@@ -4584,16 +4639,23 @@ export function patchPowerUpShaders(vertexShader, fragmentShader, kind = 'muscle
   const muscle = kind === 'muscle';
   const anchor = 'void main() {';
   if (!vertexShader.includes(anchor)) return null;
-  const vertex = 'attribute float nsActivationDistance;\nvarying float vNsActivationDistance;\n'
-    + vertexShader.replace(anchor, anchor + '\n\tvNsActivationDistance = nsActivationDistance;');
-  const color = H.color + '\n\tvec4 nsPu = nsCharge.z > 0.5 ? nsPowerUp( nsClock.x - nsCharge.x, vNsActivationDistance, nsCharge.y, nsClock.y ) : vec4( 1.0, 0.0, 1.0, 1.0 );'
+  const vertex = 'attribute float nsActivationDistance;\nvarying vec4 vNsChargeSurface;\n'
+    + vertexShader.replace(anchor, anchor + '\n vNsChargeSurface = vec4(position * length(modelMatrix[0].xyz) * 66.0, nsActivationDistance);');
+  const color = H.color + '\n\tvec4 nsPu = nsCharge.z > 0.5 ? nsPowerUp( nsClock.x - nsCharge.x, vNsChargeSurface.w, nsCharge.y, nsClock.y ) : vec4( 1.0, 0.0, 1.0, 1.0 );'
     + '\n\tdiffuseColor.rgb = mix( nsChargeRest, diffuseColor.rgb, nsPu.w );';
   const light = '\tif ( nsCharge.z > 0.5 ) {\n' +
     '\t\tfloat nsPuL = dot( totalEmissiveRadiance, vec3( 0.2126, 0.7152, 0.0722 ) );\n' +
     '\t\ttotalEmissiveRadiance = mix( vec3( nsPuL ), totalEmissiveRadiance, nsPu.z ) * nsPu.x;\n' +
     `\t\ttotalEmissiveRadiance = mix( totalEmissiveRadiance, vec3( max( totalEmissiveRadiance.r, max( totalEmissiveRadiance.g, totalEmissiveRadiance.b ) ) ), clamp( nsPu.y${muscle ? '' : ` * ${POWER_UP.areaWhiteScale.toFixed(4)}`}, 0.0, 1.0 ) );\n` +
-    `\t}\n${H.light}`;
-  const head = 'uniform vec4 nsClock;\nuniform vec4 nsCharge;\nuniform vec3 nsChargeRest;\nvarying float vNsActivationDistance;\n'
+    `    if (nsCharge.y < 0.5 && nsPu.w > 0.0) {
+          float nsAge = nsClock.y > 0.5 ? 0.0 : nsClock.x - nsCharge.x;
+          float nsFilament = nsElectricVein(vNsChargeSurface.xyz, nsAge * 3.0);
+          float nsVeil = nsPu.w * smoothstep(0.0, 0.13, length(totalEmissiveRadiance));
+          totalEmissiveRadiance = totalEmissiveRadiance * 0.66 +
+              nsVeil * (vec3(0.020, 0.13, 0.27) + nsFilament * vec3(0.54, 1.02, 1.42));
+        }
+      }\n${H.light}`;
+  const head = INFUSION_GLSL + '\nuniform vec4 nsClock;\nuniform vec4 nsCharge;\nuniform vec3 nsChargeRest;\nvarying vec4 vNsChargeSurface;\n'
     + (muscle ? 'uniform vec2 nsSweep;\n' : '') + powerUpGlsl('nsPowerUp') + '\n';
   return { vertexShader: vertex, fragmentShader: head + fragmentShader.replace(H.color, color).replace(H.light, light) };
 }
@@ -5657,7 +5719,7 @@ export function createScene({
     const own = { value: new THREE.Vector4(0, 0, 0, 0) }, set = { value: new THREE.Vector4(-1, 0, 0, 0) };
     m.userData.nsAreaHalo = { own, set };
     return composePatch(m, 'ns-area-halo-r28', shader => {
-      const p = patchAreaHaloShaders(shader.vertexShader, shader.fragmentShader);
+      const p = patchAreaHaloShaders(shader.vertexShader, shader.fragmentShader, BODY_STYLE === 'raw' ? { edge: { ...ABYSS_EDGE, rest: 0 } } : {});
       haloStats.applied = p !== null && haloStats.applied !== false;
       if (!p) return;
       haloStats.rim = p.rim && haloStats.rim !== false; haloStats.edge = p.edge && haloStats.edge !== false;
@@ -6048,7 +6110,10 @@ export function createScene({
     for (const m of glass) {
       const g = m.geometry, a = g.attributes, idx = g.index.array, n = a.position.count;
       P.set(a.position.array, 3 * vo);
-      if (a.normal) N.set(a.normal.array, 3 * vo);
+      if (a.normal) {
+        N.set(a.normal.array, 3 * vo);
+        applySpecimenNormals(m.name, a.position.array, idx, N, vo);
+      }
       if (!sulcAll && a.nsSulc) S.set(a.nsSulc.array, vo);
       if (E && !nearAll) E.set(a.nsNear.array, vo);
       for (let k = 0; k < idx.length; k++) I[io + k] = idx[k] + vo;
@@ -6403,7 +6468,7 @@ export function createScene({
         shader.vertexShader = 'uniform vec4 nsOrganBeat;\n' + shader.vertexShader.replace('#include <begin_vertex>',
           '#include <begin_vertex>\n\ttransformed = nsOrganBeat.xyz + ( transformed - nsOrganBeat.xyz ) * ( 1.0 + nsOrganBeat.w );');
       });
-      comicPatch(mat, 'muscle');
+      if (BODY_STYLE === 'raw') rawPatch(mat, 'organ'); else comicPatch(mat, 'muscle');
       for (const [list, group, mirrorTwin] of [[organs.own, bodyGroup, false], [organs.mirror, mirrorBodyGroup, true]]) {
         const mesh = new THREE.Mesh(geo, mat);
         mesh.name = `${mirrorTwin ? 'mirror image: ' : ''}${name} (illustration, not anatomy data)`;
@@ -6893,6 +6958,15 @@ export function createScene({
   // Every muscle material (your body, its in-place head twin, the mirror body, the left game arm and its mirror twin)
   // takes this patch, so all three items show the same tissue light, tendon ends and outline creases.
   const muscleLook = { applied: null, materials: 0 };
+  const fibreMap = { value: null }, fibreMapReady = { value: 0 };
+  if (BODY_STYLE === 'raw' && typeof THREE.TextureLoader === 'function') {
+    const url = new URL('../assets/specimen-fibres.webp', import.meta.url);
+    const image = new THREE.TextureLoader().load(url.href, () => { fibreMapReady.value = 1; }, undefined, () => { fibreMapReady.value = 0; });
+    image.wrapS = image.wrapT = THREE.RepeatWrapping;
+    image.minFilter = THREE.LinearMipmapLinearFilter;
+    image.anisotropy = Math.min(4, renderer.capabilities?.getMaxAnisotropy?.() || 1);
+    fibreMap.value = keep(image); // A single mipmapped linear-data texture for every muscle.
+  }
   const muscleLookUniforms = {
     nsMuscleTendon: { value: new THREE.Vector4(MUSCLE_LOOK.tendon[0], MUSCLE_LOOK.tendon[1], MUSCLE_LOOK.tendon[2], MUSCLE_LOOK.tendonMix) },
     nsMuscleShade: { value: new THREE.Vector4(MUSCLE_LOOK.creaseStrength, MUSCLE_LOOK.creasePower, MUSCLE_LOOK.scatterStrength, MUSCLE_LOOK.tendonRoughnessDrop) },
@@ -6916,8 +6990,8 @@ export function createScene({
     rawLook.materials++; rawLook.kinds[kind] = (rawLook.kinds[kind] || 0) + 1;
     if (m.userData) m.userData.nsRaw = true;
     const floor = kind === 'muscle' ? RAW_LOOK.muscleFloor : 0; // (21 November 2026: the muscles' shade floor, H28)
-    return composePatch(m, floor ? 'ns-raw-floor' : 'ns-raw', shader => {
-      const p = patchRawShaders(shader.vertexShader, shader.fragmentShader, RAW_LOOK, { floor, keep: RAW_LOOK.muscleFloorKeep, ref: RAW_LOOK.muscleFloorRef });
+    return composePatch(m, `ns-specimen-${kind}`, shader => {
+      const p = patchRawShaders(shader.vertexShader, shader.fragmentShader, RAW_LOOK, { kind, floor, ref: RAW_LOOK.muscleFloorRef });
       rawLook.applied = p !== null && rawLook.applied !== false;
       if (p) { shader.vertexShader = p.vertexShader; shader.fragmentShader = p.fragmentShader; }
       if (p && p.hdrBoost) { shader.uniforms.nsHdrBoost = comicUniforms.nsHdrBoost; rawLook.hdrBoost = (rawLook.hdrBoost || 0) + 1; } // the power-up flash's HDR boost (set in render)
@@ -6934,6 +7008,7 @@ export function createScene({
     });
   };
   const muscleLookPatch = m => {
+    if (BODY_STYLE === 'raw') m.defines = { ...(m.defines || {}), NS_FIBRE_REST: '' };
     if (SIMPLE_LOOK) return plainPatch(m, 'muscle');
     muscleLook.materials++;
     return composePatch(m, 'ns-muscle-look-r558', shader => {
@@ -6946,6 +7021,7 @@ export function createScene({
       shader.uniforms.nsMuscleScatter = muscleLookUniforms.nsMuscleScatter;
       shader.uniforms.nsMuscleSheen = muscleLookUniforms.nsMuscleSheen;
       shader.uniforms.nsMuscleFibre = muscleLookUniforms.nsMuscleFibre;
+      shader.uniforms.nsSpecimenMap = fibreMap; shader.uniforms.nsSpecimenMapReady = fibreMapReady;
       shader.uniforms.nsFibre = (m.userData && m.userData.nsFibre) || noFibre;
     });
   };
@@ -7026,7 +7102,7 @@ export function createScene({
     m.defines = { ...(m.defines || {}), NS_DEPTH_LIFT: 1 };
     return true;
   };
-  for (const m of [boneMaterial, bodyBoneMaterial, torsoBoneMaterial, legBoneMaterial]) comicPatch(m, 'bone');
+  for (const m of [boneMaterial, bodyBoneMaterial, torsoBoneMaterial, legBoneMaterial, faceBoneMaterial]) comicPatch(m, 'bone');
 
   // One clock uniform (x = elapsed activity seconds, y = 1 under prefers-reduced-motion) shared by every muscle,
   // motor area and halo, and ONE start time per AREA: the area on the brain, the muscles it drives on your body and the
@@ -7084,7 +7160,7 @@ export function createScene({
    * the muscles' uniforms), unless the last start is less than POWER_UP.rechargeS old. Returns whether it charged. */
   function powerUpRecharge(id, areaU) {
     const c = powerUpArea(id), now = powerUpNow();
-    c.t0 = now; powerUp.starts++; powerUp.recharges++; powerUp.lastStart = now; powerUp.lastStartArea = id || null;
+    c.t0 = c.strikeAt = now; powerUp.starts++; powerUp.recharges++; powerUp.lastStart = now; powerUp.lastStartArea = id || null;
     if (areaU) areaU.value.x = now;
     for (const u of c.members) u.value.x = now;
     return true;
@@ -7120,6 +7196,7 @@ export function createScene({
   // 18 November 2026 (package BULK, ns-body DIGIT_PADS): the soft-tissue sleeves round the phalanges are drawn in the
   // white tendon tone all over (a sheath, pads and pulp, not a muscle belly); the stack's tendon estimate leaves them so.
   const SOFT_TISSUE_TONE = 0.85, softTissueGeos = new WeakSet();
+  const markPad = (m, pad) => { if (BODY_STYLE === 'raw' && pad) m.defines = { ...m.defines, NS_SPECIMEN_PAD: '' }; };
   const softTissueTone = geo => { const a = tendonAttr(geo); if (!a) return; a.array.fill(SOFT_TISSUE_TONE); a.needsUpdate = true; softTissueGeos.add(geo); };
   const writeTendon = (geo, rest, full, id = null) => {
     if (softTissueGeos.has(geo)) return false;
@@ -7211,7 +7288,21 @@ export function createScene({
 
   // materials (ns-colors EYE_LOOK), never the ivory bone; one per part for your body in place and one for the mirror
   // (behind-glass patched like every mirror material). The face-layer copy keeps the face bone material (not drawn).
+  const eyeCharge = { value: new THREE.Vector2(0, 0) };
+  let eyeStart = -Infinity;
   const eyeMaterials = new Map();
+  const electrifyEye = (material, part) => composePatch(material, 'ns-eye-discharge-' + part,
+    shader => patchElectricEye(shader, eyeCharge, part));
+  // Each atlas eye keeps its own local frame even when its material is shared by the pair.
+  function eyeCoordinates(geo, centre, radius) {
+    const pos = geo.attributes.position, xyz = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) {
+      xyz[3*i] = (pos.getX(i) - centre.x) / radius;
+      xyz[3*i+1] = (pos.getY(i) - centre.y) / radius;
+      xyz[3*i+2] = (pos.getZ(i) - centre.z) / radius;
+    }
+    geo.setAttribute('nsEyeLocal', new THREE.BufferAttribute(xyz, 3));
+  }
   const eyeMaterial = (part, mirrorTwin) => {
     const key = `${part}|${mirrorTwin ? 'm' : 'o'}`;
     let m = eyeMaterials.get(key);
@@ -7220,6 +7311,7 @@ export function createScene({
       m = keep(new THREE.MeshStandardMaterial({ color: look.hex, roughness: look.roughness, metalness: 0 }));
       if (mirrorTwin) behindGlassPatch(m); else overBrainPatch(m); // as the bone materials of each body
       rawPatch(m, 'eye'); // 20 November 2026 (the raw look; nothing when it is off)
+      electrifyEye(m, part);
       eyeMaterials.set(key, m);
     }
     return m;
@@ -7292,7 +7384,7 @@ export function createScene({
    * attributes ('o' your own body and arm, 'm' the mirror twins, 'p' the in-place head twins), because a muscle and
    * its twins share one geometry and each needs a row of its own there. Call it once the mesh's material has all its
    * render state (transparent, defines, patches) and the mesh its userData. Returns whether the mesh is shared. */
-  function shareMuscle(mesh, set) {
+  function shareMuscle(mesh, set, skinFamily) {
     if (!muscleShare.ok || !mesh || !mesh.material || Array.isArray(mesh.material) || !mesh.geometry) return false;
     if (!mesh.userData) mesh.userData = {};
     if (mesh.userData.nsShade) return false;
@@ -7300,7 +7392,9 @@ export function createScene({
     const A = `nsS${set}A`, B = `nsS${set}B`, C = `nsS${set}C`;
     // Two meshes of one set on one geometry would need the same attribute names: the second keeps its own material.
     if (!full.attributes || full.attributes[A] || !holder.color || !holder.emissive) { muscleShare.skipped++; return false; }
-    const key = `${set}|${typeof holder.customProgramCacheKey === 'function' ? holder.customProgramCacheKey() : ''}|${shareSignature(holder)}`;
+    // The arm and body apply different GPU skin programs after sharing.
+    // Their uniforms and vertex formats must keep separate holders.
+    const key = `${skinFamily}|${set}|${typeof holder.customProgramCacheKey === 'function' ? holder.customProgramCacheKey() : ''}|${shareSignature(holder)}`;
     let cls = muscleShare.classes.get(key);
     if (!cls) {
       const made = { set, material: holder, members: [], on: true, failed: null, pendingOff: null, compiled: 0 };
@@ -7469,52 +7563,104 @@ export function createScene({
   // the glass and the areas covered them and the line from a key to the mirror body could not be seen at all.
   const glowMirror = makeRibbonMesh('ns-glow links (brain area -> the mirror body)', BODY_ORDER.arm + 2.5);
 
-  // 19 November 2026 (ns-links LIGHT_BEAM): the light beams, one buffer for your body and one for the mirror body, in
-  // the ribbons' places in the drawing order. A beam is a camera-facing strip of LIGHT_BEAM.segments by the samples of
-  // LIGHT_BEAM.across; its points and colours are written by emitBeam each frame a link shows.
-  const beamVerts = (LIGHT_BEAM.segments + 1) * LIGHT_BEAM.across.length;
-  const beamIdxPer = LIGHT_BEAM.segments * (LIGHT_BEAM.across.length - 1) * 6;
-  function makeBeamMesh(name, order) {
-    const cap = LIGHT_BEAM.maxBeams * beamVerts;
-    const pos = new Float32Array(3 * cap), col = new Float32Array(4 * cap);
-    const idx = new Uint32Array(LIGHT_BEAM.maxBeams * beamIdxPer);
-    const A = LIGHT_BEAM.across.length;
+  // The luminous spine and its two soft shoulders share one indexed strip. Keep one draw
+  // per body per effect and enlarge buffers only when an actual frame requires more pairs.
+  function makeElectricBatch(name, order, segments, target) {
+    const m = keep(new THREE.MeshBasicMaterial({
+      vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
+      blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor
+    }));
+    m.forceSinglePass = true;
+    const mesh = new THREE.Mesh(keep(new THREE.BufferGeometry()), m);
+    mesh.name = name; mesh.visible = false; mesh.frustumCulled = false;
+    mesh.matrixAutoUpdate = false; mesh.renderOrder = order; mesh.raycast = () => {};
+    mesh.userData.nsGlow = { target, regionIds: [], muscles: [], intensity: 0, lightning: true };
+    scene.add(mesh);
+    const across = STRAND.across.length;
+    const buf = { mesh, segments, n: 0, capacity: 0, path: new Float64Array(3*(segments+1)),
+      verts: (segments + 1)*across, idxPer: segments*(across-1)*6 };
+    reserveStrand(buf);
+    return buf;
+  }
+  function reserveStrand(buf) {
+    if (buf.n < buf.capacity) return;
+    const cap = Math.max(8, buf.capacity * 2), capVerts = cap * buf.verts, across = STRAND.across.length;
+    const pos = new Float32Array(3*capVerts), col = new Float32Array(4*capVerts);
+    const idx = capVerts <= 65535 ? new Uint16Array(cap*buf.idxPer) : new Uint32Array(cap*buf.idxPer);
+    const geo = buf.mesh.geometry;
+    if (buf.capacity) { pos.set(buf.pos); col.set(buf.col); geo.dispose(); }
     let k = 0;
-    for (let r = 0; r < LIGHT_BEAM.maxBeams; r++) {
-      const o = r * beamVerts;
-      for (let i = 0; i < LIGHT_BEAM.segments; i++) for (let j = 0; j + 1 < A; j++) {
-        const a = o + i * A + j, b = a + 1, c = a + A, d = c + 1;
-        idx[k++] = a; idx[k++] = c; idx[k++] = b; idx[k++] = b; idx[k++] = c; idx[k++] = d;
+    for (let r=0; r<cap; r++) for (let i=0; i<buf.segments; i++) for (let j=0; j+1<across; j++) {
+      const a = r*buf.verts + i*across + j, c = a+across;
+      idx[k++] = a; idx[k++] = c; idx[k++] = a+1; idx[k++] = a+1; idx[k++] = c; idx[k++] = c+1;
+    }
+    buf.pos = pos; buf.col = col; buf.capacity = cap;
+    buf.pa = new THREE.BufferAttribute(pos, 3); buf.ca = new THREE.BufferAttribute(col, 4);
+    if (THREE.DynamicDrawUsage !== undefined) { buf.pa.setUsage(THREE.DynamicDrawUsage); buf.ca.setUsage(THREE.DynamicDrawUsage); }
+    geo.setAttribute('position', buf.pa); geo.setAttribute('color', buf.ca);
+    geo.setIndex(new THREE.BufferAttribute(idx, 1)); geo.setDrawRange(0, buf.n*buf.idxPer);
+  }
+  const beamOwn = makeElectricBatch('lightning strands — player', BODY_ORDER.arm + 2, STRAND.segments, 'player');
+  const beamMirror = makeElectricBatch('lightning strands — mirror', BODY_ORDER.arm + 2.5, STRAND.segments, 'mirror');
+  const burstOwn = makeElectricBatch('localized electric discharges — player and motor keys', BODY_ORDER.arm + 2.1, STRAND.burstSegments, 'player');
+  const burstMirror = makeElectricBatch('localized electric discharges — mirror', BODY_ORDER.arm + 2.6, STRAND.burstSegments, 'mirror');
+
+  const graspOwn = makeElectricBatch('fingertip and toe sparks — player', BODY_ORDER.arm+2.12, STRAND.burstSegments, 'player');
+  const graspMirror = makeElectricBatch('fingertip and toe sparks — mirror', BODY_ORDER.arm+2.62, STRAND.burstSegments, 'mirror');
+  const grasp = { held: false, seq: -1, start: -Infinity, starts: 0, capture: false, digits: new Map(), flying: [] };
+  function registerPhalanx(name, mesh, mirrorMesh) {
+    const part = digitPart(name);
+    if (!part) return;
+    if (!grasp.digits.has(part.digit)) grasp.digits.set(part.digit, {});
+    grasp.digits.get(part.digit)[part.joint] = { mesh, mirrorMesh };
+  }
+  function setGraspEffect(held, seq, voluntary) {
+    if ((held && !grasp.held) || (voluntary && seq !== grasp.seq)) {
+      grasp.start = eyeStart = powerUpNow(); grasp.starts++; grasp.capture = !reducedMotion;
+      grasp.flying.length = 0;
+    }
+    grasp.held = held; grasp.seq = seq;
+  }
+  function captureGrasp() {
+    for (const [name, digit] of grasp.digits) {
+      const end = digit.distal, base = digit.middle || digit.proximal;
+      if (!end || !base) continue;
+      if (!digit.local) {
+        const geo = base.mesh.userData.nsFullGeometry || base.mesh.geometry;
+        if (!geo.boundingSphere) geo.computeBoundingSphere();
+        const tip = end.mesh.userData.nsFullGeometry || end.mesh.geometry;
+        digit.local = digitSurface(tip.attributes.position.array, geo.boundingSphere.center);
+      }
+      if (!digit.local) continue;
+      const seed = strandSeed(name) ^ grasp.starts;
+      for (const [mesh,batch] of [[end.mesh,graspOwn],[end.mirrorMesh,graspMirror]]) {
+        if (!mesh || !mesh.visible || (batch === graspMirror && !mirrorRoot.visible)) continue;
+        mesh.updateWorldMatrix(true,false);
+        // Release the particle in world space. Moving the hand cannot drag it back after emission.
+        const root = new THREE.Vector3().fromArray(digit.local.root).applyMatrix4(mesh.matrixWorld);
+        const dir = new THREE.Vector3().fromArray(digit.local.direction).transformDirection(mesh.matrixWorld);
+        dir.y += 0.16; dir.normalize();
+        grasp.flying.push({root,dir,seed,batch});
       }
     }
-    const g = keep(new THREE.BufferGeometry());
-    const pa = new THREE.BufferAttribute(pos, 3), ca = new THREE.BufferAttribute(col, 4);
-    if (THREE.DynamicDrawUsage !== undefined && typeof pa.setUsage === 'function') { pa.setUsage(THREE.DynamicDrawUsage); ca.setUsage(THREE.DynamicDrawUsage); }
-    g.setAttribute('position', pa);
-    g.setAttribute('color', ca);
-    g.setIndex(new THREE.BufferAttribute(idx, 1));
-    g.setDrawRange(0, 0);
-    // The colours are written already multiplied by their light, and the alpha is the share of the background the
-    // beam covers (LIGHT_BEAM.veil): result = colour + (1 - alpha) x what is behind. Alpha 0 is pure added light.
-    const params = { vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false };
-    if (THREE.CustomBlending !== undefined && THREE.OneFactor !== undefined && THREE.OneMinusSrcAlphaFactor !== undefined) {
-      params.blending = THREE.CustomBlending; params.blendSrc = THREE.OneFactor; params.blendDst = THREE.OneMinusSrcAlphaFactor;
-      if (THREE.AddEquation !== undefined) params.blendEquation = THREE.AddEquation;
-    } else if (THREE.AdditiveBlending !== undefined) params.blending = THREE.AdditiveBlending;
-    const m = keep(new THREE.MeshBasicMaterial(params));
-    const mesh = new THREE.Mesh(g, m);
-    mesh.name = name;
-    mesh.frustumCulled = false;
-    mesh.renderOrder = order;
-    mesh.matrixAutoUpdate = false;
-    mesh.visible = false;
-    mesh.userData.nsGlow = { target: order > BODY_ORDER.arm + 2.2 ? 'mirror' : 'player', regionId: null, regionIds: [], muscles: [], intensity: 0, beam: true };
-    scene.add(mesh);
-    return { mesh, pos, col, pa, ca, n: 0, verts: beamVerts, idxPer: beamIdxPer };
+    grasp.capture = false;
   }
-  const beamOwn = makeBeamMesh('ns-light beams (motor area -> your muscles; a picture of the simulation, not a nerve)', BODY_ORDER.arm + 2);
-  const beamMirror = makeBeamMesh('ns-light beams (motor area -> the mirror body)', BODY_ORDER.arm + 2.5);
-
+  function drawGraspSparks(now) {
+    graspOwn.n = graspMirror.n = 0;
+    const age = now - grasp.start;
+    if (!reducedMotion && age >= 0 && age < 0.32) {
+      if (grasp.capture) captureGrasp();
+      for (const {root,dir,seed,batch} of grasp.flying) {
+        if (batch === graspMirror && !mirrorRoot.visible) continue;
+        const flight = graspFlight(age, seed);
+        if (!flight) continue;
+        pv.copy(root).addScaledVector(dir,flight.tail); pv.y -= flight.drop; pv.toArray(electricRoot);
+        pv.copy(root).addScaledVector(dir,flight.head); pv.y -= flight.drop; pv.toArray(electricTip);
+        emitStrand(batch,electricRoot,electricTip,seed,age,1.24*flight.opacity,2,electricBlue,true);
+      }
+    } else grasp.flying.length = 0;
+    finishRibbons(graspOwn); finishRibbons(graspMirror);
+  }
   const onLost = e => { if (e && typeof e.preventDefault === 'function') e.preventDefault(); lost = true; };
   const onRestored = () => {
     lost = false;
@@ -7572,6 +7718,7 @@ export function createScene({
       mesh.userData.nsMirrorTwin = tw;
       fastPick(mesh); fastPick(tw); // R558: arm bones are rigid (the skinned arm muscles are not, and keep Three's test)
       { const g = outlineGroupForArmSegment(b.segment); outline.register(mesh, { group: g }); outline.register(tw, { group: g, mirror: true }); }
+      registerPhalanx(mesh.name, mesh, tw);
       bones.push({ mesh, segment: b.segment, mirror: tw,
         // Retain the normal loader's validated source id for copied diagnostics; placeholders may have no id.
         sourceElementId: typeof b.id === 'string' && b.id ? b.id : null });
@@ -7609,6 +7756,7 @@ export function createScene({
       depthTwin(mesh, armDepthMaterial, BODY_ORDER.arm - 0.5, armTwins);
       // R5-scene (D19): the mirror twin shares the CPU-skinned buffers (skinned once for both bodies).
       const tw = haloHost(new THREE.Mesh(geo, mirrorMuscleMaterial()), true);
+      markPad(mat, m.softTissue); markPad(tw.material, m.softTissue);
       setMuscleBase(mat, m.id); setMuscleBase(tw.material, m.id);
       tw.material.defines = { ...(tw.material.defines || {}), NS_FIBRE_REST: '' };
       tw.material.userData.nsFibre = armFibre;
@@ -7646,7 +7794,7 @@ export function createScene({
         id: typeof m.id === 'string' ? m.id : null, restBase: m.positions, indices: m.indices, lifted: null
       });
       mesh.userData.elementId = typeof m.id === 'string' ? m.id : null;
-      shareMuscle(mesh, 'o'); shareMuscle(tw, 'm'); // R558 (performance): one material per class of muscle
+      shareMuscle(mesh, 'o', 'arm'); shareMuscle(tw, 'm', 'arm'); // R558 (performance): one material per class of muscle
       armSkinPrepare(muscles[muscles.length - 1]); // 18 November 2026 (performance): skinned on the graphics card (last patch)
     }
   }
@@ -7955,7 +8103,7 @@ export function createScene({
       const mat = keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness, metalness: 0 }));
       rigidPatch(mat);
       composePatch(mat, 'ns-live-r18', shader => { liveCompile(shader); });
-      rawPatch(mat, 'brain-eye');
+      rawPatch(mat, part === 'nerve' ? 'nerve' : 'eye');
       const mesh = still(new THREE.Mesh(geo, mat));
       mesh.name = name; mesh.userData.nsBrainPart = part;
       brainGroup.add(mesh);
@@ -7982,6 +8130,8 @@ export function createScene({
         BRAIN_EYES.eyeRoughness, 'eyeball', `${k === 0 ? 'left' : 'right'} eyeball (illustration)`);
       const mesh = brainEyes.meshes[brainEyes.meshes.length - 1];
       mesh.userData.nsEyeCentre = [c[0], c[1], c[2]];
+      eyeCoordinates(mesh.geometry, new THREE.Vector3(...c), BRAIN_EYES.radiusMm);
+      electrifyEye(mesh.material, 'whole');
       eyeTurnMatrix(mesh, 0, 0);
       brainEyes.balls.push(mesh);
     });
@@ -9964,6 +10114,17 @@ export function createScene({
         c.offAt = powerUpNow();
         c.members.delete(cu);
       }
+      // Use the peak of this one actual strike throughout its visual spread and retreat.
+      // The joint's drive and its measured/displayed activity keep their original timing.
+      const strike = powerUp.byArea.get(areaId)?.strikeAt;
+      if (!hint && Number.isFinite(strike) && strike === cu.value.x && powerUpNow()-strike < ACTIVATION_WAVE_SECONDS) {
+        if (mat.userData.nsStrikeStart !== strike) {
+          mat.userData.nsStrikeStart = strike;
+          mat.userData.nsStrikePeak = 0;
+        }
+        mat.userData.nsStrikePeak = Math.max(mat.userData.nsStrikePeak, t);
+        t = mat.userData.nsWaveLevel = mat.userData.nsStrikePeak;
+      }
       mat.userData.nsChargeOn = on && !hint;
       mat.userData.nsChargeArea = areaId;
       cu.value.y = hint || powerUpSettled.has(areaId) ? 1 : 0;
@@ -10242,6 +10403,7 @@ export function createScene({
     if (nextHover !== hoveredRegionId) overlayDirty = true;
     hoveredRegionId = nextHover;
     let changed = 0, anyOn = false;
+    const markedAreas = new Set(Array.isArray(marks) ? marks.map(m => m.regionId) : []);
     for (const rec of regions) {
       // 21 November 2026 (ns-area-halo areaFlares): a black block moves nothing, so it is never drawn switched on (no
       // white fill, no one-second flash, no relight at each small look movement); the look gives it its soft glow.
@@ -10263,7 +10425,9 @@ export function createScene({
         const on = glowIntensity(Number.isFinite(a) ? a : 0) > 0;
         const count = Number.isFinite(n) ? n : 0;
         const c = powerUpArea(rec.id);
-        if (rec.flares && (clicked === true || (on && clicked === null && Number.isFinite(rec.puCount) && count > rec.puCount))) {
+        const activated = markedAreas.has(rec.id) || (Number.isFinite(rec.puCount) && count > rec.puCount);
+        if (activated) eyeStart = powerUpNow();
+        if (rec.flares && activated) {
           // Every deliberate press replaces the previous wave, even if the area is still active.
           powerUpRecharge(rec.id, cu);
         } else if (on !== (rec.puOn === true)) {
@@ -10886,9 +11050,11 @@ export function createScene({
       const trunk = !face && (part === 'torso' || part === 'neck');
       if (kind === 'muscle') {
         material = keep(new THREE.MeshStandardMaterial({ color: MATERIAL.muscleBase, roughness: MUSCLE_LOOK.roughness, metalness: 0 }));
+        if (BODY_STYLE === 'raw') geo.setAttribute('nsRest', new THREE.BufferAttribute(geo.attributes.position.array, 3));
         tendonAttr(geo);
         attachActivationDistances([geo]);
         if (entry.soft_tissue === true) softTissueTone(geo); // package BULK: a digit pad
+        markPad(material, entry.soft_tissue);
         setMuscleBase(material, id);
         depthLift(geo, material, id); // 18 November: the depth preference round rectus abdominis (ns-flesh BODY_DEPTH_PREFERENCE)
         material.userData.nsFibre = fibreUniform(geo.attributes.position.array, id);
@@ -10902,7 +11068,8 @@ export function createScene({
         comicPatch(material, 'muscle');
         shadeMuscle(material, MUSCLE_REST_DRIVE);
       } else material = face ? faceBoneMaterial : trunk ? torsoBoneMaterial : part === 'legs' ? legBoneMaterial : bodyBoneMaterial;
-      const eyePart = kind === 'bone' ? eyePartOf(entry) : null; // R558 (builder FA): sclera / iris / lens
+      const eyePart = kind === 'bone' ? eyePartOf(entry) : null;
+      if (eyePart && geo.boundingSphere) eyeCoordinates(geo, geo.boundingSphere.center, Math.max(0.01, geo.boundingSphere.radius));
       const mesh = kind === 'muscle' ? haloHost(new THREE.Mesh(geo, material)) : new THREE.Mesh(geo, material); // R558: halo
       mesh.name = bodyMeshName(entry, id) + (face ? ' [face layer]' : '');
       mesh.matrixAutoUpdate = false;
@@ -10928,6 +11095,7 @@ export function createScene({
       // R5-scene (D19): the mirror twin (same geometry and pose matrix, opaque, head and face in place).
       {
         const tm = kind === 'muscle' ? setMuscleBase(mirrorMuscleMaterial(), id) : eyePart ? eyeMaterial(eyePart, true) : mirrorBoneMaterial;
+        if (kind === 'muscle') markPad(tm, entry.soft_tissue);
         if (kind === 'muscle' && geo.attributes.nsLift) tm.defines = { ...(tm.defines || {}), NS_DEPTH_LIFT: 1 };
         if (kind === 'muscle') { tm.userData.nsFibre = material.userData.nsFibre; tm.userData.nsSweep = material.userData.nsSweep; }
         if (kind === 'muscle') shadeMuscle(tm, MUSCLE_REST_DRIVE);
@@ -10969,7 +11137,8 @@ export function createScene({
         if (rec.inPlace) outline.register(rec.inPlace, { group: gFace });
       }
       // R558 (performance): one material per class of muscle (after every material above has its final state)
-      if (kind === 'muscle') { shareMuscle(rec.mesh, 'o'); if (rec.mirror) shareMuscle(rec.mirror, 'm'); if (rec.inPlace) shareMuscle(rec.inPlace, 'p'); }
+      if (kind === 'muscle') { shareMuscle(rec.mesh, 'o', 'body'); if (rec.mirror) shareMuscle(rec.mirror, 'm', 'body'); if (rec.inPlace) shareMuscle(rec.inPlace, 'p', 'body'); }
+      if (kind === 'bone') registerPhalanx(tipName, mesh, rec.mirror);
       body.push(rec);
       bodyById.set(id, rec);
       fastPick(rec.mesh); if (rec.mirror) fastPick(rec.mirror); if (rec.inPlace) fastPick(rec.inPlace); // R558: rigid body meshes
@@ -11346,6 +11515,12 @@ export function createScene({
     for (const [id, fr] of faceMove.recs) {
       const m = rig.meshes.get(id);
       if (!m) { faceMove.recs.delete(id); continue; }
+      // The face rig already keeps its unmoved positions. Sample the fibre map
+      // there even after a lip movement, a change of detail or a context restore.
+      if (fr.baseP && fr.geo.attributes.nsRest) {
+        fr.geo.attributes.nsRest.array = fr.baseP;
+        fr.geo.attributes.nsRest.needsUpdate = true;
+      }
       // the bounding sphere (shared by every twin) grows once to hold the largest movement, so culling stays right
       let max = 0;
       for (const sh of m.shapes.values()) { faceMove.entries += sh.idx.length; for (let j = 0; j < sh.d.length; j += 3) max = Math.max(max, Math.hypot(sh.d[j], sh.d[j + 1], sh.d[j + 2])); }
@@ -15622,34 +15797,27 @@ export function createScene({
   /* ---- 19 November 2026: the light beam (ns-links LIGHT_BEAM) --------------------------------------------------- */
   // Scratch (made once): the world points of the key and of one muscle, the beam's axes, a matrix.
   const beamKeyW = new Float64Array(3 * BEAM_KEY_POINTS), beamMusW = new Float64Array(3 * (BEAM_MUSCLE_POINTS + 2));
-  const beamA = [0, 0, 0], beamB = [0, 0, 0], beamDir = [0, 0, 0], beamSide = [0, 0, 0], beamExt = { lo: 0, hi: 0 };
-  const beamM = new THREE.Matrix4();
-  const beamS = new Float64Array(LIGHT_BEAM.segments + 1);
-  /** Up to BEAM_MUSCLE_POINTS of a body muscle's own vertices, in its mesh's coordinates (made once per muscle). */
-  function beamBodyPts(b) {
-    if (b.beamPts !== undefined) return b.beamPts;
-    b.beamPts = null;
-    const at = b.mesh && b.mesh.geometry ? b.mesh.geometry.getAttribute('position') : null;
-    if (!at || !(at.count >= 3)) return null;
-    const stride = Math.max(1, Math.ceil(at.count / BEAM_MUSCLE_POINTS)), out = [];
-    for (let i = 0; i < at.count; i += stride) out.push(at.getX(i), at.getY(i), at.getZ(i));
-    b.beamPts = Float32Array.from(out);
-    return b.beamPts;
-  }
-  /** World points of a body muscle (own body or its mirror twin's place) into beamMusW; returns their number and
-   * writes their mean to `centre`. */
+  const beamA = [0,0,0], beamB = [0,0,0], beamM = new THREE.Matrix4();
+  const skinA = new THREE.Vector3(), skinB = new THREE.Vector3(), skinMat = new THREE.Matrix4();
+  /** Sample the posed surface the player actually sees. GPU-skinned muscles need only a
+   * bounded sample from the same segment transforms, never a full CPU readback. */
   function beamBodyWorld(b, group, centre) {
-    const P = beamBodyPts(b);
-    if (!P) return 0;
+    const g = b.mesh.userData.nsFullGeometry || b.mesh.geometry, pos = g.attributes.position;
+    if (!pos || !pos.count) return 0;
+    const rec = bodyGpu.on && b.mesh.userData.nsBodyGpu, posed = rec && bodySkinSegs;
+    if (posed) skinCache(rec);
     beamM.multiplyMatrices(group.matrixWorld, b.mesh.matrix);
-    const n = P.length / 3;
-    let x = 0, y = 0, z = 0;
-    for (let i = 0; i < n; i++) {
-      pv.set(P[3 * i], P[3 * i + 1], P[3 * i + 2]).applyMatrix4(beamM);
-      beamMusW[3 * i] = pv.x; beamMusW[3 * i + 1] = pv.y; beamMusW[3 * i + 2] = pv.z; x += pv.x; y += pv.y; z += pv.z;
+    const step = Math.max(1, Math.ceil(pos.count / BEAM_MUSCLE_POINTS));
+    let n=0, x=0, y=0, z=0;
+    for (let i=0; i<pos.count; i+=step) {
+      if (posed) {
+        skinA.fromArray(rec.qa, 3*i).applyMatrix4(skinMat.fromArray(bodySkinSegs[rec.i0[i]]));
+        skinB.fromArray(rec.qb, 3*i).applyMatrix4(skinMat.fromArray(bodySkinSegs[rec.i1[i]]));
+        pv.copy(skinA).multiplyScalar(rec.w0[i]).addScaledVector(skinB, rec.w1[i]).applyMatrix4(group.matrixWorld);
+      } else pv.fromBufferAttribute(pos, i).applyMatrix4(beamM);
+      pv.toArray(beamMusW, 3*n); x+=pv.x; y+=pv.y; z+=pv.z; n++;
     }
-    centre[0] = x / n; centre[1] = y / n; centre[2] = z / n;
-    return n;
+    centre[0]=x/n; centre[1]=y/n; centre[2]=z/n; return n;
   }
   /** World points of a muscle of the left arm (posed sparse vertices), on your arm or on the mirror body's. */
   function beamArmWorld(m, toMirror, centre) {
@@ -15677,123 +15845,142 @@ export function createScene({
     if (k) { beamA[0] = x / k; beamA[1] = y / k; beamA[2] = z / k; }
     return k;
   }
-  /** One cone of light from the key (beamKeyW, nk points, mean beamA) to the muscle (beamMusW, nm points, mean B) into
-   * buf: straight, facing the eye, as wide at each end as the key and the muscle are seen across it, and lying over
-   * both. level: the link's level; phase: the running band (NaN: none); tS: the rays' clock (NaN: still). */
-  function emitBeam(buf, nk, nm, B, level, phase, alphaMul, regionId, tS, share, wave) {
-    if (buf.n >= LIGHT_BEAM.maxBeams || nk < 1 || nm < 1) return false;
-    const rc = regionId ? areaRecord(regionId) : null;
-    const st = glowStyle(level), hue = rc ? rc.glowLinear : st.halo, k = st.intensity * alphaMul;
-    if (!(k > 0)) return false;
-    const A = beamA, cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
-    let dx = B[0] - A[0], dy = B[1] - A[1], dz = B[2] - A[2];
-    const L = Math.hypot(dx, dy, dz);
-    if (!(L > 1e-4)) return false;
-    dx /= L; dy /= L; dz /= L;
-    beamDir[0] = dx; beamDir[1] = dy; beamDir[2] = dz;
-    // sideways: across the beam as seen from the eye (at the beam's middle)
-    const vx = (A[0] + B[0]) / 2 - cx, vy = (A[1] + B[1]) / 2 - cy, vz = (A[2] + B[2]) / 2 - cz;
-    let sx = dy * vz - dz * vy, sy = dz * vx - dx * vz, sz = dx * vy - dy * vx;
-    const sL = Math.hypot(sx, sy, sz);
-    if (!(sL > 1e-9)) return false; // the beam points straight at the eye
-    sx /= sL; sy /= sL; sz /= sL;
-    beamSide[0] = sx; beamSide[1] = sy; beamSide[2] = sz;
-    // the key and the muscle, measured along the beam and across it
-    let e = extentAlong(beamKeyW, nk, A, beamDir, beamExt); const aHi = e.hi;
-    e = extentAlong(beamKeyW, nk, A, beamSide, beamExt); const aMid = (e.lo + e.hi) / 2, hwA = Math.min(LIGHT_BEAM.maxHalfM || Infinity, Math.max(LIGHT_BEAM.minHalfM, LIGHT_BEAM.tight * (e.hi - e.lo) / 2));
-    e = extentAlong(beamMusW, nm, B, beamDir, beamExt); const bLo = e.lo, bHi = e.hi;
-    e = extentAlong(beamMusW, nm, B, beamSide, beamExt); const bMid = (e.lo + e.hi) / 2, hwB = Math.min(LIGHT_BEAM.maxHalfM || Infinity, Math.max(LIGHT_BEAM.minHalfM, LIGHT_BEAM.tight * (e.hi - e.lo) / 2));
-    // along the beam from the key (t0) to the far edge of the muscle (t1), measured from A
-    // (from the MIDDLE of the key: light laid over the whole key spilled onto the areas beside it, and the lit key is
-    // bright by itself)
-    const t0 = 0, tA = Math.max(L * 0.02, Math.min(aHi, L * 0.4)), tB = Math.max(L + bLo, L * 0.6), t1 = L + bHi, Lt = t1 - t0;
-    if (!(Lt > 1e-4)) return false;
-    const sA = (tA - t0) / Lt, sB = (tB - t0) / Lt;
-    // samples: three steps over the key, three over the muscle, the rest between them
-    const nS = LIGHT_BEAM.segments, capN = 3;
-    for (let i = 0; i <= nS; i++) beamS[i] = i <= capN ? sA * i / capN : i >= nS - capN ? sB + (1 - sB) * (i - (nS - capN)) / capN : sA + (sB - sA) * (i - capN) / (nS - 2 * capN);
-    const AC = LIGHT_BEAM.across, nA = AC.length, o = buf.n * beamVerts;
-    const hull = glowHull, vi = camera.matrixWorldInverse, pm = camera.projectionMatrix;
-    // 22 November 2026 (LOOK2, LIGHT_BEAM.maxHalfPx): metres per CSS pixel at 1 m, and the view's forward axis
-    const cw = camera.matrixWorld.elements, fx = -cw[8], fy = -cw[9], fz = -cw[10];
-    const mPerPx1 = cssH > 0 && camera.isPerspectiveCamera ? 2 * Math.tan(camera.fov * Math.PI / 360) / cssH : NaN;
-    for (let i = 0; i <= nS; i++) {
-      const s = beamS[i], t = t0 + s * Lt;
-      const f = s <= sA ? 0 : s >= sB ? 1 : (s - sA) / Math.max(1e-9, sB - sA);
-      const off = aMid + (bMid - aMid) * f;
-      const px0 = A[0] + dx * t + sx * off, py0 = A[1] + dy * t + sy * off, pz0 = A[2] + dz * t + sz * off;
-      const hw = beamHalfCapM(beamHalfWidth(s, sA, sB, hwA, hwB), (px0 - cx) * fx + (py0 - cy) * fy + (pz0 - cz) * fz, mPerPx1);
-      const d = Math.hypot(px0 - cx, py0 - cy, pz0 - cz);
-      let along = d < GLOW_LINK.nearClipM ? 0 : beamAlong(s, sA, sB, phase) * activationWaveMask(s, wave) * k * beamShareAt(share, f);
-      if (along > 0 && hull) {
-        pv.set(px0, py0, pz0).applyMatrix4(vi);
-        if (pv.z < -camera.near) { pv.applyMatrix4(pm); if (hullSignedDistance(hull, (pv.x + 1) * 0.5 * cssW, (1 - pv.y) * 0.5 * cssH) <= 0) { along *= LIGHT_BEAM.overBrain; glowState.overSamples++; } }
-      }
+  const electricTip = [0,0,0], electricRoot = [0,0,0], keyRoot = [0,0,0];
+  const connectedOwn = new Map(), connectedMirror = new Map(), dischargedOwn = new Set(), dischargedMirror = new Set();
+  const electricBlue = [0.19, 0.61, 1.0];
+
+  /** Write one uninterrupted soft-edged ribbon around one jagged spatial path. */
+  function emitStrand(buf, a, b, seed, age, level, wave, hue, burst = false) {
+    if (!(level > 0)) return false;
+    const P = buf.path, across = STRAND.across, nA = across.length, n = buf.segments;
+    const cam = camera.position, cw = camera.matrixWorld.elements;
+    const pixel = 2*Math.tan(camera.fov*DEG/2)/Math.max(1, cssH);
+    const midDepth = Math.max(camera.near, -((a[0]+b[0])*0.5-cam.x)*cw[8]
+        - ((a[1]+b[1])*0.5-cam.y)*cw[9] - ((a[2]+b[2])*0.5-cam.z)*cw[10]);
+    const excursion = burst ? 0.004 : Math.min(0.115, Math.max(0.055, 7.0*midDepth*pixel));
+    if (!strandPath(P, a, b, seed, age, excursion)) return false;
+    reserveStrand(buf);
+    const start = buf.n * buf.verts;
+    for (let i = 0; i <= n; i++) {
+      const k = i*3, prev = Math.max(0,i-1)*3, next = Math.min(n,i+1)*3;
+      const x = P[k], y = P[k+1], z = P[k+2], vx = x-cam.x, vy = y-cam.y, vz = z-cam.z;
+      const tx = P[next]-P[prev], ty = P[next+1]-P[prev+1], tz = P[next+2]-P[prev+2];
+      let sx = ty*vz-tz*vy, sy = tz*vx-tx*vz, sz = tx*vy-ty*vx;
+      const side = Math.hypot(sx,sy,sz);
+      if (side < 1e-10) { sx = cw[0]; sy = cw[1]; sz = cw[2]; }
+      else { sx /= side; sy /= side; sz /= side; }
+      const depth = -(vx*cw[8]+vy*cw[9]+vz*cw[10]);
+      const s = i/n, mask = burst ? (1 - 0.8*s*s) : activationWaveMask(s, wave);
+      const hw = Math.max(camera.near, depth)*pixel*(burst ? 3.1 - 1.35*s : 4.4);
+      const gain = depth > camera.near ? level*mask : 0;
       for (let j = 0; j < nA; j++) {
-        const r = AC[j], v = o + i * nA + j, ac = beamAcross(r, tS);
-        buf.pos[3 * v] = px0 + sx * r * hw; buf.pos[3 * v + 1] = py0 + sy * r * hw; buf.pos[3 * v + 2] = pz0 + sz * r * hw;
-        const w = ac.white, li = Math.max(0, Math.min(1, ac.light * along));
-        buf.col[4 * v] = (hue[0] + (1 - hue[0]) * w) * li; buf.col[4 * v + 1] = (hue[1] + (1 - hue[1]) * w) * li; buf.col[4 * v + 2] = (hue[2] + (1 - hue[2]) * w) * li;
-        buf.col[4 * v + 3] = LIGHT_BEAM.veil * li;
+        const v = start + i*nA + j, r = across[j]*hw, light = gain*STRAND.profile[j];
+        buf.pos[3*v] = x+sx*r; buf.pos[3*v+1] = y+sy*r; buf.pos[3*v+2] = z+sz*r;
+        const white = STRAND.white[j];
+        for (let axis = 0; axis < 3; axis++) {
+          const tint = 0.69*electricBlue[axis] + 0.31*hue[axis];
+          buf.col[4*v+axis] = light*(tint + white*(1-tint));
+        }
+        buf.col[4*v+3] = Math.min(1, 0.53*light);
       }
     }
     buf.n++;
-    glowState.beamLast = { halfAtKeyM: hwA, halfAtMuscleM: hwB, lengthM: L, keyPoints: nk, musclePoints: nm }; // QA: the last cone's measures
     return true;
   }
-  /** The beams of one lit (or looked-at) area: for each of its links, from the key of the link's movement to each
-   * muscle that link drives, on the mirror body and (where the muscle is in the picture) on your own. Returns the
-   * number of muscles reached. */
-  const beamTargets = [];
-  function emitAreaBeams(regionId, e, env, phase, mirrorOn, tS, wave) {
-    const rec = e.rec;
+  function pointAt(points, index, out) {
+    for (let axis = 0; axis < 3; axis++) out[axis] = points[3*index+axis];
+  }
+  function localDischarges(buf, points, count, centre, seed, age, level, hue) {
+    if (reducedMotion) return;
+    let previous = -1;
+    for (let i = 0; i < 2; i++) {
+      const phase = burstPhase(age, i);
+      if (!phase) continue;
+      const index = surfaceContact(points, count, centre, camera.position, seed+i*7231, previous);
+      if (index < 0) continue;
+      previous = index;
+      pointAt(points, index, electricRoot);
+      const dx = electricRoot[0]-centre[0], dy = electricRoot[1]-centre[1], dz = electricRoot[2]-centre[2];
+      const r = Math.hypot(dx, dy, dz);
+      if (r < 1e-6) continue;
+      const cw = camera.matrixWorld.elements;
+      const depth = (camera.position.x-electricRoot[0])*cw[8] + (camera.position.y-electricRoot[1])*cw[9]
+        + (camera.position.z-electricRoot[2])*cw[10];
+      const pixel = 2*Math.tan(camera.fov*DEG/2)*Math.max(camera.near,depth)/Math.max(1,cssH);
+      const reach = Math.min(0.055, Math.max(0.006, r*0.89, 5*pixel)) * phase.reach;
+      electricTip[0] = electricRoot[0] + reach*dx/r;
+      electricTip[1] = electricRoot[1] + reach*dy/r;
+      electricTip[2] = electricRoot[2] + reach*dz/r;
+      emitStrand(buf, electricRoot, electricTip, seed+index, age, 1.3*level*phase.opacity, 2, hue, true);
+    }
+  }
+  const targetPoint = [0,0,0];
+  function emitAreaStrands(regionId, e, env, mirrorOn, age, wave) {
     let reached = 0;
+    const hue = areaRecord(regionId)?.glowLinear || electricBlue;
     brainGroup.updateMatrixWorld(true);
+    armGroup.updateWorldMatrix(true, false); bodyGroup.updateWorldMatrix(true, false);
     for (const link of e.links) {
-      const key = (link.actionId && rec.keys && rec.keys.get(link.actionId)) || rec.wholeKey;
+      const key = (link.actionId && e.rec.keys?.get(link.actionId)) || e.rec.wholeKey;
       if (!key) continue;
       const nk = beamKeyWorld(key);
       if (!nk) continue;
-      // (LIGHT_BEAM.keyInView: no beam whose key is behind the eye or well outside the picture)
-      pv.set(beamA[0], beamA[1], beamA[2]).applyMatrix4(camera.matrixWorldInverse);
-      const keyBehind = !(pv.z < -camera.near);
-      if (!keyBehind) pv.applyMatrix4(camera.projectionMatrix);
-      if (!beamKeySeen(pv.x, pv.y, keyBehind)) { glowState.keyHidden = (glowState.keyHidden || 0) + 1; continue; }
-      // the muscles of this link, heaviest drive first
-      beamTargets.length = 0;
-      for (const bid in link.body) { const b = bodyById.get(bid); if (b && b.kind === 'muscle') beamTargets.push({ w: link.body[bid], b, m: null }); }
-      const armKeys = link.armKeys, armNames = link.armNames;
-      if (armNames.length || Object.keys(armKeys).length) {
-        armGroup.updateMatrixWorld(true);
+      const keySeed = strandSeed(regionId+'|'+(link.actionId || 'area'));
+      const keyContact = surfaceContact(beamKeyW, nk, beamA, camera.position, keySeed);
+      pointAt(beamKeyW, keyContact, keyRoot);
+      pv.set(...beamA).applyMatrix4(camera.matrixWorldInverse);
+      const behind = !(pv.z < -camera.near);
+      if (!behind) pv.applyMatrix4(camera.projectionMatrix);
+      const keySeen = beamKeySeen(pv.x, pv.y, behind);
+      if (!keySeen) glowState.keyHidden++;
+      const active = !link.hover && !link.hint && !powerUpSettled.has(regionId);
+      const animateAt = active && !reducedMotion ? age : 0;
+      const level = glowStyle(link.level).intensity * env;
+      if (keySeen && active && !dischargedOwn.has(key)) {
+        localDischarges(burstOwn, beamKeyW, nk, beamA, keySeed, age, level, hue); dischargedOwn.add(key);
+      }
+      if (!connectedOwn.has(key)) connectedOwn.set(key,new Set());
+      if (!connectedMirror.has(key)) connectedMirror.set(key,new Set());
+      const targets = [];
+      for (const id of Object.keys(link.body)) {
+        const b = bodyById.get(id);
+        if (b?.kind === 'muscle') targets.push({ b, id });
+      }
+      if (link.armNames.length || Object.keys(link.armKeys).length) {
         for (const m of muscles) {
-          const nm = m.lname !== undefined ? m.lname : String(m.mesh.name || '').toLowerCase();
-          const w = m.key !== null && armKeys[m.key] !== undefined ? armKeys[m.key] : armNames.some(q => nm.includes(q)) ? 1 : 0;
-          if (w > 0) beamTargets.push({ w, b: null, m });
+          const name = m.lname ?? String(m.mesh.name || '').toLowerCase();
+          if ((m.key !== null && link.armKeys[m.key] > 0) || link.armNames.some(q => name.includes(q)))
+            targets.push({ m, id: m.mesh.name });
         }
       }
-      if (!beamTargets.length) continue;
-      beamTargets.sort((p, q) => q.w - p.w);
-      if (beamTargets.length > LIGHT_BEAM.maxPerArea) beamTargets.length = LIGHT_BEAM.maxPerArea;
-      const share = beamShare(beamTargets.length), lv = link.level;
-      const aBase = env * (link.hover ? LIGHT_BEAM.hoverAlpha / Math.max(1e-6, LINKS.hoverAlpha) : 1);
-      let ownN = 0; // 22 November 2026 (LOOK2, LIGHT_BEAM.ownPerLink): cones to your own body for this link
-      const ownMax = LIGHT_BEAM.ownPerLink > 0 ? LIGHT_BEAM.ownPerLink : Infinity;
-      for (const tg of beamTargets) {
+      const share = 1/Math.pow(Math.max(1,targets.length),0.36);
+      for (const {b,m,id} of targets) {
+        const target = b || m, seed = keySeed ^ strandSeed(String(id));
+        const draw = (mirrorSide) => {
+          const group = mirrorSide ? mirrorBodyGroup : bodyGroup;
+          const n = m ? beamArmWorld(m, mirrorSide, beamB) : beamBodyWorld(b, group, beamB);
+          if (!n || !inPicture(beamB)) return;
+          if (!mirrorSide && b && (b.face ? !b.inPlace?.visible : !b.mesh.visible ||
+              firstPersonShareAt(...beamB, b.anatomicalPart === 'legs') < FIRST_PERSON_BODY.pickFrom)) return;
+          const discharged = mirrorSide ? dischargedMirror : dischargedOwn;
+          if (active && !discharged.has(target)) {
+            localDischarges(mirrorSide ? burstMirror : burstOwn, beamMusW, n, beamB, seed, age, level, hue);
+            discharged.add(target);
+          }
+          const connected = (mirrorSide ? connectedMirror : connectedOwn).get(key);
+          if (!keySeen || connected.has(target)) return;
+          pointAt(beamMusW, surfaceContact(beamMusW, n, beamB, camera.position, seed), targetPoint);
+          const alpha = mirrorSide ? GLOW_LINK.mirrorAlpha : LIGHT_BEAM.ownAlpha;
+          if (emitStrand(mirrorSide ? beamMirror : beamOwn, keyRoot, targetPoint, seed, animateAt,
+              level*alpha*share, wave, hue)) {
+            connected.add(target);
+            glowState.beamLast = { lengthM: Math.hypot(...targetPoint.map((v,i) => v-keyRoot[i])),
+              keyPoints: nk, musclePoints: n, segments: STRAND.segments };
+          }
+        };
+        if (mirrorOn && (m || b.mirror?.visible)) draw(true);
+        if (GLOW_LINK.own === true || (GLOW_LINK.own === 'no-mirror' && !mirrorOn)) draw(false);
         reached++;
-        // the mirror body
-        if (mirrorOn && (tg.m || tg.b.mirror)) {
-          const n = tg.m ? beamArmWorld(tg.m, true, beamB) : beamBodyWorld(tg.b, mirrorBodyGroup, beamB);
-          if (n) emitBeam(beamMirror, nk, n, beamB, lv, phase, aBase * GLOW_LINK.mirrorAlpha, regionId, tS, share, wave);
-        }
-        // your own body: only a muscle the view draws, in the picture and not right at the eye
-        if ((GLOW_LINK.own === true || (GLOW_LINK.own === 'no-mirror' && !mirrorOn)) && ownN < ownMax) {
-          const n = tg.m ? beamArmWorld(tg.m, false, beamB) : beamBodyWorld(tg.b, bodyGroup, beamB);
-          if (!n) continue;
-          if (tg.b && (!tg.b.mesh.visible || !(tg.b.face ? camState.headInPlace : firstPersonShareAt(beamB[0], beamB[1], beamB[2], tg.b.anatomicalPart === 'legs') >= FIRST_PERSON_BODY.pickFrom))) continue; // (20 November 2026: a mesh the eye view does not draw, EYE_COLLAR.hide, gets no beam)
-          if (Math.hypot(beamB[0] - camera.position.x, beamB[1] - camera.position.y, beamB[2] - camera.position.z) < GLOW_LINK.minTargetM || !inPicture(beamB)) continue;
-          // (one cone carries one cone's light: the share is for cones that leave the key together)
-          if (emitBeam(beamOwn, nk, n, beamB, lv, phase, aBase * LIGHT_BEAM.ownAlpha, regionId, tS, ownMax === 1 ? 1 : share, wave)) ownN++;
-        }
       }
     }
     return reached;
@@ -15850,7 +16037,7 @@ export function createScene({
   }
   /** One band of light from P0 to P1 (world), half widths w0 and w1 (m), into buf. */
   function emitFlashBand(buf, P0, P1, w0, w1, alpha) {
-    if (buf.n >= LIGHT_BEAM.maxBeams) return false;
+    reserveStrand(buf);
     const cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
     let dx = P1[0] - P0[0], dy = P1[1] - P0[1], dz = P1[2] - P0[2];
     const L = Math.hypot(dx, dy, dz);
@@ -15861,7 +16048,7 @@ export function createScene({
     const sL = Math.hypot(sx, sy, sz);
     if (!(sL > 1e-9)) return false;
     sx /= sL; sy /= sL; sz /= sL;
-    const nS = LIGHT_BEAM.segments, AC = LIGHT_BEAM.across, nA = AC.length, o = buf.n * beamVerts, C = LIMB_FLASH.colour;
+    const nS = buf.segments, AC = STRAND.across, nA = AC.length, o = buf.n * buf.verts, C = LIMB_FLASH.colour;
     for (let i = 0; i <= nS; i++) {
       const s = i / nS, t = -0.08 + 1.16 * s; // a little past both ends, so two bands join over the joint
       const hw = w0 + (w1 - w0) * Math.min(1, Math.max(0, t));
@@ -15909,6 +16096,8 @@ export function createScene({
   // R558: the rims of active areas and driven muscles are set with their colours (applyRegionStyle, shadeMuscle).
   /** Per frame: eased link levels (ns-colors stepGlow), the rims of the linked areas and muscles, and the ribbons. */
   let glowHull = null, glowFlag = '';
+  const retainedStrikes = new Map();
+  const strikeStartOf = id => powerUp.byArea.get(id)?.strikeAt ?? -Infinity;
   const glowMirrorPoint = new THREE.Vector3();
   // 18 November (MAP): the brain's midline for the links' crossing knot (x = the middle of the strip's own width in the
   // brain's frame, set at build; inv = the brain's world matrix inverted, once a frame while a link shows).
@@ -15931,12 +16120,20 @@ export function createScene({
     glowState.eased.clear();
     glowOwn.n = 0; glowMirror.n = 0; beamOwn.n = 0; beamMirror.n = 0;
     const nowS = powerUpNow();
-    const beamT = reducedMotion ? NaN : nowS;
+    const eyeAge = nowS - eyeStart;
+    const eyeGain = eyeAge >= 0 && eyeAge < ACTIVATION_WAVE_SECONDS
+      ? activationWaveGain(0.21, eyeAge, reducedMotion) : 0;
+    eyeCharge.value.set(eyeGain, eyeGain > 0 && !reducedMotion ? eyeAge*3 : 0);
+    burstOwn.n = 0; burstMirror.n = 0;
+    connectedOwn.clear(); connectedMirror.clear(); dischargedOwn.clear(); dischargedMirror.clear();
+    glowState.beamLast = null; glowState.keyHidden = 0;
+    let playerStrands = 0, mirrorStrands = 0;
     let rimMuscles = 0, rimAreas = 0, topLevel = 0, topRegion = null;
     const regionIds = [], targets = [];
     // R558: one entry per lit area (its strongest link level, all its links' targets), so an area gets at most ONE line.
     const byArea = new Map();
-    for (const link of glowState.links) {
+    const visualLinks = strikeLinks(glowState.links, retainedStrikes, strikeStartOf, nowS, ACTIVATION_WAVE_SECONDS);
+    for (const link of visualLinks) {
       const lv = link.level;
       // a hint (or a colour-only link) only colours its muscles (assignMuscleAreas); 18 November (MAP): a looked-at area's
       // link and a link named from a muscle (hover) are hints that draw a soft line
@@ -15978,7 +16175,7 @@ export function createScene({
       if (!(env > 0)) continue;
       // 19 November 2026 (ns-links LIGHT_BEAM): cones of light, one from the movement's key to each muscle it drives,
       // in place of the one curved line to the middle of a muscle group.
-      if (LIGHT_BEAM.on) { rimMuscles += emitAreaBeams(regionId, e, env, areaPhase, mirrorOn, beamT, wave); continue; }
+      if (LIGHT_BEAM.on) { rimMuscles += emitAreaStrands(regionId, e, env, mirrorOn, puAge, wave); continue; }
       pv.set(rec.markCentre[0], rec.markCentre[1], rec.markCentre[2]).applyMatrix4(brainGroup.matrixWorld);
       const a = [pv.x, pv.y, pv.z];
       // targets -> groups (part + side), weighted centres in the player's world. R558 (FIRST_PERSON_BODY): only muscles of
@@ -16040,6 +16237,9 @@ export function createScene({
         emitRibbon(glowOwn, a, b, lv, areaPhase, env * (GLOW_LINK.own === true ? LINKS.ownAlpha : 1), regionId, wave);
       }
     }
+    playerStrands = beamOwn.n; mirrorStrands = beamMirror.n;
+    glowState.strands = { player: playerStrands, mirror: mirrorStrands };
+    finishRibbons(burstOwn); finishRibbons(burstMirror); drawGraspSparks(nowS);
     applyPartGlows();
     if (limbFlashState.limb) { const mOn = mirrorRoot.visible && mirror.transform !== null; if (mOn) { mirrorRoot.updateWorldMatrix(true, false); mirrorBodyGroup.updateWorldMatrix(false, false); mirrorArmGroup.updateWorldMatrix(false, false); } emitLimbFlash(mOn); }
     finishRibbons(glowOwn);
@@ -16068,6 +16268,33 @@ export function createScene({
     }
     glowState.cpuMs = nowMs() - t0;
   }
+  function resetElectricity() {
+    eyeStart = grasp.start = -Infinity; eyeCharge.value.set(0, 0); retainedStrikes.clear();
+    grasp.capture = false; grasp.held = false; grasp.seq = -1; grasp.flying.length = 0;
+    for (const c of powerUp.byArea.values()) {
+      c.t0 = c.offAt = -1e4; c.strikeAt = -Infinity; c.on = false;
+      for (const u of c.members) u.value.set(-1e4, 0, 0, 0);
+      c.members.clear();
+    }
+    const clearSurface = mat => {
+      const ud = mat?.userData;
+      if (!ud?.nsCharge) return;
+      ud.nsWaveLevel = 0; ud.nsChargeOn = false; ud.nsStrikeStart = -Infinity; ud.nsStrikePeak = 0;
+      ud.nsCharge.value.set(-1e4, 0, 0, 0);
+    };
+    for (const rec of regions) {
+      rec.waveLevel = 0; rec.puCount = 0; rec.puOn = false; rec.clickAt = -1e4;
+      clearSurface(rec.material);
+    }
+    // Retiring wave uniforms may have already left the area membership list. Include
+    // every material holder, including renderers running without shared muscle materials.
+    for (const b of body) if (b.kind === 'muscle') {
+      clearSurface(b.material); clearSurface(shadeMatOf(b.mirror)); clearSurface(shadeMatOf(b.inPlace));
+    }
+    for (const m of muscles) { clearSurface(m.mat); clearSurface(shadeMatOf(m.mirror)); }
+    glowState.lineStart.clear(); setGlowLinks([]); glowState.strands = { player: 0, mirror: 0 };
+    for (const batch of [beamOwn, beamMirror, burstOwn, burstMirror, graspOwn, graspMirror]) { batch.n = 0; finishRibbons(batch); }
+  }
   /** QA: the glow state. { audit: true } adds the audit of the muscles that share a material (muscleShareState). */
   function glowLinkState(opts) {
     return { source: GLOW_SOURCE, links: glowState.links.length, active: [...glowState.eased].map(([id, e]) => ({ key: id, regionId: e.link.regionId, level: Math.round(e.level * 1000) / 1000 })),
@@ -16076,6 +16303,10 @@ export function createScene({
       halos: { built: haloState.built, shown: haloState.shown },
       // 21 November 2026 (ns-area-halo): the areas' halos now, the patch's state, the pick tint as written (one kept record)
       areaHalo: haloStats,
+      electricity: { strands: glowState.strands || { player: 0, mirror: 0 }, bursts: { player: burstOwn.n, mirror: burstMirror.n },
+        grasp: { starts: grasp.starts, held: grasp.held, player: graspOwn.n, mirror: graspMirror.n,
+          digits: [...grasp.digits].filter(([, d]) => d.distal && (d.middle || d.proximal)).map(([name]) => name) },
+        eyes: eyeCharge.value.x, phase: eyeCharge.value.y, ballEyes: brainEyes.balls.length, bodyEyeMaterials: eyeMaterials.size },
       lineMode: GLOW_LINK.mode, beams: LIGHT_BEAM.on ? { own: beamOwn.n, mirror: beamMirror.n, last: glowState.beamLast || null, keyHidden: glowState.keyHidden || 0 } : null,
       // (20 November 2026, evening) the control marks asked for now (PART_GLOW: { 'limb:part': level }), for checks
       partGlows: { ...partGlow.want },
@@ -16885,6 +17116,8 @@ export function createScene({
       }
       if (mt) { roomMirror[0] = mt[0]; roomMirror[1] = mt[1]; roomMirror[2] = mt[2]; roomMirror[3] = mirror.body && mirror.body.radius > 0 ? mirror.body.radius * Math.abs(mirror.transform.scale || 1) : 0; fr.mirror = roomMirror; } else fr.mirror = null;
       fr.active = brainLive.on > 0.75 ? 1 : 0; // a movement switched on (1), not an area that is only looked at (0.35)
+      const floorBody = mirror.start?.body || mirror.body;
+      if (floorBody?.count > 0) { fr.floorY = floorBody.centre[1] - floorBody.half[1]; fr.body = floorBody.centre; }
       room.update(fr);
     }
     // Camera-range enforcement belongs to active held manipulation, not a released world-fixed object.
@@ -17116,6 +17349,7 @@ export function createScene({
     setBrainTransform,
     updateRegions,
     setSettledRegions,
+    resetElectricity, setGraspEffect,
     setBrainLiveHeld, // 18 November (ns-brain-live): the hand area of a Space grip while it holds
     contactFlash: (points, opts) => contactFx.flash(points, opts), // 18 November 2026 (package CONTACT): a contact's mark
     contactKick, // 18 November 2026 (package CONTACT): a touch gives the living brain's tissue a push

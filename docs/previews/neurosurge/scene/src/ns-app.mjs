@@ -61,7 +61,7 @@ import {fingerReadings} from './joint/fingers/recording.mjs';
 
 
 
-import { DEG, clamp, transformPoint, transformDirection, rotationTranspose } from './ns-math.mjs';
+import { DEG, clamp, dot, lerp, normalize, transformPoint, transformDirection, rotationTranspose } from './ns-math.mjs';
 import * as WholeArmDisplay from './ns-whole-arm-display.mjs';
 import { bindActionChat } from './ns-action-chat.mjs';
 import { bindActivityMap } from './activity/map.mjs';
@@ -385,6 +385,29 @@ export function nextLimbChoice(n, dir, count = 4) {
   if (N === 1) return [1, d];
   if (cur + d > N || cur + d < 1) d = -d;
   return [cur + d, d];
+}
+
+// The live tracker accepts images at least 50 ms apart. Ease a new placement
+// over at most that interval. A just-visible joint starts at its observed pose.
+const LIVE_BODY_BLEND_MS = 50;
+export function blendTrackedBody(from, to, fraction) {
+  if (!from || fraction >= 1) return to;
+  const blend = (start, end) => start + (end - start) * fraction;
+  const pose = { ...to };
+  if (to.joints && from.joints) {
+    pose.joints = { ...to.joints };
+    for (const [id, value] of Object.entries(to.joints)) {
+      if (Number.isFinite(from.joints[id])) pose.joints[id] = blend(from.joints[id], value);
+    }
+  }
+  if (to.leftArm && from.leftArm) {
+    // Nearly opposite directions have no reliable intermediate plane.
+    const direction = (a, b) => dot(a, b) < -0.99 ? b : normalize(lerp(a, b, fraction));
+    const a = from.leftArm, b = to.leftArm;
+    pose.leftArm = { bearing: direction(a.bearing, b.bearing), upper: direction(a.upper, b.upper),
+      elbowDeg: blend(a.elbowDeg, b.elbowDeg) };
+  }
+  return pose;
 }
 export const LIMB_KEYS = Object.freeze({ on: true, order: Object.freeze(['leftArm', 'leftLeg', 'rightLeg', 'rightArm']),
   names: Object.freeze(['Left arm', 'Left leg', 'Right leg', 'Right arm']), doubleClickMs: 340, holdStartS: 0.45, holdStepS: 0.7, flashS: 1.1,
@@ -7026,6 +7049,7 @@ export function start(params = {}) {
   }
   let readJointRig = null, lastDrawSeconds = 0;
   let jointView = null, motionCamera = null, pendingCameraPose = null, trackedJoints = null, trackedLeftArm = null, trackedLeftHand = null, trackedRightHand = null;
+  let liveBodyBlend = null;
   let cameraOpenAfterUnlock = null;
   let dialogResumeAfterUnlock = null;
   let tick = null, controlsApi = null, cs = null, sim = null, simState = null;
@@ -8252,6 +8276,7 @@ export function start(params = {}) {
     if (!sim || !simState) return false;
     cancelPendingGameplay('reset-body'); // nothing pressed before the reset acts after it (it also ends an F hold)
     simState = sim.resetBody(simState);
+    if (sceneFn('resetElectricity')) callScene('resetElectricity');
     if (emapView) { try { emapView.reset(); } catch { /* the map goes on from dark */ } } // 21 November 2026 (EMAP): no route stays lit across a reset (the map itself stays as the player set it)
     limbGrasp = null; limbLatch = null; latchKeys = null; latchLook = null; leftDial = 0; contact.bodyBlocked = null; // R558: the limbs go back too (19 November: a limb taken by a click is let go as well)
     limbHold = null; leftKept = null; leftRejoin = false; rightBack = null; armRestJ = null; armRestGoal = null; trunkWasRest = true; holdWaitLook = null; armShadow = null; armHome = null; rideClear(); // (the hold takes the chosen limb up again at its start place)
@@ -8406,7 +8431,7 @@ export function start(params = {}) {
     if (!exitLock()) cameraOpenAfterUnlock = null;
   }
   let recordedGripReadings = null, recordedFingerReadings = null, virtualCueReadings = null;
-  function applyTrackedPose(pose) {
+  function applyTrackedPose(pose, selection, capturedAt) {
     if (pose?.cueReading) virtualCueReadings ??= cueCaption(doc, () => motionCamera?.stopArchive());
     virtualCueReadings?.show(pose?.cueReading);
     if (pose?.fingerReading) recordedFingerReadings ??= fingerReadings(doc, () => motionCamera?.stopArchive());
@@ -8421,6 +8446,11 @@ export function start(params = {}) {
     // Replace a stale sample, including on tracking loss. Keep the last
     // visible pose until another camera sample or game movement changes it.
     pendingCameraPose = gameReady() && shellIsPlaying(shellState) ? pose : null;
+    if (pendingCameraPose && selection === 'bodyPose' && Number.isFinite(capturedAt)) {
+      const from = liveBodyBlend?.drawn;
+      const drawn = blendTrackedBody(from, pendingCameraPose, 0);
+      liveBodyBlend = { from, to: pendingCameraPose, drawn, startedAt: clockMs() };
+    } else liveBodyBlend = null;
     trackedJoints = pendingCameraPose?.joints ?? null;
     // Pose events are consumed once, but the left arm needs its bearing on every frame.
     trackedLeftArm = pendingCameraPose?.leftArm ?? null;
@@ -8449,19 +8479,19 @@ export function start(params = {}) {
   if (cameraOpen) {
     motionCamera = createCameraCapture({host:doc.body,onPose:applyTrackedPose,openForecast:openMovementForecast,
       returnFocus() {if (gameReady() && shellIsPlaying(shellState)) canvas.focus({preventScroll:true});}});
-    if (mirrorBackend === 'local-model' && takeRecorder) {
+    if (takeRecorder) {
       takeRecorder.hidden = false;
       listen(takeRecorder, 'click', () => openCameraControls(() => {
         jointView?.close();
         motionCamera.open();
       }));
     }
-    const toggleCamera = mirrorBackend === 'local-model' ? openMovementForecast : () => openCameraControls(() => {
+    const toggleCamera = () => openCameraControls(() => {
       jointView?.close();
       if (motionCamera.visible) {
         motionCamera.close();
         canvas.focus({ preventScroll: true });
-      } else motionCamera.open();
+      } else motionCamera.openBodyPose();
     });
     listen(cameraOpen, 'click', toggleCamera);
     listen(view, 'keydown', e => {
@@ -9983,7 +10013,7 @@ export function start(params = {}) {
         if (rideCut) { rideCut = false; rightRide = null; return T; }
         if (!live && rightRide && rightRide.lag && rightRide.solved) return { ...T, ...rightRide.solved };
         const act = simState && simState.activity;
-        const rides = NsPace.TRUNK_RIDE.on && live && canSolveLimbs() && !(limbHold && limbHold.limb === 'rightArm') && !(limbGrasp && limbGrasp.limb === 'rightArm')
+        const rides = NsPace.TRUNK_RIDE.on && live && !(liveBodyBlend && cameraControlsLimb('rightArm')) && canSolveLimbs() && !(limbHold && limbHold.limb === 'rightArm') && !(limbGrasp && limbGrasp.limb === 'rightArm')
           && !(cs.drag && cs.drag.binding && cs.drag.binding.limb === 'rightArm') && !(act && act.dance && act.dance.active);
         if (!rides || !(carryNow || (rightRide && rightRide.lag))) { rightRide = null; return T; }
         // (no lag, and the trunk moved this frame too little to carry the hand beyond the follow's least step: nothing to do,
@@ -12968,20 +12998,30 @@ export function start(params = {}) {
         // for this frame. The other limb can keep following the same capture.
         const pressedAxes = live ? controlsApi.axes(cs) : { x: 0, z: 0 };
         const manualLimb = (pressedAxes.x || pressedAxes.z) ? chosenLimb() : null;
+        const heldCameraLimb = liveBodyBlend && (cs.drag?.binding?.limb || carriedLimb()?.limb);
         let cameraJoints = live ? pendingCameraPose?.joints : null;
+        if (live && liveBodyBlend?.from) {
+          const mix = clamp((clockMs() - liveBodyBlend.startedAt) / LIVE_BODY_BLEND_MS, 0, 1);
+          liveBodyBlend.drawn = blendTrackedBody(liveBodyBlend.from, liveBodyBlend.to, mix);
+          cameraJoints = liveBodyBlend.drawn.joints;
+          if (mix === 1) liveBodyBlend.from = null;
+        }
         const manualJoints = NsGrasp.LIMB_CHAIN[manualLimb]?.joints;
+        const heldJoints = NsGrasp.LIMB_CHAIN[heldCameraLimb]?.joints;
         const followsRightHand = cameraJoints && (pendingCameraPose?.rightHand || Object.hasOwn(cameraJoints, 'r_index_flex'));
         const manualRightHand = (followsRightHand || trackedRightHand) && (manualLimb === 'rightArm' ||
           Object.keys(rightHandTargets).some(id => Object.hasOwn(simState.activity.bodyJerk ?? {}, id)));
-        if (cameraJoints && (manualJoints || manualRightHand)) {
+        if (cameraJoints && (manualJoints || heldJoints || manualRightHand)) {
           cameraJoints = {...cameraJoints};
           for (const id of manualJoints ?? []) delete cameraJoints[id];
+          for (const id of heldJoints ?? []) delete cameraJoints[id];
           if (manualRightHand) for (const id of [...Object.keys(rightHandTargets), 'r_thumb_opp']) delete cameraJoints[id];
           if (manualLimb === 'leftLeg') delete cameraJoints.ankle_dorsi_L;
           if (manualLimb === 'rightLeg') delete cameraJoints.ankle_dorsi_R;
           if (!Object.keys(cameraJoints).length) cameraJoints = null;
         }
-        const cameraArm = live && manualLimb !== 'leftArm' ? trackedLeftArm : null;
+        const cameraArm = live && manualLimb !== 'leftArm' && heldCameraLimb !== 'leftArm'
+          ? liveBodyBlend?.drawn.leftArm ?? trackedLeftArm : null;
         const cameraHand = live && manualLimb !== 'leftArm' ? trackedLeftHand : null;
         const cameraRightHand = live && !manualRightHand ? trackedRightHand : null;
         pendingCameraPose = null;
@@ -13608,6 +13648,7 @@ export function start(params = {}) {
           if (displayRecovery.rescued || displayRecovery.skipStreak < DISPLAY_RECOVERY.resetAfterSkips) return;
           displayRecovery.rescued = true; displayRecovery.resets++;
           cancelPendingGameplay('display-rescue');
+          if (sceneFn('resetElectricity')) callScene('resetElectricity');
           simState = sim.resetBrainView(sim.resetBody(simState)); neckView = null; carriedHold = null; rideClear(); // (NECK_VIEW: no swing with the reset; LIMBS5: nor a follow of the arm)
           jointAim = null; jointAimStaleOut = current.out; // (CAM70: nor main's joint aim, as in resetBody)
           contact.bodyBlocked = null; contact.skipGuards = 2; // (the limb hold and dial ended with the cancellation)
@@ -13984,6 +14025,10 @@ export function start(params = {}) {
 
 
         const gripHeld = Boolean(live && simState.activity && simState.activity.graspHold === true);
+        if (live && sceneFn('setGraspEffect')) {
+          const graspMark = out.marks?.some(m => ['grasp_close', 'lh_r_grasp', 'r_grasp'].includes(m.actionId));
+          callScene('setGraspEffect', gripHeld, simState.activity?.moveSeq, graspMark);
+        }
         const headGlow = moveGlow(headActivity(headShown), timing.dt, gripHeld);
         // 18 November (the living brain): the grip of a Space grasp is not a movement switched on from the brain; while it
         // holds, the tissue round its areas only flushes faintly (no bloom, no ring).
