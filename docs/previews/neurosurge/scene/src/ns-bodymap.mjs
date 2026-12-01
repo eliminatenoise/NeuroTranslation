@@ -2291,6 +2291,16 @@ const PART_WORDS = new Set([
 export function normalizeMuscleName(name) {
   return String(name || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
 }
+// (2 December 2026, start-up memory) the word set of each name, made once: building the body compares every catalogue
+// name with every map muscle, about a hundred thousand comparisons that each split, filtered and lower-cased both names
+// again. The sets are only read. One entry per distinct name (catalogue names and map muscles, a few thousand).
+const NAME_WORD_SETS = new Map();
+function nameWordSet(name) {
+  const key = String(name || '');
+  let words = NAME_WORD_SETS.get(key);
+  if (!words) { words = new Set(normalizeMuscleName(key)); NAME_WORD_SETS.set(key, words); }
+  return words;
+}
 
 /**
  * True when a mesh concept name and a map muscle name denote the same muscle or one is a named part of the other:
@@ -2300,7 +2310,7 @@ export function normalizeMuscleName(name) {
  * as "left extensor digitorum" and "left extensor digitorum longus" do not match.
  */
 export function muscleNameMatches(conceptName, muscleName) {
-  const a = new Set(normalizeMuscleName(conceptName)), b = new Set(normalizeMuscleName(muscleName));
+  const a = nameWordSet(conceptName), b = nameWordSet(muscleName);
   if (!a.size || !b.size) return false;
   const [small, big] = a.size <= b.size ? [a, b] : [b, a];
   for (const w of small) if (!big.has(w)) return false;
