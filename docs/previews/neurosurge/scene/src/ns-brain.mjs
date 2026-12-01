@@ -415,16 +415,33 @@ export function placeMarkers(positions, u, { band = ARM_BAND, uWindow = MARKER_W
     for (const h of viewpoints.heightsMm) eyes.push([ax, ay, az + h]);
     const off = viewpoints.offsetsMm, hMid = viewpoints.heightsMm[Math.floor(viewpoints.heightsMm.length / 2)];
     for (const [dx, dy] of [[off, 0], [-off, 0], [0, off], [0, -off]]) eyes.push([ax + dx, ay + dy, az + hMid]);
+    // (2 December 2026, start-up memory) the ray test (ns-math rayTriangle, Moller-Trumbore) and the barycentric weights
+    // are written out in plain numbers, with the same operations in the same order: with the vector helpers every
+    // triangle tested made about eight small arrays, some 300,000 triangles while the brain loaded.
     const uAt = (o, d) => {
       let bt = Infinity, bu = null;
+      const o0 = o[0], o1 = o[1], o2 = o[2], d0 = d[0], d1 = d[1], d2 = d[2];
       for (const t of band3) {
         const ia = indices[t], ib = indices[t + 1], ic = indices[t + 2];
-        const A = vtx(pos, ia), B = vtx(pos, ib), C = vtx(pos, ic);
-        const h = rayTriangle(o, d, A, B, C);
+        const a0 = pos[3 * ia], a1 = pos[3 * ia + 1], a2 = pos[3 * ia + 2];
+        const e10 = pos[3 * ib] - a0, e11 = pos[3 * ib + 1] - a1, e12 = pos[3 * ib + 2] - a2; // B - A
+        const e20 = pos[3 * ic] - a0, e21 = pos[3 * ic + 1] - a1, e22 = pos[3 * ic + 2] - a2; // C - A
+        const h0 = d1 * e22 - d2 * e21, h1 = d2 * e20 - d0 * e22, h2 = d0 * e21 - d1 * e20; // cross(d, C - A)
+        const det = e10 * h0 + e11 * h1 + e12 * h2;
+        if (Math.abs(det) < 1e-12) continue;
+        const f = 1 / det, s0 = o0 - a0, s1 = o1 - a1, s2 = o2 - a2;
+        const tu = f * (s0 * h0 + s1 * h1 + s2 * h2);
+        if (tu < 0 || tu > 1) continue;
+        const q0 = s1 * e12 - s2 * e11, q1 = s2 * e10 - s0 * e12, q2 = s0 * e11 - s1 * e10; // cross(o - A, B - A)
+        const tv = f * (d0 * q0 + d1 * q1 + d2 * q2);
+        if (tv < 0 || tu + tv > 1) continue;
+        const tt = f * (e20 * q0 + e21 * q1 + e22 * q2);
+        const h = tt >= 0 ? tt : null;
         if (h === null || !(h < bt)) continue;
         bt = h;
-        const P = add(o, scale(d, h)), v0 = sub(B, A), v1 = sub(C, A), v2 = sub(P, A);
-        const d00 = dot(v0, v0), d01 = dot(v0, v1), d11 = dot(v1, v1), d20 = dot(v2, v0), d21 = dot(v2, v1), den = d00 * d11 - d01 * d01;
+        const v20 = (o0 + d0 * h) - a0, v21 = (o1 + d1 * h) - a1, v22 = (o2 + d2 * h) - a2; // (o + d h) - A
+        const d00 = e10 * e10 + e11 * e11 + e12 * e12, d01 = e10 * e20 + e11 * e21 + e12 * e22, d11 = e20 * e20 + e21 * e21 + e22 * e22;
+        const d20 = v20 * e10 + v21 * e11 + v22 * e12, d21 = v20 * e20 + v21 * e21 + v22 * e22, den = d00 * d11 - d01 * d01;
         const wb = den > 0 ? (d11 * d20 - d01 * d21) / den : 1 / 3, wc = den > 0 ? (d00 * d21 - d01 * d20) / den : 1 / 3;
         bu = (1 - wb - wc) * u[ia] + wb * u[ib] + wc * u[ic];
       }
