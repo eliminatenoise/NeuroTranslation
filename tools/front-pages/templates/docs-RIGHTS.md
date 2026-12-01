@@ -313,3 +313,7 @@ The study uses SLEAP tracking examples, TRex locust tracking and the nematode re
 ### Sorted spikes during track running
 
 Justin Shin and Shantanu Jadhav recorded hippocampal spikes for *Single Day W-Track Learning*. The benchmark derives millisecond bins and summary scores from sorted units in that release. The interactive example uses fictional spikes. [Dataset and rights notice](../models/next-neuron-prediction/NOTICE.md) · [Original release](https://doi.org/10.48324/dandi.000978/0.240511.0307)
+
+### Shin muscle recordings and ankle load in Maribor
+
+Nina Murks, Matej Kramberger, Leon Kutoš, Aleš Holobar, Matjaž Divjak, Ciaran McGeady and Dario Farina released the HybridNeuro recordings under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The benchmark uses selected muscle recordings and load-cell measurements and publishes aggregate errors. [Source recordings](https://hdl.handle.net/20.500.12556/DKUM-96398) · [Benchmark](../benchmarks/maribor-ankle-load/)
