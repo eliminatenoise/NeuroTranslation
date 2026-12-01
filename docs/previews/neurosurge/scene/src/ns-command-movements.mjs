@@ -4,7 +4,9 @@ import { combinedMovementIssue } from './ns-actions.mjs';
 // negative words, multiple actions or the arm/leg side to force a match.
 export function normalize(phrase) {
   return phrase.toLowerCase().trim().replace(/[.!?]+$/, '').replace(/^please\s+/, '')
-    .replace(/\b(?:my|your|the)\s+(?=left\b|right\b)/g, '').replace(/\s+/g, ' ');
+    .replace(/\b(?:my|your|the)\s+(?=left\b|right\b)/g, '').replace(/\s+/g, ' ')
+    .replace(/\btowards? (?:my |your |the )?(thumb|little finger|pinky)\b/g,
+      (_, finger) => 'toward the ' + (finger === 'pinky' ? 'little finger' : finger));
 }
 
 const movementPhrases = [
@@ -14,6 +16,8 @@ const movementPhrases = [
   ['forearm', ['supinate'], 'supination', 'lh_r_supinate', 'supination'],
   ['wrist', ['bend', 'flex'], 'wrist_flexion', 'lh_r_wrist_flex'],
   ['wrist', ['straighten', 'extend'], 'wrist_extension', 'lh_r_wrist_ext'],
+  ['wrist toward the thumb', ['bend', 'tilt'], 'wrist_radial_deviation', 'lh_r_wrist_radial'],
+  ['wrist toward the little finger', ['bend', 'tilt'], 'wrist_ulnar_deviation', 'lh_r_wrist_ulnar'],
   ['knee', ['bend', 'flex'], 'rh_knee_flex', 'lh_knee_flex'],
   ['knee', ['straighten', 'extend'], 'rh_knee_extend', 'lh_knee_extend'],
   ['foot up', ['pull'], 'rh_ankle_dorsiflex', 'lh_ankle_dorsiflex'],
@@ -26,6 +30,7 @@ const movementPhrases = [
   ['small toes', ['lift', 'raise'], 'rh_toes_lift', 'lh_toes_lift'],
   ['hand', ['open'], 'open_hand', 'lh_r_open', 'open'],
   ['hand', ['close'], 'grasp_close', 'lh_r_grasp', 'close'],
+  ['fist', ['clench'], 'grasp_close', 'lh_r_grasp'],
   ['fingers', ['spread'], 'spread_fingers', 'lh_r_spread'],
   ['index finger', ['bend', 'flex'], 'index_flexion', 'lh_r_index_flex'],
   ['index finger', ['straighten', 'extend'], 'index_extension', 'lh_r_index_extend'],
@@ -60,7 +65,7 @@ const pairedParts = [
   ['index finger', 'index fingers'], ['middle finger', 'middle fingers'],
   ['ring finger', 'ring fingers'], ['little finger', 'little fingers'], ['big toe', 'big toes'],
   ['elbow', 'elbows'], ['forearm', 'forearms'], ['wrist', 'wrists'], ['knee', 'knees'],
-  ['foot', 'feet'], ['sole', 'soles'], ['hand', 'hands'], ['thumb', 'thumbs'],
+  ['foot', 'feet'], ['sole', 'soles'], ['hand', 'hands'], ['fist', 'fists'], ['thumb', 'thumbs'],
   ['arm', 'arms'], ['shoulder', 'shoulders'], ['thigh', 'thighs'], ['leg', 'legs'],
   ['hip', 'hips'], ['palm', 'palms'],
 ];
@@ -86,6 +91,10 @@ for (const [part, verbs, left, right, cue] of movementPhrases) {
   if (part === 'forearm') addSidedPhrase('turn ', 'palm ' + (cue === 'pronation' ? 'down' : 'up'), left, right);
   for (const verb of verbs) addSidedPhrase(verb + ' ', part, left, right);
 }
+addSidedPhrase('make a fist with ', 'hand', 'grasp_close', 'lh_r_grasp');
+phrasesMissingSide.set('make a fist', ['clench left fist', 'clench right fist']);
+addSidedPhrase('', 'wrist radial deviation', 'wrist_radial_deviation', 'lh_r_wrist_radial');
+addSidedPhrase('', 'wrist ulnar deviation', 'wrist_ulnar_deviation', 'lh_r_wrist_ulnar');
 
 export function resolveAction(phrase, bodyMap) {
   if (typeof phrase !== 'string' || phrase.length > 160) return null;
@@ -118,7 +127,7 @@ const continuingVerbs = {
   pronating: 'pronate', supinating: 'supinate', opening: 'open', closing: 'close',
   spreading: 'spread', raising: 'raise', lifting: 'lift', lowering: 'lower',
   swinging: 'swing', moving: 'move', bringing: 'bring', turning: 'turn',
-  pulling: 'pull', pointing: 'point', curling: 'curl'
+  pulling: 'pull', pointing: 'point', curling: 'curl', clenching: 'clench', tilting: 'tilt', making: 'make'
 };
 
 // Resolve every movement before resuming play. A step may contain several movements.

@@ -1,11 +1,16 @@
 {
   "router": "./graphics-route.js",
-  "core": "./play-f3027138d9601e438ccbff260a47687fe1cf6368c8db668ed735d8d38e354754.mjs",
+  "core": "./play-f9f58b9b002fb2c8eab823d7df2fb69bf6770cfa81c5525a0eecbd5b97ba3c4c.mjs",
   "meshReader": "./mesh-reader-e912f020cbe06a5e00e9c6b7a97483cc7cf9b3efe9f3fa8a59bbd950ba8f6e17.mjs",
-  "bytes": 3795701,
-  "coreSha256": "f3027138d9601e438ccbff260a47687fe1cf6368c8db668ed735d8d38e354754",
-  "inlineSha256": "79efb7f958d25a18c075cb476db1829588f698365683f4029ed4556b41ab059f",
+  "bytes": 3796394,
+  "coreSha256": "f9f58b9b002fb2c8eab823d7df2fb69bf6770cfa81c5525a0eecbd5b97ba3c4c",
+  "inlineSha256": "cd98c14eb028bfa1255ade673c0de7dddea7b65191d94f6d3130c7d00617588a",
   "sources": {
+    "../../../../../neurosurge-drawn-start-20261202/canonical/docs/previews/neurosurge/tools/browser-startup/boot.mjs": "11e48494fd35cf08f5d0671ec3623bfc9ca1d5b8d219340f59a5e5a4a2c89a85",
+    "../../../../../neurosurge-drawn-start-20261202/canonical/docs/previews/neurosurge/tools/browser-startup/build.mjs": "fb2eecf38a3cfe7483bb632fa68aedd51e0ad6654bd5b3147c641e73ee1cee5b",
+    "../../../../../neurosurge-drawn-start-20261202/canonical/docs/previews/neurosurge/tools/browser-startup/package-lock.json": "7e2db7e2afb0421e3cc8f50ab7c980b4f4f11c8f2dbca8d0427bcfc42afcc1ac",
+    "../../../../../neurosurge-drawn-start-20261202/canonical/docs/previews/neurosurge/tools/browser-startup/package.json": "094446f0af89e7fa5fcec71325bf27c01c450e7870d4c6c0c0be56953c93eece",
+    "../../../../../neurosurge-drawn-start-20261202/canonical/docs/previews/neurosurge/tools/browser-startup/read-program.mjs": "2ef7c0077acbd2f8932828335666cc296c1940a647b96798c047711fb01a690b",
     "lite/mobile-pack-pin.mjs": "4578765f985451eb24ac596e0646accfcfc9aebf2b6713416bd39a16a93b3e9a",
     "scene/example/early-load.mjs": "44b183ee20aa56b049564954263631765c63ee9d1ab3c1374c144b42cc0ab84e",
     "scene/example/edition.mjs": "43238d4bb34d582d541a5065cfee6037e2c920b7e833c865a05e744a75d982ae",
@@ -84,7 +89,7 @@
     "scene/src/ns-camera.mjs": "d06f743c692a39a910c62af1384164a88be6bf0a955c8a7781d1161396a7e648",
     "scene/src/ns-collide.mjs": "b51ab8bf5f99d2375ad9873cb7033dce332ff2a88fbd34032ec864f9982b4649",
     "scene/src/ns-colors.mjs": "bb333749abcfc05f4a7aabc872af540c146631abe036eca20a62a24a8b233745",
-    "scene/src/ns-command-movements.mjs": "fda371e13436968da257edac37daead3b6315a28e4c0d0de4c809fa5842d33a0",
+    "scene/src/ns-command-movements.mjs": "684ef2f2b048f270f20694a2a40020cfadcbea04cb5e8095d63d4ef9ea5b583f",
     "scene/src/ns-contact-fx.mjs": "66c507c9da91060444741e495a252446076ed75d1064b5071d0d6c946d6c5884",
     "scene/src/ns-contact.mjs": "37acf743451ca46a229bdad9921712dabbced281bc34d64381bfef4488fbdb9b",
     "scene/src/ns-controls-card.mjs": "9cf82f4497918beecba4817a564380291040cfb89d1210cc6e48f72318437b08",
@@ -139,11 +144,6 @@
     "scene/src/word-motion/inference.mjs": "fd60408bb2c60872d1ebd9772eb57e03043c9844f49429ecacfe9b69fccbdaea",
     "scene/src/word-motion/player.mjs": "1343efe53f624050e00914d198cdf2f1897194cee5e78510b394a8344312f97b",
     "scene/src/word-motion/scene.mjs": "4ced0a1d32066c6223717cd48d483842ae841be97755ed6304a9abcb1f7b8d5a",
-    "tools/browser-startup/boot.mjs": "11e48494fd35cf08f5d0671ec3623bfc9ca1d5b8d219340f59a5e5a4a2c89a85",
-    "tools/browser-startup/build.mjs": "fb2eecf38a3cfe7483bb632fa68aedd51e0ad6654bd5b3147c641e73ee1cee5b",
-    "tools/browser-startup/package-lock.json": "7e2db7e2afb0421e3cc8f50ab7c980b4f4f11c8f2dbca8d0427bcfc42afcc1ac",
-    "tools/browser-startup/package.json": "094446f0af89e7fa5fcec71325bf27c01c450e7870d4c6c0c0be56953c93eece",
-    "tools/browser-startup/read-program.mjs": "2ef7c0077acbd2f8932828335666cc296c1940a647b96798c047711fb01a690b",
     "vendor/three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
   }
 }
