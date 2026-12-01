@@ -24,6 +24,21 @@ Pelvis horizontal path and orientation stay exactly the protocol's. The cycle is
 optimised offsets are refitted with H_OUT harmonics, then evaluated at the 10 ms control instants. Solved with
 scipy least_squares (trust region, sparse finite-difference Jacobian). No measured force, no gate quantity and no
 measured-data term other than the reference kinematics enter the objective.
+
+Optional terms of the second engineering attempt (off unless set; every attempt records the ones it used). They shape
+the foot path from the reference's own contact events and the body's foot geometry only:
+- flat_w, flat_on, flat_off, heel_deg, heel_pre: heel-to-toe roll. Between the fractions flat_on and flat_off of the
+  stance window the sole (the calcaneus body's long and lateral axes) is held level, weight flat_w per metre of sole
+  edge height over the lever SOLE_LEVER_M. The solve then starts from constant ankle and subtalar offsets that level
+  the sole in the middle of that window (the reference's own foot angles are often at a joint limit there, where
+  the solve does not leave them by itself). From heel_pre (phase) before the strike to flat_on the
+  sole pitch may not be lower than a toes-up angle that is heel_deg before and at the strike and falls linearly to
+  zero at flat_on (one-sided, so a reference with a larger heel-strike angle keeps it), and the sole stays level in
+  roll. After flat_off the heel is free to rise as in the reference;
+- td_v_w, td_v, td_window_s: touchdown preview. In the last td_window_s before the strike the lowest point of the foot
+  may not descend faster than td_v (one-sided, weight td_v_w per m/s);
+- off_v_w, off_v, off_window_s: decisive lift-off. In the first off_window_s after toe-off the lowest point of the foot
+  may not rise more slowly than off_v (one-sided, weight off_v_w per m/s).
 """
 import time
 
@@ -57,6 +72,7 @@ EVENT_TRIM_OFF = 0.05     # the refined toe-off is at most this much (phase) bef
 EVENT_MIN_RUN = 3         # samples of a slow run that may start or end the refined stance window
 W_ZACC = 0.001            # per m/s^2 of pelvis vertical acceleration (1 m/s^2 costs like 1 mm of contact error)
 STANCE_SPEED_M_S = 0.25
+SOLE_LEVER_M = 0.17       # lever of the sole pitch and roll terms (heel to toe joint of the nominal foot)
 RN = np.array([[1.0, 0.0, 0.0], [0.0, 0.0, -1.0], [0.0, 1.0, 0.0]])
 FOOT_BODIES = {'r': ('talus_r', 'calcn_r', 'toes_r'), 'l': ('talus_l', 'calcn_l', 'toes_l')}
 
@@ -150,13 +166,16 @@ class Retarget:
 
     def __init__(self, m, kin, ref, v_target, k_leg, n_phase=N_PHASE, clearance_max=CLEARANCE_MAX_M,
                  penetration=PENETRATION_M, clearance_ramp=CLEARANCE_RAMP_M_S, events='span', clearance_ramp_off=None,
-                 w_zacc=W_ZACC, trim_strike=EVENT_TRIM_STRIKE, trim_off=EVENT_TRIM_OFF):
+                 w_zacc=W_ZACC, trim_strike=EVENT_TRIM_STRIKE, trim_off=EVENT_TRIM_OFF,
+                 flat_w=0.0, flat_on=0.15, flat_off=0.5, heel_deg=8.0, heel_pre=0.06,
+                 td_v_w=0.0, td_v=0.08, td_window_s=0.08, off_v_w=0.0, off_v=0.3, off_window_s=0.04):
         self.m, self.kin, self.ref, self.v, self.k = m, kin, ref, v_target, k_leg
         self.T = ref['T'] * k_leg * ref['v'] / v_target
         self.N = n_phase
         self.pen = penetration
         self.cmax = clearance_max
         self.w_zacc = w_zacc
+        self.flat_w, self.td_v_w, self.td_v, self.off_v_w, self.off_v = flat_w, td_v_w, td_v, off_v_w, off_v
         self.d = mujoco.MjData(m)
         self.fg = FootGeoms(m)
         self.ph = np.arange(n_phase) / n_phase
@@ -226,6 +245,58 @@ class Retarget:
             r_off = clearance_ramp if clearance_ramp_off is None else clearance_ramp_off
             ramp = self.T * np.minimum(r_off * so, clearance_ramp * ts)
             self.clear[s] = np.where(self.stance[s], 0.0, np.minimum(clearance_max, ramp))
+        # optional foot-path terms: masks and the least sole pitch, from the stance events only
+        self.flat_mask, self.level_mask, self.heel_mask, self.pitch_min, self.td_mask, self.off_mask = {}, {}, {}, {}, {}, {}
+        for s in 'rl':
+            a, b = self.events[s]
+            st_len = (float(b) - float(a)) % 1.0
+            u = np.mod(self.ph - float(a), 1.0) / max(st_len, 1e-9)          # stance fraction of stance samples
+            so, ts = phase_to_event(self.ph, self.events[s])
+            st = self.stance[s]
+            self.flat_mask[s] = st & (u >= flat_on) & (u <= flat_off)
+            pre = (~st) & (ts <= heel_pre)
+            early = st & (u < flat_on)
+            self.heel_mask[s] = pre | early
+            self.level_mask[s] = pre | early | self.flat_mask[s]
+            ang = np.where(pre, heel_deg, np.where(early, heel_deg * (1.0 - u / max(flat_on, 1e-9)), 0.0))
+            self.pitch_min[s] = np.sin(np.radians(ang))
+            self.td_mask[s] = (~st) & (ts * self.T <= td_window_s)
+            self.off_mask[s] = (~st) & (so * self.T <= off_window_s)
+        if flat_w > 0:
+            self._level_init()
+
+    def _level_init(self):
+        """Start of the solve: constant ankle and subtalar offsets levelling the sole in the middle of the flat window."""
+        m, d = self.m, self.d
+        t = (self.ph - PHASE0) * self.T
+        for s in 'rl':
+            idx = np.flatnonzero(self.flat_mask[s])
+            if not len(idx):
+                continue
+            # the flat window may wrap around the end of the cycle: take the sample nearest its circular middle
+            ang = np.angle(np.mean(np.exp(2j * np.pi * self.ph[idx]))) / (2 * np.pi) % 1.0
+            i = int(idx[np.argmin(np.abs(np.mod(self.ph[idx] - ang + 0.5, 1.0) - 0.5))])
+            ja, js = gr.INDEP.index(f'ankle_angle_{s}'), gr.INDEP.index(f'subtalar_angle_{s}')
+            off = np.zeros(2)
+
+            def sole(o):
+                dq = np.zeros((1, 14))
+                dq[0, ja], dq[0, js] = o
+                d.qpos[:] = self.qpos_phase(self.ph[i:i + 1], dq, self.dz0[i:i + 1], t[i:i + 1])[0]
+                mujoco.mj_kinematics(m, d)
+                R = d.xmat[self.calcn[s]].reshape(3, 3)
+                return np.array([R[2, 0], R[2, 2]])
+            for _ in range(6):
+                f0 = sole(off)
+                J = np.column_stack([(sole(off + e) - f0) / 1e-5 for e in (np.array([1e-5, 0.0]), np.array([0.0, 1e-5]))])
+                off = off - np.linalg.solve(J + 1e-9 * np.eye(2), f0)
+                # stay inside the joint ranges at this phase
+                for n_, j_ in ((0, ja), (1, js)):
+                    off[n_] = np.clip(off[n_], self.kin.lo[j_] - self.q_ref[i, j_], self.kin.hi[j_] - self.q_ref[i, j_])
+            self.X[:, 1 + ja], self.X[:, 1 + js] = off
+        # pelvis height for the levelled feet
+        Q0 = self.qpos_phase(self.ph, self.X[:, 1:], np.zeros(self.N), t)
+        self.dz0 = self._height_init(Q0)
 
     def _height_init(self, Q0):
         """Pelvis height offset putting the lowest point of the stance foot (or feet) PENETRATION_M into the floor."""
@@ -342,6 +413,18 @@ class Retarget:
             dyaw = np.angle(np.exp(1j * (yaw[1:] - yaw[:-1]))) / dt
             res.append(W_YAW * np.where(st & stn, dyaw, 0.0))
             del bidx
+            if self.flat_w > 0:
+                # heel-to-toe roll: sole level in the flat window, not below the heel-strike pitch before it
+                sp, sr = Rc[:N, 2, 0], Rc[:N, 2, 2]
+                res.append(self.flat_w * SOLE_LEVER_M * np.where(self.flat_mask[s], sp, 0.0))
+                res.append(self.flat_w * SOLE_LEVER_M * np.where(self.level_mask[s], sr, 0.0))
+                res.append(self.flat_w * SOLE_LEVER_M * np.where(self.heel_mask[s], np.maximum(0.0, self.pitch_min[s] - sp), 0.0))
+            if self.td_v_w > 0 or self.off_v_w > 0:
+                vz_low = (z[1:N + 1] - z[:N]) / dt
+                if self.td_v_w > 0:
+                    res.append(self.td_v_w * np.where(self.td_mask[s], np.maximum(0.0, -vz_low - self.td_v), 0.0))
+                if self.off_v_w > 0:
+                    res.append(self.off_v_w * np.where(self.off_mask[s], np.maximum(0.0, self.off_v - vz_low), 0.0))
         if self.w_zacc > 0:
             c = self.ref['coef']
             zz = self.k * gr.fourier_eval(c['pelvis_height_m'], self.ph) + dz
@@ -377,12 +460,19 @@ class Retarget:
                 S[r + i * 14 + j, i * 15 + 1 + j] = 1
         r += N * 14
         for _ in 'rl':
-            for kind, per in (('h', 1), ('c', 1), ('v', 3), ('y', 1)):
+            kinds = [('h', 1), ('c', 1), ('v', 3), ('y', 1)]
+            if self.flat_w > 0:
+                kinds += [('p', 1), ('o', 1), ('q', 1)]
+            if self.td_v_w > 0:
+                kinds += [('t', 1)]
+            if self.off_v_w > 0:
+                kinds += [('u', 1)]
+            for kind, per in kinds:
                 for i in range(N):
                     for c in block(i):
                         for p in range(per):
                             S[r + i * per + p, c] = 1
-                    if kind in ('v', 'y'):
+                    if kind in ('v', 'y', 't', 'u'):
                         for c in block(i + 1):
                             for p in range(per):
                                 S[r + i * per + p, c] = 1

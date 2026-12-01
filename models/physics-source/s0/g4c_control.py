@@ -33,6 +33,42 @@ Optional settings added during the engineering attempts (off unless set; every a
   (leg inverse kinematics with the placement feedback) to the reference angles over this time, not in one step;
 - com_az_max_g, com_az_weight: soft upper limit on the predicted upward acceleration of the centre of mass (one more
   row in a second solve). It made every walk worse in attempts B38 to B42 and stays off.
+Optional settings of the second engineering attempt (decision 11; off unless set):
+- w_swing_names: per-joint multipliers of the joint-row weights of a leg while it is not planted, so the swing foot's
+  angles (ankle, subtalar, toes) can be tracked more tightly than a planted foot's;
+- land_soft_w, land_soft_names, land_soft_pre_s, land_soft_post_s: lower tracking stiffness of the landing leg around
+  touchdown. From land_soft_pre_s before the leg's reference touchdown until land_soft_post_s after the later of the
+  reference touchdown and the actual planting, the joint-row weights of the named joints of that leg are multiplied
+  by land_soft_w. The window is scheduled from the reference's own contact events and the planting flag only;
+- unload_lift_bw, unload_lift_frac: decisive lift-off. A planted foot in the last unload_lift_frac of its reference
+  stance whose load has fallen below unload_lift_bw x body weight stops counting as planted for the rest of that
+  stance (it then follows the swing target, raised by toeoff_lift_m). The load fraction is a setting of the
+  controller, not a gate quantity;
+- swing_z_ki: integral action on the height of the swing-foot target in the second half of the swing (per second);
+  the integral is cleared at each planting;
+- tick_ms: the control interval in ms (10 by default; the reference stays sampled every 10 ms and is held between its
+  samples). The reachable-activation bounds and the filters use the interval in force;
+- w_foot_force, foot_force_ramp: per-foot force rows inside the solve. The vertical floor force of each foot is
+  linearised in the activations and the residual together with the accelerations (same finite differences), and one
+  row per foot in floor contact asks for that foot's share of the total vertical force the reference's own kinematics
+  ask for: body mass x (g + the reference's vertical acceleration of the centre of mass, 30 ms moving average). The
+  share comes from the reference's own contact events: 1 in the foot's reference single support, 0 in its reference
+  swing, and in each reference double support a ramp (cosine, or linear) from 0 to 1 for the landing foot and from 1
+  to 0 for the leaving foot. A foot that is alone on the floor is asked for the whole. The row weight w_foot_force
+  multiplies the force mismatch divided by body mass, so it is on the scale of the acceleration rows. No force level
+  other than body mass x (g + reference acceleration) enters;
+- w_foot_unload: weight of the force row of a foot that touches the floor while the reference has it in swing (before
+  plant_after_swing of the swing) and the other foot is on the floor: it is asked for zero force, with this weight
+  instead of w_foot_force;
+- foot_force_share: 'ref' (the share follows the reference clock, above) or 'event': the landing ramp of a foot starts
+  when it actually touches the floor inside its landing window (reference stance, or the swing from plant_after_swing
+  on) and lasts as long as the reference's own double support after that foot's touchdown; while both feet are on the
+  floor inside their windows the later lander gets the ramp and the other foot the rest; a foot alone gets the whole;
+- foot_force_az_up_g: upper limit, in g, of the reference's vertical acceleration of the centre of mass inside the
+  force target (the force rows then ask for at most body mass x g x (1 + this) in total); a setting of the controller
+  like az_up_g, found by the search objective, not a gate quantity;
+- az_fb_g: limit, in g, of the feedback part (position and velocity terms) of the pelvis height row, in both
+  directions; the reference's own vertical acceleration is added unlimited.
 No measured-data term other than the reference kinematics, no gate quantity, enters the objective.
 """
 import mujoco
@@ -56,6 +92,10 @@ DEFAULTS = dict(
     d_act=0.1, d_res=10.0, mean_activation=True, plant_after_swing=0.85, fb_ramp=0.5,
     mode='anchored', stance_ik=True, cap_scale=1.0, w_joint_names=None, lambda_dres=0.0, lambda_dact=0.0,
     cap_scale_f=None, cap_scale_m=None, az_up_g=None, toeoff_lift_m=0.0, toeoff_lift_prog=0.3, com_az_max_g=None, com_az_weight=30.0, plant_blend_s=0.0,
+    w_swing_names=None, land_soft_w=None, land_soft_names=None, land_soft_pre_s=0.0, land_soft_post_s=0.0,
+    unload_lift_bw=None, unload_lift_frac=0.25, swing_z_ki=0.0,
+    tick_ms=10, w_foot_force=None, foot_force_ramp='cos', az_fb_g=None,
+    w_foot_unload=None, foot_force_share='ref', foot_force_az_up_g=None,
 )
 
 
@@ -97,6 +137,27 @@ class RefKin:
             self.stance[s] = cr.in_stance(ph, (a, b))
             sw_len = (a - b) % 1.0
             self.swing_prog[s] = np.where(self.stance[s], 0.0, np.mod(ph - b, 1.0) / max(sw_len, 1e-9))
+        # time to the next and since the last reference touchdown, and the fraction of the reference stance done
+        self.to_td, self.since_td, self.stance_frac = {}, {}, {}
+        for s in 'rl':
+            a, b = rt.events[s]
+            self.to_td[s] = np.mod(a - ph, 1.0) * rt.T
+            self.since_td[s] = np.mod(ph - a, 1.0) * rt.T
+            self.stance_frac[s] = np.where(self.stance[s], np.mod(ph - a, 1.0) / max((b - a) % 1.0, 1e-9), 0.0)
+        # share of the total vertical force each foot carries by the reference's contact events (0 in swing, 1 in single
+        # support, a 0-to-1 position in each double support), and the total vertical force the reference kinematics ask
+        # for, in body weights: 1 + (vertical acceleration of the centre of mass, 30 ms moving average) / g
+        self.ds_pos, self.ds_in_s = {}, {}
+        for s, o in (('r', 'l'), ('l', 'r')):
+            a, b = rt.events[s]
+            ao, bo = rt.events[o]
+            self.ds_in_s[s] = max(((bo - a) % 1.0) * rt.T, 1e-3)
+            x_in = np.mod(ph - a, 1.0) / max((bo - a) % 1.0, 1e-9)    # double support at the start of this foot's stance
+            x_out = np.mod(ph - ao, 1.0) / max((b - ao) % 1.0, 1e-9)  # double support at its end
+            pos = np.where(x_in < 1.0, x_in, np.where(x_out < 1.0, 1.0 - x_out, 1.0))
+            self.ds_pos[s] = np.where(self.stance[s], np.clip(pos, 0.0, 1.0), 0.0)
+        az = np.gradient(np.gradient(self.com[:, 2], CTRL_DT), CTRL_DT)
+        self.fref_g = 1.0 + np.convolve(np.pad(az, 1, mode='edge'), np.ones(3) / 3.0, mode='valid') / G
 
 
 class TrackerWB:
@@ -149,6 +210,20 @@ class TrackerWB:
         self.wj = np.array([wjn.get(nm[:-2], 1.0) for nm in gr.INDEP])
         self.jac_p = np.zeros((3, m.nv))
         self.jac_r = np.zeros((3, m.nv))
+        wsn = p['w_swing_names'] or {}
+        self.w_swing = np.array([wsn.get(j, 1.0) for j in gr.LEG])
+        lsn = p['land_soft_names'] or list(gr.LEG)
+        self.w_land = np.array([(p['land_soft_w'] if j in lsn else 1.0) for j in gr.LEG]) if p['land_soft_w'] is not None else None
+        self.released = {'r': False, 'l': False}
+        self.z_int = {'r': 0.0, 'l': 0.0}
+        self.q_target_last = None
+        self.tick = int(p['tick_ms'])
+        assert self.tick in (1, 2, 5, 10)
+        self.dt = self.tick * 0.001
+        self.pyramidal = m.opt.cone == mujoco.mjtCone.mjCONE_PYRAMIDAL
+        self.log.update({'ff_des_r': [], 'ff_des_l': []})
+        self.touch_k = {'r': None, 'l': None}
+        self.first_tick = True
 
     # ------------------------------------------------------------------ helpers
     def foot_loads(self, d):
@@ -162,6 +237,21 @@ class TrackerWB:
                     f[s] += abs(self.w6[0])
                     break
         return f
+
+    def foot_efc(self, d):
+        """Rows of d.efc_force that hold each foot's floor contacts (their sum is the foot's normal floor force)."""
+        idx = {'r': [], 'l': []}
+        for i in range(d.ncon):
+            c = d.contact[i]
+            g0, g1 = int(c.geom[0]), int(c.geom[1])
+            if c.efc_address < 0 or (g0 != self.floor_geom and g1 != self.floor_geom):
+                continue
+            s = self.foot_geom_side.get(g1 if g0 == self.floor_geom else g0)
+            if s is None:
+                continue
+            nrow = 2 * (c.dim - 1) if (self.pyramidal and c.dim > 1) else 1
+            idx[s].extend(range(c.efc_address, c.efc_address + nrow))
+        return {s: np.asarray(v, int) for s, v in idx.items()}
 
     def floor_fz(self, d):
         """Total upward force of the floor on the body at the state of d (after mj_forward), in newtons."""
@@ -213,14 +303,26 @@ class TrackerWB:
     # ------------------------------------------------------------------ control
     def control(self, d, k):
         m, kin, br, ds, p, rk = self.m, self.kin, self.br, self.ds, self.p, self.rk
-        k = min(k, len(br.qpos) - 1)
+        k = min(k * self.tick // 10, len(br.qpos) - 1)  # k arrives as the count of control intervals; the reference index
+        CTRL_DT = self.dt
         # 1. planted feet and offsets
         loads = self.foot_loads(d)
         tot = 0.0
         acc_off = np.zeros(2)
         for s in 'rl':
             pl = loads[s] > p['load_n'] and (rk.stance[s][k] or rk.swing_prog[s][k] >= p['plant_after_swing'])
+            if p['unload_lift_bw'] is not None:
+                # decisive lift-off: late in its reference stance a foot whose load has fallen below the set fraction of
+                # body weight is released for the rest of that stance
+                late = rk.stance[s][k] and rk.stance_frac[s][k] >= 1.0 - p['unload_lift_frac']
+                if not late:
+                    self.released[s] = False
+                elif self.planted[s] and loads[s] < p['unload_lift_bw'] * self.bw:
+                    self.released[s] = True
+                if self.released[s]:
+                    pl = False
             if pl and not self.planted[s]:
+                self.z_int[s] = 0.0
                 self.foff[s] = d.xpos[self.calcn[s]][:2] - rk.fpos[s][k][:2]
                 self.plant_k[s] = k
                 self.plant_off[s] = self.sw_off[s].copy()
@@ -275,7 +377,7 @@ class TrackerWB:
                         if p['plant_blend_s'] and self.plant_k[s] is not None:
                             # touchdown blend: the leg's joint targets move from its last swing targets to the
                             # reference angles over plant_blend_s instead of jumping at the instant of planting
-                            wb = 1.0 - (k - self.plant_k[s]) * CTRL_DT / p['plant_blend_s']
+                            wb = 1.0 - (k - self.plant_k[s]) * 0.01 / p['plant_blend_s']
                             if wb > 0.0:
                                 q_target[LEG_JOINTS[s]] = q_target[LEG_JOINTS[s]] + wb * self.plant_off[s]
                         continue
@@ -289,6 +391,9 @@ class TrackerWB:
                         # linearly to zero at twice that
                         g_ = rk.swing_prog[s][k] / max(p['toeoff_lift_prog'], 1e-9)
                         fpos_t[2] += p['toeoff_lift_m'] * float(np.clip(2.0 - g_, 0.0, 1.0))
+                    if p['swing_z_ki'] and rk.swing_prog[s][k] >= 0.5:
+                        self.z_int[s] += p['swing_z_ki'] * CTRL_DT * (fpos_t[2] - d.xpos[self.calcn[s]][2])
+                        fpos_t[2] += self.z_int[s]
                     root = d.qpos[:7].copy()
                 qi, e = self.leg_ik(s, root, qref_leg.copy(), qref_leg, fpos_t, rk.fmat[s][k])
                 ik_err = max(ik_err, e or 0.0)
@@ -308,6 +413,9 @@ class TrackerWB:
             om = 2 * np.pi * f
             kpos = 0.0 if (i < 2 and p['mode'] != 'anchored') else om * om
             acc[i] = br.qacc[k][i] + kpos * e[i] + 2 * p['zeta_root'] * om * (br.qvel[k][i] - d.qvel[i])
+            if i == 2 and p['az_fb_g'] is not None:
+                fbk = kpos * e[i] + 2 * p['zeta_root'] * om * (br.qvel[k][i] - d.qvel[i])
+                acc[i] = br.qacc[k][i] + float(np.clip(fbk, -p['az_fb_g'] * G, p['az_fb_g'] * G))
         if p.get('az_up_g') is not None:  # upper limit of the desired upward pelvis acceleration
             acc[2] = min(acc[2], p['az_up_g'] * G)
         om = 2 * np.pi * p['f_root_rot']
@@ -322,6 +430,11 @@ class TrackerWB:
         mujoco.mj_forward(m, ds)
         qacc0 = ds.qacc.copy()
         fz0 = self.floor_fz(ds) if p.get('com_az_max_g') is not None else 0.0
+        ffw = p['w_foot_force']
+        if ffw:
+            fidx = self.foot_efc(ds)
+            ff0 = {s: float(ds.efc_force[fidx[s]].sum()) for s in 'rl'}
+            Bf = np.zeros((2, self.nu + 6))
         ws = ds.qacc_warmstart.copy()
         act0 = d.act.copy()
         B = self.B
@@ -331,14 +444,35 @@ class TrackerWB:
             ds.qacc_warmstart[:] = ws
             mujoco.mj_forwardSkip(m, ds, mujoco.mjtStage.mjSTAGE_VEL, 1)
             B[:, i] = (ds.qacc - qacc0) / da
+            if ffw:
+                for j_, s in enumerate('rl'):
+                    if len(fidx[s]):
+                        Bf[j_, i] = (ds.efc_force[fidx[s]].sum() - ff0[s]) / da
             ds.act[i] = act0[i]
         for j in range(6):
             ds.qfrc_applied[j] = p['d_res']
             ds.qacc_warmstart[:] = ws
             mujoco.mj_forwardSkip(m, ds, mujoco.mjtStage.mjSTAGE_VEL, 1)
             B[:, self.nu + j] = (ds.qacc - qacc0) / p['d_res']
+            if ffw:
+                for j_, s in enumerate('rl'):
+                    if len(fidx[s]):
+                        Bf[j_, self.nu + j] = (ds.efc_force[fidx[s]].sum() - ff0[s]) / p['d_res']
             ds.qfrc_applied[j] = 0.0
-        roww = np.concatenate([np.full(3, p['w_root_t']), np.full(3, p['w_root_r']), p['w_joint'] * self.wj])
+        wj = self.wj
+        if p['w_swing_names'] or self.w_land is not None:
+            wj = self.wj.copy()
+            for s in 'rl':
+                if p['w_swing_names'] and not self.planted[s]:
+                    wj[LEG_JOINTS[s]] *= self.w_swing
+                if self.w_land is not None:
+                    since = rk.since_td[s][k]
+                    if self.planted[s] and self.plant_k[s] is not None:
+                        since = min(since, (k - self.plant_k[s]) * 0.01)
+                    if rk.to_td[s][k] <= p['land_soft_pre_s'] or since <= p['land_soft_post_s']:
+                        wj[LEG_JOINTS[s]] *= self.w_land
+        self.q_target_last = q_target
+        roww = np.concatenate([np.full(3, p['w_root_t']), np.full(3, p['w_root_r']), p['w_joint'] * wj])
         if p['inertia_weights']:
             Mf = np.zeros((m.nv, m.nv))
             mujoco.mj_fullM(m, ds, Mf)
@@ -360,6 +494,55 @@ class TrackerWB:
         hi = np.concatenate([np.maximum(hi_a, lo_a + 1e-9), self.cap])
         Aext = [Br, self.reg]
         bext = [rhs, np.zeros(self.nu + 6)]
+        ff_des = {'r': np.nan, 'l': np.nan}
+        if ffw:
+            # per-foot force rows: each foot in floor contact is asked for its share of the reference's total
+            x0f = np.concatenate([act0, np.zeros(6)])
+            fg = rk.fref_g[k]
+            if p['foot_force_az_up_g'] is not None:
+                fg = min(fg, 1.0 + p['foot_force_az_up_g'])
+            f_tot = self.bw * fg
+            touching = {s: len(fidx[s]) > 0 for s in 'rl'}
+            # landing window of each foot by the reference's own events: its stance, or the end of its swing
+            elig = {s: bool(rk.stance[s][k] or rk.swing_prog[s][k] >= p['plant_after_swing']) for s in 'rl'}
+            share = {}
+            if p['foot_force_share'] == 'event':
+                for s in 'rl':
+                    if not elig[s]:
+                        self.touch_k[s] = None
+                    elif touching[s] and self.touch_k[s] is None:
+                        # a foot already down at the first control instant landed at its reference touchdown
+                        self.touch_k[s] = k - int(round(rk.since_td[s][k] / 0.01)) if (self.first_tick and rk.stance[s][k]) else k
+                on = {s: touching[s] and elig[s] for s in 'rl'}
+                if on['r'] and on['l']:
+                    late = 'r' if self.touch_k['r'] >= self.touch_k['l'] else 'l'
+                    lv = float(np.clip((k - self.touch_k[late]) * 0.01 / rk.ds_in_s[late], 0.0, 1.0))
+                    if p['foot_force_ramp'] == 'cos':
+                        lv = 0.5 - 0.5 * np.cos(np.pi * lv)
+                    share[late] = lv
+                    share['l' if late == 'r' else 'r'] = 1.0 - lv
+                else:
+                    share = {s: (1.0 if elig[s] else 0.0) for s in 'rl'}
+            else:
+                for s in 'rl':
+                    sh = rk.ds_pos[s][k]
+                    if p['foot_force_ramp'] == 'cos':
+                        sh = 0.5 - 0.5 * np.cos(np.pi * sh)
+                    share[s] = sh
+            self.first_tick = False
+            for j_, (s, o) in enumerate((('r', 'l'), ('l', 'r'))):
+                if not touching[s]:
+                    continue
+                sh = share[s]
+                wrow = ffw
+                if not touching[o]:
+                    sh = 1.0
+                elif p['w_foot_unload'] is not None and not elig[s]:
+                    sh, wrow = 0.0, p['w_foot_unload']
+                ff_des[s] = sh * f_tot
+                row = wrow * Bf[j_] / self.mass
+                Aext.append(row[None, :])
+                bext.append(np.array([wrow * (ff_des[s] - ff0[s]) / self.mass + row @ x0f]))
         if p['lambda_dres'] > 0:
             rs = p['res_scale_bw'] * self.bw
             Ar = np.zeros((6, self.nu + 6))
@@ -410,6 +593,8 @@ class TrackerWB:
         mujoco.mj_differentiatePos(m, eref, 1.0, d.qpos, br.qpos[k])
         lg['track_err_q_rms_deg'].append(float(np.degrees(np.sqrt(np.mean(eref[kin.da] ** 2)))))
         lg['track_err_root_mm'].append(float(np.linalg.norm(e[:3]) * 1000))
+        lg['ff_des_r'].append(ff_des['r'])
+        lg['ff_des_l'].append(ff_des['l'])
         lg['planted_r'].append(float(self.planted['r']))
         lg['planted_l'].append(float(self.planted['l']))
         lg['ik_err_mm'].append(ik_err * 1000)

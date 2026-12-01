@@ -18,7 +18,7 @@ def make_reference(m, kin, ref, row, horizon_s=12.0, cache=None, report=True, **
     v_t, v_raw = gt.target_speed(row, ref)
     leg_body = float(row['segment_scale']) * gt.NOMINAL_LEG
     k = leg_body / ref['leg']
-    rt = cr.Retarget(m, kin, ref, v_t, k, **{k_: v for k_, v in kw.items() if k_ in ('n_phase', 'clearance_max', 'penetration', 'clearance_ramp', 'events', 'clearance_ramp_off', 'w_zacc', 'trim_strike', 'trim_off')})
+    rt = cr.Retarget(m, kin, ref, v_t, k, **{k_: v for k_, v in kw.items() if k_ in ('n_phase', 'clearance_max', 'penetration', 'clearance_ramp', 'events', 'clearance_ramp_off', 'w_zacc', 'trim_strike', 'trim_off', 'flat_w', 'flat_on', 'flat_off', 'heel_deg', 'heel_pre', 'td_v_w', 'td_v', 'td_window_s', 'off_v_w', 'off_v', 'off_window_s')})
     import os
     import pickle
     if cache and os.path.exists(cache):
@@ -40,12 +40,13 @@ def make_reference(m, kin, ref, row, horizon_s=12.0, cache=None, report=True, **
 def walk(m, kin, br, tracker_cls, horizon_s=12.0, tracker_kw=None, log_every=0):
     """One walk of a compiled body on a precomputed reference br (qpos/qvel/qacc at the control instants)."""
     t0 = time.perf_counter()
-    n = int(round(horizon_s / CTRL_DT))
     d = mujoco.MjData(m)
     d.qpos[:] = br.qpos[0]
     d.qvel[:] = br.qvel[0]
     mujoco.mj_forward(m, d)
     tr = tracker_cls(m, kin, br, **(tracker_kw or {}))
+    tick = int(getattr(tr, 'tick', 10))  # control interval in ms (10 unless the setting gives tick_ms)
+    n = int(round(horizon_s * 1000 / tick))
     rec = gt.G4Recorder(m, d)
     stand = gt.standing_pelvis_height(m, kin)
     floor = m.geom('floor').id
@@ -56,10 +57,10 @@ def walk(m, kin, br, tracker_cls, horizon_s=12.0, tracker_kw=None, log_every=0):
     with vlab_record.recording(m, d, rec):
         for kk in range(n):
             tr.control(d, kk)
-            mujoco.mj_step(m, d, 10)
+            mujoco.mj_step(m, d, tick)
             if not np.isfinite(d.qpos).all() or d.xpos[kin.pelvis][2] < gt.FALL_PELVIS_FRACTION * stand or \
                     gt.nonfoot_floor_contact(m, d, floor, is_foot):
-                fell_at = round((kk + 1) * CTRL_DT, 3)
+                fell_at = round((kk + 1) * tick * 0.001, 3)
                 break
     s = mujoco.MjData(m)
     st = np.empty(mujoco.mj_stateSize(m, mujoco.mjtState.mjSTATE_INTEGRATION))
@@ -80,7 +81,7 @@ def walk(m, kin, br, tracker_cls, horizon_s=12.0, tracker_kw=None, log_every=0):
             raw['ctrl_' + k_] = v_.astype(np.float32)
     info = {'fell_at_s': fell_at, 'standing_pelvis_z_m': stand, 'wall_s': time.perf_counter() - t0,
             'sim_s': len(raw['foot_fz_pre']) * 0.001}
-    i0 = int(2.0 / CTRL_DT)
+    i0 = int(2000 / tick)
     if 'track_err_q_rms_deg' in lg and len(lg['track_err_q_rms_deg']) > i0:
         sl = slice(i0, None)
         info.update({'track_err_q_rms_deg_median': float(np.median(lg['track_err_q_rms_deg'][sl])),
