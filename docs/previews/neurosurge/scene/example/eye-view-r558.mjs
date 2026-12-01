@@ -19,7 +19,7 @@ import { createLoadBar } from '../src/ns-load-progress.mjs';
 import { installLoadGuard, ADDRESS_REFUSED } from '../src/ns-load-guard.mjs';
 import { startPackLoader, readAll } from '../src/ns-pack-loader.mjs';
 import { editionPacks, editionOf, graphicsProfile } from './edition.mjs';
-import { packKeyOfUrl } from '../src/ns-pack.mjs';
+import { packKeyOfUrl, packedMesh } from '../src/ns-pack.mjs';
 
 
 
@@ -143,7 +143,7 @@ const ownedBodyJobs = [], ownedFaceJobs = [], ownedStreamBindings = [];
 // the same card over (shared: true), tells the picture the game's first view and the game's own layer of each muscle,
 // and goes on feeding it what it fetches; a mesh the picture has already drawn is not drawn twice.
 const earlyStart = mode === 'boot' && window.__nsEarly ? window.__nsEarly : null;
-const assemblyModule = mode === 'boot' && selectedGraphics !== 'compact' ? await import('../src/ns-assembly.mjs') : null;
+const assemblyModule = mode === 'boot' && selectedGraphics !== 'compact' ? await (earlyStart?.assemblyModule ?? import('../src/ns-assembly.mjs')).catch(() => null) : null;
 const ASSEMBLY_EXPECTED_FILES = assemblyModule?.ASSEMBLY_EXPECTED_FILES || 611;
 const assembly = assemblyModule?.LOADING_PICTURE ? assemblyModule.startAssembly({ host: app, room: { fovYDeg: EYE_FOV_Y_DEG, pitchDeg: START_LOOK_PITCH_DEG }, shared: true }) : null;
 if (assembly) assembly.useMuscleLayer(bodyMuscleLayer);
@@ -261,7 +261,7 @@ async function fetchText(url) {
 /** A mesh of a verified pack for this file, or null (then the file itself is fetched). */
 async function fetchPacked(url) {
   const key = packs ? packKeyOfUrl(url) : null;
-  const packed = key ? await packs.get(key) : null;
+  const packed = key ? await packs.get(key, packedMesh) : null;
   if (packed && assembly) assembly.noteMesh(url, packed.mesh);
   return packed;
 }
