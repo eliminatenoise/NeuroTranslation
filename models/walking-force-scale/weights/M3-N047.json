@@ -209,7 +209,9 @@
    "options": "zipmap off for the load graph",
    "note": "The missing-value flags of the tree nodes are stored as Booleans by scikit-learn and were written as integers, as the ONNX schema requires. No tree was changed."
   },
-  "precision_note": "The graphs compare 32-bit inputs with 32-bit thresholds and add 32-bit leaf values; scikit-learn uses 64-bit numbers. A row whose input lies very close to a threshold can take another branch. WEIGHTS.json gives the measured differences."
+  "precision_note": "The graphs compare 32-bit inputs with 32-bit thresholds and add 32-bit leaf values; scikit-learn uses 64-bit numbers. A row whose input lies very close to a threshold can take another branch. WEIGHTS.json gives the measured differences.",
+  "impulse_base_note": "The checks and weights_check.py add the correction to the impulse base computed in 64-bit numbers from the raw input (latest own-plate bin in N x 0.1 s), as the scored model does. Column 184 of the graph input holds the same base rounded to a 32-bit number. On the rows checked the two bases differ by at most 0.0000074 N s (rounded upward). With column 184 as the base, 22 instead of 26 of the 17,888 evaluation rows lie beyond 0.000017 N s, and the largest difference from the scored model is 0.065184 instead of 0.065185 N s (rounded upward). On the 40,620 training rows 57 rows lie beyond it with either base.",
+  "threads_note": "The differences and counts in WEIGHTS.json are for ONNX Runtime 1.32.0 on one thread, as weights_check.py sets it. On one thread the outputs were the same for every number of rows per call tried. With two and with four threads, and all rows in one call, the outputs changed by up to 0.000027 and 0.000031 N s and by up to 0.00000042 and 0.00000066 in probability (rounded upward). Beyond the tolerances lay 15 and 5 rows with two threads and 14 and 2 rows with four, instead of 26 and 42. The largest differences from the scored model stayed 0.065185 N s (0.065186 with four threads) and 0.003490."
  },
  "outputs": [
   {
@@ -261,7 +263,8 @@
    "onnx": "1.23.2"
   },
   "check": {
-   "onnxruntime": "1.32.0"
+   "onnxruntime": "1.32.0",
+   "threads": 1
   }
  },
  "limits": "Fitted on healthy adults walking barefoot overground at their preferred speed in one laboratory, on plates 1 and 2 and on six named surface EMG channels. Not tested on other laboratories, tasks, sensors or patient groups. Published for reuse and for checking the results, not as the best model of the track. In all 40,620 training rows and all 17,888 evaluation rows the other plate was available; the case without it (value 0, flag 0) was neither fitted nor evaluated."

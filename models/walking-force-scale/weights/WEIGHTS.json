@@ -9,6 +9,13 @@
  "selection": "DECISIONS.md, item 19",
  "terms": "CC0 1.0 (see ../NOTICE.md)",
  "exported": "2026-11-28",
+ "further_checks": {
+  "date": "2026-12-01",
+  "what": "The published files were run again on the 17,888 issued evaluation rows with other numbers of rows per batch or per call and with one, two and four threads, to find whether the forecasts depend on them. For M3 the impulse was also formed with the 32-bit column 184 of the graph input as the impulse base. The results are under models: batches_and_threads (M1), rows_per_call_and_threads (M2), threads_and_rows_per_call and impulse_base (M3).",
+  "files_changed": "The three sidecars and WEIGHTS.json gained these results on that date. The safetensors file, the npz file, the two ONNX graphs, EXAMPLE.json and weights_check.py were not changed.",
+  "data_opened": "The evaluation inputs, the sealed forecasts and the sealed fit file of M3; for the training rows of M3, the training arrays. The evaluation targets were not opened. No model was fitted and no result was issued or changed.",
+  "limits": "Only the settings listed were tried, on one computer in the runtimes of the export. No rule for which settings give the same bits was established."
+ },
  "sealed_records_sha256": {
   "PROTOCOL.json": "1768c4df8553095b2cd2a49c8f5297cd507fe90008d240bb3b189e526a447b33",
   "ALLOCATION.json": "d1f28610855bf01587bf6286e50f2596bc67fafc6d99dc020459b63553822e08",
@@ -43,8 +50,8 @@
   },
   {
    "file": "M1-N047-seed-20261124.json",
-   "bytes": 8004,
-   "sha256": "f39525d3b7211686f35fa93327be9bedb95e5d96b2b18c4f71fb58f7d762e45f",
+   "bytes": 9133,
+   "sha256": "ac41a06a522b5ff1ff780fa19272b5dc5abe4050fb7d3fcf24e6d3f616cbc521",
    "role": "sidecar of M1",
    "model": "M1",
    "fit_id": "M1|N047|dx|r00",
@@ -76,8 +83,8 @@
   },
   {
    "file": "M2-N047.json",
-   "bytes": 6813,
-   "sha256": "92767074ce9e27ff7cc62c631cb51a39e99f3cf6907dfff0c6eff4b9f62789bf",
+   "bytes": 7876,
+   "sha256": "68869c23fa8c7be307ddcb8cc1de5288ce1ac03420c038a790b6ab6e04cbd351",
    "role": "sidecar of M2",
    "model": "M2",
    "fit_id": "M2|N047|dx",
@@ -146,8 +153,8 @@
   },
   {
    "file": "M3-N047.json",
-   "bytes": 8596,
-   "sha256": "0516b477175e8907d03d096eaa7733cbdbffa779db39c3ce5f0283b9a06b47c7",
+   "bytes": 9872,
+   "sha256": "d95b50b08b5bb36db0632a9772130f88e4adf78b7bd6252d1173a513a5559f5e",
    "role": "sidecar of M3 (centre, scale and fallback)",
    "model": "M3",
    "fit_id": "M3|N047|dx",
@@ -173,7 +180,7 @@
    "relation": "byte-identical copy of the sealed fit file",
    "checks": [
     {
-     "check": "evaluation forecasts through PyTorch (runtime A: CPython 3.13.15, torch 2.14.1+cpu, one thread), model loaded from the published file",
+     "check": "evaluation forecasts through PyTorch (runtime A: CPython 3.13.15, torch 2.14.1+cpu, one thread, 4,096 rows per batch as at the issue), model loaded from the published file",
      "against": "the sealed forecasts of this fit in FORECASTS-NMAX-torch.npz",
      "forecast_file_sha256": "b08a0cc3512db9153859f03c79f74fca2e29e0b93cd6c085aa549dbf2eef7c4e",
      "rows": 17888,
@@ -224,7 +231,218 @@
      },
      "outcome": "within the tolerance"
     }
-   ]
+   ],
+   "batches_and_threads": {
+    "date": "2026-12-01",
+    "what": "the published file through PyTorch in runtime A (deterministic algorithms, as at the issue) on the 17,888 issued evaluation rows, against the sealed forecasts of this fit, for other numbers of rows per batch and of threads",
+    "at_the_issue": "one thread, 4,096 rows per batch in the issued order of the rows; the last batch has 1,504 rows",
+    "one_thread": {
+     "rows_per_batch_tried": 31,
+     "rows_per_batch_identical_to_the_sealed_forecasts": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      32,
+      36,
+      64,
+      100,
+      128,
+      256,
+      512,
+      1000,
+      1002,
+      4096,
+      4098,
+      4099,
+      17888
+     ],
+     "rows_per_batch_not_identical": [
+      {
+       "rows_per_batch": 1,
+       "rows_differing_impulse": 16871,
+       "rows_differing_probability": 15025,
+       "largest_difference_impulse_ns": 4.00543212890625e-05,
+       "largest_difference_probability": 4.3725193846731736e-08
+      },
+      {
+       "rows_per_batch": 2,
+       "rows_differing_impulse": 13673,
+       "rows_differing_probability": 13384,
+       "largest_difference_impulse_ns": 2.09808349609375e-05,
+       "largest_difference_probability": 3.2844423342517914e-08
+      },
+      {
+       "rows_per_batch": 3,
+       "rows_differing_impulse": 13673,
+       "rows_differing_probability": 13408,
+       "largest_difference_impulse_ns": 2.193450927734375e-05,
+       "largest_difference_probability": 3.2844423342517914e-08
+      },
+      {
+       "rows_per_batch": 5,
+       "rows_differing_impulse": 584,
+       "rows_differing_probability": 601,
+       "largest_difference_impulse_ns": 6.67572021484375e-06,
+       "largest_difference_probability": 1.3310007013211944e-08
+      },
+      {
+       "rows_per_batch": 6,
+       "rows_differing_impulse": 1,
+       "rows_differing_probability": 1,
+       "largest_difference_impulse_ns": 2.384185791015625e-07,
+       "largest_difference_probability": 6.704380162148027e-09
+      },
+      {
+       "rows_per_batch": 7,
+       "rows_differing_impulse": 424,
+       "rows_differing_probability": 406,
+       "largest_difference_impulse_ns": 4.76837158203125e-06,
+       "largest_difference_probability": 9.564484447499577e-09
+      },
+      {
+       "rows_per_batch": 9,
+       "rows_differing_impulse": 332,
+       "rows_differing_probability": 313,
+       "largest_difference_impulse_ns": 7.152557373046875e-06,
+       "largest_difference_probability": 8.068324328092125e-09
+      },
+      {
+       "rows_per_batch": 15,
+       "rows_differing_impulse": 190,
+       "rows_differing_probability": 211,
+       "largest_difference_impulse_ns": 4.5299530029296875e-06,
+       "largest_difference_probability": 1.3310007013211944e-08
+      },
+      {
+       "rows_per_batch": 17,
+       "rows_differing_impulse": 194,
+       "rows_differing_probability": 182,
+       "largest_difference_impulse_ns": 4.5299530029296875e-06,
+       "largest_difference_probability": 9.48824769447798e-09
+      },
+      {
+       "rows_per_batch": 31,
+       "rows_differing_impulse": 82,
+       "rows_differing_probability": 91,
+       "largest_difference_impulse_ns": 5.7220458984375e-06,
+       "largest_difference_probability": 9.394033058385265e-09
+      },
+      {
+       "rows_per_batch": 33,
+       "rows_differing_impulse": 107,
+       "rows_differing_probability": 105,
+       "largest_difference_impulse_ns": 4.5299530029296875e-06,
+       "largest_difference_probability": 8.323836349355407e-09
+      },
+      {
+       "rows_per_batch": 4097,
+       "rows_differing_impulse": 0,
+       "rows_differing_probability": 1,
+       "largest_difference_impulse_ns": 0.0,
+       "largest_difference_probability": 1.364465826783623e-09
+      }
+     ],
+     "one_batch_of_the_first_rows": [
+      {
+       "rows": 17887,
+       "identical": false,
+       "rows_differing_impulse": 1,
+       "rows_differing_probability": 0,
+       "largest_difference_impulse_ns": 3.5762786865234375e-07,
+       "largest_difference_probability": 0.0
+      },
+      {
+       "rows": 17886,
+       "identical": true
+      },
+      {
+       "rows": 17885,
+       "identical": true
+      }
+     ]
+    },
+    "two_threads": {
+     "rows_per_batch_4096": {
+      "rows": 17888,
+      "identical": true
+     },
+     "all_rows_in_one_batch": {
+      "rows": 17888,
+      "identical": true
+     },
+     "one_row_per_batch_first_2000_rows": {
+      "rows": 2000,
+      "identical": false,
+      "rows_differing_in_either_forecast": 1982,
+      "largest_difference_impulse_ns": 4.57763671875e-05,
+      "largest_difference_probability": 3.1881916225107165e-08
+     }
+    },
+    "four_threads": {
+     "rows_per_batch_4096": {
+      "rows": 17888,
+      "identical": false,
+      "rows_differing_in_either_forecast": 16440,
+      "largest_difference_impulse_ns": 2.3365020751953125e-05,
+      "largest_difference_probability": 2.0828790900373484e-08
+     },
+     "all_rows_in_one_batch": {
+      "rows": 17888,
+      "identical": false,
+      "rows_differing_in_either_forecast": 16440,
+      "largest_difference_impulse_ns": 2.3365020751953125e-05,
+      "largest_difference_probability": 2.0828790900373484e-08
+     },
+     "one_row_per_batch_first_2000_rows": {
+      "rows": 2000,
+      "identical": false,
+      "rows_differing_in_either_forecast": 1976,
+      "largest_difference_impulse_ns": 3.814697265625e-05,
+      "largest_difference_probability": 3.752019962603714e-08
+     }
+    },
+    "largest_difference_in_any_setting": {
+     "impulse_ns": 4.57763671875e-05,
+     "probability": 4.3725193846731736e-08
+    },
+    "numpy_route": {
+     "what": "the NumPy route of weights_check.py by rows per call, in runtime A and in runtime B (the same numbers in both)",
+     "all_rows_in_one_call_against_the_sealed_forecasts": {
+      "rows": 17888,
+      "largest_difference_impulse_ns": 4.863739013671875e-05,
+      "largest_difference_probability": 4.0388101111774044e-08
+     },
+     "rows_per_call_identical_to_all_rows_in_one_call": {
+      "on_the_first_2000_to_2002_rows": [
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       16
+      ],
+      "on_all_rows": [
+       100,
+       1000,
+       4096,
+       4097
+      ]
+     },
+     "one_row_per_call_first_2000_rows": {
+      "rows": 2000,
+      "rows_differing_from_all_rows_in_one_call": 1987,
+      "largest_difference_from_all_rows_in_one_call_impulse_ns": 3.4332275390625e-05,
+      "largest_difference_from_all_rows_in_one_call_probability": 2.9876711361842556e-08,
+      "largest_difference_from_the_sealed_forecasts_impulse_ns": 4.863739013671875e-05,
+      "largest_difference_from_the_sealed_forecasts_probability": 3.752019962603714e-08
+     }
+    },
+    "note": "No rule for which settings give the same bits was established. Every difference listed here is smaller than the 0.0001 N s and 0.000001 that protocol gate G3 allows between forecasts issued one row at a time and in batches."
+   }
   },
   "M2": {
    "sidecar": "M2-N047.json",
@@ -233,7 +451,7 @@
    "relation": "the coefficients and intercepts of the two scikit-learn models of the sealed fit file, value for value; the sealed file itself (a joblib pickle) is not published",
    "checks": [
     {
-     "check": "evaluation forecasts through scikit-learn (runtime B: CPython 3.12.14, scikit-learn 1.9.1), two models rebuilt from the published arrays",
+     "check": "evaluation forecasts through scikit-learn (runtime B: CPython 3.12.14, scikit-learn 1.9.1, one thread, all rows in one call as at the issue), two models rebuilt from the published arrays",
      "against": "the sealed forecasts of this fit in FORECASTS-NMAX-sk.npz",
      "forecast_file_sha256": "6a5491cfd034932522a9ebcd88f2d6eb4fef5acc8a814bc4a721a131acd592c4",
      "rows": 17888,
@@ -280,7 +498,205 @@
      },
      "outcome": "equal in every bit"
     }
-   ]
+   ],
+   "rows_per_call_and_threads": {
+    "date": "2026-12-01",
+    "what": "two scikit-learn models rebuilt from the published arrays, in runtime B on the 17,888 issued evaluation rows, against the sealed forecasts of this fit, for other numbers of rows per call and of threads",
+    "at_the_issue": "one thread, all 17,888 rows in one call",
+    "one_thread": {
+     "rows_per_call_tried": 20,
+     "rows_per_call_identical_to_the_sealed_forecasts": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      100,
+      1000,
+      4096,
+      17888
+     ],
+     "rows_per_call_not_identical": [
+      {
+       "rows_per_call": 1,
+       "rows_differing_impulse": 14146,
+       "rows_differing_probability": 9943,
+       "largest_difference_impulse_ns": 5.684341886080802e-14,
+       "largest_difference_probability": 1.1102230246251565e-16
+      },
+      {
+       "rows_per_call": 2,
+       "rows_differing_impulse": 13853,
+       "rows_differing_probability": 8942,
+       "largest_difference_impulse_ns": 7.105427357601002e-14,
+       "largest_difference_probability": 1.1102230246251565e-16
+      },
+      {
+       "rows_per_call": 3,
+       "rows_differing_impulse": 12271,
+       "rows_differing_probability": 7680,
+       "largest_difference_impulse_ns": 7.105427357601002e-14,
+       "largest_difference_probability": 1.1102230246251565e-16
+      },
+      {
+       "rows_per_call": 5,
+       "rows_differing_impulse": 1809,
+       "rows_differing_probability": 1011,
+       "largest_difference_impulse_ns": 2.842170943040401e-14,
+       "largest_difference_probability": 1.1102230246251565e-16
+      },
+      {
+       "rows_per_call": 6,
+       "rows_differing_in_either_forecast": 5303,
+       "largest_difference_impulse_ns": 5.684341886080802e-14,
+       "largest_difference_probability": 1.1102230246251565e-16
+      },
+      {
+       "rows_per_call": 7,
+       "rows_differing_impulse": 5263,
+       "rows_differing_probability": 3307,
+       "largest_difference_impulse_ns": 5.684341886080802e-14,
+       "largest_difference_probability": 1.6653345369377348e-16
+      },
+      {
+       "rows_per_call": 9,
+       "rows_differing_in_either_forecast": 1287,
+       "largest_difference_impulse_ns": 2.842170943040401e-14,
+       "largest_difference_probability": 1.1102230246251565e-16
+      },
+      {
+       "rows_per_call": 1002,
+       "rows_differing_in_either_forecast": 30,
+       "largest_difference_impulse_ns": 1.4210854715202004e-14,
+       "largest_difference_probability": 3.469446951953614e-17
+      },
+      {
+       "rows_per_call": 4097,
+       "rows_differing_in_either_forecast": 4,
+       "largest_difference_impulse_ns": 1.4210854715202004e-14,
+       "largest_difference_probability": 1.3877787807814457e-17
+      },
+      {
+       "rows_per_call": 4098,
+       "rows_differing_in_either_forecast": 7,
+       "largest_difference_impulse_ns": 1.4210854715202004e-14,
+       "largest_difference_probability": 2.7755575615628914e-17
+      },
+      {
+       "rows_per_call": 4099,
+       "rows_differing_in_either_forecast": 8,
+       "largest_difference_impulse_ns": 2.1316282072803006e-14,
+       "largest_difference_probability": 1.0408340855860843e-17
+      }
+     ]
+    },
+    "two_threads": {
+     "rows_per_call_4096": {
+      "rows": 17888,
+      "identical": true
+     },
+     "all_rows_in_one_call": {
+      "rows": 17888,
+      "identical": true
+     }
+    },
+    "four_threads": {
+     "rows_per_call_4096": {
+      "rows": 17888,
+      "identical": true
+     },
+     "all_rows_in_one_call": {
+      "rows": 17888,
+      "identical": true
+     }
+    },
+    "largest_difference_in_any_setting": {
+     "impulse_ns": 7.105427357601002e-14,
+     "probability": 1.6653345369377348e-16
+    },
+    "numpy_route": {
+     "what": "the NumPy route of weights_check.py by rows per call, against the sealed forecasts; the entries with fewer than 17,888 rows used the first rows only",
+     "rows_per_call": [
+      {
+       "rows_per_call": 1,
+       "rows": 2000,
+       "largest_difference_impulse_ns": 2.842170943040401e-14,
+       "largest_difference_probability": 1.1102230246251565e-16
+      },
+      {
+       "rows_per_call": 2,
+       "rows": 2000,
+       "largest_difference_impulse_ns": 2.842170943040401e-14,
+       "largest_difference_probability": 1.1102230246251565e-16
+      },
+      {
+       "rows_per_call": 3,
+       "rows": 2001,
+       "largest_difference_impulse_ns": 2.842170943040401e-14,
+       "largest_difference_probability": 1.1102230246251565e-16
+      },
+      {
+       "rows_per_call": 4,
+       "rows": 2000,
+       "largest_difference_impulse_ns": 0.0,
+       "largest_difference_probability": 5.551115123125783e-17
+      },
+      {
+       "rows_per_call": 5,
+       "rows": 2000,
+       "largest_difference_impulse_ns": 1.4210854715202004e-14,
+       "largest_difference_probability": 1.1102230246251565e-16
+      },
+      {
+       "rows_per_call": 7,
+       "rows": 2002,
+       "largest_difference_impulse_ns": 2.842170943040401e-14,
+       "largest_difference_probability": 8.326672684688674e-17
+      },
+      {
+       "rows_per_call": 8,
+       "rows": 2000,
+       "largest_difference_impulse_ns": 0.0,
+       "largest_difference_probability": 5.551115123125783e-17
+      },
+      {
+       "rows_per_call": 16,
+       "rows": 2000,
+       "largest_difference_impulse_ns": 0.0,
+       "largest_difference_probability": 5.551115123125783e-17
+      },
+      {
+       "rows_per_call": 100,
+       "rows": 17888,
+       "largest_difference_impulse_ns": 0.0,
+       "largest_difference_probability": 5.551115123125783e-17
+      },
+      {
+       "rows_per_call": 1000,
+       "rows": 17888,
+       "largest_difference_impulse_ns": 0.0,
+       "largest_difference_probability": 5.551115123125783e-17
+      },
+      {
+       "rows_per_call": 4096,
+       "rows": 17888,
+       "largest_difference_impulse_ns": 0.0,
+       "largest_difference_probability": 5.551115123125783e-17
+      },
+      {
+       "rows_per_call": 17888,
+       "rows": 17888,
+       "largest_difference_impulse_ns": 0.0,
+       "largest_difference_probability": 5.551115123125783e-17
+      }
+     ],
+     "largest_difference_in_any_setting": {
+      "impulse_ns": 2.842170943040401e-14,
+      "probability": 1.1102230246251565e-16
+     }
+    },
+    "note": "No rule for which numbers of rows give the same bits was established. The threads are those of the linear-algebra and OpenMP libraries of runtime B, limited to two and to four."
+   }
   },
   "M3": {
    "sidecar": "M3-N047.json",
@@ -403,6 +819,151 @@
      "outcome": "within the tolerance"
     }
    ],
+   "threads_and_rows_per_call": {
+    "date": "2026-12-01",
+    "what": "the two ONNX graphs in runtime B (onnxruntime 1.32.0) on the 17,888 issued evaluation rows with one, two and four threads (intra_op_num_threads) and with other numbers of rows per call; impulse with the 64-bit base as in the checks above",
+    "weights_check_py": "one thread",
+    "one_thread": {
+     "against_the_scored_model": {
+      "rows": 17888,
+      "largest_difference_impulse_ns": 0.06518470438370372,
+      "largest_difference_probability": 0.0034899485754578442,
+      "rows_beyond_impulse_tolerance": 26,
+      "rows_beyond_probability_tolerance": 42,
+      "median_difference_impulse_ns": 5.684449966292249e-09,
+      "median_difference_probability": 2.9803453920063117e-08
+     },
+     "same_in_a_second_session": true,
+     "rows_per_call_identical_to_all_rows_in_one_call": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      16,
+      100,
+      1000,
+      4096
+     ],
+     "example_rows_against_stored_values": {
+      "rows": 16,
+      "largest_difference_impulse_ns": 2.981297704707231e-06,
+      "largest_difference_probability": 6.330475380532385e-08,
+      "within_tolerance": true
+     }
+    },
+    "two_threads": {
+     "against_the_scored_model": {
+      "rows": 17888,
+      "largest_difference_impulse_ns": 0.06518470438370372,
+      "largest_difference_probability": 0.0034899485754578442,
+      "rows_beyond_impulse_tolerance": 15,
+      "rows_beyond_probability_tolerance": 5,
+      "median_difference_impulse_ns": 4.011475830331679e-09,
+      "median_difference_probability": 2.9510110809843892e-08
+     },
+     "against_one_thread": {
+      "rows_differing_impulse": 14690,
+      "rows_differing_probability": 761,
+      "largest_difference_impulse_ns": 2.6702880859375e-05,
+      "largest_difference_probability": 4.172325134277344e-07
+     },
+     "same_in_a_second_session": true,
+     "one_row_per_call_first_2000_rows_against_one_thread": {
+      "rows": 2000,
+      "rows_differing_impulse": 0,
+      "rows_differing_probability": 59,
+      "largest_difference_impulse_ns": 0.0,
+      "largest_difference_probability": 2.384185791015625e-07
+     },
+     "example_rows_against_stored_values": {
+      "rows": 16,
+      "largest_difference_impulse_ns": 2.981297704707231e-06,
+      "largest_difference_probability": 6.330475380532385e-08,
+      "within_tolerance": true
+     }
+    },
+    "four_threads": {
+     "against_the_scored_model": {
+      "rows": 17888,
+      "largest_difference_impulse_ns": 0.06518565805802012,
+      "largest_difference_probability": 0.0034899485754578442,
+      "rows_beyond_impulse_tolerance": 14,
+      "rows_beyond_probability_tolerance": 2,
+      "median_difference_impulse_ns": 2.673415176734917e-09,
+      "median_difference_probability": 2.929240287979115e-08
+     },
+     "against_one_thread": {
+      "rows_differing_impulse": 15318,
+      "rows_differing_probability": 846,
+      "largest_difference_impulse_ns": 3.0517578125e-05,
+      "largest_difference_probability": 6.556510925292969e-07
+     },
+     "same_in_a_second_session": true,
+     "one_row_per_call_first_2000_rows_against_one_thread": {
+      "rows": 2000,
+      "rows_differing_impulse": 0,
+      "rows_differing_probability": 72,
+      "largest_difference_impulse_ns": 0.0,
+      "largest_difference_probability": 2.980232238769531e-07
+     },
+     "example_rows_against_stored_values": {
+      "rows": 16,
+      "largest_difference_impulse_ns": 2.981297704707231e-06,
+      "largest_difference_probability": 6.330475380532385e-08,
+      "within_tolerance": true
+     }
+    },
+    "scikit_learn_route": {
+     "what": "the sealed scikit-learn fit of M3, the object that was converted, against the sealed forecasts",
+     "settings_tried": 16,
+     "identical_in_every_setting": true,
+     "one_thread": "one row per call on the first 2,000 rows; 2, 3, 5, 7, 100, 1002, 4096, 4097 and 17888 rows per call on all rows",
+     "two_and_four_threads": "4,096 rows per call and all rows in one call on all rows; one row per call on the first 2,000 rows"
+    },
+    "note": "With several threads the last digits of the graph outputs change, and with them the counts of rows beyond the tolerances. Only these settings were tried."
+   },
+   "impulse_base": {
+    "date": "2026-12-01",
+    "what": "the impulse of the graphs is the impulse base plus the correction of the impulse graph. The checks above and weights_check.py compute the base in 64-bit numbers from the raw input (latest own-plate bin in N x 0.1 s), as the scored model does. Column 184 of the graph input holds the same base rounded to a 32-bit number. This entry gives the differences from the scored scikit-learn model with either base (ONNX Runtime on one thread).",
+    "evaluation_rows": {
+     "rows": 17888,
+     "with_the_64_bit_base": {
+      "largest_difference_impulse_ns": 0.06518470438370372,
+      "rows_beyond_impulse_tolerance": 26,
+      "median_difference_impulse_ns": 5.684449966292249e-09
+     },
+     "with_column_184_as_base": {
+      "largest_difference_impulse_ns": 0.06518394144425343,
+      "rows_beyond_impulse_tolerance": 22,
+      "median_difference_impulse_ns": 5.694201596351256e-09
+     },
+     "with_column_184_as_base_added_in_32_bit": {
+      "largest_difference_impulse_ns": 0.06518394144425343,
+      "rows_beyond_impulse_tolerance": 22,
+      "median_difference_impulse_ns": 5.733933775703415e-09
+     },
+     "largest_difference_between_the_two_bases_ns": 3.66210939262146e-06,
+     "largest_absolute_base_ns": 120.73296386718751
+    },
+    "training_rows": {
+     "rows": 40620,
+     "with_the_64_bit_base": {
+      "largest_difference_impulse_ns": 0.001515057410665037,
+      "rows_beyond_impulse_tolerance": 57,
+      "median_difference_impulse_ns": 6.421871076578434e-09
+     },
+     "with_column_184_as_base": {
+      "largest_difference_impulse_ns": 0.0015150547284560265,
+      "rows_beyond_impulse_tolerance": 57,
+      "median_difference_impulse_ns": 6.543698031352685e-09
+     },
+     "largest_difference_between_the_two_bases_ns": 7.32421875682121e-06,
+     "largest_absolute_base_ns": 183.14695434570314
+    }
+   },
    "note": "The ONNX graphs compare 32-bit inputs with 32-bit thresholds and add 32-bit leaf values. A row whose input lies very close to a threshold can take another branch than in scikit-learn and reach another leaf. The entries another_leaf count these rows: they give the largest differences, and every one of them lies beyond the tolerance. The other rows beyond the tolerance reach the same leaves in every tree; their differences come from 32-bit rounding of the sums and are at most the values given there. The other plate was available in all 40,620 training rows and all 17,888 evaluation rows."
   }
  },

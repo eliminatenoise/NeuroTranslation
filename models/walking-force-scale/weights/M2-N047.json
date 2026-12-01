@@ -192,5 +192,10 @@
   "scikit-learn": "1.9.1",
   "joblib": "1.6.0"
  },
+ "rows_per_call": {
+  "sealed_forecasts_issued_with": "scikit-learn on one thread, all 17,888 evaluation rows in one call",
+  "note": "The last bits of a forecast depend on the number of rows given to scikit-learn in one call. Run as at the issue, models rebuilt from the published arrays give the sealed forecasts of this fit in every bit. A further check on 1 December 2026 tried 20 numbers of rows per call on one thread: 9 gave the same bits and 11 did not, among them one row per call. The largest differences from the sealed forecasts were 8e-14 N s and 2e-16 in probability (rounded upward). With two and with four threads the bits were the same with all rows in one call and with 4,096 rows per call. No rule for which numbers of rows give the same bits was established. WEIGHTS.json lists every setting tried.",
+  "numpy_route": "With 1, 2, 3, 5 or 7 rows per call, tried on the first 2,000 to 2,002 rows, the NumPy route of weights_check.py also changed its last bits; it stayed within 3e-14 N s and 2e-16 of the sealed forecasts (rounded upward)."
+ },
  "limits": "Fitted on healthy adults walking barefoot overground at their preferred speed in one laboratory, on plates 1 and 2 and on six named surface EMG channels. Not tested on other laboratories, tasks, sensors or patient groups. Published for reuse and for checking the results, not as the best model of the track."
 }

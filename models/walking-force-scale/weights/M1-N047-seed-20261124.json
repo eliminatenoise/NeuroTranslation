@@ -219,5 +219,10 @@
   "safetensors": "0.8.0",
   "device": "CPU, one thread, 32-bit floats"
  },
+ "batch_and_threads": {
+  "sealed_forecasts_issued_with": "PyTorch on one thread with deterministic algorithms, 4,096 rows per batch in the issued order of the rows (the last batch of the 17,888 evaluation rows has 1,504 rows)",
+  "note": "The last digits of a forecast depend on the number of rows per batch and on the number of threads. Run as at the issue, the published file gives the sealed forecasts of this fit in every bit. A further check on 1 December 2026 tried 31 numbers of rows per batch on one thread: 19 gave the same bits and 12 did not, among them one row per batch. With two threads the bits were the same at 4,096 rows per batch; with four threads they were not. The largest differences from the sealed forecasts in any setting tried were 0.000046 N s and 0.00000005 in probability (rounded upward). No rule for which settings give the same bits was established. WEIGHTS.json lists every setting tried.",
+  "numpy_route": "The NumPy route of weights_check.py is not bit for bit in any setting. It stayed within 0.000049 N s and 0.00000005 of the sealed forecasts for every number of rows per call tried."
+ },
  "limits": "Fitted on healthy adults walking barefoot overground at their preferred speed in one laboratory, on plates 1 and 2 and on six named surface EMG channels. Not tested on other laboratories, tasks, sensors or patient groups. Published for reuse and for checking the results, not as the best model of the track. With 900 updates at every rung M1 is limited by its update budget: the same model with more updates (arm S1) and the frozen checkpoint F1 have lower impulse error (RESULTS.json)."
 }
