@@ -1,0 +1,7 @@
+# Repeat the compact model fit
+
+From the model folder, run `python training/train.py --start scratch --seed 241 --output my-scratch`. For the grasp-started condition use `python training/train.py --start transfer --seed 241 --output my-transfer`. Use a separate empty destination name for each run. The runner creates the folder, fits on 1,760 eligible issue times from 40 motifs and chooses the lowest error on 352 issue times from eight separate motifs. The date and trial weights give every fitting date equal weight. The released seed triplet was 241, 487 and 769.
+
+fit.npz and tune.npz contain the exact normalized public fitting and tuning packets, masks implicit in the retained eligible rows, past electrode rates, past sound features, targets, ridge anchors, trial, elapsed time, date index and row weights. Their original archives and exact asset identifiers appear in ../sources.json. The earlier grasp weights are used only to initialize the temporal positions, attention blocks and final normalization for the transfer condition. The runner verifies the packet fingerprints before use. The Linux refit reproduced every stored weight value for seed 241 in both conditions.
+
+The four-thread Linux CPU route used Python 3.13, PyTorch 2.14.1, NumPy 2.5.3 and safetensors 0.8.0. The source objective averages standardized errors. Source training can be repeated without opening any numerical outcome from the three later dates.

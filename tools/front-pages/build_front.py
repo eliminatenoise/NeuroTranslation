@@ -867,9 +867,9 @@ def band_release(forecast, how):
 MANIFEST = NEW_EDITION + 'manifest.json'
 EDITIONS = [  # index in manifest PDFs, file, label
     (0, 'neurotranslation-technical.pdf', 'NeuroTranslation, Technical'),
-    (1, 'neurotranslation-explained.pdf', 'NeuroTranslation, Simple English'),
-    (2, 'brain2body-article.pdf', 'Brain2Body, Technical'),
-    (3, 'brain2body-simple-english.pdf', 'Brain2Body, Simple English'),
+    (1, 'neurotranslation-simple.pdf', 'NeuroTranslation, Simple'),
+    (2, 'brain2body-technical.pdf', 'Brain2Body, Technical'),
+    (3, 'brain2body-simple.pdf', 'Brain2Body, Simple'),
 ]
 NT = EDITIONS[:2]       # only the NeuroTranslation editions have a row for each study (appendix B) and named destinations
 # Every study has a row in appendix B of both NeuroTranslation editions, with a named destination there (study 2's of its own
@@ -982,16 +982,16 @@ def page_table_html(query=''):
 
 
 def study_dest_link(n, prefix):
-    """'[technical, p. 50](…#nameddest=…) · [Simple English, p. 59](…)' for one study."""
+    """'[technical, p. 50](…#nameddest=…) · [Simple, p. 59](…)' for one study."""
     name = study_anchors()[n]
     return ' · '.join(f'[{lab}, p. {dest(i, name)}]({prefix}{pdf}#nameddest={name})'
-                      for (i, pdf, _), lab in zip(NT, ('Technical', 'Simple English')))
+                      for (i, pdf, _), lab in zip(NT, ('Technical', 'Simple')))
 
 
 def appendix_pages(letter):
-    """'p. 49 of the Technical edition and p. 59 of the Simple English' for appendix A or B."""
+    """'p. 49 of the Technical edition and p. 59 of the Simple' for appendix A or B."""
     a, b = (dest(i, 'appendix.' + letter) for i, _, _ in NT)
-    return f'page {a} of the Technical edition and page {b} of the Simple English'
+    return f'page {a} in Technical and page {b} in Simple'
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -1215,7 +1215,7 @@ LATER_ELSEWHERE = {   # a needle of LATER_ABSENT -> the passages of the 23 Novem
 }
 SHARED_FIT_SAID = {   # each NeuroTranslation edition, section 7.4, in the 23 November edition's words: the later fits are reported elsewhere
     'neurotranslation-technical.pdf': 'Later fits have separate records',
-    'neurotranslation-explained.pdf': 'The front page of the public project repository lists later fits and their results',
+    'neurotranslation-simple.pdf': 'The front page of the public project repository lists later fits and their results',
 }
 
 
@@ -1254,7 +1254,7 @@ def not_in_papers():
     log(', '.join(LATER_ABSENT), file=NEW_EDITION + '*.pdf', field='text of all four PDFs', full=None,
         note='published after the papers, none in them: ' + '; '.join(f'{k}: {", ".join(v)}' for k, v in LATER_ABSENT.items())
         + '; the same characters as something else, allowed only in: ' + '; '.join(f'{k}: {" / ".join(v)}' for k, v in LATER_ELSEWHERE.items()))
-    log(', '.join(map(str, sorted(IN_PAPERS))), file=NEW_EDITION + 'neurotranslation-technical.pdf and neurotranslation-explained.pdf', field='text', full=None,
+    log(', '.join(map(str, sorted(IN_PAPERS))), file=NEW_EDITION + 'neurotranslation-technical.pdf and neurotranslation-simple.pdf', field='text', full=None,
         note='rows the previous edition lacked, now printed in both: ' + '; '.join(f'{k}: {", ".join(v)}' for k, v in IN_PAPERS.items()))
     return ''
 
@@ -1263,7 +1263,7 @@ def n_in_papers():
     """Rows of the numbered table that the NeuroTranslation paper holds: all of them."""
     n = len(study_anchors())
     assert n == len(LEDGER['studies'])
-    log(str(n), file=NEW_EDITION + 'neurotranslation-technical.pdf and neurotranslation-explained.pdf', field='named destinations of the numbered rows (study_anchors())', full=n)
+    log(str(n), file=NEW_EDITION + 'neurotranslation-technical.pdf and neurotranslation-simple.pdf', field='named destinations of the numbered rows (study_anchors())', full=n)
     return str(n)
 
 
@@ -4245,6 +4245,10 @@ def render(name):
             raise SystemExit(f'{name}: {{{{ {m.group(1)} }}}} failed: {e!r}')
     out = re.sub(r'\{\{\s*(.*?)\s*\}\}', fill, text, flags=re.S)
     assert '{{' not in out and '}}' not in out, name
+    if name in ('README.md', 'papers-README.md', 'docs-papers-current-index.html'):
+        # Route the online study tables to their current PDFs. Keep the offline editions self-contained.
+        out = re.sub(r'(\]\(|href=")(?:papers/current/|current/)?((?:neurotranslation|brain2body)-(?:technical|simple)\.pdf)(?=[?#)"])',
+                     r'\g<1>https://eliminatenoise.github.io/Papers-and-Publications/papers/\g<2>', out)
     return source_note(name, out)
 
 

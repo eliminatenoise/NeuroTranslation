@@ -1,0 +1,47 @@
+{
+  "archive": "https://doi.org/10.48557/L6OWMM",
+  "methods": "https://doi.org/10.1038/s41597-025-04552-5",
+  "licence": "CC BY 4.0",
+  "sampling_hz": 100,
+  "channel_labels_in_order": {
+    "glove-five": [
+      "ThumbMPJ",
+      "IndexMPJ",
+      "MiddleMPJ",
+      "RingMIJ",
+      "PinkieMPJ"
+    ],
+    "glove-four": [
+      "IndexMPJ",
+      "MiddleMPJ",
+      "RingMIJ",
+      "PinkieMPJ"
+    ],
+    "vicon-four": [
+      "RIndexJ1Proj_Y",
+      "RThirdJ1Proj_Y",
+      "RRingJ1Proj_Y",
+      "RPinkieJ1Proj_Y"
+    ]
+  },
+  "damping_by_instrument": {
+    "glove-five": 1.0,
+    "glove-four": 1.0,
+    "vicon-four": 0.5
+  },
+  "time_rule": {
+    "issue_step_ms": 100,
+    "first_issue_ms": 800,
+    "history_bins": 8,
+    "history_bin_ms": 50,
+    "history_max_slip_ms": 10.01,
+    "max_clock_gap_ms": 25,
+    "lead_ms": 300,
+    "target_max_slip_ms": 10.01,
+    "rule": "At each issue time use only the latest valid sample at or before each of eight 50 ms bin boundaries. Compare equivalent valid windows within each instrument. Seal forecasts, issue times and input row indices before selecting output labels. Score the first valid target-clock reading at or after issue plus 300 ms within the slip limit. Keep the entire intervening span valid and report where forecasts or targets are unavailable."
+  },
+  "angle_coordinates": "The outputs use the source's reported degree coordinates. Optical MCP flexion is evaluated for the four long fingers. A common neutral position and a matching signed optical thumb angle require additional evidence.",
+  "author_mapping": "https://github.com/DarioDiDomenico/SData_ReachGrasp/blob/main/code/Figure_6_8.m",
+  "frozen_myo_ki_model": "https://github.com/eliminatenoise/NeuroTranslation/tree/5c064346f045170d56ed2420ab23d462a1b777fe/models/myoki-hand",
+  "code_licence": "CC0 1.0. The Reach&Grasp recordings retain their source terms."
+}

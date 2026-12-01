@@ -1,0 +1,1218 @@
+{
+  "domain": {
+    "0": "Grasping Box",
+    "1": "WAY"
+  },
+  "methods": {
+    "clock": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09616017113696253,
+          "top_of_rail_brier": 0.09170974505929448,
+          "mean_muscle_channel_mae": 0.5279555471688508,
+          "grip_accuracy": {
+            "0": 0.3333333333333333,
+            "600": 0.3333333333333333,
+            "1200": 0.3333333333333333,
+            "1800": 0.3333333333333333
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.10478999889508277,
+          "lift_off_table_brier": 0.0919969145382359,
+          "mean_muscle_channel_mae": 0.35403675719746475,
+          "wrist_mm": 17.972255018721768,
+          "object_mm": 4.788281390131441,
+          "grip_force_N_mae": 1.2394149585489804
+        }
+      }
+    },
+    "switch": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09615587339001026,
+          "top_of_rail_brier": 0.07081862978548929
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.10479014010974447,
+          "lift_off_table_brier": 0.054495357035769215
+        }
+      }
+    },
+    "persistence": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "mean_muscle_channel_mae": 0.369064568465098
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "mean_muscle_channel_mae": 0.2296484416942883,
+          "wrist_mm": 25.288553866776983,
+          "object_mm": 4.68472769682302,
+          "grip_force_N_mae": 0.5458700694536444
+        }
+      }
+    },
+    "linear-pooled.eyes": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09540660248692963,
+          "top_of_rail_brier": 0.09338954028550056,
+          "mean_muscle_channel_mae": 0.5374103084044196,
+          "grip_accuracy": {
+            "0": 0.3381944444444444,
+            "600": 0.33611111111111114,
+            "1200": 0.3361111111111111,
+            "1800": 0.3506944444444444
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.10544092056609373,
+          "lift_off_table_brier": 0.09282900800850402,
+          "mean_muscle_channel_mae": 0.34194964423831986,
+          "wrist_mm": 18.34231895127534,
+          "object_mm": 4.814707846810826,
+          "grip_force_N_mae": 1.316488210848129
+        }
+      }
+    },
+    "linear-pooled.scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09556846963900352,
+          "top_of_rail_brier": 0.09817705597159103,
+          "mean_muscle_channel_mae": 0.5285245933849205,
+          "grip_accuracy": {
+            "0": 0.3208333333333333,
+            "600": 0.30486111111111114,
+            "1200": 0.33402777777777776,
+            "1800": 0.3375
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.11353388700357127,
+          "lift_off_table_brier": 0.09353055902681422,
+          "mean_muscle_channel_mae": 0.32336054987895696,
+          "wrist_mm": 18.600139029407178,
+          "object_mm": 5.2381064928495364,
+          "grip_force_N_mae": 1.3216398239223277
+        }
+      }
+    },
+    "linear-pooled.muscle": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09231973954327358,
+          "top_of_rail_brier": 0.08058722959636185,
+          "mean_muscle_channel_mae": 0.3384132737046123,
+          "grip_accuracy": {
+            "0": 0.3284722222222222,
+            "600": 0.42430555555555555,
+            "1200": 0.60625,
+            "1800": 0.6791666666666666
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.1029930843664092,
+          "lift_off_table_brier": 0.08988854609987938,
+          "mean_muscle_channel_mae": 0.21780443710838857,
+          "wrist_mm": 17.39838107808512,
+          "object_mm": 4.983100407219021,
+          "grip_force_N_mae": 1.327152641123919
+        }
+      }
+    },
+    "linear-pooled.scalp-muscle": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.0931160002260863,
+          "top_of_rail_brier": 0.0877057980466054,
+          "mean_muscle_channel_mae": 0.3683772903042407,
+          "grip_accuracy": {
+            "0": 0.32430555555555557,
+            "600": 0.3770833333333333,
+            "1200": 0.5493055555555555,
+            "1800": 0.63125
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.11237348585732058,
+          "lift_off_table_brier": 0.09151135239048365,
+          "mean_muscle_channel_mae": 0.23102318488590798,
+          "wrist_mm": 18.150452974218357,
+          "object_mm": 5.3205502839791095,
+          "grip_force_N_mae": 1.310126368503969
+        }
+      }
+    },
+    "linear-pooled.movement": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09596875737864727,
+          "top_of_rail_brier": 0.0915723737072815,
+          "mean_muscle_channel_mae": 0.5196586021013622,
+          "grip_accuracy": {
+            "0": 0.3333333333333333,
+            "600": 0.3333333333333333,
+            "1200": 0.3333333333333333,
+            "1800": 0.3333333333333333
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.08760979273505409,
+          "lift_off_table_brier": 0.07535087946044657,
+          "mean_muscle_channel_mae": 0.3307210949839896,
+          "wrist_mm": 12.767635633754892,
+          "object_mm": 3.595319155304948,
+          "grip_force_N_mae": 0.607579447071653
+        }
+      }
+    },
+    "linear-pooled.muscle-movement": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09237358037807816,
+          "top_of_rail_brier": 0.0805579586958777,
+          "mean_muscle_channel_mae": 0.3404804895951643,
+          "grip_accuracy": {
+            "0": 0.33055555555555555,
+            "600": 0.4263888888888889,
+            "1200": 0.60625,
+            "1800": 0.6791666666666666
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.08788431893543398,
+          "lift_off_table_brier": 0.07457907122408389,
+          "mean_muscle_channel_mae": 0.21079744326749017,
+          "wrist_mm": 13.241210520944627,
+          "object_mm": 3.829847124002688,
+          "grip_force_N_mae": 0.6995955568659115
+        }
+      }
+    },
+    "linear-pooled.all": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09310562577862248,
+          "top_of_rail_brier": 0.08755850409026175,
+          "mean_muscle_channel_mae": 0.3673796574879342,
+          "grip_accuracy": {
+            "0": 0.32430555555555557,
+            "600": 0.3770833333333333,
+            "1200": 0.5493055555555555,
+            "1800": 0.63125
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.09931996459169845,
+          "lift_off_table_brier": 0.07928332246200058,
+          "mean_muscle_channel_mae": 0.22512198229042288,
+          "wrist_mm": 14.722409404141159,
+          "object_mm": 4.472090773102647,
+          "grip_force_N_mae": 0.7532841588785901
+        }
+      }
+    },
+    "linear-pooled.scalp-muscle.different-trial-scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09246057948981287,
+          "top_of_rail_brier": 0.08401467199467613,
+          "mean_muscle_channel_mae": 0.3690626586072274,
+          "grip_accuracy": {
+            "0": 0.31805555555555554,
+            "600": 0.4041666666666667,
+            "1200": 0.5805555555555556,
+            "1800": 0.6180555555555556
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.11321252437640776,
+          "lift_off_table_brier": 0.09184689925539251,
+          "mean_muscle_channel_mae": 0.23260942560663544,
+          "wrist_mm": 18.237429220357452,
+          "object_mm": 5.3726546268014745,
+          "grip_force_N_mae": 1.3070216299595918
+        }
+      }
+    },
+    "linear-pooled.all.different-trial-scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09246547544159643,
+          "top_of_rail_brier": 0.08383719557078621,
+          "mean_muscle_channel_mae": 0.3681055485744379,
+          "grip_accuracy": {
+            "0": 0.31805555555555554,
+            "600": 0.4041666666666667,
+            "1200": 0.5805555555555556,
+            "1800": 0.6180555555555556
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.10068258977752759,
+          "lift_off_table_brier": 0.07927723492894202,
+          "mean_muscle_channel_mae": 0.22541145609952198,
+          "wrist_mm": 14.770079614478176,
+          "object_mm": 4.492583638268465,
+          "grip_force_N_mae": 0.745837963258741
+        }
+      }
+    },
+    "fresh-pooled.eyes": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09689469462641229,
+          "top_of_rail_brier": 0.09490556329686167,
+          "mean_muscle_channel_mae": 0.5336617319184619,
+          "grip_accuracy": {
+            "0": 0.3340277777777778,
+            "600": 0.33194444444444443,
+            "1200": 0.31875,
+            "1800": 0.32708333333333334
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.10484887954609101,
+          "lift_off_table_brier": 0.10282786857889603,
+          "mean_muscle_channel_mae": 0.3353828953798981,
+          "wrist_mm": 29.823690074760624,
+          "object_mm": 7.745395060130257,
+          "grip_force_N_mae": 1.350591470738725
+        }
+      }
+    },
+    "fresh-pooled.scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09964073267255232,
+          "top_of_rail_brier": 0.0916169977630226,
+          "mean_muscle_channel_mae": 0.5335477683460101,
+          "grip_accuracy": {
+            "0": 0.37638888888888883,
+            "600": 0.32847222222222217,
+            "1200": 0.33611111111111114,
+            "1800": 0.31180555555555556
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.11742398003718423,
+          "lift_off_table_brier": 0.09834602123417883,
+          "mean_muscle_channel_mae": 0.3280576795420679,
+          "wrist_mm": 20.767991972810965,
+          "object_mm": 5.623171616458838,
+          "grip_force_N_mae": 1.4773390547837322
+        }
+      }
+    },
+    "fresh-pooled.muscle": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09807455358010722,
+          "top_of_rail_brier": 0.07366959138876703,
+          "mean_muscle_channel_mae": 0.34006599569350926,
+          "grip_accuracy": {
+            "0": 0.32152777777777775,
+            "600": 0.4083333333333333,
+            "1200": 0.5611111111111111,
+            "1800": 0.6909722222222222
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.13292210398933846,
+          "lift_off_table_brier": 0.10041743841433177,
+          "mean_muscle_channel_mae": 0.23768126846731094,
+          "wrist_mm": 27.751895195091663,
+          "object_mm": 5.514462355071185,
+          "grip_force_N_mae": 1.4846135167001382
+        }
+      }
+    },
+    "fresh-pooled.scalp-muscle": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09742718499480596,
+          "top_of_rail_brier": 0.07735132609083895,
+          "mean_muscle_channel_mae": 0.34500896786167645,
+          "grip_accuracy": {
+            "0": 0.3388888888888889,
+            "600": 0.3826388888888889,
+            "1200": 0.5458333333333333,
+            "1800": 0.6847222222222222
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.12045171526136456,
+          "lift_off_table_brier": 0.10230831047355038,
+          "mean_muscle_channel_mae": 0.24168449830055483,
+          "wrist_mm": 25.943297140067802,
+          "object_mm": 5.479720247082767,
+          "grip_force_N_mae": 1.4554346701690226
+        }
+      }
+    },
+    "fresh-pooled.movement": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.12659219706165117,
+          "top_of_rail_brier": 0.11034458320594467,
+          "mean_muscle_channel_mae": 0.5345942490355581,
+          "grip_accuracy": {
+            "0": 0.3333333333333333,
+            "600": 0.3333333333333333,
+            "1200": 0.3333333333333333,
+            "1800": 0.3333333333333333
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.07162729045186525,
+          "lift_off_table_brier": 0.05563049166577044,
+          "mean_muscle_channel_mae": 0.3644281491213172,
+          "wrist_mm": 9.928216401998148,
+          "object_mm": 3.485115756604508,
+          "grip_force_N_mae": 0.4635703803685361
+        }
+      }
+    },
+    "fresh-pooled.muscle-movement": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09895185227370262,
+          "top_of_rail_brier": 0.07703474362978241,
+          "mean_muscle_channel_mae": 0.3555086539766441,
+          "grip_accuracy": {
+            "0": 0.3361111111111111,
+            "600": 0.4611111111111111,
+            "1200": 0.5263888888888889,
+            "1800": 0.6180555555555556
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.07987954350151222,
+          "lift_off_table_brier": 0.06097126298992517,
+          "mean_muscle_channel_mae": 0.27637477132629035,
+          "wrist_mm": 11.229870266490309,
+          "object_mm": 3.722883537034599,
+          "grip_force_N_mae": 0.5345954665643862
+        }
+      }
+    },
+    "fresh-pooled.all": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.0956132031574517,
+          "top_of_rail_brier": 0.07880557588113499,
+          "mean_muscle_channel_mae": 0.3588826624613701,
+          "grip_accuracy": {
+            "0": 0.3472222222222222,
+            "600": 0.41875,
+            "1200": 0.5618055555555556,
+            "1800": 0.6340277777777779
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.08577544318466253,
+          "lift_off_table_brier": 0.0697279355759443,
+          "mean_muscle_channel_mae": 0.2756454093608152,
+          "wrist_mm": 12.430488642823804,
+          "object_mm": 4.175412753818054,
+          "grip_force_N_mae": 0.5318575199247868
+        }
+      }
+    },
+    "fresh-pooled.scalp-muscle.different-trial-scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09548717464092049,
+          "top_of_rail_brier": 0.07549422424996517,
+          "mean_muscle_channel_mae": 0.3457419263241956,
+          "grip_accuracy": {
+            "0": 0.31111111111111106,
+            "600": 0.40972222222222227,
+            "1200": 0.5472222222222222,
+            "1800": 0.6597222222222222
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.12223564224536737,
+          "lift_off_table_brier": 0.10274369641567166,
+          "mean_muscle_channel_mae": 0.2423326794238295,
+          "wrist_mm": 26.03703325105633,
+          "object_mm": 5.495723262667791,
+          "grip_force_N_mae": 1.455270385330774
+        }
+      }
+    },
+    "fresh-pooled.all.different-trial-scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09435676647203944,
+          "top_of_rail_brier": 0.07642576057757768,
+          "mean_muscle_channel_mae": 0.35990198478936897,
+          "grip_accuracy": {
+            "0": 0.3069444444444444,
+            "600": 0.39444444444444443,
+            "1200": 0.5381944444444445,
+            "1800": 0.6124999999999999
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.08717238740251954,
+          "lift_off_table_brier": 0.06955343429736174,
+          "mean_muscle_channel_mae": 0.27598609235219357,
+          "wrist_mm": 12.430503611508207,
+          "object_mm": 4.1833085213054195,
+          "grip_force_N_mae": 0.5350011601214256
+        }
+      }
+    },
+    "transfer-pooled.eyes": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09846614244885438,
+          "top_of_rail_brier": 0.09470901993162337,
+          "mean_muscle_channel_mae": 0.5323122428175476,
+          "grip_accuracy": {
+            "0": 0.3361111111111111,
+            "600": 0.3222222222222222,
+            "1200": 0.3111111111111111,
+            "1800": 0.33749999999999997
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.1159199071869848,
+          "lift_off_table_brier": 0.10496600736872495,
+          "mean_muscle_channel_mae": 0.31797416705325615,
+          "wrist_mm": 23.93090740264543,
+          "object_mm": 5.68789816130451,
+          "grip_force_N_mae": 1.4465336632032513
+        }
+      }
+    },
+    "transfer-pooled.scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09826881623713242,
+          "top_of_rail_brier": 0.09173758598346038,
+          "mean_muscle_channel_mae": 0.5352186125236063,
+          "grip_accuracy": {
+            "0": 0.33611111111111114,
+            "600": 0.3416666666666667,
+            "1200": 0.3354166666666667,
+            "1800": 0.32361111111111107
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.11613578622255626,
+          "lift_off_table_brier": 0.09690739619115683,
+          "mean_muscle_channel_mae": 0.33718788314016584,
+          "wrist_mm": 20.48440154109885,
+          "object_mm": 6.126142741803612,
+          "grip_force_N_mae": 1.5149024722622835
+        }
+      }
+    },
+    "transfer-pooled.muscle": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.1016277988178885,
+          "top_of_rail_brier": 0.0751512806925029,
+          "mean_muscle_channel_mae": 0.3389726988704095,
+          "grip_accuracy": {
+            "0": 0.30694444444444446,
+            "600": 0.4055555555555556,
+            "1200": 0.5777777777777778,
+            "1800": 0.6840277777777778
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.1260956082820032,
+          "lift_off_table_brier": 0.09718204142225235,
+          "mean_muscle_channel_mae": 0.22900024445709166,
+          "wrist_mm": 26.138369076319563,
+          "object_mm": 5.627607963084245,
+          "grip_force_N_mae": 1.372234695379996
+        }
+      }
+    },
+    "transfer-pooled.scalp-muscle": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.0985957162393464,
+          "top_of_rail_brier": 0.07881615205366835,
+          "mean_muscle_channel_mae": 0.3448429444134395,
+          "grip_accuracy": {
+            "0": 0.31180555555555556,
+            "600": 0.37847222222222227,
+            "1200": 0.5777777777777778,
+            "1800": 0.6791666666666668
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.12214604497899129,
+          "lift_off_table_brier": 0.10285354970586874,
+          "mean_muscle_channel_mae": 0.23404343112889262,
+          "wrist_mm": 25.012413141245947,
+          "object_mm": 6.124364361437945,
+          "grip_force_N_mae": 1.4888369030993915
+        }
+      }
+    },
+    "transfer-pooled.movement": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.10429283624448639,
+          "top_of_rail_brier": 0.10684009940391671,
+          "mean_muscle_channel_mae": 0.5461660231258243,
+          "grip_accuracy": {
+            "0": 0.3333333333333333,
+            "600": 0.3333333333333333,
+            "1200": 0.3333333333333333,
+            "1800": 0.3333333333333333
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.07214330750346215,
+          "lift_off_table_brier": 0.055083344283870746,
+          "mean_muscle_channel_mae": 0.35158171121788495,
+          "wrist_mm": 9.787627265956802,
+          "object_mm": 3.5661243070504054,
+          "grip_force_N_mae": 0.5303267790489384
+        }
+      }
+    },
+    "transfer-pooled.muscle-movement": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.10293034607536979,
+          "top_of_rail_brier": 0.07844993801897435,
+          "mean_muscle_channel_mae": 0.34688732423268764,
+          "grip_accuracy": {
+            "0": 0.3361111111111111,
+            "600": 0.4736111111111111,
+            "1200": 0.47638888888888886,
+            "1800": 0.5715277777777777
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.08851811100472425,
+          "lift_off_table_brier": 0.059394471917816695,
+          "mean_muscle_channel_mae": 0.23933148422414321,
+          "wrist_mm": 11.962200721691525,
+          "object_mm": 3.835170618699285,
+          "grip_force_N_mae": 0.5752355030833246
+        }
+      }
+    },
+    "transfer-pooled.all": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09867849790720513,
+          "top_of_rail_brier": 0.07867439791036773,
+          "mean_muscle_channel_mae": 0.35211551121089,
+          "grip_accuracy": {
+            "0": 0.325,
+            "600": 0.3979166666666667,
+            "1200": 0.5423611111111112,
+            "1800": 0.6027777777777777
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.09336352202840736,
+          "lift_off_table_brier": 0.06985456741853915,
+          "mean_muscle_channel_mae": 0.24483964772879493,
+          "wrist_mm": 12.246109038090625,
+          "object_mm": 4.0019178941163345,
+          "grip_force_N_mae": 0.6039844071688716
+        }
+      }
+    },
+    "transfer-pooled.scalp-muscle.different-trial-scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09652146448268424,
+          "top_of_rail_brier": 0.07872627990476885,
+          "mean_muscle_channel_mae": 0.3451479301277039,
+          "grip_accuracy": {
+            "0": 0.3256944444444444,
+            "600": 0.39444444444444443,
+            "1200": 0.5847222222222223,
+            "1800": 0.6652777777777777
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.12337499037390016,
+          "lift_off_table_brier": 0.10334731005670088,
+          "mean_muscle_channel_mae": 0.23520572441114074,
+          "wrist_mm": 25.102636044317364,
+          "object_mm": 6.159208144807423,
+          "grip_force_N_mae": 1.4943114423536052
+        }
+      }
+    },
+    "transfer-pooled.all.different-trial-scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09862071782357562,
+          "top_of_rail_brier": 0.07797368404953217,
+          "mean_muscle_channel_mae": 0.35306438732236367,
+          "grip_accuracy": {
+            "0": 0.32638888888888884,
+            "600": 0.4173611111111111,
+            "1200": 0.525,
+            "1800": 0.59375
+          }
+        }
+      },
+      "1": {
+        "people": 3,
+        "trials": 882,
+        "scores": {
+          "contact_brier": 0.09489609748819337,
+          "lift_off_table_brier": 0.06944611201372251,
+          "mean_muscle_channel_mae": 0.24505400291975596,
+          "wrist_mm": 12.214352629015776,
+          "object_mm": 4.008166449044297,
+          "grip_force_N_mae": 0.6030174821881232
+        }
+      }
+    },
+    "fresh-box.eyes": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09814274949842682,
+          "top_of_rail_brier": 0.09344905737947881,
+          "mean_muscle_channel_mae": 0.5335434930483118,
+          "grip_accuracy": {
+            "0": 0.3333333333333333,
+            "600": 0.3236111111111111,
+            "1200": 0.34930555555555554,
+            "1800": 0.34722222222222227
+          }
+        }
+      }
+    },
+    "fresh-box.scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09972552507568316,
+          "top_of_rail_brier": 0.09352013249758512,
+          "mean_muscle_channel_mae": 0.5330004342770857,
+          "grip_accuracy": {
+            "0": 0.34444444444444444,
+            "600": 0.3381944444444444,
+            "1200": 0.3520833333333333,
+            "1800": 0.3048611111111111
+          }
+        }
+      }
+    },
+    "fresh-box.muscle": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09961489273298217,
+          "top_of_rail_brier": 0.07793086649016534,
+          "mean_muscle_channel_mae": 0.33851532610566315,
+          "grip_accuracy": {
+            "0": 0.32152777777777775,
+            "600": 0.4472222222222223,
+            "1200": 0.5986111111111111,
+            "1800": 0.6798611111111111
+          }
+        }
+      }
+    },
+    "fresh-box.scalp-muscle": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09971715896701833,
+          "top_of_rail_brier": 0.08035019917793915,
+          "mean_muscle_channel_mae": 0.34383499311046023,
+          "grip_accuracy": {
+            "0": 0.30833333333333335,
+            "600": 0.4611111111111111,
+            "1200": 0.5631944444444444,
+            "1800": 0.6736111111111112
+          }
+        }
+      }
+    },
+    "fresh-box.movement": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.10238514186974307,
+          "top_of_rail_brier": 0.09893182437730735,
+          "mean_muscle_channel_mae": 0.5213089190447687,
+          "grip_accuracy": {
+            "0": 0.3333333333333333,
+            "600": 0.3333333333333333,
+            "1200": 0.3333333333333333,
+            "1800": 0.3333333333333333
+          }
+        }
+      }
+    },
+    "fresh-box.muscle-movement": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.10060652945986769,
+          "top_of_rail_brier": 0.09681517780352597,
+          "mean_muscle_channel_mae": 0.3680709015622767,
+          "grip_accuracy": {
+            "0": 0.3333333333333333,
+            "600": 0.4576388888888889,
+            "1200": 0.4513888888888889,
+            "1800": 0.6277777777777778
+          }
+        }
+      }
+    },
+    "fresh-box.all": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09825100607380183,
+          "top_of_rail_brier": 0.09065223019640754,
+          "mean_muscle_channel_mae": 0.39533662097805583,
+          "grip_accuracy": {
+            "0": 0.33055555555555555,
+            "600": 0.4201388888888889,
+            "1200": 0.41874999999999996,
+            "1800": 0.5069444444444444
+          }
+        }
+      }
+    },
+    "fresh-box.scalp-muscle.different-trial-scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09817272380709405,
+          "top_of_rail_brier": 0.08073995238841479,
+          "mean_muscle_channel_mae": 0.3443939906776461,
+          "grip_accuracy": {
+            "0": 0.3055555555555556,
+            "600": 0.42569444444444443,
+            "1200": 0.5361111111111111,
+            "1800": 0.6631944444444445
+          }
+        }
+      }
+    },
+    "fresh-box.all.different-trial-scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09715455369822064,
+          "top_of_rail_brier": 0.0909099076455104,
+          "mean_muscle_channel_mae": 0.39567513129414406,
+          "grip_accuracy": {
+            "0": 0.3333333333333333,
+            "600": 0.39999999999999997,
+            "1200": 0.4083333333333333,
+            "1800": 0.46805555555555556
+          }
+        }
+      }
+    },
+    "transfer-box.eyes": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09695548130196746,
+          "top_of_rail_brier": 0.09287423044065016,
+          "mean_muscle_channel_mae": 0.5379746758421389,
+          "grip_accuracy": {
+            "0": 0.3430555555555556,
+            "600": 0.33541666666666664,
+            "1200": 0.3291666666666666,
+            "1800": 0.33611111111111114
+          }
+        }
+      }
+    },
+    "transfer-box.scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09755575800247338,
+          "top_of_rail_brier": 0.09197211729648926,
+          "mean_muscle_channel_mae": 0.5302850737980543,
+          "grip_accuracy": {
+            "0": 0.33611111111111114,
+            "600": 0.3375,
+            "1200": 0.3486111111111111,
+            "1800": 0.3284722222222222
+          }
+        }
+      }
+    },
+    "transfer-box.muscle": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09912728518309079,
+          "top_of_rail_brier": 0.08737817002270619,
+          "mean_muscle_channel_mae": 0.3464183364176693,
+          "grip_accuracy": {
+            "0": 0.3333333333333333,
+            "600": 0.4277777777777778,
+            "1200": 0.5402777777777777,
+            "1800": 0.6361111111111111
+          }
+        }
+      }
+    },
+    "transfer-box.scalp-muscle": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09852560642908878,
+          "top_of_rail_brier": 0.08779510197975614,
+          "mean_muscle_channel_mae": 0.35227824394580004,
+          "grip_accuracy": {
+            "0": 0.3270833333333333,
+            "600": 0.4159722222222222,
+            "1200": 0.4951388888888889,
+            "1800": 0.6236111111111111
+          }
+        }
+      }
+    },
+    "transfer-box.movement": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09841974268552986,
+          "top_of_rail_brier": 0.0930571680925101,
+          "mean_muscle_channel_mae": 0.5168712378796032,
+          "grip_accuracy": {
+            "0": 0.3333333333333333,
+            "600": 0.3333333333333333,
+            "1200": 0.3333333333333333,
+            "1800": 0.3333333333333333
+          }
+        }
+      }
+    },
+    "transfer-box.muscle-movement": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09852266627227092,
+          "top_of_rail_brier": 0.08947431764350888,
+          "mean_muscle_channel_mae": 0.3562357756071684,
+          "grip_accuracy": {
+            "0": 0.3222222222222222,
+            "600": 0.3861111111111111,
+            "1200": 0.5222222222222221,
+            "1800": 0.61875
+          }
+        }
+      }
+    },
+    "transfer-box.all": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09754943763229415,
+          "top_of_rail_brier": 0.08888375046100776,
+          "mean_muscle_channel_mae": 0.35887560234803106,
+          "grip_accuracy": {
+            "0": 0.3333333333333333,
+            "600": 0.3333333333333333,
+            "1200": 0.3361111111111111,
+            "1800": 0.3395833333333333
+          }
+        }
+      }
+    },
+    "transfer-box.scalp-muscle.different-trial-scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09716669308932349,
+          "top_of_rail_brier": 0.08632228006140463,
+          "mean_muscle_channel_mae": 0.35303881367674883,
+          "grip_accuracy": {
+            "0": 0.3055555555555556,
+            "600": 0.3715277777777778,
+            "1200": 0.4951388888888889,
+            "1800": 0.6131944444444444
+          }
+        }
+      }
+    },
+    "transfer-box.all.different-trial-scalp": {
+      "0": {
+        "people": 4,
+        "trials": 420,
+        "scores": {
+          "contact_brier": 0.09661625141696498,
+          "top_of_rail_brier": 0.08744514210024187,
+          "mean_muscle_channel_mae": 0.35959812581916456,
+          "grip_accuracy": {
+            "0": 0.3333333333333333,
+            "600": 0.3333333333333333,
+            "1200": 0.3381944444444444,
+            "1800": 0.33749999999999997
+          }
+        }
+      }
+    }
+  },
+  "recurrent": {
+    "selected_depth": 5,
+    "native_future_muscle": {
+      "compact": {
+        "equal_laboratory_and_person_mae": 0.3510099213573894,
+        "person": {
+          "0/6": 0.4008934446889111,
+          "0/12": 0.36383283138275146,
+          "0/13": 0.3346737450004643,
+          "0/14": 0.4764248387426393,
+          "1/3": 0.41504336727990043,
+          "1/8": 0.20676945315466988,
+          "1/10": 0.30237806284869156
+        }
+      },
+      "local": {
+        "equal_laboratory_and_person_mae": 0.36604503175746894,
+        "person": {
+          "0/6": 0.42575865899364546,
+          "0/12": 0.37902822984449397,
+          "0/13": 0.3684625744901026,
+          "0/14": 0.5033458738045583,
+          "1/3": 0.3697875787451649,
+          "1/8": 0.23892818164692145,
+          "1/10": 0.3301079273031273
+        }
+      },
+      "fixed": {
+        "equal_laboratory_and_person_mae": 0.3813778737114579,
+        "person": {
+          "0/6": 0.43898106751256105,
+          "0/12": 0.41033656478918085,
+          "0/13": 0.3760867039385285,
+          "0/14": 0.5143758986239029,
+          "1/3": 0.36461256242564605,
+          "1/8": 0.2810497261139168,
+          "1/10": 0.3377697775810547
+        }
+      },
+      "native": {
+        "equal_laboratory_and_person_mae": 0.37543449996679046,
+        "person": {
+          "0/6": 0.42565627595486766,
+          "0/12": 0.4040813709394981,
+          "0/13": 0.37049052672562155,
+          "0/14": 0.5218470267201245,
+          "1/3": 0.3644024810160245,
+          "1/8": 0.29128546233491864,
+          "1/10": 0.30536265619471586
+        }
+      }
+    },
+    "trials": 126
+  },
+  "aggregation": "Each reported domain gives equal weight to each available person. Per-person, grip, before-contact and after-contact scores are retained in the detailed report."
+}

@@ -1,0 +1,229 @@
+{
+  "examples": [
+    {
+      "id": "case-1",
+      "source_id": "09-full_bottle-3",
+      "file": "case-1.bin",
+      "sha256": "93cbf965cfbdc26df15a8d5406a0f9ac49d41821902d7a3e7d97c665649488e9",
+      "bins": 117,
+      "object": "full bottle",
+      "person": 9,
+      "side": "right",
+      "repetition": 3,
+      "context": [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        -1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bottle": true,
+      "scene_center_mm": [
+        145.38519287109375,
+        965.9053344726562,
+        844.323486328125
+      ],
+      "span_mm": 651.361083984375,
+      "public_original_csv": "https://osf.io/download/gft9p/",
+      "public_source_sha256": "7a610ad27a3d560c5ba7c7a28cdb7b8a175e19b5b8a11bdb648d2b3934ee339c"
+    },
+    {
+      "id": "case-2",
+      "source_id": "09-half_bottle-3",
+      "file": "case-2.bin",
+      "sha256": "4615729be11792b506fe229644a50eaf34411484f7fedcea6e573201df582c8f",
+      "bins": 111,
+      "object": "half-full bottle",
+      "person": 9,
+      "side": "right",
+      "repetition": 3,
+      "context": [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        -1.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bottle": true,
+      "scene_center_mm": [
+        137.3317413330078,
+        961.61376953125,
+        851.011962890625
+      ],
+      "span_mm": 652.8548583984375,
+      "public_original_csv": "https://osf.io/download/8afnq/",
+      "public_source_sha256": "2f17b48cb8d7be4f68e24cfced46a8a50e0bc87a8f0f614475b2e66c8bc78892"
+    },
+    {
+      "id": "case-3",
+      "source_id": "09-rugby_plastic-3",
+      "file": "case-3.bin",
+      "sha256": "866d62674ad3e2ea9d7f306edd20cdf7b526655ad1bd6d00d288f8b80258de00",
+      "bins": 110,
+      "object": "rigid ellipsoid",
+      "person": 9,
+      "side": "right",
+      "repetition": 3,
+      "context": [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bottle": false,
+      "scene_center_mm": [
+        146.61000061035156,
+        991.5003662109375,
+        830.5245361328125
+      ],
+      "span_mm": 650.2623291015625,
+      "public_original_csv": "https://osf.io/download/rwnq3/",
+      "public_source_sha256": "2e73ceb7fefe47c02de67da96f2fbde9a1be12efd0582bb51913da858bb70d3d"
+    },
+    {
+      "id": "case-4",
+      "source_id": "09-rugby_ball-3",
+      "file": "case-4.bin",
+      "sha256": "e71594a8dc7ac2dfcf7a5be12bee3bed870ab721ba937d8ca9fc0b06fb168a87",
+      "bins": 108,
+      "object": "soft ellipsoid",
+      "person": 9,
+      "side": "right",
+      "repetition": 3,
+      "context": [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bottle": false,
+      "scene_center_mm": [
+        135.60012817382812,
+        988.6234741210938,
+        835.2569580078125
+      ],
+      "span_mm": 659.5668334960938,
+      "public_original_csv": "https://osf.io/download/exuqd/",
+      "public_source_sha256": "399a78e69d3c85afdc9697313c634f7f50d25ffe24e6fc6c2b42cd41b91601b2"
+    },
+    {
+      "id": "case-5",
+      "source_id": "09-big_ball-3",
+      "file": "case-5.bin",
+      "sha256": "88ff9755efd6b043eef6fa9f44cf852fc4c00a1bd51ffa79500bccb6ebe4dcfc",
+      "bins": 104,
+      "object": "tennis ball",
+      "person": 9,
+      "side": "right",
+      "repetition": 3,
+      "context": [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bottle": false,
+      "scene_center_mm": [
+        136.4208221435547,
+        984.8292236328125,
+        847.677490234375
+      ],
+      "span_mm": 662.0183715820312,
+      "public_original_csv": "https://osf.io/download/59duc/",
+      "public_source_sha256": "a2d7098ec244a9b4a0fee1ce2b48ed8cd6d9ddc8bf468c5af523cf43e75fdcde"
+    },
+    {
+      "id": "case-6",
+      "source_id": "38-full_bottle-3",
+      "file": "case-6.bin",
+      "sha256": "82ce361c686a8dcee6e3352e439899eb5073de07b2a63618c413bc8020d99df1",
+      "bins": 75,
+      "object": "full bottle",
+      "person": 38,
+      "side": "left",
+      "repetition": 3,
+      "context": [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        -1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bottle": true,
+      "scene_center_mm": [
+        169.47145080566406,
+        1040.745849609375,
+        816.141845703125
+      ],
+      "span_mm": 621.8806762695312,
+      "public_original_csv": "https://osf.io/download/zycak/",
+      "public_source_sha256": "411c3feeca5ca302a36f7096d6ac68f3d102c31b557e1cbd8a44ba86705e659b"
+    }
+  ],
+  "frame_ms": 50,
+  "float32_per_bin": 93,
+  "layout": [
+    "5 optical bend proxies in degrees",
+    "5 measured fingertip normal forces in N",
+    "5 palm-normal directions in degrees, 5 palm distances in mm",
+    "20 measured XYZ hand markers in mm",
+    "independent bottle height in mm",
+    "4 measured bottle-marker XYZ positions in mm"
+  ],
+  "marker_order": [
+    "MDPalm",
+    "PPalm",
+    "LDPalm",
+    "MWR",
+    "LWR",
+    "TB",
+    "TP",
+    "TD",
+    "IP",
+    "IM",
+    "ID",
+    "MP",
+    "MM",
+    "MD",
+    "RP",
+    "RM",
+    "RD",
+    "PP",
+    "PM",
+    "PD"
+  ],
+  "source": "Herbst, Zelnik-Manor and Wolf, BRML Grasp Dataset (2020), https://doi.org/10.17605/OSF.IO/XJ6DW. Derived 50 ms averages and marker geometry, CC BY 4.0."
+}

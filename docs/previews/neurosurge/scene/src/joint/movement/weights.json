@@ -1,0 +1,721 @@
+{
+  "format": 1,
+  "bytes": 2366572,
+  "sha256": "d9ac8fb97cf3dac75ad8874eef77b6629aa18896000e8fe4725048ff79ffb7f9",
+  "weights": {
+    "joint": {
+      "bias": {
+        "offset": 0,
+        "length": 465,
+        "shape": [
+          5,
+          93
+        ]
+      },
+      "blocks.0.ff.0.bias": {
+        "offset": 465,
+        "length": 96,
+        "shape": [
+          96
+        ]
+      },
+      "blocks.0.ff.0.weight": {
+        "offset": 561,
+        "length": 4608,
+        "shape": [
+          96,
+          48
+        ]
+      },
+      "blocks.0.ff.2.bias": {
+        "offset": 5169,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.ff.2.weight": {
+        "offset": 5217,
+        "length": 4608,
+        "shape": [
+          48,
+          96
+        ]
+      },
+      "blocks.0.norm1.bias": {
+        "offset": 9825,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm1.weight": {
+        "offset": 9873,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm2.bias": {
+        "offset": 9921,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.norm2.weight": {
+        "offset": 9969,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.proj.bias": {
+        "offset": 10017,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.0.proj.weight": {
+        "offset": 10065,
+        "length": 2304,
+        "shape": [
+          48,
+          48
+        ]
+      },
+      "blocks.0.qkv.bias": {
+        "offset": 12369,
+        "length": 144,
+        "shape": [
+          144
+        ]
+      },
+      "blocks.0.qkv.weight": {
+        "offset": 12513,
+        "length": 6912,
+        "shape": [
+          144,
+          48
+        ]
+      },
+      "blocks.1.ff.0.bias": {
+        "offset": 19425,
+        "length": 96,
+        "shape": [
+          96
+        ]
+      },
+      "blocks.1.ff.0.weight": {
+        "offset": 19521,
+        "length": 4608,
+        "shape": [
+          96,
+          48
+        ]
+      },
+      "blocks.1.ff.2.bias": {
+        "offset": 24129,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.ff.2.weight": {
+        "offset": 24177,
+        "length": 4608,
+        "shape": [
+          48,
+          96
+        ]
+      },
+      "blocks.1.norm1.bias": {
+        "offset": 28785,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm1.weight": {
+        "offset": 28833,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm2.bias": {
+        "offset": 28881,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.norm2.weight": {
+        "offset": 28929,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.proj.bias": {
+        "offset": 28977,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "blocks.1.proj.weight": {
+        "offset": 29025,
+        "length": 2304,
+        "shape": [
+          48,
+          48
+        ]
+      },
+      "blocks.1.qkv.bias": {
+        "offset": 31329,
+        "length": 144,
+        "shape": [
+          144
+        ]
+      },
+      "blocks.1.qkv.weight": {
+        "offset": 31473,
+        "length": 6912,
+        "shape": [
+          144,
+          48
+        ]
+      },
+      "body": {
+        "offset": 38385,
+        "length": 10560,
+        "shape": [
+          5,
+          44,
+          48
+        ]
+      },
+      "domain.weight": {
+        "offset": 48945,
+        "length": 240,
+        "shape": [
+          5,
+          48
+        ]
+      },
+      "down": {
+        "offset": 49185,
+        "length": 3840,
+        "shape": [
+          2,
+          5,
+          48,
+          8
+        ]
+      },
+      "mode.weight": {
+        "offset": 53025,
+        "length": 144,
+        "shape": [
+          3,
+          48
+        ]
+      },
+      "neural": {
+        "offset": 53169,
+        "length": 30720,
+        "shape": [
+          5,
+          128,
+          48
+        ]
+      },
+      "norm.bias": {
+        "offset": 83889,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "norm.weight": {
+        "offset": 83937,
+        "length": 48,
+        "shape": [
+          48
+        ]
+      },
+      "readout": {
+        "offset": 83985,
+        "length": 22320,
+        "shape": [
+          5,
+          48,
+          93
+        ]
+      },
+      "times": {
+        "offset": 106305,
+        "length": 384,
+        "shape": [
+          8,
+          48
+        ]
+      },
+      "up": {
+        "offset": 106689,
+        "length": 3840,
+        "shape": [
+          2,
+          5,
+          8,
+          48
+        ]
+      },
+      "vocal_population.weight": {
+        "offset": 110529,
+        "length": 576,
+        "shape": [
+          48,
+          12
+        ]
+      },
+      "vocal_readout.weight": {
+        "offset": 111105,
+        "length": 384,
+        "shape": [
+          8,
+          48
+        ]
+      },
+      "vocal_sound.weight": {
+        "offset": 111489,
+        "length": 384,
+        "shape": [
+          48,
+          8
+        ]
+      }
+    },
+    "M1-A": {
+      "b_mean": {
+        "offset": 111873,
+        "length": 22,
+        "shape": [
+          22
+        ]
+      },
+      "b_sd": {
+        "offset": 111895,
+        "length": 22,
+        "shape": [
+          22
+        ]
+      },
+      "clock": {
+        "offset": 111917,
+        "length": 8686,
+        "shape": [
+          101,
+          86
+        ]
+      },
+      "n_mean": {
+        "offset": 120603,
+        "length": 64,
+        "shape": [
+          64
+        ]
+      },
+      "n_sd": {
+        "offset": 120667,
+        "length": 64,
+        "shape": [
+          64
+        ]
+      },
+      "ridge": {
+        "offset": 120731,
+        "length": 111198,
+        "shape": [
+          3,
+          431,
+          86
+        ]
+      },
+      "y_mean": {
+        "offset": 231929,
+        "length": 86,
+        "shape": [
+          86
+        ]
+      },
+      "y_sd": {
+        "offset": 232015,
+        "length": 86,
+        "shape": [
+          86
+        ]
+      }
+    },
+    "M1-B": {
+      "b_mean": {
+        "offset": 232101,
+        "length": 22,
+        "shape": [
+          22
+        ]
+      },
+      "b_sd": {
+        "offset": 232123,
+        "length": 22,
+        "shape": [
+          22
+        ]
+      },
+      "clock": {
+        "offset": 232145,
+        "length": 8686,
+        "shape": [
+          101,
+          86
+        ]
+      },
+      "n_mean": {
+        "offset": 240831,
+        "length": 64,
+        "shape": [
+          64
+        ]
+      },
+      "n_sd": {
+        "offset": 240895,
+        "length": 64,
+        "shape": [
+          64
+        ]
+      },
+      "ridge": {
+        "offset": 240959,
+        "length": 111198,
+        "shape": [
+          3,
+          431,
+          86
+        ]
+      },
+      "y_mean": {
+        "offset": 352157,
+        "length": 86,
+        "shape": [
+          86
+        ]
+      },
+      "y_sd": {
+        "offset": 352243,
+        "length": 86,
+        "shape": [
+          86
+        ]
+      }
+    },
+    "WAY": {
+      "b_mean": {
+        "offset": 352329,
+        "length": 22,
+        "shape": [
+          22
+        ]
+      },
+      "b_sd": {
+        "offset": 352351,
+        "length": 22,
+        "shape": [
+          22
+        ]
+      },
+      "clock": {
+        "offset": 352373,
+        "length": 8686,
+        "shape": [
+          101,
+          86
+        ]
+      },
+      "n_mean": {
+        "offset": 361059,
+        "length": 64,
+        "shape": [
+          64
+        ]
+      },
+      "n_sd": {
+        "offset": 361123,
+        "length": 64,
+        "shape": [
+          64
+        ]
+      },
+      "ridge": {
+        "offset": 361187,
+        "length": 111198,
+        "shape": [
+          3,
+          431,
+          86
+        ]
+      },
+      "y_mean": {
+        "offset": 472385,
+        "length": 86,
+        "shape": [
+          86
+        ]
+      },
+      "y_sd": {
+        "offset": 472471,
+        "length": 86,
+        "shape": [
+          86
+        ]
+      }
+    },
+    "B1": {
+      "clock": {
+        "offset": 472557,
+        "length": 8463,
+        "shape": [
+          91,
+          93
+        ]
+      },
+      "neural_mean": {
+        "offset": 481020,
+        "length": 85,
+        "shape": [
+          85
+        ]
+      },
+      "neural_sd": {
+        "offset": 481105,
+        "length": 85,
+        "shape": [
+          85
+        ]
+      },
+      "offset": {
+        "offset": 481190,
+        "length": 279,
+        "shape": [
+          3,
+          93
+        ]
+      },
+      "pop_mean": {
+        "offset": 481469,
+        "length": 12,
+        "shape": [
+          12
+        ]
+      },
+      "pop_sd": {
+        "offset": 481481,
+        "length": 12,
+        "shape": [
+          12
+        ]
+      },
+      "sound_mean": {
+        "offset": 481493,
+        "length": 8,
+        "shape": [
+          8
+        ]
+      },
+      "sound_sd": {
+        "offset": 481501,
+        "length": 8,
+        "shape": [
+          8
+        ]
+      },
+      "weights": {
+        "offset": 481509,
+        "length": 103788,
+        "shape": [
+          3,
+          372,
+          93
+        ]
+      },
+      "y_mean": {
+        "offset": 585297,
+        "length": 93,
+        "shape": [
+          93
+        ]
+      },
+      "y_sd": {
+        "offset": 585390,
+        "length": 93,
+        "shape": [
+          93
+        ]
+      }
+    },
+    "HVC": {
+      "clock": {
+        "offset": 585483,
+        "length": 1220,
+        "shape": [
+          61,
+          20
+        ]
+      },
+      "offset": {
+        "offset": 586703,
+        "length": 60,
+        "shape": [
+          3,
+          20
+        ]
+      },
+      "pop_mean": {
+        "offset": 586763,
+        "length": 12,
+        "shape": [
+          12
+        ]
+      },
+      "pop_sd": {
+        "offset": 586775,
+        "length": 12,
+        "shape": [
+          12
+        ]
+      },
+      "sound_mean": {
+        "offset": 586787,
+        "length": 8,
+        "shape": [
+          8
+        ]
+      },
+      "sound_sd": {
+        "offset": 586795,
+        "length": 8,
+        "shape": [
+          8
+        ]
+      },
+      "weights": {
+        "offset": 586803,
+        "length": 4800,
+        "shape": [
+          3,
+          80,
+          20
+        ]
+      },
+      "y_mean": {
+        "offset": 591603,
+        "length": 20,
+        "shape": [
+          20
+        ]
+      },
+      "y_sd": {
+        "offset": 591623,
+        "length": 20,
+        "shape": [
+          20
+        ]
+      }
+    }
+  },
+  "shared_step": 750,
+  "shared_parameters": 111873,
+  "sources": [
+    "M1-A",
+    "M1-B",
+    "WAY",
+    "B1",
+    "HVC"
+  ],
+  "selected": {
+    "0": {
+      "neural": {
+        "muscle": "shared_neural",
+        "events": "frozen_native_neural"
+      },
+      "body": {
+        "muscle": "native_body",
+        "events": "frozen_native_body"
+      },
+      "combined": {
+        "muscle": "native_body",
+        "events": "replay_anchor_combined"
+      }
+    },
+    "1": {
+      "neural": {
+        "muscle": "shared_neural",
+        "events": "replay_anchor_neural"
+      },
+      "body": {
+        "muscle": "trained_anchor_body",
+        "events": "frozen_native_body"
+      },
+      "combined": {
+        "muscle": "trained_anchor_combined",
+        "events": "replay_anchor_combined"
+      }
+    },
+    "2": {
+      "neural": {
+        "muscle": "anchor_neural",
+        "grip": "native_neural",
+        "wrist": "native_neural"
+      },
+      "body": {
+        "muscle": "replay_anchor_body",
+        "grip": "replay_trained_body",
+        "wrist": "trained_anchor_body"
+      },
+      "combined": {
+        "muscle": "replay_anchor_body",
+        "grip": "replay_trained_body",
+        "wrist": "trained_anchor_body"
+      }
+    },
+    "3": {
+      "neural": {
+        "song": "shared_neural",
+        "events": "replay_anchor_neural"
+      },
+      "body": {
+        "song": "replay_trained_body",
+        "events": "frozen_native_body"
+      },
+      "combined": {
+        "song": "replay_trained_body",
+        "events": "frozen_native_combined"
+      }
+    },
+    "4": {
+      "neural": {
+        "song": "mean",
+        "population": "replay_shared_neural"
+      },
+      "body": {
+        "song": "replay_trained_body",
+        "population": "mean"
+      },
+      "combined": {
+        "song": "replay_trained_body",
+        "population": "replay_trained_combined"
+      }
+    }
+  }
+}

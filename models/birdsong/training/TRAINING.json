@@ -1,0 +1,22 @@
+{
+  "starting_grasp": "01aadfc2193ad68a5727c75b575b12289d5503cf109b670c86ebac38bdfae36f",
+  "prior_source": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neural-grasp-2026-11-29",
+  "input_modes": [
+    "neural",
+    "sound",
+    "both"
+  ],
+  "fitting_dates": [
+    "20210626",
+    "20210627"
+  ],
+  "tuning_date": "20210628",
+  "seeds": [
+    241,
+    487,
+    769
+  ],
+  "arrays": "Each packet contains source-normalized neural and song histories, joint target values, all three linear anchors, fit-only scales applied, trial, date index, elapsed time and row weights. The stored targets come from the public FALCON B1 calibration recordings.",
+  "fit": "52206fb77355d2307d7b26d676a3e8280941a7bff54332543bd32189d56ee561",
+  "tune": "2afd4d373bd22c44ffcf3056dd10b5006bf5e56284a8606d4880694597f67e8d"
+}

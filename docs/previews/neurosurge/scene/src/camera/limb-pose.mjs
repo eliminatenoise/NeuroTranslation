@@ -69,7 +69,7 @@ export function trackedLimbs(pose) {
     pose.leftArm && 'leftArm',
     Number.isFinite(joints?.r_elbow_flex) && 'rightArm',
     pose.leftHand && 'leftHand',
-    Number.isFinite(joints?.r_index_flex) && 'rightHand',
+    (pose.rightHand || Number.isFinite(joints?.r_index_flex)) && 'rightHand',
     Number.isFinite(joints?.knee_ext_L) && 'leftLeg',
     Number.isFinite(joints?.knee_ext_R) && 'rightLeg',
     Number.isFinite(joints?.[hipJoints.leftHip]) && 'leftHip',
@@ -84,7 +84,7 @@ const BRIEF_KNEE_GAP_MS = 600;
 export const kneeJoints = {
   leftLeg: ['knee_ext_L'], rightLeg: ['knee_ext_R'], leftLegSide: ['knee_ext_L'], rightLegSide: ['knee_ext_R'],
   leftArmLegSide: ['knee_ext_L'], rightArmLegSide: ['knee_ext_R'],
-  bothKnees: ['knee_ext_L', 'knee_ext_R'], armsAndKnees: ['knee_ext_L', 'knee_ext_R']
+  bothKnees: ['knee_ext_L', 'knee_ext_R'], armsAndKnees: ['knee_ext_L', 'knee_ext_R'], bodyPose: ['knee_ext_L', 'knee_ext_R']
 };
 
 export function supportsPartialTake(selection) {
@@ -98,7 +98,7 @@ export function calibratedPose(stored, selection, result, now) {
   if (!keys) return result;
   // A visible arm can move while the knee waits for its second clear bend.
   const pose = {}, joints = {};
-  const frontArms = selection === 'armsAndKnees';
+  const frontArms = selection === 'armsAndKnees' || selection === 'bodyPose';
   const sideArm = sideArmParts[selection];
   if ((frontArms || sideArm === 'leftArm') && result?.leftArm) pose.leftArm = result.leftArm;
   if (frontArms || sideArm === 'rightArm') {
@@ -110,6 +110,11 @@ export function calibratedPose(stored, selection, result, now) {
   if (Object.hasOwn(sideLegs, selection)) {
     const [hip, , ankle] = sideLegs[selection];
     for (const key of [hipJoints[hip], ankleJoints[ankle]]) {
+      if (Number.isFinite(result?.joints?.[key])) joints[key] = result.joints[key];
+    }
+  }
+  if (selection === 'bodyPose') {
+    for (const key of ['hip_flex_L','hip_abd_L','hip_flex_R','hip_abd_R']) {
       if (Number.isFinite(result?.joints?.[key])) joints[key] = result.joints[key];
     }
   }

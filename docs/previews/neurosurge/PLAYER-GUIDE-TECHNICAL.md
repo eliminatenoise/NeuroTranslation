@@ -1,6 +1,162 @@
-# NeuroSurge player guide (technical)
+# NeuroSurge player guide
 
-[Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Simple guide](PLAYER-GUIDE.md)
+**Technical**
+
+In Full or Lite, **Command** accepts **replay forward jump** for the recorded markers and **generate walk** for the generated trajectory. Enter **forecast in 3D**, choose **Open the recorded 3D study**, select a recording and point, then choose **Reveal later measurement** to compare the 120 ms forecast with the later optical measurement. Advance with **Play recording** or the time slider. Point, click, tap or use the landmark menu to inspect XYZ coordinates in millimetres. Labels distinguish recorded positions, forecasts, generated trajectories and the simulated walking example. Drag to rotate and use **Pan** to translate the projection.
+
+The point ring pulses independently of the camera, frame index and source coordinates. Switch off **Pulse selected point** in the optical study or **Marker glow** in the replay, word-motion and four standalone viewers for a steady marker. Reduced-motion settings also suppress the pulse. Click or tap a word to underline it and press Escape to clear the mark. The game adds slow specimen-light changes at rest.
+
+The whole-body HTML file runs offline. Extract the stride-continuation, walking-landmarks or word-motion ZIP and open its page for the corresponding offline viewer. The optical study is included in Full and Lite. For its independent package, extract **NeuroTranslate-Spatial-Motion.zip** from this release and open its operating-system launcher with Node.js 18 or later installed. The archive supplies the browser viewer, forecast model, recordings and source notices.
+
+The game now loads the glove and grasp camera comparison when a player requests it. A temporary failure of that file leaves the game and the ordinary motion recorder available. In Chromium on Linux, a test server returned HTTP 503 on the first comparison request. **Retry comparison** loaded the recorded four-finger target at 300 ms without reloading the game or starting the camera. The portrait layout keeps movement controls available alongside the selected motor area’s information.
+
+Full and Lite run the same tutorial, camera, motor-area selection, movement simulation and grasp controls. Graphics settings change how the scene is drawn. The lightweight anatomy retains all 611 sets of source coordinates in order, the joint rig and all 142 arm and brain surfaces from the detailed arm-and-brain pack. The five lightweight packs contain 349,454 triangles. The detailed packs contain 1,048,620. The packs, index and rig total 4,205,636 bytes for lightweight graphics and 5,995,969 bytes for detailed graphics. Those sizes exclude scripts, studies and the optional local camera tracker.
+
+Lightweight WebGL limits the drawing buffer to about 230,400 pixels. **Software drawing** projects the same posed scene onto a 2D canvas with simpler shading and textures. It is the initial setting on iPhones, iPads and devices reporting 4 GB of memory or less. Motor-area selection and held objects use the shared game's geometry in either mode. Both downloads include the tracker for local camera input. Choose **Start camera** to use it. The Full ZIP adds the detailed mesh set for offline use. Physical iOS Safari and Android devices remain unverified.
+
+The recorded whole-body and generated walk and run panels support orbit, screen-plane pan and magnification. Drag to orbit, Shift-drag to pan, and use the wheel to zoom. With the canvas focused, use the arrow keys to orbit, Shift plus the arrow keys to pan, plus and minus to zoom, and Home to reset the view. Camera navigation preserves the selected frame and marker coordinates.
+
+Full and Lite render a bloodless specimen with a directional fibre texture, revised cortical shading and a dim room. Press **F**, enter **bend my left elbow** and press **Enter** to activate a movement. Simulated activity spreads through the active tissue in the player and mirror, with a single lightning strand per connected pair, transient surface arcs and eye illumination. A grasp triggers short fingertip and toe sparks. Animation follows game time. Reduced motion steadies the tissue light and suppresses the flying sparks.
+
+Press **C**, select **Full body (live)** and a listed camera, then select **Start camera**. Face the camera with shoulders, wrists, hips and feet visible and bend each knee to calibrate it. The local tracker estimates shoulder, elbow and hip motion from visible landmarks and knee flexion from calibrated image angles. It applies supported regions to the avatar. This live mode does not record takes. **Stop camera** ends tracking. The camera test used recorded colour video in Chromium on Linux. Physical operation with built-in, USB and phone cameras remains unverified.
+
+The compact model issues 300 ms forecasts from eight 50 ms observations. The camera option adjusts the forecast after a later frame supplies the earlier target. The offline recording also includes eight electrical channels and wrist movement. Right and left hands retain separate finger rotations in saved takes. [Open the finger viewer](scene/src/joint/fingers/index.html).
+
+[Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Simple](PLAYER-GUIDE.md)
+
+
+
+## Touch a screen target and compare pad pressure
+
+F → Touch a screen target opens the opt-in point tracker with an adjustable virtual target. An observed point must enter from outside and stay for at least 150 ms. A tracking gap or a hidden page interrupts the attempt. Replaying a trace adds no hits. F → Compare pad pressure opens recorded camera and pad forecasts using four elapsed 3 Hz observations. The camera layout and the later sensor map belong to the selected physical trial.
+
+[Open the pressure-pad recordings](scene/src/joint/pressure-pad/)
+
+## Camera movement and touch
+
+F opens Compare camera and touch for recorded 300 ms contact forecasts. C → Follow an image point tracks a selected 2D patch on the active camera or video. Select it by touch, mouse or arrow keys and Enter. The readout gives displacement as a percentage of image width and height. Stop the source to replay the numeric positions. Contact measurements in the study belong to the recorded glove.
+
+[Open the recordings](scene/src/joint/camera-contact/)
+
+## Finger movement and grip force
+
+Press F and choose Compare grasp loads. Select an object, a sensor input and a forecast time. Reveal the later fingertip forces and the change in bottle height. You can replay the movement on the matching virtual hand.
+
+[Compare a recorded grasp](scene/src/joint/grasp-load/)
+
+## Finger movement and pressing force
+
+F opens Compare finger movement and force. Select the issue time and sensor inputs, compare a 100, 300 or 600 ms forecast with the later measured angles, and replay the selected movement. The pressing exercise has six calibrated sensors and a separate 14-person summary. F accepts “forecast my left hand”, “forecast my right hand” and “forecast both hands”. C starts optical input only on request. The default holds the most recent visible angle. Optional forecasts and subsequent camera estimates can be replayed on the virtual hand after capture ends.
+
+[Open the hand comparison](scene/src/joint/untimed-hand/)
+
+## Hand instructions and finger bends
+
+F opens Compare glove movement. Each retained example contains twelve calibrated joint-angle changes at 100, 300 and 600 ms. Compare archived estimates from the signal model and the text-only test, recompute the word estimate, or play the prediction and later glove samples on the virtual right hand.
+
+[Open the glove study](scene/src/joint/glove/)
+
+## Scalp signals and movement cues
+
+F → Compare movement cues opens PhysioNet EEG at 1, 2 and 3 s after the cue. Recalculate from this EEG runs the fitted 22-electrode model. Play the model’s choice uses the recalculated probability. Revealing the task label enables a separate instruction-based rehearsal. Both actions animate the virtual hands or toes. The opt-in C hand exercise measures threshold crossings in camera-estimated bends and accepts a live camera or recorded video.
+
+[Open the cue study](scene/src/joint/cues/)
+
+## Wrist and ankle paths
+
+F → Compare limb paths opens recorded 3D trajectories with separate 100, 200 and 300 ms endpoints. Show later measurements displays interval and endpoint errors in millimetres. Choose the recurrent checkpoint, fixed linear filter, continued recent velocity or held position.
+
+In C, enable Show the tracked path and forecast for a wrist or ankle. Up to 24 earlier camera outcomes set a separate weight for each endpoint. Compared with holding, mean 300 ms optical endpoint errors fell by 0.265 px on MoVi and 0.121 px on SUMediPose. MoVi ankle error increased by 0.356 px.
+
+[Open the recorded paths](scene/src/joint/paths/)
+
+## Finger forecast ranges
+
+Press F and enter “compare hand ranges” for the recorded example. Press C for a live camera or local video, select a hand, enable the finger forecast and then “Show the range for a camera estimate”. The compact model uses eight 50 ms samples. The centre is the current angle plus 25% of its predicted change at 300 ms. The separate virtual-hand drive uses its selected forecast method.
+
+The range is issued once per second for ten middle or distal joints, including the thumb knuckle. Its initial joint-specific radius uses errors from three EMG-FK development participants. From the fourth returned angle onwards, the empirical 80th percentile uses eight development quantiles and up to 24 recent absolute camera errors. Outcomes enter only after their timestamp. A tracking gap above 150 ms, complete hand loss, source change or video seek clears the history. Video uses its media clock. Takes use the tracked observations.
+
+On the previously held HOT3D head-mounted object-handling clips, the complete-hand history admitted 58 of 480 scheduled issues across eight of ten people. All 58 had an independent optical target. On the 44 with both later estimates, equal-participant mean coverage was 78.1% against the game camera and 60.3% against optical tracking, at a mean interval width of 37.3°. Mean absolute point error was 9.85° and 22.59° respectively.
+
+The optical-minus-camera coverage difference was −17.8 percentage points (paired participant bootstrap 95% interval −28.1 to −6.6). Across all 58 optical targets coverage was 58.5%. One forecast from one participant accumulated four returns. These short clips provide little evidence about adaptation at the one-second cadence.
+
+[HOT3D recordings and optical tracking](https://facebookresearch.github.io/hot3d/) · [EMG-Finger-Kinematics recordings](https://doi.org/10.5281/zenodo.19453843)
+
+## Mouse and electrical activity
+
+A virtual activation starts a light wave on the motor region and corresponding muscle surfaces. The lit area grows toward the edge and then shrinks toward its starting point. Each new press starts a fresh wave. The outgoing and returning paths in the Electrical map keep their travel times. With reduced motion enabled, the glow brightens and fades in place.
+
+Drag on empty game space to turn the view. Releasing the initiating mouse button ends the gesture even if another button remains pressed. Drag the touch Look pad or tilt the controller's right stick. Choose Electrical activity in the bottom toolbar or press M to toggle the translucent simulation over the pink-red anatomy. The key distinguishes brain-to-body motor signals from body-to-brain sensory feedback. The toolbar's Recorded activity and forecasts button opens the research viewer.
+
+## Replay a camera take
+
+Press C, choose Right arm and select Start camera. Select Record take and then Finish take. Press F, type ‘replay my right arm take’ and press Enter. While waiting for a new result, a pose expires at its capture time plus 1,200 ms. The saved take keeps that expiry when an overdue result arrives before or after the expiry callback. Accepted frames keep their original capture timestamps.
+
+## Finding a hand the camera missed
+
+Select a hand in the live camera or recorded-video controls. Enable “Search smaller image regions for missing hands” to run up to two additional detector passes on a frame. The tracker must locate the same wrist in a second frame before adding the estimate. It searches copies of the camera image inside the tracker. Both games keep the player’s chosen view.
+
+In 48 held clips from ten HOT3D participants handling objects, the search retained all 1,791 original estimates. It added 161 hand-frames. Independent optical references placed 152 on the expected side, five on the wrong side and four too close to call. The colour device accounted for all five wrong assignments. Median processing time per clip increased by 45% on the test computer. The optical reference establishes side and position. A reported bend can still be an estimate of a hidden joint. [HOT3D recordings and reference system](https://facebookresearch.github.io/hot3d/)
+
+## Forecast with a partly visible hand
+
+Press F and enter “compare missing fingers” to open the recording. Press C, choose a hand and enable the finger forecast to try a camera. When only part of the hand is visible, the game holds each available bend. Choose “Try the partial-hand forecast” to compare the trained estimate. The panel shows the time remaining until each forecast is due and the recent error for the selected joint.
+
+## Hand tracking and forecast sources
+
+Live capture accepts finite hand landmarks inside the image after a unique left or right identification at a score of at least 0.85. Each available segment contributes its supported joint controls. The wrist and palm references must be available for the controls that use them. The virtual hand has 14 directly driven rotations. The complete-hand methods use 15 bend measurements, including the numerical thumb-base angle. The partial-hand method uses the available measurements and marks the missing ones. Live observations are interpolated to eight 50 ms grid times spanning 350 ms. Gaps longer than 150 ms reset the history for that hand. Wrist-guided crops and crops located from recent motion run the hand detector again on the current image. A missing hand clears its forecast history, delayed comparisons and recent errors.
+
+Ordinary complete takes retain file version 1. Version 2 records the observed subset of hand controls at each frame. Gaps release the affected controls. The camera recorder stores tracking estimates before optional model output moves the game bodies. Full and Lite run the same code.
+
+In either edition press **C**, select the hand or hands and choose **Start camera**. Enable **Predict finger bends 0.30 s ahead** and select **Blend using recent errors**. **Use the forecast on the virtual hand** controls whether the estimate drives the player and mirror. Press **F** and type **play left blended finger forecast from recording 19** for a camera-free recorded example.
+
+The recent-error blend combines persistence, ridge regression and the personalized recurrent correction. The mean absolute errors on 44,694 eligible forecast times in five previously examined test people were 10.744°, 10.814°, 10.842° and 11.122° for the recent blend, fixed blend, previous personalized forecast and persistence respectively. The paired 95% interval for the recent blend minus the existing personalized forecast was −0.112° to −0.085°.
+
+## Replay a hand grip
+
+Press F and enter `replay thumb and ring finger with biceps` to move the player and mirror on the recorded clock. Choose **Compare recorded hand grips** to choose the electrode that colours the virtual limb. The biceps electrode covers both heads of the upper-arm muscle. **Stop grip replay** returns control immediately. [View the three recordings](scene/src/joint/grips/index.html)
+
+## Replay a recorded movement
+
+Press F and enter `replay phone high knees` to move the player and mirror. Choose **Replay elbow and knee movement** to compare the measured version with a model estimate. In the C recorder, **Show estimate** reads a visible bend locally. **Start camera** opens the camera when you choose it. [Replay and instructions](scene/src/joint/movement/bends/index.html)
+
+## Compare recorded knee motion
+
+Press **F** and type `compare knee movement`. Choose a recording, rotate the optical marker view, then reveal the measured knee displacement. The same study opens from **Compare recordings**. **Return to game** resumes play. [Phone and optical motion](scene/src/joint/movement/phone/index.html)
+
+## Compare recordings
+
+Press **F**, choose **Compare recordings**, then select a human, macaque or zebra finch recording. Choose the signals, run a forecast and reveal the later measurement. **Return to game** restores your view. [Open movement forecasts](scene/src/joint/movement/index.html)
+
+## Birdsong forecasts
+
+Press **F** and choose **Show birdsong**, or type **show birdsong** and press Enter. Choose electrodes, sound or both, run a forecast and reveal the later recording. **Return to game** closes the model. [Open the birdsong viewer](scene/src/joint/birdsong/index.html)
+
+## Grasp signals
+
+Press **F**, choose **Show grasp signals** or type **show grasp signals** and press Enter. Pick a recording, compare the forecast with the next measurement, then select **Return to game**. [Open the recorded study](scene/src/joint/grasp/index.html)
+
+## Forecast in three dimensions
+
+Press **F**, enter **forecast in 3D** and press Enter. You can also press **C**, select **Forecast a tracked point** and expand **3D motion forecast**. Choose **Start camera** only when ready. The live panel estimates movement relative to the hips. It begins with the last position. The trained model is selectable. In the four-view, two-person optical comparison the trained model had 130.65 mm endpoint error and the last-position baseline had 119.65 mm. [Open the recorded 3D study](scene/src/joint/spatial/index.html)
+
+## Forecast a body point
+
+Press **C** and choose **Forecast a tracked point** in the idle live-camera recorder, or press **F** and type **forecast a tracked point**. Choose a body point and a forecast method. The two human motion options use five earlier poses. The later frame scores the result. [Marker viewer and model comparison](https://eliminatenoise.github.io/NeuroTranslation/camera-motion/)
+
+## Keyboard focus and aiming
+
+Full and Lite use the same game controls. Lite loads reduced body surfaces and uses the same joint rig and motor targets. Both ZIPs include the local launcher and their edition’s mesh packs. Extract the ZIP and use Node.js 18 or later. Run the launcher for Windows, macOS or Linux from `full` for Full or `lite` for Lite.
+
+When the game canvas has keyboard focus, **Left Arrow** and **Right Arrow** step through the motor areas. **Up Arrow** and **Down Arrow** change the vertical look angle. In the eye view, this input also moves the selected arm at the shoulder or the selected leg at the hip. Press **4** and then **Up Arrow** to test that response on the right arm.
+
+Press **Tab** until the region information card has a focus outline. While it has focus, the vertical arrows scroll the text and **R** cycles from the short card to more detail, then hidden, then back to the short card. Entering the card releases held gameplay input. Select the canvas to resume keyboard aiming. To carry the mirror body, place the aiming mark on its head or trunk and hold **Space**. Release it to finish the hold.
+
+The first-person start adds 0.82 m of backward displacement along the initial line of sight. The lens stays fixed during a reach. A deliberate turn can put a limb outside the frame, and an expanded card can obscure it. In small landscape windows the default region card has a lower, scrollable layout. In portrait, the drag hint is placed below the measured tutorial and status panels when it fits above the aiming mark. Otherwise the lower placement is used.
+
+Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
+
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurotranslation-movement-views-20261201/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurotranslation-movement-views-20261201/NeuroSurge-Full.zip)
 
 ## Input and movement
 
@@ -12,11 +168,19 @@
 - E switches modes. The eye view rotates about a fixed position. The outside view orbits a fixed point at a constant distance. Each mode has a fixed field of view for the current window size. The camera does not follow the simulated body.
 - R changes the information shown. M toggles the detailed electrical map. The normal view has a separate, lower-opacity electrical effect on the cortex and motor strip, with an off switch in Escape settings.
 - Press Escape and open **View tutorial** to review its steps or resume or restart the sequence. Markers identify game regions or joints in view.
-- In step 4, a vertical look in the eye view starts the measurement. The tutorial advances if the simulated wrist or ankle moves at least 2.5 cm relative to its shoulder or hip within 0.35 seconds of game time. The reference is its position just before the look. Drag on empty space or move the captured pointer. Press **E** to return from the outside view.
+- In step 4, a vertical look in the eye view starts the measurement. The tutorial advances if the simulated wrist or ankle moves at least 2.5 cm relative to its shoulder or hip within 0.35 seconds of game time. The reference is its position just before the look. Press Up Arrow or Down Arrow, drag on empty space or move the captured pointer. Press **E** to return from the outside view.
 
 When the scene is out of view, the recovery hint offers drag, arrow-key aiming and Escape → Reset brain view. With the brain out of view, the reset restores the initial look. Tutorial and information panels take pointer input, and the Brain ring marks a valid Space pickup.
 
-Extra sharing parameters leave the selected edition intact. The address error panel opens the default game address through **Start the game**. Camera drag suppresses motor-area activation by the aiming mark. With the information visible, the ring in the limb drag step appears when a press at its centre can select the chosen limb. The view recovery message is available at every information level.
+Extra sharing parameters leave the selected edition intact. An unrecognized edition opens the address error panel. It offers the default game address through **Start the game**. Camera drag suppresses motor-area activation by the aiming mark. With the information visible, the ring in the limb drag step appears when a press at its centre can select the chosen limb. The view recovery message is available at every information level.
+
+## Touch and controller controls
+
+Touch arrows use the same movement axes as WASD. The selected limb is shown in the limb chips. Drag **Look** or an empty part of the canvas to aim. Tap a motor area or use the area arrows and **Activate**. Holding **Grip** takes hold at the centre of the view. Lifting the finger releases it. **View** changes the view mode and **Pause** opens the game menu.
+
+For a controller with the browser’s standard mapping, the left stick moves the selected limb and the right stick aims. Each stick ignores values within 20% of its centre. Use the bumpers to choose a limb, the direction pad left or right to step between motor areas, and up or down to change the vertical aim. A activates the area under the aiming mark. The right trigger grips until released. Y switches views. X opens the Command box. The View or Back button opens the recorder, while Start pauses or resumes. B closes a panel or pauses play. Press the left stick to open or close the electrical map.
+
+After a controller reconnects or another takes its place, the game waits for both sticks to return to centre and all buttons to be released. Do the same when returning from a panel or bringing the game back into focus. Disconnecting a controller releases its trigger grip. A grip still held through keyboard Space or touch remains active. Keyboard movement and mouse or touch look continue. The existing focus and game safety releases still apply. On the touch panel, **Command** opens the Command box and **Recorder** opens motion capture. Video requires a separate **Start camera** action.
 
 ## Command box and camera
 
@@ -24,8 +188,13 @@ During play, **F** and **C** work on the game canvas and toolbar buttons. Text f
 
 In the motion recorder, choose **Left arm from the side** or **Right arm from the side** for forward or backward arm movement. Face sideways with the chosen arm nearer the lens. The local tracker checks the face direction, torso width, landmark visibility and image detail. It measures elbow bend and the direction of the upper arm relative to the shoulder-to-hip line in the image. The virtual right shoulder uses a target from −60° to 180°, with 0° pointing down. The virtual left arm uses the upper-arm and wrist directions in the same picture plane. Live capture, video and timed pictures use the same estimate. Press **F** and enter **replay my take** or **replay my left arm take** after saving. The left comparison shows the signed image angle. Its rate uses the shorter turn across the overhead boundary. The right comparison shows the avatar target. The wrist-path study uses front-view arm takes.
 
-- **F** opens the Command box. Enter a supported movement or a sequence of up to four movements joined by `then`. Choose **Move** or press **Enter**. Where supported, **Use voice** fills the field through on-device dictation. A new command or a direct movement input ends the queued sequence.
-- **C** opens the motion recorder in the hosted Full and Lite game. **Movement forecast** opens the Movement mirror. You can also open it in the **F** Command box with “forecast a tracked point”. In the motion recorder, the **Follow** chooser is available before **Start camera**. Arrow-key changes leave focus in the chooser. Before capture, **Tab** moves to **Start camera**, which requests video only. The local tracker estimates arm and knee positions and drives the selected joints while the player controls the view. Use **Stop** in the Movement mirror or **Stop camera** in the recorder to release video. **Close** or **Escape** closes the Movement mirror.
+- Press **F** or tap **Command** to open the Command box. Type a movement or use **Browse movements** to choose a body area, side and a movement from the game’s body map. The choice fills the editable field. Choose **Move** or press **Enter** to submit.
+- If offered, select **Set up English voice**. The browser may download US English speech files for its local recognizer. **Check voice again** repeats the readiness check. **Use voice** requests local dictation and may prompt for microphone access. Review or edit the resulting text and submit with **Move** or **Enter**. You can type during setup or when local recognition is unavailable.
+- **Both** applies a supported movement to the left and right joints. Enter `point both feet down`. You can also name an individual finger, thumb, big toe or the group of small toes on one foot.
+- **While** starts compatible joint movements in the same simulation update. Enter `raise both arms while bending both knees`. The player and mirror use the same joint commands, and the selected motor-strip regions light up. If two movements use the same joint control, use **then**.
+- **Then** joins up to four steps in order. A later step waits for the preceding movements to end. A new command or a direct movement input ends the queued sequence.
+- **Repeat last virtual command** runs the last submitted virtual movement or sequence from the current pose. Its steps use the same timing and joint controls. Closing or reloading the page clears the command. **Replay my take** plays a saved recording.
+- **C** opens the motion recorder in the hosted Full and Lite game. **Movement forecast** opens the Movement mirror. You can also open it in the **F** Command box with “forecast a tracked point”. In the motion recorder, the **Follow** chooser is available before **Start camera**. Arrow-key changes leave focus in the chooser. Before capture, **Tab** moves to **Start camera**, which requests video only. The local tracker estimates arm and knee positions and drives the selected joints while the player controls the view. Use **Stop** in the Movement mirror or **Stop camera** in the recorder to release video. **Close** or **Escape** closes the Movement mirror. The motion recorder and Movement mirror stop live camera capture on window focus loss. If focus is lost while a camera permission request is pending, the game stops the tracks of any stream the request later returns. If the browser’s camera permission prompt takes focus, return to the game and select **Start camera** again. Recorded-video and timed-picture controls are unchanged.
 - In the game’s Movement mirror, **Body follows** selects the body targets and **Point to forecast** selects the image point to predict 120 ms ahead. The default is both arms and knees. The recorder’s single-arm, knee, pair, side-arm, hip and whole-leg choices are available. For a side view, face sideways with the selected limb nearer the camera. Keep the required body points and forecast point visible. Across camera, local video and timestamped images, a side-view knee needs two consecutive accepted bends of at least 45°. Other available targets can follow while it waits.
 - Each picture supplies both joint estimates and forecast coordinates. Wrist coordinates retain the same visibility and image-detail checks across body choices. Open **Controls** in compact view. Changing **Body follows** preserves the forecast history. Switching between front and side choices releases the old pose until a fresh picture is ready. Changing **Point to forecast** starts a fresh forecast window while body following continues. **Forecast only** returns body control to the player. Video pause, seek or end and the end of a picture sequence release the tracked joints. The point forecast can continue when tracking supplies too few joint readings to save the take. A side-leg take needs two accepted samples of the same joint. **Save take** retains the readable targets and timing for playback from **F** with the camera off.
 - In the Movement mirror, **Save take** keeps up to eight seconds of selected pose estimates and available arm marker positions on the source clock. It accepts live camera, decoded video and timestamped stills. Video uses the current playback position. Stills retain their assigned spacing, including time before the first usable pose within the saved interval. Pause or source end retains the eligible window. Source, file, limb and seek changes clear the unsaved window. **Stop** and closing the mirror discard unsaved values. Changing the forecast point preserves the take window.
@@ -34,6 +203,7 @@ In the motion recorder, choose **Left arm from the side** or **Right arm from th
 - The recorder reports **Following** for an accepted limb, **Show a bend** for a visible knee waiting for a clear starting bend, and **Bring into view** when tracking cannot return an accepted image estimate for that limb. Green lines join the estimated shoulder, elbow and wrist or the estimated hip, knee and ankle for accepted limbs. The image is mirrored. Labels refer to the player’s own sides.
 - Live tracking in the recorder and Movement mirror starts each knee after two consecutive accepted images with at least 45° of estimated bend. A missing knee releases its control. The starting check expires 600 ms after the first missing-knee observation if the knee stays out of view. Visible arms can keep moving independently. Movement mirror forecasts still use the tracked image positions and their capture times.
 - The Movement mirror predicts the selected point 120 ms after the last of its five input frames. It compares the forecast with the nearest usable point within 40 ms either side of the target on the same source clock. The scores give pixel distance for the forecast and the stay-put guess against the same matched position. The display names the last input frame. It indicates when the matching frame was processed before the reply. A missing comparison is shown as unavailable. Virtual movement is scored against simulated points. Source, point and clock resets clear prior comparisons and cancel pending requests.
+- Live camera markers expire at input time plus 120 ms. The browser's reported capture timestamp sets the input time if it is valid. Otherwise the game uses its tracker copy time and reports **Tracker input time**. That interval omits camera delay before the copy. A late result remains eligible for the later-point score. The image and hip-relative 3D overlays clear on the next browser redraw at or after the cutoff. Replay, still-image and simulated forecasts use their source clocks.
 - The recorder submits one image at a time. Frame callbacks identify new images and space grabs at least 50 ms apart. Polling waits 90 ms after a result or unsuccessful check and uses the displayed-frame count where available. With either frame API, a gap releases tracking, hides the overlay and shows **Camera on. Waiting for video.** after 1.2 seconds. A gap of about 15 seconds stops the camera. A stationary limb still tracks if new images arrive. Clock-only browsers may retain tracking on a held image. Use **Stop camera** and **Start camera** to recover. Manual movement stays available.
 - A take retains time-stamped pose samples in the current tab. In the motion recorder, select **Record take** and choose **Finish take** before changing limbs to keep the take. A limb change cancels an unfinished recording. Use **F** and **replay my take** to replay the saved poses with video off.
 - The browser runs the original 32-channel, four-head attention block with the stored FP32 weights for landmark movement and next-unit probabilities. Point forecasts use a model fitted to optical animal tracks. [The recorded-image test](technical.html#camera-test) scores predictions against projected optical joint positions. Type **raise my right hand above my shoulder** for a virtual goal, or use **Virtual brain** to score invented spike histories. The separate fingertip task uses the [local model launcher](START.html#local-model). The camera estimates positions in the image plane and the game simulates its brain and muscle activity. [Checkpoint and source details](scene/src/joint/model/NOTICE.html)
@@ -73,6 +243,6 @@ A take needs two accepted observations of any one selected part. It keeps per-pa
 
 ## Shared engine and assets
 
-Both editions use the same simulation, region picking, body rig, materials, tutorial and camera. Lite’s compressed files reduce transfer by 996,262 bytes across the five mesh packs, index and rig. The separate decoder adds 142,385 bytes when the browser lacks built-in support. The decoded bytes are identical. [Pack checks and local launchers](lite/README.md).
+Both editions use the original simulation, joint rig, motor-area selection and tutorial. The lightweight setting reduces body triangles and drawing resolution. [Pack checks and local launchers](lite/README.md).
 
 Joint and muscle behaviour approximates the displayed anatomy. The electrical activity is illustrative and unitless. It comes from the simulation and is not a recorded brain signal. [Credits and licences](CREDITS-AND-LICENCES.md).

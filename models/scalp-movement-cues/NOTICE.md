@@ -1,0 +1,9 @@
+# Sources and reuse
+
+Gerwin Schalk and the Wadsworth BCI R&D programme contributed PhysioNet’s EEG Motor Movement/Imagery Dataset, version 1.0.0. It is distributed under the Open Data Commons Attribution License v1.0. The excerpts are derived from the original EDF+ files using rereferencing, band filtering and covariance calculation.
+
+Clemens Brunner, Robert Leeb, Gernot Müller-Putz, Alois Schlögl and Gert Pfurtscheller described the Graz BCI Competition IV dataset 2a. Its distributor lists CC BY-ND 4.0. The model was trained on PhysioNet. Graz contributed only external evaluation statistics to this release. BodyParts3D, © The Database Center for Life Science, provides the reference cranial geometry under CC BY 4.0. The nominal site locations are the matching labels from the previously credited Grasping Box reference layout. They are illustrative for each EEG participant.
+
+HOT3D supplied camera and optical hand estimates for a separate comparison of the optional camera exercise. These clips contain object handling and carry their original terms. The public exercise includes only aggregate results from that comparison. Project-authored code and contributions use CC0. Data, inherited components, references and third-party assets retain their own terms.
+
+[PhysioNet recordings and task instructions](https://physionet.org/content/eegmmidb/1.0.0/) · [PhysioNet data licence](https://physionet.org/content/eegmmidb/view-license/1.0.0/) · [Graz recording protocol](https://lampz.tugraz.at/~bci/database/001-2014/description.pdf) · [Graz data and reuse terms](https://bnci-horizon-2020.eu/database/data-sets) · [HOT3D hand tracking](https://facebookresearch.github.io/hot3d/) · [BodyParts3D atlas](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) · [Grasping Box electrode reference](https://doi.org/10.17605/OSF.IO/RSV4Z)

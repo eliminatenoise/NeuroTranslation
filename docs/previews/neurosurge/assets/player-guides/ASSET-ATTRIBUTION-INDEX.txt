@@ -311,7 +311,7 @@ Exact sha256 values are in SHA256SUMS. See CREDITS-AND-LICENCES.md.
 
 ## packets/bodyparts3d-head-r1 (10 meshes, listed in packets/bodyparts3d-head-r1/HEAD-MESH-MANIFEST.json)
 
-Added in R558 (builder FA, user Message 20): byte-exact members of the same official BodyParts3D 4.0 archive (CC BY 4.0, DBCLS), not in SHA256SUMS yet (that file is regenerated at release).
+The head meshes come from the BodyParts3D 4.0 archive (CC BY 4.0, DBCLS).
 
 | File | BodyParts3D ID | Structure (embedded source name) | Concept | Group |
 | --- | --- | --- | --- | --- |
@@ -328,7 +328,7 @@ Added in R558 (builder FA, user Message 20): byte-exact members of the same offi
 
 ## packets/bodyparts3d-cerebral-arteries-r1 (80 meshes, listed in packets/bodyparts3d-cerebral-arteries-r1/CEREBRAL-ARTERIES-MESH-MANIFEST.json)
 
-Added on 18 November 2026 (package VESSELS, owner: "let's get the vascularity right, especially with the cerebral veins"): byte-exact members of the same official BodyParts3D 4.0 archive (CC BY 4.0, DBCLS), not in SHA256SUMS yet (that file is regenerated at release). The veins and sinuses drawn on the brain are project code (scene/src/ns-vessels.mjs), not BodyParts3D data.
+The cerebral artery meshes come from the BodyParts3D 4.0 archive (CC BY 4.0, DBCLS). The veins and sinuses drawn on the brain are project code (`scene/src/ns-vessels.mjs`).
 
 | File | BodyParts3D ID | Structure (embedded source name) | Concept | Group |
 | --- | --- | --- | --- | --- |
@@ -790,3 +790,5 @@ Added on 18 November 2026 (package VESSELS): DERIVED data, CC BY 4.0 as its sour
 The whole-body marker recordings in `assets/spatial-motion/` come from the Carnegie Mellon Graphics Lab Motion Capture Database, trials 02_06, 13_11 and 132_23. Funding came from NSF EIA-0196217. The database permits copying, modification and redistribution. Its terms prohibit direct resale of the data, including converted copies. The three trial files record the original source hashes. The project code licence applies separately. [Data use terms](http://mocap.cs.cmu.edu/faqs.php) · [Local credits](CREDITS-AND-LICENCES.md)
 
 - **Walking forecast.** Fitted right heel and force-plate parameters, derived from Schreiber and Moissenet’s version 8 gait measurements (CC BY 4.0), and an invented input. [Source and licence](scene/src/activity/gait-pair/SOURCES.md)
+
+The lightweight anatomy in lite/mobile-packs derives from the five detailed packs above. It retains their source identifiers and rights notices. The build in tools/mobile-mesh/build-mobile-packs.mjs reduces the displayed surface triangles while retaining the original point coordinates and body rig.

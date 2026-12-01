@@ -2,23 +2,24 @@
   "version": "2026-11-21",
   "status": "Working drafts",
   "manifest": "current/manifest.json",
-  "manifest_sha256": "8d2de2d903a5b63ccb4029175a84c2bd608a431eb3e8874966e07ba89fa38964",
+  "manifest_sha256": "27a6b559b33ebdd2c371bdacb68d09a4d4f65e3a779bd42fb19e60d67fa6047c",
   "matching_public_source_bundle_provided": true,
-  "source_scope": "The complete source of the four PDFs (91 files: TeX, bibliography, figure, fonts and tools), the build script, and the ledger and small result files its number check reads. The TeX engine and its package files are named in the ZIP, not included.",
+  "source_scope": "The complete source of the four PDFs (93 files: TeX, bibliography, figure, fonts and tools), the build script, and the ledger and small result files its number check reads. The TeX engine and its package files are named in the ZIP, not included.",
   "download_bundle": {
     "path": "downloads/NeuroTranslation-Brain2Body-Papers.zip",
-    "bytes": 874335,
-    "sha256": "f62fcc18fb01c52fa0c9fcda8111ea657c349a05f4b11212020e6addf9426a30",
+    "bytes": 890559,
+    "sha256": "ba908c66820dd699fb9c170e2efb71db338ea9d53b41a966e039ab7d683740c6",
     "checksum": "downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256",
     "members": 19,
     "extraction_folder": "NeuroTranslation-Brain2Body-Papers"
   },
   "selected_manuscript_source": {
     "path": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-    "bytes": 2536430,
-    "sha256": "b8ae503bdb6680971c92cb3073b7865042919eaba98718bf1b251bcc8b1083fc",
+    "bytes": 2542699,
+    "sha256": "decf3ec4b4c5e9f92f33c8dc512a5a9d2682b491c820ab171af7e947b57fcc2e",
     "checksum": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip.sha256",
-    "members": 107,
+    "members": 109,
     "extraction_folder": "NeuroTranslation-Brain2Body-Papers-Source"
-  }
+  },
+  "edition_naming_revision": "2026-11-29"
 }

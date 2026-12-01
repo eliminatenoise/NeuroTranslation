@@ -1,0 +1,75 @@
+{
+  "model": "NeuroTranslate 0.1 grasp forecast",
+  "format": 1,
+  "choices": {
+    "0": {
+      "neural": {
+        "muscle": "frozen_neural",
+        "electrodes": "last_count"
+      },
+      "body": {
+        "muscle": "compact_body",
+        "electrodes": "compact_body"
+      },
+      "combined": {
+        "muscle": "compact_body",
+        "electrodes": "last_count"
+      }
+    },
+    "1": {
+      "neural": {
+        "muscle": "adapted_neural",
+        "electrodes": "frozen_neural"
+      },
+      "body": {
+        "muscle": "compact_body",
+        "electrodes": "compact_body"
+      },
+      "combined": {
+        "muscle": "compact_body",
+        "electrodes": "compact_combined"
+      }
+    },
+    "2": {
+      "neural": {
+        "muscle": "frozen_neural",
+        "grip": "mean",
+        "wrist": "mean"
+      },
+      "body": {
+        "muscle": "compact_body",
+        "grip": "linear_body",
+        "wrist": "compact_body"
+      },
+      "combined": {
+        "muscle": "compact_body",
+        "grip": "linear_body",
+        "wrist": "compact_body"
+      }
+    }
+  },
+  "selected_passes": 1,
+  "selected_update": 6,
+  "attempted_updates": 24,
+  "compact_parameters": 76098,
+  "context_seed": 2026112920,
+  "research_files": {
+    "grasp-recurrence.safetensors": "a68b6a94bfc79785e7f3bd1267b458c60f3a47803755b57ec07cd5784c27640b",
+    "frozen-head.safetensors": "1246c2ce294877cf4a0375e9456459f2c1f230e7585d9dce9f3218686a47cc41",
+    "adapted-head.safetensors": "1365ce8fe558d5685a04fee111e6c0c1c2f083146fa9fae973e37d1e14c83615",
+    "published/demo.py": "f999b768e7e84b5ecf02da4032841f5fc6f57887b76121fb479ecb9506cd6f2e",
+    "published/SHA256SUMS": "18a8cc4842694551c21e7bee00969bb049f037af6466f465f1cf278ed24bc160"
+  },
+  "compact_files": {
+    "scale.npz": "f29980372773b6ef264ba125228101509146da0f0071711022f7e1a524640828",
+    "linear.npz": "9240e74dcc52cabaf3dc0528ad84545c5290c074d3ce2708dcef1bec2abfb126",
+    "compact.safetensors": "01aadfc2193ad68a5727c75b575b12289d5503cf109b670c86ebac38bdfae36f",
+    "small-context.safetensors": "e3b03b4a893147369816fa2b9596f37cd0772b8fd2edb2d680b866b37d6d26a4",
+    "grasp_compact.py": "75ef1f3235793b0d360d51d9e06b629b7dba9945d352528593ba21b00e31f3ce",
+    "grasp_context.py": "d9e4d577b5cc20aff8fc5bc1529646cee6d4381c1c559bf6970597bf79bd51a6",
+    "grasp_forecast.py": "ede0c435570470f3c15d8745d38b8239534c5b54a59da902d46128959b7c98e8"
+  },
+  "published_readout": "010d275573c7c5c32b547c4bfad363e64d4bd5b1827a82fada10935bcf32097d",
+  "base": "thinkingmachines/TML-d24-varloop-research",
+  "revision": "657b53ba5da7baefe9ff15dca5cd25f5bd3dbaa2"
+}

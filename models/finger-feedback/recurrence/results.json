@@ -1,0 +1,177 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.19453843",
+  "input_histories": 60,
+  "people": 5,
+  "published_five_and_refitted_eight": {
+    "camera": {
+      "available": 60,
+      "scored_angle_times": 60,
+      "scored_band_times": 60,
+      "mean": {
+        "five": {
+          "angle": 14.642294196372864,
+          "band": 0.30001230091623193
+        },
+        "eight": {
+          "angle": 13.836557825682394,
+          "band": 0.29692004500345015
+        }
+      }
+    },
+    "band": {
+      "available": 60,
+      "scored_angle_times": 60,
+      "scored_band_times": 60,
+      "mean": {
+        "five": {
+          "angle": 25.94089225057191,
+          "band": 0.2001662398533493
+        },
+        "eight": {
+          "angle": 24.89810555696844,
+          "band": 0.22105976111100367
+        }
+      }
+    },
+    "all": {
+      "available": 60,
+      "scored_angle_times": 60,
+      "scored_band_times": 60,
+      "mean": {
+        "five": {
+          "angle": 14.317464619531396,
+          "band": 0.20216750081047738
+        },
+        "eight": {
+          "angle": 14.419536883384316,
+          "band": 0.1978744384328214
+        }
+      }
+    }
+  },
+  "fit_people": 12,
+  "development_people": 3,
+  "passes": [
+    1,
+    3,
+    5,
+    8,
+    12
+  ],
+  "development_score_by_passes": {
+    "1": 0.6428233390396092,
+    "3": 0.6502342257474177,
+    "5": 0.6188220382908276,
+    "8": 0.6088677560737537,
+    "12": 0.6205921914483037
+  },
+  "matched_references": {
+    "camera": {
+      "mean_reference_error": {
+        "angle": {
+          "compact": 12.529026320709121,
+          "last_or_training_mean": 12.879124052259655,
+          "last_or_training_median": 12.879124052259655
+        },
+        "band": {
+          "compact": 0.26241097450256345,
+          "last_or_training_mean": 0.27610766142606735,
+          "last_or_training_median": 0.27610766142606735
+        }
+      },
+      "eight_minus_five": {
+        "angle": {
+          "difference": -0.8057363706904713,
+          "improved_people": 4,
+          "people": 5,
+          "resample_95": [
+            -1.583980425787205,
+            -0.06988182900925928
+          ]
+        },
+        "band": {
+          "difference": -0.0030922559127817386,
+          "improved_people": 4,
+          "people": 5,
+          "resample_95": [
+            -0.023808808551871924,
+            0.025164814396567203
+          ]
+        }
+      }
+    },
+    "band": {
+      "mean_reference_error": {
+        "angle": {
+          "compact": 21.386062196095782,
+          "last_or_training_mean": 20.523772354125974,
+          "last_or_training_median": 20.523772354125974
+        },
+        "band": {
+          "compact": 0.1809310692052047,
+          "last_or_training_mean": 0.15658518945177397,
+          "last_or_training_median": 0.15658518945177397
+        }
+      },
+      "eight_minus_five": {
+        "angle": {
+          "difference": -1.0427866936034689,
+          "improved_people": 4,
+          "people": 5,
+          "resample_95": [
+            -2.2576966193409853,
+            -0.10412568997669922
+          ]
+        },
+        "band": {
+          "difference": 0.02089352125765439,
+          "improved_people": 2,
+          "people": 5,
+          "resample_95": [
+            0.003650992608790771,
+            0.0402606833897491
+          ]
+        }
+      }
+    },
+    "all": {
+      "mean_reference_error": {
+        "angle": {
+          "compact": 12.449058771133423,
+          "last_or_training_mean": 12.879124052259655,
+          "last_or_training_median": 12.879124052259655
+        },
+        "band": {
+          "compact": 0.1729020742078622,
+          "last_or_training_mean": 0.15658518945177397,
+          "last_or_training_median": 0.15658518945177397
+        }
+      },
+      "eight_minus_five": {
+        "angle": {
+          "difference": 0.10207226385292074,
+          "improved_people": 3,
+          "people": 5,
+          "resample_95": [
+            -0.29439915585927706,
+            0.6938657097564569
+          ]
+        },
+        "band": {
+          "difference": -0.0042930623776559875,
+          "improved_people": 3,
+          "people": 5,
+          "resample_95": [
+            -0.016865164448554838,
+            0.008279039693242863
+          ]
+        }
+      }
+    }
+  },
+  "paired_uncertainty": "Percentile interval across all 3,125 resamples of five paired participant means with replacement. Each person has twelve matched histories. The five participants were previously examined.",
+  "reference_rule": "Carry the last observed target forward if it was available. Otherwise use the median of the fitting participants’ individual medians for that target.",
+  "field_aliases": {
+    "last_or_training_mean": "Historical field name for last_or_training_median. Both store the same measured error and used the participant-balanced median."
+  }
+}

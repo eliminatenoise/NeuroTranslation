@@ -1,9 +1,10 @@
 // Classic worker because the official WASM loader uses importScripts.
 let detector;
-let poseForSelection, observedWrists, observedArmGeometry, observedLimbPaths, limbVisible;
+let bodyPose, poseForSelection, observedWrists, observedArmGeometry, observedLimbPaths, limbVisible;
 let handDetector, loadHandDetector, followHands, handSelections;
 let startingHandDetector, handUnavailable = false;
 let handRecovery, handHistory, loadHandAnchors, startingHandAnchors, handAnchors;
+let handSearch;
 let anchorsUnavailable = false;
 let runningMode = 'VIDEO';
 
@@ -22,6 +23,7 @@ self.onmessage = async ({ data }) => {
       ({ followHands, handSelections } = await import('./hand-pose.mjs'));
       const {createHandRecovery} = await import('./hand-recovery.mjs');
       const {createHandHistory} = await import('./hand-history.mjs');
+      const {createHandSearch} = await import('./hand-search.mjs');
       const {createLimbEvidence} = await import('./limb-evidence.mjs');
       limbVisible = createLimbEvidence();
       const asset = path => new URL(path, self.location.href).href;
@@ -46,6 +48,7 @@ self.onmessage = async ({ data }) => {
       const loadOptionalHandDetector = canvas => loadHand('GPU', canvas);
       handRecovery = createHandRecovery(loadOptionalHandDetector);
       handHistory = createHandHistory(loadOptionalHandDetector);
+      handSearch = createHandSearch();
       const loadPose = (mode, delegate = 'CPU', canvas) => PoseLandmarker.createFromOptions(fileset, {
         baseOptions: { modelAssetPath: asset('vendor/pose_landmarker_lite.task'), delegate }, canvas,
         runningMode: mode, numPoses: 1, outputSegmentationMasks: false,
@@ -70,6 +73,7 @@ self.onmessage = async ({ data }) => {
       try {
         let hands, handStatus, missingHands = false;
         const wantsHands = Object.hasOwn(handSelections, limb);
+      if (!wantsHands || !data.searchHands) handSearch.reset();
         const wait = data.waitForHand === true;
         if (wantsHands) {
           // The optional model must not delay a later arm or leg selection.
@@ -79,7 +83,9 @@ self.onmessage = async ({ data }) => {
           // A finite picture sequence needs its tracker before the first sample.
           if (wait) await startingHandDetector;
           if (handDetector && !handUnavailable) {
-            try { hands = followHands(handDetector.detect(frame), limb); }
+            try {
+              hands = followHands(handDetector.detect(frame), limb, data.fingerAngles === true);
+            }
             catch { handUnavailable = true; }
           }
           handStatus = handUnavailable ? 'unavailable' : !handDetector ? 'loading' : undefined;
@@ -98,7 +104,7 @@ self.onmessage = async ({ data }) => {
                   else {
                     const arms = poseForSelection(points, frame.width, frame.height, 'bothArms', side =>
                       limbVisible(frame, points, side, false));
-                    hands = handRecovery.recover(frame, points, arms, limb, hands);
+                    hands = handRecovery.recover(frame, points, arms, limb, hands, data.fingerAngles === true);
                   }
                 } catch {
                   disableHandAnchors();
@@ -106,16 +112,17 @@ self.onmessage = async ({ data }) => {
               }
             }
             if (hands) {
-              hands = handHistory.keep(hands, frame, limb, selection, timestamp);
+              hands = handHistory.keep(hands, frame, limb, selection, timestamp, data.fingerAngles === true);
+              if (data.searchHands) hands = handSearch.search(hands,frame,limb,selection,timestamp,handDetector,data.fingerAngles === true);
             }
             self.postMessage({type: 'pose', result: hands?.pose ?? null, selection, timestamp,
-              limbPaths: hands?.paths, handStatus});
+              limbPaths: hands?.paths, handStatus, ...(hands?.fingerAngles && {fingerAngles: hands.fingerAngles, fingerSources: hands.fingerSources})});
             return;
           }
         }
         // An occluded knee can inherit the other shin's position from VIDEO
         // tracking across frames. Identify the two knees anew in each image.
-        const checkBothFeet = limb === 'bothKnees' || limb === 'armsAndKnees';
+        const checkBothFeet = limb === 'bothKnees' || limb === 'armsAndKnees' || limb === 'bodyPose';
         const mode = checkBothFeet || data.independent ? 'IMAGE' : 'VIDEO';
         if (runningMode !== mode) {
           await detector.setOptions({runningMode: mode});
@@ -129,13 +136,21 @@ self.onmessage = async ({ data }) => {
         let arms;
         if (missingHands && points) {
           arms = selectedPose('bothArms');
-          hands = handRecovery.recover(frame, points, arms, limb, hands);
+          hands = handRecovery.recover(frame, points, arms, limb, hands, data.fingerAngles === true);
         }
         if (wantsHands && hands) {
-          hands = handHistory.keep(hands, frame, limb, selection, timestamp);
+          hands = handHistory.keep(hands, frame, limb, selection, timestamp, data.fingerAngles === true);
+        if (data.searchHands) hands = handSearch.search(hands,frame,limb,selection,timestamp,handDetector,data.fingerAngles === true);
         }
-        const result = wantsHands ? hands?.pose ?? null : selectedPose(limb);
+        let body;
+        if (limb === 'bodyPose') {
+          bodyPose ??= (await import('./body-pose.mjs')).bodyPose;
+          body = bodyPose(points, pose.worldLandmarks?.[0], frame.width, frame.height, hasDetail);
+        }
+        const result = body ? body.result : wantsHands ? hands?.pose ?? null : selectedPose(limb);
         const message = {type: 'pose', result, selection, timestamp};
+        if (body) message.bodyConfidence = body.confidence;
+        if (hands?.fingerAngles) { message.fingerAngles = hands.fingerAngles; message.fingerSources = hands.fingerSources; }
         if (handStatus) message.handStatus = handStatus;
         if (data.limbPaths === true && result) message.limbPaths = hands ? hands.paths : observedLimbPaths(points, result);
         if (data.jointPoints === true) {
@@ -151,6 +166,17 @@ self.onmessage = async ({ data }) => {
           if (!wrists?.leftArm) xy[15] = null;
           if (!Number.isFinite(wrists?.joints?.r_elbow_flex)) xy[16] = null;
           message.xy = xy;
+          if (data.spatialPoints === true) {
+            // The pose model estimates hip-relative coordinates in metres.
+            // Only return sites supported by this frame's image tracking.
+            const modelPoints = pose.worldLandmarks?.[0];
+            message.xyz = [11,12,13,14,15,16,23,24,25,26,27,28].map(i => {
+              const p = modelPoints?.[i];
+              return xy[i] && p && [p.x,p.y,p.z].every(Number.isFinite)
+                ? [1000*p.x,1000*p.y,1000*p.z] : null;
+            });
+          }
+
         }
         if (data.captureWrists === true && (result?.leftArm || Number.isFinite(result?.joints?.r_elbow_flex))) {
           message.wrists = observedWrists(points, frame.width, frame.height, result);

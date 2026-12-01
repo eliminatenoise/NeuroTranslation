@@ -1,0 +1,898 @@
+{
+  "dataset": "https://zenodo.org/records/21840566",
+  "paper": "https://doi.org/10.1038/s41597-026-08140-z",
+  "data_licence": "CC BY 4.0",
+  "evaluations": {
+    "isolated_foot": {
+      "people": 3,
+      "windows": 3,
+      "trials": 3,
+      "gaps_ms": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120
+      ],
+      "primary_gaps_ms": [
+        20,
+        40,
+        60,
+        100,
+        120
+      ],
+      "per_gap": {
+        "0": {
+          "mae_N_s": {
+            "candidate": 2.8531025351508226,
+            "two_gap": 2.8531025351508226,
+            "hold": 3.344641203703714,
+            "recent_trend": 4.562291666666677,
+            "unblended_route": 2.8531025351508226
+          },
+          "candidate_comparisons": {
+            "two_gap": {
+              "gain_ns": 0.0,
+              "paired_percentile_95_ns": [
+                0.0,
+                0.0
+              ],
+              "people_improved": 0,
+              "people_equal": 3,
+              "people_worse": 0
+            },
+            "hold": {
+              "gain_ns": 0.4915386685528915,
+              "paired_percentile_95_ns": [
+                -1.0923078286403722,
+                2.6620397412489183
+              ],
+              "people_improved": 1,
+              "people_equal": 0,
+              "people_worse": 2
+            },
+            "recent_trend": {
+              "gain_ns": 1.709189131515854,
+              "paired_percentile_95_ns": [
+                -2.408222180492217,
+                7.246761963471144
+              ],
+              "people_improved": 2,
+              "people_equal": 0,
+              "people_worse": 1
+            },
+            "unblended_route": {
+              "gain_ns": 0.0,
+              "paired_percentile_95_ns": [
+                0.0,
+                0.0
+              ],
+              "people_improved": 0,
+              "people_equal": 3,
+              "people_worse": 0
+            }
+          }
+        },
+        "20": {
+          "mae_N_s": {
+            "candidate": 4.684169373233144,
+            "two_gap": 10.220892757318792,
+            "hold": 3.3488657407407536,
+            "recent_trend": 8.487648533950638,
+            "unblended_route": 5.17135891332465
+          },
+          "candidate_comparisons": {
+            "two_gap": {
+              "gain_ns": 5.536723384085648,
+              "paired_percentile_95_ns": [
+                -7.072530016432701,
+                19.06769240331014
+              ],
+              "people_improved": 2,
+              "people_equal": 0,
+              "people_worse": 1
+            },
+            "hold": {
+              "gain_ns": -1.3353036324923901,
+              "paired_percentile_95_ns": [
+                -3.5354531845316615,
+                0.8465989321384058
+              ],
+              "people_improved": 1,
+              "people_equal": 0,
+              "people_worse": 2
+            },
+            "recent_trend": {
+              "gain_ns": 3.8034791607174947,
+              "paired_percentile_95_ns": [
+                0.12434960491609104,
+                8.045730876582851
+              ],
+              "people_improved": 3,
+              "people_equal": 0,
+              "people_worse": 0
+            },
+            "unblended_route": {
+              "gain_ns": 0.4871895400915065,
+              "paired_percentile_95_ns": [
+                -0.12094270459120082,
+                1.0774465842183432
+              ],
+              "people_improved": 2,
+              "people_equal": 0,
+              "people_worse": 1
+            }
+          }
+        },
+        "40": {
+          "mae_N_s": {
+            "candidate": 3.8701832272246173,
+            "two_gap": 9.512868414463973,
+            "hold": 2.6148958333333474,
+            "recent_trend": 10.598923611111125,
+            "unblended_route": 4.414267208389387
+          },
+          "candidate_comparisons": {
+            "two_gap": {
+              "gain_ns": 5.642685187239357,
+              "paired_percentile_95_ns": [
+                -3.998502297994655,
+                17.286479501241047
+              ],
+              "people_improved": 2,
+              "people_equal": 0,
+              "people_worse": 1
+            },
+            "hold": {
+              "gain_ns": -1.2552873938912699,
+              "paired_percentile_95_ns": [
+                -3.9378368193108386,
+                0.7866214430908229
+              ],
+              "people_improved": 1,
+              "people_equal": 0,
+              "people_worse": 2
+            },
+            "recent_trend": {
+              "gain_ns": 6.7287403838865085,
+              "paired_percentile_95_ns": [
+                4.786742083435094,
+                10.230950146794513
+              ],
+              "people_improved": 3,
+              "people_equal": 0,
+              "people_worse": 0
+            },
+            "unblended_route": {
+              "gain_ns": 0.54408398116477,
+              "paired_percentile_95_ns": [
+                0.05554793360729349,
+                1.0141558928426093
+              ],
+              "people_improved": 3,
+              "people_equal": 0,
+              "people_worse": 0
+            }
+          }
+        },
+        "60": {
+          "mae_N_s": {
+            "candidate": 3.4192430355172525,
+            "two_gap": 6.2280682028754315,
+            "hold": 1.5942245370370405,
+            "recent_trend": 7.362175925925946,
+            "unblended_route": 3.9149335088451167
+          },
+          "candidate_comparisons": {
+            "two_gap": {
+              "gain_ns": 2.808825167358179,
+              "paired_percentile_95_ns": [
+                -0.8839963457607496,
+                10.033374528401694
+              ],
+              "people_improved": 1,
+              "people_equal": 0,
+              "people_worse": 2
+            },
+            "hold": {
+              "gain_ns": -1.825018498480212,
+              "paired_percentile_95_ns": [
+                -3.1991493146484373,
+                -0.46248103213772396
+              ],
+              "people_improved": 0,
+              "people_equal": 0,
+              "people_worse": 3
+            },
+            "recent_trend": {
+              "gain_ns": 3.9429328904086938,
+              "paired_percentile_95_ns": [
+                -2.335260425759543,
+                7.6055803104549184
+              ],
+              "people_improved": 2,
+              "people_equal": 0,
+              "people_worse": 1
+            },
+            "unblended_route": {
+              "gain_ns": 0.4956904733278642,
+              "paired_percentile_95_ns": [
+                0.06606871887682075,
+                0.9639813704427098
+              ],
+              "people_improved": 3,
+              "people_equal": 0,
+              "people_worse": 0
+            }
+          }
+        },
+        "80": {
+          "mae_N_s": {
+            "candidate": 3.9623056910554033,
+            "two_gap": 3.663892279210067,
+            "hold": 1.378946759259262,
+            "recent_trend": 7.523005401234568,
+            "unblended_route": 3.9623056910554033
+          },
+          "candidate_comparisons": {
+            "two_gap": {
+              "gain_ns": -0.2984134118453361,
+              "paired_percentile_95_ns": [
+                -1.5914377453016328,
+                0.399200439453125
+              ],
+              "people_improved": 2,
+              "people_equal": 0,
+              "people_worse": 1
+            },
+            "hold": {
+              "gain_ns": -2.583358931796141,
+              "paired_percentile_95_ns": [
+                -5.305016280653177,
+                0.41868230464951495
+              ],
+              "people_improved": 1,
+              "people_equal": 0,
+              "people_worse": 2
+            },
+            "recent_trend": {
+              "gain_ns": 3.5606997101791644,
+              "paired_percentile_95_ns": [
+                1.7494747732078224,
+                4.699323997124573
+              ],
+              "people_improved": 3,
+              "people_equal": 0,
+              "people_worse": 0
+            },
+            "unblended_route": {
+              "gain_ns": 0.0,
+              "paired_percentile_95_ns": [
+                0.0,
+                0.0
+              ],
+              "people_improved": 0,
+              "people_equal": 3,
+              "people_worse": 0
+            }
+          }
+        },
+        "100": {
+          "mae_N_s": {
+            "candidate": 4.160283879904732,
+            "two_gap": 3.4003855250397783,
+            "hold": 1.891423611111101,
+            "recent_trend": 7.678049768518549,
+            "unblended_route": 4.484406775446679
+          },
+          "candidate_comparisons": {
+            "two_gap": {
+              "gain_ns": -0.7598983548649536,
+              "paired_percentile_95_ns": [
+                -2.461497915407307,
+                1.4717171339884416
+              ],
+              "people_improved": 1,
+              "people_equal": 0,
+              "people_worse": 2
+            },
+            "hold": {
+              "gain_ns": -2.268860268793631,
+              "paired_percentile_95_ns": [
+                -6.546390423041444,
+                1.4107107801656014
+              ],
+              "people_improved": 1,
+              "people_equal": 0,
+              "people_worse": 2
+            },
+            "recent_trend": {
+              "gain_ns": 3.517765888613817,
+              "paired_percentile_95_ns": [
+                -1.4153803301717147,
+                9.451856104736404
+              ],
+              "people_improved": 2,
+              "people_equal": 0,
+              "people_worse": 1
+            },
+            "unblended_route": {
+              "gain_ns": 0.3241228955419473,
+              "paired_percentile_95_ns": [
+                -0.20153011145222877,
+                0.9351986318630665
+              ],
+              "people_improved": 2,
+              "people_equal": 0,
+              "people_worse": 1
+            }
+          }
+        },
+        "120": {
+          "mae_N_s": {
+            "candidate": 4.860375128876176,
+            "two_gap": 4.487937913548893,
+            "hold": 2.97105324074073,
+            "recent_trend": 10.17768518518522,
+            "unblended_route": 5.1302782557526685
+          },
+          "candidate_comparisons": {
+            "two_gap": {
+              "gain_ns": -0.3724372153272828,
+              "paired_percentile_95_ns": [
+                -1.5233725372483988,
+                1.5622383000481506
+              ],
+              "people_improved": 1,
+              "people_equal": 0,
+              "people_worse": 2
+            },
+            "hold": {
+              "gain_ns": -1.8893218881354459,
+              "paired_percentile_95_ns": [
+                -6.439053372073701,
+                2.7523986607876196
+              ],
+              "people_improved": 1,
+              "people_equal": 0,
+              "people_worse": 2
+            },
+            "recent_trend": {
+              "gain_ns": 5.3173100563090445,
+              "paired_percentile_95_ns": [
+                -1.2625609531202429,
+                14.247821627926385
+              ],
+              "people_improved": 2,
+              "people_equal": 0,
+              "people_worse": 1
+            },
+            "unblended_route": {
+              "gain_ns": 0.26990312687649265,
+              "paired_percentile_95_ns": [
+                -0.39319980868394566,
+                0.9198647674391012
+              ],
+              "people_improved": 2,
+              "people_equal": 0,
+              "people_worse": 1
+            }
+          }
+        }
+      },
+      "primary": {
+        "mae_N_s": {
+          "candidate": 4.198850928951185,
+          "two_gap": 6.7700305626493735,
+          "hold": 2.4840925925925945,
+          "recent_trend": 8.860896604938295,
+          "unblended_route": 4.623048932351701
+        },
+        "candidate_comparisons": {
+          "two_gap": {
+            "gain_ns": 2.571179633698189,
+            "paired_percentile_95_ns": [
+              -1.7519959121914344,
+              8.714851922505696
+            ],
+            "people_improved": 2,
+            "people_equal": 0,
+            "people_worse": 1
+          },
+          "hold": {
+            "gain_ns": -1.71475833635859,
+            "paired_percentile_95_ns": [
+              -3.3461144788614665,
+              1.0667697568089454
+            ],
+            "people_improved": 1,
+            "people_equal": 0,
+            "people_worse": 2
+          },
+          "recent_trend": {
+            "gain_ns": 4.662045675987111,
+            "paired_percentile_95_ns": [
+              0.6791368426063906,
+              7.033849641508937
+            ],
+            "people_improved": 3,
+            "people_equal": 0,
+            "people_worse": 0
+          },
+          "unblended_route": {
+            "gain_ns": 0.42419800340051594,
+            "paired_percentile_95_ns": [
+              -0.11881119444865207,
+              0.9821294493611656
+            ],
+            "people_improved": 2,
+            "people_equal": 0,
+            "people_worse": 1
+          }
+        }
+      },
+      "strongest_fixed_comparator": "hold",
+      "gates": {
+        "matched_model_gain_at_least_3pct": true,
+        "beats_hold": false,
+        "every_gap_at_most_3pct_worse_than_matched": false,
+        "strongest_fixed_comparator_gain_at_least_2pct": false,
+        "paired_interval_beats_strongest": false
+      },
+      "meets_all_gates": false,
+      "paired_bootstrap": {
+        "unit": "participant",
+        "draws": 4000,
+        "seed": 3469
+      }
+    },
+    "loaded_plate": {
+      "people": 43,
+      "windows": 677,
+      "trials": 168,
+      "gaps_ms": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120
+      ],
+      "primary_gaps_ms": [
+        20,
+        40,
+        60,
+        100,
+        120
+      ],
+      "per_gap": {
+        "0": {
+          "mae_N_s": {
+            "candidate": 5.638076838804267,
+            "two_gap": 5.638076838804267,
+            "hold": 7.883128119234787,
+            "recent_trend": 7.448834428192897,
+            "unblended_route": 5.638076838804267
+          },
+          "candidate_comparisons": {
+            "two_gap": {
+              "gain_ns": 0.0,
+              "paired_percentile_95_ns": [
+                0.0,
+                0.0
+              ],
+              "people_improved": 0,
+              "people_equal": 43,
+              "people_worse": 0
+            },
+            "hold": {
+              "gain_ns": 2.24505128043052,
+              "paired_percentile_95_ns": [
+                1.4735367015007717,
+                3.0280074014504725
+              ],
+              "people_improved": 35,
+              "people_equal": 0,
+              "people_worse": 8
+            },
+            "recent_trend": {
+              "gain_ns": 1.81075758938863,
+              "paired_percentile_95_ns": [
+                0.8755779659214808,
+                2.745828783727897
+              ],
+              "people_improved": 33,
+              "people_equal": 0,
+              "people_worse": 10
+            },
+            "unblended_route": {
+              "gain_ns": 0.0,
+              "paired_percentile_95_ns": [
+                0.0,
+                0.0
+              ],
+              "people_improved": 0,
+              "people_equal": 43,
+              "people_worse": 0
+            }
+          }
+        },
+        "20": {
+          "mae_N_s": {
+            "candidate": 10.590954069441771,
+            "two_gap": 23.29719059039027,
+            "hold": 9.458218247841488,
+            "recent_trend": 10.96968779049895,
+            "unblended_route": 10.920265931601168
+          },
+          "candidate_comparisons": {
+            "two_gap": {
+              "gain_ns": 12.706236520948497,
+              "paired_percentile_95_ns": [
+                11.207522969124101,
+                14.195611061741658
+              ],
+              "people_improved": 43,
+              "people_equal": 0,
+              "people_worse": 0
+            },
+            "hold": {
+              "gain_ns": -1.1327358216002832,
+              "paired_percentile_95_ns": [
+                -2.0065654669973747,
+                -0.2918785587599602
+              ],
+              "people_improved": 13,
+              "people_equal": 0,
+              "people_worse": 30
+            },
+            "recent_trend": {
+              "gain_ns": 0.37873372105717884,
+              "paired_percentile_95_ns": [
+                -1.0454715718177272,
+                1.7628747098343658
+              ],
+              "people_improved": 25,
+              "people_equal": 0,
+              "people_worse": 18
+            },
+            "unblended_route": {
+              "gain_ns": 0.3293118621593969,
+              "paired_percentile_95_ns": [
+                0.18493925282393234,
+                0.476188876724921
+              ],
+              "people_improved": 33,
+              "people_equal": 0,
+              "people_worse": 10
+            }
+          }
+        },
+        "40": {
+          "mae_N_s": {
+            "candidate": 11.71385617297642,
+            "two_gap": 19.65164721959209,
+            "hold": 10.575540948953538,
+            "recent_trend": 17.056227650066727,
+            "unblended_route": 12.072366956985986
+          },
+          "candidate_comparisons": {
+            "two_gap": {
+              "gain_ns": 7.9377910466156685,
+              "paired_percentile_95_ns": [
+                6.767253052923561,
+                9.152105350375967
+              ],
+              "people_improved": 43,
+              "people_equal": 0,
+              "people_worse": 0
+            },
+            "hold": {
+              "gain_ns": -1.1383152240228824,
+              "paired_percentile_95_ns": [
+                -1.98976565752486,
+                -0.29933050859695154
+              ],
+              "people_improved": 12,
+              "people_equal": 0,
+              "people_worse": 31
+            },
+            "recent_trend": {
+              "gain_ns": 5.342371477090307,
+              "paired_percentile_95_ns": [
+                3.3999258385396205,
+                7.3367287395781
+              ],
+              "people_improved": 34,
+              "people_equal": 0,
+              "people_worse": 9
+            },
+            "unblended_route": {
+              "gain_ns": 0.3585107840095656,
+              "paired_percentile_95_ns": [
+                0.21233883276511947,
+                0.5020395216476573
+              ],
+              "people_improved": 33,
+              "people_equal": 0,
+              "people_worse": 10
+            }
+          }
+        },
+        "60": {
+          "mae_N_s": {
+            "candidate": 13.12964373682619,
+            "two_gap": 17.08460676442457,
+            "hold": 11.530519549259509,
+            "recent_trend": 29.502756644948928,
+            "unblended_route": 13.641887891183561
+          },
+          "candidate_comparisons": {
+            "two_gap": {
+              "gain_ns": 3.9549630275983816,
+              "paired_percentile_95_ns": [
+                3.16149289361313,
+                4.785563537114146
+              ],
+              "people_improved": 40,
+              "people_equal": 0,
+              "people_worse": 3
+            },
+            "hold": {
+              "gain_ns": -1.5991241875666802,
+              "paired_percentile_95_ns": [
+                -2.546598018531622,
+                -0.6699157930230611
+              ],
+              "people_improved": 11,
+              "people_equal": 0,
+              "people_worse": 32
+            },
+            "recent_trend": {
+              "gain_ns": 16.37311290812274,
+              "paired_percentile_95_ns": [
+                12.548219947062167,
+                20.513791280132143
+              ],
+              "people_improved": 40,
+              "people_equal": 0,
+              "people_worse": 3
+            },
+            "unblended_route": {
+              "gain_ns": 0.5122441543573721,
+              "paired_percentile_95_ns": [
+                0.35100098130242763,
+                0.6735566975206868
+              ],
+              "people_improved": 35,
+              "people_equal": 0,
+              "people_worse": 8
+            }
+          }
+        },
+        "80": {
+          "mae_N_s": {
+            "candidate": 16.424287004383356,
+            "two_gap": 16.606953327191757,
+            "hold": 12.99284292337976,
+            "recent_trend": 45.60254410024423,
+            "unblended_route": 16.424287004383356
+          },
+          "candidate_comparisons": {
+            "two_gap": {
+              "gain_ns": 0.18266632280840156,
+              "paired_percentile_95_ns": [
+                -0.4286661729137488,
+                0.7508812942774267
+              ],
+              "people_improved": 27,
+              "people_equal": 0,
+              "people_worse": 16
+            },
+            "hold": {
+              "gain_ns": -3.4314440810035958,
+              "paired_percentile_95_ns": [
+                -4.847205335396614,
+                -1.9758733429503796
+              ],
+              "people_improved": 12,
+              "people_equal": 0,
+              "people_worse": 31
+            },
+            "recent_trend": {
+              "gain_ns": 29.178257095860875,
+              "paired_percentile_95_ns": [
+                23.963798149664335,
+                34.739199527728864
+              ],
+              "people_improved": 42,
+              "people_equal": 0,
+              "people_worse": 1
+            },
+            "unblended_route": {
+              "gain_ns": 0.0,
+              "paired_percentile_95_ns": [
+                0.0,
+                0.0
+              ],
+              "people_improved": 0,
+              "people_equal": 43,
+              "people_worse": 0
+            }
+          }
+        },
+        "100": {
+          "mae_N_s": {
+            "candidate": 16.563587420837315,
+            "two_gap": 13.158931857412552,
+            "hold": 16.206705092721712,
+            "recent_trend": 52.210288217033025,
+            "unblended_route": 18.137733863072203
+          },
+          "candidate_comparisons": {
+            "two_gap": {
+              "gain_ns": -3.404655563424763,
+              "paired_percentile_95_ns": [
+                -4.391205004255417,
+                -2.4036265206500613
+              ],
+              "people_improved": 10,
+              "people_equal": 0,
+              "people_worse": 33
+            },
+            "hold": {
+              "gain_ns": -0.35688232811560283,
+              "paired_percentile_95_ns": [
+                -2.3562102372003872,
+                1.545535703841458
+              ],
+              "people_improved": 21,
+              "people_equal": 0,
+              "people_worse": 22
+            },
+            "recent_trend": {
+              "gain_ns": 35.64670079619571,
+              "paired_percentile_95_ns": [
+                29.25635732635148,
+                42.1032613280896
+              ],
+              "people_improved": 42,
+              "people_equal": 0,
+              "people_worse": 1
+            },
+            "unblended_route": {
+              "gain_ns": 1.5741464422348876,
+              "paired_percentile_95_ns": [
+                1.2545713267185217,
+                1.867903316842636
+              ],
+              "people_improved": 39,
+              "people_equal": 0,
+              "people_worse": 4
+            }
+          }
+        },
+        "120": {
+          "mae_N_s": {
+            "candidate": 15.737541860843397,
+            "two_gap": 16.77517590157894,
+            "hold": 21.604233165161666,
+            "recent_trend": 50.68848786751473,
+            "unblended_route": 16.603236636177574
+          },
+          "candidate_comparisons": {
+            "two_gap": {
+              "gain_ns": 1.0376340407355436,
+              "paired_percentile_95_ns": [
+                -0.8426948201936859,
+                2.8648429770149657
+              ],
+              "people_improved": 27,
+              "people_equal": 0,
+              "people_worse": 16
+            },
+            "hold": {
+              "gain_ns": 5.86669130431827,
+              "paired_percentile_95_ns": [
+                3.8878758441242907,
+                7.72581289365779
+              ],
+              "people_improved": 33,
+              "people_equal": 0,
+              "people_worse": 10
+            },
+            "recent_trend": {
+              "gain_ns": 34.95094600667133,
+              "paired_percentile_95_ns": [
+                28.32958946103553,
+                41.821473605194754
+              ],
+              "people_improved": 42,
+              "people_equal": 0,
+              "people_worse": 1
+            },
+            "unblended_route": {
+              "gain_ns": 0.8656947753341768,
+              "paired_percentile_95_ns": [
+                0.4723846418158879,
+                1.2474558829722941
+              ],
+              "people_improved": 31,
+              "people_equal": 0,
+              "people_worse": 12
+            }
+          }
+        }
+      },
+      "primary": {
+        "mae_N_s": {
+          "candidate": 13.547116652185021,
+          "two_gap": 17.993510466679684,
+          "hold": 13.875043400787582,
+          "recent_trend": 32.08548963401247,
+          "unblended_route": 14.275098255804101
+        },
+        "candidate_comparisons": {
+          "two_gap": {
+            "gain_ns": 4.446393814494662,
+            "paired_percentile_95_ns": [
+              3.6159975231476364,
+              5.262718187935161
+            ],
+            "people_improved": 40,
+            "people_equal": 0,
+            "people_worse": 3
+          },
+          "hold": {
+            "gain_ns": 0.327926748602561,
+            "paired_percentile_95_ns": [
+              -0.7816510752997872,
+              1.3859910386258971
+            ],
+            "people_improved": 24,
+            "people_equal": 0,
+            "people_worse": 19
+          },
+          "recent_trend": {
+            "gain_ns": 18.538372981827447,
+            "paired_percentile_95_ns": [
+              15.30233317492685,
+              21.93211180622937
+            ],
+            "people_improved": 42,
+            "people_equal": 0,
+            "people_worse": 1
+          },
+          "unblended_route": {
+            "gain_ns": 0.7279816036190798,
+            "paired_percentile_95_ns": [
+              0.5323490893727729,
+              0.910116775569806
+            ],
+            "people_improved": 37,
+            "people_equal": 0,
+            "people_worse": 6
+          }
+        }
+      },
+      "strongest_fixed_comparator": "hold",
+      "gates": {
+        "matched_model_gain_at_least_3pct": true,
+        "beats_hold": true,
+        "every_gap_at_most_3pct_worse_than_matched": false,
+        "strongest_fixed_comparator_gain_at_least_2pct": true,
+        "paired_interval_beats_strongest": false
+      },
+      "meets_all_gates": false,
+      "paired_bootstrap": {
+        "unit": "participant",
+        "draws": 4000,
+        "seed": 3469
+      }
+    }
+  },
+  "evaluation_scope": "Sustained recorded plate loading and a descriptive three-window single-foot subset. All model weights and evaluation criteria were fixed before scoring."
+}

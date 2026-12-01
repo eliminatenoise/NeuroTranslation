@@ -247,11 +247,12 @@ const LandmarkScene = (() => {
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
     const {sample,delta,yaw,tilt,selected}=state;
     const root=sample.body.pelvis, center=[root[0]+22,root[1],825];
-    const scale=Math.min((h-35)/1700,(w-22)/1920);
+    const nav=state.navigation ?? {};
+    const scale=(nav.zoom ?? 1)*Math.min((h-35)/1700,(w-22)/1920);
     const sx=[Math.cos(yaw),Math.sin(yaw),0], horizontal=[-sx[1],sx[0],0];
     const sy=[-horizontal[0]*Math.sin(tilt),-horizontal[1]*Math.sin(tilt),Math.cos(tilt)];
     const sz=cross(sy,sx);
-    const project=p=>{const d=minus(p,center);return [w*.5+scale*dot(d,sx),h*.52-scale*dot(d,sy),dot(d,sz)]};
+    const project=p=>{const d=minus(p,center);return [w*.5+(nav.panX ?? 0)+scale*dot(d,sx),h*.52+(nav.panY ?? 0)-scale*dot(d,sy),dot(d,sz)]};
     function line2(a,b,c,l=1,dash=[]) {
       ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=c;ctx.lineWidth=l;ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);
     }
@@ -267,11 +268,14 @@ const LandmarkScene = (() => {
     polys.sort((a,b)=>a.z-b.z);
     ctx.lineWidth=.6;
     for(const f of polys){ctx.beginPath();ctx.moveTo(f.v[0][0],f.v[0][1]);for(let i=1;i<4;i++)ctx.lineTo(f.v[i][0],f.v[i][1]);ctx.closePath();ctx.fillStyle=f.fill;ctx.fill();ctx.strokeStyle=f.fill;ctx.stroke()}
-    const last=sample.observed[39];
+    const last=sample.observed[39], points=[];
     const sequence=[0,1,2,3,4,5].filter(v=>v!==selected).concat(selected);
     sequence.forEach(i=>{
       const focus=i===selected;ctx.globalAlpha=focus?1:.75;
       const origin=project(last[i]), target=project(plus(last[i],delta[i])), future=project(sample.next[i]);
+      points.push({index:i,screen:origin,xyz:last[i],layer:'Simulated input'});
+      if(state.future)points.push({index:i,screen:future,xyz:sample.next[i],layer:'Simulated future'});
+      if(state.forecasts)points.push({index:i,screen:target,xyz:plus(last[i],delta[i]),layer:'Forecast'});
       if(state.trails){
         ctx.beginPath();ctx.setLineDash([]);ctx.strokeStyle='#78dfbe';ctx.lineWidth=focus?2.8:1.65;
         sample.observed.forEach((f,j)=>{const p=project(f[i]);if(j===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1])});ctx.stroke();
@@ -284,6 +288,7 @@ const LandmarkScene = (() => {
         const bx=right?tx:tx-tw-10;ctx.fillStyle='#18372c';ctx.fillRect(bx,ty-9,tw+10,17);note(label,bx+5,ty+4,'#ecf6df',12);
       }
     });
+    state.showPoints(points,selected);
     ctx.restore();ctx.globalAlpha=1;
     const bar=scale*250;line2([14,26],[14+bar,26],'#9eb6a6',1.1);for(const x of [14,14+bar])line2([x,22],[x,30],'#9eb6a6');note('250 mm',14,17,'#c1d4c5',10);
     if(w>=625) {
@@ -307,6 +312,373 @@ const LandmarkScene = (() => {
   }
   return {skin,render,presets};
 })();
+
+// Each standalone download includes this module so its controls work offline.
+function bindMovementView(
+  canvas,
+  { orbit, draw, home, resetButton, enabled = () => true, signal, selectPoint, pointName }
+) {
+  const doc = canvas.ownerDocument;
+  const state = { zoom: 1, panX: 0, panY: 0 };
+  const pointers = new Map();
+  let panMode = false;
+  const oldTouchAction = canvas.style.touchAction;
+  const oldTabIndex = canvas.getAttribute('tabindex');
+  canvas.tabIndex = 0;
+  canvas.style.touchAction = 'none';
+  const coarsePointer = doc.defaultView.matchMedia('(any-pointer: coarse)').matches;
+  const resetSize = resetButton && [resetButton.style.minHeight, resetButton.style.minWidth];
+  function sizeTouchButton(button) {
+    if (coarsePointer) {
+      button.style.minHeight = '44px';
+      button.style.minWidth = '44px';
+    }
+  }
+  if (resetButton) sizeTouchButton(resetButton);
+  const group = doc.createElement('div');
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', '3D view controls');
+  group.style.cssText =
+    'display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.35rem 0';
+  canvas.after(group);
+  const listen = (node, type, fn, options = {}) =>
+    node.addEventListener(type, fn, { ...options, signal });
+  function action(text, fn) {
+    const button = doc.createElement('button');
+    button.type = 'button';
+    sizeTouchButton(button);
+    button.textContent = text;
+    listen(button, 'click', () => {
+      if (enabled()) fn();
+    });
+    group.append(button);
+    return button;
+  }
+  const pan = action('Pan', () => {
+    panMode = !panMode;
+    pan.setAttribute('aria-pressed', String(panMode));
+  });
+  pan.setAttribute('aria-pressed', 'false');
+  const out = doc.createElement('output');
+  out.setAttribute('aria-label', 'View magnification');
+  out.textContent = '100%';
+  function magnify(amount, anchor) {
+    const next = Math.max(0.4, Math.min(6, state.zoom * amount));
+    const ratio = next / state.zoom;
+    if (anchor) {
+      const box = canvas.getBoundingClientRect();
+      const x = anchor.x - box.left - box.width / 2,
+        y = anchor.y - box.top - box.height / 2;
+      state.panX = x - ratio * (x - state.panX);
+      state.panY = y - ratio * (y - state.panY);
+    }
+    state.zoom = next;
+    out.textContent = Math.round(next * 100) + '%';
+  }
+  action('Zoom out', () => {
+    magnify(1 / 1.25);
+    draw();
+  });
+  group.append(out);
+  action('Zoom in', () => {
+    magnify(1.25);
+    draw();
+  });
+  function resetOffsets() {
+    state.zoom = 1;
+    state.panX = 0;
+    state.panY = 0;
+    panMode = false;
+    pan.setAttribute('aria-pressed', 'false');
+    out.textContent = '100%';
+    pointers.clear();
+  }
+  function reset() {
+    resetOffsets();
+    home();
+  }
+  if (resetButton) listen(resetButton, 'click', reset);
+  else action('Reset view', reset);
+  const help = doc.createElement('details'),
+    summary = doc.createElement('summary'),
+    description = doc.createElement('div');
+  summary.textContent = 'View controls';
+  description.textContent =
+    'Point to a marker to see its name and position. Click or tap to select it. Use the marker menu with a keyboard. Click a word in the page text to underline it. Escape clears the underline. Drag to rotate. To move the view, select Pan or hold Shift while dragging. Touchscreens also support two-finger pan and pinch. Scroll to zoom. On the keyboard, focus the view and use arrows to rotate, Shift + arrows to pan, + or − to zoom, and Home to reset.';
+  help.append(summary, description);
+  group.append(help);
+  listen(
+    canvas,
+    'wheel',
+    (e) => {
+      if (!enabled() || e.metaKey || e.ctrlKey || e.deltaY === 0) return;
+      e.preventDefault();
+      const unit =
+        e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? canvas.clientHeight : 1;
+      magnify(
+        Math.exp(Math.max(-0.9, Math.min(0.9, -e.deltaY * unit * 0.002))),
+        { x: e.clientX, y: e.clientY }
+      );
+      draw();
+    },
+    { passive: false }
+  );
+  listen(canvas, 'pointerdown', (e) => {
+    if (
+      !enabled() ||
+      (e.button !== 0 && e.button !== 1 && e.button !== 2) ||
+      pointers.size >= 2
+    )
+      return;
+    e.preventDefault();
+    canvas.focus({ preventScroll: true });
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, {
+      x: e.clientX,
+      y: e.clientY,
+      pan: e.button !== 0 || e.shiftKey || panMode
+    });
+  });
+  listen(canvas, 'pointermove', (e) => {
+    const old = pointers.get(e.pointerId);
+    if (!old) return;
+    if (!enabled()) {
+      pointers.clear();
+      return;
+    }
+    const next = { ...old, x: e.clientX, y: e.clientY };
+    const dx = next.x - old.x,
+      dy = next.y - old.y;
+    if (!dx && !dy) return;
+    if (pointers.size === 2) {
+      const other = [...pointers.entries()].find(
+        ([id]) => id !== e.pointerId
+      )[1];
+      const before = Math.hypot(old.x - other.x, old.y - other.y),
+        after = Math.hypot(next.x - other.x, next.y - other.y);
+      if (before > 1 && after > 1)
+        magnify(after / before, {
+          x: (old.x + other.x) / 2,
+          y: (old.y + other.y) / 2
+        });
+      state.panX += dx / 2;
+      state.panY += dy / 2;
+      draw();
+    } else if (old.pan || e.shiftKey) {
+      state.panX += dx;
+      state.panY += dy;
+      draw();
+    } else orbit(dx * 0.5, dy * 0.35);
+    pointers.set(e.pointerId, next);
+  });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    listen(canvas, type, (e) => pointers.delete(e.pointerId));
+  listen(canvas, 'contextmenu', (e) => e.preventDefault());
+  listen(canvas, 'keydown', (e) => {
+    if (!enabled() || e.ctrlKey || e.altKey || e.metaKey) return;
+    const arrows = {
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, 1],
+      ArrowDown: [0, -1]
+    };
+    if (arrows[e.key]) {
+      e.preventDefault();
+      const [x, y] = arrows[e.key];
+      if (e.shiftKey) {
+        state.panX += 24 * x;
+        state.panY -= 24 * y;
+        draw();
+      } else orbit(x * 6, y * 6);
+    } else if (['+', '=', '-', '_'].includes(e.key)) {
+      e.preventDefault();
+      magnify(e.key === '+' || e.key === '=' ? 1.25 : 0.8);
+      draw();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      reset();
+    }
+  });
+  signal?.addEventListener(
+    'abort',
+    () => {
+      pointers.clear();
+      group.remove();
+      if (resetButton && coarsePointer) [resetButton.style.minHeight, resetButton.style.minWidth] = resetSize;
+      canvas.style.touchAction = oldTouchAction;
+      if (oldTabIndex === null) canvas.removeAttribute('tabindex');
+      else canvas.setAttribute('tabindex', oldTabIndex);
+    },
+    { once: true }
+  );
+  const showPoints = bindLandmarkInspection(canvas, group, {selectPoint, pointName, signal});
+  return { state, showPoints, resetOffsets, cancel: () => pointers.clear() };
+}
+
+// Screen positions come from the same camera and visible layers used by the renderer.
+function bindLandmarkInspection(canvas, group, {selectPoint, pointName, signal}) {
+  const doc = canvas.ownerDocument;
+  const win = doc.defaultView;
+  bindReadingMark(doc, signal);
+  const viewport = doc.createElement('div');
+  viewport.className = 'landmark-window';
+  canvas.before(viewport);
+  viewport.append(canvas);
+  const overlay = doc.createElement('div');
+  overlay.className = 'landmark-overlay';
+  overlay.setAttribute('aria-hidden', 'true');
+  const ring = doc.createElement('i'), caption = doc.createElement('span');
+  ring.className = 'landmark-ring';
+  caption.className = 'landmark-caption';
+  overlay.append(ring, caption);
+  viewport.append(overlay);
+  const style = doc.createElement('style');
+  style.textContent = `
+    .landmark-window {position:relative; min-width:0}
+    .landmark-overlay {position:absolute; inset:0; overflow:hidden; pointer-events:none}
+    .landmark-ring {position:absolute;width:20px;height:20px;border:1px solid #f1e0a6;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 4px #181d25}
+    .landmark-ring::after {content:'';position:absolute;inset:-3px;border-radius:50%;box-shadow:0 0 7px 2px #eed28e88;animation:landmark-breathe 4.8s ease-in-out infinite}
+    @keyframes landmark-breathe {0%,100%{opacity:.2;transform:scale(.85)} 50%{opacity:.85;transform:scale(1.15)}}
+    .landmark-window[data-glow="off"] .landmark-ring::after {display:none}
+    .landmark-caption {position:absolute;box-sizing:border-box;padding:.3rem .48rem;background:#111c23;color:#f1f5ef;border:1px solid #a4b3ab;border-radius:.3rem;font:500 12px/1.35 system-ui,sans-serif;white-space:normal;text-align:left;max-width:min(20rem,calc(100% - 8px))}
+    .landmark-overlay [hidden] {display:none}
+    @media(prefers-reduced-motion:reduce){.landmark-ring::after{animation:none;opacity:.35}}
+    @media(any-pointer:fine){.landmark-window canvas[data-over-landmark]{cursor:crosshair}
+      :where(a,button,summary,label[for]):hover{text-decoration:underline;text-underline-offset:.18em}}
+  `;
+  viewport.prepend(style);
+  const glow = doc.createElement('button');
+  glow.type = 'button';
+  glow.textContent = 'Marker glow';
+  glow.setAttribute('aria-pressed','true');
+  if (win.matchMedia('(any-pointer:coarse)').matches) glow.style.minHeight = '44px';
+  group.append(glow);
+  const on = (node,type,fn) => node.addEventListener(type,fn,{signal});
+  on(glow,'click',() => {
+    const active = glow.getAttribute('aria-pressed') !== 'true';
+    glow.setAttribute('aria-pressed',String(active));
+    viewport.dataset.glow = active ? 'on' : 'off';
+    paint();
+  });
+  let points = [], selected = -1, hover = null, pinned = null, drag = null;
+  const key = p => p.index+'|'+p.layer;
+  function nearest(e) {
+    const box=canvas.getBoundingClientRect(), x=e.clientX-box.left, y=e.clientY-box.top;
+    const radius=e.pointerType==='touch'?22:11;
+    let pick=null, best=radius*radius;
+    for(const p of points) {
+      const [px,py,pz]=p.screen;
+      const distance=(px-x)**2+(py-y)**2;
+      if(distance<best || (distance===best && pz>(pick?.screen[2] ?? -Infinity))) {
+        pick=p; best=distance;
+      }
+    }
+    return pick;
+  }
+  function paint() {
+    const p=points.find(v=>key(v)===hover) ?? points.find(v=>key(v)===pinned)
+      ?? (selected>=0 ? points.find(v=>v.index===selected) : points[0]);
+    const inspect=p && (key(p)===hover || key(p)===pinned);
+    ring.hidden=!p || (!inspect && viewport.dataset.glow==='off');
+    caption.hidden=!inspect;
+    if(!p) return;
+    const [x,y]=p.screen;
+    ring.style.left=x+'px'; ring.style.top=y+'px';
+    if(!inspect) return;
+    const name=pointName(p.index);
+    const label=name+' · '+p.layer+' · '+p.xyz.map((v,i)=>'XYZ'[i]+' '+v.toFixed(1)).join(' / ')+' mm';
+    if(caption.textContent!==label) caption.textContent=label;
+    const w=viewport.clientWidth, h=viewport.clientHeight;
+    caption.style.left=Math.max(4,Math.min(w-caption.offsetWidth-4,x+14))+'px';
+    caption.style.top=Math.max(4,Math.min(h-caption.offsetHeight-4,y>caption.offsetHeight+14?y-caption.offsetHeight-10:y+14))+'px';
+  }
+  ring.hidden=caption.hidden=true;
+  on(canvas,'pointerdown',e=>{
+    if(drag){drag.cancelled=true;return;}
+    if(e.isPrimary && e.button===0) drag={id:e.pointerId,x:e.clientX,y:e.clientY,cancelled:e.shiftKey};
+  });
+  on(canvas,'pointermove',e=>{
+    if(drag) {
+      if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5) drag.cancelled=true;
+      return;
+    }
+    if(e.pointerType==='touch' || e.buttons) return;
+    const p=nearest(e);
+    hover=p?key(p):null;canvas.toggleAttribute('data-over-landmark',!!p);paint();
+  });
+  on(canvas,'pointerleave',()=>{hover=null;canvas.removeAttribute('data-over-landmark');paint();});
+  on(canvas,'pointerup',e=>{
+    const tap=drag && e.pointerId===drag.id && !drag.cancelled && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<=5;
+    if(drag?.id===e.pointerId) drag=null;
+    if(!tap) return;
+    const p=nearest(e);
+    pinned=p?key(p):null; hover=null;
+    if(p) selectPoint(p.index);
+    paint();
+  });
+  for(const type of ['pointercancel','lostpointercapture']) on(canvas,type,()=>{drag=null;});
+  signal?.addEventListener('abort',()=>{viewport.before(canvas);viewport.remove();},{once:true});
+  return (next,index)=>{
+    points=next; selected=index;
+    if(pinned && !points.some(p=>p.index===selected && key(p)===pinned)) pinned=null;
+    if(!points.some(p=>key(p)===hover)) hover=null;
+    paint();
+  };
+}
+
+// Underline the word under the pointer without wrapping or changing the document text.
+function bindReadingMark(doc, signal) {
+  const win=doc.defaultView;
+  const mark=doc.createElement('i');
+  mark.setAttribute('aria-hidden','true');
+  mark.className='movement-reading-mark';
+  mark.style.cssText='position:fixed;pointer-events:none;z-index:1000;height:2px;background:#dcb176;box-shadow:0 0 2px #493819;border-radius:2px';
+  mark.hidden=true;
+  doc.body.append(mark);
+  let pinned=null, preview=null;
+  const on=(node,type,fn,options={})=>node.addEventListener(type,fn,{...options,signal});
+  function wordAt(e) {
+    if(!e.target.closest?.('body') ||
+       e.target.closest('canvas,input,textarea,select,[contenteditable="true"],.landmark-overlay')) return null;
+    const pos=doc.caretPositionFromPoint?.(e.clientX,e.clientY);
+    const caret=pos?null:doc.caretRangeFromPoint?.(e.clientX,e.clientY);
+    const node=pos?.offsetNode ?? caret?.startContainer;
+    if(node?.nodeType!==3 || !e.target.contains(node)) return null;
+    const offset=pos?.offset ?? caret.startOffset;
+    const text=node.textContent;
+    for(const result of text.matchAll(/[^\s]+/gu)) {
+      if(offset<result.index || offset>result.index+result[0].length) continue;
+      const range=doc.createRange();range.setStart(node,result.index);range.setEnd(node,result.index+result[0].length);
+      if([...range.getClientRects()].some(r=>e.clientX>=r.left-1 && e.clientX<=r.right+1 && e.clientY>=r.top && e.clientY<=r.bottom)) return range;
+    }
+    return null;
+  }
+  function draw() {
+    const range=preview??pinned;
+    if(!range?.startContainer.isConnected || !doc.getSelection()?.isCollapsed){mark.hidden=true;return;}
+    const r=range.getBoundingClientRect();
+    if(!r.width || !r.height){mark.hidden=true;return;}
+    mark.hidden=false;
+    mark.dataset.mode=preview?'hover':'pinned';
+    mark.style.left=r.left+'px';mark.style.top=(r.bottom-1)+'px';mark.style.width=r.width+'px';
+  }
+  on(doc,'pointermove',e=>{
+    if(e.buttons || e.pointerType==='touch'){preview=null;draw();return;}
+    preview=wordAt(e);draw();
+  },{passive:true});
+  on(doc,'pointerout',e=>{if(!e.relatedTarget){preview=null;draw();}});
+  on(doc,'click',e=>{
+    if(e.target.closest?.('a,button,input,textarea,select,label,summary,[contenteditable="true"]')) return;
+    const next=wordAt(e);
+    const same=next && pinned && next.startContainer===pinned.startContainer && next.startOffset===pinned.startOffset;
+    pinned=same?null:next;preview=null;draw();
+  });
+  on(doc,'keydown',e=>{if(e.key==='Escape'){pinned=preview=null;draw();}});
+  on(doc,'scroll',()=>{preview=null;draw();},{capture:true,passive:true});
+  on(win,'resize',()=>{preview=null;draw();});
+  on(doc,'selectionchange',draw);
+  signal?.addEventListener('abort',()=>mark.remove(),{once:true});
+}
 
 (() => {
   'use strict';
@@ -359,11 +731,11 @@ const LandmarkScene = (() => {
   paragraph('controlsText','Exploratory direction check. Walkers turned round between some recordings. Ten of 20 successive pairs ran in opposite laboratory directions. A follow-up analysis aligned travel directions before comparison. Mean errors fell to '+mm(direction.all_anchor_phase.mean_mm)+' for the phase template and '+mm(direction.later_repeat_personal.mean_mm)+' for the previous-walk template. On the later-repeat set, the combined Transformer minus this aligned personal template was '+signed(aligned.mean_mm)+' mm (95% interval '+aligned.ci95_mm.map(signed).join(' to ')+' mm). The interval crosses zero. This follow-up was prompted by the primary scores.');
   Walk.names.forEach((s,i)=>el('landmark').add(new Option(s,''+i)));
   const canvas=el('scene'), cam=LandmarkScene.presets;
-  let state={}, yaw=cam.Oblique[0], tilt=cam.Oblique[1], picked='Oblique', frame=0, interval=0, dragging=null;
+  let state={}, yaw=cam.Oblique[0], tilt=cam.Oblique[1], picked='Oblique', frame=0, interval=0;
   const options=()=>Object.fromEntries(['phase','speed','cadence','gain'].map(k=>[k,Number(el(k).value)]));
   function draw() {
     frame=0;if(!state.sample)return;
-    LandmarkScene.render(canvas,{...state,yaw,tilt,selected:Number(el('landmark').value),trails:el('trails').checked,
+    LandmarkScene.render(canvas,{...state,yaw,tilt,navigation:controls.state,showPoints:controls.showPoints,selected:Number(el('landmark').value),trails:el('trails').checked,
       forecasts:el('forecasts').checked,future:el('future').checked});
   }
   function drawSoon(){if(!frame)frame=requestAnimationFrame(draw)}
@@ -390,7 +762,7 @@ const LandmarkScene = (() => {
     picked=name;if(cam[name]) [yaw,tilt]=cam[name];
     document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===name)));drawSoon();
   }
-  function orbit(dx,dy) {yaw+=dx;tilt=Math.max(-.36,Math.min(Math.PI/2,tilt+dy));selectView('Custom')}
+  function orbit(dx,dy) {yaw+=dx;tilt=Math.max(-Math.PI/2,Math.min(Math.PI/2,tilt+dy));selectView('Custom')}
   function stop() {if(interval)clearInterval(interval);interval=0;el('play').textContent='Play stride';el('play').setAttribute('aria-pressed','false')}
   el('play').addEventListener('click',()=>{
     if(interval){stop();return}
@@ -398,17 +770,17 @@ const LandmarkScene = (() => {
     // Advance one percent of a cycle per tick, slowly enough to inspect a forecast.
     interval=setInterval(()=>{el('phase').value=(Number(el('phase').value)+1)%101;update()},85);
   });
-  el('reset').addEventListener('click',()=>{stop();for(const id of ['phase','speed','cadence','gain'])el(id).value=el(id).defaultValue;
+  el('reset').addEventListener('click',()=>{controls.resetOffsets();stop();for(const id of ['phase','speed','cadence','gain'])el(id).value=el(id).defaultValue;
     el('model').selectedIndex=0;el('landmark').selectedIndex=0;for(const k of ['future','forecasts','trails'])el(k).checked=true;selectView('Oblique');update()});
   document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>selectView(b.dataset.view)));
   for(const id of ['phase','cadence','speed','gain'])el(id).addEventListener('input',update);
   el('model').addEventListener('change',update);el('landmark').addEventListener('change',numbers);
   for(const id of ['trails','forecasts','future'])el(id).addEventListener('change',drawSoon);
-  canvas.addEventListener('pointerdown',e=>{dragging=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener('pointermove',e=>{if(!dragging)return;orbit((e.clientX-dragging[0])*.009,(e.clientY-dragging[1])*.007);dragging=[e.clientX,e.clientY]});
-  for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>{dragging=null});
-  canvas.addEventListener('keydown',e=>{const keys={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]};
-    if(keys[e.key]){e.preventDefault();orbit(...keys[e.key])}});
+  const controls=bindMovementView(canvas,{
+    pointName:i=>Walk.names[i], selectPoint(i) {el('landmark').value=i;numbers();},
+    draw:drawSoon,orbit:(dx,dy)=>orbit(dx*Math.PI/180,dy*Math.PI/180),
+    home:()=>selectView('Oblique')
+  });
   new ResizeObserver(drawSoon).observe(canvas);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   update();

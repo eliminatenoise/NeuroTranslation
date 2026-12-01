@@ -9,7 +9,7 @@
   const prompt=get('words'), slider=get('scrub'), play=get('play');
   const modes=[...document.querySelectorAll('input[name="layer"]')];
   const state={frame:0,mode:'generated',yaw:-31,pitch:10,selected:-1};
-  let scene, animation=0, activeTick=null, drag;
+  let scene, animation=0, activeTick=null;
   const bodyName = name => name.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase().replace(/^./,c=>c.toUpperCase());
   const node = (type,text) => {
     const el=document.createElement(type);
@@ -40,7 +40,7 @@
     play.textContent=scene && state.frame===scene.gen.length-1 ? 'Replay':'Play';
   }
   function clearScene(message,error=false) {
-    halt();scene=null;state.frame=0;slider.value=0;get('time').textContent='—';
+    halt();scene=null;state.showPoints([], -1);state.frame=0;slider.value=0;get('time').textContent='—';
     const ctx=canvas.getContext('2d');if(ctx) {ctx.save();ctx.resetTransform();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();}
     get('motion-title').textContent='No movement selected';get('layer-caption').replaceChildren();get('readout').replaceChildren();
     get('reference-caption').textContent='';get('coordinate-note').textContent='';
@@ -104,25 +104,15 @@
     play.textContent='Pause';animation=requestAnimationFrame(tick);
   });
   function turn(yaw,pitch) {
-    state.yaw=((yaw+180)%360+360)%360-180;state.pitch=Math.max(-65,Math.min(65,pitch));render();
+    state.yaw=((yaw+180)%360+360)%360-180;state.pitch=Math.max(-89,Math.min(89,pitch));render();
   }
-  get('reset').addEventListener('click',()=>turn(-31,10));
-  canvas.addEventListener('keydown',e=>{
-    const key=e.key;
-    if(!scene || !['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(key))return;
-    e.preventDefault();
-    if(key==='Home'){turn(-31,10);return;}
-    const step=e.shiftKey?15:5;
-    turn(state.yaw+(key==='ArrowLeft'?-step:key==='ArrowRight'?step:0),state.pitch+(key==='ArrowUp'?step:key==='ArrowDown'?-step:0));
+  const controls=bindMovementView(canvas,{
+    pointName:i=>points.options[i].textContent,
+    selectPoint(i) {points.selectedIndex=i;details.open=true;render();},
+    enabled:()=>!!scene,draw:render,resetButton:get('reset'),
+    orbit:(dx,dy)=>turn(state.yaw+dx,state.pitch+dy),home:()=>turn(-31,10)
   });
-  canvas.addEventListener('pointerdown',e=>{
-    if(!scene || !e.isPrimary || e.button!==0)return;
-    canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:state.yaw,pitch:state.pitch};
-  });
-  canvas.addEventListener('pointermove',e=>{
-    if(drag?.id===e.pointerId)turn(drag.yaw+(e.clientX-drag.x)*.5,drag.pitch+(e.clientY-drag.y)*.35);
-  });
-  canvas.addEventListener('lostpointercapture',()=>{drag=null;});
+  state.navigation=controls.state;state.showPoints=controls.showPoints;
   new ResizeObserver(render).observe(canvas);
   window.addEventListener('pagehide',halt);document.addEventListener('visibilitychange',()=>{if(document.hidden)halt();});
   get('scope').textContent=study.scope;get('bench-note').textContent=study.metric;

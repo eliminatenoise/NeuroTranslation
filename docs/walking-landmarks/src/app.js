@@ -49,11 +49,11 @@
   paragraph('controlsText','Exploratory direction check. Walkers turned round between some recordings. Ten of 20 successive pairs ran in opposite laboratory directions. A follow-up analysis aligned travel directions before comparison. Mean errors fell to '+mm(direction.all_anchor_phase.mean_mm)+' for the phase template and '+mm(direction.later_repeat_personal.mean_mm)+' for the previous-walk template. On the later-repeat set, the combined Transformer minus this aligned personal template was '+signed(aligned.mean_mm)+' mm (95% interval '+aligned.ci95_mm.map(signed).join(' to ')+' mm). The interval crosses zero. This follow-up was prompted by the primary scores.');
   Walk.names.forEach((s,i)=>el('landmark').add(new Option(s,''+i)));
   const canvas=el('scene'), cam=LandmarkScene.presets;
-  let state={}, yaw=cam.Oblique[0], tilt=cam.Oblique[1], picked='Oblique', frame=0, interval=0, dragging=null;
+  let state={}, yaw=cam.Oblique[0], tilt=cam.Oblique[1], picked='Oblique', frame=0, interval=0;
   const options=()=>Object.fromEntries(['phase','speed','cadence','gain'].map(k=>[k,Number(el(k).value)]));
   function draw() {
     frame=0;if(!state.sample)return;
-    LandmarkScene.render(canvas,{...state,yaw,tilt,selected:Number(el('landmark').value),trails:el('trails').checked,
+    LandmarkScene.render(canvas,{...state,yaw,tilt,navigation:controls.state,showPoints:controls.showPoints,selected:Number(el('landmark').value),trails:el('trails').checked,
       forecasts:el('forecasts').checked,future:el('future').checked});
   }
   function drawSoon(){if(!frame)frame=requestAnimationFrame(draw)}
@@ -80,7 +80,7 @@
     picked=name;if(cam[name]) [yaw,tilt]=cam[name];
     document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===name)));drawSoon();
   }
-  function orbit(dx,dy) {yaw+=dx;tilt=Math.max(-.36,Math.min(Math.PI/2,tilt+dy));selectView('Custom')}
+  function orbit(dx,dy) {yaw+=dx;tilt=Math.max(-Math.PI/2,Math.min(Math.PI/2,tilt+dy));selectView('Custom')}
   function stop() {if(interval)clearInterval(interval);interval=0;el('play').textContent='Play stride';el('play').setAttribute('aria-pressed','false')}
   el('play').addEventListener('click',()=>{
     if(interval){stop();return}
@@ -88,17 +88,17 @@
     // Advance one percent of a cycle per tick, slowly enough to inspect a forecast.
     interval=setInterval(()=>{el('phase').value=(Number(el('phase').value)+1)%101;update()},85);
   });
-  el('reset').addEventListener('click',()=>{stop();for(const id of ['phase','speed','cadence','gain'])el(id).value=el(id).defaultValue;
+  el('reset').addEventListener('click',()=>{controls.resetOffsets();stop();for(const id of ['phase','speed','cadence','gain'])el(id).value=el(id).defaultValue;
     el('model').selectedIndex=0;el('landmark').selectedIndex=0;for(const k of ['future','forecasts','trails'])el(k).checked=true;selectView('Oblique');update()});
   document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>selectView(b.dataset.view)));
   for(const id of ['phase','cadence','speed','gain'])el(id).addEventListener('input',update);
   el('model').addEventListener('change',update);el('landmark').addEventListener('change',numbers);
   for(const id of ['trails','forecasts','future'])el(id).addEventListener('change',drawSoon);
-  canvas.addEventListener('pointerdown',e=>{dragging=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener('pointermove',e=>{if(!dragging)return;orbit((e.clientX-dragging[0])*.009,(e.clientY-dragging[1])*.007);dragging=[e.clientX,e.clientY]});
-  for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>{dragging=null});
-  canvas.addEventListener('keydown',e=>{const keys={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]};
-    if(keys[e.key]){e.preventDefault();orbit(...keys[e.key])}});
+  const controls=bindMovementView(canvas,{
+    pointName:i=>Walk.names[i], selectPoint(i) {el('landmark').value=i;numbers();},
+    draw:drawSoon,orbit:(dx,dy)=>orbit(dx*Math.PI/180,dy*Math.PI/180),
+    home:()=>selectView('Oblique')
+  });
   new ResizeObserver(drawSoon).observe(canvas);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   update();

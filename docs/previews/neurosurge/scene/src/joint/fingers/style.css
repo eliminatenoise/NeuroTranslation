@@ -1,0 +1,14 @@
+:root{font:16px/1.5 system-ui,sans-serif;color:#dfebe6;background:#101b1b;color-scheme:dark}
+*{box-sizing:border-box}main{max-width:990px;margin:auto;padding:clamp(16px,3vw,36px)}header p{max-width:47rem}header p:first-child{color:#a0cab5;margin:0}
+h1,h2,figcaption{line-height:1.22}h1{font-size:clamp(2rem,5vw,3rem);margin:.35rem 0}h2{font-size:1.16rem;margin:.6rem 0}
+.controls,.readings,.hands{display:grid;gap:14px}.controls{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+.controls label,.readings label{color:#b3c9c0;font-size:.9rem}
+select,button{font:inherit;border:1px solid #577268;border-radius:4px;padding:.4rem .5rem;background:#192c27;color:#e3efe8}
+select{display:block;width:100%;margin-top:.2rem}button,a{cursor:pointer}.hands,.readings{grid-template-columns:1fr 1fr;margin-top:1.15rem}
+figure{margin:0;min-width:0;background:#152521;border:1px solid #45635b;border-radius:6px;overflow:hidden}
+figcaption{padding:.65rem .8rem;background:#213830;font-weight:600}canvas{width:100%;height:clamp(155px,28vw,280px);display:block;touch-action:none}
+.playback{display:flex;align-items:center;gap:.75rem;margin-top:1rem}input[type=range]{min-width:3rem;flex:1;accent-color:#9adaba}.readings>div{padding:.6rem 1rem;border-left:2px solid #588777}
+dl{margin:.4rem 0}dl div{display:flex;justify-content:space-between;gap:8px}dd{margin:0;font-variant-numeric:tabular-nums}footer{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1rem}a{color:#a9e1c6}
+[hidden]{display:none!important}:focus-visible{outline:2px solid #f2c476;outline-offset:2px}
+.trace,.wrist{margin:1.2rem 0}.trace{padding:.55rem .8rem;background:#152521;border:1px solid #45635b;border-radius:6px}.trace canvas{height:155px}.trace p{display:flex;gap:1.3rem;font-size:.9rem;margin:.35rem 0}.trace span::before{content:"";display:inline-block;width:1.6rem;border-top:2px solid #a2ddbd;vertical-align:middle;margin-right:.4rem}.trace span+span::before{border-top:2px dashed #f2bd71}.wrist{max-width:38rem}.wrist select{max-width:17rem}.wrist p{color:#b3c9c0;font-size:.9rem}
+@media(max-width:580px){.readings{grid-template-columns:1fr}.playback{flex-wrap:wrap}.playback output{width:100%}figcaption{font-size:.85rem}}

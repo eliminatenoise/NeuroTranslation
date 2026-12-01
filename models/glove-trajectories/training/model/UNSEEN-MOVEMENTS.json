@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-29T15:21:22.689478+00:00",
+  "unknown_final": [
+    1,
+    12,
+    15,
+    22,
+    29,
+    33,
+    35,
+    36
+  ],
+  "unseen_development": [
+    5,
+    6,
+    27,
+    38
+  ],
+  "fit_identities": [
+    0,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    28,
+    30,
+    31,
+    32,
+    34,
+    37,
+    39
+  ],
+  "authority": "Separate novel-movement comparison fixed before reading any model scores. Fit its models and task averages only on the 28 fitting cue identities; tune its language/template settings on four new development identities, then assess eight untouched identities on reserved people and the other instrument. The main complete model is separately labelled and trains on all 40.",
+  "word_features": "Use literal names from the published roster only, paraphrased before fitting. Compare word overlap with native contextual representations at 1,3,5,8 passes, selecting cosine-centering, neighbor count/temperature and pooling on the four development-only movements. Extend the high edge only if development shows a practical gain. Outcomes are changes in measured joint flexion, not text completion."
+}

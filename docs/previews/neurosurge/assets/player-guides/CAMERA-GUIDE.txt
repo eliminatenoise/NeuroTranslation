@@ -69,3 +69,9 @@ ffmpeg -nostdin -threads 2 -ss TIME -i SOURCE.mp4 -an -vf 'crop=576:576:X:0,scal
 | Butt-Kickers | 16.0 | 288 | kick-1600.jpg |
 
 Set `NS_CAMERA_REFERENCE_DIR` to that directory and run `node scene/src/camera/tests/selected-limb-browser.mjs`. The runner sends those pictures to the bundled tracker through a video-only canvas stream. It waits for each new pose to hold on screen, checks the opposite side, and covers one foot at a time to test independent loss and reacquisition. A lower-half cover tests loss of both legs. The output angles and hand heights describe the drawn avatar. The footage supplies no independent three-dimensional joint-angle measurements.
+
+## Finding a hand the camera missed
+
+Press C, choose Live camera or Recorded video, then choose one or both hands. Select Start camera or Play video. If the tracker loses a hand, you can turn on “Search smaller image regions for missing hands” while you play. The game checks smaller areas inside the same picture. It checks the next frame before accepting a new hand estimate. This takes extra time. Your view of the game keeps the framing you chose.
+
+We tested 48 clips of ten people handling objects. Count one hand in one frame as one estimate. The search kept all 1,791 estimates the game already had and added 161. A separate motion-capture system placed 152 of the additions on the expected hand. Five were on the wrong hand, all from the colour camera. Four were too uncertain to classify. On the test computer a typical clip took 45% longer to process, using the median across clips. An object can still hide a finger even when the game shows a bend estimate for it. [HOT3D recordings and reference system](https://facebookresearch.github.io/hot3d/)

@@ -41,6 +41,34 @@ Studies 6 to 8. Recorded and shared by Mengpu Cai, Rongrong Fu, Yaodong Wang, Bi
 
 [OpenNeuro ds006840](https://doi.org/10.18112/openneuro.ds006840.v1.0.0) · [Descriptor paper](https://doi.org/10.1038/s41597-026-07146-x) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
+### Finger and forearm forecasts
+
+EMG-FK supplies the paired measurements and BodyParts3D supplies reference bones. [Source credits and terms](../models/finger-feedback/NOTICE.md)
+
+### Recorded hand grips
+
+Scalp and muscle readings come from Grasping Box and WAY. The virtual hand and skull use BodyParts3D. [Source credits and licence terms](../models/grip-signals/NOTICE.md)
+
+### Elbow and knee replay
+
+The viewer uses licensed Fitness landmarks and BodyParts3D bones. The model was independently evaluated on SUMediPose. Its public results give group averages. [Sources and terms](../models/joint-bends/NOTICE.md)
+
+### Phone and optical knee motion
+
+Capital University of Physical Education and Sports supplied the recordings. BodyParts3D supplied the reference leg surfaces. The viewer credits both sources and describes the changes. [Data and model terms](../models/phone-motion/NOTICE.md)
+
+### Joint movement forecasts
+
+The FALCON, WAY and HVC collections supplied the paired recordings. Their original authors, measurement transformations and terms are listed with the model. [Recording and model credits](../models/joint-movement/NOTICE.md)
+
+### Birdsong forecasts
+
+FALCON B1 supplied public electrode and microphone recordings from a zebra finch. The study includes transformed signals, credited audio excerpts, fitting packets and model weights. [Sources and transformations](../models/birdsong/NOTICE.md)
+
+### Grasp forecasts from brain and muscle signals
+
+The grasp study reuses WAY-EEG-GAL and FALCON M1-A/B. It adds short credited excerpts from five public recordings alongside aggregate results and fitted weights. The scope of the earlier papers in the section below applies to those earlier editions. [Sources, licences and transformations](../models/neural-grasp/NOTICE.md)
+
 ### WAY-EEG-GAL
 
 Studies 9 and 10. Recorded and shared by Matthew D. Luciw, Ewa Jarocka and Benoni B. Edin. The source carries two notices that disagree: each of the twelve Figshare participant records says CC0 1.0, and the descriptor paper says the data and scripts are under CC BY 4.0. The credit here follows the stricter one.
@@ -286,3 +314,7 @@ The study uses SLEAP tracking examples, TRex locust tracking and the nematode re
 ### Sorted spikes during track running
 
 Justin Shin and Shantanu Jadhav recorded hippocampal spikes for *Single Day W-Track Learning*. The benchmark derives millisecond bins and summary scores from sorted units in that release. The interactive example uses fictional spikes. [Dataset and rights notice](../models/next-neuron-prediction/NOTICE.md) · [Original release](https://doi.org/10.48324/dandi.000978/0.240511.0307)
+
+### Shin muscle recordings and ankle load in Maribor
+
+Nina Murks, Matej Kramberger, Leon Kutoš, Aleš Holobar, Matjaž Divjak, Ciaran McGeady and Dario Farina released the HybridNeuro recordings under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The benchmark uses selected muscle recordings and load-cell measurements and publishes aggregate errors. [Source recordings](https://hdl.handle.net/20.500.12556/DKUM-96398) · [Benchmark](../benchmarks/maribor-ankle-load/)

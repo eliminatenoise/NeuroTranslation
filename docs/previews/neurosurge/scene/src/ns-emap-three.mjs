@@ -1,26 +1,27 @@
-/** NeuroSurge: the ELECTRICAL MAP, the drawing (21 November 2026, section 192; the model and the owner's words are
- * in ns-emap.mjs).
- *
- * WHAT IS DRAWN. While the map is on (the M key): one clip-space quad that dims the finished picture (the dark
- * ground), then every wire of the model as a ribbon a few pixels wide and every mark as a small disc, in ONE geometry
- * with ONE shader, drawn twice: once in front of what is there, at full strength, and once where something stands in
- * front of the line, weaker, so the whole wiring is seen and the picture keeps its depth. Light never goes above
- * display white (the lines are screened onto the picture), so the map looks the same with and without the bloom pass.
- *
- * HOW IT IS CHEAP. Nothing is written per vertex after the build. A vertex carries its rest place, what it rides and
- * its coordinate along the route; the graphics card poses it from a small texture of world matrices (the "palette":
- * the big brain, then every segment of the mirror body and of your own body, the left game arm's included), and lights
- * it from two more small textures (which lit area has which wire, and each lit area's colour, level and start time)
- * and a clock. Per frame the processor multiplies about 250 matrices, steps the model's state machine and uploads a few
- * kilobytes; with the map off nothing exists and nothing runs. The outline pass, the picking and every existing
- * material are untouched.
- *
- * WHAT IT IS. A picture of the game's simulated, unitless signal on typical, simplified, hand-laid routes; slowed
- * down; not a recording and not traced from a scan (the meshes' names say so).
- *
- * THREE is injected (createEmapView); the shader texts are pure functions of the model's constants (emapShaders), so
- * Node can check them.
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { ACTIVATION_WAVE, ACTIVATION_WAVE_GLSL } from './ns-activation-wave.mjs';
 import { EMAP, EMAP_FLAG, EMAP_MODE, buildEmapSteps, brainBoxesFromPositions, createEmapState, createEmapFrame, emapStep, emapLastVolley, EMAP_BRAIN_MESH } from './ns-emap.mjs';
 import { EMAP_STORM, createStorms, stepStorms, stormAt, stormActs, scanRampGlsl, restartStorms } from './ns-emap-storm.mjs';
 import { brainGapGlsl, brainGapUniformValue } from './ns-brain-gap.mjs';
@@ -59,13 +60,8 @@ export const EMAP_LOOK = Object.freeze({ minPx: 0.55, maxPx: 1.7, dotMinPx: 2.2,
    * wiring at rest is drawn at this share (its nerves made a white web with a bright cord down its middle; lit routes
    * are not changed; 0.6, then 0.45 after a third checker, the cord's strand at cordMirror of that again: it stood as
    * a bright line down the mirror body's middle; its traffic too, and 0.5 after a fourth checker: at 0.7 on the
-   * resting light only the cord was 4 % dimmer); orderScanDepth: the scan's depth pass is drawn after the strip's own
-   * depth pass (1.5) and before the brain's glass (5 and 6), so the glass is not drawn under the scan and the scan
-   * shows in its own colours on a dark brain (at 200.4 the glass under it kept 80 to 100 % of its light and the scan
-   * read as a lilac brain, a third checker found; as an opaque material it had raced the strip at the rim); only while
-   * the map is wholly on: while it eases in or out the depth pass is drawn after the glass and the scan's colour pass
-   * covers the glass by the map's own amount, so the brain fades from its own colours to the scan and back with no step
-   * (with 4.8 all the time the glass vanished at the first frame of M and jumped back at the last, a fourth checker);
+   * resting light only the cord was 4 % dimmer); scanOpacity: the most active points use this share of the scan colour.
+   * The scan depth pass resolves overlap on the surface after the anatomy is drawn.
    * frontOffset: the front pass of the lines is drawn a little nearer (polygon offset factor, units) than the hidden
    * pass, whose depth test is its exact complement: a line lying on a surface no longer flips between the two from frame
    * to frame (four spots shimmered at low quality; [-1, -4] moved the flip to other spots, [-2, -16] after a fourth
@@ -73,7 +69,7 @@ export const EMAP_LOOK = Object.freeze({ minPx: 0.55, maxPx: 1.7, dotMinPx: 2.2,
    * trafficOwn: the traffic on the mirror body's wiring and on your own is this much weaker (the mirror body's wiring is
    * dense and small: at full traffic it screened to a white figure); orderScan: drawn after
    * the dark ground, before the lines. */
-  muscleMaxPx: 14, muscleScale: 1.1, netHidden: 0.15, brainHidden: 0.1, trafficMirror: 0.35, trafficOwn: 0.6, cordHeadS: 0.004, cordTailS: 0.014, scanInflateMm: 1.8, orderScan: 200.5, orderScanDepth: 4.8, idleMirror: 0.45, cordMirror: 0.5, frontOffset: Object.freeze([-2, -16]) });
+  muscleMaxPx: 14, muscleScale: 1.1, netHidden: 0.15, brainHidden: 0.1, trafficMirror: 0.35, trafficOwn: 0.6, cordHeadS: 0.004, cordTailS: 0.014, scanInflateMm: 1.8, scanOpacity: 0.72, orderScan: 200.5, idleMirror: 0.45, cordMirror: 0.5, frontOffset: Object.freeze([-2, -16]) });
 
 const f = v => { const s = String(Math.round(v * 1e6) / 1e6); return /[.e]/.test(s) ? s : `${s}.0`; };
 
@@ -106,6 +102,7 @@ varying vec4 vUp;
 varying vec4 vColD;
 varying vec3 vColU;
 varying vec4 vAux;
+varying vec3 vRoute;
 varying vec4 vLine;
 varying vec4 vMisc;
 varying vec2 vDot;
@@ -206,12 +203,14 @@ void main() {
 	vColD = vec4( 0.0 );
 	vColU = vec3( 0.0 );
 	vAux = vec4( 0.0 );
+	vRoute = vec3( -1.0, -1.0, 0.0 );
 	if ( W.x > 0.5 ) {
 		int s = int( W.x - 0.5 );
 		vec4 c = texelFetch( uSlot, ivec2( 0, s ), 0 );
 		vec4 q = texelFetch( uSlot, ivec2( 1, s ), 0 );
 		vAux = texelFetch( uSlot, ivec2( 2, s ), 0 );
 		vColD = vec4( c.rgb, q.z );
+		vRoute.x = q.w;
 		vDn = vec4( c.a, uTime - q.x, q.y, W.y );
 	}
 	if ( W.z > 0.5 ) {
@@ -219,6 +218,7 @@ void main() {
 		vec4 c = texelFetch( uSlot, ivec2( 0, s ), 0 );
 		vec4 q = texelFetch( uSlot, ivec2( 1, s ), 0 );
 		vColU = c.rgb;
+		vRoute.yz = q.wy;
 		vUp = vec4( c.a, uTime - q.x, W.w, q.z );
 	}
 }`;
@@ -244,11 +244,17 @@ varying vec4 vUp;
 varying vec4 vColD;
 varying vec3 vColU;
 varying vec4 vAux;
+varying vec3 vRoute;
 varying vec4 vLine;
 varying vec4 vMisc;
 varying vec2 vDot;
 float nsSq( float x ) { return x * x; }
 float nsBead( float p ) { return exp( - p * ${f(B.tail)} ) + exp( - ( 1.0 - p ) * ${f(B.lead)} ); }
+${ACTIVATION_WAVE_GLSL}
+float nsRouteMask( float fraction, float age, float reachedBy ) {
+	float spread = ${f(ACTIVATION_WAVE.spread)};
+	return nsWaveMask( clamp( fraction, 0.0, 1.0 ), nsWaveRadius( max( spread, age - max( 0.0, reachedBy - spread ) ) ) );
+}
 float nsProfile( float dist, float core ) { float x = dist / max( core, 1.0e-3 ); return exp( - x * x * 1.3 ) + 0.1 * exp( - x * x * 0.17 ); }
 ${scanRampGlsl()}
 void main() {
@@ -286,6 +292,17 @@ void main() {
 				}
 			}
 		}
+		if ( !red && mode == ${f(EMAP_MODE.area)} && vRoute.x >= 0.0 ) {
+			if ( isDot ) {
+				float delay = ( fl & ${F.dotMuscle} ) != 0 ? a - a0 : 0.0;
+				dn *= nsWaveMask( length( vDot ), nsWaveRadius( t - delay ) );
+			} else if ( ( fl & ${F.link} ) != 0 ) {
+				dn += t >= a ? level * ${f(K.gain * K.steady)} : 0.0;
+				dn *= nsRouteMask( a / ${f(K.travelS)}, t, ${f(K.travelS)} );
+			} else {
+				dn *= nsRouteMask( ( a - a0 ) / max( 1.0e-6, vRoute.x ), t, vRoute.x * ${f(1 + 1 / o.upShare)} );
+			}
+		}
 	}
 	float up = 0.0;
 	if ( vUp.x > 0.0 && vUp.w > 0.5 && vUp.w < 1.5 && ( fl & ${F.link | F.dotMuscle | F.dotBlock} ) == 0 ) {
@@ -301,6 +318,10 @@ void main() {
 				float p = fract( a * scale / ${f(B.upSpanS)} + uTime * ${f(B.upHz)} );
 				up = level * ( ${f(L.holdUp)} + ( red ? ${f(L.steady)} : ${f(B.gainUp)} * nsBead( p ) ) + hu );
 			}
+		}
+		if ( !red && vRoute.y >= 0.0 ) {
+			if ( isDot ) up *= nsWaveMask( length( vDot ), nsWaveRadius( t - ( upU - a / ${f(o.upShare)} ) ) );
+			else up *= nsRouteMask( ( a - vRoute.z ) / max( 1.0e-6, vRoute.y ), t, vRoute.y * ${f(1 + 1 / o.upShare)} );
 		}
 	}
 	// part 3: the storms' fronts along the network's fibres, the volley down the cord, the traffic on every wire
@@ -382,8 +403,8 @@ const DIM_VS = 'void main() { gl_Position = vec4( position.xy, 0.0, 1.0 ); }';
 
 /** The live scan's two shader texts (22 November 2026, part 3; pure): the brain's surface, pushed out a little along
  * its normals, coloured by the sum of the resting sources, the storms and the activations that ns-emap-storm works out
- * once a frame (scanHeatAt is the same sum in JS), on the scan's colour scale, screened onto the dimmed picture. The
- * surface's own light shows through: the colour is weaker where the surface turns away. */
+ * once a frame (scanHeatAt is the same sum in JS), on the scan's colour scale. The signal colour blends over the
+ * anatomy and is weaker where the surface turns away. */
 export function emapScanShaders(S = EMAP_STORM) {
   // (the brain's own cut next to the gap between the halves, ns-brain-gap: where the glass is cut open, the copy is not
   // coloured and writes no depth; and the heat fades toward the midline, EMAP_STORM.midFadeMm, 22 November 2026)
@@ -401,6 +422,8 @@ uniform vec4 uBase[ ${S.base.n} ];
 uniform vec4 uSt0[ ${S.slots} ];
 uniform vec4 uSt1[ ${S.slots} ];
 uniform vec4 uAct[ ${S.act.n} ];
+uniform float uActRadius[ ${S.act.n} ];
+${ACTIVATION_WAVE_GLSL}
 attribute float nsSulc;
 attribute vec2 nsGap;
 varying vec3 vN;
@@ -430,12 +453,17 @@ void main() {
 		}
 		h = ${f(S.floor)} + ( h - ${f(S.floor)} ) * smoothstep( ${f(S.midFadeMm[0])}, ${f(S.midFadeMm[1])}, abs( P.x ) );
 		// (the activation after the fade: an area near the midline, a leg's or a foot's, keeps its own heat)
-		for ( int j = 0; j < ${S.act.n}; j ++ ) { if ( float( j ) >= uNAct ) break; vec3 d = P - uAct[ j ].xyz; h += uAct[ j ].w * exp( - dot( d, d ) / ${f(S.act.radiusMm * S.act.radiusMm)} ); }
+		for ( int j = 0; j < ${S.act.n}; j ++ ) {
+			if ( float( j ) >= uNAct ) break;
+			vec3 d = P - uAct[ j ].xyz;
+			float r = uActRadius[ j ];
+			float mask = r == -2.0 ? 1.0 : nsWaveMask( length( d ) / ${f(2 * S.act.radiusMm)}, r );
+			h += mask * uAct[ j ].w * exp( - dot( d, d ) / ${f(S.act.radiusMm * S.act.radiusMm)} );
+		}
 		vH = h;
 	}
 }`;
   const fragmentShader = `
-uniform float uOn;
 uniform float uCover;
 varying vec3 vN;
 varying vec3 vV;
@@ -451,9 +479,9 @@ void main() {
 	// the brain's shape stays readable: weaker where the surface turns away and in the grooves (the glass's own groove
 	// depth, nsSulc; 0 on the motor areas' copy, which has none)
 	float tn = nsScanTone( vH );
-	vec3 c = nsScanRamp( tn ) * nsScanAmount( tn ) * ( 0.3 + 0.7 * facing * facing ) * ( 1.0 - 0.5 * clamp( vSulc, 0.0, 1.0 ) ) * ( 1.0 - cut ) * uOn;
-	// (alpha: how much of what lies under the scan it covers while the map eases in or out, uCover; see frameStep)
-	gl_FragColor = vec4( min( c, vec3( 1.0 ) ), uCover * ( 1.0 - cut ) );
+	vec3 c = nsScanRamp( tn ) * nsScanAmount( tn ) * ( 0.4 + 0.6 * facing * facing ) * ( 1.0 - 0.4 * clamp( vSulc, 0.0, 1.0 ) );
+	float coverage = uCover * ( 0.43 + 0.57 * tn ) * smoothstep( 0.10, 0.42, facing ) * ( 1.0 - cut );
+	gl_FragColor = vec4( min( c, vec3( 1.0 ) ), coverage );
 	#include <colorspace_fragment>
 }`;
   // the depth pass: nothing but the cut
@@ -573,7 +601,7 @@ export function createEmapView({ THREE, objects, o = EMAP, look = EMAP_LOOK, str
   // new volley: a storm starts on its block), the area the look rests on
   let storms = null, scanMat = null, keptT0 = null;
   const scanMeshes = [], scanOwnGeo = [], scanDepthMats = [];
-  let scanDiag = null, scanFull = false;
+  let scanDiag = null;
   // (one options object for the storms' step, refilled each frame)
   const stormOpts = { lookRegion: -1, reduced: false, eye: null };
   /** Nothing of the map over a pixel of a visible block: the stencil mark the strip's own depth pass writes (ns-scene-three
@@ -667,11 +695,11 @@ export function createEmapView({ THREE, objects, o = EMAP, look = EMAP_LOOK, str
     // dark ground and before the lines; it rides the brain group (its world matrix, copied when it is drawn)
     const ssh = emapScanShaders();
     scanMat = new THREE.ShaderMaterial({
-      uniforms: { uOn: uniforms.uOn, uCover: { value: 0 }, uHeat: { value: 1 }, uInflate: { value: look.scanInflateMm }, uBase: { value: storms.base }, uSt0: uniforms.uSt0, uSt1: uniforms.uSt1, uAct: { value: storms.act }, uNSt: uniforms.uNSt, uNAct: { value: 0 },
+      uniforms: { uCover: { value: 0 }, uHeat: { value: 1 }, uInflate: { value: look.scanInflateMm }, uBase: { value: storms.base }, uSt0: uniforms.uSt0, uSt1: uniforms.uSt1, uAct: { value: storms.act }, uActRadius: { value: storms.actRadius }, uNSt: uniforms.uNSt, uNAct: { value: 0 },
         nsGapCut: { value: new THREE.Vector4(...brainGapUniformValue()) } },
       vertexShader: ssh.vertexShader, fragmentShader: ssh.fragmentShader, transparent: true, depthWrite: false, depthTest: true, depthFunc: THREE.LessEqualDepth, toneMapped: false, side: THREE.FrontSide,
       polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
-      blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor
+      blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor
     });
     stripKeep(scanMat);
     // (a depth pass of the same copy first: where pieces of the brain meet or lie close behind one another, their pushed
@@ -778,20 +806,14 @@ export function createEmapView({ THREE, objects, o = EMAP, look = EMAP_LOOK, str
     if (front.visible !== show) { front.visible = show; frontNet.visible = show; hidden.visible = show; dimMesh.visible = show; }
     { const sv = show && objects.brainGroup.visible; for (const m of scanMeshes) if (m.visible !== sv) m.visible = sv; }
     if (!show) { if (st.active || st.sparks) reset(); clock0 = NaN; return 0; }
-    // the scan wholly on: its depth pass before the glass (the glass is not drawn under it; screened colour); easing in
-    // or out: after the glass, and its colour covers the glass by the amount (no step at either end)
-    const full = amount >= 1;
-    if (full !== scanFull && scanMat) {
-      scanFull = full;
-      for (let i = 0; i < scanMeshes.length; i += 2) scanMeshes[i].renderOrder = full ? look.orderScanDepth : look.orderScan - 0.1;
-      scanMat.blendDst = full ? THREE.OneMinusSrcColorFactor : THREE.OneMinusSrcAlphaFactor;
-    }
-    if (scanMat) scanMat.uniforms.uCover.value = full ? 0 : amount;
+    // Colour the front surface after the anatomy has been drawn, with the same blend while entering and leaving.
+    if (scanMat) scanMat.uniforms.uCover.value = look.scanOpacity * amount;
     const t0 = performance.now();
     if (!Number.isFinite(clock0)) { clock0 = nowMs; restartStorms(storms); } // (the map's clock starts at 0 again: so do the storms' own)
     if (f.segments) segs = f.segments;
     frame.now = (nowMs - clock0) / 1000; frame.reduced = reduced; frame.nLinks = 0; frame.nLit = 0;
     const links = f.links, marks = f.marks, sources = f.sources;
+    frame.marks = marks;
     if (Array.isArray(links)) for (let i = 0; i < links.length && frame.nLinks < frame.maxLinks; i++) {
       const l = links[i];
       if (!l || typeof l.regionId !== 'string' || !(l.level > 0.02)) continue;
@@ -804,7 +826,7 @@ export function createEmapView({ THREE, objects, o = EMAP, look = EMAP_LOOK, str
       L.pulse = false;
       if (Array.isArray(sources)) for (let k = 0; k < sources.length; k++) { const q = sources[k]; if (q && q.key === l.key) { L.pulse = q.source === 'look' || q.source === 'click'; break; } }
       L.restart = false;
-      if (Array.isArray(marks) && L.action !== null) for (let k = 0; k < marks.length; k++) if (marks[k] && marks[k].actionId === L.action) { L.restart = true; break; }
+      if (Array.isArray(marks) && L.action !== null) for (let k = 0; k < marks.length; k++) if (marks[k] && !marks[k].regionId && !marks[k].armed && marks[k].actionId === L.action) { L.restart = true; break; }
     }
     const areas = f.areas;
     if (Array.isArray(areas)) for (let i = 0; i < areas.length && frame.nLit < frame.lit.length; i++) {
@@ -815,15 +837,14 @@ export function createEmapView({ THREE, objects, o = EMAP, look = EMAP_LOOK, str
       const q = frame.lit[frame.nLit++]; q.area = ai; q.level = a.level > 1 ? 1 : a.level;
     }
     lit = emapStep(model, st, frame);
-    // part 3: a new volley starts a storm on its block (its links fire, its regions flare); the storms and the scan's
-    // sources for this frame (ns-emap-storm; the shaders read the arrays as they are)
+    // A pulse has its own restartable scan sources. Only ordinary movements start an additional storm.
     for (let i = 0; i < o.slots - o.sparkSlots; i++) {
       const s = st.slots[i];
       if (s.mode !== EMAP_MODE.area || s.hint || s.area < 0) { keptT0[i] = NaN; continue; }
       if (keptT0[i] === s.t0) continue;
       keptT0[i] = s.t0;
       const rec = model.areas[s.area];
-      if (!reduced && rec.region >= 0) stormAt(storms, frame.now, rec.region, rec.centre, EMAP_STORM.area, { send: true, cord: false, fadeS: 1.4 });
+      if (!s.wave && !reduced && rec.region >= 0) stormAt(storms, frame.now, rec.region, rec.centre, EMAP_STORM.area, { send: true, cord: false, fadeS: 1.4 });
     }
     {
       const la = typeof f.lookArea === 'string' ? model.areaIndex.get(f.lookArea) : undefined;
@@ -856,7 +877,7 @@ export function createEmapView({ THREE, objects, o = EMAP, look = EMAP_LOOK, str
   function reset() {
     if (!built) return;
     st.wireTex.fill(0); st.slotTex.fill(0);
-    for (const s of st.slots) { s.mode = 0; s.area = -1; s.nWires = 0; s.nSigs = 0; s.level = 0; s.target = 0; s.seen = false; s.wasSeen = false; s.hint = false; }
+    for (const s of st.slots) { s.mode = 0; s.area = -1; s.nWires = 0; s.nSigs = 0; s.level = 0; s.target = 0; s.seen = false; s.wasSeen = false; s.hint = false; s.pulse = false; s.pulseWas = false; s.wave = false; s.waitingForLight = false; }
     st.areaSlot.fill(-1); st.active = 0; st.maxLevel = 0; st.sparks = 0; st.lastNow = NaN; st.nextSparkAt = 0; focus = 0;
     if (storms) { restartStorms(storms); storms.storm0.fill(0); storms.storm2.fill(0); for (let k = 0; k < storms.slots.length; k++) { storms.storm1[4 * k] = 0; storms.storm1[4 * k + 1] = 0; storms.storm1[4 * k + 2] = -1; storms.storm1[4 * k + 3] = -1; } storms.act.fill(0); }
     if (keptT0) keptT0.fill(NaN);

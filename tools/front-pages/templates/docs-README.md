@@ -8,6 +8,10 @@ This folder is served as [eliminatenoise.github.io/NeuroTranslation](https://eli
 | [Handle force in a reach forecast](https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/handle-force/) | See what force measured under the handle added to forecasts of movement and brain activity in one macaque recording. |
 | [Twenty milliseconds of a grasp](https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/grasp-sensor/) | Compare forecasts from six sensors in one recording. See what changes when the same model also gets earlier brain activity. |
 | [Fingertip touch](https://eliminatenoise.github.io/NeuroTranslation/touch-feedback/) | Try an eight-task model and compare forecasts of measured nerve spikes in three new people. |
+| [Finger forecasts](previews/neurosurge/scene/src/joint/fingers/) | Compare later finger bends with predictions from video, forearm electrodes and wrist motion. |
+| [Recorded hand grips](previews/neurosurge/scene/src/joint/grips/) | Replay three grips and run a forecast from earlier scalp and muscle readings. |
+| [Elbow and knee replay](previews/neurosurge/scene/src/joint/movement/bends/) | Estimate joint bend, reveal the optical reference and replay the recording in Full or Lite. |
+| [Phone and optical knee motion](previews/neurosurge/scene/src/joint/movement/phone/) | Rotate recorded optical markers and compare knee-height forecasts with later measurements. |
 | [`START.html`](https://eliminatenoise.github.io/NeuroTranslation/START.html) | The start page. The finding so far, invented examples to try, and a list that matches each open dataset to the page that reads it. |
 | [`index.html`](https://eliminatenoise.github.io/NeuroTranslation/index.html) | NeuroTranslator, the app. It shows a recording on its own clock, lines several recordings up on a shared clock, and replays a palm trial against the fitted palm models. |
 | {{ spell(n_readers(), True) }} folders, from `cemhsey-arrays/` to `wrist-replay/` (excluding the other readers listed below){{ other_pages() and '' }} | The study readers of the numbered table, one per folder. Each reads a recording of the kind one study used and runs that study's forecasts on it, or shows the study's results. |
@@ -90,7 +94,7 @@ This folder is served as [eliminatenoise.github.io/NeuroTranslation](https://eli
 | [`population-motion/`](https://eliminatenoise.github.io/NeuroTranslation/population-motion/) | Step through one recorded trip and compare how far a rat moved with forecasts that use its earlier movement alone or also use firing from two brain regions. |
 | [`word-motion/`](https://eliminatenoise.github.io/NeuroTranslation/word-motion/) | Type **walk** or **run** to generate a short stride. Rotate the {{ L_len(WM_SCHEMA, 'joints', 'body points the model places') }} body points and compare them with a measured training example ([the model and its study](../models/word-motion/)). |
 | [`whole-body/`](https://eliminatenoise.github.io/NeuroTranslation/whole-body/) | Three recorded whole-body movements, a scoop, a jump and a hop, to turn in 3D. No model runs on them. |
-| [`papers/current/`](https://eliminatenoise.github.io/NeuroTranslation/papers/current/) | The four papers, to read online. |
+| [`papers/current/`](https://eliminatenoise.github.io/NeuroTranslation/papers/current/) | NeuroTranslation and Brain2Body in Technical and Simple. |
 | [`papers/language-and-observed-movement/`](https://eliminatenoise.github.io/NeuroTranslation/papers/language-and-observed-movement/language-and-movement.html) | A separate {{ pdf_pages('language') }}-page supplement on finding a recorded movement from words, with its PDF and source. |
 | `launchers/` | Desktop shortcuts to NeuroTranslator. |
 | `preview.html` | An old address. It forwards to the start page. |
@@ -98,3 +102,5 @@ This folder is served as [eliminatenoise.github.io/NeuroTranslation](https://eli
 NeuroTranslator is built from [`demo/`](../demo/README.md). Change it there and rebuild; do not edit the built files here. [`build-manifest.json`](build-manifest.json) names the build this folder holds.
 
 Offline copies of the readers are listed in [LAUNCHERS.md](../LAUNCHERS.md); `hand-search/`, `shared-motion/`, `whole-body/` and `word-motion/` each open offline as a single saved page, with launchers in their folders. The stride and three-rat downloads also include offline viewers and launchers, and so do the ZIPs of `walking-landmarks/`, `elbow-cue/`, `arm-transfer/`, `scalp-forecast/`, `cervical-forecast/`, `back-rotation/`, `muscle-tracking/`, `pedal-load/`, `heel-and-force/`, `walking-instructions/`, `cross-limb-movement/`, `muscle-and-motion/`, `visual-balance/`, `muscle-spindle/`, `cortical-reach/`, `contact-forecast/`, `target-reach/`, `cylinder-rotation/`, `reach-feedback/`, `reach-feedback/one-week/` and `human-wrist/`. The numbers behind them are on [the studies page](../benchmarks/README.md). Who made each recording, and under which licence: [RIGHTS.md](RIGHTS.md).
+
+[Compare movement forecasts](previews/neurosurge/scene/src/joint/movement/) using recorded electrical, hand or microphone signals.

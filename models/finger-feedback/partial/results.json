@@ -1,0 +1,194 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.19453843",
+  "fitting_people": 12,
+  "development_people": 3,
+  "test_people": 5,
+  "test_scope": "Five previously examined EMG-FK participants. All fifteen source finger bends. Artificial landmark loss applied to otherwise eligible source histories. Equal weight per person and masking condition.",
+  "issued": 45112,
+  "scored": 44694,
+  "methods": [
+    "last",
+    "joint_linear",
+    "cross_joint_linear",
+    "masked_attention",
+    "selected"
+  ],
+  "mean_degrees": {
+    "visible": {
+      "last": 11.378002069863914,
+      "joint_linear": 13.641153321381925,
+      "cross_joint_linear": 13.497412278742956,
+      "masked_attention": 10.710555736043059,
+      "selected": 10.58186098419156
+    },
+    "hidden": {
+      "last": 18.691991472741456,
+      "joint_linear": 18.598974955561854,
+      "cross_joint_linear": 17.946750678799244,
+      "masked_attention": 18.45793421637623,
+      "selected": 18.359412931197603
+    }
+  },
+  "selected_minus_reference": {
+    "visible": {
+      "last": {
+        "difference": -0.7961410856723564,
+        "lower_in": 5,
+        "people": 5,
+        "resample_95": [
+          -1.0883398384109984,
+          -0.41093887916993277
+        ]
+      },
+      "joint_linear": {
+        "difference": -3.059292337190367,
+        "lower_in": 5,
+        "people": 5,
+        "resample_95": [
+          -4.005438504392688,
+          -2.055525028270241
+        ]
+      },
+      "cross_joint_linear": {
+        "difference": -2.915551294551398,
+        "lower_in": 5,
+        "people": 5,
+        "resample_95": [
+          -3.985561252630201,
+          -1.9026847686307022
+        ]
+      },
+      "masked_attention": {
+        "difference": -0.1286947518515035,
+        "lower_in": 5,
+        "people": 5,
+        "resample_95": [
+          -0.20389609757381386,
+          -0.060188287386023734
+        ]
+      }
+    },
+    "hidden": {
+      "last": {
+        "difference": -0.3325785415438524,
+        "lower_in": 5,
+        "people": 5,
+        "resample_95": [
+          -0.4988509038557488,
+          -0.166306179231956
+        ]
+      },
+      "joint_linear": {
+        "difference": -0.23956202436425222,
+        "lower_in": 4,
+        "people": 5,
+        "resample_95": [
+          -1.0080881309478638,
+          0.6247948699434808
+        ]
+      },
+      "cross_joint_linear": {
+        "difference": 0.41266225239835885,
+        "lower_in": 1,
+        "people": 5,
+        "resample_95": [
+          -0.5024179889335958,
+          1.5187123760455925
+        ]
+      },
+      "masked_attention": {
+        "difference": -0.09852128517862582,
+        "lower_in": 4,
+        "people": 5,
+        "resample_95": [
+          -0.13781499203657646,
+          -0.04161833833623803
+        ]
+      }
+    }
+  },
+  "conditions": {
+    "visible": {
+      "single-tip": {
+        "last": 11.215464171425497,
+        "joint_linear": 13.385906630587794,
+        "cross_joint_linear": 13.183997364307064,
+        "masked_attention": 10.431964081896,
+        "selected": 10.315214642196459
+      },
+      "two-tips": {
+        "last": 11.35485354611203,
+        "joint_linear": 13.705804077612786,
+        "cross_joint_linear": 13.556588559677184,
+        "masked_attention": 10.631616970074429,
+        "selected": 10.479744650445404
+      },
+      "last-two-landmarks": {
+        "last": 10.856617075512965,
+        "joint_linear": 12.782852985585155,
+        "cross_joint_linear": 12.625504006640579,
+        "masked_attention": 10.208407830025369,
+        "selected": 10.130149203682333
+      },
+      "whole-digit": {
+        "last": 12.635621566011121,
+        "joint_linear": 15.344368618218482,
+        "cross_joint_linear": 15.437361226011594,
+        "masked_attention": 12.16660238734472,
+        "selected": 12.004162165556975
+      },
+      "loss-last-three": {
+        "last": 11.199220468282594,
+        "joint_linear": 13.410647233881486,
+        "cross_joint_linear": 13.196583176731476,
+        "masked_attention": 10.384448692789068,
+        "selected": 10.280532815361994
+      },
+      "return-last-three": {
+        "last": 11.006235591839271,
+        "joint_linear": 13.217340382405842,
+        "cross_joint_linear": 12.984439339089832,
+        "masked_attention": 10.440294454128786,
+        "selected": 10.281362427906178
+      }
+    },
+    "hidden": {
+      "single-tip": {
+        "last": 16.06701540257347,
+        "joint_linear": 15.913575600369706,
+        "cross_joint_linear": 15.509974704725792,
+        "masked_attention": 16.235593690178742,
+        "selected": 16.055560778608804
+      },
+      "two-tips": {
+        "last": 16.05416531262655,
+        "joint_linear": 15.93490363150074,
+        "cross_joint_linear": 15.457843314429605,
+        "masked_attention": 16.026969456006974,
+        "selected": 15.89784846293065
+      },
+      "last-two-landmarks": {
+        "last": 28.493994743021652,
+        "joint_linear": 28.153043976196255,
+        "cross_joint_linear": 26.906597325055337,
+        "masked_attention": 28.086133232137172,
+        "selected": 27.969749680919698
+      },
+      "whole-digit": {
+        "last": 20.87231454245877,
+        "joint_linear": 20.611030496480332,
+        "cross_joint_linear": 20.107583554931775,
+        "masked_attention": 20.7312707613194,
+        "selected": 20.68921222444383
+      },
+      "loss-last-three": {
+        "last": 11.972467363026817,
+        "joint_linear": 12.38232107326224,
+        "cross_joint_linear": 11.751754494853712,
+        "masked_attention": 11.209703942238846,
+        "selected": 11.184693509085026
+      }
+    }
+  },
+  "live_partial_default": "Hold the last visible bends. The experimental forecast is selectable."
+}

@@ -6,16 +6,16 @@ function sceneBounds(motions) {
   }
   return {lower,upper};
 }
-function camera(bounds,width,height,yaw,pitch) {
+function camera(bounds,width,height,yaw,pitch,navigation={}) {
   const rad = Math.PI/180, a=yaw*rad, b=pitch*rad;
   const right=[Math.cos(a),-Math.sin(a),0], down=[Math.sin(a)*Math.sin(b),Math.cos(a)*Math.sin(b),-Math.cos(b)];
   const near=[Math.sin(a)*Math.cos(b),Math.cos(a)*Math.cos(b),Math.sin(b)];
   const centre=bounds.lower.map((v,i)=>v/2+bounds.upper[i]/2);
   const half=bounds.upper.map((v,i)=>v/2-bounds.lower[i]/2);
   const span=axis=>2*axis.reduce((s,v,i)=>s+Math.abs(v)*half[i],0);
-  const scale=Math.min((width-36)/Math.max(80,span(right)),(height-32)/Math.max(80,span(down)));
+  const scale=(navigation.zoom ?? 1)*Math.min((width-36)/Math.max(80,span(right)),(height-32)/Math.max(80,span(down)));
   const dot=(p,axis)=>axis.reduce((s,v,i)=>s+v*(p[i]-centre[i]),0);
-  return {project:p=>[width/2+dot(p,right)*scale,height/2+dot(p,down)*scale,dot(p,near)], right,down};
+  return {project:p=>[width/2+(navigation.panX ?? 0)+dot(p,right)*scale,height/2+(navigation.panY ?? 0)+dot(p,down)*scale,dot(p,near)], right,down};
 }
 function renderScene(canvas,scene,state,schema) {
   const {width,height}=canvas.getBoundingClientRect();
@@ -23,8 +23,8 @@ function renderScene(canvas,scene,state,schema) {
   const dpr=Math.min(devicePixelRatio || 1,2), w=Math.round(width*dpr), h=Math.round(height*dpr);
   if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h;}
   const ctx=canvas.getContext('2d');ctx.setTransform(w/width,0,0,h/height,0,0);ctx.clearRect(0,0,width,height);
-  if(!scene)return;
-  const {project,right,down}=camera(scene.bounds,width,height,state.yaw,state.pitch);
+  if(!scene){state.showPoints?.([], -1);return;}
+  const {project,right,down}=camera(scene.bounds,width,height,state.yaw,state.pitch,state.navigation);
   function line(p,q,color,thickness,dash=[]) {
     ctx.lineWidth=thickness;ctx.strokeStyle=color;ctx.setLineDash(dash);
     ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();
@@ -53,8 +53,10 @@ function renderScene(canvas,scene,state,schema) {
     reference:{colour:'#ecfcf1',thick:1.8,dash:[2,3]}
   };
   const r=Math.min(4.8,Math.max(3.2,width/145)),items=[];
+  const points=[], labels={observed:'Observed',last:'Last observed',model:'Forecast',alternative:'Comparison',reference:'Recorded'};
   for(const {kind,index,motion} of ranges) {
     const {colour,thick,dash}=styles[kind],dots=motion[index].map(project);
+    dots.forEach((screen,i)=>points.push({screen,index:i,layer:labels[kind],xyz:motion[index][i]}));
     const path=motion.map(frame=>project(frame[state.point]));
     for(let i=1;i<path.length;i++)line(path[i-1],path[i],colour,.9,[2,3]);
     for (const [a,b] of schema.edges) items.push({z:(dots[a][2]+dots[b][2])/2,paint:()=>line(dots[a],dots[b],colour,thick,dash)});
@@ -69,5 +71,6 @@ function renderScene(canvas,scene,state,schema) {
   const ox=31,oy=33;
   ctx.font='10px Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   for(let i=0;i<3;i++){line([ox,oy],[ox+right[i]*17,oy+down[i]*17],'#cedeD7',1);ctx.fillStyle='#d9e7e0';ctx.fillText('XYZ'[i],ox+right[i]*25,oy+down[i]*25);}
+  state.showPoints(points,state.point);
   return step;
 }

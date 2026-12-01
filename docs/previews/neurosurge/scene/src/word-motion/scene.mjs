@@ -31,15 +31,15 @@ function sceneBounds(...motions) {
   return {lo,hi};
 }
 
-function camera(bounds,width,height,yaw,pitch) {
+function camera(bounds,width,height,yaw,pitch,navigation={}) {
   const {right,down,near} = viewBasis(yaw,pitch);
   const centre = bounds.hi.map((v,i) => (v+bounds.lo[i])/2);
   const half = bounds.hi.map((v,i) => (v-bounds.lo[i])/2);
   const span = axis => 2 * axis.reduce((s,v,i) => s + Math.abs(v)*half[i],0);
-  const scale = Math.min((width-42)/Math.max(100,span(right)),(height-30)/Math.max(100,span(down)));
+  const scale = (navigation.zoom ?? 1)*Math.min((width-42)/Math.max(100,span(right)),(height-30)/Math.max(100,span(down)));
   const dot = (point,axis) => axis.reduce((sum,v,i) => sum+v*(point[i]-centre[i]),0);
   return {
-    project:point => [width/2+dot(point,right)*scale,height/2+dot(point,down)*scale,dot(point,near)],
+    project:point => [width/2+(navigation.panX ?? 0)+dot(point,right)*scale,height/2+(navigation.panY ?? 0)+dot(point,down)*scale,dot(point,near)],
     right,down
   };
 }
@@ -54,7 +54,7 @@ function drawMovement(canvas, scene, state) {
   if (!ctx) throw Error('This browser could not open the drawing surface.');
   ctx.setTransform(w/width,0,0,h/height,0,0);
   ctx.clearRect(0,0,width,height);
-  const {project,right,down} = camera(scene.bounds,width,height,state.yaw,state.pitch);
+  const {project,right,down} = camera(scene.bounds,width,height,state.yaw,state.pitch,state.navigation);
   function line(a,b,colour,thickness,dash=[]) {
     ctx.strokeStyle=colour;ctx.lineWidth=thickness;ctx.setLineDash(dash);
     ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
@@ -65,7 +65,7 @@ function drawMovement(canvas, scene, state) {
   for (let x=from[0];x<=to[0];x+=step) line(project([x,from[1],z]),project([x,to[1],z]),'#29423b',1);
   for (let y=from[1];y<=to[1];y+=step) line(project([from[0],y,z]),project([to[0],y,z]),'#29423b',1);
 
-  const items = [];
+  const items = [], points = [];
   const radius = Math.min(4.6,Math.max(3,width/150));
   function layer(kind,frames) {
     const recorded = kind === 'recorded', colour = recorded ? '#87dbff' : '#e0ed8d';
@@ -74,6 +74,7 @@ function drawMovement(canvas, scene, state) {
       for(let i=1;i<path.length;i++)line(path[i-1],path[i],recorded?'#5f9db1':'#8fa25a',1.2,recorded?[3,3]:[]);
     }
     const dots = frames[state.frame].map(project);
+    dots.forEach((screen,index)=>points.push({screen,index,layer:recorded?'Recorded':'Generated',xyz:frames[state.frame][index]}));
     const dash = recorded && state.mode==='overlay' ? [5,4] : [];
     for (const [a,b] of scene.edges) {
       const depth = (dots[a][2]+dots[b][2])/2;
@@ -95,6 +96,7 @@ function drawMovement(canvas, scene, state) {
   }
   if (state.mode !== 'recorded') layer('generated',scene.gen);
   if (state.mode !== 'generated') layer('recorded',scene.rec);
+  state.showPoints?.(points,state.selected);
   ctx.lineCap='round'; items.sort((a,b)=>a.depth-b.depth);
   for (const item of items) item.draw();
   const ox=36,oy=37;

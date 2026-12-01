@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrist and ankle paths · NeuroTranslate 0.1</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><p class="name">NeuroTranslate 0.1</p><h1>Wrist and ankle paths</h1>
+<p>Follow a recorded point through three tenths of a second. Compare its measured movement with a forecast made before those readings arrived.</p></header>
+<div class="choices"><label>Recording<select id="record"></select></label><label>Tracked point<select id="joint"></select></label>
+<label>Forecast<select id="method"><option value="model">Recurrent model</option><option value="hold">Hold the last position</option><option value="velocity">Continue recent velocity</option><option value="linear">Linear movement filter</option></select></label></div>
+<figure><canvas id="scene" tabindex="0" role="img" aria-label="Rotatable three-dimensional path of the measured point and its forecast"></canvas>
+<figcaption><span class="past">Earlier movement</span><span class="estimate">Forecast</span><span class="measured" id="later-key" hidden>Later measurement</span></figcaption></figure>
+<div class="playback"><button id="play" type="button">Play</button><input id="time" type="range" min="0" max="0" value="0" aria-label="Forecast issue time"><output id="clock"></output></div>
+<div class="choice-row"><label>Time ahead <select id="lead"><option value="0">0.10 s</option><option value="1">0.20 s</option><option value="2" selected>0.30 s</option></select></label>
+<button type="button" id="reset">Reset view</button>
+<label class="reveal"><input id="reveal" type="checkbox">Show later measurements</label></div>
+<dl class="readings" aria-live="polite"><div><dt>Measured movement in this 0.10 s interval</dt><dd id="distance">—</dd></div>
+<div><dt>Forecast error for this interval</dt><dd id="interval">—</dd></div><div><dt>Distance between endpoints</dt><dd id="endpoint">—</dd></div></dl>
+<p id="scope"></p><p>Drag the view or use its arrow keys to rotate it. The grey links join marker sites recorded at the forecast time.</p>
+<details><summary>Representation → Context → Grounding</summary>
+<p><strong>Representation.</strong> The blue line joins nine earlier positions of the selected wrist or ankle. The model uses the eight changes between them.</p>
+<p><strong>Context.</strong> The recording identifies the task and tracked point. The time selector chooses how far ahead to look. The scale is in millimetres.</p>
+<p><strong>Grounding.</strong> Select <strong>Show later measurements</strong> to compare the forecast with the recorded path. The interval error checks one tenth of a second of movement. The endpoint error measures how far the forecast ends from the recorded point. The comparison checks a saved forecast. During live capture the optional camera feedback can also change the next one.</p></details>
+<p id="status" role="status">Opening the movement recordings…</p>
+<footer><a href="simple.html">Simple</a><a href="technical.html">Technical</a><a href="credits.html">Data and model credits</a></footer>
+</main><script type="module" src="viewer.mjs"></script></body></html>

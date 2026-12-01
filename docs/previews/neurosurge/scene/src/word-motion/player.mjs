@@ -1,3 +1,4 @@
+import { bindMovementView } from '../activity/view-controls.mjs';
 import { generateMotion } from './inference.mjs';
 import { drawMovement, sceneBounds, translatedFrames } from './scene.mjs';
 
@@ -77,6 +78,7 @@ export function bindWordMotion(panel, returnToGame) {
     version++;
     stop();
     scene = null;
+    controls.cancel();
     panel.hidden = player.hidden = true;
     details.open = false;
   }
@@ -95,6 +97,8 @@ export function bindWordMotion(panel, returnToGame) {
       const gen = translatedFrames(clip, schema);
       scene = { gen, bounds:sceneBounds(gen), edges:schema.edges, rateHz:clip.rateHz };
       state.frame = 0;
+      controls.resetOffsets();
+      state.pitch = 10;
       state.yaw = -31;
       angle.value = state.yaw;
       timeline.max = gen.length - 1;
@@ -116,6 +120,17 @@ export function bindWordMotion(panel, returnToGame) {
 
   const events = new AbortController();
   function on(target, type, listener) { target.addEventListener(type, listener, {signal:events.signal}); }
+  function viewAngles(yaw,pitch) {
+    state.yaw=((yaw+180)%360+360)%360-180;
+    state.pitch=Math.max(-89,Math.min(89,pitch));angle.value=state.yaw;render();
+  }
+  const controls=bindMovementView(canvas,{
+    signal:events.signal,readingRoot:panel,enabled:()=>!!scene,draw:render,
+    pointName:i=>point.options[i].textContent,
+    selectPoint(i){point.selectedIndex=i;details.open=true;render();},
+    orbit:(dx,dy)=>viewAngles(state.yaw+dx,state.pitch+dy),home:()=>viewAngles(-31,10)
+  });
+  state.navigation=controls.state;state.showPoints=controls.showPoints;
   on(back, 'click', returnToGame);
   on(play, 'click', () => { if (animation) stop(); else start(); });
   on(timeline, 'input', () => { state.frame = Number(timeline.value); stop(); render(); });

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare aggregate force forecast errors on the recorded Białystok walks.">
+  <title>Force forecasts in Białystok · NeuroTranslate</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="view.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to the benchmark</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="product" href="../">NeuroTranslate</a>
+      <nav aria-label="Forecast and report">
+        <a href="../">Try a forecast</a>
+        <a href="https://github.com/eliminatenoise/NeuroTranslation/blob/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok/SIMPLE.md">Simple report</a>
+        <a href="https://github.com/eliminatenoise/NeuroTranslation/blob/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok/TECHNICAL.md">Technical report</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap benchmark">
+    <section class="intro">
+      <h1>Force forecasts in Białystok</h1>
+      <p>Compare nine forecasts of the upward push recorded by a force plate over the next tenth of a second.</p>
+      <p class="sample">The same 324 people and 56,983 forecast times enter both comparisons. The recordings came from annotated foot contacts during self-paced walking in one laboratory.</p>
+    </section>
+
+    <section class="benchmark-panel" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">Forecast error</h2>
+      <p class="input-explanation">Earlier force readings already go into every forecast. With the full history, the methods receive eight 20 ms force averages. When the latest 80 ms are unavailable, the methods receive the first four averages.</p>
+      <fieldset id="history" class="gap" hidden>
+        <legend>Highlight a force history</legend>
+        <label><input type="radio" name="history" value="0" checked> All eight readings</label>
+        <label><input type="radio" name="history" value="80"> Latest 80 ms unavailable</label>
+      </fieldset>
+      <p id="leader" class="leader" role="status">With all eight readings, GaitRec and Lencioni recurrent has the lowest mean error at 4.38 N·s.</p>
+      <table id="scores" class="scores" data-history="0" aria-describedby="scale">
+        <caption>Mean absolute error (N·s)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col" data-history="0">Full history</th>
+            <th scope="col" data-history="80">Latest 80 ms unavailable</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Two-forecast blend</th><td data-history="0">4.67<span class="score-bar" style="--bar-width:8.496594%" aria-hidden="true"></span></td><td data-history="80">11.06<span class="score-bar" style="--bar-width:20.108232%" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">GaitRec recurrent</th><td data-history="0">4.67<span class="score-bar" style="--bar-width:8.496594%" aria-hidden="true"></span></td><td data-history="80">11.46<span class="score-bar" style="--bar-width:20.833572%" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">GaitRec and Lencioni recurrent</th><td data-history="0" class="lowest">4.38<span class="score-bar" style="--bar-width:7.957648%" aria-hidden="true"></span></td><td data-history="80">12.26<span class="score-bar" style="--bar-width:22.295331%" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">Earlier delayed specialist</th><td data-history="0">4.67<span class="score-bar" style="--bar-width:8.496594%" aria-hidden="true"></span></td><td data-history="80" class="lowest">10.73<span class="score-bar" style="--bar-width:19.508644%" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">Hold steady</th><td data-history="0">11.27<span class="score-bar" style="--bar-width:20.498492%" aria-hidden="true"></span></td><td data-history="80">20.62<span class="score-bar" style="--bar-width:37.490663%" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">Recent trend</th><td data-history="0">14.08<span class="score-bar" style="--bar-width:25.592410%" aria-hidden="true"></span></td><td data-history="80">50.20<span class="score-bar" style="--bar-width:91.269913%" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">Force Switch</th><td data-history="0">14.08<span class="score-bar" style="--bar-width:25.592410%" aria-hidden="true"></span></td><td data-history="80">18.20<span class="score-bar" style="--bar-width:33.099060%" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">Earlier mixed-activity model</th><td data-history="0">7.96<span class="score-bar" style="--bar-width:14.478121%" aria-hidden="true"></span></td><td data-history="80">18.20<span class="score-bar" style="--bar-width:33.099060%" aria-hidden="true"></span></td></tr>
+          <tr><th scope="row">Force Switch blend</th><td data-history="0">14.08<span class="score-bar" style="--bar-width:25.592410%" aria-hidden="true"></span></td><td data-history="80">18.04<span class="score-bar" style="--bar-width:32.792284%" aria-hidden="true"></span></td></tr>
+        </tbody>
+      </table>
+      <p id="scale" class="scale">The bars show the highlighted history on a 0–55 N·s scale.</p>
+    </section>
+
+    <section class="reading" aria-labelledby="reading-title">
+      <h2 id="reading-title">Reading the comparison</h2>
+      <p>For each forecast, take the size of the difference from the measured impulse. Average those differences for each person, then give each person equal weight. Lower error means closer agreement with the plate. The unit is newton-seconds (N·s).</p>
+      <p>The two-forecast blend missed the replacement rule in the missing-readings test. The results describe this set of recorded steps.</p>
+    </section>
+    <footer class="sources">
+      <p>Source recordings by Derlatka and Parfieniuk. <a href="https://doi.org/10.1038/s41597-023-01964-z">Study</a> · <a href="https://github.com/eliminatenoise/NeuroTranslation/blob/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok/results.json">Aggregate scores and intervals</a></p>
+    </footer>
+  </main>
+</body>
+</html>

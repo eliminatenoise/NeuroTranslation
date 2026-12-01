@@ -23,7 +23,7 @@ export const markup = `
       <p class="activity-note" data-motion-view></p>
       <div class="spatial-orbit">
         <label>Turn <input type="range" data-motion-yaw min="-180" max="180" step="1" value="28"></label>
-        <label>Tilt <input type="range" data-motion-pitch min="-75" max="75" step="1" value="12"></label>
+        <label>Tilt <input type="range" data-motion-pitch min="-89" max="89" step="1" value="12"></label>
         <button type="button" data-motion-reset>Recenter view</button>
       </div>
       <details>

@@ -28,13 +28,13 @@
     },
     {
       "path": "PROJECT-CONTEXT.json",
-      "bytes": 91711,
-      "sha256": "4456e8c66e7615de474052724d34b2dcbe4dfd1cf89c18c987b53186be59e0ca"
+      "bytes": 91562,
+      "sha256": "4e98bcde8343e8decfab931f2f6c983dcb15aca1282177c560f45f9b3a7ebe6d"
     },
     {
       "path": "README.md",
-      "bytes": 132755,
-      "sha256": "6617d971aa2ada8116ba67ac7746ed022a458e0aafc559538ad660e38fac396d"
+      "bytes": 146890,
+      "sha256": "4b065f9ede49bd0bdee7f4f3ba60c6c39c1b94d7fe49f26397868ab91708bac8"
     },
     {
       "path": "benchmarks/README.md",
@@ -2663,18 +2663,18 @@
     },
     {
       "path": "docs/README.md",
-      "bytes": 35361,
-      "sha256": "dc3d3aacabaa9a8b5d5c6a23ef5e9b5b4672d39b01b0b9a711896712d47869c0"
+      "bytes": 36830,
+      "sha256": "772287130b6d4033b20dbb35927ab61965660f193ada63bdc2fdb04e5fee780f"
     },
     {
       "path": "docs/RIGHTS.md",
-      "bytes": 43554,
-      "sha256": "bffdd268f46f5c7226955a90a2e2c861b22dc5b9c9d2533f1b8582af1e53d428"
+      "bytes": 44451,
+      "sha256": "e16b79f35a2f219bd6b94bbcd6b3f02f221724a5dceafd18322f25d55c6176e7"
     },
     {
       "path": "docs/START.html",
-      "bytes": 91224,
-      "sha256": "636f16d66eac13ec3eb89f4021258801f09e323a8e1f2c7ec8c3334284cac28c"
+      "bytes": 95324,
+      "sha256": "94ec34bc33c431203dd484de1215e1b29d5053fd78f57e083475c96dcbad8f9c"
     },
     {
       "path": "docs/app.fd4a9716a01d1edf6dcc57d4e0bb253186a91bae15393d98d304c1880e41ff66.mjs",
@@ -2900,6 +2900,61 @@
       "path": "docs/calibration-view.fd4a9716a01d1edf6dcc57d4e0bb253186a91bae15393d98d304c1880e41ff66.mjs",
       "bytes": 4560,
       "sha256": "020827a20b7271b874038b2455b9f9f0837a7f92681bb5cf70b159bd0c37a355"
+    },
+    {
+      "path": "docs/camera-motion/80_02.json",
+      "sha256": "d0a61529a87fb6aea3e6c99d313aed136d546d92a357d75855d5da498a4bad7a",
+      "bytes": 77823
+    },
+    {
+      "path": "docs/camera-motion/82_15.json",
+      "sha256": "0c71ece36ea83fdff3873fb934e8747b1a86f8489c9bdcf2473b2a3aee915037",
+      "bytes": 83022
+    },
+    {
+      "path": "docs/camera-motion/89_01.json",
+      "sha256": "35601a1f905bf442cf2a7c5cad6e07ae41e19a66ae33e68e0b1ecc268b9d5418",
+      "bytes": 79242
+    },
+    {
+      "path": "docs/camera-motion/demo.mjs",
+      "sha256": "1c099902fc884335390a7764de86a6e95f3644d433bea82cc17a6127d8c00099",
+      "bytes": 4681
+    },
+    {
+      "path": "docs/camera-motion/examples.json",
+      "sha256": "a93d0da2c23a54a4a29cf7a3997bd63026dab0c3e6cd51d9eba66a3a6e1e6fa7",
+      "bytes": 586
+    },
+    {
+      "path": "docs/camera-motion/index.html",
+      "bytes": 2676,
+      "sha256": "80d6a006126048a632197da72247caffbc52c65bd00b997dd396865408cd88c0"
+    },
+    {
+      "path": "docs/camera-motion/runtime/human-camera.mjs",
+      "sha256": "3929472e52bb59638885fd7b72871d7f7de5d4eb132233c607157859a39883e0",
+      "bytes": 5383
+    },
+    {
+      "path": "docs/camera-motion/runtime/model/human-camera-weights.mjs",
+      "sha256": "fc0718028954fa9bbb13d4e29a022c32f216e7fcb3ea3a57124ec44811d5f35f",
+      "bytes": 97438
+    },
+    {
+      "path": "docs/camera-motion/simple.html",
+      "sha256": "4e59d5f700b42233fc08743ea6928d73e43d84f89d4b2a94f4b386e9f3f911f7",
+      "bytes": 12631
+    },
+    {
+      "path": "docs/camera-motion/study.css",
+      "sha256": "3105f2a351ea05d6dbfada6246dcb40595f00c416bfba0dd9adc8d534dfd01e0",
+      "bytes": 1798
+    },
+    {
+      "path": "docs/camera-motion/technical.html",
+      "sha256": "2c5b70e2b1b114e414b300b724fb20ab1fbca28f976b190f01646e4cbbfa143e",
+      "bytes": 8843
     },
     {
       "path": "docs/cemhsey-arrays/LOCAL-USE.md",
@@ -5822,34 +5877,34 @@
       "sha256": "aea1282427d6592b88605582493bb545e67f7d98b1c2d600343cf5f0f9596f08"
     },
     {
-      "path": "docs/papers/current/brain2body-article.pdf",
-      "bytes": 136705,
-      "sha256": "4e2bea9ef1b5858f3989edcb1483b172d6375b9752896cb56440e3db9d557954"
+      "path": "docs/papers/current/brain2body-simple.pdf",
+      "bytes": 153518,
+      "sha256": "02f9fbde57d1f96290dc7fbdf89d2cf8c29f56624dbe13dc494320b1b907e92a"
     },
     {
-      "path": "docs/papers/current/brain2body-simple-english.pdf",
-      "bytes": 145442,
-      "sha256": "9fa8ea9926b327875255e1c2438bc03035b338606ad92350c332619985a0cacb"
+      "path": "docs/papers/current/brain2body-technical.pdf",
+      "bytes": 144958,
+      "sha256": "29ce4e0ac793f75b5a97f32702daea0a0569d2ff04ab08ab7fdae8808cfd0976"
     },
     {
       "path": "docs/papers/current/index.html",
-      "bytes": 21235,
-      "sha256": "6642bb9623c91b9a189c6729e0aac335f7685dc53f4e565364d1758c044c8583"
+      "bytes": 20992,
+      "sha256": "7cafbdc87995636ac2d71ddd65a6e04cb312fe2e781958d06d93e13c5c6a41db"
     },
     {
       "path": "docs/papers/current/manifest.json",
-      "bytes": 1605,
-      "sha256": "bfee256606c37151d4a238330ec1a2c2957bc636ad93f440d9fa56e7662a0dc8"
+      "bytes": 2085,
+      "sha256": "81dd9e82f39bcccb0e683efc44b9a7fec7ef174b8b7834d118154ce540048935"
     },
     {
-      "path": "docs/papers/current/neurotranslation-explained.pdf",
-      "bytes": 286245,
-      "sha256": "7145a1f534eb032848e11d8bfd9a6bf0f30f5add8719de302fd8ad99c73334f7"
+      "path": "docs/papers/current/neurotranslation-simple.pdf",
+      "bytes": 286250,
+      "sha256": "c07cb08d1e38a3c65143247cfc72aad8130707acbf00ba63702f7ba5f2ce0967"
     },
     {
       "path": "docs/papers/current/neurotranslation-technical.pdf",
-      "bytes": 271761,
-      "sha256": "1803d71ecdc4cb2481f92b49e006a93122fa2eb9c90aa6c068953c520b501b65"
+      "bytes": 271793,
+      "sha256": "30666ae3841147ee5dc8d50d64a22bd864b1e0f32713c00f3a15cadf71c6f297"
     },
     {
       "path": "docs/papers/cylinder-rotation/cylinder-rotation-source.zip",
@@ -6397,6 +6452,516 @@
       "sha256": "e97eb9dfc8bb168eee6e69f934eac010e339cdc47b888a989bbde40a725c4951"
     },
     {
+      "path": "docs/previews/neurosurge/PLAYER-GUIDE-TECHNICAL.html",
+      "bytes": 51559,
+      "sha256": "307581d66d67fab94937e0d156120363abed00f46a9fe528beb066d97e8e7dca"
+    },
+    {
+      "path": "docs/previews/neurosurge/PLAYER-GUIDE-TECHNICAL.md",
+      "bytes": 42650,
+      "sha256": "a3059181826571e54a3232e542c99e8413552d45e866f6ee666bd26386f72059"
+    },
+    {
+      "path": "docs/previews/neurosurge/PLAYER-GUIDE.html",
+      "bytes": 62428,
+      "sha256": "1bac48e165918614b20340672685b6dc5f84e228443e9754d0ec0ed07d4cd6d5"
+    },
+    {
+      "path": "docs/previews/neurosurge/PLAYER-GUIDE.md",
+      "bytes": 51613,
+      "sha256": "9b82b45c15d97d80952a171f3b2d536bf94c64495409b871af0208deee11756d"
+    },
+    {
+      "path": "docs/previews/neurosurge/START.html",
+      "bytes": 5961,
+      "sha256": "8a41d88147668a0a9287a571e3ec81fe4acdb125972869dd66a2f5b7bfd33695"
+    },
+    {
+      "path": "docs/previews/neurosurge/index.html",
+      "bytes": 16270,
+      "sha256": "05c51750767884b1700e502620586dfa325417e23ac637f10696264d4a23ae2b"
+    },
+    {
+      "path": "docs/previews/neurosurge/lite/README.md",
+      "bytes": 14636,
+      "sha256": "cf2e460883e62f8f023b98e07420a8a165179bf8e11d1fba9c60e03d0694b0fa"
+    },
+    {
+      "path": "docs/previews/neurosurge/lite/simple.html",
+      "bytes": 28043,
+      "sha256": "8c04466ddf61a2f1653377b8975789e3bcc8e9200c3bd383cfe8dda5b2a3e262"
+    },
+    {
+      "path": "docs/previews/neurosurge/lite/technical.html",
+      "bytes": 24852,
+      "sha256": "9aaf51660c79cb5827b5f405a1b820e189c2c3caac186950aabec2927933f004"
+    },
+    {
+      "path": "docs/previews/neurosurge/manifest.json",
+      "bytes": 173957,
+      "sha256": "e931c2fd8bbdd72bb102b53751378173dd0df4afd9160dc78e746b42b40c019a"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/example/eye-view-r558.mjs",
+      "bytes": 55969,
+      "sha256": "36cbea6280ef5654e841914fe780c501778c009d9e24f2892d83ef4fd36dfa1b"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/example/ns-hud-ink.mjs",
+      "bytes": 3076,
+      "sha256": "a6421e83b3fba0fcf625b1e62cce7aa290b6e8522e5c97908032282b9994bd03"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/example/preview.css",
+      "bytes": 2221,
+      "sha256": "6e8dd5082c1fdd9d20772a9e9b2cee9c95659f5914eba0193cfdd5943594da26"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/example/preview.html",
+      "bytes": 74861,
+      "sha256": "a260c33d2643299df396f3bea80c61ff8d0d0c2bbec0cc9f1629af1735db7af9"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/activity/spatial-panel.mjs",
+      "bytes": 7554,
+      "sha256": "6060d71cf3b58bd427f7c0633c82e4ccb76afc6c82f1b029f364e70f12df538e"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/activity/spatial-view.mjs",
+      "bytes": 2821,
+      "sha256": "b2d612bbdfa032b568baee1de065908adcc07992e4c29f24beec0fd2649b235c"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/activity/view-controls.mjs",
+      "bytes": 16046,
+      "sha256": "411e6822fb04872bf00886b8ffd7cb4ae161a27cf6c9fbe5ec1fad7f8df8046c"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/camera.mjs",
+      "sha256": "f19582792a7c744cf9f7de9595ce01d7581e3629842b2cf2a132d610a742f953",
+      "bytes": 36230
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/camera/pose-worker.js",
+      "bytes": 9227,
+      "sha256": "0353250b3afb8db1ce4a45c35e247d65b14ce06b30c5e0c6a99c2194622806aa"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/NOTICE.md",
+      "bytes": 1658,
+      "sha256": "fac2007f30992a1f5fcd003edaa0996df20b009844f4d11049ae1984bac47dc4"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/audio/20210630.wav",
+      "bytes": 45044,
+      "sha256": "a8f01a0024dd1a9fa6d5b2c11834dd96effa73a12a3f021f58717abe37d5e585"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/audio/20210701.wav",
+      "bytes": 45044,
+      "sha256": "7b26167004b5af6bc1ebe8a296dcd8728399e71ef341f9191846aabede6bc115"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/audio/20210705.wav",
+      "bytes": 45044,
+      "sha256": "d4d43e4769ada96d67a29f35543e1c613c9a42dc166417ccf1ee3652d31e6343"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/example-microphone.json",
+      "bytes": 34937,
+      "sha256": "f44e2c2633d433705eced6e45d85148aa4abafc83b32ad1d2ad0132a77245f2d"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/example.json",
+      "bytes": 3125,
+      "sha256": "eae8503f3440327255539b6d58c1614dcd6ae2070e6986f998faf6a5c10d913b"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/index.html",
+      "bytes": 4536,
+      "sha256": "71c1882e5136ee83aadc0aa7016d0b08c99dfb7d9cb5d18627dc038a4afeabc1"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/inference.mjs",
+      "bytes": 9097,
+      "sha256": "1c38cfe68a8b75db4ccdb0fbb1b43b8b39be2d3477636b6586775b7818ab8bd6"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/recordings.json",
+      "bytes": 611433,
+      "sha256": "acd7e298412ba67af760551ae980925fe49cccb9ae14a0ca5c3c7ef45afcbe84"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/results.json",
+      "bytes": 116483,
+      "sha256": "40c236cc7155018f02ddb5626cb4dc0af4aa24cbb8d46dbaac2ed0f179a6dee0"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/simple.html",
+      "bytes": 8893,
+      "sha256": "926a44a377d604daaf751c335dd65c62a595030d852fc456e89a155d549b26df"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/style.css",
+      "bytes": 3317,
+      "sha256": "b263c9f01e4f436a05b153fc8b3d1826efae158393e8ce73f7a4d76687378c65"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/technical.html",
+      "bytes": 6085,
+      "sha256": "cf075856a1ab838f57baecc5b16395897cc733956901f96cf04b9d815db24d81"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/viewer.mjs",
+      "bytes": 12930,
+      "sha256": "57596cc098bf4679c31934d5cffbc629fd3cc7646088f9dce034679516951b02"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/weights.bin",
+      "bytes": 1593168,
+      "sha256": "a674b3fbbfda95a8beebe534b69b8429ca1bf2905cc9b6aad9c0fb629075f911"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/weights.json",
+      "bytes": 27575,
+      "sha256": "388293994b18f606b4d64db41290f190866fd0aaabaa485222c0c02a51e9dce4"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/birdsong/worker.mjs",
+      "bytes": 489,
+      "sha256": "c7f1eb5a47058b671657391a3ea832e8f43fb74c5793aa50c7c63c7ac72a6754"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/grasp-panel.mjs",
+      "bytes": 2563,
+      "sha256": "038030dad5e92b8c09736fb601a629b8a7ee240bbc76a1053f9399349d392816"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/grasp/NOTICE.md",
+      "bytes": 1836,
+      "sha256": "666dd7a8abf32b25658c10743ca63e2c1b6da58a7dc64eda5b9e0a3dac88ca23"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/grasp/grasp.css",
+      "bytes": 3866,
+      "sha256": "2e6bbc5345b3a8b5b74a75395455b7984420bc710674a97abe83e7cf55785bbb"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/grasp/index.html",
+      "bytes": 3232,
+      "sha256": "1f0b14a53455715aeb96fe9493226620355a06b18893d84419d42fac3bc2fc80"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/grasp/recordings.json",
+      "bytes": 1414279,
+      "sha256": "83fce8481098240d6e218299d5380f6595863580ad478d02ee2ddd308458df7d"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/grasp/results.json",
+      "bytes": 49100,
+      "sha256": "fb46e59e5884685287cd67366f214d56087ee595eb15899574c50055e2664f0d"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/grasp/simple.html",
+      "bytes": 10975,
+      "sha256": "06bcf3b08709a7bc528e2d87efb10f95f4a898c0230d05a5ec02d209b538d950"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/grasp/technical.html",
+      "bytes": 6773,
+      "sha256": "aeaf9a2c5c5fd6f46313cfc0414b64a324c425d31af8da10c7f822bf315f3057"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/grasp/viewer.mjs",
+      "bytes": 11758,
+      "sha256": "26ca3662b2b1fe1cb540e19e99f36483082e91511d3c028f0bc94e91a3ceae0d"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/human-camera.mjs",
+      "sha256": "3929472e52bb59638885fd7b72871d7f7de5d4eb132233c607157859a39883e0",
+      "bytes": 5383
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/media.mjs",
+      "bytes": 8635,
+      "sha256": "16399b6c6280728b617843887d6352b7db96be2f2576fad6b67ac8f18a6dce23"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/model/HUMAN-CAMERA.html",
+      "sha256": "d39e7a0535e534acbc214a4bd43e405000835749aa6e68d0fc3fdb5455133ef5",
+      "bytes": 2338
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/model/human-camera-weights.mjs",
+      "sha256": "fc0718028954fa9bbb13d4e29a022c32f216e7fcb3ea3a57124ec44811d5f35f",
+      "bytes": 97438
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/NOTICE.md",
+      "bytes": 2723,
+      "sha256": "cad65200204f731112bce7dd13ba6b5f04d5ea0570cc2aa236dd1f5c9552940f"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/examples/B1.json",
+      "bytes": 36645,
+      "sha256": "759c3254026db2241855dcc42b9fca92ecf7fa543a2f66f5269b08012312ccae"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/examples/HVC.json",
+      "bytes": 29222,
+      "sha256": "3995136bb4e7a79111808fa70a271419ed5be883a8d08fedc7fb7e54a4d83ba8"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/examples/M1-A.json",
+      "bytes": 61686,
+      "sha256": "a090c646f1b8570f482566809eb4940ea41a24ba3ecd8e27c193ace1b850e37e"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/examples/M1-B.json",
+      "bytes": 60486,
+      "sha256": "cfa758646d838761c1724dba8ec21a2eacf6888ff15e4562800d62dd6fa5bc6b"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/examples/WAY.json",
+      "bytes": 128991,
+      "sha256": "9295d56b8647d45488f62bc0b01b11a5294c72c0802e0089dfe304ec8797def1"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/index.html",
+      "bytes": 3236,
+      "sha256": "378b3e817bddac9a2c2942c99caf5351c8a2d9dd3146e8d437667e324ec60ae2"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/inference.mjs",
+      "bytes": 10109,
+      "sha256": "db9e2874212778fc895f15f116a1337f178c9de25493cd73f35e6e192272a301"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/math.mjs",
+      "bytes": 2026,
+      "sha256": "9bf954c10a469bdf0fa14bfad7896f9e985577a0ff06a6b0a42a63aa7b8addf9"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/recordings.json",
+      "bytes": 2196999,
+      "sha256": "24c72fb8133df6f613644df38291eb8dd221cf5fe0b4f7cc74c7ceb41339f671"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/results.json",
+      "bytes": 86606,
+      "sha256": "e6e158d128f5742f218fe5c995e6a493b4f376bc7525a7dcffb49285328ecd61"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/simple.html",
+      "bytes": 14248,
+      "sha256": "a7e97b1a96c3e79d7096e2487fa6b8c1674bef9f12f1a24aa4f4a5a90d3e9af2"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/style.css",
+      "bytes": 3069,
+      "sha256": "e2493891bbe17f527e9476d6e9ff2d999e318970f23e731d97523b238241e9a5"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/technical.html",
+      "bytes": 11102,
+      "sha256": "30e3e0c6a9597a14aae91c0ccc764397858fb284287d5904d812b177e33abe93"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/viewer.mjs",
+      "bytes": 13347,
+      "sha256": "04b1deea917a6e365c6617357da14b71a3644524adc6404e7326db4a38e286f5"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/weights.bin",
+      "bytes": 2366572,
+      "sha256": "d9ac8fb97cf3dac75ad8874eef77b6629aa18896000e8fe4725048ff79ffb7f9"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/weights.json",
+      "bytes": 12732,
+      "sha256": "0ad202706b7a90de70db3a82972317651878eb2931034349b3cb7de95d23f0fd"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/movement/worker.mjs",
+      "bytes": 1267,
+      "sha256": "f32ff9bb7ff9ab3db954e38c04d4431cf0b063e10e605914379b18da75e55185"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/LICENSE",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/NOTICE.md",
+      "bytes": 2296,
+      "sha256": "eed74fe5359977d28b79625283810fe3651958288533791fab751950f0534b75"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/draw.mjs",
+      "bytes": 1992,
+      "sha256": "34edf63b3957733a2723aefb1c042048425b4b06ba8ab90ffce82a014df21136"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/example-mm.json",
+      "bytes": 1862,
+      "sha256": "e282375a6b7b603d2932562c0395a5346b26e7caa63ff976c85d0472dd2fdc3d"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/example-pair.json",
+      "bytes": 5910,
+      "sha256": "c3b9d27abbaf3e7e38dc0fba3edc9e68208fabbe26fe64eb319dc0dbc7c909a8"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/forecast.mjs",
+      "bytes": 347,
+      "sha256": "a1fdf5f4e05c139443e9061d5ee01286e8c33521a88919b9a44d4cdc9c73a3e2"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/index.html",
+      "bytes": 3258,
+      "sha256": "11740d4c434898ee39db2b3759039b6af132d2b47f57738a0c38063b395bc748"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/live.mjs",
+      "bytes": 3072,
+      "sha256": "f92de9d12e4905ebc1d870e543c87a3d2bec59ccf893ff750ae9680ad577341e"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/model.mjs",
+      "bytes": 6909,
+      "sha256": "ac081f968aeeb812880fb465a7aedbefe07a3c33ea73bad88ec013e8036cd0d3"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/paired-feedback.mjs",
+      "bytes": 4213,
+      "sha256": "32fbafe976397fbd20569ca91a47c4bdce043c855a326a35f11d02dae69d77d0"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/predict.mjs",
+      "bytes": 1605,
+      "sha256": "c0582abded9b3fe48304aee15b03e44f3baf2ce5fbcaa285e1d4c13c6076f25c"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/reading-mark.mjs",
+      "bytes": 2939,
+      "sha256": "0a3a6ba4986f6d9ec08f46889ad4681b84693eb23cbfb936bc3d5fc84412e373"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/recordings.json",
+      "bytes": 283,
+      "sha256": "3a91a0528ebb2021aaea239058059efcb3c6b77ceed5dbf9e15464de7c6505e0"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/recordings/80_02.json",
+      "bytes": 77725,
+      "sha256": "130d634e472644d3823669d94920e9ab64ebc6ea3732d624bf3c1b1f3c47c5fc"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/recordings/82_15.json",
+      "bytes": 82923,
+      "sha256": "faad0e76eafe31bdf00d6bdb02cdd8f63fb34a92660d9cdf81d8bba10369ef51"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/recordings/89_01.json",
+      "bytes": 79144,
+      "sha256": "dddca0b0ba6193e64b7d0d7e82ddc99249d2a3fa3168bbf39783efc6f4f87b8a"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/recordings/walk-c2.json",
+      "bytes": 61796,
+      "sha256": "5be8c740a91c54e4f2a09a7b2730dc7694888ce7f7a63cfbc15fb93d2c6c02f6"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/recordings/walk-c4.json",
+      "bytes": 37035,
+      "sha256": "3464f2c2321ed3a248662bae017200b084be51006be22c303cbc2649fcf9e48c"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/simple.html",
+      "bytes": 16917,
+      "sha256": "028092c4950457df3fe70896af7692c30afbd5f792d788cc77675d6e2b74da99"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/stereo.mjs",
+      "bytes": 3872,
+      "sha256": "0bfc4808d433a90a686af97e5908c1702ac2dbe264ae8a65bc5027af648f9d17"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/style.css",
+      "bytes": 3046,
+      "sha256": "7918df49dbcf178ce92d8086c64de5c4238eac3febc893149ecd25ec31a5154f"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/technical.html",
+      "bytes": 13298,
+      "sha256": "8f9279f3582caf2a9d6f4001c0f0df130123b100273761e928463a5386de500a"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/viewer.mjs",
+      "bytes": 11729,
+      "sha256": "65312eca6bc2ea7d0f7de2a8c98cd568e9eef6ec02b3062e6b4c458d479fdf99"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/spatial/weights.mjs",
+      "bytes": 102647,
+      "sha256": "506c1aa4ee51dad6b4d380ccae5c6d6d999b917950ba4e545ba4c0eacd48fe11"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/view.mjs",
+      "bytes": 41569,
+      "sha256": "7b0d1d5eddceea7ca8ceb12642e38da4cc6a0b2bbd52fff39879f1cc68f0d4c4"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/ns-action-chat.mjs",
+      "bytes": 31021,
+      "sha256": "f4ca096834d2b1617e868316bcaebd38d0f5383a41f13d8154061611a6f4df2a"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/ns-app.mjs",
+      "bytes": 1131103,
+      "sha256": "eff8b485b4d81f474b7f6301ac6d48612ad803d3763cad5cac93c048c8da2a8e"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/ns-brain-ink.mjs",
+      "bytes": 50073,
+      "sha256": "ea9425e554f88882d3e05a1140d093a1e0a507bd2048fee43d93e4d44ab9309d"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/ns-examination.mjs",
+      "bytes": 2842,
+      "sha256": "1a614d0746191040601ee23d31894aa41dc608cca3f7a7c2142829d70d8033eb"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/ns-raw-look.mjs",
+      "bytes": 5566,
+      "sha256": "fe7ed69c958d85cf8beae81b786d9b15bae8c5363998e8f9083cd5c00df0de42"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/ns-scene-canvas.mjs",
+      "bytes": 24152,
+      "sha256": "c944dd43467be7e063c414fab6ef38cd4064b88e3af74b6706cead931ffe3e69"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/ns-scene-three.mjs",
+      "bytes": 1282086,
+      "sha256": "beb8c72b9a31bef8ade8fa44f2ca7cfb1313ce28cdae90be9735d61990b76bb5"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/word-motion/player.mjs",
+      "bytes": 5681,
+      "sha256": "1343efe53f624050e00914d198cdf2f1897194cee5e78510b394a8344312f97b"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/word-motion/scene.mjs",
+      "bytes": 5467,
+      "sha256": "4ced0a1d32066c6223717cd48d483842ae841be97755ed6304a9abcb1f7b8d5a"
+    },
+    {
+      "path": "docs/previews/neurosurge/technical.html",
+      "bytes": 13685,
+      "sha256": "dcca8fef9986c24b7417887f9a9e93adee384f8473446d2d2094a8e2822c9020"
+    },
+    {
       "path": "docs/r2-calibration-state.fd4a9716a01d1edf6dcc57d4e0bb253186a91bae15393d98d304c1880e41ff66.json",
       "bytes": 10839,
       "sha256": "14ab9c33101f7f8eb379b646a61b391557096151d2f75ea235965281e3dd5818"
@@ -6843,18 +7408,18 @@
     },
     {
       "path": "docs/stride/SHA256SUMS",
-      "bytes": 1128,
-      "sha256": "6d9516fe08c42bcfccffa977e58f93bdddf377a19d71a656c549d70deb4b3297"
+      "bytes": 1215,
+      "sha256": "f07f2cdba81b66eba637e71c10d65411c5a1940d210f4adee05d0254d6447567"
     },
     {
       "path": "docs/stride/build.py",
-      "bytes": 4237,
-      "sha256": "203bf80dd555d7c4ce4c797b531392a9303b0e0eb4a5ab9f73541ef253e36ddb"
+      "bytes": 4271,
+      "sha256": "6f87b2048d8d90af7da9813abc391bab3c03e6892d6bc4ddb3b1a51a7abf50e0"
     },
     {
       "path": "docs/stride/index.html",
-      "bytes": 3000854,
-      "sha256": "256b26c0bf8b835e2cb6812fb8317a805d3a1972fde27435443ee94c2ed8c469"
+      "bytes": 3016098,
+      "sha256": "449f2ec543c3af60507357d79796224ede560216dbb3db56878cbefd80577d19"
     },
     {
       "path": "docs/stride/src/forecast.js",
@@ -6868,13 +7433,13 @@
     },
     {
       "path": "docs/stride/src/page.html",
-      "bytes": 6384,
-      "sha256": "db35cf210df2bbab27a351af7c6f037635565810c662c3c27d39f37f4edcd688"
+      "bytes": 6416,
+      "sha256": "adadb1f39a052ec5bd6decd23fe37b4ac0a03f629ff298d312ddeeedf18b33c1"
     },
     {
       "path": "docs/stride/src/scene.js",
-      "bytes": 4639,
-      "sha256": "2abf7524463e6dd8b83f09d11aa5537f0f9390e00b56df47a8f5d5643fabc447"
+      "bytes": 5042,
+      "sha256": "4d92eed654f3c319c5de623278eb62b14b9c16b3db9c60413d942d5046639de0"
     },
     {
       "path": "docs/stride/src/study.json",
@@ -6887,9 +7452,14 @@
       "sha256": "6a6ac7819fa84142fbafe62461b939196b4a7e260a1532a53ba366e8c5953250"
     },
     {
+      "path": "docs/stride/src/view-controls.js",
+      "bytes": 15251,
+      "sha256": "9fe504b42b202739967f01d8ace37d3767b36807c99aeb29fca390e029687db7"
+    },
+    {
       "path": "docs/stride/src/view.js",
-      "bytes": 11508,
-      "sha256": "dd1b831d39a587ac3dfcfe271ba38620f8a0a3a8e1a0775b8f96c52c89032c75"
+      "bytes": 11080,
+      "sha256": "99929fee6c2c054172934d152c78aa62e35ec6e12c9d530eb3ccea542a3d1885"
     },
     {
       "path": "docs/style.fd4a9716a01d1edf6dcc57d4e0bb253186a91bae15393d98d304c1880e41ff66.css",
@@ -7323,13 +7893,13 @@
     },
     {
       "path": "docs/walking-landmarks/SHA256SUMS",
-      "bytes": 2249,
-      "sha256": "0d372a201ffabdd3657f126e106e3fdd345d68afb3a872657acb584e0cc4c029"
+      "bytes": 2336,
+      "sha256": "d1ac1e60e7ccd019c958dd0ef41b8321abb3fb52b5e49c2f9826f83449f47e3b"
     },
     {
       "path": "docs/walking-landmarks/build.py",
-      "bytes": 2707,
-      "sha256": "dcc77c125b3fb744699dfe12ce57e69eac08e9a8f50779150e0555ff88e7cf30"
+      "bytes": 2727,
+      "sha256": "98d20ea3ee4bf5f882df8cbbf304792cb9bca3faeb11f50244a93626b3808962"
     },
     {
       "path": "docs/walking-landmarks/check_reference.py",
@@ -7378,8 +7948,8 @@
     },
     {
       "path": "docs/walking-landmarks/index.html",
-      "bytes": 891973,
-      "sha256": "ff575549c83c24e3daf8167b7e45f75db657a23a954c3fb871fdaaefaa11e656"
+      "bytes": 907378,
+      "sha256": "0ecb9cb4ffb31231a424e661b1a2e933f5213f82822647517c5ba10cdbb740bc"
     },
     {
       "path": "docs/walking-landmarks/licenses/CC-BY-4.0.txt",
@@ -7393,8 +7963,8 @@
     },
     {
       "path": "docs/walking-landmarks/src/app.js",
-      "bytes": 9697,
-      "sha256": "06e33908368702ddf8c0faa0a1f7268df9770a56e5e4ae4b2e13311d97bd387e"
+      "bytes": 9423,
+      "sha256": "b2855e7e38e6f381732d8c666f1d08a0ba361f512f6edd388258b3b1308d30b4"
     },
     {
       "path": "docs/walking-landmarks/src/example.js",
@@ -7413,13 +7983,18 @@
     },
     {
       "path": "docs/walking-landmarks/src/scene.js",
-      "bytes": 8222,
-      "sha256": "70c1c71530c20d21d40cb2d71e12ffbc38c8acd87cb52496fac6880808924e6e"
+      "bytes": 8649,
+      "sha256": "20ba9f1019e26cd64a12e5044a31b2f8f5f7d72e2089b3b45bc8db40f6b08cbd"
     },
     {
       "path": "docs/walking-landmarks/src/style.css",
       "bytes": 6680,
       "sha256": "7a06ba2f7e75da3c3dbf02b2b176b54be18b61950f6d0e9d8929e6fae680ac93"
+    },
+    {
+      "path": "docs/walking-landmarks/src/view-controls.js",
+      "bytes": 15251,
+      "sha256": "9fe504b42b202739967f01d8ace37d3767b36807c99aeb29fca390e029687db7"
     },
     {
       "path": "docs/walking-landmarks/verify.cjs",
@@ -7498,8 +8073,8 @@
     },
     {
       "path": "docs/whole-body/index.html",
-      "bytes": 996067,
-      "sha256": "95cf0d2ac7d66de9ed0c738cd20d49e30b55e9681408a128b8dd76b6d2443eaf"
+      "bytes": 1011965,
+      "sha256": "fa75826cac787127ce2a617b17d8306400be8aed8f4fedb34a0bac0a31f77b6b"
     },
     {
       "path": "docs/whole-body/package-lock.json",
@@ -7528,28 +8103,33 @@
     },
     {
       "path": "docs/whole-body/viewer/spatial-panel.mjs",
-      "bytes": 7483,
-      "sha256": "f2a4714dd5518b59f36238cdbd0a6522bd7f88a5bb84d4ec0d1fdcd3c7922469"
+      "bytes": 7535,
+      "sha256": "503a620abcc9faf6bfa156d54636fab0249ecc2f218c15d6e41ef7eb49a2b639"
     },
     {
       "path": "docs/whole-body/viewer/spatial-recording.mjs",
-      "bytes": 6475,
-      "sha256": "f91dd027bc89863a7496b572ecca668092e3a911083a82bae87c512a79acb700"
+      "bytes": 6563,
+      "sha256": "77bc6f484c923f5bec21a4f4b23c76f8953a7df4da348cd93b73603eef7d1e9d"
     },
     {
       "path": "docs/whole-body/viewer/spatial-template.mjs",
       "bytes": 3225,
-      "sha256": "02ef0b3bde2d1f539194d360b199dcf3c0dd7b0264d42f8ec21046648f52e7e1"
+      "sha256": "4178202503edfd7d7ff9f56c884691af47f9f33469f6668ea0c9a3717c96ee80"
     },
     {
       "path": "docs/whole-body/viewer/spatial-view.mjs",
-      "bytes": 2660,
-      "sha256": "c49597147addee2ed5cb3973af4092c8e97ecc77f5505ce13d1a337f1dac6015"
+      "bytes": 2819,
+      "sha256": "94261a6687e33595b10b8ec6fe5923ea2bd6650bdf1c843ca013f27021165095"
     },
     {
       "path": "docs/whole-body/viewer/standalone.mjs",
       "bytes": 875,
       "sha256": "63338078a0503401d9b042fd029de3b498f73e7335bbc0c719f7445f21b7221b"
+    },
+    {
+      "path": "docs/whole-body/viewer/view-controls.mjs",
+      "bytes": 15258,
+      "sha256": "c931f440a7226a447874b6016b8fec8ed07bc75932dbad238183090934070309"
     },
     {
       "path": "docs/word-motion/LICENSE",
@@ -7578,18 +8158,18 @@
     },
     {
       "path": "docs/word-motion/SHA256SUMS",
-      "bytes": 1045,
-      "sha256": "b28cebf73b8ba3f29e74a2d9898dba286dd61d4e83ad1cf523d8c2f4e4ae9746"
+      "bytes": 1132,
+      "sha256": "1f9f1f3b4f353f829ea2229419540c94e460afd3662ad295f6f9d35b0e23fc0e"
     },
     {
       "path": "docs/word-motion/build.py",
-      "bytes": 2050,
-      "sha256": "953b415a147512d54addffb1ce09e63d3c1cfb0917346055793ee791c1c61aed"
+      "bytes": 2082,
+      "sha256": "dc1babd5288daa7c51a828fc1434e1d7a6d088f0148b3430d0ffcbdccd58d5eb"
     },
     {
       "path": "docs/word-motion/index.html",
-      "bytes": 208600,
-      "sha256": "4355749e90556805853d44bdaa26f77d5a21fb077c25f59e3f1b46ed9beed4a1"
+      "bytes": 223654,
+      "sha256": "0180b11f8878214221ef3ce71a300e41ae3d4a2f80fdef381f91d256fd5a863f"
     },
     {
       "path": "docs/word-motion/src/inputs.sha256.json",
@@ -7598,18 +8178,23 @@
     },
     {
       "path": "docs/word-motion/src/page.html",
-      "bytes": 3079,
-      "sha256": "ddf92355d2e2403a4bf004e0612c6babab7678ae5692169bb28a80dfceb0d8e0"
+      "bytes": 3111,
+      "sha256": "f37cf58c0133a545c0598e0ef1f707e3bee25d9292d97789800b1c64aa15b70c"
     },
     {
       "path": "docs/word-motion/src/scene.js",
-      "bytes": 5121,
-      "sha256": "ae1ddff989e8a0129d932978c601fcd4680b3ea6124b10cbc46d21b843431b73"
+      "bytes": 5409,
+      "sha256": "0d5e11ec599857ba060c4393c39328c782837b4d95d2f0f6ab3f35ea2d5babbf"
     },
     {
       "path": "docs/word-motion/src/study.json",
       "bytes": 3349,
       "sha256": "1bfed1b4f2f3dbe505b6c366aa4fa88073638af4e94bcf1f2054a8900dabb7a2"
+    },
+    {
+      "path": "docs/word-motion/src/view-controls.js",
+      "bytes": 15251,
+      "sha256": "9fe504b42b202739967f01d8ace37d3767b36807c99aeb29fca390e029687db7"
     },
     {
       "path": "docs/word-motion/src/view.css",
@@ -7618,8 +8203,8 @@
     },
     {
       "path": "docs/word-motion/src/view.js",
-      "bytes": 8080,
-      "sha256": "1b0144baf37585dd495d7e1b74dd9cc043575c1bd696d1abae216312ff2d8967"
+      "bytes": 7577,
+      "sha256": "868d81b1fb09dc5ee9e75ff4144a2875c8ead7e50e1897d5c313fae7bccb51bd"
     },
     {
       "path": "docs/worm-to-vertebrate/index.html",
@@ -7863,8 +8448,8 @@
     },
     {
       "path": "models/README.md",
-      "bytes": 33161,
-      "sha256": "ed0473e62bb21c31d1cf6635f007dc4924d855e7badb62d980d1e4a0b7be553e"
+      "bytes": 41248,
+      "sha256": "ad87ad7fa83fc403e5e3d0b15267448ef17df6f5999b3a47ecbc1fdbf387137d"
     },
     {
       "path": "models/arm-transfer-model.zip",
@@ -8207,6 +8792,146 @@
       "sha256": "76e54810f421829da33414edd7cacaa7282280e0308dafbba4a50b85810944be"
     },
     {
+      "path": "models/birdsong/INPUTS.md",
+      "bytes": 1560,
+      "sha256": "249c0895aa23c28a98ac8f805ef883fc42fcf8a8a7fa2ae8a53185e983d94242"
+    },
+    {
+      "path": "models/birdsong/LICENSE",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "models/birdsong/MODEL.json",
+      "bytes": 2923,
+      "sha256": "b39792348992bdd8e8d7906cfa2a4e2a8dd5e0259924c5481cf9be4ca9a04ecf"
+    },
+    {
+      "path": "models/birdsong/NOTICE.md",
+      "bytes": 1658,
+      "sha256": "fac2007f30992a1f5fcd003edaa0996df20b009844f4d11049ae1984bac47dc4"
+    },
+    {
+      "path": "models/birdsong/README.md",
+      "bytes": 665,
+      "sha256": "53b7bb5071f6839af35c8bd436d2098d8a4c36a8dbded55d52d6acee5271cb43"
+    },
+    {
+      "path": "models/birdsong/SIMPLE.md",
+      "bytes": 8171,
+      "sha256": "52a331b2b6fc7f39693a169f10353a6ab61b22b8608aa119b183e1589b4aa934"
+    },
+    {
+      "path": "models/birdsong/TECHNICAL.md",
+      "bytes": 5411,
+      "sha256": "9dd1a53935725b938e8bc38639811dd3f6c8086fcb2b266b572b3404329f1ed6"
+    },
+    {
+      "path": "models/birdsong/bird_model.py",
+      "bytes": 6974,
+      "sha256": "9e81fa80812550cf4f6d4891d156a0dd7204dc462403f190c06da2b4fa922c4d"
+    },
+    {
+      "path": "models/birdsong/clock.npz",
+      "bytes": 16228,
+      "sha256": "cd52b3d7565976b463ee2816056fa2ba31b5e296d5b4c290a0dae54e3a69ae6f"
+    },
+    {
+      "path": "models/birdsong/example-microphone.json",
+      "bytes": 34937,
+      "sha256": "f44e2c2633d433705eced6e45d85148aa4abafc83b32ad1d2ad0132a77245f2d"
+    },
+    {
+      "path": "models/birdsong/example.json",
+      "bytes": 3125,
+      "sha256": "eae8503f3440327255539b6d58c1614dcd6ae2070e6986f998faf6a5c10d913b"
+    },
+    {
+      "path": "models/birdsong/expected-example.json",
+      "bytes": 2611,
+      "sha256": "da6780a03fdc6c40559875fae9dd2626a77d1af36d15386e939d4efd268d49a1"
+    },
+    {
+      "path": "models/birdsong/linear.npz",
+      "bytes": 261678,
+      "sha256": "0585ccf19667a6bfaf37af63242d4f33f8dc5d1ac08c7c684f9aa56fbbbe009b"
+    },
+    {
+      "path": "models/birdsong/results.json",
+      "bytes": 116483,
+      "sha256": "40c236cc7155018f02ddb5626cb4dc0af4aa24cbb8d46dbaac2ed0f179a6dee0"
+    },
+    {
+      "path": "models/birdsong/sources.json",
+      "bytes": 6331,
+      "sha256": "35b8980dbcaae0635d84f681a420adfacf190efaa88a0200070ae3930fa96fb6"
+    },
+    {
+      "path": "models/birdsong/temporal_block.py",
+      "bytes": 729,
+      "sha256": "bc2150f48542ebe0d0f237e171096c11375d18f4d5921d879c7ee9deb0e772c3"
+    },
+    {
+      "path": "models/birdsong/training/README.md",
+      "bytes": 1436,
+      "sha256": "34789b4c28f6f7f6efdfa89482ffb3ee544eb7710146bdb07a44b6a0b69511d4"
+    },
+    {
+      "path": "models/birdsong/training/TRAINING.json",
+      "bytes": 823,
+      "sha256": "e596611323e71c64d81b73d59badfab0167c4b40af196f593c74cb98cb84ce38"
+    },
+    {
+      "path": "models/birdsong/training/fit.npz",
+      "bytes": 2684102,
+      "sha256": "52206fb77355d2307d7b26d676a3e8280941a7bff54332543bd32189d56ee561"
+    },
+    {
+      "path": "models/birdsong/training/starting-grasp.safetensors",
+      "bytes": 307024,
+      "sha256": "01aadfc2193ad68a5727c75b575b12289d5503cf109b670c86ebac38bdfae36f"
+    },
+    {
+      "path": "models/birdsong/training/train.py",
+      "bytes": 3657,
+      "sha256": "0f6a403479339881f8207f418c3edf03f8f556027b6c82af453c0f11f362eae0"
+    },
+    {
+      "path": "models/birdsong/training/tune.npz",
+      "bytes": 541435,
+      "sha256": "2afd4d373bd22c44ffcf3056dd10b5006bf5e56284a8606d4880694597f67e8d"
+    },
+    {
+      "path": "models/birdsong/weights/scratch-241.safetensors",
+      "bytes": 192836,
+      "sha256": "5615e22a3ca2e94eba62b38393248456751c833db1dcbe1181ddc6517e6902ad"
+    },
+    {
+      "path": "models/birdsong/weights/scratch-487.safetensors",
+      "bytes": 192836,
+      "sha256": "93401c254489750d6f94225bb53dc2b5ecf045a415a7f2e54fb9d0a5801104bf"
+    },
+    {
+      "path": "models/birdsong/weights/scratch-769.safetensors",
+      "bytes": 192836,
+      "sha256": "28a38d60807c0a708cb29714fd585aca9d6e68b94a9926560f5324b612ff3e02"
+    },
+    {
+      "path": "models/birdsong/weights/transfer-241.safetensors",
+      "bytes": 192836,
+      "sha256": "409042700a737161f76f9ace9543109dfa97deb491c0ba7275d0d7c37df5ec03"
+    },
+    {
+      "path": "models/birdsong/weights/transfer-487.safetensors",
+      "bytes": 192836,
+      "sha256": "a3994729e11a4665d6f042c4bc333a197cbfc03622964f91f232a8332be3a0a0"
+    },
+    {
+      "path": "models/birdsong/weights/transfer-769.safetensors",
+      "bytes": 192836,
+      "sha256": "b036792f18686f5d447526a9797d8a5adcd0d8bb3a0f2c26b5a534fcd9ffdd86"
+    },
+    {
       "path": "models/browser-source/README.md",
       "bytes": 1906,
       "sha256": "fa165c6871e13c171a87112ed987490c54c1823dd5258d4b394af1640301f846"
@@ -8365,6 +9090,76 @@
       "path": "models/browser-source/src/viewer/viewer.js",
       "bytes": 10934,
       "sha256": "b72f61ea336704071a4c41cf6e3440e2b9a990cb03d9d5a1b020372407236cb5"
+    },
+    {
+      "path": "models/camera-motion/LICENSE",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048
+    },
+    {
+      "path": "models/camera-motion/NOTICE.md",
+      "sha256": "1bdf8ce8b3ca49f1bcacb40ed574e3e61f00126288dd2cb59cc918f2ab285032",
+      "bytes": 1441
+    },
+    {
+      "path": "models/camera-motion/README.md",
+      "sha256": "8507994b5a02ed8b269c535accd94f31bca9f098e7fee7b686349395fc85fea5",
+      "bytes": 1576
+    },
+    {
+      "path": "models/camera-motion/SIMPLE.md",
+      "sha256": "74bf11b2053961cddbc7355883ef553f0cb6ead48950b6c23f3533118b586723",
+      "bytes": 11437
+    },
+    {
+      "path": "models/camera-motion/TECHNICAL.md",
+      "sha256": "78d17aab429b74474dc3ea0e7f2fa9d31bccf2d03dec204e569b4ccf0f6839e5",
+      "bytes": 7822
+    },
+    {
+      "path": "models/camera-motion/camera-motion.safetensors",
+      "sha256": "b913b2eb01f232bc172e8ac25d5e8e8bd7562d4ba936d492185a8aec9695091d",
+      "bytes": 74872
+    },
+    {
+      "path": "models/camera-motion/camera_model.py",
+      "sha256": "5aa6f1421f0f9a4b9ce17d3245e982c9591b830b4e697ad15b4202fdfe3826ee",
+      "bytes": 1494
+    },
+    {
+      "path": "models/camera-motion/example.json",
+      "sha256": "35ac26bd37019d78e010b79101aefa979766a85f0480083968f9cb588b0ac851",
+      "bytes": 1302
+    },
+    {
+      "path": "models/camera-motion/forecast.mjs",
+      "sha256": "b08d5a81cc11383f92f987d4f249f25a0225923eb70ae19dca91a071dac5674c",
+      "bytes": 1266
+    },
+    {
+      "path": "models/camera-motion/results.json",
+      "sha256": "3e7e74e2392ac0644e6842a92eb993a8e75c8ef0f674f381ef6f7e1576dff97e",
+      "bytes": 11625
+    },
+    {
+      "path": "models/camera-motion/runtime/human-camera.mjs",
+      "sha256": "3929472e52bb59638885fd7b72871d7f7de5d4eb132233c607157859a39883e0",
+      "bytes": 5383
+    },
+    {
+      "path": "models/camera-motion/runtime/model/human-camera-weights.mjs",
+      "sha256": "fc0718028954fa9bbb13d4e29a022c32f216e7fcb3ea3a57124ec44811d5f35f",
+      "bytes": 97438
+    },
+    {
+      "path": "models/camera-motion/source-recordings.json",
+      "sha256": "901b8a43fa27b068b68602a278a13620445974623dc9f2494790c82f42591f86",
+      "bytes": 85320
+    },
+    {
+      "path": "models/camera-motion/vision.py",
+      "sha256": "0ef9c7a64738835c856aa9bd09f46a3df54030707274dc0cdc18b9bfaf814c8d",
+      "bytes": 2414
     },
     {
       "path": "models/cervical-forecast-model.zip",
@@ -11442,6 +12237,251 @@
       "sha256": "64b6b6dcd335f97b69edf049ab782f62c9f8e00f7fa2226bb0c4e9df70b31b37"
     },
     {
+      "path": "models/joint-movement/INPUTS.md",
+      "bytes": 2132,
+      "sha256": "08f522ba1cbad5fe54bc35e8aaf112dd12611a25423f748f53a9e53da8fd4837"
+    },
+    {
+      "path": "models/joint-movement/LICENSE",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "models/joint-movement/MODEL.json",
+      "bytes": 9257,
+      "sha256": "ad642fbbfe8c0b78a334f9ddc0147adecd209540bc88642b2e669a29170299bc"
+    },
+    {
+      "path": "models/joint-movement/NOTICE.md",
+      "bytes": 2723,
+      "sha256": "cad65200204f731112bce7dd13ba6b5f04d5ea0570cc2aa236dd1f5c9552940f"
+    },
+    {
+      "path": "models/joint-movement/ONNX.json",
+      "bytes": 1007,
+      "sha256": "4785d43edd885a53b1589a5f922eb4242e2a682bd92ab379dda8b4de3d469772"
+    },
+    {
+      "path": "models/joint-movement/README.md",
+      "bytes": 981,
+      "sha256": "d4cb2d40999dd88638f89d2fb956cd2ed716a9ce4fad3a020655258ce24473b9"
+    },
+    {
+      "path": "models/joint-movement/SIMPLE.md",
+      "bytes": 12514,
+      "sha256": "5a6c1cb44fb588d30d873b718d3f377a1a152077082a83b3e234cd1c6aac8bc0"
+    },
+    {
+      "path": "models/joint-movement/TECHNICAL.md",
+      "bytes": 9388,
+      "sha256": "7dba83328a095e1ced8131be219eecda7e678e553e60561da4645352856612a8"
+    },
+    {
+      "path": "models/joint-movement/adaptive_arch.py",
+      "bytes": 2490,
+      "sha256": "ef480c5b42d565802b92d3353d7aa654da4ac123d18ee54e9ac55e97eca486e1"
+    },
+    {
+      "path": "models/joint-movement/contexts.py",
+      "bytes": 3404,
+      "sha256": "6568804544b43da2aea38c6182f256fa07874412999568cb6e787598066c4897"
+    },
+    {
+      "path": "models/joint-movement/examples/B1.json",
+      "bytes": 36645,
+      "sha256": "759c3254026db2241855dcc42b9fca92ecf7fa543a2f66f5269b08012312ccae"
+    },
+    {
+      "path": "models/joint-movement/examples/HVC.json",
+      "bytes": 29222,
+      "sha256": "3995136bb4e7a79111808fa70a271419ed5be883a8d08fedc7fb7e54a4d83ba8"
+    },
+    {
+      "path": "models/joint-movement/examples/M1-A.json",
+      "bytes": 61686,
+      "sha256": "a090c646f1b8570f482566809eb4940ea41a24ba3ecd8e27c193ace1b850e37e"
+    },
+    {
+      "path": "models/joint-movement/examples/M1-B.json",
+      "bytes": 60486,
+      "sha256": "cfa758646d838761c1724dba8ec21a2eacf6888ff15e4562800d62dd6fa5bc6b"
+    },
+    {
+      "path": "models/joint-movement/examples/WAY.json",
+      "bytes": 128991,
+      "sha256": "9295d56b8647d45488f62bc0b01b11a5294c72c0802e0089dfe304ec8797def1"
+    },
+    {
+      "path": "models/joint-movement/expected-HVC.json",
+      "bytes": 10631,
+      "sha256": "7adbe5a24b92583494ef5980104e1e41c539da82ae544699392939ba140f9efb"
+    },
+    {
+      "path": "models/joint-movement/export_onnx.py",
+      "bytes": 2192,
+      "sha256": "c72e252ec34927fd9955bd921bd7233c49f1704832bf4e435f6cb26f3c58cdb1"
+    },
+    {
+      "path": "models/joint-movement/feedback.py",
+      "bytes": 2910,
+      "sha256": "dc806d6847032f3128b27c8ed1888073c181fa0cef108e1dd2c93b2925332187"
+    },
+    {
+      "path": "models/joint-movement/joint-movement.onnx",
+      "bytes": 474477,
+      "sha256": "34aeb09892d104e6b537aca0a0432425df4c5c2398db845c982da2a1f79d8d5e"
+    },
+    {
+      "path": "models/joint-movement/joint_arch.py",
+      "bytes": 3989,
+      "sha256": "68eaf84e0f228b920dd63d86976ee63cf5f06deacef11ae09cc7b8394fff1c63"
+    },
+    {
+      "path": "models/joint-movement/movement.py",
+      "bytes": 12689,
+      "sha256": "47e93e47567249c7a67fabd6e6cfb4ddaeb72793ca5b3dbc94a5e5b6ed55412f"
+    },
+    {
+      "path": "models/joint-movement/native_arch.py",
+      "bytes": 2669,
+      "sha256": "684f6833957d4839951790ff317b4f1eea9aeb083521a85d58c1b03aa77da8a7"
+    },
+    {
+      "path": "models/joint-movement/population.py",
+      "bytes": 1347,
+      "sha256": "f2ff2d6f385695002fe59ade8d84d2d914b66ea7c01623d78d10d33b9c777656"
+    },
+    {
+      "path": "models/joint-movement/predict_onnx.py",
+      "bytes": 3023,
+      "sha256": "c04999dc4d63f5d1d33c3de2c1e8eb20b711f8e2ad933e26622ded6a16b5a29c"
+    },
+    {
+      "path": "models/joint-movement/recording.py",
+      "bytes": 7429,
+      "sha256": "51461e9c6fe865371e31b0b6364038e715e31d4e7eed898d0b46a19db499df56"
+    },
+    {
+      "path": "models/joint-movement/requirements-onnx.txt",
+      "bytes": 33,
+      "sha256": "32dd6b2c6aa5cd88dc9c20454108fcb164be2375666f10ab7098ac48f3db081d"
+    },
+    {
+      "path": "models/joint-movement/requirements.txt",
+      "bytes": 46,
+      "sha256": "027ef34fa9b5f9157a39fd3eae0c4ad7b1b555cff9ea43b6be5be438d4360fb7"
+    },
+    {
+      "path": "models/joint-movement/research.py",
+      "bytes": 4358,
+      "sha256": "9fca5312f6b926b43c52653d2c284c14f875ff83accacfd582d10aae4747fe55"
+    },
+    {
+      "path": "models/joint-movement/results.json",
+      "bytes": 86606,
+      "sha256": "e6e158d128f5742f218fe5c995e6a493b4f376bc7525a7dcffb49285328ecd61"
+    },
+    {
+      "path": "models/joint-movement/scales/B1.npz",
+      "bytes": 278358,
+      "sha256": "b08e3db592c1c43b8212df8a3d55527211b1b7057c16f1a59f884e0bffb2a11f"
+    },
+    {
+      "path": "models/joint-movement/scales/HVC.npz",
+      "bytes": 18301,
+      "sha256": "d109b19dc0eb6fcb02ce7b223d2fefd15d34f3e908d455f837d16e8aeca90362"
+    },
+    {
+      "path": "models/joint-movement/scales/M1-A.npz",
+      "bytes": 266173,
+      "sha256": "77bf1c53c2703caa76c94318a4f44cadbdd31183221a2da6aa14fea15f2750ab"
+    },
+    {
+      "path": "models/joint-movement/scales/M1-B.npz",
+      "bytes": 266761,
+      "sha256": "b0fc60ef81f911807c2126bbb1056e49d05c55fcc9b90133a683b4cb1bbea336"
+    },
+    {
+      "path": "models/joint-movement/scales/WAY.npz",
+      "bytes": 41248,
+      "sha256": "6088c213f1e9d6b006eb66e4f4255ef062b0c82287202ab4eb73443ca0724d6f"
+    },
+    {
+      "path": "models/joint-movement/sources.json",
+      "bytes": 42450,
+      "sha256": "172ea9dd84462464d45fd03db971a75d7f4a15ae1e61d05cbd6d52d1dabea7fc"
+    },
+    {
+      "path": "models/joint-movement/training/TRAINING.json",
+      "bytes": 1710,
+      "sha256": "08063a78dcb1932a9f76b799fb2992cd6dd5cd7d62c15f3cd73172d42ceaafe8"
+    },
+    {
+      "path": "models/joint-movement/training/master.py",
+      "bytes": 2244,
+      "sha256": "d694f0df9f5cdbeef289aaa8d17bf17d47fda9d71d83f400d95b659582df99bb"
+    },
+    {
+      "path": "models/joint-movement/training/train.py",
+      "bytes": 4862,
+      "sha256": "83536555fea82da41070e9e79a9e621cb58be8d3cea40cefa87fbdd23955e0e4"
+    },
+    {
+      "path": "models/joint-movement/training/train_research.py",
+      "bytes": 8455,
+      "sha256": "aaf2570e2261e744cb3dec113b798d2ed3bc927287a744cee6ead2e2c272b368"
+    },
+    {
+      "path": "models/joint-movement/weights/anchor.safetensors",
+      "bytes": 502816,
+      "sha256": "e6f9bae43544c44f45188df3995c9259d159012279d3ac88c20a5d5432745767"
+    },
+    {
+      "path": "models/joint-movement/weights/cheap_context.safetensors",
+      "bytes": 383484,
+      "sha256": "df9db5c91e45733333d91b99f622979475913ad016919f7839ef13f757a4919e"
+    },
+    {
+      "path": "models/joint-movement/weights/initial_shared.safetensors",
+      "bytes": 450524,
+      "sha256": "d0373faba72a1a1ddd6776e17ff9aed6bdee29eda023f640eefe8d91716a7d9d"
+    },
+    {
+      "path": "models/joint-movement/weights/isolated-0.safetensors",
+      "bytes": 450524,
+      "sha256": "56eb04ddeff81ffa7f01342c932bc407e09818216043d42ad9058ac1278ed96a"
+    },
+    {
+      "path": "models/joint-movement/weights/isolated-1.safetensors",
+      "bytes": 450524,
+      "sha256": "8b8ed934532cd56d02d9c4f3a54b6708766f0a0d72995782871f16767879a08b"
+    },
+    {
+      "path": "models/joint-movement/weights/isolated-2.safetensors",
+      "bytes": 450524,
+      "sha256": "ade038b13825275aada43309916a2dfcb67235a4f4fc6fbeb3e08b4607bc26fa"
+    },
+    {
+      "path": "models/joint-movement/weights/isolated-3.safetensors",
+      "bytes": 450524,
+      "sha256": "16d64ecd4353ab31fb998660e0acaf265414461f60001a46e005851f7adcfa27"
+    },
+    {
+      "path": "models/joint-movement/weights/isolated-4.safetensors",
+      "bytes": 450524,
+      "sha256": "d0373faba72a1a1ddd6776e17ff9aed6bdee29eda023f640eefe8d91716a7d9d"
+    },
+    {
+      "path": "models/joint-movement/weights/shared.safetensors",
+      "bytes": 450524,
+      "sha256": "5815503a7eb6b252bd5e3a7c019de6c431e1a6c106f8697da3fb2510b9505836"
+    },
+    {
+      "path": "models/joint-movement/weights/trained_anchor.safetensors",
+      "bytes": 502816,
+      "sha256": "9f7001380b597b2ccd789b35c94015dfc9575fb46c6803e46ec9cc124f6939ab"
+    },
+    {
       "path": "models/knee-moment.zip",
       "bytes": 362236,
       "sha256": "2debd97d772b9a5e106e70c94627e0231f89077b365ca701eaf23a63e57f4168"
@@ -12975,6 +14015,96 @@
       "path": "models/neural-and-muscle-composites/reach/weights/handle/scales.npz",
       "sha256": "7cec6f652571563de478938b1c39e78d372c523e4b711015603cfee0c9852d9c",
       "bytes": 3496
+    },
+    {
+      "path": "models/neural-grasp/INPUTS.md",
+      "bytes": 3571,
+      "sha256": "71643597637c24120a0e0f9d1e78875034088d57faab8c0d26f5acc1feb41967"
+    },
+    {
+      "path": "models/neural-grasp/LICENSE",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "models/neural-grasp/MODEL.json",
+      "bytes": 2613,
+      "sha256": "e8b6f7b95a6a5c168a9d659205374476a88ceb5c5cae81cd8b7b77138c5c1a9a"
+    },
+    {
+      "path": "models/neural-grasp/NOTICE.md",
+      "bytes": 1836,
+      "sha256": "666dd7a8abf32b25658c10743ca63e2c1b6da58a7dc64eda5b9e0a3dac88ca23"
+    },
+    {
+      "path": "models/neural-grasp/README.md",
+      "bytes": 767,
+      "sha256": "79f1a3a037ed8d3c1e1b4d5f003b5b45b6afd60f9723c8bb919014e142bd7322"
+    },
+    {
+      "path": "models/neural-grasp/SIMPLE.md",
+      "bytes": 10206,
+      "sha256": "9ae8a5b19bf629cec66c61f913eaf33578445b691c1436b7355f895b17dd6283"
+    },
+    {
+      "path": "models/neural-grasp/TECHNICAL.md",
+      "bytes": 6108,
+      "sha256": "d366c2d7e7aea500ba663f9b29da7b5c59f08c8c1c0c5280144f81aecb0355e8"
+    },
+    {
+      "path": "models/neural-grasp/compact.safetensors",
+      "bytes": 307024,
+      "sha256": "01aadfc2193ad68a5727c75b575b12289d5503cf109b670c86ebac38bdfae36f"
+    },
+    {
+      "path": "models/neural-grasp/example.json",
+      "bytes": 20389,
+      "sha256": "785bb3a458ebe73b46839f1467942ea390b12c30c2bcc4723eaa1eeecb46feed"
+    },
+    {
+      "path": "models/neural-grasp/expected-example.json",
+      "bytes": 608,
+      "sha256": "27846827273a7340cf2d8df3e0823f4504c85f4a61b1ec824b4b93a32c971f3d"
+    },
+    {
+      "path": "models/neural-grasp/grasp_compact.py",
+      "bytes": 2425,
+      "sha256": "75ef1f3235793b0d360d51d9e06b629b7dba9945d352528593ba21b00e31f3ce"
+    },
+    {
+      "path": "models/neural-grasp/grasp_context.py",
+      "bytes": 1612,
+      "sha256": "d9e4d577b5cc20aff8fc5bc1529646cee6d4381c1c559bf6970597bf79bd51a6"
+    },
+    {
+      "path": "models/neural-grasp/grasp_forecast.py",
+      "bytes": 12692,
+      "sha256": "ede0c435570470f3c15d8745d38b8239534c5b54a59da902d46128959b7c98e8"
+    },
+    {
+      "path": "models/neural-grasp/linear.npz",
+      "bytes": 567534,
+      "sha256": "9240e74dcc52cabaf3dc0528ad84545c5290c074d3ce2708dcef1bec2abfb126"
+    },
+    {
+      "path": "models/neural-grasp/results.json",
+      "bytes": 49100,
+      "sha256": "fb46e59e5884685287cd67366f214d56087ee595eb15899574c50055e2664f0d"
+    },
+    {
+      "path": "models/neural-grasp/scale.npz",
+      "bytes": 5602,
+      "sha256": "f29980372773b6ef264ba125228101509146da0f0071711022f7e1a524640828"
+    },
+    {
+      "path": "models/neural-grasp/small-context.safetensors",
+      "bytes": 88232,
+      "sha256": "e3b03b4a893147369816fa2b9596f37cd0772b8fd2edb2d680b866b37d6d26a4"
+    },
+    {
+      "path": "models/neural-grasp/sources.json",
+      "bytes": 32483,
+      "sha256": "6548f19ec5c1935fbb4bdbb434d5578bf7979197b08bd0e8d76bf038d8219ac2"
     },
     {
       "path": "models/neurotranslate-0.0.zip",
@@ -17452,9 +18582,129 @@
       "sha256": "d8ed4d0a62e3aaaf01b21247e089cd68a9bb74ba198610c4a392450251156f71"
     },
     {
+      "path": "models/spatial-motion/LICENSE",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "models/spatial-motion/NOTICE.md",
+      "bytes": 2296,
+      "sha256": "eed74fe5359977d28b79625283810fe3651958288533791fab751950f0534b75"
+    },
+    {
+      "path": "models/spatial-motion/README.md",
+      "bytes": 2593,
+      "sha256": "e9dadbf453557b440702294633000f783f052a49e738c3b7ce982dcf8a733f0a"
+    },
+    {
+      "path": "models/spatial-motion/SIMPLE.md",
+      "bytes": 15152,
+      "sha256": "2d481636191c63cbb904dd7caea39152ad8734d41c25d5be00fdc0eb9be082bf"
+    },
+    {
+      "path": "models/spatial-motion/TECHNICAL.md",
+      "bytes": 11595,
+      "sha256": "fca7f4bc6da746ab0293449ce6c387b9c6bb3ce9cf83b16a095075d6a63000bf"
+    },
+    {
+      "path": "models/spatial-motion/camera_model.py",
+      "bytes": 1494,
+      "sha256": "5aa6f1421f0f9a4b9ce17d3245e982c9591b830b4e697ad15b4202fdfe3826ee"
+    },
+    {
+      "path": "models/spatial-motion/example-mm.json",
+      "bytes": 1862,
+      "sha256": "e282375a6b7b603d2932562c0395a5346b26e7caa63ff976c85d0472dd2fdc3d"
+    },
+    {
+      "path": "models/spatial-motion/linear.npy",
+      "bytes": 608,
+      "sha256": "fbc3dea6f0181cdadfb5765c54c9450b7f1ab3a58a6391f416e8392dc0a9c58a"
+    },
+    {
+      "path": "models/spatial-motion/model.json",
+      "bytes": 1123,
+      "sha256": "e3dfb80ee00023511370e097dfebb02cba10d5045a965652526575350a88dcfc"
+    },
+    {
+      "path": "models/spatial-motion/pose_features.py",
+      "bytes": 2486,
+      "sha256": "38e8ad5898ac9c3ff43f200f95742b4719dde4942d2a1447031a06ca7e522c1c"
+    },
+    {
+      "path": "models/spatial-motion/predict.py",
+      "bytes": 4779,
+      "sha256": "8525e3766af914fcf9023dbf8847be51f315e67b9a175392eeb11ea5d1772fb5"
+    },
+    {
+      "path": "models/spatial-motion/research/README.md",
+      "bytes": 2554,
+      "sha256": "116a708ac9553f28b1d76db5a318ad75fb60ee56c665156e6dc93edfa688b95f"
+    },
+    {
+      "path": "models/spatial-motion/research/cohort.json",
+      "bytes": 1096522,
+      "sha256": "fff5ddf9c416d1504b16033ac853068569e1104320a769e6d9191d78881d36e0"
+    },
+    {
+      "path": "models/spatial-motion/research/extract.py",
+      "bytes": 4793,
+      "sha256": "113fa1e7e8be0dd12c87e28f64248bb3aaf8d3996cf00f5e310c49f5eebdd7ca"
+    },
+    {
+      "path": "models/spatial-motion/research/prepare.py",
+      "bytes": 3316,
+      "sha256": "8abf0ea4d81f4dcfa6f83fbdd1efcf821da6b71baac50edf4ac3c5887f8d3a12"
+    },
+    {
+      "path": "models/spatial-motion/research/protocol.json",
+      "bytes": 4066,
+      "sha256": "d7385c36e869c9a30989eb7a6cecc95cdf2b90b89369c2399bf1aa9a5e1837f0"
+    },
+    {
+      "path": "models/spatial-motion/research/refit.py",
+      "bytes": 10669,
+      "sha256": "896e453951fa7ee1b74e30c2761ab15e8d6e11ae76d61760a97c64541c1b0d16"
+    },
+    {
+      "path": "models/spatial-motion/research/support.py",
+      "bytes": 1337,
+      "sha256": "2f94da7c6b0dca4936ff7acfa5c8f78e2769c785743970b3b0ac4612e537aa22"
+    },
+    {
+      "path": "models/spatial-motion/research/windows.py",
+      "bytes": 5264,
+      "sha256": "bbbc8336a3536e3d5e57b05137c8424d59f40a550a06de6c830bfa1c31008fa0"
+    },
+    {
+      "path": "models/spatial-motion/results.json",
+      "bytes": 48588,
+      "sha256": "2d5580a8a50f32bb65e32f16630d46a9a9275f3fd88cf73ab5e3e724edb4d905"
+    },
+    {
+      "path": "models/spatial-motion/spatial-motion.safetensors",
+      "bytes": 77136,
+      "sha256": "56af95edf426e9b3d8047cb8a67608feb59e11cbe0d127a64d7e0014151ff70d"
+    },
+    {
+      "path": "models/spatial-motion/spatial_model.py",
+      "bytes": 1354,
+      "sha256": "7c871ff7862dc8128f65da7b6abb32eccca769327ca14904482bbf0461772d9e"
+    },
+    {
+      "path": "models/spatial-motion/stereo.py",
+      "bytes": 4012,
+      "sha256": "7c0729476d177a8d9b78d0e4e30435535eb5681c385462beabd38af655cd0391"
+    },
+    {
+      "path": "models/spatial-motion/train.py",
+      "bytes": 5877,
+      "sha256": "5fdb7a1fb43c5bace14ab15ee4c0ae55bdc7fd34ec2639e6dc5143f40311555b"
+    },
+    {
       "path": "models/stride-continuation.zip",
-      "bytes": 4955259,
-      "sha256": "b8681c4e4d94f0e7bbf8fde2b27bd72df56c045b7a12cbcee58113387569fbfd"
+      "bytes": 4957575,
+      "sha256": "a922297670d76b72e1c7682be0fa8a918c775611c74a7b1f9e690e559f08b3a6"
     },
     {
       "path": "models/stride-continuation/LICENSE",
@@ -18788,8 +20038,8 @@
     },
     {
       "path": "models/walking-landmarks.zip",
-      "bytes": 799566,
-      "sha256": "5d35d8b7b29551fa9b53c487e3f1faf0d9c82a59089322a27cced580adad35a3"
+      "bytes": 809907,
+      "sha256": "102fa943972886a236b168390c70e5cc802230101867e6af306ae009dce4ed82"
     },
     {
       "path": "models/walking-landmarks/DATA-LICENCE.txt",
@@ -18933,8 +20183,8 @@
     },
     {
       "path": "models/word-motion.zip",
-      "bytes": 247912,
-      "sha256": "b9aba28ccfcbee1ff2722339fd5afd06e6ef9514f047a0b79389c9846dfabee2"
+      "bytes": 257266,
+      "sha256": "9e376ab19da2a4bc4c0aa32a53561d00f0c827dbde85adf03ccc23d0a16d2405"
     },
     {
       "path": "models/word-motion/LICENSE",
@@ -19128,58 +20378,58 @@
     },
     {
       "path": "papers/README.md",
-      "bytes": 51456,
-      "sha256": "593175e33211ae94546390d3254736697d348f38a998399c55615a988bcc866f"
+      "bytes": 51215,
+      "sha256": "9a4a77b5ca74da3b28aecdef65c24494fd95d4799fd2f98d88a2eb1ef510c147"
     },
     {
       "path": "papers/current.json",
-      "bytes": 1241,
-      "sha256": "ccb814fe072624c08055f094133a921539e6ede12fbbdcbb8d522787b1b4efe5"
+      "bytes": 1284,
+      "sha256": "2f982d29ef8817f9aba2d46149668bfdc225a63510abd76f2d25fa7e9dd2c541"
     },
     {
       "path": "papers/current/NOTICE.md",
-      "bytes": 14651,
-      "sha256": "170fe77caf4bfcc2aa458c3b535b7b2434e8da92f25089f929d4fdada2b62e39"
+      "bytes": 16569,
+      "sha256": "1aada230cea1de96c3880b54659421fa45d97fefce2d7858359cfb9eba062996"
     },
     {
       "path": "papers/current/README.md",
-      "bytes": 8913,
-      "sha256": "64d12b2a69aaed81e163c7c7d63b9f1f5c65a9e2f8d3b26445027a46d3ca22ac"
+      "bytes": 8736,
+      "sha256": "c1bdda91166fd654b98591c20f3ff1ee2168bfc25425f5c761068a74cc034d77"
     },
     {
-      "path": "papers/current/brain2body-article.pdf",
-      "bytes": 136705,
-      "sha256": "4e2bea9ef1b5858f3989edcb1483b172d6375b9752896cb56440e3db9d557954"
+      "path": "papers/current/brain2body-simple.pdf",
+      "bytes": 153518,
+      "sha256": "02f9fbde57d1f96290dc7fbdf89d2cf8c29f56624dbe13dc494320b1b907e92a"
     },
     {
-      "path": "papers/current/brain2body-simple-english.pdf",
-      "bytes": 145442,
-      "sha256": "9fa8ea9926b327875255e1c2438bc03035b338606ad92350c332619985a0cacb"
+      "path": "papers/current/brain2body-technical.pdf",
+      "bytes": 144958,
+      "sha256": "29ce4e0ac793f75b5a97f32702daea0a0569d2ff04ab08ab7fdae8808cfd0976"
     },
     {
       "path": "papers/current/font-provenance.json",
-      "bytes": 7812,
-      "sha256": "f48ac27e64237f6e60e1fa8c67e745f0a9affac512f493ace7128ac34a62bb20"
+      "bytes": 7821,
+      "sha256": "9341b041bf9157b11adbb5f18c8f33d565d5dc717a86378e13d2bc09974e7096"
     },
     {
       "path": "papers/current/index.html",
-      "bytes": 10962,
-      "sha256": "af5b1abf5b32e0dd2c96ef3fd57759e58fcd081cecffe7fe664d5ac95a209c28"
+      "bytes": 10719,
+      "sha256": "daba1f20bd448606ded2d5d4f389fda8e48973df4d6a0ac8499e207fbbb15a23"
     },
     {
       "path": "papers/current/manifest.json",
-      "bytes": 23111,
-      "sha256": "8d2de2d903a5b63ccb4029175a84c2bd608a431eb3e8874966e07ba89fa38964"
+      "bytes": 23757,
+      "sha256": "27a6b559b33ebdd2c371bdacb68d09a4d4f65e3a779bd42fb19e60d67fa6047c"
     },
     {
-      "path": "papers/current/neurotranslation-explained.pdf",
-      "bytes": 286245,
-      "sha256": "7145a1f534eb032848e11d8bfd9a6bf0f30f5add8719de302fd8ad99c73334f7"
+      "path": "papers/current/neurotranslation-simple.pdf",
+      "bytes": 286250,
+      "sha256": "c07cb08d1e38a3c65143247cfc72aad8130707acbf00ba63702f7ba5f2ce0967"
     },
     {
       "path": "papers/current/neurotranslation-technical.pdf",
-      "bytes": 271761,
-      "sha256": "1803d71ecdc4cb2481f92b49e006a93122fa2eb9c90aa6c068953c520b501b65"
+      "bytes": 271793,
+      "sha256": "30666ae3841147ee5dc8d50d64a22bd864b1e0f32713c00f3a15cadf71c6f297"
     },
     {
       "path": "papers/current/results/earlier-decoding.json",
@@ -19233,23 +20483,23 @@
     },
     {
       "path": "papers/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-      "bytes": 2536430,
-      "sha256": "b8ae503bdb6680971c92cb3073b7865042919eaba98718bf1b251bcc8b1083fc"
+      "bytes": 2542699,
+      "sha256": "decf3ec4b4c5e9f92f33c8dc512a5a9d2682b491c820ab171af7e947b57fcc2e"
     },
     {
       "path": "papers/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip.sha256",
       "bytes": 112,
-      "sha256": "29da86d36f77702d2cdc5d15e63e76fe1dc05c83b5575754e33452ea37806eb4"
+      "sha256": "be81078812d2c4ef657ace12df2bcc04a02683b872c3e160ca2739973b43c142"
     },
     {
       "path": "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip",
-      "bytes": 874335,
-      "sha256": "f62fcc18fb01c52fa0c9fcda8111ea657c349a05f4b11212020e6addf9426a30"
+      "bytes": 890559,
+      "sha256": "ba908c66820dd699fb9c170e2efb71db338ea9d53b41a966e039ab7d683740c6"
     },
     {
       "path": "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256",
       "bytes": 105,
-      "sha256": "013e52a4a6855b0688be15a7db8a6777744555a6fb7de469bca6ee137858ba69"
+      "sha256": "e8ed500eb34742def172af6265199a413db7bb38a584ea284527e1931d705545"
     },
     {
       "path": "tools/front-pages/.gitignore",
@@ -19263,8 +20513,8 @@
     },
     {
       "path": "tools/front-pages/build_front.py",
-      "bytes": 306382,
-      "sha256": "a560a2c25b0531f599a04a8f2f2bf79e3b6cfc18f7c94f6c8ea684e60fc7f9da"
+      "bytes": 306300,
+      "sha256": "f0890833aceee9997d1a69ca672d51331f156cd8ccf9bec2075f0f8b0b377e8a"
     },
     {
       "path": "tools/front-pages/later_studies.py",
@@ -19283,8 +20533,8 @@
     },
     {
       "path": "tools/front-pages/templates/README.md",
-      "bytes": 155389,
-      "sha256": "6c407ae944f7bf1e7c0414d3b217964d99392d834bb26d9c9af10d34347253c4"
+      "bytes": 169592,
+      "sha256": "649d6b69e88a5ea0d61161adb9fa4cac8f3f8112f430af7b001fe060dc280791"
     },
     {
       "path": "tools/front-pages/templates/benchmarks-README.md",
@@ -19303,23 +20553,23 @@
     },
     {
       "path": "tools/front-pages/templates/docs-README.md",
-      "bytes": 35915,
-      "sha256": "f79cb89cc2bb45ac45a2ba0e5a7f9560baacd6d2ae4cdb7b812759769f2789a9"
+      "bytes": 37217,
+      "sha256": "992ed638df46e494000e2acd75ed9781cd3b56fff8aa97f98969d42be11e6dd8"
     },
     {
       "path": "tools/front-pages/templates/docs-RIGHTS.md",
-      "bytes": 43433,
-      "sha256": "79475a776c60356e825bf6133b929003e3b102a4a69a4ae999c4f93551a8df0d"
+      "bytes": 44330,
+      "sha256": "e5aa03b46e523387bedcb969e56ee7936cb39bb815125afc2ac54b1ca2e98d34"
     },
     {
       "path": "tools/front-pages/templates/docs-START.html",
-      "bytes": 94845,
-      "sha256": "77910b44d8c6b553e93d063313a04fb6c9d7edf1d12643558db9ddb84f943447"
+      "bytes": 98945,
+      "sha256": "c705c8e271ca0ca999183c4594967070d346678e16556662b703367017177e69"
     },
     {
       "path": "tools/front-pages/templates/docs-papers-current-index.html",
-      "bytes": 11274,
-      "sha256": "1b45443d0bc788990254c6976019f64e742e540137348b58e1a5bbfa23143c76"
+      "bytes": 11129,
+      "sha256": "fd41ac8a829294649dfade355203241f8be1e97738ebae0d4ee448100899780e"
     },
     {
       "path": "tools/front-pages/templates/docs-preview.html",
@@ -19328,18 +20578,18 @@
     },
     {
       "path": "tools/front-pages/templates/papers-README.md",
-      "bytes": 53885,
-      "sha256": "b70bad3a3d995df336286ef16d15ce74ebdc12322a92326fd57de7a56cb3c631"
+      "bytes": 53766,
+      "sha256": "b9b388c7b72a61a9a0b8ab3f83c607509bb5ef84ce7f8b273889c361e3c753af"
     },
     {
       "path": "tools/front-pages/templates/papers-current-README.md",
-      "bytes": 3150,
-      "sha256": "1081e28c0464f17c804d8c8c5a406d998db644adfb7d417f4696390715260617"
+      "bytes": 3071,
+      "sha256": "1b3798fa4b0abce096d6b36bb92b323d87518bde425d3e6d01b08e3a7312031f"
     },
     {
       "path": "tools/front-pages/templates/papers-current-index.html",
-      "bytes": 3014,
-      "sha256": "a290c197e8837628072a7d4986d25bb4dc2f5898e295418b9de1b48dbe965d43"
+      "bytes": 2869,
+      "sha256": "8166e1b44c7aa7ccc71ae917329b95c04e171127773e3756c65d0d7f7068209e"
     },
     {
       "path": "tools/front-pages/templates/portable-NOTICE.md",
@@ -19433,7 +20683,7 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "35d5f0f38ddeedf06c5dfdb2ae78576580e2f3d4",
+  "previous_public_commit": "4bfc980c0e65328835838ae5dcd0827759c55d05",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
@@ -19450,6 +20700,8 @@
       "benchmarks/way-grip-force/SOURCE.json",
       "benchmarks/way-grip-force/WAY-EEG-GAL-grip-force-browser.zip",
       "benchmarks/wrist-pointing-temporal/WristMotion-Recorded-Replay.zip",
+      "docs/README.md",
+      "docs/START.html",
       "docs/arm-transfer-offline.zip",
       "docs/arm-transfer/SHA256SUMS",
       "docs/arm-transfer/src/app.js",
@@ -19509,11 +20761,11 @@
       "docs/muscle-spindle/SHA256SUMS",
       "docs/muscle-spindle/reader.js",
       "docs/neck-voltage/index.html",
-      "docs/papers/current/brain2body-article.pdf",
-      "docs/papers/current/brain2body-simple-english.pdf",
+      "docs/papers/current/brain2body-simple.pdf",
+      "docs/papers/current/brain2body-technical.pdf",
       "docs/papers/current/index.html",
       "docs/papers/current/manifest.json",
-      "docs/papers/current/neurotranslation-explained.pdf",
+      "docs/papers/current/neurotranslation-simple.pdf",
       "docs/papers/current/neurotranslation-technical.pdf",
       "docs/pedal-load-offline.zip",
       "docs/pedal-load/SHA256SUMS",
@@ -19583,54 +20835,99 @@
       "models/walking-landmarks.zip",
       "papers/README.md",
       "papers/current.json",
+      "papers/current/NOTICE.md",
       "papers/current/README.md",
-      "papers/current/brain2body-article.pdf",
-      "papers/current/brain2body-simple-english.pdf",
+      "papers/current/brain2body-simple.pdf",
+      "papers/current/brain2body-technical.pdf",
       "papers/current/font-provenance.json",
       "papers/current/index.html",
       "papers/current/manifest.json",
-      "papers/current/neurotranslation-explained.pdf",
+      "papers/current/neurotranslation-simple.pdf",
       "papers/current/neurotranslation-technical.pdf",
       "papers/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
       "papers/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip.sha256",
       "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip",
-      "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256"
+      "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256",
+      "tools/front-pages/build_front.py",
+      "tools/front-pages/templates/README.md",
+      "tools/front-pages/templates/docs-README.md",
+      "tools/front-pages/templates/docs-START.html",
+      "tools/front-pages/templates/docs-papers-current-index.html",
+      "tools/front-pages/templates/papers-README.md",
+      "tools/front-pages/templates/papers-current-README.md",
+      "tools/front-pages/templates/papers-current-index.html"
     ],
     "preserved_other_rows": true,
     "latest_change_paths": [
-      "PROJECT-CONTEXT.json",
       "README.md",
-      "docs/papers/current/brain2body-article.pdf",
-      "docs/papers/current/brain2body-simple-english.pdf",
-      "docs/papers/current/index.html",
-      "docs/papers/current/manifest.json",
-      "docs/papers/current/neurotranslation-explained.pdf",
-      "docs/papers/current/neurotranslation-technical.pdf",
-      "papers/README.md",
-      "papers/current.json",
-      "papers/current/README.md",
-      "papers/current/brain2body-article.pdf",
-      "papers/current/brain2body-simple-english.pdf",
-      "papers/current/font-provenance.json",
-      "papers/current/index.html",
-      "papers/current/manifest.json",
-      "papers/current/neurotranslation-explained.pdf",
-      "papers/current/neurotranslation-technical.pdf",
-      "papers/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-      "papers/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip.sha256",
-      "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip",
-      "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256"
+      "docs/previews/neurosurge/PLAYER-GUIDE-TECHNICAL.html",
+      "docs/previews/neurosurge/PLAYER-GUIDE-TECHNICAL.md",
+      "docs/previews/neurosurge/PLAYER-GUIDE.html",
+      "docs/previews/neurosurge/PLAYER-GUIDE.md",
+      "docs/previews/neurosurge/START.html",
+      "docs/previews/neurosurge/index.html",
+      "docs/previews/neurosurge/lite/README.md",
+      "docs/previews/neurosurge/lite/simple.html",
+      "docs/previews/neurosurge/lite/technical.html",
+      "docs/previews/neurosurge/manifest.json",
+      "docs/previews/neurosurge/scene/example/eye-view-r558.mjs",
+      "docs/previews/neurosurge/scene/example/ns-hud-ink.mjs",
+      "docs/previews/neurosurge/scene/example/preview.css",
+      "docs/previews/neurosurge/scene/src/activity/spatial-panel.mjs",
+      "docs/previews/neurosurge/scene/src/activity/spatial-view.mjs",
+      "docs/previews/neurosurge/scene/src/activity/view-controls.mjs",
+      "docs/previews/neurosurge/scene/src/joint/spatial/draw.mjs",
+      "docs/previews/neurosurge/scene/src/joint/spatial/index.html",
+      "docs/previews/neurosurge/scene/src/joint/spatial/reading-mark.mjs",
+      "docs/previews/neurosurge/scene/src/joint/spatial/simple.html",
+      "docs/previews/neurosurge/scene/src/joint/spatial/style.css",
+      "docs/previews/neurosurge/scene/src/joint/spatial/technical.html",
+      "docs/previews/neurosurge/scene/src/joint/spatial/viewer.mjs",
+      "docs/previews/neurosurge/scene/src/ns-brain-ink.mjs",
+      "docs/previews/neurosurge/scene/src/ns-examination.mjs",
+      "docs/previews/neurosurge/scene/src/ns-raw-look.mjs",
+      "docs/previews/neurosurge/scene/src/ns-scene-canvas.mjs",
+      "docs/previews/neurosurge/scene/src/ns-scene-three.mjs",
+      "docs/previews/neurosurge/scene/src/word-motion/player.mjs",
+      "docs/previews/neurosurge/scene/src/word-motion/scene.mjs",
+      "docs/previews/neurosurge/technical.html",
+      "docs/stride/SHA256SUMS",
+      "docs/stride/index.html",
+      "docs/stride/src/scene.js",
+      "docs/stride/src/view-controls.js",
+      "docs/stride/src/view.js",
+      "docs/walking-landmarks/SHA256SUMS",
+      "docs/walking-landmarks/index.html",
+      "docs/walking-landmarks/src/app.js",
+      "docs/walking-landmarks/src/scene.js",
+      "docs/walking-landmarks/src/view-controls.js",
+      "docs/whole-body/index.html",
+      "docs/whole-body/viewer/spatial-panel.mjs",
+      "docs/whole-body/viewer/spatial-view.mjs",
+      "docs/whole-body/viewer/view-controls.mjs",
+      "docs/word-motion/SHA256SUMS",
+      "docs/word-motion/index.html",
+      "docs/word-motion/src/scene.js",
+      "docs/word-motion/src/view-controls.js",
+      "docs/word-motion/src/view.js",
+      "models/spatial-motion/README.md",
+      "models/spatial-motion/SIMPLE.md",
+      "models/spatial-motion/TECHNICAL.md",
+      "models/stride-continuation.zip",
+      "models/walking-landmarks.zip",
+      "models/word-motion.zip",
+      "tools/front-pages/templates/README.md"
     ]
   },
   "paper_content": {
     "path": "papers/current",
     "manifest": "papers/current/manifest.json",
-    "manifest_sha256": "8d2de2d903a5b63ccb4029175a84c2bd608a431eb3e8874966e07ba89fa38964",
-    "scope": "The current paper edition. Each new edition replaces these files in place; earlier editions are in the repository history.",
+    "manifest_sha256": "27a6b559b33ebdd2c371bdacb68d09a4d4f65e3a779bd42fb19e60d67fa6047c",
+    "scope": "The public research edition dated 21 November 2026, with standardised names from 29 November. NeuroTranslation has Technical (60 pages) and Simple (67 pages). Brain2Body has Technical (31 pages) and Simple (35 pages).",
     "download_bundle": {
       "path": "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip",
-      "bytes": 874335,
-      "sha256": "f62fcc18fb01c52fa0c9fcda8111ea657c349a05f4b11212020e6addf9426a30",
+      "bytes": 890559,
+      "sha256": "ba908c66820dd699fb9c170e2efb71db338ea9d53b41a966e039ab7d683740c6",
       "members": 19,
       "extraction_folder": "NeuroTranslation-Brain2Body-Papers",
       "scope": "The four PDFs, the reading index (README.md and index.html), NOTICE.md, the file manifest, font provenance, the two font licence texts, the long training run's result file and the seven small result files under results/."
@@ -19643,15 +20940,15 @@
   },
   "latest_paper_candidate": {
     "manifest": "papers/current/manifest.json",
-    "sha256": "8d2de2d903a5b63ccb4029175a84c2bd608a431eb3e8874966e07ba89fa38964",
+    "sha256": "27a6b559b33ebdd2c371bdacb68d09a4d4f65e3a779bd42fb19e60d67fa6047c",
     "zip": "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip",
-    "zip_sha256": "f62fcc18fb01c52fa0c9fcda8111ea657c349a05f4b11212020e6addf9426a30",
+    "zip_sha256": "ba908c66820dd699fb9c170e2efb71db338ea9d53b41a966e039ab7d683740c6",
     "selected_source": {
       "path": "papers/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-      "bytes": 2536430,
-      "sha256": "b8ae503bdb6680971c92cb3073b7865042919eaba98718bf1b251bcc8b1083fc",
-      "members": 107,
-      "scope": "The complete source of the four PDFs (91 files: TeX, bibliography, figure, fonts and tools), the build script, and the ledger and small result files its number check reads. The TeX engine and its package files are named in the ZIP, not included."
+      "bytes": 2542699,
+      "sha256": "decf3ec4b4c5e9f92f33c8dc512a5a9d2682b491c820ab171af7e947b57fcc2e",
+      "members": 109,
+      "scope": "The complete source of the four PDFs (93 files: TeX, bibliography, figure, fonts and tools), the build script, and the ledger and small result files its number check reads. The TeX engine and its package files are named in the ZIP, not included."
     }
   },
   "latest_contact_force_preview": {
@@ -20980,5 +22277,286 @@
     "held_people": 3,
     "scored_bins": 69137,
     "domain": "Forecast a measured sensory nerve’s spike count during passive fingertip contact. Includes two pooled checkpoints, reproducible preparation and forecast scripts, matched controls and aggregate results."
+  },
+  "human_camera_motion": {
+    "page": "docs/camera-motion/index.html",
+    "model": "models/camera-motion/README.md",
+    "version": "camera-motion-2026-11-29",
+    "compact_weights_sha256": "b913b2eb01f232bc172e8ac25d5e8e8bd7562d4ba936d492185a8aec9695091d",
+    "source_training": [
+      "CMU Graphics Lab",
+      "Georgia Tech"
+    ],
+    "external_evaluation": "Aggregate results from MoVi v5 stationary recordings.",
+    "external_people": 86,
+    "scored_point_view_comparisons": 1294480,
+    "assets": [
+      {
+        "file": "NeuroTranslate-Camera-Motion.zip",
+        "sha256": "029a3631cda10d008a479b9eb2b9dae419a82c981af9eae6e69a4287d884435c",
+        "bytes": 308550,
+        "entries": 29
+      },
+      {
+        "file": "NeuroTranslate-Camera-Research.zip",
+        "sha256": "42ac5fca559a9f878e8df52982b6d1224bc4b172e85709e52ed0686433ca317d",
+        "bytes": 153217690,
+        "entries": 43
+      },
+      {
+        "file": "NeuroSurge-Lite.zip",
+        "sha256": "84d0f42c6f83d3e72cf673516f1e69b4d5cbde85de4559acc751dcc052ec5449",
+        "bytes": 31151275,
+        "entries": 436
+      }
+    ],
+    "scope": "Two optional human-camera forecasting choices. Earlier model selections and earlier release tags remain available."
+  },
+  "spatial_motion": {
+    "version": "neurotranslation-movement-views-20261201",
+    "study": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/spatial/",
+    "model": "models/spatial-motion/README.md",
+    "weights": "56af95edf426e9b3d8047cb8a67608feb59e11cbe0d127a64d7e0014151ff70d",
+    "direct_three_dimensional_fit": "3 optical source laboratories, optional 8-channel muscle input",
+    "paired_camera_evaluation_people": 86,
+    "complete_pose_frames": 5138,
+    "single_camera_people": 2,
+    "assets": [
+      {
+        "file": "NeuroTranslate-Spatial-Motion.zip",
+        "bytes": 684970,
+        "sha256": "fd614e785630085f51d8c092d7ae26c6de2b90cc2e2adc156f4a4b9db35d7993",
+        "entries": 70
+      },
+      {
+        "file": "NeuroSurge-Full.zip",
+        "bytes": 45960908,
+        "sha256": "b8a5dd6ddda248273e040a638ab3e5be1d2d854bc2f37bb6d4c989084b40c0c6",
+        "entries": 753
+      },
+      {
+        "file": "NeuroSurge-Lite.zip",
+        "bytes": 40182391,
+        "sha256": "a04878cf35583dec30ee3c8c67b0de1f8deca6fde504608ffd618a6069c9cebf",
+        "entries": 742
+      }
+    ],
+    "previous_package_release": {
+      "version": "spatial-motion-2026-11-29",
+      "assets": [
+        {
+          "file": "NeuroTranslate-Spatial-Motion.zip",
+          "bytes": 675981,
+          "sha256": "b81a68faa3bf9a18bec7d46d41cad31c608466efd9507a72f6578abbd727224c",
+          "entries": 68
+        },
+        {
+          "file": "NeuroSurge-Lite.zip",
+          "bytes": 31413246,
+          "sha256": "79ec83c0fec2ed246c210e87efba115d79a392d803eae66bd045e2ae33c1ce33",
+          "entries": 459
+        }
+      ]
+    }
+  },
+  "neural_grasp": {
+    "edition": "neural-grasp-2026-11-29",
+    "interactive": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grasp/",
+    "model": "models/neural-grasp/README.md",
+    "compact_weights": "01aadfc2193ad68a5727c75b575b12289d5503cf109b670c86ebac38bdfae36f",
+    "research_weights": "a68b6a94bfc79785e7f3bd1267b458c60f3a47803755b57ec07cd5784c27640b",
+    "issued": 53251,
+    "scored": 51440,
+    "recorded_examples": 5,
+    "archives": [
+      {
+        "file": "NeuroTranslate-Grasp-Viewer.zip",
+        "sha256": "1cf84bb652ed97ccaf3f750ff15941d57004814d75495e2ae848c05e4f782c3a",
+        "bytes": 1245587,
+        "entries": 35
+      },
+      {
+        "file": "NeuroTranslate-Grasp-Research.zip",
+        "sha256": "b2948810594f896ecdeddd4bce2c7db74ac04ba7b4a42fe9a2733c49045997ff",
+        "bytes": 156141076,
+        "entries": 49
+      },
+      {
+        "file": "NeuroSurge-Lite.zip",
+        "sha256": "bb8729381d27ced72ec93aecf2d29caa77d1f5b414feff73ce438d41604b9cb3",
+        "bytes": 31728407,
+        "entries": 468
+      }
+    ]
+  },
+  "birdsong": {
+    "edition": "birdsong-2026-11-29",
+    "study": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/birdsong/",
+    "model": "models/birdsong/README.md",
+    "model_manifest": "b39792348992bdd8e8d7906cfa2a4e2a8dd5e0259924c5481cf9be4ca9a04ecf",
+    "weights": "a674b3fbbfda95a8beebe534b69b8429ca1bf2905cc9b6aad9c0fb629075f911",
+    "transfer": "Compact grasp to FALCON B1 temporal attention layers",
+    "issued": 522,
+    "scored": 396,
+    "test_motifs": 9,
+    "subjects": 1,
+    "downloads": [
+      {
+        "file": "NeuroTranslate-Birdsong.zip",
+        "sha256": "8b0accde755393ca111a724bc31d6a6850ac5d03c573568973d4d4f99372e32d",
+        "bytes": 6399530,
+        "entries": 54
+      },
+      {
+        "file": "NeuroSurge-Lite.zip",
+        "sha256": "51adf0275cfbe9e5294f60717c273fe8e9b461c45f7215cc3be5471be06c1f8b",
+        "bytes": 33306944,
+        "entries": 485
+      }
+    ]
+  },
+  "joint_recorded_movement": {
+    "edition": "joint-movement-2026-11-29",
+    "model": "models/joint-movement/README.md",
+    "study": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/movement/",
+    "systems": 5,
+    "issued": 62206,
+    "scored": 59777,
+    "new_bird": "z028",
+    "shared_weights": "5815503a7eb6b252bd5e3a7c019de6c431e1a6c106f8697da3fb2510b9505836",
+    "graph": "34aeb09892d104e6b537aca0a0432425df4c5c2398db845c982da2a1f79d8d5e",
+    "research_update": 18,
+    "passes": 5,
+    "assets": [
+      {
+        "file": "NeuroTranslate-Joint-Movement.zip",
+        "entries": 78,
+        "bytes": 6718010,
+        "sha256": "5fc20ce3444c84f69eedd8f9e68238d1de8d77529658a291f5bdd69400aacf5d"
+      },
+      {
+        "file": "NeuroSurge-Lite.zip",
+        "entries": 503,
+        "bytes": 35152083,
+        "sha256": "f5b5a559b4cd8926dd8747510dc3fa9a9856785500e55876a15aebf53f27b572"
+      },
+      {
+        "file": "NeuroTranslate-Joint-Research.zip",
+        "entries": 81,
+        "bytes": 239251863,
+        "sha256": "f918db4a125e611a39c7098d2ce3961300f95ebbcba44ee62e6319f286b2b965"
+      },
+      {
+        "file": "NeuroTranslate-Joint-Training.zip",
+        "entries": 66,
+        "bytes": 238391587,
+        "sha256": "426783472adc3ee87621e414e0cb405247ea7da760739f779f9d51147df0b47e"
+      }
+    ]
+  },
+  "phone_optical_knee_movement": {
+    "url": "previews/neurosurge/scene/src/joint/movement/phone/",
+    "model": "models/phone-motion",
+    "mean_absolute_error_mm": 19.279437681980756,
+    "eligible_people": 5,
+    "viewer_archive": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/phone-optical-motion-2026-11-29/NeuroTranslate-Phone-Motion.zip",
+    "research_archive": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/phone-optical-motion-2026-11-29/NeuroTranslate-Phone-Research.zip"
+  },
+  "joint_bend_replay": {
+    "viewer": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/movement/bends/",
+    "model": "models/joint-bends",
+    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/joint-bend-replay-2026-11-29/NeuroTranslate-Joint-Bends.zip",
+    "recurrent_extension": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/joint-bend-replay-2026-11-29/NeuroTranslate-Bend-Research.zip",
+    "training_packets": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/joint-bend-replay-2026-11-29/NeuroTranslate-Bend-Training.zip",
+    "live_camera": "C, Show estimate, Start camera",
+    "recorded_command": "replay phone high knees",
+    "external_people": 19,
+    "fitness_people": 5
+  },
+  "recorded_hand_grips": {
+    "viewer": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grips/",
+    "model": "models/grip-signals",
+    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-muscle-atlas-2026-11-29/NeuroTranslate-Recorded-Grips.zip",
+    "training": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-signals-2026-11-29/NeuroTranslate-Grip-Training.zip",
+    "research": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-signals-2026-11-29/NeuroTranslate-Grip-Research.zip",
+    "game_command": "replay thumb and ring finger",
+    "held_grasping_box_people": 4,
+    "held_way_people": 3,
+    "muscle_display": {
+      "electrodes": 13,
+      "anatomically_mapped_electrodes": 12,
+      "reference_elements": 48,
+      "named_muscle_elements_per_side": 19,
+      "numeric_only": [
+        "FDI"
+      ],
+      "surface_sha256": "ad14cf953b573b0af01d3d8ef0732ce3d3c049b67756a0cf6fbf5230056d8e69",
+      "source_anatomy": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+      "recordings": "https://doi.org/10.17605/OSF.IO/RSV4Z",
+      "game_command": "replay whole hand with biceps",
+      "matched_forecasts": "muscle-forecasts.json",
+      "forecast_issue_ms": 1200,
+      "forecast_window_end_ms": 1400
+    }
+  },
+  "finger_feedback": {
+    "people": 20,
+    "held_people": 5,
+    "forecast_ms": 300,
+    "joints": 15,
+    "band_positions": 8,
+    "source": "https://doi.org/10.5281/zenodo.19453843",
+    "observations": "Video-estimated bends, surface electrical amplitude and inertial signals",
+    "stage": "finger-feedback/",
+    "portable_model": "models/finger-feedback",
+    "compact_parameters": 42160,
+    "model_sha256": "4460d010b10e6a4f7612aecf7cb55182120d96928beb13e2d7689f30655fb09e",
+    "examples_sha256": "7d6956cd8267d74465741095d1f078a1e39ef9fd1dfbdb19e0df2124a523541f",
+    "simple": "simple.html",
+    "technical": "technical.html",
+    "independent_timing_limit": "Authors report approximately 300 ms between camera and forearm streams.",
+    "demo": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/fingers/",
+    "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/partial-hand-2026-11-29/NeuroTranslate-Finger-Forecasts.zip",
+    "data": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroTranslate-Finger-Data.zip",
+    "game_full": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html",
+    "game_lite": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite",
+    "model_source": "models/finger-feedback/",
+    "optional_blend": {
+      "camera_method": "recent_error_blend",
+      "trained_people": 12,
+      "development_people": 3,
+      "tested_people": 5,
+      "weights_sha256": "97b77b512b7e39499188511d044571f8feee9d3f318526e863765918a018be5d",
+      "tested_finger_error_deg": 10.744290952185239
+    },
+    "full_recurrence": {
+      "page": "recurrence.html",
+      "forecast_ms": 300,
+      "selected_depth": 8,
+      "tested_depths": [
+        1,
+        3,
+        5,
+        8,
+        12
+      ],
+      "input_histories": 60,
+      "people": 5,
+      "fitted_heads_sha256": "9e09899c85840d6660a49009886915bef9d59d9d4c4f71634290dd206b419a5a",
+      "saved_states_sha256": "802742c301cb7e4012ba2092b9a9bf686d9a89ed09a16334f034e5b4dc4a274d"
+    },
+    "partial_hand": {
+      "scope": "Fifteen camera bends with explicit missing-joint inputs; 300 ms ahead.",
+      "model": "models/finger-feedback/partial/",
+      "viewer": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/fingers/partial.html",
+      "visible_error_degrees": {
+        "last": 11.378002069863914,
+        "joint_linear": 13.641153321381925,
+        "cross_joint_linear": 13.497412278742956,
+        "masked_attention": 10.710555736043059,
+        "selected": 10.58186098419156
+      },
+      "partial_default": "last"
+    }
   }
 }
