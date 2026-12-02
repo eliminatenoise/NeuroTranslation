@@ -21126,13 +21126,13 @@
   "paper_content": {
     "path": "papers/current",
     "manifest": "papers/current/manifest.json",
-    "manifest_sha256": "b54d670c57685dd7cb48eeb3147128ba91890aa7ae9cc8999927e8903600bee8",
-    "scope": "NeuroTranslation on decoupling intended action from body mechanics and NDT3-supervised muscle forecasts, revised 2 December 2026. Technical (65 pages) and Simple (73 pages). Brain2Body retains its 1 December revision, Technical (31 pages) and Simple (35 pages).",
+    "manifest_sha256": "e1a35382162038ad128f48591bd258c33b145237c1ffc26c2bf56c0c201e2907",
+    "scope": "NeuroTranslation compares measured grip forecasts at five sensor ages, tests transfer across macaque recordings and describes a simulated arm replay. Revised 3 December 2026. Technical (66 pages) and Simple (74 pages). Brain2Body retains its 1 December revision, Technical (31 pages) and Simple (35 pages).",
     "download_bundle": {
       "path": "downloads/NeuroTranslation-Brain2Body-Papers.zip",
-      "bytes": 944986,
-      "sha256": "b1af26250b589fa07732ab948220a6ac697d31f7a6a5d7ca0a202542c6cb1049",
-      "members": 22,
+      "bytes": 950298,
+      "sha256": "de47dfacbed54f0fd59a0d85664aa1d6f65731c51e74ed41c13dbcc4a5aad118",
+      "members": 23,
       "extraction_folder": "NeuroTranslation-Brain2Body-Papers",
       "scope": "Four papers with their reading guides, source credits, font notices, result summaries and checksums."
     }
@@ -21144,14 +21144,14 @@
   },
   "latest_paper_candidate": {
     "manifest": "papers/current/manifest.json",
-    "sha256": "b54d670c57685dd7cb48eeb3147128ba91890aa7ae9cc8999927e8903600bee8",
+    "sha256": "e1a35382162038ad128f48591bd258c33b145237c1ffc26c2bf56c0c201e2907",
     "zip": "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip",
-    "zip_sha256": "b1af26250b589fa07732ab948220a6ac697d31f7a6a5d7ca0a202542c6cb1049",
+    "zip_sha256": "de47dfacbed54f0fd59a0d85664aa1d6f65731c51e74ed41c13dbcc4a5aad118",
     "selected_source": {
       "path": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-      "bytes": 2575041,
-      "sha256": "e459b5fe0996cee981e78e47ede01d9920fb3836226586996742048eda2dc5c4",
-      "members": 119,
+      "bytes": 2578448,
+      "sha256": "f8fddc34b816b46d5384576824375896544ba93f4b77d2dea913debc1b3d7125",
+      "members": 120,
       "scope": "Editable source files for all four paper editions (100 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately."
     }
   },

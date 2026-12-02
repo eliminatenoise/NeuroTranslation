@@ -1,0 +1,115 @@
+{
+  "target": "Mean of the 20 measured samples at +62 to +100 ms after forecast issue, at 500 Hz.",
+  "forecast_target_end_ms": 100,
+  "study": "Measured grip forecasts with delayed force readings",
+  "what": "One previously studied WAY-EEG-GAL development participant. Equal series weight. The model forecasts recorded positive compression. Virtual-gripper tracking is a separate simulated outcome.",
+  "sources": {
+    "study": "https://doi.org/10.1038/sdata.2014.47",
+    "data": "https://doi.org/10.6084/m9.figshare.988376_D255",
+    "figure": "https://eliminatenoise.github.io/NeuroTranslation/grip-feedback-delay/",
+    "aggregate": "https://eliminatenoise.github.io/NeuroTranslation/grip-feedback-delay/results.json",
+    "aggregate_sha256": "c0f7aaf3f0f98dcc63492cbff88f20090a2345c154ee30b25504bfc0ca0c8667",
+    "rights": "WAY-EEG-GAL recording and public figure aggregates: CC0 1.0."
+  },
+  "numbers": [
+    {
+      "macro": "GripGapHold",
+      "value": 1.193405067762865,
+      "print": "1.193",
+      "what": "last measured force, half-second age, mean absolute error",
+      "unit": "N",
+      "source": {
+        "file": "https://eliminatenoise.github.io/NeuroTranslation/grip-feedback-delay/results.json",
+        "pointer": "/measured_grip/series_balanced_MAE_N/hold/3"
+      }
+    },
+    {
+      "macro": "GripGapCurrent",
+      "value": 1.2705293963034208,
+      "print": "1.271",
+      "what": "five-pass current-trial EEG correction, half-second age, mean absolute error",
+      "unit": "N",
+      "source": {
+        "file": "https://eliminatenoise.github.io/NeuroTranslation/grip-feedback-delay/results.json",
+        "pointer": "/measured_grip/series_balanced_MAE_N/native_change/3"
+      }
+    },
+    {
+      "macro": "GripGapLongHold",
+      "value": 2.0112318008658554,
+      "print": "2.011",
+      "what": "last measured force, one-second age, mean absolute error",
+      "unit": "N",
+      "source": {
+        "file": "https://eliminatenoise.github.io/NeuroTranslation/grip-feedback-delay/results.json",
+        "pointer": "/measured_grip/series_balanced_MAE_N/hold/4"
+      }
+    },
+    {
+      "macro": "GripGapLongCurrent",
+      "value": 1.8733528202242051,
+      "print": "1.873",
+      "what": "five-pass current-trial EEG correction, one-second age, mean absolute error",
+      "unit": "N",
+      "source": {
+        "file": "https://eliminatenoise.github.io/NeuroTranslation/grip-feedback-delay/results.json",
+        "pointer": "/measured_grip/series_balanced_MAE_N/native_change/4"
+      }
+    },
+    {
+      "macro": "GripGapLongPrior",
+      "value": 1.9104359309160341,
+      "print": "1.910",
+      "what": "five-pass earlier-trial EEG correction at matched cue times, one-second age, mean absolute error",
+      "unit": "N",
+      "source": {
+        "file": "https://eliminatenoise.github.io/NeuroTranslation/grip-feedback-delay/results.json",
+        "pointer": "/measured_grip/series_balanced_MAE_N/previous_trial_change/4"
+      }
+    },
+    {
+      "macro": "GripGapPrimaryAge",
+      "value": 500,
+      "print": "500",
+      "what": "preregistered index-force reading age",
+      "unit": "ms",
+      "source": {
+        "file": "https://eliminatenoise.github.io/NeuroTranslation/grip-feedback-delay/results.json",
+        "pointer": "/measured_grip/primary/sensor_age_ms"
+      }
+    },
+    {
+      "macro": "GripGapIssues",
+      "value": 9079,
+      "print": "9,079",
+      "what": "shared forecast times",
+      "unit": "forecasts",
+      "source": {
+        "file": "https://eliminatenoise.github.io/NeuroTranslation/grip-feedback-delay/results.json",
+        "pointer": "/measured_grip/eligible_forecast_times"
+      }
+    },
+    {
+      "macro": "GripGapTrials",
+      "value": 285,
+      "print": "285",
+      "what": "distinct lifts",
+      "unit": "trials",
+      "source": {
+        "file": "https://eliminatenoise.github.io/NeuroTranslation/grip-feedback-delay/results.json",
+        "pointer": "/measured_grip/trials"
+      }
+    },
+    {
+      "macro": "GripGapTargetFirst",
+      "value": 62,
+      "print": "62",
+      "what": "first sample after issue",
+      "unit": "ms",
+      "source": {
+        "file": "https://eliminatenoise.github.io/NeuroTranslation/grip-feedback-delay/results.json",
+        "pointer": "/measured_grip/target"
+      }
+    }
+  ]
+}
