@@ -27,9 +27,9 @@
  ],
  "sealed_records_sha256": {
   "PROTOCOL.json": "1768c4df8553095b2cd2a49c8f5297cd507fe90008d240bb3b189e526a447b33",
-  "ALLOCATION.json": "d1f28610855bf01587bf6286e50f2596bc67fafc6d99dc020459b63553822e08",
-  "FIT-COMPLETE.json": "7280ea43b4b4ac084e51cc709e7ce6ff059d9fcf49740c6681c852d887bf8b57",
-  "FORECASTS-SEAL.json": "98a0b76f7e0eacba02c6014704bd241fbd02ef490e8ca16a3fda1fac124bc2e2"
+  "ALLOCATION.json": "9226ba8ceb36de2c99b4d9ff811e94e6096ce026a07de5c7a95e17c8cbe8311b",
+  "FIT-COMPLETE.json": "66dc796af5dc169ba50b473e2380a63b87224797db9408a924433394f0ccbd1d",
+  "FORECASTS-SEAL.json": "3ea838277a1b8e27e8c80e14b2d1e5eedddda4e3ef876d1dcbf9ce1a00e340e4"
  },
  "not_listed": "WEIGHTS.json cannot hold its own sha256. weights_check.py is the program that reads this list.",
  "files": [
@@ -60,7 +60,7 @@
   {
    "file": "M1-N047-seed-20261124.json",
    "bytes": 9133,
-   "sha256": "ac41a06a522b5ff1ff780fa19272b5dc5abe4050fb7d3fcf24e6d3f616cbc521",
+   "sha256": "1e76874eab8303e0b74c8b8ccb20a087587c0bf080645b91b4cee19bad6c4a65",
    "role": "sidecar of M1",
    "model": "M1",
    "fit_id": "M1|N047|dx|r00",
@@ -93,7 +93,7 @@
   {
    "file": "M2-N047.json",
    "bytes": 7876,
-   "sha256": "68869c23fa8c7be307ddcb8cc1de5288ce1ac03420c038a790b6ab6e04cbd351",
+   "sha256": "d2c249e3a759edba7d474111c221277ec571e1755c3207523ff4eb4e5138f13f",
    "role": "sidecar of M2",
    "model": "M2",
    "fit_id": "M2|N047|dx",
@@ -163,7 +163,7 @@
   {
    "file": "M3-N047.json",
    "bytes": 9872,
-   "sha256": "d95b50b08b5bb36db0632a9772130f88e4adf78b7bd6252d1173a513a5559f5e",
+   "sha256": "d2dcbc6e308b5faf8700f74dd7aab585dbbfa62cc8cfd5226b47f9a16ce7285e",
    "role": "sidecar of M3 (centre, scale and fallback)",
    "model": "M3",
    "fit_id": "M3|N047|dx",

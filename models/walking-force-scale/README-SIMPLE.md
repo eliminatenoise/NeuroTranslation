@@ -801,7 +801,7 @@ The targets are the correct answers: the impulse that was really measured and wh
 
 The forecasting programs opened the input file, and they opened `EVAL-WALKS.json` to check the fingerprint of the input file. They never opened the target file.
 
-FORECASTS-SEAL.json contains the sentence "targets were never opened before this seal", and the message of its commit says the same. That overstates what happened: the extractor had decoded the targets in order to write them. The sealed file cannot be changed, so the exact statement is made here: the extractor decoded the targets, and the forecasting programs never read them.
+FORECASTS-SEAL.json contains the sentence "targets were never opened before this seal", and the message of its commit says the same. That overstates what happened: the extractor had decoded the targets in order to write them. The sealed sentence cannot be changed, so the exact statement is made here: the extractor decoded the targets, and the forecasting programs never read them.
 
 According to the code and the run logs, the first program to read the target file after the extractor was the S-b scoring program. No log of file accesses exists that could show this independently. At the review before S-c, the forecasts of 24 methods (fits of the ladder, controls and published checkpoints) were issued again from the model files and the input file alone, and they matched the sealed forecasts in every bit.
 
@@ -856,7 +856,7 @@ Never published: the recordings, the extracted arrays, the forecasts and the tar
 
 ### The three published models
 
-A fitted model consists of numbers, called its weights. Protocol section 18 lists three sets of weights for release under CC0 1.0, and the folder [weights/](weights/) holds them: one fit of each of the three families at the largest rung, 47 people. [DECISIONS.md](DECISIONS.md), item 19, says how the three fits were selected. The files were written out (exported) on 28 November 2026, after the results had been published. The export changed no fit, no forecast and no score. A further check on 1 December 2026 added its results to the three description files and to `WEIGHTS.json`. On the same date one correction was made in `EXAMPLE.json`, the file of example rows described below. Its notes on the tolerances quoted three largest differences rounded to the nearest digit, which put them slightly below the exact values. They now quote them rounded upward, like the other largest differences in this section and in the description files. The example rows, the stored forecasts and the tolerances did not change, and `WEIGHTS.json` records the correction. The model files and the check program have not changed since the export.
+A fitted model consists of numbers, called its weights. Protocol section 18 lists three sets of weights for release under CC0 1.0, and the folder [weights/](weights/) holds them: one fit of each of the three families at the largest rung, 47 people. [DECISIONS.md](DECISIONS.md), item 19, says how the three fits were selected. The files were written out (exported) on 28 November 2026, after the results had been published. The export changed no fit, no forecast and no score. A further check on 1 December 2026 added its results to the three description files and to `WEIGHTS.json`. On the same date one correction was made in `EXAMPLE.json`, the file of example rows described below. Its notes on the tolerances quoted three largest differences rounded to the nearest digit, which put them slightly below the exact values. They now quote them rounded upward, like the other largest differences in this section and in the description files. The example rows, the stored forecasts and the tolerances did not change, and `WEIGHTS.json` records the correction. The model files and the check program have not changed since the export. On 2 December 2026 the three description files and `WEIGHTS.json` changed again, in the fingerprints they record only (see the correction of 2 December 2026 in [DECISIONS.md](DECISIONS.md)).
 
 **Why these files are published.** They are published so that others can reuse them and can check the results. They are not published as the best models of this experiment, and they are not the best. At 47 people the impulse errors of the three families on all issue times are 1.9255 N·s (M3), 2.1957 N·s (M1, the average of 50 fits) and 3.4474 N·s (M2). The frozen checkpoint F1 has a lower error, 1.8099 N·s; it is published with [its own benchmark](../../benchmarks/walking-neural-scaling/README.md). Two secondary arms of the compact model are lower still: S1, in which the training steps grow with the data, at 1.5964 N·s, and S3, a wider model with the same growing steps, at 1.5484 N·s. The fits of S1 and S3 are not published.
 
@@ -903,10 +903,12 @@ For comparison: gate G3 of the protocol, one of its engineering checks (section 
    | File | sha256 |
    | --- | --- |
    | `PROTOCOL.json` | `1768c4df8553095b2cd2a49c8f5297cd507fe90008d240bb3b189e526a447b33` |
-   | `FIT-COMPLETE.json` | `7280ea43b4b4ac084e51cc709e7ce6ff059d9fcf49740c6681c852d887bf8b57` |
-   | `FORECASTS-SEAL.json` | `98a0b76f7e0eacba02c6014704bd241fbd02ef490e8ca16a3fda1fac124bc2e2` |
-   | `P2-TREND-PREDICTION.json` | `e8d1c45724945306a2d9112b9d36009209406e810552215a0b1006112cf951e2` |
-   | `RESULTS.json` | `e7cf4061709d035b249bc941b9238b706b964d2bb6e6f286d1150d307f443c1f` |
+   | `FIT-COMPLETE.json` | `66dc796af5dc169ba50b473e2380a63b87224797db9408a924433394f0ccbd1d` |
+   | `FORECASTS-SEAL.json` | `3ea838277a1b8e27e8c80e14b2d1e5eedddda4e3ef876d1dcbf9ce1a00e340e4` |
+   | `P2-TREND-PREDICTION.json` | `dd3637e78063fd0413f70cccd5af296df881718669d9ec11eb49626cbb5b5efb` |
+   | `RESULTS.json` | `53dab9cf56fe6b82d83dc88532ac17aba1b1b8e629063f6683359372152b6997` |
+
+   These are the fingerprints after the correction of 2 December 2026, which reworded the download note of four records and updated the fingerprints that name them; [DECISIONS.md](DECISIONS.md) lists the earlier values. No number changed.
 
 2. **The main result.** The three main changes, their intervals and their p-values can be recomputed from the per-person errors in RESULTS.json with the short script under "Checking the published records" in README-CODE-SIMPLE.md (the same script is in README-CODE.md).
 3. **The groups.** The pool, the hash orders and the allocation can be rebuilt from the archive's table of contents and the receipt of the header check (the same sections of the guides).

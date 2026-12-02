@@ -89,3 +89,26 @@ Item 19 is of another kind. It was fixed on 28 November 2026, at the export of t
     - M3: the fit `M3|N047|dx`, likewise the only one. Its two tree models are converted to two ONNX graphs that work with 32-bit numbers, in the same way as the project's earlier tree export (F2). Such graphs do not repeat scikit-learn's 64-bit forecasts bit for bit; [weights/WEIGHTS.json](weights/WEIGHTS.json) gives the measured differences.
 
     No secondary arm, no control, no other seed and no fit of a smaller rung is published. A wider reading, for example all 50 M1 fits, would have published more than the protocol names. The choice was made after the results were known. It selects among fits that FIT-COMPLETE.json had already sealed, and the published files can be checked against the sha256 values in that file. (the files in `weights/`; `weights/weights_check.py`, `tests/test_weights.py`)
+
+## Correction of 2 December 2026
+
+This is a correction of records, not a choice. The download note (`lease_note`) of four records began with a quotation of a private instruction: `QUALIFICATION.json`, the first line of `receipts/D1-walks.jsonl`, `receipts/D2-RECEIPT.json` and `receipts/D3-RECEIPT.json`. On 2 December 2026 that opening clause was reworded to remove the quotation. All four notes now begin with the same statement of fact: "Downloads of openly licensed data for model training were authorised by the project on 27 November 2026, subject to a separate reviewer's admission of each track". The rest of each note is as recorded.
+
+No other byte of these records changed, apart from the sha256 pins that name a changed file. Those pins form a chain from `QUALIFICATION.json` through `ALLOCATION.json`, the two download receipts, `FIT-COMPLETE.json`, the three sidecars, `weights/WEIGHTS.json`, `FORECASTS-SEAL.json`, `P2-TREND-PREDICTION.json` and `RESULTS.json` to `RESULTS-SUPPLEMENT.json`; each was set to the new sha256. No number, result, group, fit, forecast, choice of this file or protocol rule changed. The run-code guides give the details ([README-CODE.md](README-CODE.md#correction-of-2-december-2026), [README-CODE-SIMPLE.md](README-CODE-SIMPLE.md#correction-of-2-december-2026)).
+
+| File | What changed | sha256 before | sha256 after |
+| --- | --- | --- | --- |
+| `QUALIFICATION.json` | download note | `bf9e042fcd3d599614a0866ce1fc1342b61d63648325961157d6c9c7d6a85137` | `52c605a2d33472d4ac813251836a8cfea98dedc8fb69bf6fe0cfde9c79d13fb1` |
+| `receipts/D1-walks.jsonl` | download note (first line) | `d08e0979c24239e9a3b97196c3f2eec197f03ca63656a0dd4a12004f3f4f5849` | `3c6198e445b352daf302c1c4200de43b7f3066c0182e7eaaeeb203f8968d8afe` |
+| `receipts/D2-RECEIPT.json` | download note; `allocation_sha256` | `824b2541851751339f43ff4a56b6d47bb44226d44fa343626c68f1e730357181` | `3c38739e543d7a3a7a6b0155e0dac7f163903ff7a6c009189caff82964c48161` |
+| `receipts/D3-RECEIPT.json` | download note; `allocation_sha256` | `fc1cd6df1b070b4588a2c57e7c06894cc70b7da3f8168ec1603255e8882f1607` | `f3b0dc904e98f1fb8f94a83a48e6e78a7206d323ce9aec80c395b6c81d2d25eb` |
+| `ALLOCATION.json` | `qualification_sha256` | `d1f28610855bf01587bf6286e50f2596bc67fafc6d99dc020459b63553822e08` | `9226ba8ceb36de2c99b4d9ff811e94e6096ce026a07de5c7a95e17c8cbe8311b` |
+| `FIT-COMPLETE.json` | `allocation_sha256` | `7280ea43b4b4ac084e51cc709e7ce6ff059d9fcf49740c6681c852d887bf8b57` | `66dc796af5dc169ba50b473e2380a63b87224797db9408a924433394f0ccbd1d` |
+| `FORECASTS-SEAL.json` | `fit_complete_sha256` | `98a0b76f7e0eacba02c6014704bd241fbd02ef490e8ca16a3fda1fac124bc2e2` | `3ea838277a1b8e27e8c80e14b2d1e5eedddda4e3ef876d1dcbf9ce1a00e340e4` |
+| `P2-TREND-PREDICTION.json` | `fit_complete_sha256`, `forecasts_seal_sha256` | `e8d1c45724945306a2d9112b9d36009209406e810552215a0b1006112cf951e2` | `dd3637e78063fd0413f70cccd5af296df881718669d9ec11eb49626cbb5b5efb` |
+| `RESULTS.json` | `p2_sha256`, `fit_complete_sha256`, `forecasts_seal_sha256` | `e7cf4061709d035b249bc941b9238b706b964d2bb6e6f286d1150d307f443c1f` | `53dab9cf56fe6b82d83dc88532ac17aba1b1b8e629063f6683359372152b6997` |
+| `RESULTS-SUPPLEMENT.json` | `results_sha256`, `p2_sha256`, `fit_complete_sha256`, `forecasts_seal_sha256` | `cd90082cc9f62f8e5d7bcc7f6209dde04bc26ccd773b4f05a64610efae08bec8` | `ba8775e301576b9d4b80091fc582d3c180a85a755e3cba805d791c827ecb75c8` |
+| `weights/M1-N047-seed-20261124.json` | `fit_complete_sha256`, `allocation_sha256` | `ac41a06a522b5ff1ff780fa19272b5dc5abe4050fb7d3fcf24e6d3f616cbc521` | `1e76874eab8303e0b74c8b8ccb20a087587c0bf080645b91b4cee19bad6c4a65` |
+| `weights/M2-N047.json` | `fit_complete_sha256`, `allocation_sha256` | `68869c23fa8c7be307ddcb8cc1de5288ce1ac03420c038a790b6ab6e04cbd351` | `d2c249e3a759edba7d474111c221277ec571e1755c3207523ff4eb4e5138f13f` |
+| `weights/M3-N047.json` | `fit_complete_sha256`, `allocation_sha256` | `d95b50b08b5bb36db0632a9772130f88e4adf78b7bd6252d1173a513a5559f5e` | `d2dcbc6e308b5faf8700f74dd7aab585dbbfa62cc8cfd5226b47f9a16ce7285e` |
+| `weights/WEIGHTS.json` | `sealed_records_sha256` of `ALLOCATION.json`, `FIT-COMPLETE.json` and `FORECASTS-SEAL.json`; the sha256 of the three sidecars | `a5e71bea922430ff9c81617378acade72f6fbfa94e773ae2f5dc38517ae25bcc` | `424236c8239adfc8e3a137186826ba977bbe8c792b3fd93c64afc5cf49782fb1` |
