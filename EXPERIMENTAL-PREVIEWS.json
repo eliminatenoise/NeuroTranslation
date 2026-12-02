@@ -6522,9 +6522,29 @@
       "sha256": "a0fdce546d0180f4c77f04898e1e983cd82e14edb106430656bbc636e37c8271"
     },
     {
+      "path": "docs/previews/neurosurge/download/current.mjs",
+      "bytes": 2199,
+      "sha256": "a0e3b0a69114a84fab6bd9d02775fb98bc2550b327f12532516149424497c11a"
+    },
+    {
+      "path": "docs/previews/neurosurge/download/download.css",
+      "bytes": 305,
+      "sha256": "44ef6918d7bb6c22d9f38c572e40b03116980b62092129b536fdb3b45fecc27e"
+    },
+    {
+      "path": "docs/previews/neurosurge/download/full/index.html",
+      "bytes": 1173,
+      "sha256": "d7d1bbe60d95459e996797857cc74fc0c8859cdab9d0a09eb0524998ebe9a115"
+    },
+    {
+      "path": "docs/previews/neurosurge/download/lite/index.html",
+      "bytes": 1173,
+      "sha256": "e14c0b5498a5825fe645a5ea59804f0aac52307a6300dc2d07662b62bf1ceba2"
+    },
+    {
       "path": "docs/previews/neurosurge/index.html",
-      "bytes": 16346,
-      "sha256": "b90feaf72a81317e877d1bf304b8bc04562f06cc677b8ec941911ad3f7d60d85"
+      "bytes": 16539,
+      "sha256": "23b76dfa83e26e53d21a4d6e4301cf86bcb3d84de9ef879fe803a619cffec857"
     },
     {
       "path": "docs/previews/neurosurge/lite/README.md",
@@ -6543,8 +6563,8 @@
     },
     {
       "path": "docs/previews/neurosurge/manifest.json",
-      "bytes": 176750,
-      "sha256": "ffe60e22fcc7aa4f53622c90fb5bab32aa233d505fc8d80c9ebc83485107fb83"
+      "bytes": 177378,
+      "sha256": "b425a78eb8120aa0cc893f0071af4e8eeff66ff9365c241e7f72431c9887c91b"
     },
     {
       "path": "docs/previews/neurosurge/scene/example/early-load.mjs",
@@ -7118,8 +7138,8 @@
     },
     {
       "path": "docs/previews/neurosurge/technical.html",
-      "bytes": 13740,
-      "sha256": "f656a7485205b754e36f3654d536bea83b1adb311dc84f9b1e153723591721d0"
+      "bytes": 14056,
+      "sha256": "9675e09045ab1d833d30061b0334d47033a118a529f340017e1e0ee035e338ea"
     },
     {
       "path": "docs/previews/neurosurge/tools/browser-startup/boot.mjs",
@@ -20918,7 +20938,7 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "7d488aaa79f374e7c1f1d74fb5901957a65e1525",
+  "previous_public_commit": "0897dd6cf647ab6624a2e04ea40229af09a8f634",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
@@ -21094,30 +21114,13 @@
     ],
     "preserved_other_rows": true,
     "latest_change_paths": [
-      "README.md",
-      "docs/previews/neurosurge/PLAYER-GUIDE-TECHNICAL.html",
-      "docs/previews/neurosurge/PLAYER-GUIDE-TECHNICAL.md",
-      "docs/previews/neurosurge/PLAYER-GUIDE.html",
-      "docs/previews/neurosurge/PLAYER-GUIDE.md",
-      "docs/previews/neurosurge/START.html",
+      "docs/previews/neurosurge/download/current.mjs",
+      "docs/previews/neurosurge/download/download.css",
+      "docs/previews/neurosurge/download/full/index.html",
+      "docs/previews/neurosurge/download/lite/index.html",
       "docs/previews/neurosurge/index.html",
-      "docs/previews/neurosurge/lite/README.md",
-      "docs/previews/neurosurge/lite/simple.html",
-      "docs/previews/neurosurge/lite/technical.html",
       "docs/previews/neurosurge/manifest.json",
-      "docs/previews/neurosurge/scene/example/play-58942c93e77e39a6f5564fc98eedac488b51fe0302b22544734e179d31303490.mjs",
-      "docs/previews/neurosurge/scene/example/play-87cac64ee40f90f374e362660bf3877eb7e6ce7755ab488abdbb69464585831d.mjs",
-      "docs/previews/neurosurge/scene/example/preview.html",
-      "docs/previews/neurosurge/scene/src/ns-actions.mjs",
-      "docs/previews/neurosurge/scene/src/ns-app.mjs",
-      "docs/previews/neurosurge/scene/src/ns-controls.mjs",
-      "docs/previews/neurosurge/scene/src/ns-device-controls.mjs",
-      "docs/previews/neurosurge/scene/src/ns-guide.mjs",
-      "docs/previews/neurosurge/scene/src/ns-quiet.mjs",
-      "docs/previews/neurosurge/scene/src/ns-text.mjs",
-      "docs/previews/neurosurge/technical.html",
-      "docs/previews/neurosurge/tools/browser-startup/sources.json",
-      "tools/front-pages/templates/README.md"
+      "docs/previews/neurosurge/technical.html"
     ]
   },
   "paper_content": {
