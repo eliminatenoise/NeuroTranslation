@@ -20,16 +20,24 @@ export function installGraphicsRoute(startModules) {
   const detailedButton = document.getElementById('ns-start-detailed');
   const onlineFull = 'https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=full&graphics=detail';
   let started = false;
+  let ownedStart = null;
+  let lostWebGL = false;
 
   function interruptedStart() {
     try {
       const record = JSON.parse(sessionStorage.getItem(marker));
-      return record && Date.now() >= record.at && Date.now() - record.at < 86400000;
+      return record && Date.now() >= record.at && Date.now() - record.at < 86400000 ? record : null;
     } catch { return false; }
   }
 
   function clearMarker() {
     try { sessionStorage.removeItem(marker); } catch { /* Private browsing may disable storage. */ }
+  }
+
+  function finishOwnStart() {
+    try {
+      if (ownedStart !== null && sessionStorage.getItem(marker) === ownedStart) clearMarker();
+    } catch { /* The game also runs with session storage disabled. */ }
   }
 
   function urlFor(profile) {
@@ -43,11 +51,11 @@ export function installGraphicsRoute(startModules) {
     return url;
   }
 
-  function showOptions(message) {
+  function showOptions(message, preferSoftware = false) {
     options.hidden = false;
     document.getElementById('ns-start-message').textContent = message;
     if (!started) document.body.dataset.nsRecovery = 'true';
-    document.getElementById('ns-start-compact').focus();
+    document.getElementById(preferSoftware ? 'ns-start-software' : 'ns-start-compact').focus();
   }
 
   const retryButton = document.getElementById('ns-retry-download');
@@ -83,8 +91,12 @@ export function installGraphicsRoute(startModules) {
       visible.searchParams.delete('graphics');
       history.replaceState(history.state, '', visible.href);
     }
-    try { sessionStorage.setItem(marker, JSON.stringify({at:Date.now(), profile})); } catch {}
-    window.addEventListener('neurosurge-stable-play', clearMarker, {once:true});
+    ownedStart = JSON.stringify({at:Date.now(), profile, navigation:performance.timeOrigin});
+    try { sessionStorage.setItem(marker, ownedStart); } catch {}
+    window.addEventListener('neurosurge-stable-play', finishOwnStart, {once:true});
+    // A normal navigation may occur while the large game program is still downloading.
+    // An abruptly terminated WebContent process cannot run this clean-departure handler.
+    window.addEventListener('pagehide', finishOwnStart, {once:true});
     for (const link of document.querySelectorAll('link[data-ns-style]')) {
       link.rel = 'stylesheet';
       link.href = link.dataset.nsStyle;
@@ -107,10 +119,14 @@ export function installGraphicsRoute(startModules) {
     recovery.href = urlFor('compact').href;
     recovery.addEventListener('click', event => {
       event.preventDefault();
-      showOptions('Choose the graphics for your next game start.');
+      showOptions('Choose the graphics for your next game start.', lostWebGL);
     });
     switcher.addEventListener('click', clearMarker);
-    document.getElementById('ns-canvas')?.addEventListener('webglcontextlost', () => { recovery.hidden = false; });
+    document.getElementById('ns-canvas')?.addEventListener('webglcontextlost', () => {
+      lostWebGL = true;
+      recovery.hidden = false;
+      recovery.href = urlFor('software').href;
+    });
     void loadForPlay();
   }
 
@@ -118,6 +134,8 @@ export function installGraphicsRoute(startModules) {
   document.getElementById('ns-start-compact').onclick = () => start('compact', true);
   detailedButton.onclick = () => start('standard', true);
   document.getElementById('ns-start-software').onclick = () => start('software', true);
-  if (interruptedStart()) showOptions('The previous game start did not finish. Choose a setting to try again.');
+  const interrupted = interruptedStart();
+  if (interrupted) showOptions('The previous game start did not finish. Choose a setting to try again.',
+    interrupted.profile === 'compact' || interrupted.profile === 'standard');
   else start(softwareByDefault ? 'software' : compactByDefault ? 'compact' : 'standard');
 }
