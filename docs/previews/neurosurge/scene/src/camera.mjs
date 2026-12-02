@@ -47,7 +47,7 @@ function createTrackingFeedback(document) {
   return {
     element: list,
     clear() { list.hidden = true; },
-    show(parts, observed, accepted, recorded = false) {
+    show(parts, observed, accepted, recorded = false, liveBodyKnees = null) {
       const followed = trackedLimbs(accepted);
       const seen = trackedLimbs(observed);
       for (const [limb, {row, state}] of items) {
@@ -56,17 +56,21 @@ function createTrackingFeedback(document) {
         if (row.style.display !== display) row.style.display = display;
         if (!selected) continue;
         const following = followed.includes(limb);
-        const needBend = !following && seen.includes(limb) && kneeJoints[limb];
+        const knee = kneeJoints[limb]?.[0];
+        const waitingForKnee = !following && seen.includes(limb) && knee;
         const count = Object.keys(accepted?.[limb] ?? {}).length;
         let label = (limb === 'leftHand' || limb === 'rightHand') && count > 0 && count < 14
           ? 'Following '+count+' of 14 joint controls' : 'Following';
         if (!following) {
-          if (needBend) label = recorded ? 'Waiting for a bend' : 'Show a bend';
+          if (waitingForKnee) {
+            if (liveBodyKnees?.[knee]?.calibrated) label = 'Checking knee position';
+            else label = recorded ? 'Waiting for a bend' : 'Show a bend';
+          }
           else label = recorded ? 'No usable pose' : 'Bring into view';
         }
         if (state.textContent !== label) {
           state.textContent = label;
-          state.style.color = following ? '#a5f3db' : needBend ? '#ffe0a1' : '#d9e6ef';
+          state.style.color = following ? '#a5f3db' : waitingForKnee ? '#ffe0a1' : '#d9e6ef';
         }
       }
       list.hidden = false;
@@ -781,7 +785,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
           emit(result, limb, capturedAt);
           const paths = movementPaths?.observe(capturedAt, data.limbPaths, ...session.frameSize);
           preview.draw(data.limbPaths, result, ...session.frameSize, paths);
-          feedback.show(choices[limb].parts, observed, tracked);
+          feedback.show(choices[limb].parts, observed, tracked, false, limb === 'bodyPose' ? session.knees : null);
           if (limb !== 'bodyPose') {
             take.observe(tracked, capturedAt, false, data.wrists, data.armGeometry);
           }

@@ -91,8 +91,9 @@ export function supportsPartialTake(selection) {
   return selection === 'armsAndKnees' || selection === 'bothHands' || Object.hasOwn(sideLegs, selection);
 }
 
-// Each knee must show two consecutive bends in the picture before its straight
-// projection can drive the game. A missing frame withholds only that knee.
+// Each knee starts with two consecutive clear bends. After a longer occlusion
+// in live full-body tracking, a previously calibrated knee can return straight
+// once two consecutive frames support it. Missing frames withhold only that knee.
 export function calibratedPose(stored, selection, result, now) {
   const keys = kneeJoints[selection];
   if (!keys) return result;
@@ -119,18 +120,20 @@ export function calibratedPose(stored, selection, result, now) {
     }
   }
   for (const key of keys) {
-    const state = stored[key] ??= {ready: false, bends: 0, missingSince: null};
+    const state = stored[key] ??= {ready: false, calibrated: false, confirmations: 0, missingSince: null};
     const angle = result?.joints?.[key];
     if (state.missingSince !== null && now - state.missingSince >= BRIEF_KNEE_GAP_MS) state.ready = false;
     if (!Number.isFinite(angle)) {
       state.missingSince ??= now;
-      state.bends = 0;
+      state.confirmations = 0;
       continue;
     }
     state.missingSince = null;
     if (!state.ready) {
-      state.bends = -angle >= 45 ? state.bends + 1 : 0;
-      state.ready = state.bends >= 2;
+      const usable = -angle >= 45 || (selection === 'bodyPose' && state.calibrated);
+      state.confirmations = usable ? state.confirmations + 1 : 0;
+      state.ready = state.confirmations >= 2;
+      if (state.ready && selection === 'bodyPose') state.calibrated = true;
     }
     if (state.ready) joints[key] = angle;
   }
