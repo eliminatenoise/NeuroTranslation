@@ -7163,6 +7163,7 @@ export function createScene({
   const powerUpPatch = (m, kind) => {
     const u = { value: new THREE.Vector4(-1e4, 0, 0, 0) };
     m.userData.nsCharge = u;
+    if (kind === 'muscle') m.userData.nsMuscleClock = powerUpClock;
     m.userData.nsChargeRest = { value: new THREE.Vector3(0, 0, 0) };
     powerUp.materials++;
     return composePatch(m, `ns-power-up-r558-${kind}`, shader => {
@@ -7321,8 +7322,11 @@ export function createScene({
   const eyeCharge = { value: new THREE.Vector2(0, 0) };
   let eyeStart = -Infinity;
   const eyeMaterials = new Map();
-  const electrifyEye = (material, part) => composePatch(material, 'ns-eye-discharge-' + part,
-    shader => patchElectricEye(shader, eyeCharge, part));
+  const electrifyEye = (material, part) => {
+    material.userData.nsEyeResponse = { charge: eyeCharge, part };
+    return composePatch(material, 'ns-eye-discharge-' + part,
+      shader => patchElectricEye(shader, eyeCharge, part));
+  };
   // Each atlas eye keeps its own local frame even when its material is shared by the pair.
   function eyeCoordinates(geo, centre, radius) {
     const pos = geo.attributes.position, xyz = new Float32Array(pos.count * 3);

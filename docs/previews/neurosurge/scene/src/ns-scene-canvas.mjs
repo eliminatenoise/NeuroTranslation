@@ -1,5 +1,6 @@
 import { BRAIN_FLESH_LOOK } from './ns-brain-ink.mjs';
 import { brainGapCut } from './ns-brain-gap.mjs';
+import { ACTIVATION_WAVE_SECONDS, activationWaveGain, activationWaveMask, activationWaveRadius } from './ns-activation-wave.mjs';
 // Software projection of the game's own Three.js geometry. The app keeps its camera,
 // world matrices, raycaster, training controls and simulation when the drawing context changes.
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
@@ -637,6 +638,16 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
       front = inFront;
     const vertexColors = mat.vertexColors && g.attributes.color;
     const lit = !mat.isMeshBasicMaterial && !mat.isShaderMaterial && g.attributes.normal;
+    // Each original surface keeps its own charge when several muscles share a WebGL material.
+    const state = (mesh.userData.nsShade || mat).userData;
+    const eye = state.nsEyeResponse;
+    const eyeGain = eye?.charge.value.x || 0;
+    const charge = state.nsCharge?.value;
+    const clock = state.nsMuscleClock?.value;
+    const age = clock && charge?.z > 0.5 && charge.y < 0.5 ? clock.x - charge.x : -1;
+    const distanceField = age >= 0 && age < ACTIVATION_WAVE_SECONDS ? g.attributes.nsActivationDistance : null;
+    const waveRadius = distanceField ? activationWaveRadius(age) : -1;
+    const quietGain = distanceField && clock.y > 0.5 ? activationWaveGain(0, age, true) : 0;
     const flip = reversed ? -1 : 1;
     for (let i = 0; i < faces.length; i += 3) {
       const ia = faces[i],
@@ -672,6 +683,28 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
         C = vertexRGB;
         ca = ia * 3;
       } else if ((lit || vertexColors) && faceColour(g, mat, color, tint, verts[ia], lit, vertexColors)) C = faceRGB;
+      // A low-resolution face receives light in its own colour buffer, before depth testing.
+      if (eyeGain || distanceField) {
+        const vertex = verts[ia];
+        let gain;
+        if (eyeGain) {
+          const local = g.attributes.nsEyeLocal;
+          const wholeEye = eye.part === 'whole' || eye.part === 'sclera';
+          const facing = local && wholeEye ? clamp(-local.getY(vertex), 0.2, 1) : 1;
+          gain = eyeGain * facing;
+        } else {
+          const distance = distanceField.getX(vertex);
+          gain = clock.y > 0.5 ? quietGain : activationWaveMask(distance, waveRadius);
+        }
+        if (gain > 0) {
+          const mix = gain * (eyeGain ? 0.86 : 0.63);
+          faceRGB[0] = C[ca] + (255 - C[ca]) * mix * 0.36;
+          faceRGB[1] = C[ca + 1] + (255 - C[ca + 1]) * mix * 0.78;
+          faceRGB[2] = C[ca + 2] + (255 - C[ca + 2]) * mix;
+          C = faceRGB;
+          ca = 0;
+        }
+      }
       // a whole triangle of the cortical shell blends its corners' colours; everything else is flat
       const blend = corticalPass && whole;
       for (let j = 1; j + 1 < corners; j++) {
