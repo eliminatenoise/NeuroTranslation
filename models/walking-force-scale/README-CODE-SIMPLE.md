@@ -50,7 +50,7 @@ A commit also records a second time, the committer time: the time at which the c
 - **Ranged read**: a request for a stated span of bytes of the archive instead of the whole file.
 - **Redirect and signed address**: a request to the dataset's stable address is answered with a temporary storage address, which works for about 10 seconds. Each read asks for a new one.
 - **429 and 5xx**: answers a server can give, meaning "too many requests" (429) and "server error" (500 to 599).
-- **Lease**: the project owner's permission for a download stage.
+- **Lease**: the project's permission for a download stage.
 - **Q6, QP, X**: the classes a walk or a person can get in the header probe. Q6 means the file passes every check, including the presence of six named muscle channels. QP means it passes every check except the six names but has at least four muscle-voltage channels. X means it fails some other check. Section 4.3 of the protocol gives the full list.
 - **Groups**: the evaluation group (E) is the new people on whom the final scores are measured. The physics-source group (P) belongs to a separate part of the project and is never downloaded by this code. The training pool (T) is the people added to the 12 earlier people at the rungs. The physics supplement is the QP people, also never downloaded here.
 - **Supplement**: extra tables computed after the final scoring from the same sealed forecasts, and saved as `RESULTS-SUPPLEMENT.json`. It is not the physics supplement, which is a group of people.
@@ -453,7 +453,7 @@ $PY_B -B gates.py report --config "$CFG"
 $PY_B -B fetch.py probe --config "$CFG" --lease-note "TEXT"
 ```
 
-**What must happen first.** The protocol pushed (C1), the code reviewed (C1b) and the owner's download lease. `TEXT` is the lease note, a short statement of who allowed the download and when. The probe writes it into `QUALIFICATION.json` and into the first line of the walk log. In the published records its first part was reworded on 2 December 2026 (see [Correction of 2 December 2026](#correction-of-2-december-2026)).
+**What must happen first.** The protocol pushed (C1), the code reviewed (C1b) and the download lease. `TEXT` is the lease note, a short statement of who allowed the download and when. The probe writes it into `QUALIFICATION.json` and into the first line of the walk log. In the published records its first part was reworded on 2 December 2026 (see [Correction of 2 December 2026](#correction-of-2-december-2026)).
 
 **What it does.** For each walk it reads 8,704 bytes from the local header, more in steps of 8,192 bytes up to 65,536 bytes if needed, and decompresses only up to the end of the parameter section, as described in [The header probe](#the-header-probe-d1). It probes a person's 4th and 5th walks only when one of the first three is not Q6. It refuses to run if the candidate list contains anyone of the earlier validation or test groups or SUBJ099.
 

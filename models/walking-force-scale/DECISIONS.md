@@ -112,3 +112,14 @@ No other byte of these records changed, apart from the sha256 pins that name a c
 | `weights/M2-N047.json` | `fit_complete_sha256`, `allocation_sha256` | `68869c23fa8c7be307ddcb8cc1de5288ce1ac03420c038a790b6ab6e04cbd351` | `d2c249e3a759edba7d474111c221277ec571e1755c3207523ff4eb4e5138f13f` |
 | `weights/M3-N047.json` | `fit_complete_sha256`, `allocation_sha256` | `d95b50b08b5bb36db0632a9772130f88e4adf78b7bd6252d1173a513a5559f5e` | `d2dcbc6e308b5faf8700f74dd7aab585dbbfa62cc8cfd5226b47f9a16ce7285e` |
 | `weights/WEIGHTS.json` | `sealed_records_sha256` of `ALLOCATION.json`, `FIT-COMPLETE.json` and `FORECASTS-SEAL.json`; the sha256 of the three sidecars | `a5e71bea922430ff9c81617378acade72f6fbfa94e773ae2f5dc38517ae25bcc` | `424236c8239adfc8e3a137186826ba977bbe8c792b3fd93c64afc5cf49782fb1` |
+
+## Wording change of 2 December 2026
+
+This is a change of wording, not a choice. Some sentences of the protocol's two editions and of the two run-code guides named the person who would admit the earlier roster, give the download lease, admit or allow the optional F5 scoring, or take the decisions listed in protocol section 20. On 2 December 2026 they were reworded to remove these private references; they now name the same steps without naming a person. No stage, condition, decision, number, date, section number or result changed. `PROTOCOL.json` is not changed, because its sha256 is the salt of every hash order (TAG). None of the four files below is pinned by sha256 in another record.
+
+| File | Passages reworded | sha256 before | sha256 after |
+| --- | --- | --- | --- |
+| `PROTOCOL.md` | sections 3.3, 4.1, 8, 19 and the title of section 20 | `2cc5245f8f0c3d28063c5fa2f7b16ade3db755e1b60338110bcab633b3a78243` | `bb8893bf0b8812773f491f7255c2ea302d80ae2497dcc144068f99c978dc387b` |
+| `PROTOCOL-SIMPLE.md` | the plan in brief, the word list, sections 3.3, 4.1, 8, 19 and the title of section 20 | `826e9bdef5693de28eb7c5aea0119af433695b5c35feafae8e8a246dd990c066` | `2336e06b6565040fe08c20dfde9e9e05252ea22b9b271a119fe9102918abf415` |
+| `README-CODE.md` | what stage D1 needs | `df09fd0ad9c5ff3f65cfeffd5d6f4069d17dd0e28160f90b6ae67e88501e0f7c` | `5f6962c32a2aa6a1fd06e243aea5574424c9ae8861f41890ca8fb02a8025d5dc` |
+| `README-CODE-SIMPLE.md` | the word list and what stage D1 needs | `a7c06208e39a8d722f425e4c779f1ce7cf79e7b87028b08600d2052100c49496` | `a68b9f150d3ef518e401b91db256fdc07b076b434daf463b28b1fe5fa2b3f489` |

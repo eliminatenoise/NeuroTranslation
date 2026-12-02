@@ -20,7 +20,7 @@ This is the Simple edition of protocol version 1, fixed on 27 November 2026. It 
 
 **The main limits.** One laboratory, one walking task, healthy adults, two force plates, and only sessions whose files name six particular muscle channels. Muscle voltage on the skin is not a recording from nerves. A trend seen across a few training sizes from one laboratory is not a general law (section 1 lists the limits in full).
 
-**Where things stand.** When this was written, no test data had been opened and this part of the project had downloaded nothing. The plan is next pushed to the public repository (stage C1, section 14); the downloads then wait for the owner's decisions listed in section 20.
+**Where things stand.** When this was written, no test data had been opened and this part of the project had downloaded nothing. The plan is next pushed to the public repository (stage C1, section 14); the downloads then wait for the decisions listed in section 20.
 
 ## Words used in this plan
 
@@ -39,7 +39,7 @@ This is the Simple edition of protocol version 1, fixed on 27 November 2026. It 
 - **Hash (SHA-256)**: a fingerprint of a file or a piece of text, written as 64 letters and digits. The same input always gives the same fingerprint; any change, even of one character, gives a completely different one.
 - **Repository, commit and push**: the project's files are kept in a public repository that stores every saved version. A commit is one saved version of the files, identified by its own fingerprint, usually written in short form by its first 7 characters (for example `03e76d4`). Changing anything in a commit afterwards would change that fingerprint. Commits are first made on the project's own computer. Pushing copies them to the public repository, where anyone can see them and when they arrived, so a pushed step gets a public time.
 - **Sealed**: a file, or its fingerprint, has been recorded in a commit, so any later change would be noticed.
-- **Admission**: formal acceptance of a plan, or of a step in it, by a separate reviewer or by the project owner. Where this plan names an admission, the step it covers may not start before it.
+- **Admission**: formal acceptance of a plan, or of a step in it, by a separate reviewer or by the project. Where this plan names an admission, the step it covers may not start before it.
 - **Evaluation group**: the new people on whom the final scores are measured. Their recordings are downloaded only after every model has been fitted.
 - **95% interval**: a range that shows how much a figure could vary by chance, for example with a different sample of people. Section 10 explains how the intervals of the results are computed.
 
@@ -143,11 +143,11 @@ The file [`POOL.json`](POOL.json) lists every healthy person code, with the reas
 
 ### 3.3 The earlier roster and the SUBJ099 case
 
-An earlier roster, built from metadata only (SHA-256 beginning `34bf97f3`), assigned 30 people to roles: 12 for fitting, 6 for validation and 12 for testing. It is still waiting for the project owner's admission. This plan neither reassigns nor edits it.
+An earlier roster, built from metadata only (SHA-256 beginning `34bf97f3`), assigned 30 people to roles: 12 for fitting, 6 for validation and 12 for testing. It is still waiting for admission. This plan neither reassigns nor edits it.
 
 - **The 12 fit people** (SUBJ024, 038, 039, 040, 043, 044, 061, 062, 082, 096, 110, 112) form the 12-person rung. Their 36 walks (31,290,834 compressed bytes) are read where they already sit, in the earlier fit download store, without changing them. Each walk is checked for CRC-32 and size against the archive's table of contents, and for SHA-256 against that store's own readback record. A walk is downloaded again only if a check fails.
 - **The 6 validation people and the 12 test people** (test: SUBJ008, 014, 016, 020, 053, 056, 057, 074, 077, 084, 089, 092) are never opened by this work.
-- **SUBJ099** is left out of every role and never opened. The reason: the earlier selection program paired each archive entry with the entry after it. The very last file in the archive, `SUBJ99 (3).c3d`, had no entry after it and was dropped, so SUBJ099 seemed to have only two walks. Under the rule as intended, SUBJ099 would have been the second person of the earlier test block, and SUBJ089 would have dropped out. Because the sealed earlier roster still governs, SUBJ089 stays reserved for that test, and SUBJ099 waits for the owner's decision (section 20).
+- **SUBJ099** is left out of every role and never opened. The reason: the earlier selection program paired each archive entry with the entry after it. The very last file in the archive, `SUBJ99 (3).c3d`, had no entry after it and was dropped, so SUBJ099 seemed to have only two walks. Under the rule as intended, SUBJ099 would have been the second person of the earlier test block, and SUBJ089 would have dropped out. Because the sealed earlier roster still governs, SUBJ089 stays reserved for that test, and SUBJ099 waits for a decision (section 20).
 
 ## 4. The header probe and qualification
 
@@ -161,7 +161,7 @@ The published comparison of tree, linear and NeuroTranslate 0.0 models needs six
 
 Each recording file (format C3D) has three parts in order: a 512-byte header, a parameter section that describes the recording (for example its settings and channel names), and then the recorded data. The probe needs only the first two parts.
 
-The probe runs only after three things have happened: this plan has been pushed to the public repository, the code commit (C1b, section 14) has been reviewed, and the owner has given permission to download.
+The probe runs only after three things have happened: this plan has been pushed to the public repository, the code commit (C1b, section 14) has been reviewed, and permission to download has been given.
 
 Then, for each of the first three walks of the 80 candidates (240 files), one request downloads only the beginning of that file inside the archive. In detail:
 
@@ -392,7 +392,7 @@ These published model files, from repository commit `03e76d4`, are scored once, 
 - **F2 and M3 at N = 12 are the same model in two formats** (ONNX and scikit-learn). Their agreement is reported on the fit rows (at stage S0) and on the evaluation rows (at stage S-c): the largest difference, and the number of rows that differ by more than the published tolerance of 0.000017 N·s and 0.00000026 probability. This checks the export and does not stop the work, because the ONNX graphs compare inputs with the tree thresholds in 32-bit precision, and a row lying very close to a threshold can fall on the other side of it. F2 is scored from the ONNX graphs as published.
 - **F3** is run through its published code, given the six EMG values and the plate's force for each bin. Its model card (`models/neurotranslate-0.0/recorded-force/expanded/MODEL-CARD.md`) describes the terms in the table. All four checkpoints contain an "attention core", a block of weights taken over from an earlier NeuroTranslate 0.0 release. In a "frozen core" checkpoint those core weights were kept fixed during fitting; in a "trainable core" checkpoint they were trained further on the walking task. The "past-load gate" applies the model's impulse correction in full when the last available 20 ms mean force is at least +20 N, and multiplies the correction by the forecast new-load probability when that force is lower. This is the first test of the NeuroTranslate 0.0 walking-force preview on people outside its fitting group. Its named comparison is the trainable-core past-load gate against persistence (section 10).
 - **F4** holds 40 candidate settings. For each target, input group and arm, the penalty with the lowest person-equal error on the training-pool people is chosen (impulse MAE for impulse, and for new load the Brier score, a probability error explained in section 10); a tie goes to the larger penalty. The choice is sealed at stage C3, before the evaluation group is downloaded. This is the separate check that its own README asks for.
-- **F5** runs only if the owner allows it. It needs about 50 to 55 GB of memory and 3 to 6 hours, running alone, and reads its base model files without changing them, checked by SHA-256. It is run on the 24-position grid, one forecast time (both plates) per call, because its outputs depend on how many rows are processed together. If it is not run, the report says it was not issued.
+- **F5** runs only if it is allowed. It needs about 50 to 55 GB of memory and 3 to 6 hours, running alone, and reads its base model files without changing them, checked by SHA-256. It is run on the 24-position grid, one forecast time (both plates) per call, because its outputs depend on how many rows are processed together. If it is not run, the report says it was not issued.
 - **Not scored:** the 0.1 Inkling adapter, `strict-fourteen.npz` and the three top-level 0.0 recorded-force files. They need all 14 muscle names and were fitted on only 2 people.
 
 ## 9. Secondary arms
@@ -640,7 +640,7 @@ All of the following is published whatever the result:
 
 ## 19. Time estimates
 
-These assume the owner gives download permission and admission on 28 November 2026:
+These assume that download permission and admission are given on 28 November 2026:
 
 | Step | When | Machine time |
 | --- | --- | --- |
@@ -653,7 +653,7 @@ These assume the owner gives download permission and admission on 28 November 20
 
 The whole run takes about two days after admission. The review steps, not the computing, set that time.
 
-## 20. Decisions waiting for the owner
+## 20. Decisions still waiting
 
 1. A task lease (permission) and scientific admission for the downloads after this protocol is pushed: the header probe (about 2 to 16 MB), the training pool (about 100 to 130 MB) and the evaluation group (about 34 to 68 MB).
 2. Agreement to spend the last fresh pool of healthy Van Criekinge people (80 people) on this ladder, the physics-source group and the physics supplement. Afterwards, only the earlier 12-person test group and the stroke group remain unopened.

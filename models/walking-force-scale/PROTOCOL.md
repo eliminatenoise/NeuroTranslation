@@ -59,11 +59,11 @@ No evaluation, reserved or test byte has been opened, and this track has downloa
 
 ### 3.3 Earlier roster and boundary items
 
-An earlier metadata-only roster (sha256 `34bf97f3…`, still awaiting the project owner's admission) assigned 30 people: 12 fit, 6 validation and 12 test. This protocol does not reallocate or edit it.
+An earlier metadata-only roster (sha256 `34bf97f3…`, still awaiting admission) assigned 30 people: 12 fit, 6 validation and 12 test. This protocol does not reallocate or edit it.
 
 - The 12 fit people (SUBJ024, 038, 039, 040, 043, 044, 061, 062, 082, 096, 110, 112) form the 12-person rung. Their 36 walks (31,290,834 compressed bytes) are read in place, read-only, from the earlier fit transport cache. Each is checked for CRC-32 and size against the central directory and for sha256 against that cache's readback file. They are re-fetched only if a check fails.
 - The 6 validation people and the 12 test people (SUBJ008, 014, 016, 020, 053, 056, 057, 074, 077, 084, 089, 092) are never opened by this track.
-- SUBJ099 is left out of every role and never opened. The earlier selector paired each archive entry with the next one, so the archive's last member, `SUBJ99 (3).c3d`, was dropped and SUBJ099 appeared to have only two walks. Under the intended rule SUBJ099 would have been the second person of the earlier test block and SUBJ089 would have dropped out. The sealed earlier roster still governs, so SUBJ089 stays reserved, and SUBJ099 waits for the owner's decision.
+- SUBJ099 is left out of every role and never opened. The earlier selector paired each archive entry with the next one, so the archive's last member, `SUBJ99 (3).c3d`, was dropped and SUBJ099 appeared to have only two walks. Under the intended rule SUBJ099 would have been the second person of the earlier test block and SUBJ089 would have dropped out. The sealed earlier roster still governs, so SUBJ089 stays reserved, and SUBJ099 waits for a decision (section 20).
 
 ## 4. Header probe and qualification
 
@@ -71,7 +71,7 @@ The published comparison of tree, linear and 0.0 models needs six named EMG chan
 
 ### 4.1 What is read
 
-After this protocol is pushed, the code commit (C1b) is reviewed and the owner gives the download lease, one ranged request is made for each of the first three walks of the 80 candidates (240 members). It covers bytes [o, o + 8,704) of the archive, where o is the member's local header offset. The local header (signature, name, method 8, flags 0, CRC-32 and sizes) must equal the central directory. If the inflation below has not reached the C3D header end, the next 8,192 bytes are requested, until 65,536 compressed bytes have been read; then the walk fails with "header not reached". On fit walks the header needs 3,272 to 3,704 compressed bytes, so about 2.1 MB in total is expected, and never more than about 16.4 MB.
+After this protocol is pushed, the code commit (C1b) is reviewed and the download lease is given, one ranged request is made for each of the first three walks of the 80 candidates (240 members). It covers bytes [o, o + 8,704) of the archive, where o is the member's local header offset. The local header (signature, name, method 8, flags 0, CRC-32 and sizes) must equal the central directory. If the inflation below has not reached the C3D header end, the next 8,192 bytes are requested, until 65,536 compressed bytes have been read; then the walk fails with "header not reached". On fit walks the header needs 3,272 to 3,704 compressed bytes, so about 2.1 MB in total is expected, and never more than about 16.4 MB.
 
 The compressed stream is inflated with a hard output limit, so no sample byte is ever produced:
 
@@ -228,7 +228,7 @@ Frozen published checkpoints (repository commit `03e76d4`), scored once:
 - F2 and M3 at N = 12 are the same model in two formats. Their agreement is reported on fit rows (S0) and evaluation rows (S-c): the largest difference and the number of rows beyond the published tolerance (0.000017 N·s and 0.00000026 probability). This checks the export and is not a stop rule, because the ONNX graphs compare inputs with tree thresholds in 32-bit precision and a row lying very close to a threshold can fall on the other side. F2 is scored from the ONNX graphs as published.
 - F3 is the first test of the 0.0 walking-force preview on people outside its fitting group. Its named comparison is the trainable-core past-load gate against persistence (section 10).
 - F4: for each endpoint, input group and arm, the penalty with the lowest person-equal error on the training-pool people is chosen (impulse MAE, new-load Brier score); ties go to the larger penalty. The choice is sealed in C3, before the evaluation group is downloaded. This is the separate validation its README asks for.
-- F5 runs only if the owner admits it: about 50 to 55 GB of memory and 3 to 6 hours, alone, reading its base model files read-only by sha256. It is issued on the 24-position grid, one issue time (both plates) per call, because its outputs depend on batch shape. If it is not run, it is reported as not issued.
+- F5 runs only if it is admitted: about 50 to 55 GB of memory and 3 to 6 hours, alone, reading its base model files read-only by sha256. It is issued on the 24-position grid, one issue time (both plates) per call, because its outputs depend on batch shape. If it is not run, it is reported as not issued.
 - Not scored, because they need all 14 muscle names and were fitted on 2 people: the 0.1 Inkling adapter, `strict-fourteen.npz` and the three top-level 0.0 recorded-force checkpoints.
 
 ## 9. Secondary arms
@@ -376,7 +376,7 @@ Custody:
 
 ## 19. Time estimates
 
-Assuming the owner gives the download lease and admission on 28 November 2026:
+Assuming the download lease and admission are given on 28 November 2026:
 
 | Step | When | Machine time |
 | --- | --- | --- |
@@ -389,7 +389,7 @@ Assuming the owner gives the download lease and admission on 28 November 2026:
 
 The wall time, about two days after admission, is set by the review gates, not by computing.
 
-## 20. Decisions pending with the owner
+## 20. Decisions pending
 
 1. A task lease and scientific admission for the downloads after this protocol is pushed: header probe about 2 to 16 MB, training pool about 100 to 130 MB, evaluation group about 34 to 68 MB.
 2. Agreement to spend the last fresh healthy Van Criekinge pool (80 people) on this ladder, the physics-source group and the physics supplement. Afterwards only the earlier 12-person test and the stroke cohort remain unopened.
