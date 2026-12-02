@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare force tracking in a simulated bending finger and sliding jaw at four local sensor delays.">
+<title>Grip with delayed feedback · NeuroTranslate</title>
+<style>
+:root{color-scheme:light;--ink:#142f36;--sub:#435e64;--paper:#f7f7f0;--line:#bbc9bf;--teal:#007565;--orange:#b95229;--slate:#516977;--card:#fffef8;font:100%/1.48 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:71rem;margin:auto;padding:2.5rem clamp(1rem,4vw,4rem) 4rem}
+header{border-top:.35rem solid var(--ink);padding:1rem 0 1.45rem}
+.brand{margin:0 0 .65rem;color:var(--teal);font-weight:750;letter-spacing:.035em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.05;letter-spacing:-.048em;max-width:16ch}
+header p:last-child{max-width:61ch;margin-top:1rem;font-size:1.07rem}
+h2{font-size:1.25rem;line-height:1.25;letter-spacing:-.02em}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem;background:#e7ede3;padding:1rem;border-radius:.6rem}
+label{display:block;font-size:.88rem;font-weight:690}
+select{font:inherit;font-size:1rem;font-weight:550;color:var(--ink);width:100%;min-height:2.85rem;background:var(--card);border:1px solid #718b80;border-radius:.3rem;margin-top:.2rem;padding:.45rem .3rem;cursor:pointer}
+:focus-visible{outline:.18rem solid #005d78;outline-offset:.19rem}
+.panel{margin:1.1rem 0 0;padding:clamp(1rem,3vw,2rem);background:var(--card);border:1px solid var(--line);border-radius:.65rem}
+.kicker{color:var(--sub);font-variant-numeric:tabular-nums;margin-top:.35rem}
+.results{list-style:none;padding:0;margin:1.5rem 0 .7rem}
+.method{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .8rem;margin-top:1.1rem}
+.name{font-weight:675;align-self:end}
+.num{font-variant-numeric:tabular-nums;font-weight:730}
+.track{grid-column:1/-1;background:repeating-linear-gradient(to right,#dbe1d8 0,#dbe1d8 1px,transparent 1px,transparent 33.3333%);height:.82rem;border-left:1px solid #537069}
+.bar{height:100%;background:var(--slate);border-radius:0 .13rem .13rem 0}
+[data-method=unaligned] .bar{background:var(--orange)}
+[data-method=aligned] .bar{background:var(--teal)}
+.axis{display:flex;justify-content:space-between;color:var(--sub);font-size:.82rem;font-variant-numeric:tabular-nums}
+.chart-note{font-size:.92rem;color:var(--sub);margin-top:.8rem}
+.context{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:2.5rem;margin:2rem 0}
+.context h2,details h3{margin-bottom:.55rem}
+.context p+p,details p+p{margin-top:.65rem}
+details{border-top:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;font-weight:720;line-height:1.5;min-height:2.1rem;align-content:center}
+details[open] summary{margin-bottom:.65rem}
+.tablewrap{max-width:47rem;margin:.7rem 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:.42rem .3rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{text-align:left;font-weight:620}
+td,thead th:last-child{text-align:right}
+td{white-space:nowrap}
+footer{border-top:2px solid var(--ink);margin-top:1rem;padding-top:1rem}
+footer p{max-width:80ch}
+footer nav{display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;margin-top:.85rem}
+a{color:#005f56;text-decoration-thickness:.08em;text-underline-offset:.15em}
+a:hover{text-decoration-thickness:.16em}
+.sr{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden;white-space:nowrap}
+@media(max-width:48rem){main{padding:1.2rem 1rem 2.5rem}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.context{display:block;margin:1.6rem 0}.context article+article{margin-top:1.2rem}}
+@media(max-width:24rem){.controls{grid-template-columns:1fr}.name{font-size:.95rem}}
+@media(forced-colors:active){.bar{background:CanvasText}.track{border:1px solid CanvasText}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="brand">NeuroTranslate · Simulated grip</p>
+<h1>Grip with delayed feedback</h1>
+<p>Choose a gripper and change the pad beneath it. Compare how closely three controllers followed the same requested force when a sensor reading arrived late.</p>
+</header>
+<form class="controls" aria-label="Grip comparison settings">
+<label for="body">Virtual body
+<select id="body"><option value="flexure">Bending finger</option><option value="slider">Sliding jaw</option></select></label>
+<label for="pad">Contact pad
+<select id="pad"><option value="softer">Softer · 0.45×</option><option value="stiffer">Stiffer · 2.2×</option><option value="unchanged">Unchanged · 1×</option></select></label>
+<label for="phase">Time window
+<select id="phase"><option value="onset_200ms">Onset</option><option value="sustained">Sustained</option><option value="restoration_200ms">Restoration</option><option value="all_decisions">Whole trial</option></select></label>
+<label for="delay">Extra sensor delay
+<select id="delay"><option value="0">0 ms</option><option value="40">40 ms</option><option value="100" selected>100 ms</option><option value="200">200 ms</option></select></label>
+</form>
+<noscript><p>The controls use JavaScript. At 100 ms delay, the onset errors for the bending finger on the softer pad were 0.7611 N with the preview alone, 0.7040 N with the present estimate and 0.5723 N with the estimate at measurement time. The JSON file gives the remaining conditions.</p></noscript>
+<section class="panel" aria-labelledby="plot-title">
+<h2 id="plot-title">Mean absolute tracking error</h2>
+<p class="kicker" id="condition">Bending finger · Softer pad · Onset · 100 ms extra delay</p>
+<ul class="results">
+<li class="method" data-method="fixed"><span class="name">Physics preview alone</span><span class="num">0.7611 N</span><div class="track" aria-hidden="true"><div class="bar" style="width:50.74%"></div></div></li>
+<li class="method" data-method="unaligned"><span class="name">Feedback with the present estimate</span><span class="num">0.7040 N</span><div class="track" aria-hidden="true"><div class="bar" style="width:46.93%"></div></div></li>
+<li class="method" data-method="aligned"><span class="name">Feedback with the estimate at measurement time</span><span class="num">0.5723 N</span><div class="track" aria-hidden="true"><div class="bar" style="width:38.15%"></div></div></li>
+</ul>
+<div class="axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1.0</span><span>1.5 N</span></div>
+<p class="chart-note">Shorter bars mean a closer grip. Each value is the average size of the gap between the simulated force and the requested force, in newtons (N).</p>
+<p id="reading" class="chart-note"></p>
+<p id="announce" class="sr" role="status"></p>
+</section>
+
+<div class="context">
+<article><h2>When a force reading arrives</h2>
+<p>The gripper receives a command every 20 milliseconds. The preview predicts the force its motor will produce against the original pad. The feedback controllers also read the simulated force at the end of a completed interval. A late reading can be compared with the preview for the present moment or the preview saved when the sensor took the reading.</p>
+<p>With their fitted response settings, the controller that looked back had the smallest error in the first 200 ms of all four pad changes at 100 ms of extra delay. On the unchanged pad, the preview alone had the smallest error in that window for both bodies.</p>
+</article>
+<article><h2>Correction speed changes the result</h2>
+<p>The controllers learned how strongly to respond to each new reading on generated practice sequences. When both used the same slow response in a follow-up, looking back <strong>increased</strong> the initial error after softening and <strong>reduced</strong> it after stiffening in both grippers. This comparison used 100 ms of extra delay.</p>
+</article>
+</div>
+<details id="matched">
+<summary>Compare the two rules at the same response setting</summary>
+<p>Both rules give the new correction a weight of 0.1 and keep 0.9 of the previous correction. The table follows the body and pad selected above. The follow-up always measures the first 200 ms after the scheduled change with 100 ms of extra delay.</p>
+<div class="tablewrap"><table><caption id="common-condition">Bending finger · Softer pad</caption><thead><tr><th scope="col">Feedback rule</th><th scope="col">Mean error</th></tr></thead>
+<tbody><tr><th scope="row">Present estimate</th><td id="common-unaligned">0.7040 N</td></tr><tr><th scope="row">Estimate at measurement time</th><td id="common-aligned">0.7288 N</td></tr></tbody></table></div>
+<p>Halving the simulation step from 0.125 to 0.0625 ms changed the means checked in the follow-up by at most 0.0014 N.</p>
+</details>
+<details id="forecast">
+<summary>The original EEG forecast and measured grip</summary>
+<p>NeuroTranslate 0.1 used five passes over the model input to forecast grip force from scalp electrical activity (EEG). The saved requests came from 18 trials across nine recording series of one previously studied development participant. The two virtual bodies replayed all 786 requests. Each request lasted 100 ms, and the simulator limited the requested force to 0–20 N. The neural weights and forecasts stayed fixed.</p>
+<p>In the original human comparison, 768 requests had an eligible later grip measurement. The signed EEG forecast missed measured grip by 2.4427 N on average. Always predicting the average from training missed by 2.7968 N. The three bars above score the separate task of executing a request in simulation. The experiment provides no performance estimate for a new person or a physical gripper.</p>
+</details>
+<details id="method">
+<summary>How the settings and scores were computed</summary>
+<p>Each feedback rule tried response weights of 0.1, 0.25, 0.5 and 1.0 on the same 12 generated sequences per body at 0 and 40 ms of extra delay. Each sequence lasted 90 decisions. A smaller weight changes the force correction more slowly. The present-estimate rule selected 0.1 in both bodies. The rule using the estimate at measurement time selected 1.0 for the finger and 0.5 for the jaw. Each combination used the setting with the smallest mean absolute error across both fitting delays. With zero extra delay both rules use the same force estimate. Any difference there comes from their response weights.</p>
+<p>The bending finger carried 10 g during fitting and 35 g during testing. The corresponding jaw masses were 60 g and 100 g. The original pad had a stiffness of 10,000 newtons per metre. The tests changed it to 0.45 or 2.2 times that stiffness, then restored it. The unchanged condition uses the same trial windows. All three methods received immediate motor commands. The only added delay was in the local sensor reading.</p>
+<p>The score averages absolute error at 2 ms intervals within each trial window. Each recording series contributes two equally weighted trials. The final average gives all nine series equal weight.</p>
+</details>
+<footer>
+<p>Matthew D. Luciw, Ewa Jarocka and Benoni B. Edin collected the WAY-EEG-GAL grasp recordings. The recording archive and this project's figure and aggregate results each carry a CC0 dedication.</p>
+<nav aria-label="Data and sources">
+<a id="download-page" href="index.html" download="grip-with-delayed-feedback.html">Save offline figure</a>
+<a id="download-data" href="results.json" download="grip-feedback-results.json">Download aggregate results (JSON)</a>
+<a href="https://doi.org/10.1038/sdata.2014.47">Original study</a>
+<a href="https://doi.org/10.6084/m9.figshare.988376_D255">Source data and terms</a>
+<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>
+</nav>
+</footer>
+</main>
+<script type="application/json" id="dataset">{
+  "id": "neurotranslate-grip-feedback-delay",
+  "version": "2026-12-02.1",
+  "measurement": "Simulated absolute contact-force error relative to the fixed requested force. Smaller is better.",
+  "unit": "N",
+  "outcome_type": "simulated",
+  "decision_interval_ms": 20,
+  "force_sample_interval_ms": 2,
+  "integration_step_ms": 0.125,
+  "command_transmission_delay_ms": 0,
+  "additional_local_sensor_delays_ms": [
+    0,
+    40,
+    100,
+    200
+  ],
+  "sensor_time": "Each decision can use the last completed interval's end force with the specified additional delay. Trial starts clear the correction history.",
+  "aggregation": "Average absolute error over eligible 2 ms samples within each trial and window. Weight the two trials in each recording series equally, then weight the nine series equally.",
+  "primary_comparison": {
+    "phase": "onset_200ms",
+    "additional_delay_ms": 100,
+    "pad": [
+      "softer",
+      "stiffer"
+    ],
+    "bodies": [
+      "flexure",
+      "slider"
+    ]
+  },
+  "bodies": {
+    "flexure": {
+      "name": "Bending finger",
+      "fitting_mass_g": 10,
+      "assessment_mass_g": 35
+    },
+    "slider": {
+      "name": "Sliding jaw",
+      "fitting_mass_g": 60,
+      "assessment_mass_g": 100
+    }
+  },
+  "pad_stiffness_relative_to_original": {
+    "softer": 0.45,
+    "stiffer": 2.2,
+    "unchanged": 1.0
+  },
+  "original_pad_stiffness_N_per_m": 10000,
+  "phase_definitions": {
+    "onset_200ms": "First 200 ms after the scheduled stiffness change.",
+    "sustained": "From 200 ms after the change until the original stiffness is restored.",
+    "restoration_200ms": "First 200 ms after the original stiffness is restored.",
+    "all_decisions": "All scored decisions in each trial, including periods before and after the change."
+  },
+  "unchanged_condition": "Score identical clock windows with the pad held at its original stiffness throughout.",
+  "methods": {
+    "fixed": "Use the nominal physics preview alone. Independent of sensor delay.",
+    "unaligned": "Correct the preview by comparing delayed simulated force with the model estimate at the current decision.",
+    "aligned": "Correct the preview by comparing delayed simulated force with the model estimate saved at the measurement time."
+  },
+  "fit": {
+    "sequences_per_body": 12,
+    "decisions_per_sequence": 90,
+    "generated_input_seed": 126212,
+    "fitting_pad_ratios": [
+      1,
+      0.65,
+      1.55
+    ],
+    "delay_ms": [
+      0,
+      40
+    ],
+    "candidate_response_weights_in_order": [
+      0.1,
+      0.25,
+      0.5,
+      1
+    ],
+    "selection": "Lowest mean absolute tracking error across both fitting delays. Each scored candidate used the same generated sequences.",
+    "settings_and_candidate_errors_N": {
+      "flexure": {
+        "unaligned": {
+          "alpha": 0.1,
+          "errors_N": [
+            0.6477652159154839,
+            0.8009154087448398,
+            1.3271601852505952,
+            2.1183413945018277
+          ]
+        },
+        "aligned": {
+          "alpha": 1.0,
+          "errors_N": [
+            0.48217292031708125,
+            0.4290673052752808,
+            0.40873649834992054,
+            0.40778876166042516
+          ]
+        }
+      },
+      "slider": {
+        "unaligned": {
+          "alpha": 0.1,
+          "errors_N": [
+            0.6889776821237579,
+            0.8432050999218375,
+            1.3713748568972335,
+            2.1658601585544015
+          ]
+        },
+        "aligned": {
+          "alpha": 0.5,
+          "errors_N": [
+            0.5277922920959259,
+            0.486265824996308,
+            0.47008339456812753,
+            0.47314919821875867
+          ]
+        }
+      }
+    },
+    "neural_weight_updates": 0
+  },
+  "frozen_forecast": {
+    "model": "NeuroTranslate 0.1 five-pass Research Edition",
+    "input": "Scalp EEG only",
+    "neural_passes": 5,
+    "selected_native_update": 18,
+    "participants": 1,
+    "participant_role": "Previously studied development participant",
+    "series": 9,
+    "trials": 18,
+    "issued_requests": 786,
+    "request_interval_ms": 100,
+    "clipping_for_execution_N": [
+      0,
+      20
+    ],
+    "measured_outcomes_in_original_evaluation": 768,
+    "original_human_measurement": "Mean signed compression from the original processed grip-force channel over +62 to +100 ms, inclusive at 2 ms intervals.",
+    "original_signed_forecast_MAE_N": 2.4426576503665762,
+    "original_training_mean_MAE_N": 2.7967921604961883,
+    "original_clipped_request_MAE_N": 2.4418920243842916,
+    "forecast_packet_sha256": "4ca7d131cc39a71378ba57bb0885512556a6cf798179eccce6011aec33aff79c",
+    "weight_manifest_sha256": "ad642fbbfe8c0b78a334f9ddc0147adecd209540bc88642b2e669a29170299bc"
+  },
+  "tracking_MAE_N": {
+    "flexure": {
+      "unchanged": {
+        "fixed": {
+          "onset_200ms": 0.03427704401491805,
+          "sustained": 0.02542335975506411,
+          "restoration_200ms": 0.025134220183107833,
+          "all_decisions": 0.029569011036788415
+        },
+        "unaligned": {
+          "0": {
+            "onset_200ms": 0.034371010949012425,
+            "sustained": 0.025619440861617118,
+            "restoration_200ms": 0.02511036131853437,
+            "all_decisions": 0.0298155426193442
+          },
+          "40": {
+            "onset_200ms": 0.08090425050146259,
+            "sustained": 0.0664075989289196,
+            "restoration_200ms": 0.054860538482846485,
+            "all_decisions": 0.06477448676473649
+          },
+          "100": {
+            "onset_200ms": 0.16363099095582193,
+            "sustained": 0.15310899613119383,
+            "restoration_200ms": 0.10388621065507667,
+            "all_decisions": 0.13247880638481893
+          },
+          "200": {
+            "onset_200ms": 0.30478950835035956,
+            "sustained": 0.3719764342208673,
+            "restoration_200ms": 0.21258294431573393,
+            "all_decisions": 0.2699111043042441
+          }
+        },
+        "aligned": {
+          "0": {
+            "onset_200ms": 0.035499105449051896,
+            "sustained": 0.026508139238920918,
+            "restoration_200ms": 0.026117067732223352,
+            "all_decisions": 0.03076646035295004
+          },
+          "40": {
+            "onset_200ms": 0.03709243360407281,
+            "sustained": 0.02764364050596217,
+            "restoration_200ms": 0.027160889412725805,
+            "all_decisions": 0.03200883154484832
+          },
+          "100": {
+            "onset_200ms": 0.03694142781524101,
+            "sustained": 0.027802094887712743,
+            "restoration_200ms": 0.02670339355600475,
+            "all_decisions": 0.0321311538004266
+          },
+          "200": {
+            "onset_200ms": 0.03701258700610675,
+            "sustained": 0.02779428828108235,
+            "restoration_200ms": 0.02711944604781176,
+            "all_decisions": 0.03210043913620349
+          }
+        }
+      },
+      "softer": {
+        "fixed": {
+          "onset_200ms": 0.7611341709071235,
+          "sustained": 0.9436557662141403,
+          "restoration_200ms": 0.3214372359259984,
+          "all_decisions": 0.33366059867052134
+        },
+        "unaligned": {
+          "0": {
+            "onset_200ms": 0.6022213731752536,
+            "sustained": 0.20123007937860907,
+            "restoration_200ms": 0.583950542507003,
+            "all_decisions": 0.13605949269003847
+          },
+          "40": {
+            "onset_200ms": 0.6371295851454999,
+            "sustained": 0.17565331733272954,
+            "restoration_200ms": 0.6888613186635404,
+            "all_decisions": 0.15038528602200663
+          },
+          "100": {
+            "onset_200ms": 0.7039899367934317,
+            "sustained": 0.19899831051391365,
+            "restoration_200ms": 1.0158303692327524,
+            "all_decisions": 0.21663344317825117
+          },
+          "200": {
+            "onset_200ms": 0.79132563117855,
+            "sustained": 0.4257652769252418,
+            "restoration_200ms": 1.288448473780478,
+            "all_decisions": 0.39941747596490645
+          }
+        },
+        "aligned": {
+          "0": {
+            "onset_200ms": 0.25468711241165193,
+            "sustained": 0.13797669084821904,
+            "restoration_200ms": 0.5816702592529803,
+            "all_decisions": 0.09730949479193725
+          },
+          "40": {
+            "onset_200ms": 0.3900708666148987,
+            "sustained": 0.13917091531631176,
+            "restoration_200ms": 0.7246951558850161,
+            "all_decisions": 0.11121041430445394
+          },
+          "100": {
+            "onset_200ms": 0.5723005062600818,
+            "sustained": 0.14210195886697208,
+            "restoration_200ms": 0.996686839344612,
+            "all_decisions": 0.1341970198444225
+          },
+          "200": {
+            "onset_200ms": 0.7608714741937221,
+            "sustained": 0.17037575351764822,
+            "restoration_200ms": 1.2546248114453453,
+            "all_decisions": 0.1784339759085452
+          }
+        }
+      },
+      "stiffer": {
+        "fixed": {
+          "onset_200ms": 0.6917487944163502,
+          "sustained": 0.7109596489595921,
+          "restoration_200ms": 0.24628945700796243,
+          "all_decisions": 0.2618826692695999
+        },
+        "unaligned": {
+          "0": {
+            "onset_200ms": 0.5631843351651223,
+            "sustained": 0.13179441339794515,
+            "restoration_200ms": 0.32122686002428136,
+            "all_decisions": 0.10159494666295102
+          },
+          "40": {
+            "onset_200ms": 0.6357720555586804,
+            "sustained": 0.15170767380087913,
+            "restoration_200ms": 0.373539118906171,
+            "all_decisions": 0.12923550556022825
+          },
+          "100": {
+            "onset_200ms": 0.727253763934324,
+            "sustained": 0.20760825895330665,
+            "restoration_200ms": 0.49528977274981945,
+            "all_decisions": 0.19182883248451488
+          },
+          "200": {
+            "onset_200ms": 0.7384931795808871,
+            "sustained": 0.45682728823209234,
+            "restoration_200ms": 0.5977438891550738,
+            "all_decisions": 0.3499729917818269
+          }
+        },
+        "aligned": {
+          "0": {
+            "onset_200ms": 0.4215082479816061,
+            "sustained": 0.09910471423136895,
+            "restoration_200ms": 0.32992468156416305,
+            "all_decisions": 0.08256206231030662
+          },
+          "40": {
+            "onset_200ms": 0.5253536173184908,
+            "sustained": 0.10083499570237257,
+            "restoration_200ms": 0.4552067829718238,
+            "all_decisions": 0.09428550704024007
+          },
+          "100": {
+            "onset_200ms": 0.6545613974754236,
+            "sustained": 0.10452908332659111,
+            "restoration_200ms": 0.6099838473382504,
+            "all_decisions": 0.10956641950570832
+          },
+          "200": {
+            "onset_200ms": 0.6921776596681435,
+            "sustained": 0.1396916709659696,
+            "restoration_200ms": 0.5758903550774161,
+            "all_decisions": 0.13287109686466814
+          }
+        }
+      }
+    },
+    "slider": {
+      "unchanged": {
+        "fixed": {
+          "onset_200ms": 0.040505120386589745,
+          "sustained": 0.030093767493363757,
+          "restoration_200ms": 0.029719464650627865,
+          "all_decisions": 0.03499440726084972
+        },
+        "unaligned": {
+          "0": {
+            "onset_200ms": 0.04087486493692188,
+            "sustained": 0.030407398553176066,
+            "restoration_200ms": 0.029940449926487638,
+            "all_decisions": 0.035353482314631944
+          },
+          "40": {
+            "onset_200ms": 0.086220467831877,
+            "sustained": 0.07129177368049024,
+            "restoration_200ms": 0.058660613673672875,
+            "all_decisions": 0.06981814950461833
+          },
+          "100": {
+            "onset_200ms": 0.16929003052358793,
+            "sustained": 0.15916619567742726,
+            "restoration_200ms": 0.10669106314596905,
+            "all_decisions": 0.13772153058745576
+          },
+          "200": {
+            "onset_200ms": 0.3078875286814324,
+            "sustained": 0.37904380269009746,
+            "restoration_200ms": 0.2179449130292409,
+            "all_decisions": 0.2753569276346317
+          }
+        },
+        "aligned": {
+          "0": {
+            "onset_200ms": 0.04223770927843252,
+            "sustained": 0.031640200040903926,
+            "restoration_200ms": 0.031093506925334104,
+            "all_decisions": 0.03675538059884689
+          },
+          "40": {
+            "onset_200ms": 0.0445683832417981,
+            "sustained": 0.033073577488634,
+            "restoration_200ms": 0.03280363982600052,
+            "all_decisions": 0.038245169155971474
+          },
+          "100": {
+            "onset_200ms": 0.04359407516786026,
+            "sustained": 0.03289478695254247,
+            "restoration_200ms": 0.03144741019444069,
+            "all_decisions": 0.03811219362515732
+          },
+          "200": {
+            "onset_200ms": 0.04384628448236938,
+            "sustained": 0.03302862435630065,
+            "restoration_200ms": 0.03173031346490291,
+            "all_decisions": 0.03815085593643162
+          }
+        }
+      },
+      "softer": {
+        "fixed": {
+          "onset_200ms": 0.692669952592436,
+          "sustained": 0.85592152081245,
+          "restoration_200ms": 0.2909661555390991,
+          "all_decisions": 0.3080749395371964
+        },
+        "unaligned": {
+          "0": {
+            "onset_200ms": 0.5195066919078041,
+            "sustained": 0.18308441807544215,
+            "restoration_200ms": 0.7359537243191445,
+            "all_decisions": 0.1440478101778051
+          },
+          "40": {
+            "onset_200ms": 0.5505818307789785,
+            "sustained": 0.15807507572402596,
+            "restoration_200ms": 0.8299957415685536,
+            "all_decisions": 0.15790159159305425
+          },
+          "100": {
+            "onset_200ms": 0.6226024109962838,
+            "sustained": 0.18313061724775123,
+            "restoration_200ms": 1.0124917646216254,
+            "all_decisions": 0.21164463774666295
+          },
+          "200": {
+            "onset_200ms": 0.7291331444109775,
+            "sustained": 0.40661861810184013,
+            "restoration_200ms": 1.1573860584096884,
+            "all_decisions": 0.3804078034883206
+          }
+        },
+        "aligned": {
+          "0": {
+            "onset_200ms": 0.25235003913270515,
+            "sustained": 0.13042122096640252,
+            "restoration_200ms": 0.43103812123249213,
+            "all_decisions": 0.09218237685367656
+          },
+          "40": {
+            "onset_200ms": 0.36028435219545746,
+            "sustained": 0.13239437484161154,
+            "restoration_200ms": 0.535927113859814,
+            "all_decisions": 0.10323484726033111
+          },
+          "100": {
+            "onset_200ms": 0.5099132927858245,
+            "sustained": 0.1385681424843996,
+            "restoration_200ms": 0.8294476749259055,
+            "all_decisions": 0.125823620511974
+          },
+          "200": {
+            "onset_200ms": 0.6930088599500407,
+            "sustained": 0.16212711563136178,
+            "restoration_200ms": 1.1135461743760344,
+            "all_decisions": 0.163907582631484
+          }
+        }
+      },
+      "stiffer": {
+        "fixed": {
+          "onset_200ms": 0.6074083264732234,
+          "sustained": 0.6054839234540504,
+          "restoration_200ms": 0.21028788054078068,
+          "all_decisions": 0.23039384110572975
+        },
+        "unaligned": {
+          "0": {
+            "onset_200ms": 0.504632723473541,
+            "sustained": 0.11670048446215103,
+            "restoration_200ms": 0.3738087095541702,
+            "all_decisions": 0.1033272096255247
+          },
+          "40": {
+            "onset_200ms": 0.572865231033294,
+            "sustained": 0.13832077075993066,
+            "restoration_200ms": 0.4159300567012688,
+            "all_decisions": 0.13042723709600829
+          },
+          "100": {
+            "onset_200ms": 0.6510856712040333,
+            "sustained": 0.19899712164657743,
+            "restoration_200ms": 0.4785963942716866,
+            "all_decisions": 0.1908524260537376
+          },
+          "200": {
+            "onset_200ms": 0.6651267259687765,
+            "sustained": 0.4425323259622079,
+            "restoration_200ms": 0.5349028520830593,
+            "all_decisions": 0.34054256289519363
+          }
+        },
+        "aligned": {
+          "0": {
+            "onset_200ms": 0.3682171878852457,
+            "sustained": 0.0884982737337716,
+            "restoration_200ms": 0.20663374487795455,
+            "all_decisions": 0.07553978617515575
+          },
+          "40": {
+            "onset_200ms": 0.4525071686377675,
+            "sustained": 0.08917498781500531,
+            "restoration_200ms": 0.2677024333483157,
+            "all_decisions": 0.0832478525096987
+          },
+          "100": {
+            "onset_200ms": 0.5708897923454225,
+            "sustained": 0.09070641491159871,
+            "restoration_200ms": 0.3981461409122981,
+            "all_decisions": 0.0951939317728239
+          },
+          "200": {
+            "onset_200ms": 0.6070822410621957,
+            "sustained": 0.11927504302713136,
+            "restoration_200ms": 0.5107069182242855,
+            "all_decisions": 0.11510436962775339
+          }
+        }
+      }
+    }
+  },
+  "follow_up": {
+    "phase": "onset_200ms",
+    "additional_delay_ms": 100,
+    "post_hoc": true,
+    "common_slow_response_weight": 0.1,
+    "interpretation": "At response weight 0.1 for both feedback rules, matching the sensor time increased onset error after softening and reduced it after stiffening in both virtual bodies.",
+    "integration_steps_s": [
+      0.000125,
+      6.25e-05
+    ],
+    "largest_absolute_change_N": 0.0013513352877051465,
+    "cases": {
+      "flexure": {
+        "unchanged": [
+          {
+            "method": "fixed",
+            "alpha": 0.0,
+            "selected": true,
+            "mean_N": 0.03427704401491806,
+            "finer_step_N": 0.03425772547600572
+          },
+          {
+            "method": "unaligned",
+            "alpha": 0.1,
+            "selected": true,
+            "mean_N": 0.16363099095582193,
+            "finer_step_N": 0.1636505727035283
+          },
+          {
+            "method": "unaligned",
+            "alpha": 1.0,
+            "selected": false,
+            "mean_N": 2.7065432355106447,
+            "finer_step_N": 2.705850999948142
+          },
+          {
+            "method": "aligned",
+            "alpha": 0.1,
+            "selected": false,
+            "mean_N": 0.03455451726196142,
+            "finer_step_N": 0.03452327518630662
+          },
+          {
+            "method": "aligned",
+            "alpha": 1.0,
+            "selected": true,
+            "mean_N": 0.036941427815241,
+            "finer_step_N": 0.036886999764782116
+          }
+        ],
+        "softer": [
+          {
+            "method": "fixed",
+            "alpha": 0.0,
+            "selected": true,
+            "mean_N": 0.7611341709071237,
+            "finer_step_N": 0.7611344185035263
+          },
+          {
+            "method": "unaligned",
+            "alpha": 0.1,
+            "selected": true,
+            "mean_N": 0.7039899367934317,
+            "finer_step_N": 0.7040026127789719
+          },
+          {
+            "method": "unaligned",
+            "alpha": 1.0,
+            "selected": false,
+            "mean_N": 2.046433209188978,
+            "finer_step_N": 2.0456361978141553
+          },
+          {
+            "method": "aligned",
+            "alpha": 0.1,
+            "selected": false,
+            "mean_N": 0.7287592038321142,
+            "finer_step_N": 0.7287558488465867
+          },
+          {
+            "method": "aligned",
+            "alpha": 1.0,
+            "selected": true,
+            "mean_N": 0.5723005062600818,
+            "finer_step_N": 0.5721927740383828
+          }
+        ],
+        "stiffer": [
+          {
+            "method": "fixed",
+            "alpha": 0.0,
+            "selected": true,
+            "mean_N": 0.6917487944163503,
+            "finer_step_N": 0.691465194891429
+          },
+          {
+            "method": "unaligned",
+            "alpha": 0.1,
+            "selected": true,
+            "mean_N": 0.7272537639343238,
+            "finer_step_N": 0.7268743137677173
+          },
+          {
+            "method": "unaligned",
+            "alpha": 1.0,
+            "selected": false,
+            "mean_N": 3.494923626341592,
+            "finer_step_N": 3.495881903780148
+          },
+          {
+            "method": "aligned",
+            "alpha": 0.1,
+            "selected": false,
+            "mean_N": 0.6764235318927018,
+            "finer_step_N": 0.6760216222765788
+          },
+          {
+            "method": "aligned",
+            "alpha": 1.0,
+            "selected": true,
+            "mean_N": 0.6545613974754234,
+            "finer_step_N": 0.6532100621877183
+          }
+        ]
+      },
+      "slider": {
+        "unchanged": [
+          {
+            "method": "fixed",
+            "alpha": 0.0,
+            "selected": true,
+            "mean_N": 0.04050512038658975,
+            "finer_step_N": 0.040504914673343294
+          },
+          {
+            "method": "unaligned",
+            "alpha": 0.1,
+            "selected": true,
+            "mean_N": 0.1692900305235879,
+            "finer_step_N": 0.16928711943241107
+          },
+          {
+            "method": "unaligned",
+            "alpha": 0.5,
+            "selected": false,
+            "mean_N": 2.0739384445148543,
+            "finer_step_N": 2.0739398779058544
+          },
+          {
+            "method": "aligned",
+            "alpha": 0.1,
+            "selected": false,
+            "mean_N": 0.04103631990826736,
+            "finer_step_N": 0.0410364075503746
+          },
+          {
+            "method": "aligned",
+            "alpha": 0.5,
+            "selected": true,
+            "mean_N": 0.043594075167860256,
+            "finer_step_N": 0.04359110519102118
+          }
+        ],
+        "softer": [
+          {
+            "method": "fixed",
+            "alpha": 0.0,
+            "selected": true,
+            "mean_N": 0.692669952592436,
+            "finer_step_N": 0.6926689040889333
+          },
+          {
+            "method": "unaligned",
+            "alpha": 0.1,
+            "selected": true,
+            "mean_N": 0.6226024109962838,
+            "finer_step_N": 0.6225909365961633
+          },
+          {
+            "method": "unaligned",
+            "alpha": 0.5,
+            "selected": false,
+            "mean_N": 1.5620564624629993,
+            "finer_step_N": 1.5620748319561275
+          },
+          {
+            "method": "aligned",
+            "alpha": 0.1,
+            "selected": false,
+            "mean_N": 0.6465949207926969,
+            "finer_step_N": 0.6465854126907823
+          },
+          {
+            "method": "aligned",
+            "alpha": 0.5,
+            "selected": true,
+            "mean_N": 0.5099132927858245,
+            "finer_step_N": 0.5098679929919822
+          }
+        ],
+        "stiffer": [
+          {
+            "method": "fixed",
+            "alpha": 0.0,
+            "selected": true,
+            "mean_N": 0.6074083264732233,
+            "finer_step_N": 0.6072914194178798
+          },
+          {
+            "method": "unaligned",
+            "alpha": 0.1,
+            "selected": true,
+            "mean_N": 0.6510856712040333,
+            "finer_step_N": 0.6509463202628706
+          },
+          {
+            "method": "unaligned",
+            "alpha": 0.5,
+            "selected": false,
+            "mean_N": 2.461532083482676,
+            "finer_step_N": 2.4614955983432347
+          },
+          {
+            "method": "aligned",
+            "alpha": 0.1,
+            "selected": false,
+            "mean_N": 0.6000949868955014,
+            "finer_step_N": 0.5999540189959403
+          },
+          {
+            "method": "aligned",
+            "alpha": 0.5,
+            "selected": true,
+            "mean_N": 0.5708897923454224,
+            "finer_step_N": 0.5706712659479853
+          }
+        ]
+      }
+    }
+  },
+  "scope": "The test scored execution of saved requests in two simulated bodies. Physical transfer, human adaptation and network jitter were untested.",
+  "sources": {
+    "recording_study": {
+      "authors": "Matthew D. Luciw, Ewa Jarocka and Benoni B. Edin",
+      "year": 2014,
+      "name": "WAY-EEG-GAL",
+      "article": "https://doi.org/10.1038/sdata.2014.47",
+      "collection": "https://doi.org/10.6084/m9.figshare.988376",
+      "recording_release": "https://doi.org/10.6084/m9.figshare.988376_D255",
+      "recording_release_version": 1,
+      "recording_license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "publication_rights": "The project dedicates its figure and aggregate results under CC0 1.0. The recording archive has its own CC0 dedication. This export contains aggregate results only.",
+    "experiment_plan_sha256": "3c696a32ba4a0fb56cb0495075280aed625052a994851dc48cddb7fc80b68457",
+    "controller_checkpoint_sha256": "08435fa48c0a0d0374ee3de4272efa19ed75976b168a37598de7db9621f5cfeb",
+    "full_evaluation_sha256": "3acdfc81b76d4393f01d61ae52c10be2d21807a4ad29a6db65abe9709cfc853b",
+    "follow_up_verification_sha256": "148ccb75b5ddcc045211ae343873c5da93a55f33480793a8bdb3d1b99e4184ef"
+  }
+}
+</script>
+<script>
+"use strict";
+const jsonText = document.querySelector("#dataset").textContent;
+const dataset = JSON.parse(jsonText);
+const form = document.querySelector(".controls");
+const elements = form.elements;
+const phaseNames = {onset_200ms:"Onset",sustained:"Sustained change",restoration_200ms:"Restoration",all_decisions:"Whole trial"};
+const padNames = {softer:"Softer pad",stiffer:"Stiffer pad",unchanged:"Unchanged pad"};
+const update = () => {
+  const body = elements.body.value;
+  const pad = elements.pad.value;
+  const phase = elements.phase.value;
+  const delay = elements.delay.value;
+  const scores = dataset.tracking_MAE_N[body][pad];
+  const setting = dataset.bodies[body].name + " · " + padNames[pad];
+  const condition = setting + " · " + phaseNames[phase] + " · " + delay + " ms extra delay";
+  document.querySelector("#condition").textContent = condition;
+  const spoken = [];
+  document.querySelectorAll(".method").forEach(row => {
+    const method = row.dataset.method;
+    const value = method === "fixed" ? scores.fixed[phase] : scores[method][delay][phase];
+    const shown = value.toFixed(4) + " N";
+    row.querySelector(".num").textContent = shown;
+    row.querySelector(".bar").style.width = (100 * value / 1.5) + "%";
+    spoken.push(row.querySelector(".name").textContent + ", " + shown);
+  });
+  let windowText = dataset.phase_definitions[phase];
+  if (pad === "unchanged") windowText += " The pad stayed at its original stiffness.";
+  document.querySelector("#reading").textContent = windowText;
+  document.querySelector("#common-condition").textContent = setting;
+  const cases = dataset.follow_up.cases[body][pad];
+  for (const method of ["unaligned", "aligned"]) {
+    const row = cases.find(caseRow => caseRow.method === method && caseRow.alpha === dataset.follow_up.common_slow_response_weight);
+    document.querySelector("#common-" + method).textContent = row.mean_N.toFixed(4) + " N";
+  }
+  document.querySelector("#announce").textContent = condition + ". " + spoken.join(". ");
+};
+form.addEventListener("change", update);
+update();
+const download = document.querySelector("#download-data");
+download.href = URL.createObjectURL(new Blob([jsonText], {type: "application/json"}));
+// A locally opened copy already is the offline figure. The JSON download works in either context.
+if (window.location.protocol === "file:") document.querySelector("#download-page").hidden = true;
+</script>
+</body>
+</html>

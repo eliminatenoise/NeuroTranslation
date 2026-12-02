@@ -95,6 +95,32 @@
     },
     {
       "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#grip-feedback-delay",
+      "identifier": "grip-feedback-delay",
+      "name": "Compare delayed grip feedback",
+      "description": "Select a virtual gripper, contact pad, time window and sensor delay to compare three controllers against the same force request.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/grip-feedback-delay/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#grip-feedback-delay-data",
+      "identifier": "grip-feedback-delay-data",
+      "name": "Read the aggregate grip errors",
+      "description": "Use tracking_MAE_N for simulated errors and fit for controller settings. The follow_up field compares equal response weights. frozen_forecast describes the original one-person EEG benchmark.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/grip-feedback-delay/results.json",
+        "contentType": "application/json"
+      }
+    },
+    {
+      "@type": "ReadAction",
       "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#simulated-arm",
       "identifier": "simulated-arm",
       "name": "Read the simulated arm results",
