@@ -76,6 +76,7 @@ function createTrackingFeedback(document) {
 
 export function createCameraCapture({ onPose, onArmPose, openForecast, returnFocus = () => {}, host = document.body }) {
   let current = null, panel, video, preview, feedback, status, startButton, button, select, disposed = false;
+  let setup, controls, setupToggle, compactStop, setupHidden = false;
   let forecastButton, searchLabel, searchHands;
   let cameraWrap, cameraSelect, cameraListRequest = 0;
   let sourceMode = 'camera', sourceSelect, fileWrap, fileInput, videoSave, videoSaveStatus, videoTake;
@@ -170,7 +171,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   function beforeStart() {
     if (sourceMode === 'stills') return 'Choose two or more pictures and set their times, then select Track pictures.';
     if (sourceMode === 'clip') return 'Choose a video file, then select Play video. The file stays on this device.';
-    if (limb === 'bodyPose') return 'Your camera estimates shoulder, elbow, hip and knee motion. ' + framing() + ' Video stays on this device.';
+    if (limb === 'bodyPose') return framing() + ' Start camera asks for video only. Video stays on this device. ' +
+      'This mode saves no take. Choose Hide camera setup to use touch controls while following.';
     return framing() + ' Select Start camera when ready. Video stays on this device.';
   }
   function updateCameraChooser() {
@@ -277,6 +279,19 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     } else show(beforeStart(), false);
   }
 
+  function updateSetup(canHide) {
+    if (!canHide) setupHidden = false;
+    if (setupToggle.hidden === canHide) setupToggle.hidden = !canHide;
+    if (setup.hidden === setupHidden) return;
+    setup.hidden = controls.hidden = setupHidden;
+    compactStop.hidden = !setupHidden;
+    setupToggle.textContent = setupHidden ? 'Show camera setup' : 'Hide camera setup';
+    setupToggle.setAttribute('aria-expanded', String(!setupHidden));
+    // Keep a small visible video while following. A hidden video may stop presenting frames.
+    preview.element.style.width = setupHidden ? '72px' : '';
+    preview.element.style.marginTop = setupHidden ? '6px' : '';
+  }
+
   function show(message, active) {
     if (!panel) {
       panel = document.createElement('section');
@@ -297,6 +312,29 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       video.playsInline = true;
       video.setAttribute('aria-label', 'Mirrored camera preview');
       preview = createCameraPreview(video);
+      setup = document.createElement('div');
+      setup.id = 'ns-motion-camera-setup';
+      controls = document.createElement('div');
+      controls.id = 'ns-motion-camera-feedback';
+      setupToggle = document.createElement('button');
+      setupToggle.type = 'button';
+      setupToggle.textContent = 'Hide camera setup';
+      setupToggle.setAttribute('aria-controls', setup.id + ' ' + controls.id);
+      setupToggle.setAttribute('aria-expanded', 'true');
+      setupToggle.style.minHeight = '44px';
+      setupToggle.addEventListener('click', () => {
+        setupHidden = !setupHidden;
+        updateSetup(true);
+      });
+      compactStop = document.createElement('button');
+      compactStop.type = 'button';
+      compactStop.textContent = 'Stop camera';
+      compactStop.hidden = true;
+      compactStop.style.minHeight = '44px';
+      compactStop.addEventListener('click', () => {
+        close();
+        returnFocus();
+      });
       pointView = createPointView(document,video);
       feedback = createTrackingFeedback(document);
       status = document.createElement('div');
@@ -468,12 +506,11 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         show('Picture take saved. Press F and type “replay my take”.', false);
         returnFocus();
       });
-      panel.append(sourceLabel, label, searchLabel, cameraWrap, fileWrap, pictureWrap, preview.element, status, feedback.element,
-        startButton, button, videoTakeControls, pictureSave);
-      panel.append(pointView.element);
-      if (forecastButton) panel.append(forecastButton);
+      setup.append(sourceLabel, label, searchLabel, cameraWrap, fileWrap, pictureWrap);
+      controls.append(status, feedback.element, startButton, button, videoTakeControls, pictureSave, pointView.element);
+      if (forecastButton) controls.append(forecastButton);
       take = createLimbTake({
-        panel, emit, returnFocus,
+        panel: controls, emit, returnFocus,
         onFinish: () => stop(),
         onReplay(side) {
           limb = side;
@@ -485,7 +522,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       fingerFeedback = bindFingerFeedback(document);
       movementPaths = bindMovementPaths(document);
       cuePractice = bindCuePractice(document);personalHand=bindPersonalHand(document);
-      panel.append(liveBends.element, fingerFeedback.element, movementPaths.element, cuePractice.element, personalHand.element);
+      controls.append(liveBends.element, fingerFeedback.element, movementPaths.element, cuePractice.element, personalHand.element);
+      panel.append(setupToggle, ' ', compactStop, setup, preview.element, controls);
       host.appendChild(panel);
     }
     if (sourceMode === 'camera' && !bodyOption.parentNode) select.add(bodyOption, 0);
@@ -510,13 +548,16 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     // Preserve the keyboard path across a live start or stop, including device loss.
     const focusStop = sourceMode === 'camera' && active && document.activeElement === startButton;
     const focusStart = sourceMode === 'camera' && !active && startButton.hidden && document.activeElement === button;
+    const canHideSetup = active && current?.kind === 'camera' && Boolean(current.stream) && limb === 'bodyPose';
+    const focusAfterCameraLoss = !active && (document.activeElement === setupToggle || document.activeElement === compactStop);
+    updateSetup(canHideSetup);
     startButton.textContent = pictures ? 'Track pictures' : recorded ? 'Play video' : 'Start camera';
     startButton.hidden = active;
     startButton.disabled = active;
     if (forecastButton) forecastButton.hidden=active || sourceMode!=='camera' || Boolean(fileInput.files?.length || pictureFiles.files?.length);
     button.textContent = active ? (pictures ? 'Stop tracking' : recorded ? 'Stop video' : 'Stop camera') : 'Dismiss';
     if (focusStop) button.focus({preventScroll:true});
-    if (focusStart) startButton.focus({preventScroll:true});
+    if (focusStart || focusAfterCameraLoss) startButton.focus({preventScroll:true});
     videoSave.hidden = !recorded || (!active && !videoTake?.hasSamples);
     videoSave.disabled = !videoTake?.hasSamples;
     videoSaveStatus.hidden = !recorded;
@@ -888,6 +929,11 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   }
 
   function leave() { cancelGloveLoad(); if (current || take?.playing) stop(); }
+  function close() {
+    if (fileInput) clearFiles();
+    leave();
+    if (panel) panel.hidden = true;
+  }
   function stopUnfocusedCamera() {
     if (current?.kind === 'camera') stop();
   }
@@ -963,10 +1009,11 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       show(beforeStart(),false);sourceSelect.value=sourceMode;choose(side,true);
       cuePractice.begin();refreshCameras();startButton.focus({preventScroll:true});return true;
     },
-    close() { if (fileInput) clearFiles(); leave(); if (panel) panel.hidden = true; },
+    close,
     toggle() { return current ? stop() : startSelected(); },
     stop, choose, get active() { return !!current || !!take?.playing; },
     get visible() { return panel?.hidden === false; },
+    get setupHidden() { return setupHidden; },
     get hasTake() { return !!take?.hasTake; },
     get savedTakeName() { return take?.latest?.name; },
     get latestTake() { return take?.latest; },

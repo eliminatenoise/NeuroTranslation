@@ -9181,7 +9181,7 @@ export function start(params = {}) {
       if (touchPanel) {
         const scope = () => {
           if (!gameReady() || doc.hidden || (typeof doc.hasFocus === 'function' && !doc.hasFocus())) return 'inactive';
-          if (motionCamera?.visible || jointView?.visible || doc.querySelector('dialog[open]')) return 'panel';
+          if ((motionCamera?.visible && !motionCamera.setupHidden) || jointView?.visible || doc.querySelector('dialog[open]')) return 'panel';
           return shellIsPlaying(shellState) ? 'game' : 'menu';
         };
         deviceInputs = bindDeviceControls({
