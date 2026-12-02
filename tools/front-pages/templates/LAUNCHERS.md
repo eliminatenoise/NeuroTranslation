@@ -1,10 +1,10 @@
 # Launchers and offline copies
 
-**[Run the joint alpha demo](https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/)**. Extract [NeuroTranslate 0.0](models/neurotranslate-0.0.zip), install Python and NumPy if needed, and choose **Demo on Windows**, **Demo on macOS** or **Demo on Linux**. The demo loads the same local weights as `python predict.py`. The Run forecasts launcher executes a fictional example in the terminal.
+[Open NeuroTranslate 0.0 in a browser](https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/) to try its joint model. For a local copy, download and extract [NeuroTranslate 0.0](models/neurotranslate-0.0.zip). Install Python and NumPy if needed. Open **Demo on Windows**, **Demo on macOS** or **Demo on Linux**. The demo uses the same saved weights as `python predict.py`. Choose **Run forecasts** to run a fictional example in a terminal.
 
 Choose **Touch study** in the same extracted folder to try the eight-task model. [Fingertip experiment and results](https://eliminatenoise.github.io/NeuroTranslation/touch-feedback/).
 
-Almost everything here runs in a browser. A launcher is a shortcut that opens the right page. An offline copy is a ZIP that holds the page itself, so it works with no network. The general model’s five-sensor walking page and the study 28 wrist command need Python. The two newer stride and rat viewers open without it.
+A desktop shortcut opens the hosted page and needs internet access. An offline ZIP contains the page itself. Most readers run in a browser. The five-sensor walking example for the general model and the wrist command from study 28 also need Python. The newer stride and rat viewers run without Python.
 
 ## A shortcut to NeuroTranslator, the app
 
@@ -18,7 +18,7 @@ The shortcut opens the app in your browser, at the part that replays a recorded 
 
 Keep the file extensions, and follow your system's usual prompts about a downloaded file. If a shortcut opens as text, take it from the ZIP instead. The Linux installer writes one menu entry for your user, leaves existing entries alone and opens no browser.
 
-Checked: the format of the Windows and macOS shortcuts, and the Linux installer in an isolated folder. Not checked: opening the shortcuts on a real Windows or macOS machine. [Checksums](docs/launchers/SHA256SUMS)
+The Windows and macOS shortcuts passed file-format checks. Opening them on those systems still needs testing. The Linux installer ran in an isolated folder. [Checksums](docs/launchers/SHA256SUMS)
 
 ## Compare the rhythm in two walking recordings
 
