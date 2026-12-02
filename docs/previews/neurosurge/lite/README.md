@@ -2,9 +2,9 @@
 
 Press F and choose Compare finger motion to replay a recording or its forecast on either virtual hand. Press C, choose a hand, then select Start camera. Enable Predict finger bends 0.30 s ahead to check predictions against later camera frames. [Open the finger viewer](../scene/src/joint/fingers/index.html).
 
-[Play Lite](../scene/example/preview.html?edition=lite) · [Download the offline preview](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-phone-activation-20261202/NeuroSurge-Lite.zip) · [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Technical](technical.html) · [Simple](simple.html)
+[Play Lite](../scene/example/preview.html?edition=lite) · [Download the offline preview](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-native-mobile-density-20261202/NeuroSurge-Lite.zip) · [Open Full online](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Technical](technical.html) · [Simple](simple.html)
 
-Both editions run the same game. Lite reduces the triangles on many body surfaces and caps the drawing resolution. The body rig, brain targets, movement controls and tutorial come from the same source.
+Both editions run the same game. On phones and tablets, both editions draw at the browser’s full pixel density. They use simpler body surfaces and lighting to reduce drawing work. The body rig, brain targets, movement controls and tutorial come from the same source.
 
 To play offline, extract **NeuroSurge-Lite.zip**. It includes the game and one set of packs. With Node.js 18 or later installed, open the Windows or macOS launcher in `lite`. On Linux, run `sh "Play NeuroSurge Lite on Linux.sh"` from that directory. You can also run `node lite/launch.mjs` from the extracted folder. If the browser stays closed, use the printed local address in a current browser. Choose **Play Lite**. Keep the terminal open during play and press **Ctrl+C** there to stop it. [Simple player guide](../PLAYER-GUIDE.html) · [Technical player guide](../PLAYER-GUIDE-TECHNICAL.html)
 

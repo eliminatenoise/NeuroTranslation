@@ -86,10 +86,11 @@
     }
     return {centre, spread:Math.max(.025,spread), local:Math.max(.025,local)};
   }
-  function draw(canvas, frame, orbit, field, joint, follow) {
-    const w=canvas.clientWidth,h=canvas.clientHeight;
+  function draw(canvas, frame, orbit, field, joint, follow, pixelRatio) {
+    const rect=pixelRatio ? canvas.getBoundingClientRect() : null;
+    const w=rect?.width??canvas.clientWidth,h=rect?.height??canvas.clientHeight;
     if (!w || !h) return;
-    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const dpr=pixelRatio ? pixelRatio() : Math.min(window.devicePixelRatio||1,2);
     if (canvas.width!==Math.round(w*dpr) || canvas.height!==Math.round(h*dpr)) {
       canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
     }
@@ -145,7 +146,7 @@
   }
 
   const seconds=t=>Number(t.toFixed(3)).toString();
-  function mountHandReplay(host, {recording, segmentId, onSegmentChange, showSegmentPicker=true} = {}) {
+  function mountHandReplay(host, {recording, segmentId, onSegmentChange, showSegmentPicker=true, pixelRatio} = {}) {
     validate(recording);
     const el=document.createElement('section'); el.className='handReplay'; el.setAttribute('aria-label','Recorded right-hand movement');
     el.innerHTML=`<label class="hr-pick">Recorded action<select data-k="pick"></select></label>
@@ -165,7 +166,7 @@
     const orbit={};
     function resetView() { Object.assign(orbit,initialOrbit); }
     function frameNow() {return absentTime===null ? segment?.frames[index] : null;}
-    function paint() {draw(ui.canvas,frameNow(),orbit,field,Number(ui.joint.value),ui.follow.checked);}
+    function paint() {draw(ui.canvas,frameNow(),orbit,field,Number(ui.joint.value),ui.follow.checked,pixelRatio);}
     function update() {
       const f=frameNow(), j=Number(ui.joint.value);
       ui.timebar.value=String(index);ui.timebar.disabled=!segment?.frames.length;ui.play.disabled=!segment || segment.frames.length<2;

@@ -1,3 +1,4 @@
+import {cameraDisplaySnapshot,prepareObservation} from '../observation-display.mjs';
 import {targetControls} from './target.mjs';
 import {fromCanvas,followPoint,profiles} from './point-track.mjs';
 
@@ -17,6 +18,9 @@ export function createPointView(doc,video) {
   const target=targetControls(doc,()=>draw());
   box.append(help,canvas,output,status,replayButton,clearButton,target.element);
   const work=doc.createElement('canvas'),paint=work.getContext('2d',{willReadFrequently:true}),screen=canvas.getContext('2d');
+  work.width=320;work.height=180;
+  const displayFrame=cameraDisplaySnapshot(canvas);
+  let picture=null;
   let kind=null,running=false,callback=null,raf=null,playback=null,previous=null,latestTime=null,previousTime=null;
   let selected=null,seed=null,trace=[],cursor=[.5,.5],aiming=false,mirror=false,traceMirror=false,lastStatus='';
   function message(s){if(s!==lastStatus){status.textContent=s;lastStatus=s;}}
@@ -27,20 +31,21 @@ export function createPointView(doc,video) {
     callback=raf=null;
   }
   function stopReplay(){if(playback!==null)win.cancelAnimationFrame(playback);playback=null;}
-  function blank(){if(screen){screen.fillStyle='#111e25';screen.fillRect(0,0,canvas.width,canvas.height);}}
+  let replayThrough=-1;
+  function blank(){if(screen && prepareObservation(canvas,screen,work.width,work.height)){screen.fillStyle='#111e25';screen.fillRect(0,0,work.width,work.height);}}
   function crosshair(x,y,color){
-    const w=canvas.width,h=canvas.height;screen.strokeStyle=color;screen.lineWidth=Math.max(1.4,w/210);
+    const w=work.width,h=work.height;screen.strokeStyle=color;screen.lineWidth=Math.max(1.4,w/210);
     screen.beginPath();screen.arc(x*w,y*h,4,0,2*Math.PI);screen.moveTo(x*w-7,y*h);screen.lineTo(x*w+7,y*h);
     screen.moveTo(x*w,y*h-7);screen.lineTo(x*w,y*h+7);screen.stroke();
   }
   function path(entries,mirrored){
-    screen.strokeStyle='#79edf0';screen.lineWidth=Math.max(1.7,canvas.width/180);screen.beginPath();
-    entries.forEach((p,i)=>{const x=(mirrored?1-p.x:p.x)*canvas.width,y=p.y*canvas.height;if(i)screen.lineTo(x,y);else screen.moveTo(x,y);});screen.stroke();
+    screen.strokeStyle='#79edf0';screen.lineWidth=Math.max(1.7,work.width/180);screen.beginPath();
+    entries.forEach((p,i)=>{const x=(mirrored?1-p.x:p.x)*work.width,y=p.y*work.height;if(i)screen.lineTo(x,y);else screen.moveTo(x,y);});screen.stroke();
   }
   function draw(){
-    if(!screen||!previous)return;
-    screen.save();if(mirror){screen.translate(canvas.width,0);screen.scale(-1,1);}
-    screen.drawImage(work,0,0);screen.restore();target.draw(screen,canvas);
+    if(!screen||!previous||!prepareObservation(canvas,screen,work.width,work.height))return;
+    screen.save();if(mirror){screen.translate(work.width,0);screen.scale(-1,1);}
+    screen.drawImage(picture??work,0,0,work.width,work.height);screen.restore();target.draw(screen,work);
     if(selected&&trace.length){
       path(trace.slice(-40),mirror);const p=trace.at(-1);crosshair(mirror?1-p.x:p.x,p.y,'#ffce6a');
       if(aiming)crosshair(cursor[0],cursor[1],'#fff');
@@ -52,7 +57,7 @@ export function createPointView(doc,video) {
     output.textContent='From the starting point, horizontal '+show(dx)+' of image width, vertical '+show(dy)+' of image height. Positive vertical is down.';
   }
   function reset(reason='Choose a point again on a fresh frame.'){
-    target.interrupt();const hadPoint=!!selected;previous=null;previousTime=null;latestTime=null;selected=null;seed=null;
+    displayFrame.clear();picture=null;target.interrupt();const hadPoint=!!selected;previous=null;previousTime=null;latestTime=null;selected=null;seed=null;
     if(hadPoint){output.textContent='';message(reason);}
     if(paint)paint.clearRect(0,0,work.width,work.height);
     blank();readyControls();
@@ -75,10 +80,11 @@ export function createPointView(doc,video) {
     if(w!==work.width||h!==work.height||latestTime!==null&&(t<=latestTime||t-latestTime>160)){
       reset('The video changed or paused. Select the point again.');
     }
-    if(work.width!==w||work.height!==h){work.width=canvas.width=w;work.height=canvas.height=h;}
+    if(work.width!==w||work.height!==h){work.width=w;work.height=h;}
     latestTime=t;
     try{
       paint.drawImage(video,0,0,w,h);
+      picture=displayFrame.capture(video,video.videoWidth,video.videoHeight,w,h);
       const current=fromCanvas(paint.getImageData(0,0,w,h).data,w,h);
       if(selected&&previous){
         const next=followPoint(previous,current,selected,profiles.wide);
@@ -106,27 +112,36 @@ export function createPointView(doc,video) {
   });
   canvas.addEventListener('keydown',e=>{
     const step=e.shiftKey?8:1;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
-    if(d){e.preventDefault();e.stopPropagation();aiming=true;cursor=[Math.max(0,Math.min(1,cursor[0]+d[0]*step/canvas.width)),Math.max(0,Math.min(1,cursor[1]+d[1]*step/canvas.height))];draw();}
+    if(d){e.preventDefault();e.stopPropagation();aiming=true;cursor=[Math.max(0,Math.min(1,cursor[0]+d[0]*step/work.width)),Math.max(0,Math.min(1,cursor[1]+d[1]*step/work.height))];draw();}
     if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();pick();}
   });
   function replay(){
     if(running||trace.length<2){message('Track a point across two or more frames, then stop the video to replay its trace.');return false;}
-    stopReplay();box.open=true;const began=win.performance.now(),t0=trace[0].time;let i=0;
+    stopReplay();replayThrough=-1;box.open=true;const began=win.performance.now(),t0=trace[0].time;let i=0;
     const step=clock=>{
       if(!box.open||doc.hidden){stopReplay();return;}
       const upto=t0+clock-began;while(i+1<trace.length&&trace[i+1].time<=upto)i++;
       const stride=Math.max(1,Math.ceil((i+1)/500)),line=[];for(let j=0;j<i;j+=stride)line.push(trace[j]);line.push(trace[i]);
-      blank();path(line,traceMirror);const p=trace[i];crosshair(traceMirror?1-p.x:p.x,p.y,'#ffce6a');offset(p,trace[0]);
+      replayThrough=i;blank();path(line,traceMirror);const p=trace[i];crosshair(traceMirror?1-p.x:p.x,p.y,'#ffce6a');offset(p,trace[0]);
       if(i+1<trace.length)playback=win.requestAnimationFrame(step);
       else{playback=null;message('Point replay complete. The line shows observed positions in the image.');}
     };
     message('Replaying the recorded point positions.');playback=win.requestAnimationFrame(step);return true;
   }
   function clear(){
-    target.clear();stopReplay();trace=[];seed=null;selected=null;output.textContent='';readyControls();blank();
+    replayThrough=-1;target.clear();stopReplay();trace=[];seed=null;selected=null;output.textContent='';readyControls();blank();
     message(running?'Select a new point.':'Start a camera or local video to follow an image point.');
     if(previous)draw();
   }
+  const resize=win.ResizeObserver ? new win.ResizeObserver(()=>{
+    if (!box.open) return;
+    if (previous) draw();
+    else if (replayThrough>=0 && trace[replayThrough]) {
+      blank();path(trace.slice(0,replayThrough+1),traceMirror);
+      const p=trace[replayThrough];crosshair(traceMirror?1-p.x:p.x,p.y,'#ffce6a');
+    } else blank();
+  }) : null;
+  resize?.observe(canvas);
   replayButton.onclick=replay;clearButton.onclick=clear;
   box.addEventListener('toggle',()=>{if(box.open)schedule();else{cancel();stopReplay();reset();}});
   const interrupt=()=>{cancel();reset('The video paused or changed. Select a fresh point when it resumes.');schedule();};
@@ -146,7 +161,7 @@ export function createPointView(doc,video) {
     }
     readyControls();schedule();
   },open(wantReplay=false){box.open=true;summary.focus({preventScroll:true});if(wantReplay===true)return replay();if(wantReplay==='target')target.open();schedule();return true;},
-    reset:interrupt,clear,dispose(){cancel();stopReplay();previous=null;trace=[];blank();if(paint)paint.clearRect(0,0,work.width,work.height);
+    reset:interrupt,clear,dispose(){resize?.disconnect();displayFrame.clear();picture=null;cancel();stopReplay();previous=null;trace=[];blank();if(paint)paint.clearRect(0,0,work.width,work.height);
       for(const type of ['seeking','pause','emptied'])video.removeEventListener(type,interrupt);
       doc.removeEventListener('visibilitychange',visibility);video.removeEventListener('playing',resume);}};
 }

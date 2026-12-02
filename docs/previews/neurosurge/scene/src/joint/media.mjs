@@ -17,7 +17,7 @@ export function readKeyframes(files, times, {minimum=1} = {}) {
   if (rows.some((r,i)=>i && r.t<=rows[i-1].t)) throw Error('Each still needs a distinct capture time.');
   return rows;
 }
-export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,jointPoints=!getLimb,captureWrists=false,
+export function captureSource({kind,video,clip,stills,capturePresentation,followKnees=false,getLimb,jointPoints=!getLimb,captureWrists=false,
   waitForFinalFrame=false,getHandSearch,getFingerAngles,getSpatialPoints,getBodyRevision,getForecastRevision,onFrame,onReset,onStatus,onError,onEnd}) {
   const limbPaths = Boolean(getLimb) && !jointPoints;
   let closed=false, epoch=0, id=0, busy=false, callback, stream, objectURL, worker, timer, silence, finish;
@@ -80,6 +80,7 @@ export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,
     try {
       buffer.width=Math.max(1,Math.round(w*scale)); buffer.height=Math.max(1,Math.round(h*scale));
       ctx.drawImage(source,0,0,buffer.width,buffer.height);
+      const displayBitmap=capturePresentation?.(source,w,h,buffer.width,buffer.height);
       const frame=await createImageBitmap(buffer);
       if(closed || gen!==epoch) {frame.close();return;}
       // Hand recovery expires on elapsed media time even when the browser skips frames.
@@ -93,7 +94,7 @@ export function captureSource({kind,video,clip,stills,followKnees=false,getLimb,
         clearTimeout(silence);
         silence=setTimeout(()=>{if(!closed)reset('Camera frame gap. Waiting for fresh observations.');},400);
       }
-      onFrame({id:sequence,t,xy:result.xy,...(result.xyz ? {xyz:result.xyz} : {}),pose:result.result,w:buffer.width,h:buffer.height,bitmap:buffer,
+      onFrame({id:sequence,t,xy:result.xy,...(result.xyz ? {xyz:result.xyz} : {}),pose:result.result,w:buffer.width,h:buffer.height,bitmap:buffer,...(displayBitmap ? {displayBitmap} : {}),
         ...(liveClock ? {liveClock} : {}),
         ...(result.handStatus ? {handStatus:result.handStatus} : {}),
         ...(fingerAngles ? {fingerAngles:result.fingerAngles,fingerSources:result.fingerSources} : {}),

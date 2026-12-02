@@ -1,3 +1,4 @@
+import {mobileDisplay,nativePixelRatio} from '../ns-mobile-display.mjs';
 import { DEFAULT_VIEW, markerName, prepareClip, readManifest, readMotion, sourceFrame } from './spatial-recording.mjs';
 import { drawFrame } from './spatial-view.mjs';
 import { bindMovementView } from './view-controls.mjs';
@@ -26,7 +27,7 @@ export function mountSpatialReplay(panel, {baseUrl, fetchImpl} = {}) {
   function draw() {
     if (!active || !model) return;
     drawFrame(canvas,model,index,{
-      width,height,dpr:Math.min(2,win.devicePixelRatio || 1), yaw:Number(yaw.value),pitch:Number(pitch.value),
+      width,height,dpr:mobileDisplay(win)?nativePixelRatio(win):Math.min(2,nativePixelRatio(win)), yaw:Number(yaw.value),pitch:Number(pitch.value),
       navigation:controls.state,showPoints:controls.showPoints,follow:follow.checked,lines:lines.checked,selected:markerDetails.open ? marker.selectedIndex : -1
     });
   }

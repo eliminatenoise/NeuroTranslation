@@ -1,3 +1,4 @@
+import {prepareObservation} from '../observation-display.mjs';
 import {trackedLimbs} from './limb-pose.mjs';
 
 export function createCameraPreview(video) {
@@ -30,10 +31,7 @@ export function createCameraPreview(video) {
 
     // Both elements use the same contain and mirror transforms. Point XY is
     // normalized in the camera image before either CSS transform is applied.
-    if (overlay.width !== width || overlay.height !== height) {
-      overlay.width = width;
-      overlay.height = height;
-    } else ctx.clearRect(0, 0, width, height);
+    if (!prepareObservation(overlay,ctx,width,height,video)) { clear(); return; }
     const thickness = Math.max(2, Math.min(width, height) * .012);
     ctx.lineJoin = ctx.lineCap = 'round';
     for (const limb of limbs) {

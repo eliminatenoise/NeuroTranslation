@@ -1,3 +1,4 @@
+import {mobileDisplay,nativePixelRatio} from '../ns-mobile-display.mjs';
 import { createHandQuery } from './hand-query.mjs';
 import './hand-replay.js';
 import {mountWristForecast} from './wrist-future.mjs';
@@ -184,7 +185,8 @@ export function mountHandSearch(panel, {baseUrl, fetchImpl=fetch, headingLevel=2
         const data=await request;
         if (!active || current!==version) return;
         bundle=data;
-        replay=window.mountHandReplay(q('replay'),{recording:bundle.recording,showSegmentPicker:false});
+        replay=window.mountHandReplay(q('replay'),{recording:bundle.recording,showSegmentPicker:false,
+          pixelRatio:()=>mobileDisplay(window)?nativePixelRatio(window):Math.min(2,nativePixelRatio(window))});
         const placeholder=doc.createElement('option');placeholder.value='';placeholder.textContent='Choose a moment…';
         q('segment').replaceChildren(placeholder);
         for (const s of bundle.catalogue.segments) {

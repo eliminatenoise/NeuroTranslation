@@ -514,12 +514,8 @@ export const SHELL = deepFreeze({
   },
   // R4-integrator (D8): the Esc-page picture-quality setting (option names in QUALITY_LABELS).
   quality: 'Picture quality',
-  // R4-polish: "softer" was not what a player sees on a software renderer (a half-size, blockier picture); say it plainly.
-
-  // only at full quality (High, or Auto on a fast computer).
-
-  qualityHelp: 'Auto keeps the game smooth. Low draws a simpler, less sharp picture for slow computers. The colours and ' +
-    'what they mean stay the same.',
+  qualityHelp: 'Auto adjusts graphics detail as you play. Low simplifies the scene. On a phone or tablet, ' +
+    'both settings keep the screen density reported by your browser.',
   // R4-fix (code review M1): edge smoothing is chosen when the page loads; after a Low start, High is fully sharp only
   // after a reload.
   qualityReload: 'Reload the page for the sharpest edges.',

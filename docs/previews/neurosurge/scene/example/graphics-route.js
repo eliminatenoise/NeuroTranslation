@@ -1,3 +1,4 @@
+import {mobileDisplay} from '../src/ns-mobile-display.mjs';
 import {editionOf} from './edition.mjs';
 
 export function installGraphicsRoute(startModules) {
@@ -7,11 +8,10 @@ export function installGraphicsRoute(startModules) {
   const liteDownload = document.documentElement.dataset.neurosurgeDownload === 'lite';
   const appleHandheld = /iPhone|iPad|iPod/i.test(navigator.userAgent)
     || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent));
-  const handheld = appleHandheld || /Android|Mobile/i.test(navigator.userAgent)
-    || (matchMedia('(pointer:coarse)').matches && Math.min(innerWidth, innerHeight) <= 900);
+  const handheld = mobileDisplay(window);
   const lowMemory = navigator.deviceMemory > 0 && navigator.deviceMemory <= 4;
   const prefersCompact = requested === 'software' || requested === 'compact' || requested === 'lightweight' || edition === 'lite' || handheld || lowMemory;
-  const compactByDefault = liteDownload || (requested !== 'detail' && prefersCompact);
+  const compactByDefault = handheld || liteDownload || (requested !== 'detail' && prefersCompact);
   const softwareByDefault = requested === 'software' || ((requested === null || requested === 'lightweight') && (appleHandheld || lowMemory));
   const marker = 'neurosurge.shared-start.v1';
   const options = document.getElementById('ns-start-options');
@@ -84,7 +84,7 @@ export function installGraphicsRoute(startModules) {
     started = true;
     options.hidden = true;
     delete document.body.dataset.nsRecovery;
-    window.__nsGraphicsProfile = profile === 'standard' ? 'standard' : 'compact';
+    window.__nsGraphicsProfile = !handheld && profile === 'standard' ? 'standard' : 'compact';
     window.__nsDrawingBackend = profile === 'software' ? 'canvas' : 'auto';
     if (explicit || requested !== null) {
       const visible = explicit ? urlFor(profile) : address;
@@ -130,6 +130,7 @@ export function installGraphicsRoute(startModules) {
     void loadForPlay();
   }
 
+  if (handheld) { switcher.hidden = true; detailedButton.hidden = true; }
   if (liteDownload) detailedButton.textContent = 'Play Full online with detailed graphics';
   document.getElementById('ns-start-compact').onclick = () => start('compact', true);
   detailedButton.onclick = () => start('standard', true);

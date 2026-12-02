@@ -1,3 +1,4 @@
+import {mobileDisplay, nativePixelRatio} from './ns-mobile-display.mjs';
 import {createCanvasSceneRenderer} from './ns-scene-canvas.mjs';
 
 
@@ -644,6 +645,15 @@ export const QUALITY_MODES = Object.freeze(['auto', 'high', 'low']);
 export const SOFTWARE_RENDERER_RE = /swiftshader|llvmpipe|softpipe|software|microsoft basic render/i;
 /** True when a WebGL renderer string names a software rasteriser. Pure. */
 export function isSoftwareRenderer(name) { return typeof name === 'string' && SOFTWARE_RENDERER_RE.test(name); }
+function contextRendererName(gl) {
+  if (!gl) return null;
+  try {
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL);
+    if (typeof name === 'string' && name) return name;
+  } catch { /* Some browsers expose only the standard renderer name. */ }
+  try { return gl.getParameter(gl.RENDERER) || null; } catch { return null; }
+}
 /** The WebGL renderer string from a detached 1x1 metadata-only context (unmasked when allowed), or null.
  * No rendering or intentional context loss. Local canvas/context references fall out of scope on return;
  * the browser owns eventual cleanup, not deterministic disposal. */
@@ -654,11 +664,7 @@ export function probeRendererName(doc) {
     if (!c || typeof c.getContext !== 'function') return null;
     c.width = 1; c.height = 1;
     const gl = c.getContext('webgl2') || c.getContext('webgl');
-    if (!gl) return null;
-    let name = null;
-    try { const ext = gl.getExtension('WEBGL_debug_renderer_info'); if (ext) name = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL); } catch { name = null; }
-    if (typeof name !== 'string' || !name) { try { name = gl.getParameter(gl.RENDERER); } catch { name = null; } }
-    return typeof name === 'string' && name ? name : null;
+    return contextRendererName(gl);
   } catch { return null; }
 }
 /** MSAA on or off: antialias true / false is kept; 'auto' = off for a software renderer (and, with
@@ -5444,8 +5450,10 @@ export function createScene({
   if (!GLASS_XRAY_MODES.includes(glassXrayMode)) fail('scene_args', `glassXray must be one of ${GLASS_XRAY_MODES.join(', ')}`);
   if (onOrbit !== null && typeof onOrbit !== 'function') fail('scene_args', 'onOrbit must be a function');
   if (!FACE_VIEW_MODES.includes(faceView) && !RETIRED_FACE_VIEW_MODES.includes(faceView)) fail('scene_args', `faceView must be one of ${FACE_VIEW_MODES.join(', ')}`);
-  const compactGraphics = graphicsProfile === 'compact';
   const view = canvas.ownerDocument.defaultView || null;
+  const mobile = mobileDisplay(view);
+  const compactGraphics = mobile || graphicsProfile === 'compact';
+  const mobileLod = Object.freeze({glassMm: 6, bodyMm: 0, armMm: 4});
   const perf = view && view.performance && typeof view.performance.now === 'function' ? view.performance : null;
   const nowMs = () => (perf ? perf.now() : Date.now());
   const disposables = [];
@@ -5465,8 +5473,8 @@ export function createScene({
   // R4-integrator: the renderer is probed first (MSAA decision below). Under ?qa=1 without nsQuality a SOFTWARE renderer
   // starts in 'auto' (QA on a software renderer is there to measure the adaptive steps, e2e S43); a hardware GPU starts
   // in 'high', so deterministic QA screenshots on the real GPU never depend on the machine's load.
-  const rendererName = drawingBackend === 'canvas' || compactGraphics || antialias === true || antialias === false ? null : probeRendererName(canvas.ownerDocument);
-  const softwareRenderer = isSoftwareRenderer(rendererName);
+  let rendererName = drawingBackend === 'canvas' || compactGraphics || antialias === true || antialias === false ? null : probeRendererName(canvas.ownerDocument);
+  let softwareRenderer = isSoftwareRenderer(rendererName);
   const startMode = adaptivePixelRatio === false ? 'high' : qaQuality && QUALITY_MODES.includes(qaQuality) ? qaQuality : forcedLevel !== null ? 'high' : qaPage ? (softwareRenderer ? 'auto' : 'high') : QUALITY_MODES.includes(quality) ? quality : 'auto';
   let qState = qualityStart(startMode);
   if (forcedLevel !== null) qState = { ...qState, mode: 'forced', level: forcedLevel };
@@ -5490,7 +5498,17 @@ export function createScene({
       gpuRenderer = new THREE.WebGLRenderer({
         canvas, antialias: msaa, powerPreference: compactGraphics ? 'low-power' : 'high-performance', stencil: true
       });
-      renderer = gpuRenderer;
+      if (mobile) {
+        rendererName = contextRendererName(gpuRenderer.getContext());
+        softwareRenderer = isSoftwareRenderer(rendererName);
+      }
+      if (mobile && softwareRenderer) {
+        gpuRenderer.dispose();
+        gpuRenderer = null;
+        renderer = createCanvasSceneRenderer({ THREE, canvas });
+      } else {
+        renderer = gpuRenderer;
+      }
     } catch (error) {
       console.warn('NeuroSurge is using the software drawing backend.', error);
       renderer = createCanvasSceneRenderer({ THREE, canvas });
@@ -5524,7 +5542,7 @@ export function createScene({
   scene.add(camera); // the camera must be in the scene graph for its children (the arm) to render
 
   // transparent list, so glass, areas, glow and arrows are blended over the lines as over the bodies.
-  const outline = createOutlinePass({ THREE, renderer, enabled: !SIMPLE_LOOK, supersample: !compactGraphics });
+  const outline = createOutlinePass({ THREE, renderer, enabled: !mobile && !SIMPLE_LOOK, supersample: !compactGraphics });
   if (BODY_STYLE === 'raw' && typeof outline.setInk === 'function') outline.setInk(RAW_OUTLINE.alpha, RAW_OUTLINE.strip, RAW_OUTLINE.stripCss, { widths: RAW_OUTLINE.widthsCss, colour: RAW_OUTLINE.colour, taperMin: RAW_OUTLINE.taperMin, brainAlpha: RAW_OUTLINE.brain, brainCss: RAW_OUTLINE.brainCss }); // 20 November 2026
   scene.add(outline.composite);
   // R558 BB: the motor strip's ink silhouette, after the areas and before the glass (RENDER_ORDER.regionLine + 0.05).
@@ -7700,11 +7718,12 @@ export function createScene({
     try {
       if (!renderer.isCanvasSceneRenderer) renderer = createCanvasSceneRenderer({THREE,canvas});
       bufferKey = '';
+      if (cssW > 0 && cssH > 0) applyBuffer(cssW, cssH, drawRatio(cssW, cssH));
       lost = false;
     } catch { lost = true; }
   };
   const onRestored = () => {
-    if (gpuRenderer && renderer.isCanvasSceneRenderer) {renderer.dispose();renderer=gpuRenderer;bufferKey='';}
+    if (gpuRenderer && renderer.isCanvasSceneRenderer) {renderer.dispose();renderer=gpuRenderer;bufferKey='';if(cssW>0 && cssH>0) applyBuffer(cssW,cssH,drawRatio(cssW,cssH));}
     lost = false;
     lastMatrices = null; // re-skin and recolour on the next frame
     outline.invalidate();
@@ -11248,7 +11267,7 @@ export function createScene({
     mirrorBodyGroup.matrixWorldNeedsUpdate = true;
     mirror.ready = false; // R5-scene (D19): measured at the next render (computeMirrorBody)
     mirror.start = null; mirror.resetPending = false; // (22 November 2026, H8: a new body is measured afresh)
-    if (lodApplied) setLod(QUALITY_LEVELS[qState.level].lod, lodApplied); // R4-scene: a body set while a LOD level is on
+    if (lodApplied) setLod(mobile && !renderer.isCanvasSceneRenderer ? mobileLod : QUALITY_LEVELS[qState.level].lod, lodApplied); // R4-scene: a body set while a LOD level is on
     applyMirrorLod();
     const face = body.filter(b => b.face).length;
     return { meshes: body.length, inPlace: body.length - face, face, skipped };
@@ -11418,7 +11437,7 @@ export function createScene({
     const amountChanged = a !== bodyLiftAmount;
     bodyLiftAmount = a;
     if (registered || amountChanged) for (const L of bodyLift.values()) writeBodyWorlds(bodyById.get(L.id));
-    if (relod && lodApplied) setLod(QUALITY_LEVELS[qState.level].lod, lodApplied);
+    if (relod && lodApplied) setLod(mobile && !renderer.isCanvasSceneRenderer ? mobileLod : QUALITY_LEVELS[qState.level].lod, lodApplied);
     let outer = 0, intermediate = 0, fillOnly = 0;
     for (const L of bodyLift.values()) { if (L.level === 'outer') outer++; else if (L.level === 'intermediate') intermediate++; else fillOnly++; }
     bodyLiftInfo = { lifted: outer + intermediate, filled: bodyLift.size, fillOnly, outer, intermediate, missing: (bodyLiftInfo ? bodyLiftInfo.missing : 0) + missing, amount: a,
@@ -11702,7 +11721,7 @@ export function createScene({
       pickBufferWritten(pos.array);
       registered++;
     }
-    if (registered && lodApplied) setLod(QUALITY_LEVELS[qState.level].lod, lodApplied);
+    if (registered && lodApplied) setLod(mobile && !renderer.isCanvasSceneRenderer ? mobileLod : QUALITY_LEVELS[qState.level].lod, lodApplied);
     bodyGpuInstall(); // 18 November 2026 (performance): the body's muscles skinned on the graphics card
     return { registered, missing, skinned: bodySkin.size };
   }
@@ -16611,10 +16630,12 @@ export function createScene({
    * ratio capped at maxPixelRatio times the level's scale). ns-app's resizer applies it; render() also applies a level
    * change at once, so the two agree. */
   function drawRatio(width, height, requested = qualityPixelRatio(qState.level, deviceRatio(), maxPixelRatio)) {
+    if (mobile) return nativePixelRatio(view);
     return compactGraphics ? compactPixelRatio(width, height, requested) : requested;
   }
   function measure() {
-    const width = Math.floor(canvas.clientWidth || 0), height = Math.floor(canvas.clientHeight || 0);
+    const rect = mobile ? canvas.getBoundingClientRect() : null;
+    const width = rect?.width ?? canvas.clientWidth, height = rect?.height ?? canvas.clientHeight;
     return { width, height, pixelRatio: drawRatio(width, height) };
   }
 
@@ -16625,7 +16646,9 @@ export function createScene({
     const key = `${width}x${height}@${pr}`;
     if (key !== bufferKey) {
       bufferKey = key;
-      if (typeof renderer.setDrawingBufferSize === 'function') renderer.setDrawingBufferSize(width, height, pr);
+      if (typeof renderer.setDrawingBufferSize === 'function') renderer.setDrawingBufferSize(
+        mobile && !renderer.isCanvasSceneRenderer ? (Math.round(width * pr) + 1e-7) / pr : width,
+        mobile && !renderer.isCanvasSceneRenderer ? (Math.round(height * pr) + 1e-7) / pr : height, pr);
       else { renderer.setPixelRatio(pr); renderer.setSize(width, height, false); }
     }
     if (!renderer.isCanvasSceneRenderer) outline.setSize(width, height, pr);
@@ -16663,14 +16686,16 @@ export function createScene({
    * lite passes (QUALITY_LEVELS). Nothing here touches a colour, an activity value, a label or a text. */
   function applyQuality() {
     const L = QUALITY_LEVELS[qState.level];
+    const lod = mobile && !renderer.isCanvasSceneRenderer ? mobileLod : L.lod;
     const pr = drawRatio(cssW, cssH);
     if (cssW > 0 && cssH > 0 && pr !== cssPr) applyBuffer(cssW, cssH, pr);
-    if (liteApplied !== L.lite) {
-      liteApplied = L.lite;
-      for (const m of glassXray) m.visible = !L.lite;
-      if (glassAll.xray) glassAll.xray.visible = !L.lite;
+    const lite = mobile || L.lite;
+    if (liteApplied !== lite) {
+      liteApplied = lite;
+      for (const m of glassXray) m.visible = !lite;
+      if (glassAll.xray) glassAll.xray.visible = !lite;
     }
-    const lodKey = L.lod ? `${L.lod.glassMm}/${L.lod.bodyMm}/${L.lod.armMm || 0}` : '';
+    const lodKey = lod ? `${lod.glassMm}/${lod.bodyMm}/${lod.armMm || 0}` : '';
 
     // (BODY_CEL; the bands, rim and highlight shapes stay at every level).
     comic.inkOn = !L.lod;
@@ -16680,7 +16705,7 @@ export function createScene({
     const hdrLevels = qState.level >= HDR_BLOOM.offFromLevel ? 0 : qState.level === 0 ? HDR_BLOOM.levels : HDR_BLOOM.levels - 1;
     if (!renderer.isCanvasSceneRenderer) hdr.setLevel(hdrLevels);
     comicUniforms.nsHdrBoost.value.x = hdrLevels > 0 && hdr.state().supported ? HDR_BLOOM.muscleBoost : 0;
-    if (lodApplied !== lodKey) setLod(L.lod, lodKey);
+    if (lodApplied !== lodKey) setLod(lod, lodKey);
     else if ((mirror.lod || 0) !== mirrorLodCell()) applyMirrorLod();
   }
   /** The 'lod' copies: built once on first use (clusterDecimate; about 10 ms for the glass in Node) and swapped in or out
@@ -16840,6 +16865,7 @@ export function createScene({
   let mirrorDetailNow = null, mirrorDetailPx = NaN; // (MIRROR_DETAIL: the cell in use for the body's size on screen, and that size)
   function mirrorLodCell() {
     const L = QUALITY_LEVELS[qState.level], lod = L.lod ? L.lod.bodyMm : 0;
+    if (mobile && !renderer.isCanvasSceneRenderer) return 9;
     if (qState.level >= R5_SCENE.mirrorQualityLodFrom) return Math.max(R5_SCENE.mirrorLodBodyMm, lod);
     return Math.max(MIRROR_DETAIL.on && mirrorDetailNow !== null ? mirrorDetailNow : R5_SCENE.mirrorLodFullMm || 0, lod);
   }
@@ -16930,10 +16956,10 @@ export function createScene({
     const L = QUALITY_LEVELS[qState.level];
     const med = qState.samples.length ? medianOf(qState.samples) : null;
     return {
-      mode: qState.mode, level: qState.level, name: L.name, scale: L.scale, lite: L.lite,
+      mode: qState.mode, level: qState.level, name: mobile ? 'native-mobile' : L.name, scale: mobile ? 1 : L.scale, lite: mobile || L.lite,
       // R4-integrator: MSAA chosen at context creation (off on a software renderer or a saved Low) and the probe's result.
       antialias: msaa, softwareRenderer, rendererName,
-      graphicsProfile, drawingBackend: renderer.isCanvasSceneRenderer ? 'canvas' : 'webgl', pixelRatio: drawRatio(cssW, cssH), deviceRatio: deviceRatio(),
+      graphicsProfile, nativeMobileDisplay: Boolean(mobile), drawingBackend: renderer.isCanvasSceneRenderer ? 'canvas' : 'webgl', pixelRatio: drawRatio(cssW, cssH), deviceRatio: deviceRatio(),
       medianFrameMs: med === null ? null : Math.round(med * 10) / 10, changes: qState.changes, lastChange: qState.lastChange,
       // R558: a down-step that was not taken (the game's own work filled the frame, or the level is held after a step
       // that did not help), the levels so held (controller clock, ms) and whether a step is being measured right now.
@@ -17190,8 +17216,8 @@ export function createScene({
     let hdrOn = false;
     try {
       const outlineAt = nowMs();
-      if (!renderer.isCanvasSceneRenderer && !SIMPLE_LOOK) outline.render(scene, camera);
-      if (!renderer.isCanvasSceneRenderer && !SIMPLE_LOOK) ghost.frame(); // 18 November 2026 (SEE): the ghost composite follows the outline; which limbs are locked away
+      if (!mobile && !renderer.isCanvasSceneRenderer && !SIMPLE_LOOK) outline.render(scene, camera);
+      if (!mobile && !renderer.isCanvasSceneRenderer && !SIMPLE_LOOK) ghost.frame(); // 18 November 2026 (SEE): the ghost composite follows the outline; which limbs are locked away
       lastOutlineMs = nowMs() - outlineAt;
 
       hdrOn = !renderer.isCanvasSceneRenderer && hdr.begin();
@@ -17306,9 +17332,40 @@ export function createScene({
     }
   }
 
+  // A paused game or restored background tab can change size before its next animation frame.
+  const syncMobileBuffer = () => {
+    if (disposed || !mobile) return;
+    const size = measure();
+    if (size.width > 0 && size.height > 0 && bufferKey !== `${size.width}x${size.height}@${size.pixelRatio}`) resize(size);
+  };
+  const displayResize = mobile && view.ResizeObserver ? new view.ResizeObserver(syncMobileBuffer) : null;
+  let resolutionQuery = null;
+  function watchDisplayResolution() {
+    if (resolutionQuery) resolutionQuery.removeEventListener?.('change', watchDisplayResolution);
+    syncMobileBuffer();
+    resolutionQuery = view.matchMedia?.(`(resolution: ${nativePixelRatio(view)}dppx)`);
+    resolutionQuery?.addEventListener?.('change', watchDisplayResolution);
+  }
+  if (mobile) {
+    displayResize?.observe(canvas);
+    view.addEventListener('resize', syncMobileBuffer);
+    view.addEventListener('pageshow', syncMobileBuffer);
+    view.visualViewport?.addEventListener('resize', syncMobileBuffer);
+    canvas.ownerDocument.addEventListener('visibilitychange', syncMobileBuffer);
+    watchDisplayResolution();
+  }
+
   function dispose() {
     if (disposed) return;
     disposed = true;
+    if (mobile) {
+      displayResize?.disconnect();
+      resolutionQuery?.removeEventListener?.('change', watchDisplayResolution);
+      view.removeEventListener('resize', syncMobileBuffer);
+      view.removeEventListener('pageshow', syncMobileBuffer);
+      view.visualViewport?.removeEventListener('resize', syncMobileBuffer);
+      canvas.ownerDocument.removeEventListener('visibilitychange', syncMobileBuffer);
+    }
     canvas.removeEventListener('webglcontextlost', onLost);
     canvas.removeEventListener('webglcontextrestored', onRestored);
     if (hudMo) { try { hudMo.disconnect(); } catch { /* gone */ } }

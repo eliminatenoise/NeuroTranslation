@@ -12,7 +12,7 @@ The game now loads the glove and grasp camera comparison when a player requests 
 
 Full and Lite run the same tutorial, camera, motor-area selection, movement simulation and grasp controls. Graphics settings change how the scene is drawn. The lightweight anatomy retains all 611 sets of source coordinates in order, the joint rig and all 142 arm and brain surfaces from the detailed arm-and-brain pack. The five lightweight packs contain 349,454 triangles. The detailed packs contain 1,048,620. The packs, index and rig total 4,205,636 bytes for lightweight graphics and 5,995,969 bytes for detailed graphics. Those sizes exclude scripts, studies and the optional local camera tracker.
 
-Lightweight WebGL limits the drawing buffer to about 230,400 pixels. **Software drawing** projects the same posed scene onto a 2D canvas with simpler shading and textures. It is the initial setting on iPhones, iPads and devices reporting 4 GB of memory or less. Motor-area selection and held objects use the shared game's geometry in either mode. Both downloads include the tracker for local camera input. Choose **Start camera** to use it. The Full ZIP adds the detailed mesh set for offline use. Physical iOS Safari and Android devices remain unverified.
+On phones and tablets, the drawing buffer follows the canvas size in CSS pixels multiplied by the browser’s device pixel ratio. For example, a 390 by 844 canvas at a ratio of 3 draws 1,170 by 2,532 pixels. Both lightweight WebGL and software drawing use this rule after a rotation. Mobile rendering reduces surface and lighting detail. The camera tracker has a separate input image size. **Software drawing** projects the same posed scene onto a 2D canvas with simpler shading and textures. It starts on iPhones, iPads and devices reporting 4 GB of memory or less. Other mobile browsers also use it when WebGL reports a recognized software driver such as SwiftShader. Motor-area selection and held objects use the shared game's geometry in either mode. Both downloads include the tracker for local camera input. Choose **Start camera** to use it. The Full ZIP adds the detailed mesh set for offline use. Physical iOS Safari and Android devices remain unverified.
 
 The recorded whole-body and generated walk and run panels support orbit, screen-plane pan and magnification. Drag to orbit, Shift-drag to pan, and use the wheel to zoom. With the canvas focused, use the arrow keys to orbit, Shift plus the arrow keys to pan, plus and minus to zoom, and Home to reset the view. Camera navigation preserves the selected frame and marker coordinates.
 
@@ -160,7 +160,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-phone-activation-20261202/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-phone-activation-20261202/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-native-mobile-density-20261202/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-native-mobile-density-20261202/NeuroSurge-Full.zip)
 
 ## Input and movement
 
@@ -247,6 +247,6 @@ A take needs two accepted observations of any one selected part. It keeps per-pa
 
 ## Shared engine and assets
 
-Both editions use the original simulation, joint rig, motor-area selection and tutorial. The lightweight setting reduces body triangles and drawing resolution. [Pack checks and local launchers](lite/README.md).
+Both editions use the original simulation, joint rig, motor-area selection and tutorial. On mobile devices, the lightweight setting simplifies the body mesh and lighting at the browser’s full pixel density. [Pack checks and local launchers](lite/README.md).
 
 Joint and muscle behaviour approximates the displayed anatomy. The electrical activity is illustrative and unitless. It comes from the simulation and is not a recorded brain signal. [Credits and licences](CREDITS-AND-LICENCES.md).

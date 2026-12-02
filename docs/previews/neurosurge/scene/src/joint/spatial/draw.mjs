@@ -1,8 +1,8 @@
 const edges=[[0,1],[0,6],[1,7],[6,7],[0,2],[2,4],[1,3],[3,5],[6,8],[8,10],[7,9],[9,11]];
 const valid=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
 // Project into the drawing only. Camera angle and scale are controlled by the caller.
-export function drawPose(canvas,{current=[],forecast=[],later=[],selected=-1,angle=0,tilt=.14,scale=.22,panX=0,panY=0,origin=[0,0,0],cameraAxes=false}={}){
-  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+export function drawPose(canvas,{current=[],forecast=[],later=[],selected=-1,angle=0,tilt=.14,scale=.22,panX=0,panY=0,origin=[0,0,0],cameraAxes=false}={},logicalSize=canvas){
+  const ctx=canvas.getContext('2d'),w=logicalSize.width,h=logicalSize.height;
   ctx.clearRect(0,0,w,h);ctx.fillStyle='#edf2ef';ctx.fillRect(0,0,w,h);
   const transform=p=>{
     if(!valid(p))return null;

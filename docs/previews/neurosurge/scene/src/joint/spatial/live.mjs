@@ -1,3 +1,4 @@
+import {prepareObservation} from '../../observation-display.mjs';
 import {forecastPose,hipCentred,names,visible} from './model.mjs';
 import {drawPose} from './draw.mjs';
 import {describeLiveForecast,liveForecastWindow} from '../live-clock.mjs';
@@ -6,8 +7,10 @@ const fmt=v=>Math.hypot(...v).toFixed(0);
 export function bindSpatial(details){
   const canvas=details.querySelector('canvas'),value=details.querySelector('[data-spatial-value]'),score=details.querySelector('[data-spatial-score]');
   let rows=[],pending=null,angle=0,shown=null,last=-Infinity,markerTimer;
-  const paint=()=>drawPose(canvas,shown?{...shown,angle,scale:.13,cameraAxes:true,
-    forecast:shown.deadline===undefined || performance.now()<shown.deadline ? shown.forecast : undefined}:undefined);
+  const logicalSize={width:canvas.width,height:canvas.height};
+  const ctx=canvas.getContext('2d');
+  const paint=()=>ctx && prepareObservation(canvas,ctx,logicalSize.width,logicalSize.height) && drawPose(canvas,shown?{...shown,angle,scale:.13,cameraAxes:true,
+    forecast:shown.deadline===undefined || performance.now()<shown.deadline ? shown.forecast : undefined}:undefined,logicalSize);
   function clear(){
     clearTimeout(markerTimer);
     rows=[];pending=null;shown=null;last=-Infinity;
@@ -54,5 +57,7 @@ export function bindSpatial(details){
     if (live && beforeTarget) markerTimer=setTimeout(paint,Math.ceil(live.remaining));
     paint();
   }
-  clear();return {add,clear};
+  const resize=window.ResizeObserver ? new window.ResizeObserver(()=>{if(details.open)paint();}) : null;
+  resize?.observe(canvas);
+  clear();return {add,clear,dispose(){resize?.disconnect();clearTimeout(markerTimer);}};
 }

@@ -1,3 +1,5 @@
+import { mobileDisplay, nativePixelRatio } from './ns-mobile-display.mjs';
+import { fillMobileTriangle } from './ns-mobile-raster.mjs';
 import { BRAIN_FLESH_LOOK } from './ns-brain-ink.mjs';
 import { brainGapCut } from './ns-brain-gap.mjs';
 import { ACTIVATION_WAVE_SECONDS, activationWaveGain, activationWaveMask, activationWaveRadius } from './ns-activation-wave.mjs';
@@ -15,14 +17,14 @@ function axisBin(value, min, span, cells) {
 
 // Cluster nearby vertices but keep an indexed surface (isolated triangle sampling leaves holes).
 // Each surviving triangle still refers to actual source vertices, evaluated in the current pose.
-function meshTopology(geometry, start, count, cells) {
+function meshTopology(geometry, start, count, cells, coarse = false) {
   const pos = geometry.attributes.position,
     index = geometry.index;
   const end = start + count,
     vertices = [],
     triangles = [];
   const get = (i) => (index ? index.getX(i) : i);
-  if (count < 240 || !cells) {
+  if ((!coarse && count < 240) || !cells) {
     const found = new Map();
     for (let i = start; i + 2 < end; i += 3) {
       for (let j = 0; j < 3; j++) {
@@ -80,7 +82,7 @@ function meshTopology(geometry, start, count, cells) {
       unique.add(key);
       triangles.push(a, b, c);
     }
-    if (!triangles.length) return meshTopology(geometry, start, count, 0);
+    if (!triangles.length && !coarse) return meshTopology(geometry, start, count, 0);
   }
   return {
     vertices: Uint32Array.from(vertices),
@@ -117,6 +119,8 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     screen.remove();
     throw Error('Canvas 2D is unavailable.');
   }
+  const mobile = mobileDisplay(doc.defaultView);
+  let packedPixels = null;
   const capabilities = {
     isWebGL2: false,
     maxVertexTextures: 0,
@@ -127,6 +131,7 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
   const info = { render: { frame: 0, calls: 0, triangles: 0, points: 0, lines: 0 } };
   const diagnostics = {
     mode: 'canvas2d',
+    nativeScanlines: Boolean(mobile),
     objects: 0,
     skippedMaterials: 0,
     emptyObjects: 0,
@@ -197,22 +202,21 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
   const canvasStyle = () => {
     screen.style.left = canvas.offsetLeft + 'px';
     screen.style.top = canvas.offsetTop + 'px';
-    screen.style.width = canvas.clientWidth + 'px';
-    screen.style.height = canvas.clientHeight + 'px';
+    screen.style.width = cssW + 'px';
+    screen.style.height = cssH + 'px';
   };
   function resize(width, height, pr) {
     cssW = Math.max(1, width);
     cssH = Math.max(1, height);
-    ratio = Math.min(pr || 1, 1, Math.sqrt(68000 / (cssW * cssH)));
+    ratio = mobile ? nativePixelRatio(doc.defaultView) : Math.min(pr || 1, 1, Math.sqrt(68000 / (cssW * cssH)));
     w = Math.max(1, Math.round(cssW * ratio));
     h = Math.max(1, Math.round(cssH * ratio));
     if (screen.width !== w || screen.height !== h || !image) {
       screen.width = w;
       screen.height = h;
-      image = ctx.createImageData(w, h);
-      rgba = image.data;
-      zbuf = new Float32Array(w * h);
-      motorMask = new Uint8Array(w * h);
+      image = ctx.createImageData(w,h); rgba = image.data;
+      packedPixels = new Uint32Array(rgba.buffer,rgba.byteOffset,w*h);
+      zbuf = new Float32Array(w*h); motorMask = new Uint8Array(w*h);
     }
     canvasStyle();
     viewport = null;
@@ -229,6 +233,20 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     clip[3] = clamp(Math.ceil(((cssH - r1) * h) / cssH), 0, h);
   }
   function clear(color = true, depth = true, c = clearColor) {
+    if (mobile) {
+      area();
+      const rgb=(0xff000000 | (byte(c.b)<<16) | (byte(c.g)<<8) | byte(c.r))>>>0;
+      if (clip[0]===0 && clip[2]===w) {
+        const a=clip[1]*w,b=clip[3]*w;
+        if(color)packedPixels.fill(rgb,a,b);
+        if(depth){zbuf.fill(Infinity,a,b);motorMask.fill(0,a,b);}
+      } else for(let y=clip[1];y<clip[3];y++){
+        const a=y*w+clip[0], b=y*w+clip[2];
+        if(color)packedPixels.fill(rgb,a,b);
+        if(depth){zbuf.fill(Infinity,a,b);motorMask.fill(0,a,b);}
+      }
+      return;
+    }
     if (!image) return;
     area();
     const red = byte(c.r),
@@ -312,6 +330,14 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
       x1 = Math.min(clip[2] - 1, Math.ceil(Math.max(ax, bx, cx))),
       y0 = Math.max(clip[1], Math.floor(Math.min(ay, by, cy))),
       y1 = Math.min(clip[3] - 1, Math.ceil(Math.max(ay, by, cy)));
+    if (mobile) {
+      if (x0 > x1 || y0 > y1) return;
+      const dx = ((ax+bx+cx)/3-spotX)*spotWidth, dy = ((ay+by+cy)/3-spotY)*spotWidth;
+      const gain=specimen && spotStrength ? 1+.45*spotStrength*Math.max(0,1-dx*dx-dy*dy)**2 : 1;
+      diagnostics.visiblePixels += fillMobileTriangle(packedPixels,zbuf,motorMask,w,clip,P,a,b,c,
+        C[ca]*gain,C[ca+1]*gain,C[ca+2]*gain,opacity,depthTest,depthWrite,corticalPass,motorPass);
+      return;
+    }
     const udx = dy2 / det,
       vdx = -dy1 / det,
       zd1 = P[b + 2] - az,
@@ -514,13 +540,13 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
       cache.set(g, rc);
     }
     const cells =
-      count < 240 ? 0 : corticalPass ? 42 : pxSize < 14 ? 3 : pxSize < 45 ? 4 : pxSize < 120 ? 6 : 9;
+      mobile ? (corticalPass ? 7 : motorPass ? 4 : pxSize < 130 ? 2 : 3) : count < 240 ? 0 : corticalPass ? 42 : pxSize < 14 ? 3 : pxSize < 45 ? 4 : pxSize < 120 ? 6 : 9;
     let top = rc.top;
     if (rc.start !== start || rc.count !== count || rc.cells !== cells) {
       const key = start + '/' + count + '/' + cells;
       top = rc.lods.get(key);
       if (!top) {
-        top = meshTopology(g, start, count, cells);
+        top = meshTopology(g, start, count, cells, mobile);
         rc.lods.set(key, top);
       }
       rc.start = start;
@@ -788,7 +814,7 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     sphere.copy(g.boundingSphere).applyMatrix4(matrix);
     if (o.frustumCulled && !frustum.intersectsSphere(sphere)) return;
     const dist = Math.max(camera.near, sphere.center.distanceTo(camera.position));
-    const projectedSize = (h * sphere.radius * Math.abs(camera.projectionMatrix.elements[5])) / dist;
+    const projectedSize = ((mobile ? cssH : h) * sphere.radius * Math.abs(camera.projectionMatrix.elements[5])) / dist;
     const start = Math.max(sub ? subStart ?? 0 : 0, g.drawRange.start, 0),
       end = Math.min(
         total,
@@ -920,6 +946,9 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
       screen.remove();
       image = null;
       rgba = null;
+      packedPixels = null;
+      motorMask = null;
+      cachedBackground = null;
       zbuf = null;
       capacity = 0;
       clipXYZW = new Float32Array(0);
@@ -929,6 +958,7 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
       jobs.length = jobPool.length = 0;
     }
   };
-  resize(canvas.clientWidth || 1, canvas.clientHeight || 1, 1);
+  const rect = mobile ? canvas.getBoundingClientRect() : null;
+  resize(rect?.width || canvas.clientWidth || 1, rect?.height || canvas.clientHeight || 1, nativePixelRatio(doc.defaultView));
   return api;
 }

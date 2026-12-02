@@ -1,3 +1,4 @@
+import { mobileDisplay } from './ns-mobile-display.mjs';
 import {attachReadings} from './joint/grips/recording.mjs';
 import {cueCaption} from './joint/cues/rehearsal.mjs';
 import {fingerReadings} from './joint/fingers/recording.mjs';
@@ -7961,7 +7962,7 @@ export function start(params = {}) {
     renderRequested = true;
     // R4-fix (code review M1): a canvas made without edge smoothing (a saved Low) stays so until a reload.
     let q = null; try { q = sceneFn('qualityState') ? callScene('qualityState') : null; } catch { q = null; }
-    const reload = Boolean(q) && q.antialias === false && q.softwareRenderer !== true && settings.quality !== 'low';
+    const reload = Boolean(q) && !q.nativeMobileDisplay && q.antialias === false && q.softwareRenderer !== true && settings.quality !== 'low';
     if (shell && typeof shell.setQualityNote === 'function') shell.setQualityNote(reload ? SHELL_TEXT.qualityReload || '' : '');
   }
   /** Face-view setting -> ns-scene-three setFaceView (when it exists). */
@@ -9243,7 +9244,7 @@ export function start(params = {}) {
       applyFaceView();
       simState = sim.initialState();
       syncActivityPause();
-      const resizer = createResizeDebouncer(resizeDebounce || {});
+      const resizer = createResizeDebouncer(mobileDisplay(view) ? {delayMs: 0, maxWaitMs: 0} : resizeDebounce || {});
       const announcer = createAnnouncer();
       let anchors = null, frameMs = null;
       let brainHit = false, raycastKey = null, raycastAt = -Infinity;

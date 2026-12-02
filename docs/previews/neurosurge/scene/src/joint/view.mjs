@@ -1,3 +1,4 @@
+import {cameraDisplaySnapshot,prepareObservation} from '../observation-display.mjs';
 import {BONES,WRIST,TRACKED_POINTS,trackedPoint,observation,endpoint,observeTarget,parseGoal,virtualFrame,checkGoal,virtualUnits} from './landmark.mjs';
 import {captureSource,readKeyframes} from './media.mjs';
 import {ankleNames, calibratedPose, hipJoints, poseForSelection, sideArmParts, sideLegs, trackedLimbs, trackingChoices} from '../camera/limb-pose.mjs';
@@ -62,6 +63,7 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
   text('[data-model]', browserModel ? 'NeuroTranslate 0.0 runs in this browser.' : 'Waiting for the local NeuroTranslate model.');
   const canvas=el('canvas'),ctx=canvas.getContext('2d'),video=el('video');
   const liveTiming=el('[data-live-timing]');
+  const displayFrame=cameraDisplaySnapshot(canvas);
   const stageImage=document.createElement('canvas'), frameCtx=stageImage.getContext('2d',{alpha:false});
   const source=el('[data-source]'),pointControl=el('[data-side]'),followControl=el('[data-follow]'),goalField=el('#joint-outcome');
   const methodControl=el('[data-method]');
@@ -174,7 +176,7 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
 
   function paint() {
     const w=latest?.w??640,h=latest?.h??480;
-    canvas.width=w;canvas.height=h;
+    if (!prepareObservation(canvas,ctx,w,h)) return;
     ctx.fillStyle='#102a32';ctx.fillRect(0,0,w,h);
     if(latest?.photo) {ctx.drawImage(stageImage,0,0,w,h);ctx.fillStyle='rgba(7,24,29,.22)';ctx.fillRect(0,0,w,h);}
     const xy=latest?.xy??virtualFrame('left',0);
@@ -255,6 +257,7 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
     try {speech.abort();} catch { /* already ended */ }
   }
   function stop(keep=false) {
+    displayFrame.clear();
     media?.stop();media=null;clearTimeout(schedule);schedule=null;active=false;simSide=null;
     stopDictation();
     clearTake();
@@ -410,7 +413,11 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
     }
     activePoint=present ? point.index : null;
     if(spatialPanel.open)spatialView?.add(frame,activePoint);
-    if(frame.bitmap){stageImage.width=frame.w;stageImage.height=frame.h;frameCtx.drawImage(frame.bitmap,0,0);}
+    if(frame.bitmap){
+      const picture=frame.displayBitmap??frame.bitmap;
+      if(stageImage.width!==picture.width || stageImage.height!==picture.height){stageImage.width=picture.width;stageImage.height=picture.height;}
+      frameCtx.drawImage(picture,0,0);
+    }
     latest={xy:frame.xy,t:frame.t,id:frame.id,w:frame.w,h:frame.h,photo:!!frame.bitmap};
     if (frame.bitmap) {
       let label=point ? 'the '+point.label : 'the selected point';
@@ -479,7 +486,7 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
         cameraMessage(message);
       }
       captureChoice=embedded ? poseChoice() : 'bothArms';
-      media=captureSource({kind,video,clip,stills,followKnees:embedded,jointPoints:true,getSpatialPoints:()=>spatialPanel.open,
+      media=captureSource({kind,video,clip,stills,capturePresentation:displayFrame.capture,followKnees:embedded,jointPoints:true,getSpatialPoints:()=>spatialPanel.open,
         getLimb:embedded ? () => captureChoice : undefined,captureWrists:canSaveTake,waitForFinalFrame:true,
         getBodyRevision:()=>kind==='clip' && video.paused ? null : bodyRevision,
         getForecastRevision:()=>epoch,
@@ -707,9 +714,11 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
   document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',leave);window.addEventListener('keydown',keys);
   window.addEventListener('blur',unfocus);
   if (embedded) window.addEventListener('keydown',closeFocusedMirror,true);
+  const viewResize=window.ResizeObserver ? new window.ResizeObserver(()=>{if (!node.hidden) paint();}) : null;
+  viewResize?.observe(canvas);
   const params=new URLSearchParams(location.search);
   if(params.get('goal')==='above_shoulder' && ['left_hand','right_hand'].includes(params.get('effector')))goalField.value='Raise my '+params.get('effector').split('_')[0]+' hand above my shoulder';
   changeSource();if(embedded)node.hidden=true;
   return {askTouch: browserModel ? null : askTouch,open({spatial=false}={}){node.hidden=false;compact(false);if(spatial)spatialPanel.open=true;el('[data-start]').focus();},run(intent,words){node.hidden=false;goalField.value=words||('Raise my '+intent.side+' hand above my shoulder');runGoal(intent);},stop,close,get active(){return active;},get visible(){return !node.hidden;},
-    dispose(){touch?.clear();stop();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',leave);window.removeEventListener('blur',unfocus);window.removeEventListener('keydown',keys);window.removeEventListener('keydown',closeFocusedMirror,true);node.remove();}};
+    dispose(){viewResize?.disconnect();spatialView?.dispose?.();touch?.clear();stop();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',leave);window.removeEventListener('blur',unfocus);window.removeEventListener('keydown',keys);window.removeEventListener('keydown',closeFocusedMirror,true);node.remove();}};
 }

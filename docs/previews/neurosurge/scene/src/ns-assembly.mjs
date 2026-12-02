@@ -1,3 +1,4 @@
+import { mobileDisplay } from './ns-mobile-display.mjs';
 
 
 
@@ -192,6 +193,7 @@ export function startAssembly({ host, win = globalThis.window, doc = globalThis.
   const startedAtMs = nowMs();
   // 19 November 2026: with no earlier load to go by, about the time a load takes now (ASSEMBLY_FIRST_LOAD_MS)
   const expectReadyS = ((lastLoadMs === null ? ASSEMBLY_FIRST_LOAD_MS : lastLoadMs) - startedAtMs) / 1000;
+  const staticPicture = reducedMotion || mobileDisplay(win);
   const st = { mode: 'off', files: 0, error: null, finished: false, lastWorkerState: null, workerStates: [], reducedMotion, lastLoadMs,
     startedAtMs: Math.round(startedAtMs), firstPartMs: null, early: 0, again: 0 };
   let canvas = null, worker = null, local = null, localQueue = [], raf = 0, lastBytesAt = 0;
@@ -224,7 +226,7 @@ export function startAssembly({ host, win = globalThis.window, doc = globalThis.
   }
 
   try {
-    if (reducedMotion) {
+    if (staticPicture) {
       staticOverlay = doc.createElement('div');
       staticOverlay.className = 'ns-assembly ns-assembly-static';
       const label = doc.createElement('p');
@@ -279,7 +281,7 @@ export function startAssembly({ host, win = globalThis.window, doc = globalThis.
     know(counts);
   }
   const noteManifest = (url, text) => {
-    if (reducedMotion) return; // the stationary progress bar draws no parts
+    if (staticPicture) return; // the stationary progress bar draws no parts
     try {
       const counts = { body: ASSEMBLY_TIERS.body.map(() => 0), brain: ASSEMBLY_TIERS.brain.map(() => 0) };
       let any = false;
@@ -407,7 +409,7 @@ export function startAssembly({ host, win = globalThis.window, doc = globalThis.
       if (st.finished) return;
       st.finished = true;
       if (sharedPicture === picture) sharedPicture = null;
-      if (reducedMotion) {
+      if (staticPicture) {
         try { staticOverlay?.remove(); } catch { /* gone */ }
         staticOverlay = staticProgress = null;
         return;
