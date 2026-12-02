@@ -8,7 +8,7 @@ This document is a test plan. It was fixed before any test data were opened, so 
 
 **What is tested.** A small computer model watches the force that a walker puts on a panel in the floor and forecasts the next tenth of a second (100 ms). It forecasts two things: the panel's force added up over that time (the impulse), and whether a foot is about to land on a panel that is empty. The test asks whether this model makes smaller errors for people it has never seen when part of its training uses walking produced by physics simulations of the human skeleton and muscles, in many simulated body sizes and shapes. It is compared with the same model trained on measured walking only, given the same number of training steps and the same number of tuned settings.
 
-**Why it is tested.** On 23 November 2026 the project owner asked for training grounded in physics, from the first training stage (pre-training) through to later stages, for trying two simulation packages, MuscleMimic and MyoGen, and for a model that generalises to any body. Measured recordings only cover the people who were recorded. A simulator can produce walking for as many bodies as needed. It is not known whether that extra simulated walking helps with real people. In an earlier small project test, a model trained partly on simulated walking scored worse than the same model trained on measured walking only (section 2.2).
+**Why it is tested.** A request of 23 November 2026 asked for training grounded in physics, from the first training stage (pre-training) through to later stages, for trying two simulation packages, MuscleMimic and MyoGen, and for a model that generalises to any body. Measured recordings only cover the people who were recorded. A simulator can produce walking for as many bodies as needed. It is not known whether that extra simulated walking helps with real people. In an earlier small project test, a model trained partly on simulated walking scored worse than the same model trained on measured walking only (section 2.2).
 
 **Which data, and whose.** The measured walking comes from the healthy adults in an openly published collection of walking recordings by Van Criekinge and colleagues (Scientific Data, 2023). The data are released under CC0 1.0, which places no conditions on their use. Training uses 18 named people who were already used in earlier project work, plus the training people of a related plan, the walking-scale protocol. The test uses a separate group of 8 to 12 people from the same collection (the number set aside in the walking-scale draft), whose recordings have never been opened. The simulated walking is produced by the project in the MuJoCo physics engine with the MyoSuite and MuscleMimic body models, on a planned table of 1,024 simulated bodies.
 
@@ -87,7 +87,7 @@ The model never sees anything recorded after the moment of the forecast.
 
 ### 2.1 The request
 
-The owner's request of 23 November 2026 covered physics-grounded training from pre-training to post-training, trying MuscleMimic and MyoGen, aiming at a model that generalises to any body, and, later, reinforcement learning on verifiable rewards inside the physics engine. Reinforcement learning means improving a controller by trial and reward; verifiable rewards are rewards that can be checked by calculation, such as not falling. This protocol covers the first part: whether simulated walking helps as pre-training or as part of the training mixture. Reinforcement learning is left to a later, separate protocol (section 16).
+The request of 23 November 2026 covered physics-grounded training from pre-training to post-training, trying MuscleMimic and MyoGen, aiming at a model that generalises to any body, and, later, reinforcement learning on verifiable rewards inside the physics engine. Reinforcement learning means improving a controller by trial and reward; verifiable rewards are rewards that can be checked by calculation, such as not falling. This protocol covers the first part: whether simulated walking helps as pre-training or as part of the training mixture. Reinforcement learning is left to a later, separate protocol (section 16).
 
 The facts in sections 2.2 and 2.3 were gathered before this plan was written. Those checks used simulation with invented inputs and summary information from training files that had already been used. They opened no reserved data.
 
@@ -670,9 +670,9 @@ Every generated array records its licence class and the list of its components. 
 
 Project code and clean weights use the repository's licence, CC0 1.0. Files derived from Apache-2.0 model files keep Apache-2.0 and its NOTICE. Elements under CC BY 3.0 keep their attribution.
 
-### 14.5 Decisions waiting for the project owner
+### 14.5 Decisions still waiting
 
-1. Models trained on MyoGen EMG stay private, with scores only, unless the owner chooses a separate AGPL-3.0 release.
+1. Models trained on MyoGen EMG stay private, with scores only, unless a separate AGPL-3.0 release is chosen.
 2. Confirmation that arms built on the non-commercial arm and hand part, and on the published learned controller, publish scores only; or else retraining G2 from scratch.
 3. Whether the never-accessed Van Criekinge stroke group (50 people) may be spent on an exploratory test of very different bodies. Using it would use it up for any later test.
 4. If the test group has 8 to 12 people, acceptance that only effects of about 5% to 7% or more can be detected; or else a larger physics reserve, at the cost of training people on the walking-scale protocol's rungs.
@@ -695,7 +695,7 @@ In total: about 7 to 9 working days, 60 to 90 core-hours, and under 5 GB on the 
 
 ## 16. What comes later
 
-A later, separate protocol would use reinforcement learning with verifiable rewards on a generator in the physics engine. The rewards would be: no fall, impulse closure, contact consistency, realistic ground forces, and agreement with held-out measured reference walks. It would be followed by a new test on fresh measured people. It needs its own allocation through the walking-scale protocol and its own admission. Optionally, if the owner decides so, there could be an exploratory test on the stroke group.
+A later, separate protocol would use reinforcement learning with verifiable rewards on a generator in the physics engine. The rewards would be: no fall, impulse closure, contact consistency, realistic ground forces, and agreement with held-out measured reference walks. It would be followed by a new test on fresh measured people. It needs its own allocation through the walking-scale protocol and its own admission. Optionally, if this is decided, there could be an exploratory test on the stroke group.
 
 ## 17. Changes from the reviewed design
 

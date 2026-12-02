@@ -320,11 +320,13 @@ The run records point to the engineering that a later version would have to chan
 
 ## 9. Three statements in the protocol files are out of date
 
-The protocol files are the published protocol version 1, and they are not edited. Two records fix them by sha256. `PROTOCOL.json` pins `PROTOCOL.md` in its field `companion_files`. The protocol block of `s0/LEAD-DECISIONS.json` pins both `PROTOCOL.json` and `PROTOCOL.md`. `PROTOCOL-SIMPLE.md` was published together with them, and `S0-OUTCOME.json` records the sha256 of all three files. Three of their statements no longer hold.
+The protocol files are the published protocol version 1, and they are not edited, apart from one change of wording described at the end of this section. Two records fix them by sha256. `PROTOCOL.json` pins `PROTOCOL.md` in its field `companion_files`. The protocol block of `s0/LEAD-DECISIONS.json` pins both `PROTOCOL.json` and `PROTOCOL.md`. `PROTOCOL-SIMPLE.md` was published together with them, and `S0-OUTCOME.json` records the sha256 of all three files. Three of their statements no longer hold.
 
 - Section 4 of [`PROTOCOL.md`](PROTOCOL.md) and section 5 of [`PROTOCOL-SIMPLE.md`](PROTOCOL-SIMPLE.md) say: "When this version was written, the walking-scale protocol was not yet committed." The walking-scale protocol has since been committed and published.
 - The same sections place that protocol on a branch named `walking-scale-protocol`. A branch is a separate line of work in the repository. The protocol and its results are now on the main branch: [`../walking-force-scale/PROTOCOL.md`](../walking-force-scale/PROTOCOL.md) and [`../walking-force-scale/README.md`](../walking-force-scale/README.md).
 - The header of `PROTOCOL.md` says: "The Simple edition is written with the results." The Simple edition of the protocol exists as `PROTOCOL-SIMPLE.md`.
+
+**A change of wording on 2 December 2026.** Five passages of `PROTOCOL-SIMPLE.md` named the person who made the request of 23 November 2026, or the person who would take the decisions listed in its section 14.5. The passages are in the plan in brief and in sections 2.1, 14.5 and 16. On 2 December 2026 they were reworded to remove these private references. The request, its date, the decisions and every number stay the same, and no result changed. A file's fingerprint (sha256) changes with any edit, so `S0-OUTCOME.json` now records the new fingerprint of `PROTOCOL-SIMPLE.md`, which begins `b01e3d5d`, in its blocks `protocol` and `sources`. Before the change it began `9b94c504`. `PROTOCOL.md` and `PROTOCOL.json` are not changed, because the step S0 records and code check their fingerprints.
 
 ## 10. Records
 

@@ -226,11 +226,13 @@ The run records point to the engineering that a later version would have to chan
 
 ## 9. Three statements in the protocol files are out of date
 
-The protocol files are the published protocol version 1 and are not edited. `PROTOCOL.json` pins `PROTOCOL.md` by sha256 (field `companion_files`), and the protocol block of `s0/LEAD-DECISIONS.json` pins `PROTOCOL.json` and `PROTOCOL.md`. `PROTOCOL-SIMPLE.md` was published with them, and `S0-OUTCOME.json` records the sha256 of all three. Three of their statements no longer hold.
+The protocol files are the published protocol version 1 and are not edited, apart from one change of wording described at the end of this section. `PROTOCOL.json` pins `PROTOCOL.md` by sha256 (field `companion_files`), and the protocol block of `s0/LEAD-DECISIONS.json` pins `PROTOCOL.json` and `PROTOCOL.md`. `PROTOCOL-SIMPLE.md` was published with them, and `S0-OUTCOME.json` records the sha256 of all three. Three of their statements no longer hold.
 
 - Section 4 of [`PROTOCOL.md`](PROTOCOL.md) and section 5 of [`PROTOCOL-SIMPLE.md`](PROTOCOL-SIMPLE.md) say: "When this version was written, the walking-scale protocol was not yet committed." The walking-scale protocol has since been committed and published.
 - The same sections place that protocol on a branch named `walking-scale-protocol`. The protocol and its results are now on the main branch: [`../walking-force-scale/PROTOCOL.md`](../walking-force-scale/PROTOCOL.md) and [`../walking-force-scale/README.md`](../walking-force-scale/README.md).
 - The header of `PROTOCOL.md` says: "The Simple edition is written with the results." The Simple edition of the protocol exists as `PROTOCOL-SIMPLE.md`.
+
+**Change of wording, 2 December 2026.** Five passages of `PROTOCOL-SIMPLE.md` (the plan in brief, section 2.1, section 14.5 and section 16) named the person who made the request of 23 November 2026 or who would take the decisions listed in section 14.5. They were reworded to remove these private references. The request, its date, the decisions and every number are unchanged, and no result changed. `S0-OUTCOME.json` records the new sha256 of `PROTOCOL-SIMPLE.md`, `b01e3d5debcef9e5b9e92b4cae195da1c4c1602b05a0cabe2cc93f20780939cd`, in its blocks `protocol` and `sources`; before the change it was `9b94c504defb590af4a1cf345abf66a59c1d33b092ff5e84c5408d417ac73d69`. `PROTOCOL.md` and `PROTOCOL.json` are not changed, because the step S0 records and code check their sha256.
 
 ## 10. Records
 
