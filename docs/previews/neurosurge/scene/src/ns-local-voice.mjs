@@ -107,6 +107,12 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
 
   function dictate() {
     onListen?.();
+    const draft = field.value;
+    const start = field.selectionStart ?? draft.length;
+    const end = field.selectionEnd ?? start;
+    const before = draft.slice(0, start);
+    const after = draft.slice(end);
+    let lastDraft = draft;
     try {
       const active = new Recognition();
       active.processLocally = true;
@@ -116,11 +122,25 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
       active.interimResults = false;
       active.onresult = event => {
         if (recognition !== active || !dialog.open) return;
-        const transcript = event.results[0]?.[0]?.transcript;
-        if (typeof transcript !== 'string' || !transcript.trim()) return;
-        onTranscript(transcript);
+        // Final results are cumulative. Rebuild the dictated span from its original
+        // selection so a later event neither duplicates words nor erases typed text.
+        if (field.value !== lastDraft) { stop(); return; }
+        const words = Array.from(event.results)
+          .filter(result => result.isFinal !== false)
+          .map(result => result[0]?.transcript?.trim())
+          .filter(Boolean)
+          .join(' ');
+        if (!words) return;
+        const startsWord = /^[\p{L}\p{N}\p{M}]/u;
+        const endsWord = /[\p{L}\p{N}\p{M}]$/u;
+        const leading = endsWord.test(before) && startsWord.test(words) ? ' ' : '';
+        const trailing = endsWord.test(words) && startsWord.test(after) ? ' ' : '';
+        const spoken = before + leading + words;
+        lastDraft = spoken + trailing + after;
+        onTranscript(lastDraft);
+        field.setSelectionRange(spoken.length, spoken.length);
         status.textContent = 'Check the words, then move or find a recording.';
-        field.focus();
+        field.focus({preventScroll:true});
       };
       active.onerror = event => {
         if (recognition !== active) return;
