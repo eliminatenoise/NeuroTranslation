@@ -2,7 +2,7 @@
   "schema": "paper-edition-v6",
   "version": "2026-12-02",
   "status": "Working drafts",
-  "previous_paper_release": "3436475fe1a2f11310264ffe68020ba135a2ce5c",
+  "previous_paper_release": "8450b576d939af8e77629cf9c34b7aa4002ca954",
   "grip_benchmark_commit": "3af280cdb164a35e35c50cded35dcbdc199f6a19",
   "previous_candidate_receipt_sha256": "01b70f98803154a2a93ea6a7af191a89ed5424b50ba3115ada3b935728c854e1",
   "grip_aggregate_sha256": "1f831ffa7cfe943b100487e7fdddeb980628d9827b5d4c05fbf54dc2931e7021",
@@ -10,146 +10,154 @@
     "revision": null,
     "sha256": "5a84bf93fe2dd5779213b7086536a635ac404b31a5c109ca9bc09f2c8fe6731b"
   },
-  "rights": "NOTICE.md lists every dataset, simulator and typeface the papers rely on, with its licence and the credit it is owed; the two font licence texts are in third-party-notices/. Every licence in NOTICE.md was read at its source on 21 November 2026; where a source states none, NOTICE.md says so.",
+  "rights": "NOTICE.md gives the dataset, trained-model, simulator and font credits and terms. The font licences are in third-party-notices/. The FALCON M1 and NDT3 terms were checked against their source records on 2 December 2026. The earlier notices retain their original source checks and identify terms that were unavailable.",
   "PDFs": [
     {
-      "correction_page": 60,
-      "uji_page": 60,
-      "hygrip_primary_page": 61,
-      "hygrip_secondary_page": 61,
-      "hyser_index_page": 61,
-      "hyser_next_day_page": 61,
-      "hyser_whole_hand_page": 61,
-      "grip_page": 61,
+      "correction_page": 62,
+      "uji_page": 62,
+      "hygrip_primary_page": 63,
+      "hygrip_secondary_page": 63,
+      "hyser_index_page": 63,
+      "hyser_next_day_page": 63,
+      "hyser_whole_hand_page": 63,
+      "grip_page": 63,
       "development_page": null,
       "filename": "neurotranslation-technical.pdf",
-      "sha256": "64cba31ce162cddf38397086f303cb10b16ce17229f03bbe66645c7c156a038a",
-      "bytes": 282593,
-      "pages": 63,
-      "previous_pdf_sha256": "30666ae3841147ee5dc8d50d64a22bd864b1e0f32713c00f3a15cadf71c6f297",
-      "previous_pages": 60,
-      "hyser_end_page": 61,
+      "sha256": "f726d72ba4c487e5e3d1ac575f34ab294ddf1f488e606ab2048fe8d1c7faac31",
+      "bytes": 292073,
+      "pages": 65,
+      "previous_pdf_sha256": "64cba31ce162cddf38397086f303cb10b16ce17229f03bbe66645c7c156a038a",
+      "previous_pages": 63,
+      "hyser_end_page": 63,
       "reference_pages": [
-        45
+        47
       ],
       "rasterized_pages": [
-        43
+        24,
+        25,
+        26,
+        45
       ],
-      "prescribed_task_page": 61,
-      "pinch_page": 61,
-      "pinch_end_page": 61,
-      "five_grid_page": 61,
-      "five_grid_end_page": 61,
-      "interval_page": 61,
-      "interval_end_page": 61,
-      "transfer_page": 61,
-      "transfer_end_page": 61,
-      "carry_page": 61,
-      "carry_end_page": 61,
+      "prescribed_task_page": 63,
+      "pinch_page": 63,
+      "pinch_end_page": 63,
+      "five_grid_page": 63,
+      "five_grid_end_page": 63,
+      "interval_page": 63,
+      "interval_end_page": 63,
+      "transfer_page": 63,
+      "transfer_end_page": 63,
+      "carry_page": 63,
+      "carry_end_page": 63,
       "named_destinations": {
-        "sec:wrist-forecast-evidence": 60,
-        "wrist-pointing-muscle": 60,
-        "sec:forearm-correction": 60,
-        "sec:uji-wrist": 60,
-        "sec:surface-emg-elbow": 60,
-        "sec:scalp-eeg-pilot": 60,
-        "sec:scalp-eeg-palm-history": 60,
-        "sec:way-grip": 60,
-        "sec:hygrip-primary": 61,
-        "sec:hygrip-forearm": 61,
-        "sec:hyser-index": 61,
-        "hyser-next-day": 61,
-        "hyser-whole-hand": 61,
-        "cemhsey-pinch": 61,
-        "cemhsey-five-grid": 61,
-        "cemhsey-pinch-intervals": 61,
-        "cemhsey-transfer": 61,
-        "cemhsey-carry": 61,
-        "sec:self-forecast": 62,
-        "sec:earlier-recorded-signals": 62,
-        "palm-calibration": 60,
-        "way-contact": 60,
-        "hygrip-cue-phase": 61,
-        "hyser-prescribed": 61,
-        "cemhsey-phase": 61,
-        "daily-sports-arm": 61,
-        "paired-wrist-forecast": 60,
-        "daily-sports-limbs": 61,
-        "wrist-forearm-correction": 60,
-        "appendix.A": 56,
-        "appendix.B": 59,
-        "cross-body-control": 43
+        "sec:wrist-forecast-evidence": 62,
+        "wrist-pointing-muscle": 62,
+        "sec:forearm-correction": 62,
+        "sec:uji-wrist": 62,
+        "sec:surface-emg-elbow": 62,
+        "sec:scalp-eeg-pilot": 62,
+        "sec:scalp-eeg-palm-history": 62,
+        "sec:way-grip": 62,
+        "sec:hygrip-primary": 63,
+        "sec:hygrip-forearm": 63,
+        "sec:hyser-index": 63,
+        "hyser-next-day": 63,
+        "hyser-whole-hand": 63,
+        "cemhsey-pinch": 63,
+        "cemhsey-five-grid": 63,
+        "cemhsey-pinch-intervals": 63,
+        "cemhsey-transfer": 63,
+        "cemhsey-carry": 63,
+        "sec:self-forecast": 64,
+        "sec:earlier-recorded-signals": 64,
+        "palm-calibration": 62,
+        "way-contact": 62,
+        "hygrip-cue-phase": 63,
+        "hyser-prescribed": 63,
+        "cemhsey-phase": 63,
+        "daily-sports-arm": 63,
+        "paired-wrist-forecast": 62,
+        "daily-sports-limbs": 63,
+        "wrist-forearm-correction": 62,
+        "appendix.A": 58,
+        "appendix.B": 61,
+        "cross-body-control": 45,
+        "ndt3-readout-transfer": 24
       },
       "title": "NeuroTranslation: A New Paradigm In Brain-Body Mapping.",
       "edition": "Technical"
     },
     {
-      "correction_page": 66,
-      "uji_page": 66,
-      "hygrip_primary_page": 67,
-      "hygrip_secondary_page": 67,
-      "hyser_index_page": 67,
-      "hyser_next_day_page": 67,
-      "hyser_whole_hand_page": 67,
-      "grip_page": 67,
+      "correction_page": 69,
+      "uji_page": 69,
+      "hygrip_primary_page": 70,
+      "hygrip_secondary_page": 70,
+      "hyser_index_page": 70,
+      "hyser_next_day_page": 70,
+      "hyser_whole_hand_page": 70,
+      "grip_page": 70,
       "development_page": null,
       "filename": "neurotranslation-simple.pdf",
-      "sha256": "dcc14c9cd50e077cad9111c449c315c0405f2355865922ecb458c47e3e8e6191",
-      "bytes": 297372,
-      "pages": 70,
-      "previous_pdf_sha256": "c07cb08d1e38a3c65143247cfc72aad8130707acbf00ba63702f7ba5f2ce0967",
-      "previous_pages": 67,
-      "hyser_end_page": 67,
+      "sha256": "396c95a5dedfbb005108746b062dfe7cc0036a21650467673779130e2fc20bee",
+      "bytes": 308660,
+      "pages": 73,
+      "previous_pdf_sha256": "dcc14c9cd50e077cad9111c449c315c0405f2355865922ecb458c47e3e8e6191",
+      "previous_pages": 70,
+      "hyser_end_page": 70,
       "reference_pages": [
-        51
+        54
       ],
       "rasterized_pages": [
-        49
+        28,
+        29,
+        30,
+        52
       ],
-      "prescribed_task_page": 67,
-      "pinch_page": 68,
-      "pinch_end_page": 68,
-      "five_grid_page": 68,
-      "five_grid_end_page": 68,
-      "interval_page": 68,
-      "interval_end_page": 68,
-      "transfer_page": 68,
-      "transfer_end_page": 68,
-      "carry_page": 68,
-      "carry_end_page": 68,
+      "prescribed_task_page": 70,
+      "pinch_page": 71,
+      "pinch_end_page": 71,
+      "five_grid_page": 71,
+      "five_grid_end_page": 71,
+      "interval_page": 71,
+      "interval_end_page": 71,
+      "transfer_page": 71,
+      "transfer_end_page": 71,
+      "carry_page": 71,
+      "carry_end_page": 71,
       "named_destinations": {
-        "sec:wrist-forecast-evidence": 66,
-        "wrist-pointing-muscle": 66,
-        "sec:forearm-correction": 66,
-        "sec:uji-wrist": 66,
-        "sec:surface-emg-elbow": 67,
-        "sec:scalp-eeg-pilot": 67,
-        "sec:scalp-eeg-palm-history": 67,
-        "sec:way-grip": 67,
-        "sec:hygrip-primary": 67,
-        "sec:hygrip-forearm": 67,
-        "sec:hyser-index": 67,
-        "hyser-next-day": 67,
-        "hyser-whole-hand": 67,
-        "cemhsey-pinch": 68,
-        "cemhsey-five-grid": 68,
-        "cemhsey-pinch-intervals": 68,
-        "cemhsey-transfer": 68,
-        "cemhsey-carry": 68,
-        "sec:self-forecast": 68,
-        "sec:earlier-recorded-signals": 68,
-        "palm-calibration": 67,
-        "way-contact": 67,
-        "hygrip-cue-phase": 67,
-        "hyser-prescribed": 67,
-        "cemhsey-phase": 68,
-        "daily-sports-arm": 68,
-        "paired-wrist-forecast": 66,
-        "daily-sports-limbs": 68,
-        "wrist-forearm-correction": 66,
-        "appendix.A": 62,
-        "appendix.B": 66,
-        "cross-body-control": 49
+        "sec:wrist-forecast-evidence": 69,
+        "wrist-pointing-muscle": 69,
+        "sec:forearm-correction": 69,
+        "sec:uji-wrist": 69,
+        "sec:surface-emg-elbow": 70,
+        "sec:scalp-eeg-pilot": 70,
+        "sec:scalp-eeg-palm-history": 70,
+        "sec:way-grip": 70,
+        "sec:hygrip-primary": 70,
+        "sec:hygrip-forearm": 70,
+        "sec:hyser-index": 70,
+        "hyser-next-day": 70,
+        "hyser-whole-hand": 70,
+        "cemhsey-pinch": 71,
+        "cemhsey-five-grid": 71,
+        "cemhsey-pinch-intervals": 71,
+        "cemhsey-transfer": 71,
+        "cemhsey-carry": 71,
+        "sec:self-forecast": 71,
+        "sec:earlier-recorded-signals": 71,
+        "palm-calibration": 70,
+        "way-contact": 70,
+        "hygrip-cue-phase": 70,
+        "hyser-prescribed": 70,
+        "cemhsey-phase": 71,
+        "daily-sports-arm": 71,
+        "paired-wrist-forecast": 69,
+        "daily-sports-limbs": 71,
+        "wrist-forearm-correction": 69,
+        "appendix.A": 65,
+        "appendix.B": 69,
+        "cross-body-control": 52,
+        "ndt3-readout-transfer": 28
       },
       "title": "NeuroTranslation: A New Paradigm In Brain-Body Mapping.",
       "edition": "Simple"
@@ -243,109 +251,114 @@
     }
   ],
   "named_destinations_note": "Each NeuroTranslation PDF has a named destination at every study's row in its appendix B (and appendix.A, the macaque study in full, and appendix.B, the table of every study), with the page it lands on; link to <file>.pdf#nameddest=<name>. The page keys above give the page of the same row. The Brain2Body editions have no study rows, so their page keys are null; development_page there is the page of section 6, on the marsupial.",
-  "source_manifest_sha256": "bd6f613dc7762d153f2e328ccc0cf2b3e2ef989f61a8a9a37685ea3c2286e83b",
+  "source_manifest_sha256": "966051ee7f4c0b45093d12682f455b21ec16850d1638c6a048361a8b3e90cf2f",
   "evidence_revision_date": "2026-12-02",
   "build": "Four PDFs built offline with the Tectonic 0.17 TeX engine, SOURCE_DATE_EPOCH 1795219200 (21 November 2026, 00:00 UTC). The source ZIP holds everything but the engine and its package files; built from it, the four PDFs come out byte for byte the same.",
   "files_excluding_this_manifest": [
     {
       "path": "NOTICE.md",
-      "bytes": 16569,
-      "sha256": "1aada230cea1de96c3880b54659421fa45d97fefce2d7858359cfb9eba062996"
+      "sha256": "1cadfcbae49abe7cef506e6cb0dd756ad146439a9b9ad85a93818f1217d9eb5a",
+      "bytes": 18025
     },
     {
       "path": "README.md",
-      "bytes": 9095,
-      "sha256": "5dc334043e94ad0391d8bbfb2ee348c70f60281048403b1e90044fcdfb667f9b"
+      "sha256": "4015c1ed2c8ea070a756c6ab769602b3b325fe62e48d43c02876828b8fa3ed38",
+      "bytes": 9623
     },
     {
       "path": "brain2body-simple.pdf",
-      "bytes": 153518,
-      "sha256": "02f9fbde57d1f96290dc7fbdf89d2cf8c29f56624dbe13dc494320b1b907e92a"
+      "sha256": "02f9fbde57d1f96290dc7fbdf89d2cf8c29f56624dbe13dc494320b1b907e92a",
+      "bytes": 153518
     },
     {
       "path": "brain2body-technical.pdf",
-      "bytes": 144958,
-      "sha256": "29ce4e0ac793f75b5a97f32702daea0a0569d2ff04ab08ab7fdae8808cfd0976"
+      "sha256": "29ce4e0ac793f75b5a97f32702daea0a0569d2ff04ab08ab7fdae8808cfd0976",
+      "bytes": 144958
     },
     {
       "path": "font-provenance.json",
-      "bytes": 7821,
-      "sha256": "640036f17df86b6b43c29873dbb609d228a1e5900adc18ca93026be19079f78a"
+      "sha256": "28ea7cce986c592157f0d40d58e0410930c8893c26cde485c447253ecd22d93f",
+      "bytes": 7821
     },
     {
       "path": "index.html",
-      "bytes": 11098,
-      "sha256": "0c21638cd3dcfd290237464a88d574ab8475137d7d254143f2d7a0e73517b6b4"
+      "sha256": "b4e8e836b543845f9062ee93b3bc7c142e48b6b2793888b9ccb554852c209a01",
+      "bytes": 11593
     },
     {
       "path": "neurotranslation-simple.pdf",
-      "bytes": 297372,
-      "sha256": "dcc14c9cd50e077cad9111c449c315c0405f2355865922ecb458c47e3e8e6191"
+      "sha256": "396c95a5dedfbb005108746b062dfe7cc0036a21650467673779130e2fc20bee",
+      "bytes": 308660
     },
     {
       "path": "neurotranslation-technical.pdf",
-      "bytes": 282593,
-      "sha256": "64cba31ce162cddf38397086f303cb10b16ce17229f03bbe66645c7c156a038a"
+      "sha256": "f726d72ba4c487e5e3d1ac575f34ab294ddf1f488e606ab2048fe8d1c7faac31",
+      "bytes": 292073
     },
     {
       "path": "results/arc-harness.json",
-      "bytes": 2079,
-      "sha256": "6758e37e135af68c8ddb3e3702fd5ec072f444d2e4816303c60fed9672fb7bfa"
+      "sha256": "6758e37e135af68c8ddb3e3702fd5ec072f444d2e4816303c60fed9672fb7bfa",
+      "bytes": 2079
     },
     {
       "path": "results/earlier-decoding.json",
-      "bytes": 21357,
-      "sha256": "9568d7c7e23433f239f817ef18cc6cbfda00eeb5446ab78ccbea339514bd928b"
+      "sha256": "9568d7c7e23433f239f817ef18cc6cbfda00eeb5446ab78ccbea339514bd928b",
+      "bytes": 21357
     },
     {
       "path": "results/embodiment.json",
-      "bytes": 2285,
-      "sha256": "6b5be36e342169f51dbd7dab845c698298aeefdaada660571fb4c57c5790b66f"
+      "sha256": "757bffb9ab3f23912cdf8f449af2fdec0bdb85713232b74a90579a1d1583dc2d",
+      "bytes": 2394
     },
     {
       "path": "results/finger-intent-and-replay.json",
-      "bytes": 7575,
-      "sha256": "b560c177dd142fe2157d28281800295a880a41a453cd8ac71d1c40669eb4b4b0"
+      "sha256": "b560c177dd142fe2157d28281800295a880a41a453cd8ac71d1c40669eb4b4b0",
+      "bytes": 7575
     },
     {
       "path": "results/link-macaque.json",
-      "bytes": 34004,
-      "sha256": "9e327582a029521e185f01fa7cd2628c8ad67e7452883b367fe8a667ec8dc622"
+      "sha256": "9e327582a029521e185f01fa7cd2628c8ad67e7452883b367fe8a667ec8dc622",
+      "bytes": 34004
     },
     {
       "path": "results/muscle-pulse.json",
-      "bytes": 9487,
-      "sha256": "8f3b9cd9747d6484592336c573dfb309fcccf8b1ff2fe6ac7df0baf2b61ab965"
+      "sha256": "8f3b9cd9747d6484592336c573dfb309fcccf8b1ff2fe6ac7df0baf2b61ab965",
+      "bytes": 9487
+    },
+    {
+      "path": "results/ndt3-readout-transfer.json",
+      "sha256": "9bd35109c29b66fb8063b1893c6246f8ceb3178d586a8909abd3dccc3e47d7d5",
+      "bytes": 59525
     },
     {
       "path": "results/phrase-policy.json",
-      "bytes": 4283,
-      "sha256": "0453e6b18322f218ed9aa74854011ff3067aa15b817287db586e7c47fe09128b"
+      "sha256": "0453e6b18322f218ed9aa74854011ff3067aa15b817287db586e7c47fe09128b",
+      "bytes": 4283
     },
     {
       "path": "results/simulated-arm.json",
-      "bytes": 8821,
-      "sha256": "5b9c463393ab38a502a4dd7f0a4d4b6cea95501375c7e598982a9ade5cd3945e"
+      "sha256": "5b9c463393ab38a502a4dd7f0a4d4b6cea95501375c7e598982a9ade5cd3945e",
+      "bytes": 8821
     },
     {
       "path": "results/template-mesh.json",
-      "bytes": 1834,
-      "sha256": "30535a5378790b6d6178b692c239b96c1c1feeff548cdc5a77bd7b91d780b6a5"
+      "sha256": "30535a5378790b6d6178b692c239b96c1c1feeff548cdc5a77bd7b91d780b6a5",
+      "bytes": 1834
     },
     {
       "path": "third-party-notices/FiraMath-LICENSE.txt",
-      "bytes": 4367,
-      "sha256": "573c14d3ddf557b59bf1fb5537a116a85f264654cdb9ba194ac305acd8ce5dc6"
+      "sha256": "573c14d3ddf557b59bf1fb5537a116a85f264654cdb9ba194ac305acd8ce5dc6",
+      "bytes": 4367
     },
     {
       "path": "third-party-notices/Noto-OFL.txt",
-      "bytes": 4396,
-      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a"
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "bytes": 4396
     },
     {
       "path": "training-diagnostic-summary.json",
-      "bytes": 15004,
-      "sha256": "8bf7215067a61f7ad3c4b43384f632d28b9c91d571cebf925f8d2f940ea96e64"
+      "sha256": "8bf7215067a61f7ad3c4b43384f632d28b9c91d571cebf925f8d2f940ea96e64",
+      "bytes": 15004
     }
   ],
   "hygrip_evidence": {

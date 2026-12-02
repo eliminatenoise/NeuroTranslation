@@ -6,7 +6,7 @@
       "macro": "EmbRawFrames",
       "value": 75,
       "print": "75",
-      "what": "raw arm commands outside the angular tolerance",
+      "what": "frames with at least one simulated joint beyond the angular tolerance under the original controller",
       "source": {
         "file": "artifacts/motor_transfer_physics_metrics.json",
         "pointer": "/metrics/raw/anatomical_violating_frames_at1mrad"
@@ -17,7 +17,7 @@
       "macro": "EmbCorrectedFrames",
       "value": 0,
       "print": "0",
-      "what": "corrected arm commands outside the same tolerance",
+      "what": "frames with at least one simulated joint beyond the same tolerance under the corrected controller",
       "source": {
         "file": "artifacts/motor_transfer_physics_metrics.json",
         "pointer": "/metrics/corrected/anatomical_violating_frames_at1mrad"
@@ -28,7 +28,7 @@
       "macro": "EmbTotalFrames",
       "value": 500,
       "print": "500",
-      "what": "compared command frames",
+      "what": "simulated frames per controller",
       "source": {
         "file": "artifacts/motor_transfer_physics_metrics.json",
         "pointer": "/frames"

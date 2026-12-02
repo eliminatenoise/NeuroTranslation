@@ -1204,6 +1204,7 @@ IN_PAPERS = {      # study -> digits of its main scores as the NeuroTranslation 
     27: ('1.837', '1.929'), 28: ('5.432', '5.866'), 29: ('3.665', '3.549'),
 }
 LATER_ELSEWHERE = {   # a needle of LATER_ABSENT -> the passages of the 23 November edition where the same characters belong to something else
+    '0.201': ('Earlier full-only fit 0.6028 0.2016',),  # stored EMG error in the FALCON M1-A table
     'ultrasound': ('An ultrasound picture can show how the tissue changed shape.',),  # Section 9 explains the sensor.
     'W-Track': ('Single Day W-Track Learning dataset',),   # the recording's name, for section 7's Next Neuron Prediction test: not the W-track study's forecast
     '4.503': ('34.5038',),            # part of another number: a heel error in section 7's table of walking forecasts

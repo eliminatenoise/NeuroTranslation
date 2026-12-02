@@ -106,7 +106,14 @@ These papers contain no recordings. For each dataset below, this work selected t
 - Made by: Adam G. Rouse and Marc H. Schieber recorded the data, and the archive names them as its authors; the benchmark is by Brianna M. Karpowicz, Joel Ye and colleagues
 - Version and where: DANDI Archive 000941, version 0.241029.1405, <https://doi.org/10.48324/dandi.000941/0.241029.1405>. Benchmark paper: <https://doi.org/10.52202/079017-2439>
 - Licence: CC BY 4.0, as the DANDI record states, <https://creativecommons.org/licenses/by/4.0/>
-- Used for: The earlier decoder of muscle activity from motor-cortex recordings.
+- Used for: The earlier decoder of muscle activity from motor-cortex recordings and the NDT3-supervised readout comparison on macaque L.
+
+### FALCON M1-B reach-to-grasp recordings with muscle signals (N)
+
+- Made by: Adam G. Rouse and Marc H. Schieber, with the FALCON benchmark team.
+- Version and where: DANDI Archive 001209, draft calibration release. [Dandiset](https://dandiarchive.org/dandiset/001209) · [Benchmark paper](https://doi.org/10.52202/079017-2439).
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Used for: The unchanged L-readout test on macaque X and the compact readout fit on X. The papers and their source bundle report aggregate results for the M1 comparisons. No recordings or individual forecasts from those comparisons are distributed.
 
 ### Touch-area (area 2) recordings with whole-arm movement (N)
 
@@ -114,6 +121,15 @@ These papers contain no recordings. For each dataset below, this work selected t
 - Version and where: DANDI Archive 000127, version 0.220113.0359, credited by the archive to Raeed Chowdhury and Lee Miller, <https://doi.org/10.48324/dandi.000127/0.220113.0359>. Paper: <https://doi.org/10.7554/eLife.48198>
 - Licence: CC BY 4.0, as the DANDI record states, <https://creativecommons.org/licenses/by/4.0/>
 - Used for: The earlier touch-area decoders of hand and arm variables.
+
+## Trained models
+
+### Neural Data Transformer 3, M1-tuned weights (N)
+
+- Made by: Joel Ye and colleagues. [Paper](https://papers.nips.cc/paper_files/paper/2025/file/a00000e6a2208172700510bcd69d48e9-Paper-Conference.pdf).
+- Version and where: 45-million-parameter M1-tuned checkpoint at model repository revision `19c5771816b30249fc1d8301d5771c4374ed7e96`. [Pinned weights](https://huggingface.co/joel99/ndt3/tree/19c5771816b30249fc1d8301d5771c4374ed7e96/m1).
+- Licence: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), as listed in the model repository.
+- Used for: A source of calibrated forecasts for fitting and a decoder reference. This release reports aggregate results. It distributes no NDT3 weights or individual forecasts.
 
 ## Simulators and body models
 

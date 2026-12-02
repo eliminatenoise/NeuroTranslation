@@ -21048,13 +21048,13 @@
   "paper_content": {
     "path": "papers/current",
     "manifest": "papers/current/manifest.json",
-    "manifest_sha256": "bb340b9bc9c28c13e74ac8ec3f5ef3a15869e61a1a74b268b2a64b201252945c",
-    "scope": "NeuroTranslation on decoupling intended action from body mechanics, revised 2 December 2026. Technical (63 pages) and Simple (70 pages). Brain2Body retains its 1 December revision, Technical (31 pages) and Simple (35 pages).",
+    "manifest_sha256": "b54d670c57685dd7cb48eeb3147128ba91890aa7ae9cc8999927e8903600bee8",
+    "scope": "NeuroTranslation on decoupling intended action from body mechanics and NDT3-supervised muscle forecasts, revised 2 December 2026. Technical (65 pages) and Simple (73 pages). Brain2Body retains its 1 December revision, Technical (31 pages) and Simple (35 pages).",
     "download_bundle": {
       "path": "downloads/NeuroTranslation-Brain2Body-Papers.zip",
-      "bytes": 914363,
-      "sha256": "3681bb94c2e44303684cccb2eca736c20b2df3b24b5f113fa5147633b49a8b07",
-      "members": 21,
+      "bytes": 944986,
+      "sha256": "b1af26250b589fa07732ab948220a6ac697d31f7a6a5d7ca0a202542c6cb1049",
+      "members": 22,
       "extraction_folder": "NeuroTranslation-Brain2Body-Papers",
       "scope": "Four papers with their reading guides, source credits, font notices, result summaries and checksums."
     }
@@ -21066,15 +21066,15 @@
   },
   "latest_paper_candidate": {
     "manifest": "papers/current/manifest.json",
-    "sha256": "bb340b9bc9c28c13e74ac8ec3f5ef3a15869e61a1a74b268b2a64b201252945c",
+    "sha256": "b54d670c57685dd7cb48eeb3147128ba91890aa7ae9cc8999927e8903600bee8",
     "zip": "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip",
-    "zip_sha256": "3681bb94c2e44303684cccb2eca736c20b2df3b24b5f113fa5147633b49a8b07",
+    "zip_sha256": "b1af26250b589fa07732ab948220a6ac697d31f7a6a5d7ca0a202542c6cb1049",
     "selected_source": {
       "path": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-      "bytes": 2553764,
-      "sha256": "8db598389b3f2a82a1815949c1505a6395cb0f00bc429c17ae53ab7e515c6306",
-      "members": 113,
-      "scope": "Editable source files for all four paper editions (95 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately."
+      "bytes": 2575041,
+      "sha256": "e459b5fe0996cee981e78e47ede01d9920fb3836226586996742048eda2dc5c4",
+      "members": 119,
+      "scope": "Editable source files for all four paper editions (100 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately."
     }
   },
   "latest_contact_force_preview": {

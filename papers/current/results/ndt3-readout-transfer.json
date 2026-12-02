@@ -1,0 +1,1600 @@
+{
+  "study": "NDT3 supervision and cross-animal muscle forecasts",
+  "what": "Descriptive comparisons on previously used FALCON M1-A and M1-B public calibration dates. Equal recording-day weights. The endpoint is future preprocessed EMG. Results do not measure online control or apply to the official benchmark split.",
+  "data_sources": {
+    "L": "https://doi.org/10.48324/dandi.000941/0.241029.1405",
+    "X": "https://dandiarchive.org/dandiset/001209",
+    "benchmark": "https://doi.org/10.52202/079017-2439",
+    "teacher_code": "https://github.com/joel99/ndt3",
+    "teacher_weights": "https://huggingface.co/joel99/ndt3/tree/19c5771816b30249fc1d8301d5771c4374ed7e96"
+  },
+  "roles": {
+    "L": {
+      "fit": [
+        "2012-09-24",
+        "2012-09-26"
+      ],
+      "tune": "2012-09-27",
+      "development": [
+        "2012-10-04",
+        "2012-10-17",
+        "2012-10-24"
+      ]
+    },
+    "X_compact": {
+      "fit": [
+        "2012-12-06",
+        "2012-12-07"
+      ],
+      "tune": "2012-12-10",
+      "development": [
+        "2012-12-13",
+        "2012-12-14",
+        "2012-12-18",
+        "2012-12-19"
+      ]
+    },
+    "X_full": "No new fitting on X for the transported readouts. The existing X input adapter and X scaling were retained."
+  },
+  "method": {
+    "target": "Mean of two consecutive 20 ms bins of 16 acausally processed muscle envelopes, ending 100 ms after issue.",
+    "labels": "Measured value, equally weighted measured and NDT3 forecast, or equally weighted measured and within-day shuffled NDT3 forecast.",
+    "affine_ridge": {
+      "fit_rows_per_animal": 144,
+      "tuning_rows_per_animal": 72,
+      "grid": [
+        0.01,
+        0.1,
+        1,
+        10,
+        100
+      ],
+      "paired_and_measured_selected": "joint/100",
+      "shuffle_selected": "per-muscle/0.01",
+      "shuffle_seed": 20261202
+    },
+    "normalization": "Divide each muscle MAE by its animal-specific original fitting standard deviation and average over muscles.",
+    "r2": "Within each date, one minus the ratio of summed squared error to observed sum of squares around each muscle mean, using varying muscles.",
+    "inference": "Student readouts use frozen NeuroTranslate forecasts only. No new neural-network inference or weight updates.",
+    "exposure": "L development dates appear in upstream NDT3 task-tuned tags. All X dates are absent from those tags. Full pretraining and trial-level exposure are unknown. All development dates were previously used by this project.",
+    "implementation_scope": "Local CPU NDT3 implementation used released task-tuned weights. Parity with original NVIDIA implementation was unverified."
+  },
+  "quantities": {
+    "LScored": 641,
+    "LIssued": 670,
+    "XScored": 898,
+    "XIssued": 936,
+    "XExactCount": 4,
+    "XTrialCount": 40,
+    "LFitCount": 144,
+    "LTuneCount": 72,
+    "LTuneMeasured": 0.43926731550875,
+    "LTunePaired": 0.45743846823389156,
+    "LGain": 14.40230125793403,
+    "LEarlierGain": 7.52518399304703,
+    "LEarlierRecordedIncrease": 2.8638227142375516,
+    "XFrozenGain": 28.38912098043323,
+    "XCompactGain": 18.514789463842554
+  },
+  "observations": {
+    "L": {
+      "method": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history",
+      "counts": {
+        "20121004": {
+          "issued": 226,
+          "scorable": 216,
+          "trials": 10
+        },
+        "20121017": {
+          "issued": 223,
+          "scorable": 213,
+          "trials": 10
+        },
+        "20121024": {
+          "issued": 221,
+          "scorable": 212,
+          "trials": 10
+        }
+      },
+      "equal_day": {
+        "full_original_early": {
+          "normalized_mae": 0.6027697607345512,
+          "mae_recorded": 0.20158847186741888,
+          "variance_weighted_r2": -0.1898606918443632,
+          "rmse_recorded": 0.4074232261748714
+        },
+        "full_original_phase_diverse": {
+          "normalized_mae": 0.6511976786484499,
+          "mae_recorded": 0.24426344847248174,
+          "variance_weighted_r2": -0.050738459974300966,
+          "rmse_recorded": 0.3806948527581307
+        },
+        "teacher_only": {
+          "normalized_mae": 0.41757837721991115,
+          "mae_recorded": 0.14388104790614784,
+          "variance_weighted_r2": 0.2771262742163605,
+          "rmse_recorded": 0.3166087919450636
+        },
+        "full_raw": {
+          "normalized_mae": 0.7425490095326123,
+          "mae_recorded": 0.2974977442440316,
+          "variance_weighted_r2": -0.7740187796775988,
+          "rmse_recorded": 0.4925940923556218
+        },
+        "measured": {
+          "normalized_mae": 0.6511976786484498,
+          "mae_recorded": 0.24426344847248174,
+          "variance_weighted_r2": -0.05073845997430104,
+          "rmse_recorded": 0.3806948527581308
+        },
+        "teacher": {
+          "normalized_mae": 0.5574102271848269,
+          "mae_recorded": 0.20736160831404238,
+          "variance_weighted_r2": 0.08111223141529507,
+          "rmse_recorded": 0.3569940493086876
+        },
+        "shuffled": {
+          "normalized_mae": 0.5914530962677863,
+          "mae_recorded": 0.2210003620881337,
+          "variance_weighted_r2": -0.09342117268757062,
+          "rmse_recorded": 0.38933109831112395
+        },
+        "teacher_same_penalty": {
+          "normalized_mae": 0.5574102271848269,
+          "mae_recorded": 0.20736160831404238,
+          "variance_weighted_r2": 0.08111223141529507,
+          "rmse_recorded": 0.3569940493086876
+        },
+        "fitting_mean": {
+          "normalized_mae": 0.6334236415485279,
+          "mae_recorded": 0.2335763245725353,
+          "variance_weighted_r2": -0.06613541812129031,
+          "rmse_recorded": 0.38569391592309815
+        }
+      },
+      "by_recording": {
+        "20121004": {
+          "full_original_early": {
+            "normalized_mae": 0.5932682874179982,
+            "mae_recorded": 0.205236890978489,
+            "variance_weighted_r2": -0.16592406948816407,
+            "rmse_recorded": 0.430586890555965
+          },
+          "full_original_phase_diverse": {
+            "normalized_mae": 0.632672227967001,
+            "mae_recorded": 0.2337004730059005,
+            "variance_weighted_r2": 0.118872819542444,
+            "rmse_recorded": 0.3743216689204301
+          },
+          "teacher_only": {
+            "normalized_mae": 0.40049815568569413,
+            "mae_recorded": 0.14219541782407583,
+            "variance_weighted_r2": 0.3628226677498808,
+            "rmse_recorded": 0.3183140644417635
+          },
+          "full_raw": {
+            "normalized_mae": 0.7017843293536791,
+            "mae_recorded": 0.26921840879389974,
+            "variance_weighted_r2": -0.2841560595834751,
+            "rmse_recorded": 0.4518919158560864
+          },
+          "measured": {
+            "normalized_mae": 0.632672227967001,
+            "mae_recorded": 0.2337004730059005,
+            "variance_weighted_r2": 0.118872819542444,
+            "rmse_recorded": 0.3743216689204301
+          },
+          "teacher": {
+            "normalized_mae": 0.530409270114403,
+            "mae_recorded": 0.19844914331081046,
+            "variance_weighted_r2": 0.1861703556744504,
+            "rmse_recorded": 0.3597430579468125
+          },
+          "shuffled": {
+            "normalized_mae": 0.5707617517144232,
+            "mae_recorded": 0.209624863056397,
+            "variance_weighted_r2": 0.05342703206068278,
+            "rmse_recorded": 0.3879740856213741
+          },
+          "teacher_same_penalty": {
+            "normalized_mae": 0.530409270114403,
+            "mae_recorded": 0.19844914331081046,
+            "variance_weighted_r2": 0.1861703556744504,
+            "rmse_recorded": 0.3597430579468125
+          },
+          "fitting_mean": {
+            "normalized_mae": 0.6568019271668116,
+            "mae_recorded": 0.24737170042005904,
+            "variance_weighted_r2": -0.07164957729771526,
+            "rmse_recorded": 0.41281176671432174
+          }
+        },
+        "20121017": {
+          "full_original_early": {
+            "normalized_mae": 0.5369922740502218,
+            "mae_recorded": 0.18193935104811493,
+            "variance_weighted_r2": -0.13122814144931771,
+            "rmse_recorded": 0.3696870326916151
+          },
+          "full_original_phase_diverse": {
+            "normalized_mae": 0.6726116479396138,
+            "mae_recorded": 0.25937086065371584,
+            "variance_weighted_r2": -0.20740006418151502,
+            "rmse_recorded": 0.3819308280063049
+          },
+          "teacher_only": {
+            "normalized_mae": 0.3873951780853357,
+            "mae_recorded": 0.13596277901108275,
+            "variance_weighted_r2": 0.23406111667723395,
+            "rmse_recorded": 0.3041978748643614
+          },
+          "full_raw": {
+            "normalized_mae": 0.7416866414126224,
+            "mae_recorded": 0.3065183308143586,
+            "variance_weighted_r2": -0.9587612023282557,
+            "rmse_recorded": 0.486463055957522
+          },
+          "measured": {
+            "normalized_mae": 0.6726116479396137,
+            "mae_recorded": 0.25937086065371584,
+            "variance_weighted_r2": -0.20740006418151524,
+            "rmse_recorded": 0.3819308280063049
+          },
+          "teacher": {
+            "normalized_mae": 0.5530731201339013,
+            "mae_recorded": 0.2132944880467202,
+            "variance_weighted_r2": 0.024357354349037963,
+            "rmse_recorded": 0.34332426951652933
+          },
+          "shuffled": {
+            "normalized_mae": 0.5594070660481754,
+            "mae_recorded": 0.21681895946888172,
+            "variance_weighted_r2": -0.11394886916998437,
+            "rmse_recorded": 0.36685272177448763
+          },
+          "teacher_same_penalty": {
+            "normalized_mae": 0.5530731201339013,
+            "mae_recorded": 0.2132944880467202,
+            "variance_weighted_r2": 0.024357354349037963,
+            "rmse_recorded": 0.34332426951652933
+          },
+          "fitting_mean": {
+            "normalized_mae": 0.573492272901882,
+            "mae_recorded": 0.21620496196659905,
+            "variance_weighted_r2": -0.05813098584908971,
+            "rmse_recorded": 0.35754345560452516
+          }
+        },
+        "20121024": {
+          "full_original_early": {
+            "normalized_mae": 0.6780487207354338,
+            "mae_recorded": 0.21758917357565272,
+            "variance_weighted_r2": -0.2724298645956078,
+            "rmse_recorded": 0.42199575527703415
+          },
+          "full_original_phase_diverse": {
+            "normalized_mae": 0.648309160038735,
+            "mae_recorded": 0.23971901175782895,
+            "variance_weighted_r2": -0.06368813528383188,
+            "rmse_recorded": 0.3858320613476572
+          },
+          "teacher_only": {
+            "normalized_mae": 0.46484179788870356,
+            "mae_recorded": 0.15348494688328493,
+            "variance_weighted_r2": 0.2344950382219667,
+            "rmse_recorded": 0.32731443652906583
+          },
+          "full_raw": {
+            "normalized_mae": 0.7841760578315351,
+            "mae_recorded": 0.31675649312383636,
+            "variance_weighted_r2": -1.0791390771210656,
+            "rmse_recorded": 0.539427305253257
+          },
+          "measured": {
+            "normalized_mae": 0.648309160038735,
+            "mae_recorded": 0.23971901175782895,
+            "variance_weighted_r2": -0.06368813528383188,
+            "rmse_recorded": 0.3858320613476573
+          },
+          "teacher": {
+            "normalized_mae": 0.5887482913061762,
+            "mae_recorded": 0.21034119358459644,
+            "variance_weighted_r2": 0.032808984222396864,
+            "rmse_recorded": 0.367914820462721
+          },
+          "shuffled": {
+            "normalized_mae": 0.6441904710407602,
+            "mae_recorded": 0.2365572637391225,
+            "variance_weighted_r2": -0.2197416809534103,
+            "rmse_recorded": 0.41316648753751006
+          },
+          "teacher_same_penalty": {
+            "normalized_mae": 0.5887482913061762,
+            "mae_recorded": 0.21034119358459644,
+            "variance_weighted_r2": 0.032808984222396864,
+            "rmse_recorded": 0.367914820462721
+          },
+          "fitting_mean": {
+            "normalized_mae": 0.6699767245768902,
+            "mae_recorded": 0.23715231133094786,
+            "variance_weighted_r2": -0.06862569121706596,
+            "rmse_recorded": 0.38672652545044756
+          }
+        }
+      }
+    },
+    "X_full": {
+      "method": "Frozen L readouts applied to X-specific full five-pass outputs in original recording context",
+      "counts": {
+        "20121213": {
+          "issued": 234,
+          "scored": 223,
+          "trials_scored": 10,
+          "exact_scorable": 1
+        },
+        "20121214": {
+          "issued": 230,
+          "scored": 221,
+          "trials_scored": 10,
+          "exact_scorable": 1
+        },
+        "20121218": {
+          "issued": 236,
+          "scored": 227,
+          "trials_scored": 10,
+          "exact_scorable": 1
+        },
+        "20121219": {
+          "issued": 236,
+          "scored": 227,
+          "trials_scored": 10,
+          "exact_scorable": 1
+        }
+      },
+      "equal_day": {
+        "l_teacher": {
+          "normalized_mae": 1.1328341721427437,
+          "mae_recorded": 0.34142163942951187,
+          "variance_weighted_r2": -1.654610481252265,
+          "rmse_recorded": 0.5067567899789025
+        },
+        "l_measured": {
+          "normalized_mae": 1.5819302704456555,
+          "mae_recorded": 0.46748867158160606,
+          "variance_weighted_r2": -4.116627569548578,
+          "rmse_recorded": 0.7033475029310199
+        },
+        "l_shuffled": {
+          "normalized_mae": 0.5615697891311314,
+          "mae_recorded": 0.186598771617002,
+          "variance_weighted_r2": 0.06352985382563792,
+          "rmse_recorded": 0.2997096147413182
+        },
+        "l_teacher_same_penalty": {
+          "normalized_mae": 1.1328341721427437,
+          "mae_recorded": 0.34142163942951187,
+          "variance_weighted_r2": -1.654610481252265,
+          "rmse_recorded": 0.5067567899789025
+        },
+        "raw_full": {
+          "normalized_mae": 0.44393145279735247,
+          "mae_recorded": 0.14840114235231977,
+          "variance_weighted_r2": 0.31556496244760524,
+          "rmse_recorded": 0.2549308147644942
+        }
+      },
+      "by_recording": {
+        "20121213": {
+          "l_teacher": {
+            "normalized_mae": 1.2165689345943342,
+            "mae_recorded": 0.3633702037918923,
+            "rmse_recorded": 0.5425471296748074,
+            "variance_weighted_r2": -2.1394267610682065
+          },
+          "l_measured": {
+            "normalized_mae": 1.7206071086859427,
+            "mae_recorded": 0.50909289704077,
+            "rmse_recorded": 0.7773848459447524,
+            "variance_weighted_r2": -5.4453655927282405
+          },
+          "l_shuffled": {
+            "normalized_mae": 0.5501535848009033,
+            "mae_recorded": 0.18169069030239599,
+            "rmse_recorded": 0.27860132571301144,
+            "variance_weighted_r2": 0.17216883344793332
+          },
+          "l_teacher_same_penalty": {
+            "normalized_mae": 1.2165689345943342,
+            "mae_recorded": 0.3633702037918923,
+            "rmse_recorded": 0.5425471296748074,
+            "variance_weighted_r2": -2.1394267610682065
+          },
+          "raw_full": {
+            "normalized_mae": 0.4342352146652128,
+            "mae_recorded": 0.14718572438406363,
+            "rmse_recorded": 0.24593829136486128,
+            "variance_weighted_r2": 0.35489899493226884
+          }
+        },
+        "20121214": {
+          "l_teacher": {
+            "normalized_mae": 1.1679306310696067,
+            "mae_recorded": 0.35969116144794094,
+            "rmse_recorded": 0.5290165746863611,
+            "variance_weighted_r2": -1.5394441823914198
+          },
+          "l_measured": {
+            "normalized_mae": 1.6383662403347325,
+            "mae_recorded": 0.4913165771292046,
+            "rmse_recorded": 0.7375008996628952,
+            "variance_weighted_r2": -3.9354325598802316
+          },
+          "l_shuffled": {
+            "normalized_mae": 0.6119865392615803,
+            "mae_recorded": 0.20509422471269187,
+            "rmse_recorded": 0.32752350365865773,
+            "variance_weighted_r2": 0.026614090179033933
+          },
+          "l_teacher_same_penalty": {
+            "normalized_mae": 1.1679306310696067,
+            "mae_recorded": 0.35969116144794094,
+            "rmse_recorded": 0.5290165746863611,
+            "variance_weighted_r2": -1.5394441823914198
+          },
+          "raw_full": {
+            "normalized_mae": 0.46428083703436407,
+            "mae_recorded": 0.1581171120402851,
+            "rmse_recorded": 0.27745206002723904,
+            "variance_weighted_r2": 0.3014845435666522
+          }
+        },
+        "20121218": {
+          "l_teacher": {
+            "normalized_mae": 1.1074570415440461,
+            "mae_recorded": 0.3252132855523623,
+            "rmse_recorded": 0.5035926244553388,
+            "variance_weighted_r2": -1.297115918636429
+          },
+          "l_measured": {
+            "normalized_mae": 1.5221669545854484,
+            "mae_recorded": 0.4411489948721443,
+            "rmse_recorded": 0.6959655116287438,
+            "variance_weighted_r2": -3.387323186114039
+          },
+          "l_shuffled": {
+            "normalized_mae": 0.5320261970341997,
+            "mae_recorded": 0.17569172631457014,
+            "rmse_recorded": 0.2911683452797111,
+            "variance_weighted_r2": 0.23208613966345804
+          },
+          "l_teacher_same_penalty": {
+            "normalized_mae": 1.1074570415440461,
+            "mae_recorded": 0.3252132855523623,
+            "rmse_recorded": 0.5035926244553388,
+            "variance_weighted_r2": -1.297115918636429
+          },
+          "raw_full": {
+            "normalized_mae": 0.40992895855561057,
+            "mae_recorded": 0.13177215182409732,
+            "rmse_recorded": 0.23111233468191028,
+            "variance_weighted_r2": 0.5161949031834785
+          }
+        },
+        "20121219": {
+          "l_teacher": {
+            "normalized_mae": 1.0393800813629879,
+            "mae_recorded": 0.3174119069258522,
+            "rmse_recorded": 0.45187083109910275,
+            "variance_weighted_r2": -1.642455062913005
+          },
+          "l_measured": {
+            "normalized_mae": 1.4465807781764983,
+            "mae_recorded": 0.4283962172843052,
+            "rmse_recorded": 0.6025387544876885,
+            "variance_weighted_r2": -3.6983889394717995
+          },
+          "l_shuffled": {
+            "normalized_mae": 0.5521128354278423,
+            "mae_recorded": 0.18391844513834993,
+            "rmse_recorded": 0.30154528431389227,
+            "variance_weighted_r2": -0.17674964798787363
+          },
+          "l_teacher_same_penalty": {
+            "normalized_mae": 1.0393800813629879,
+            "mae_recorded": 0.3174119069258522,
+            "rmse_recorded": 0.45187083109910275,
+            "variance_weighted_r2": -1.642455062913005
+          },
+          "raw_full": {
+            "normalized_mae": 0.46728080093422253,
+            "mae_recorded": 0.15652958116083304,
+            "rmse_recorded": 0.2652205729839663,
+            "variance_weighted_r2": 0.08968140810802139
+          }
+        }
+      }
+    },
+    "X_exact": {
+      "method": "Strict-history subset of X full: one matched initial issue per recording",
+      "equal_day": {
+        "l_teacher": {
+          "normalized_mae": 0.5490967123604442,
+          "mae_recorded": 0.17888046753964476,
+          "variance_weighted_r2": null,
+          "rmse_recorded": 0.23543374018302565
+        },
+        "l_measured": {
+          "normalized_mae": 0.7661277648822701,
+          "mae_recorded": 0.2384244132599378,
+          "variance_weighted_r2": null,
+          "rmse_recorded": 0.29693339339787084
+        },
+        "l_shuffled": {
+          "normalized_mae": 0.3702491389678387,
+          "mae_recorded": 0.11922490199206515,
+          "variance_weighted_r2": null,
+          "rmse_recorded": 0.15690621516659092
+        },
+        "l_teacher_same_penalty": {
+          "normalized_mae": 0.5490967123604442,
+          "mae_recorded": 0.17888046753964476,
+          "variance_weighted_r2": null,
+          "rmse_recorded": 0.23543374018302565
+        },
+        "raw_full": {
+          "normalized_mae": 0.2091597731914357,
+          "mae_recorded": 0.07228620042455856,
+          "variance_weighted_r2": null,
+          "rmse_recorded": 0.12147805645716889
+        }
+      },
+      "by_recording": {
+        "20121213": {
+          "l_teacher": {
+            "normalized_mae": 0.5524129161340141,
+            "mae_recorded": 0.17647014479934545,
+            "rmse_recorded": 0.2154255727531508,
+            "variance_weighted_r2": null
+          },
+          "l_measured": {
+            "normalized_mae": 0.7328928625951812,
+            "mae_recorded": 0.22757401196881777,
+            "rmse_recorded": 0.2728862587898189,
+            "variance_weighted_r2": null
+          },
+          "l_shuffled": {
+            "normalized_mae": 0.38621079552657867,
+            "mae_recorded": 0.11777297998701344,
+            "rmse_recorded": 0.1380005277085059,
+            "variance_weighted_r2": null
+          },
+          "l_teacher_same_penalty": {
+            "normalized_mae": 0.5524129161340141,
+            "mae_recorded": 0.17647014479934545,
+            "rmse_recorded": 0.2154255727531508,
+            "variance_weighted_r2": null
+          },
+          "raw_full": {
+            "normalized_mae": 0.16711897434527156,
+            "mae_recorded": 0.056189302806321215,
+            "rmse_recorded": 0.08788814426808228,
+            "variance_weighted_r2": null
+          }
+        },
+        "20121214": {
+          "l_teacher": {
+            "normalized_mae": 0.47187044226232355,
+            "mae_recorded": 0.16157594098870331,
+            "rmse_recorded": 0.23485853750588742,
+            "variance_weighted_r2": null
+          },
+          "l_measured": {
+            "normalized_mae": 0.6391378602302153,
+            "mae_recorded": 0.20524490246947805,
+            "rmse_recorded": 0.2590390653702445,
+            "variance_weighted_r2": null
+          },
+          "l_shuffled": {
+            "normalized_mae": 0.4065953258876126,
+            "mae_recorded": 0.13238924345063818,
+            "rmse_recorded": 0.18101630968385893,
+            "variance_weighted_r2": null
+          },
+          "l_teacher_same_penalty": {
+            "normalized_mae": 0.47187044226232355,
+            "mae_recorded": 0.16157594098870331,
+            "rmse_recorded": 0.23485853750588742,
+            "variance_weighted_r2": null
+          },
+          "raw_full": {
+            "normalized_mae": 0.27376997698689515,
+            "mae_recorded": 0.08777029661685404,
+            "rmse_recorded": 0.15927432199950364,
+            "variance_weighted_r2": null
+          }
+        },
+        "20121218": {
+          "l_teacher": {
+            "normalized_mae": 0.5544887559402019,
+            "mae_recorded": 0.17086593827550003,
+            "rmse_recorded": 0.21863674795829785,
+            "variance_weighted_r2": null
+          },
+          "l_measured": {
+            "normalized_mae": 0.7791858732312369,
+            "mae_recorded": 0.23324788528471274,
+            "rmse_recorded": 0.29196558756313296,
+            "variance_weighted_r2": null
+          },
+          "l_shuffled": {
+            "normalized_mae": 0.34788834796111706,
+            "mae_recorded": 0.11117561729870065,
+            "rmse_recorded": 0.13627472473157165,
+            "variance_weighted_r2": null
+          },
+          "l_teacher_same_penalty": {
+            "normalized_mae": 0.5544887559402019,
+            "mae_recorded": 0.17086593827550003,
+            "rmse_recorded": 0.21863674795829785,
+            "variance_weighted_r2": null
+          },
+          "raw_full": {
+            "normalized_mae": 0.16293175958678285,
+            "mae_recorded": 0.05332944450827953,
+            "rmse_recorded": 0.07081514939194689,
+            "variance_weighted_r2": null
+          }
+        },
+        "20121219": {
+          "l_teacher": {
+            "normalized_mae": 0.6176147351052377,
+            "mae_recorded": 0.2066098460950303,
+            "rmse_recorded": 0.27281410251476657,
+            "variance_weighted_r2": null
+          },
+          "l_measured": {
+            "normalized_mae": 0.9132944634724471,
+            "mae_recorded": 0.2876308533167427,
+            "rmse_recorded": 0.3638426618682869,
+            "variance_weighted_r2": null
+          },
+          "l_shuffled": {
+            "normalized_mae": 0.3403020864960464,
+            "mae_recorded": 0.11556176723190836,
+            "rmse_recorded": 0.17233329854242718,
+            "variance_weighted_r2": null
+          },
+          "l_teacher_same_penalty": {
+            "normalized_mae": 0.6176147351052377,
+            "mae_recorded": 0.2066098460950303,
+            "rmse_recorded": 0.27281410251476657,
+            "variance_weighted_r2": null
+          },
+          "raw_full": {
+            "normalized_mae": 0.23281838184679332,
+            "mae_recorded": 0.09185575776677947,
+            "rmse_recorded": 0.1679346101691427,
+            "variance_weighted_r2": null
+          }
+        }
+      }
+    },
+    "X_compact": {
+      "method": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history",
+      "equal_day": {
+        "x_teacher": {
+          "normalized_mae": 0.44804136121027294,
+          "mae_recorded": 0.15227078983569978,
+          "variance_weighted_r2": 0.2837349021245721,
+          "rmse_recorded": 0.26291081287902496
+        },
+        "x_measured": {
+          "normalized_mae": 0.5498437793339976,
+          "mae_recorded": 0.18605373163617883,
+          "variance_weighted_r2": 0.2467843993339518,
+          "rmse_recorded": 0.2692115303045538
+        },
+        "x_shuffled": {
+          "normalized_mae": 0.45699456742123923,
+          "mae_recorded": 0.15520256279504405,
+          "variance_weighted_r2": 0.2801738770618887,
+          "rmse_recorded": 0.2633523147326877
+        },
+        "x_teacher_same_penalty": {
+          "normalized_mae": 0.44804136121027294,
+          "mae_recorded": 0.15227078983569978,
+          "variance_weighted_r2": 0.2837349021245721,
+          "rmse_recorded": 0.26291081287902496
+        },
+        "raw_compact": {
+          "normalized_mae": 0.4428427459188182,
+          "mae_recorded": 0.14888615118426102,
+          "variance_weighted_r2": 0.31197102227020923,
+          "rmse_recorded": 0.2558405426800674
+        },
+        "x_prior_ridge": {
+          "normalized_mae": 0.5498437793339976,
+          "mae_recorded": 0.18605373163617883,
+          "variance_weighted_r2": 0.24678439933395183,
+          "rmse_recorded": 0.2692115303045538
+        },
+        "x_ndt_only": {
+          "normalized_mae": 0.432612559935821,
+          "mae_recorded": 0.15158100280016817,
+          "variance_weighted_r2": -0.12976035314096968,
+          "rmse_recorded": 0.3315602965894003
+        },
+        "fit_mean": {
+          "normalized_mae": 0.6316411103557196,
+          "mae_recorded": 0.2192666305063653,
+          "variance_weighted_r2": -0.07619588165949903,
+          "rmse_recorded": 0.323524280369343
+        }
+      },
+      "by_recording": {
+        "20121213": {
+          "x_teacher": {
+            "normalized_mae": 0.44194408637432636,
+            "mae_recorded": 0.1494483177731976,
+            "rmse_recorded": 0.24640837196539675,
+            "variance_weighted_r2": 0.35243057671163436
+          },
+          "x_measured": {
+            "normalized_mae": 0.5801471282301749,
+            "mae_recorded": 0.19448972460751407,
+            "rmse_recorded": 0.26751159307234257,
+            "variance_weighted_r2": 0.23676086464404578
+          },
+          "x_shuffled": {
+            "normalized_mae": 0.4319556586228241,
+            "mae_recorded": 0.14828259230672233,
+            "rmse_recorded": 0.2427911848128465,
+            "variance_weighted_r2": 0.3713032077761317
+          },
+          "x_teacher_same_penalty": {
+            "normalized_mae": 0.44194408637432636,
+            "mae_recorded": 0.1494483177731976,
+            "rmse_recorded": 0.24640837196539675,
+            "variance_weighted_r2": 0.35243057671163436
+          },
+          "raw_compact": {
+            "normalized_mae": 0.4304316052067285,
+            "mae_recorded": 0.14689178472480557,
+            "rmse_recorded": 0.24724919475439192,
+            "variance_weighted_r2": 0.3480036157961882
+          },
+          "x_prior_ridge": {
+            "normalized_mae": 0.5801471282301749,
+            "mae_recorded": 0.19448972460751407,
+            "rmse_recorded": 0.26751159307234257,
+            "variance_weighted_r2": 0.23676086464404578
+          },
+          "x_ndt_only": {
+            "normalized_mae": 0.4160467234641871,
+            "mae_recorded": 0.15021438449041064,
+            "rmse_recorded": 0.3312030560578883,
+            "variance_weighted_r2": -0.16994133817644674
+          },
+          "fit_mean": {
+            "normalized_mae": 0.6138589741768863,
+            "mae_recorded": 0.21581767740525773,
+            "rmse_recorded": 0.3158943805905335,
+            "variance_weighted_r2": -0.0642881245457041
+          }
+        },
+        "20121214": {
+          "x_teacher": {
+            "normalized_mae": 0.4815350409956512,
+            "mae_recorded": 0.16241315952597923,
+            "rmse_recorded": 0.280596280974292,
+            "variance_weighted_r2": 0.2855630065439655
+          },
+          "x_measured": {
+            "normalized_mae": 0.6092075619812884,
+            "mae_recorded": 0.20450086474911666,
+            "rmse_recorded": 0.293095324702164,
+            "variance_weighted_r2": 0.2204968137445169
+          },
+          "x_shuffled": {
+            "normalized_mae": 0.4943753062862057,
+            "mae_recorded": 0.16802294284374916,
+            "rmse_recorded": 0.28584863337143995,
+            "variance_weighted_r2": 0.2585662461785784
+          },
+          "x_teacher_same_penalty": {
+            "normalized_mae": 0.4815350409956512,
+            "mae_recorded": 0.16241315952597923,
+            "rmse_recorded": 0.280596280974292,
+            "variance_weighted_r2": 0.2855630065439655
+          },
+          "raw_compact": {
+            "normalized_mae": 0.4693582743135345,
+            "mae_recorded": 0.16027507217193976,
+            "rmse_recorded": 0.27875913830910937,
+            "variance_weighted_r2": 0.2948876201873817
+          },
+          "x_prior_ridge": {
+            "normalized_mae": 0.6092075619812884,
+            "mae_recorded": 0.20450086474911666,
+            "rmse_recorded": 0.293095324702164,
+            "variance_weighted_r2": 0.2204968137445169
+          },
+          "x_ndt_only": {
+            "normalized_mae": 0.43655786959848397,
+            "mae_recorded": 0.1544330075410981,
+            "rmse_recorded": 0.34406152128325124,
+            "variance_weighted_r2": -0.07416827983168317
+          },
+          "fit_mean": {
+            "normalized_mae": 0.657208859529121,
+            "mae_recorded": 0.2269735147223265,
+            "rmse_recorded": 0.3418017644705265,
+            "variance_weighted_r2": -0.06010458697478205
+          }
+        },
+        "20121218": {
+          "x_teacher": {
+            "normalized_mae": 0.43370915421828105,
+            "mae_recorded": 0.14849169638274654,
+            "rmse_recorded": 0.26793036207387516,
+            "variance_weighted_r2": 0.34976842980729805
+          },
+          "x_measured": {
+            "normalized_mae": 0.4948723650663435,
+            "mae_recorded": 0.1700569994821245,
+            "rmse_recorded": 0.2559706642181032,
+            "variance_weighted_r2": 0.4065220601135251
+          },
+          "x_shuffled": {
+            "normalized_mae": 0.43941073571931594,
+            "mae_recorded": 0.14824890233619678,
+            "rmse_recorded": 0.2651017463034508,
+            "variance_weighted_r2": 0.3634253105992905
+          },
+          "x_teacher_same_penalty": {
+            "normalized_mae": 0.43370915421828105,
+            "mae_recorded": 0.14849169638274654,
+            "rmse_recorded": 0.26793036207387516,
+            "variance_weighted_r2": 0.34976842980729805
+          },
+          "raw_compact": {
+            "normalized_mae": 0.4085437122420153,
+            "mae_recorded": 0.13183972214035622,
+            "rmse_recorded": 0.23342571943358498,
+            "variance_weighted_r2": 0.5064608580688077
+          },
+          "x_prior_ridge": {
+            "normalized_mae": 0.49487236506634347,
+            "mae_recorded": 0.1700569994821245,
+            "rmse_recorded": 0.2559706642181032,
+            "variance_weighted_r2": 0.4065220601135252
+          },
+          "x_ndt_only": {
+            "normalized_mae": 0.47767568164945706,
+            "mae_recorded": 0.16302815989707492,
+            "rmse_recorded": 0.35522035669184926,
+            "variance_weighted_r2": -0.14293065626176138
+          },
+          "fit_mean": {
+            "normalized_mae": 0.6492380530372706,
+            "mae_recorded": 0.22586856516231765,
+            "rmse_recorded": 0.3424949621478436,
+            "variance_weighted_r2": -0.06250887199439292
+          }
+        },
+        "20121219": {
+          "x_teacher": {
+            "normalized_mae": 0.4349771632528329,
+            "mae_recorded": 0.14872998566087584,
+            "rmse_recorded": 0.25670823650253594,
+            "variance_weighted_r2": 0.14717759543539044
+          },
+          "x_measured": {
+            "normalized_mae": 0.5151480620581839,
+            "mae_recorded": 0.17516733770596019,
+            "rmse_recorded": 0.2602685392256054,
+            "variance_weighted_r2": 0.12335785883371941
+          },
+          "x_shuffled": {
+            "normalized_mae": 0.46223656905661126,
+            "mae_recorded": 0.15625581369350797,
+            "rmse_recorded": 0.2596676944430137,
+            "variance_weighted_r2": 0.12740074369355403
+          },
+          "x_teacher_same_penalty": {
+            "normalized_mae": 0.4349771632528329,
+            "mae_recorded": 0.14872998566087584,
+            "rmse_recorded": 0.25670823650253594,
+            "variance_weighted_r2": 0.14717759543539044
+          },
+          "raw_compact": {
+            "normalized_mae": 0.4630373919129947,
+            "mae_recorded": 0.1565380256999425,
+            "rmse_recorded": 0.26392811822318346,
+            "variance_weighted_r2": 0.09853199502845944
+          },
+          "x_prior_ridge": {
+            "normalized_mae": 0.5151480620581839,
+            "mae_recorded": 0.17516733770596019,
+            "rmse_recorded": 0.2602685392256054,
+            "variance_weighted_r2": 0.12335785883371941
+          },
+          "x_ndt_only": {
+            "normalized_mae": 0.4001699650311556,
+            "mae_recorded": 0.13864845927208908,
+            "rmse_recorded": 0.29575625232461245,
+            "variance_weighted_r2": -0.1320011382939874
+          },
+          "fit_mean": {
+            "normalized_mae": 0.6062585546796007,
+            "mae_recorded": 0.20840676473555925,
+            "rmse_recorded": 0.29390601426846835,
+            "variance_weighted_r2": -0.11788194312311706
+          }
+        }
+      }
+    }
+  },
+  "numbers": [
+    {
+      "macro": "NdtTransferLScored",
+      "value": 641,
+      "print": "641",
+      "what": "LScored",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/quantities/LScored"
+      },
+      "unit": "count"
+    },
+    {
+      "macro": "NdtTransferLIssued",
+      "value": 670,
+      "print": "670",
+      "what": "LIssued",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/quantities/LIssued"
+      },
+      "unit": "count"
+    },
+    {
+      "macro": "NdtTransferXScored",
+      "value": 898,
+      "print": "898",
+      "what": "XScored",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/quantities/XScored"
+      },
+      "unit": "count"
+    },
+    {
+      "macro": "NdtTransferXIssued",
+      "value": 936,
+      "print": "936",
+      "what": "XIssued",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/quantities/XIssued"
+      },
+      "unit": "count"
+    },
+    {
+      "macro": "NdtTransferXExactCount",
+      "value": 4,
+      "print": "4",
+      "what": "XExactCount",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/quantities/XExactCount"
+      },
+      "unit": "count"
+    },
+    {
+      "macro": "NdtTransferLFitCount",
+      "value": 144,
+      "print": "144",
+      "what": "LFitCount",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/quantities/LFitCount"
+      },
+      "unit": "count"
+    },
+    {
+      "macro": "NdtTransferLTuneCount",
+      "value": 72,
+      "print": "72",
+      "what": "LTuneCount",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/quantities/LTuneCount"
+      },
+      "unit": "count"
+    },
+    {
+      "macro": "NdtTransferLTuneMeasured",
+      "value": 0.43926731550875,
+      "print": "0.4393",
+      "what": "LTuneMeasured",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/quantities/LTuneMeasured"
+      },
+      "unit": "normalized MAE"
+    },
+    {
+      "macro": "NdtTransferLTunePaired",
+      "value": 0.45743846823389156,
+      "print": "0.4574",
+      "what": "LTunePaired",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/quantities/LTunePaired"
+      },
+      "unit": "normalized MAE"
+    },
+    {
+      "macro": "NdtTransferLGain",
+      "value": 14.40230125793403,
+      "print": "14.4",
+      "what": "LGain",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/quantities/LGain"
+      },
+      "unit": "percent change"
+    },
+    {
+      "macro": "NdtTransferLEarlierGain",
+      "value": 7.52518399304703,
+      "print": "7.5",
+      "what": "LEarlierGain",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/quantities/LEarlierGain"
+      },
+      "unit": "percent change"
+    },
+    {
+      "macro": "NdtTransferLEarlierRecordedIncrease",
+      "value": 2.8638227142375516,
+      "print": "2.9",
+      "what": "LEarlierRecordedIncrease",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/quantities/LEarlierRecordedIncrease"
+      },
+      "unit": "percent change"
+    },
+    {
+      "macro": "NdtTransferXFrozenGain",
+      "value": 28.38912098043323,
+      "print": "28.4",
+      "what": "XFrozenGain",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/quantities/XFrozenGain"
+      },
+      "unit": "percent change"
+    },
+    {
+      "macro": "NdtTransferXCompactGain",
+      "value": 18.514789463842554,
+      "print": "18.5",
+      "what": "XCompactGain",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/quantities/XCompactGain"
+      },
+      "unit": "percent change"
+    },
+    {
+      "macro": "NdtTransferLMeasuredNormalized",
+      "value": 0.6511976786484498,
+      "print": "0.6512",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Measured-only fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/measured/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferLMeasuredRecorded",
+      "value": 0.24426344847248174,
+      "print": "0.2443",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Measured-only fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/measured/mae_recorded"
+      },
+      "unit": "stored EMG units"
+    },
+    {
+      "macro": "NdtTransferLMeasuredRtwo",
+      "value": -0.05073845997430104,
+      "print": "-0.0507",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Measured-only fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/measured/variance_weighted_r2"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferLPairedNormalized",
+      "value": 0.5574102271848269,
+      "print": "0.5574",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Paired NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/teacher/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferLPairedRecorded",
+      "value": 0.20736160831404238,
+      "print": "0.2074",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Paired NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/teacher/mae_recorded"
+      },
+      "unit": "stored EMG units"
+    },
+    {
+      "macro": "NdtTransferLPairedRtwo",
+      "value": 0.08111223141529507,
+      "print": "0.0811",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Paired NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/teacher/variance_weighted_r2"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferLShuffledNormalized",
+      "value": 0.5914530962677863,
+      "print": "0.5915",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Shuffled NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/shuffled/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferLShuffledRecorded",
+      "value": 0.2210003620881337,
+      "print": "0.2210",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Shuffled NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/shuffled/mae_recorded"
+      },
+      "unit": "stored EMG units"
+    },
+    {
+      "macro": "NdtTransferLShuffledRtwo",
+      "value": -0.09342117268757062,
+      "print": "-0.0934",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Shuffled NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/shuffled/variance_weighted_r2"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferLEarlierNormalized",
+      "value": 0.6027697607345512,
+      "print": "0.6028",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Earlier full-only fit (different issue schedule)",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/full_original_early/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferLEarlierRecorded",
+      "value": 0.20158847186741888,
+      "print": "0.2016",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Earlier full-only fit (different issue schedule)",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/full_original_early/mae_recorded"
+      },
+      "unit": "stored EMG units"
+    },
+    {
+      "macro": "NdtTransferLEarlierRtwo",
+      "value": -0.1898606918443632,
+      "print": "-0.1899",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Earlier full-only fit (different issue schedule)",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/full_original_early/variance_weighted_r2"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferLNdtOnlyNormalized",
+      "value": 0.41757837721991115,
+      "print": "0.4176",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Calibrated NDT3 alone",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/teacher_only/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferLNdtOnlyRecorded",
+      "value": 0.14388104790614784,
+      "print": "0.1439",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Calibrated NDT3 alone",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/teacher_only/mae_recorded"
+      },
+      "unit": "stored EMG units"
+    },
+    {
+      "macro": "NdtTransferLNdtOnlyRtwo",
+      "value": 0.2771262742163605,
+      "print": "0.2771",
+      "what": "Frozen full five-pass NeuroTranslate 0.1; 320 ms cortical history: Calibrated NDT3 alone",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/L/equal_day/teacher_only/variance_weighted_r2"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXFullOriginalNormalized",
+      "value": 0.44393145279735247,
+      "print": "0.4439",
+      "what": "Frozen L readouts applied to X-specific full five-pass outputs in original recording context: Original X full",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_full/equal_day/raw_full/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXFullOriginalRecorded",
+      "value": 0.14840114235231977,
+      "print": "0.1484",
+      "what": "Frozen L readouts applied to X-specific full five-pass outputs in original recording context: Original X full",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_full/equal_day/raw_full/mae_recorded"
+      },
+      "unit": "stored EMG units"
+    },
+    {
+      "macro": "NdtTransferXFullOriginalRtwo",
+      "value": 0.31556496244760524,
+      "print": "0.3156",
+      "what": "Frozen L readouts applied to X-specific full five-pass outputs in original recording context: Original X full",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_full/equal_day/raw_full/variance_weighted_r2"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXFullMeasuredNormalized",
+      "value": 1.5819302704456555,
+      "print": "1.5819",
+      "what": "Frozen L readouts applied to X-specific full five-pass outputs in original recording context: L measured-only fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_full/equal_day/l_measured/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXFullMeasuredRecorded",
+      "value": 0.46748867158160606,
+      "print": "0.4675",
+      "what": "Frozen L readouts applied to X-specific full five-pass outputs in original recording context: L measured-only fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_full/equal_day/l_measured/mae_recorded"
+      },
+      "unit": "stored EMG units"
+    },
+    {
+      "macro": "NdtTransferXFullMeasuredRtwo",
+      "value": -4.116627569548578,
+      "print": "-4.1166",
+      "what": "Frozen L readouts applied to X-specific full five-pass outputs in original recording context: L measured-only fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_full/equal_day/l_measured/variance_weighted_r2"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXFullPairedNormalized",
+      "value": 1.1328341721427437,
+      "print": "1.1328",
+      "what": "Frozen L readouts applied to X-specific full five-pass outputs in original recording context: L paired NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_full/equal_day/l_teacher/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXFullPairedRecorded",
+      "value": 0.34142163942951187,
+      "print": "0.3414",
+      "what": "Frozen L readouts applied to X-specific full five-pass outputs in original recording context: L paired NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_full/equal_day/l_teacher/mae_recorded"
+      },
+      "unit": "stored EMG units"
+    },
+    {
+      "macro": "NdtTransferXFullPairedRtwo",
+      "value": -1.654610481252265,
+      "print": "-1.6546",
+      "what": "Frozen L readouts applied to X-specific full five-pass outputs in original recording context: L paired NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_full/equal_day/l_teacher/variance_weighted_r2"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXFullShuffledNormalized",
+      "value": 0.5615697891311314,
+      "print": "0.5616",
+      "what": "Frozen L readouts applied to X-specific full five-pass outputs in original recording context: L shuffled NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_full/equal_day/l_shuffled/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXFullShuffledRecorded",
+      "value": 0.186598771617002,
+      "print": "0.1866",
+      "what": "Frozen L readouts applied to X-specific full five-pass outputs in original recording context: L shuffled NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_full/equal_day/l_shuffled/mae_recorded"
+      },
+      "unit": "stored EMG units"
+    },
+    {
+      "macro": "NdtTransferXFullShuffledRtwo",
+      "value": 0.06352985382563792,
+      "print": "0.0635",
+      "what": "Frozen L readouts applied to X-specific full five-pass outputs in original recording context: L shuffled NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_full/equal_day/l_shuffled/variance_weighted_r2"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXExactOriginalNormalized",
+      "value": 0.2091597731914357,
+      "print": "0.2092",
+      "what": "Strict-history subset of X full: one matched initial issue per recording: Original X full",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_exact/equal_day/raw_full/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXExactMeasuredNormalized",
+      "value": 0.7661277648822701,
+      "print": "0.7661",
+      "what": "Strict-history subset of X full: one matched initial issue per recording: L measured-only fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_exact/equal_day/l_measured/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXExactPairedNormalized",
+      "value": 0.5490967123604442,
+      "print": "0.5491",
+      "what": "Strict-history subset of X full: one matched initial issue per recording: L paired NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_exact/equal_day/l_teacher/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXExactShuffledNormalized",
+      "value": 0.3702491389678387,
+      "print": "0.3702",
+      "what": "Strict-history subset of X full: one matched initial issue per recording: L shuffled NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_exact/equal_day/l_shuffled/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXCompactOriginalNormalized",
+      "value": 0.4428427459188182,
+      "print": "0.4428",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: Original X compact",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/raw_compact/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXCompactOriginalRecorded",
+      "value": 0.14888615118426102,
+      "print": "0.1489",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: Original X compact",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/raw_compact/mae_recorded"
+      },
+      "unit": "stored EMG units"
+    },
+    {
+      "macro": "NdtTransferXCompactOriginalRtwo",
+      "value": 0.31197102227020923,
+      "print": "0.3120",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: Original X compact",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/raw_compact/variance_weighted_r2"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXCompactMeasuredNormalized",
+      "value": 0.5498437793339976,
+      "print": "0.5498",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: X measured-only fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/x_measured/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXCompactMeasuredRecorded",
+      "value": 0.18605373163617883,
+      "print": "0.1861",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: X measured-only fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/x_measured/mae_recorded"
+      },
+      "unit": "stored EMG units"
+    },
+    {
+      "macro": "NdtTransferXCompactMeasuredRtwo",
+      "value": 0.2467843993339518,
+      "print": "0.2468",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: X measured-only fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/x_measured/variance_weighted_r2"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXCompactPairedNormalized",
+      "value": 0.44804136121027294,
+      "print": "0.4480",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: X paired NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/x_teacher/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXCompactPairedRecorded",
+      "value": 0.15227078983569978,
+      "print": "0.1523",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: X paired NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/x_teacher/mae_recorded"
+      },
+      "unit": "stored EMG units"
+    },
+    {
+      "macro": "NdtTransferXCompactPairedRtwo",
+      "value": 0.2837349021245721,
+      "print": "0.2837",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: X paired NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/x_teacher/variance_weighted_r2"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXCompactShuffledNormalized",
+      "value": 0.45699456742123923,
+      "print": "0.4570",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: X shuffled NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/x_shuffled/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXCompactShuffledRecorded",
+      "value": 0.15520256279504405,
+      "print": "0.1552",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: X shuffled NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/x_shuffled/mae_recorded"
+      },
+      "unit": "stored EMG units"
+    },
+    {
+      "macro": "NdtTransferXCompactShuffledRtwo",
+      "value": 0.2801738770618887,
+      "print": "0.2802",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: X shuffled NDT3 fit",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/x_shuffled/variance_weighted_r2"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXCompactNdtOnlyNormalized",
+      "value": 0.432612559935821,
+      "print": "0.4326",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: Calibrated NDT3 alone",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/x_ndt_only/normalized_mae"
+      },
+      "unit": "dimensionless"
+    },
+    {
+      "macro": "NdtTransferXCompactNdtOnlyRecorded",
+      "value": 0.15158100280016817,
+      "print": "0.1516",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: Calibrated NDT3 alone",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/x_ndt_only/mae_recorded"
+      },
+      "unit": "stored EMG units"
+    },
+    {
+      "macro": "NdtTransferXCompactNdtOnlyRtwo",
+      "value": -0.12976035314096968,
+      "print": "-0.1298",
+      "what": "X-only compact NeuroTranslate 0.1 refit; 320 ms cortical history: Calibrated NDT3 alone",
+      "source": {
+        "file": "results-public/ndt3-readout-transfer.json",
+        "pointer": "/observations/X_compact/equal_day/x_ndt_only/variance_weighted_r2"
+      },
+      "unit": "dimensionless"
+    }
+  ]
+}
