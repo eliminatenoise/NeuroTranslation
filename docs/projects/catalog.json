@@ -1,0 +1,40 @@
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://eliminatenoise.github.io/NeuroTranslation/projects/catalog.json",
+  "version": "1.0",
+  "name": "EliminateNoise project resources",
+  "url": "https://eliminatenoise.github.io/NeuroTranslation/projects/",
+  "description": "Choose a project in hasPart and open its @id. Each potentialAction gives a task, an HTTPS address and the response format. Fetch the resource with GET.",
+  "subjectOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "Python reader for the project catalog",
+    "codeRepository": "https://github.com/eliminatenoise/NeuroTranslation/blob/main/tools/read_project_resource.py"
+  },
+  "hasPart": [
+    {
+      "@type": "CollectionPage",
+      "identifier": "NeuroTranslation",
+      "name": "NeuroTranslation",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json"
+    },
+    {
+      "@type": "CollectionPage",
+      "identifier": "NeuroSurge",
+      "name": "NeuroSurge",
+      "@id": "https://eliminatenoise.github.io/NeuroSurge/agent-resources.json"
+    },
+    {
+      "@type": "CollectionPage",
+      "identifier": "Interoceptomics",
+      "name": "Interoceptomics",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json"
+    },
+    {
+      "@type": "CollectionPage",
+      "identifier": "Papers-and-Publications",
+      "name": "Papers & Publications",
+      "@id": "https://eliminatenoise.github.io/Papers-and-Publications/agent-resources.json"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json",
+  "version": "1.0",
+  "name": "NeuroTranslation",
+  "description": "Find NeuroTranslate 0.1 walking weights, try a compact 0.0 forecast and inspect the recordings used to compare methods. The physics guide distinguishes the proposed transfer between bodies from the simulated and recorded examples.",
+  "url": "https://eliminatenoise.github.io/NeuroTranslation/",
+  "isPartOf": {
+    "@id": "https://eliminatenoise.github.io/NeuroTranslation/projects/catalog.json"
+  },
+  "isBasedOn": "https://github.com/eliminatenoise/NeuroTranslation",
+  "isAccessibleForFree": true,
+  "conditionsOfAccess": "Use HTTP GET without signing in. Check the linked credits before reusing a resource. The project dedicates its own material under CC0. Outside material retains its source terms.",
+  "license": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/LICENSE",
+  "usageInfo": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/docs/RIGHTS.md",
+  "potentialAction": [
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#models",
+      "identifier": "models",
+      "name": "Browse the public model directory",
+      "description": "Follow a model link under Current downloads to find its setup guide, weights and worked examples. Resolve relative links from the models directory in the repository.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/models/README.md",
+        "contentType": "text/plain"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#research-edition-release",
+      "identifier": "research-edition-release",
+      "name": "Find the NeuroTranslate 0.1 Research Edition walking checkpoint",
+      "description": "Read body for setup and the separate base revision. In assets, find the ZIP download address, byte count and SHA-256 digest. The release includes the fitted weights and local runner.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://api.github.com/repos/eliminatenoise/NeuroTranslation/releases/tags/expanded-walking-2026-11-24",
+        "contentType": "application/json"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#research-edition-results",
+      "identifier": "research-edition-results",
+      "name": "Inspect the walking checkpoint and its evaluation",
+      "description": "Parse the JSON fields checkpoint, recordings, validation_replay and scope. The evaluation used a previously studied validation subset.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/benchmarks/expanded-walking-research/RESULTS.json",
+        "contentType": "text/plain"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#compact-demo",
+      "identifier": "compact-demo",
+      "name": "Open the NeuroTranslate 0.0 example",
+      "description": "Choose a task and change an earlier input to see the forecast update in the browser.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#compact-inputs",
+      "identifier": "compact-inputs",
+      "name": "Read example inputs for NeuroTranslate 0.0",
+      "description": "Parse examples in this JSON file to inspect the input arrays. The histories were invented to illustrate input units.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/models/neurotranslate-0.0/joint_alpha/example.json",
+        "contentType": "text/plain"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#physics",
+      "identifier": "physics",
+      "name": "Read the physics and body-transfer guide",
+      "description": "The guide describes proposed uses of a physics engine and links to the simulated arm and walking studies.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/models/neuromechanics/README.md",
+        "contentType": "text/plain"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#simulated-arm",
+      "identifier": "simulated-arm",
+      "name": "Read the simulated arm results",
+      "description": "Parse numbers, limits and credit in the JSON. A fixed rule mapped a decoder output to a simulated arm.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/papers/current/results/simulated-arm.json",
+        "contentType": "text/plain"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#turning-lift",
+      "identifier": "turning-lift",
+      "name": "Open the turning-lift study",
+      "description": "Compare forecasts of where the right wrist moves in 100 milliseconds.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/kuopio-turning-lift/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#turning-lift-results",
+      "identifier": "turning-lift-results",
+      "name": "Read the turning-lift errors",
+      "description": "Read measurement for the target, confirmation for the people evaluated, and mean_errors_by_forecast for the errors in millimetres. The source object names the data licence and original recordings.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/kuopio-turning-lift/results.json",
+        "contentType": "application/json"
+      }
+    }
+  ]
+}
