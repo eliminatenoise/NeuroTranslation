@@ -530,6 +530,8 @@ After its first five fits, all in the table, the general model learned two datas
 
 ### Published after this page was last written
 
+- **[Force forecasts across labs](delayed-floor-force/)** (`delayed-floor-force/`). Published after this page was last written: its own page has the result, and it is in none of the counts above.
+
 - **[Forecasting ankle load from surface EMG](maribor-ankle-load/)** (`maribor-ankle-load/`). Published after this page was last written: its own page has the result, and it is in none of the counts above.
 
 ## Whose recordings these are
