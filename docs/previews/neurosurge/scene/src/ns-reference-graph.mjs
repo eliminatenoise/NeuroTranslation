@@ -230,7 +230,7 @@ export function clearObjectCarry(state) {
  * The pick event has the SAME ordering as the existing activity gaze event: first at equal timestamps.
  * Keys use only their held-time coverage times the App's existing poseDt/wallDt ratio. */
 export function stepObjectCarry(previous, { pick = null, events = [], gazeAt = 0, axes = { x: 0, z: 0 }, wallDt = 0, poseDt = 0,
-  origin, look, brainView, brainTransform, brainCentre, brainTranslation, brainFrame, referenceOrigin, viewport, constrainBrainMovement = null } = {}) {
+  origin, orbitCentre = null, look, brainView, brainTransform, brainCentre, brainTranslation, brainFrame, referenceOrigin, viewport, constrainBrainMovement = null } = {}) {
   const prior = previous || initialObjectCarry(), o = vec(origin, 'active camera origin');
   if (!look || !Number.isFinite(look.yaw) || !Number.isFinite(look.pitch)) fail('finite active carry look required');
   if (!Array.isArray(events) || !Number.isFinite(wallDt) || wallDt < 0 || !Number.isFinite(poseDt) || poseDt < 0 || poseDt > wallDt || !Number.isFinite(gazeAt) || gazeAt < 0) fail('original carry event timing required');
@@ -264,7 +264,10 @@ export function stepObjectCarry(previous, { pick = null, events = [], gazeAt = 0
   const bounds = { brainKeyFarOffsetM: keyBudgetM, originalMinBrainDistanceM: minimum, originalReachM: reach, originalClearanceM: clearance, cameraReferenceShiftM: cameraShift, initialReferenceOriginM: reference, baselineClearanceLowerBoundM: minimum - cameraShift, unchangedRequiredMinimumM: reach + clearance, clearanceStatus: 'near bound checked against actual transformed source sample balls; global scalar is context only' };
   let heldPoseS = 0, clamped = false, selected = null, brainClearance = null, refused = null;
   let carryLook = prior.lastLook ? { ...prior.lastLook } : { ...look };
-  let carryOrigin = prior.lastOrigin ? vec(prior.lastOrigin, 'previous active camera origin') : o.slice();
+  // Screen bounds and keyboard translation still use the eye. Mouse rotation
+  // swings the held centre about the measured middle of the player's torso.
+  const pivot = orbitCentre ? vec(orbitCentre, 'torso orbit centre') : o;
+  let carryOrigin = prior.lastOrbitCentre ? vec(prior.lastOrbitCentre, 'previous torso centre') : pivot.slice();
 
   // this overturns the R558 rule that a carried mirror body never leaves the ground): a held mirror body follows the
   // whole look about the eye (its turn AND its up / down), exactly as the held brain does. W/A/S/D still move it level
@@ -369,7 +372,7 @@ export function stepObjectCarry(previous, { pick = null, events = [], gazeAt = 0
   for (const ev of timeline) {
     hold(ev.at - cursor); cursor = ev.at;
     if (ev.type === 'pick') {
-      carryLook = { ...look }; carryOrigin = o.slice(); followMirror();
+      carryLook = { ...look }; carryOrigin = pivot.slice(); followMirror();
       if (mirror && ev.value && ev.value.mirrorEnvelope) {
         const radius = ev.value.mirrorEnvelope.radiusM;
         if (!(Number.isFinite(radius) && radius > 0)) fail('complete current mirror radius required');
@@ -416,7 +419,7 @@ export function stepObjectCarry(previous, { pick = null, events = [], gazeAt = 0
     timing: 'Original grasp (Space)/pick timestamps and held coverage; keys use the same current-camera frame snapshot as the arm, mirror mouse-anchor follows the gaze event; no second activity/time advance',
     scope: 'Engineering limits/source clearance only; actual source/current-pose/native/wholebody/normalmechanics qualification remains open' };
   if (!held) keyVel = [0, 0];
-  return { state: { held, target, lastPick, lastLook: { ...look }, lastOrigin: o.slice(), brainKeyOffset: keys, keyVel, mirror, diagnostic }, brainMovementWorld, mirrorWorldCentre: mirror ? mirror.centreWorldM.slice() : null, diagnostic };
+  return { state: { held, target, lastPick, lastLook: { ...look }, lastOrigin: o.slice(), lastOrbitCentre:pivot.slice(), brainKeyOffset: keys, keyVel, mirror, diagnostic }, brainMovementWorld, mirrorWorldCentre: mirror ? mirror.centreWorldM.slice() : null, diagnostic };
 }
 
 export function translateBrainRecord(record, state, initialOrigin) {

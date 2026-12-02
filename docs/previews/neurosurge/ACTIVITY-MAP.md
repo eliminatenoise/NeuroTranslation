@@ -1,6 +1,6 @@
 # Movement recordings and game pathways
 
-In the game, select **Recorded activity and forecasts** to open the recorded data and model examples. **Recorded wrist** plays a measured right-wrist movement. **Game pathways** sends the selected movement through the game’s avatar controller. Esc returns focus to play. Press **M** for the electrical map. Press **C** and select **Start camera** when you want to follow visible arms or knees.
+In the game, select **Recorded activity and forecasts** to open the recorded data and model examples. **Recorded wrist** plays a measured right-wrist movement. **Game pathways** sends the selected movement through the game’s avatar controller. Esc returns focus to play. Press **C** and select **Start camera** when you want to follow visible arms or knees.
 
 ## Rat brain activity
 

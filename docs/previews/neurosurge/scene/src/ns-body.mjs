@@ -3837,22 +3837,8 @@ export const BODY_POSTURES = deepFreezeRig({
   // The reclined pose combines trunk extension and a backward lean.
 
 
-  // (r_pronation 0) and both legs at the limb turn's underside end (leg_turn 25: the feet 45 degrees outward, a V;
-  // ns-dance LEG_TURN_ENDS, DANCE_UNDERSIDE), the
-
-
-  // 18 November 2026, late (the whole arm turns over in the limb switch, ns-dance ARM_TURN): the right upper arm starts
-  // at the underside end of its own turn (r_shoulder_rot 35 outward), with the palm up.
-
-  // times as long, and at 37 degrees their hands rose into the motor strip in the start picture (your fingertips over the
-  // face areas, the mirror body's hands over the leg and trunk areas, whose labels then had no place). The upper arm
-  // now starts 33 degrees forward of the trunk and 5 out (37 and 8 before): the hands lie a little lower and nearer the
-  // thighs, still stretched out along the body toward the knees, and the mirror body's hands come in beside its waist,
-  // clear of the strip (ns-arm FREE_HAND.startBodyM is turned the same way for the left arm). Tried: 27 forward (the
-  // hands clear of the strip, but the mirror body's hands then lay against its own side arrows, and turning the mirror
-  // body and back re-planned its up arrow a pixel aside: tests/browser-mirror-compass.mjs failed); 30 the same; 33 with
-  // 8 out (the mirror body's hands on the edge of the arm areas: the start check's limit exactly).
-  open: { pelvic_tilt: 55, neck_flex: 40, trunk_flex: -5, hip_abd_L: 7, hip_abd_R: 7, knee_ext_L: -6, knee_ext_R: -6, leg_turn_L: 25, leg_turn_R: 25, r_shoulder_flex: 33, r_shoulder_abd: 5, r_elbow_flex: 8, r_pronation: 0, r_shoulder_rot: 35 },
+  // The shoulders and hips start turned inward, with the backs of the hands facing the player.
+  open: { pelvic_tilt: 55, neck_flex: 40, trunk_flex: -5, hip_abd_L: 7, hip_abd_R: 7, knee_ext_L: -6, knee_ext_R: -6, hip_rot_L: -15, hip_rot_R: -15, leg_turn_L: -25, leg_turn_R: -25, r_shoulder_flex: 33, r_shoulder_abd: 5, r_elbow_flex: 8, r_pronation: 145, r_shoulder_rot: -15 },
   seated: {
     hip_flex_L: 95, hip_flex_R: 95, knee_ext_L: -45, knee_ext_R: -45, ankle_dorsi_L: -15, ankle_dorsi_R: -15,
     r_shoulder_flex: 15, r_shoulder_abd: 15, r_elbow_flex: 85, r_pronation: 115, r_wrist_flex: 10, r_grasp: 20
@@ -3938,7 +3924,7 @@ export const BODY_POSTURE_LIMITS = deepFreezeRig({
 export const DEFAULT_BODY_POSTURE = 'open';
 /** Plain-language posture lines for the HUD / Esc page. */
 export const BODY_POSTURE_TEXT = Object.freeze({
-  open: 'Your body is slumped back as on a sofa (none is drawn): pelvis rolled under, upper back straight and leaning back, head bowed, legs and arms stretched out, palms up. Your chest, belly, arms and legs lie in view in front of the brain.',
+  open: 'Your body is slumped back as on a sofa (none is drawn): pelvis rolled under, upper back straight and leaning back, head bowed, legs and arms stretched out, with the backs of the hands and tops of the feet in view. Your chest, belly, arms and legs lie in view in front of the brain.',
   seated: 'Your body sits still (no chair is drawn). Your right forearm rests forward, as if on an armrest. Look down to see your chest, lap, knees and feet. Look right and a little down to see your right arm.',
   anatomical: 'Your simulated body stands still with its arms at its sides.'
 });

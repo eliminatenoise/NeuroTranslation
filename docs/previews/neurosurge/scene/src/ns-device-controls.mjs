@@ -5,7 +5,7 @@ const DIRECTIONS = {
 };
 const BUTTON = {
   activate: 0, back: 1, command: 2, view: 3, previousLimb: 4, nextLimb: 5,
-  grip: 7, camera: 8, pause: 9, map: 10, up: 12, down: 13, previous: 14, next: 15,
+  grip: 7, camera: 8, pause: 9, up: 12, down: 13, previous: 14, next: 15,
 };
 const REST = Object.freeze({x: 0, z: 0});
 const limit = value => Math.max(-1, Math.min(1, value));
@@ -216,7 +216,7 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
       padAxes = x || y ? {x, z: -y} : REST;
       if (padAxes !== REST) performFromGamepad('intent');
       if (lookX || lookY) performFromGamepad('look', [lookX * seconds * LOOK_PIXELS_PER_SECOND, lookY * seconds * LOOK_PIXELS_PER_SECOND]);
-      for (const action of ['previousLimb','nextLimb','previous','next','up','down','activate','view','map']) {
+      for (const action of ['previousLimb','nextLimb','previous','next','up','down','activate','view']) {
         if (pressed(action)) performFromGamepad(action);
       }
       if (pressed('grip')) onGamepadInput?.();

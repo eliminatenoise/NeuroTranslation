@@ -1,3 +1,5 @@
+import {createTissueTap} from './ns-tissue-tap.mjs';
+import { patchMappedDepth, createMappedLight, MAPPED_EYE_SHARE } from './ns-mapped-light.mjs';
 import {mobileDisplay, nativePixelRatio} from './ns-mobile-display.mjs';
 import {createCanvasSceneRenderer} from './ns-scene-canvas.mjs';
 
@@ -179,7 +181,7 @@ import {
   // 18 November (MAP): the shudder of a switched-on area's tissue and the blink of its light (shared with the links).
   shudderGlsl, powerUpEnvelope
 } from './ns-colors.mjs';
-import { STRAND, strikeLinks, strandSeed, strandPath, surfaceContact, burstPhase, digitPart, digitSurface, graspFlight, INFUSION_GLSL, patchElectricEye } from './ns-electricity.mjs';
+import { STRAND, strandSeed, strandPath, surfaceContact, burstPhase, digitPart, digitSurface, graspFlight, INFUSION_GLSL, patchElectricEye } from './ns-electricity.mjs';
 import { ACTIVATION_WAVE_SECONDS, activationSurfaceDistances, activationWaveGain, activationWaveMask, activationWaveRadius } from './ns-activation-wave.mjs';
 // 18 November (MAP): the links between an area and its body part (looked at, switched on, named from a muscle).
 import { LINKS, linkPulsePhase, midlineCrossing, crossKnotWeight, LIGHT_BEAM, beamKeySeen } from './ns-links.mjs';
@@ -4374,7 +4376,7 @@ export function normaliseGlowLinks(links) {
     if (!(level >= GLOW_LINK.minLevel)) continue;
     const body = asMap(l.bodyMeshIds), colorBody = l.colorMeshIds ? asMap(l.colorMeshIds) : body;
     // R558 (Space dance): line false = a colour-only link (its muscles take the area's colour; no line is drawn).
-    out.push({ key: typeof l.key === 'string' && l.key ? l.key : l.regionId, regionId: l.regionId, level, hint: l.hint === true, line: l.line !== false, body, colorBody, armKeys: asMap(l.armMuscleKeys),
+    out.push({ key: typeof l.key === 'string' && l.key ? l.key : l.regionId, regionId: l.regionId, level, hint: l.hint === true, line: l.line !== false, ...(typeof l.targetMuscleId === 'string' && l.targetMuscleId ? {targetMuscleId:l.targetMuscleId} : {}), body, colorBody, armKeys: asMap(l.armMuscleKeys),
       actionId: typeof l.actionId === 'string' && l.actionId ? l.actionId : null, // 19 November 2026: the movement, for the light beam's end on the strip (its key)
       hover: l.hover === true, reverse: l.reverse === true, // 18 November (MAP): a looked-at area's soft link / a link named from a muscle
       armNames: Array.isArray(l.armMuscleNames) ? l.armMuscleNames.filter(s => typeof s === 'string' && s).map(s => s.toLowerCase()) : [] });
@@ -4395,7 +4397,7 @@ export function glowLinksForScene(links, { bodyDrives = null } = {}) {
     const level = Number.isFinite(l.level) ? l.level : 0;
     if (l.isLeftArm) {
       const names = [...(Array.isArray(l.meshNames) ? l.meshNames : []), ...(Array.isArray(l.muscles) ? l.muscles : [])];
-      out.push({ key: l.key || l.regionId, regionId: l.regionId, level, hint: l.hint === true, hover: l.hover === true, actionId: typeof l.actionId === 'string' ? l.actionId : null, armMuscleKeys: Array.isArray(l.catalog) ? l.catalog : [], armMuscleNames: names });
+      out.push({ key: l.key || l.regionId, regionId: l.regionId, level, hint: l.hint === true, hover: l.hover === true, ...(l.targetMuscleId ? {targetMuscleId:l.targetMuscleId} : {}), actionId: typeof l.actionId === 'string' ? l.actionId : null, armMuscleKeys: Array.isArray(l.catalog) ? l.catalog : [], armMuscleNames: names });
       continue;
     }
     let ids = {};
@@ -4409,7 +4411,7 @@ export function glowLinksForScene(links, { bodyDrives = null } = {}) {
       // antagonists' 0.08 display floor (below the glow onset anyway).
       if (v >= 0.2 * top) color[id] = v / (top || 1);
     }
-    out.push({ key: l.key || l.regionId, regionId: l.regionId, level, hint: l.hint === true, hover: l.hover === true, actionId: typeof l.actionId === 'string' ? l.actionId : null, bodyMeshIds: keep, colorMeshIds: color });
+    out.push({ key: l.key || l.regionId, regionId: l.regionId, level, hint: l.hint === true, hover: l.hover === true, ...(l.targetMuscleId ? {targetMuscleId:l.targetMuscleId} : {}), actionId: typeof l.actionId === 'string' ? l.actionId : null, bodyMeshIds: keep, colorMeshIds: color });
   }
   return out;
 }
@@ -5379,7 +5381,7 @@ export function patchMuscleShareShaders(vertexShader, fragmentShader, set = 'o')
   const vs = `attribute mat4 ${A};\nattribute vec4 ${B};\nattribute vec4 ${C};\n` + vary
     + vertexShader.replace(MAIN, MAIN + `\n\tvNsS0 = ${A}[ 0 ]; vNsS1 = ${A}[ 1 ]; vNsS2 = ${A}[ 2 ]; vNsS3 = ${A}[ 3 ]; vNsS4 = ${B}; vNsS5 = ${C};${vsCharge ? ` nsCharge = ${A}[ 3 ];` : ''}`);
   const fs = vary + f.replace(MAIN, MAIN + '\n\tdiffuse = vNsS0.rgb; emissive = vNsS1.rgb; nsSweep = vec2( vNsS0.a, vNsS1.a ); nsGlowRim = vNsS2; nsCharge = vNsS3; nsChargeRest = vNsS4.rgb; nsFibre = vNsS5;');
-  return { vertexShader: vs, fragmentShader: fs };
+  return { vertexShader: vs, fragmentShader: patchMappedDepth(fs,'(0.52 + 0.48*min(vec3(1.0),vNsS1.rgb))','vNsS4.a') };
 }
 
 /** Plain hover caption of a 3D arrow (pure): ns-text ARROWS when R5-text provides it ({ brain: { tip }, mirror: { tip } }
@@ -6729,30 +6731,10 @@ export function createScene({
   // resolveArrowHit takes) and gives their screen boxes to the overlay. Presses and holds are R5-input's (ns-controls
   // stepArrowInput); nothing ever orbits by itself.
   let arrowRigError = null;
-  const makeArrowRig = kind => {
-    try {
-      // R5-access B1: the colours at the call site (brain grey-white, mirror green, so the two sets read apart): the
-      // light fill is ns-colors' arrow colour, the edge band its dark outline colour.
-
-      // tip lies over a motor area, over the glass or over the body, the tip is what is seen there and what a tap there
-
-      // solid chevron; its rim light takes the set's rim colour.
-      const c = typeof NsColors.arrowLook === 'function' ? NsColors.arrowLook(kind) : null;
-      const look = { ...NsArrows.ARROW_LOOK, ...(c ? { fill: c.tip, edge: c.outlineColor, hover: c.hover, rim: c.rim } : {}), renderOrder: ARROW_RENDER_ORDER[kind],
-
-        ...(BODY_STYLE === 'raw' && NsArrows.ARROW_LOOK_RAW ? { ...NsArrows.ARROW_LOOK_RAW, keyLight: RAW_LOOK.light, rawAmbient: RAW_LOOK.ambient, rawDirect: RAW_LOOK.direct, rawGamma: RAW_LOOK.gamma } : {}) };
-      const rig = NsArrows.createArrowRig(THREE, { kind, look });
-      rig.group.visible = false;
-      scene.add(rig.group);
-      // e2e detection contract (development check): userData.nsOrbitArrow { dir, target, hover } on each arrow root.
-      for (const d of ARROW_DIRS) { rig.arrows[d].mesh.userData.nsArrow = { target: kind, dir: d }; rig.arrows[d].root.userData.nsOrbitArrow = { dir: d, target: kind, hover: false }; }
-      return rig;
-    } catch (err) { arrowRigError = String((err && err.message) || err); return null; }
-  };
   const arrowSets = {};
   // frameHidden / occluded / vis: R558 (hunt 2, FRAME_VIS): the whole set hidden (its target mostly hidden or off
   // screen) and the single tips your own body is in front of.
-  for (const target of ['brain', 'mirror']) arrowSets[target] = { target, rig: makeArrowRig(target), plan: null, frames: null, key: '', shown: false, boxes: {}, clicks: {}, boxKey: '', frameHidden: false, occluded: new Set(), vis: null };
+  for (const target of ['brain', 'mirror']) arrowSets[target] = { target, rig: null, plan: null, frames: null, key: '', shown: false, boxes: {}, clicks: {}, boxKey: '', frameHidden: false, occluded: new Set(), vis: null };
   let arrowHover = null; // { target, dir, blocked } (setArrowHover)
 
 
@@ -7415,16 +7397,19 @@ export function createScene({
     const sw = (ud.nsSweep || noSweep).value, rim = ud.nsGlowRim ? ud.nsGlowRim.value : shareZero, ch = ud.nsCharge ? ud.nsCharge.value : shareZero;
     const cr = ud.nsChargeRest ? ud.nsChargeRest.value : shareZero, fb = (ud.nsFibre || noFibre).value;
     t[0] = c.r; t[1] = c.g; t[2] = c.b; t[3] = sw.x;
-    t[4] = e.r * ei; t[5] = e.g * ei; t[6] = e.b * ei; t[7] = sw.y;
+    const mapped = ud.nsMappedLight?.value, gain = mapped?.w || 0;
+    t[4] = e.r * ei + (gain ? .8*mapped.x*gain : 0);
+    t[5] = e.g * ei + (gain ? .8*mapped.y*gain : 0);
+    t[6] = e.b * ei + (gain ? .8*mapped.z*gain : 0); t[7] = sw.y;
     t[8] = rim.x; t[9] = rim.y; t[10] = rim.z; t[11] = rim.w;
     t[12] = ch.x; t[13] = ch.y; t[14] = ch.z; t[15] = ch.w;
-    t[16] = cr.x; t[17] = cr.y; t[18] = cr.z; t[19] = 0;
+    t[16] = cr.x; t[17] = cr.y; t[18] = cr.z; t[19] = gain;
     t[20] = fb.x; t[21] = fb.y; t[22] = fb.z; t[23] = fb.w;
   };
   /** A class back to one material per muscle (its shader could not be rewritten, or its program did not link). */
   function unshareMuscleClass(cls, why) {
     cls.on = false; cls.failed = String(why); cls.pendingOff = null;
-    for (const h of cls.members) h.mesh.material = h.mat;
+    for (const h of cls.members) { h.mesh.material = h.mat; h.mat.userData.nsMappedShared = false; h.mat.needsUpdate = true; }
     muscleShare.holders = muscleShare.holders.filter(h => h.cls !== cls);
     cls.material.needsUpdate = true; // its program key now says "not shared": the plain program of before
     if (!muscleShare.warned) {
@@ -7482,6 +7467,7 @@ export function createScene({
     fillShareRow(holder, shareRow); ib.array.set(shareRow, at); ib.needsUpdate = true;
     const h = { mat: holder, mesh, cls, ib, at };
     cls.members.push(h); muscleShare.holders.push(h);
+    holder.userData.nsMappedShared = true;
     mesh.userData.nsShade = holder;
     mesh.material = cls.material;
     return true;
@@ -7570,6 +7556,7 @@ export function createScene({
   const camState = { mode: 'first', headInPlace: false, eyeDistM: 0 };
   let bodyPoseSerial = 0, armPoseSerial = 0; // R5-scene: pose change counters (bodyKeepOut cache)
   // ---- R5-scene (D17): glow links -----------------------------------------------------------------------------------
+  const mappedLight = createMappedLight(THREE,composePatch);
   const glowState = { links: [], eased: new Map(), lastAt: null, ribbons: 0, mirrorRibbons: 0, cpuMs: 0, rimMuscles: 0, rimAreas: 0, set: 0, lineStart: new Map() };
   const glowVerts = (GLOW_LINK.segments + 1) * GLOW_LINK.across.length;
   const glowIdxPer = GLOW_LINK.segments * (GLOW_LINK.across.length - 1) * 6;
@@ -7627,6 +7614,8 @@ export function createScene({
     mesh.name = name; mesh.visible = false; mesh.frustumCulled = false;
     mesh.matrixAutoUpdate = false; mesh.renderOrder = order; mesh.raycast = () => {};
     mesh.userData.nsGlow = { target, regionIds: [], muscles: [], intensity: 0, lightning: true };
+    if (segments === STRAND.segments && name.startsWith('lightning strands'))
+      mesh.userData.nsStrand = {across:STRAND.across.length,segments,indices:segments*(STRAND.across.length-1)*6};
     scene.add(mesh);
     const across = STRAND.across.length;
     const buf = { mesh, segments, n: 0, capacity: 0, path: new Float64Array(3*(segments+1)),
@@ -8962,6 +8951,7 @@ export function createScene({
     const key = `${q}|${n}|${hovered ? 1 : 0}|${posture ? 1 : 0}`;
     if (!force && key === rec.key) return false;
     rec.key = key;
+    mappedLight.prepare(rec.material);
     rec.activity = a; rec.activated = n; rec.hovered = hovered;
     const s = regionDisplayStyle(rec.region, { activity: q / REGION_RENDER.quantize, activatedCount: n, hovered, posture }, shadeScratch, regionStyle);
     const rest = rec.material.userData.nsChargeRest;
@@ -10134,6 +10124,7 @@ export function createScene({
 
   const muscleRim = [0, 0, 0], partGlowFill = [0, 0, 0], partGlowEdge = [0, 0, 0];
   function shadeMuscle(mat, t, areaId = null, hint = false) {
+    mappedLight.prepare(mat);
 
     // no halo, and its RESTING red-brown surface (darkening it under a faint blue emission read as a grey, discoloured
     // muscle on the near arm, not as a highlight).
@@ -10154,14 +10145,6 @@ export function createScene({
       const cr = mat.userData.nsChargeRest;
       if (cr) cr.value.set(muscleShade.albedo[0], muscleShade.albedo[1], muscleShade.albedo[2]);
       const on = glowIntensity(t) > 0;
-      const age = powerUpNow() - cu.value.x;
-      const retreat = !hint && !on && age >= 0 && age < ACTIVATION_WAVE_SECONDS
-        && glowIntensity(mat.userData.nsWaveLevel) > 0;
-      if (on && !hint) mat.userData.nsWaveLevel = t;
-      if (retreat) {
-        t = mat.userData.nsWaveLevel;
-        areaId = mat.userData.nsChargeArea;
-      }
       // A change of owning area while glowing (the first frame often shades with the body-part fallback area before the
       // links name the real one) takes the new area's start as well.
       // While it glows on a start the muscle is one of its area's members, so a recharge of the area (a second click,
@@ -10178,18 +10161,18 @@ export function createScene({
       // Use the peak of this one actual strike throughout its visual spread and retreat.
       // The joint's drive and its measured/displayed activity keep their original timing.
       const strike = powerUp.byArea.get(areaId)?.strikeAt;
-      if (!hint && Number.isFinite(strike) && strike === cu.value.x && powerUpNow()-strike < ACTIVATION_WAVE_SECONDS) {
+      if (on && !hint && Number.isFinite(strike) && strike === cu.value.x && powerUpNow()-strike < ACTIVATION_WAVE_SECONDS) {
         if (mat.userData.nsStrikeStart !== strike) {
           mat.userData.nsStrikeStart = strike;
           mat.userData.nsStrikePeak = 0;
         }
         mat.userData.nsStrikePeak = Math.max(mat.userData.nsStrikePeak, t);
-        t = mat.userData.nsWaveLevel = mat.userData.nsStrikePeak;
+        t = mat.userData.nsStrikePeak;
       }
       mat.userData.nsChargeOn = on && !hint;
       mat.userData.nsChargeArea = areaId;
       cu.value.y = hint || powerUpSettled.has(areaId) ? 1 : 0;
-      cu.value.z = on || retreat ? 1 : 0;
+      cu.value.z = on ? 1 : 0;
       cu.value.w = on && !hint ? glowIntensity(t) : 0; // 18 November (MAP): the shudder's strength (patchShudderVertex)
     }
     activityShadeInto(base, hint ? MUSCLE_REST_DRIVE : t, muscleShade);
@@ -10215,9 +10198,7 @@ export function createScene({
     mat.emissive.setRGB(muscleShade.emission[0] + PC[0] * pgE, muscleShade.emission[1] + PC[1] * pgE, muscleShade.emission[2] + PC[2] * pgE);
     const u = mat.userData && mat.userData.nsGlowRim;
     if (u && hint) {
-      const g = rcG ? rcG.glowLinear : null, H = MUSCLE_HINT_LOOK;
-      if (g && k > 0) u.value.set((g[0] + (1 - g[0]) * H.rimWhite) * H.rimGain, (g[1] + (1 - g[1]) * H.rimWhite) * H.rimGain, (g[2] + (1 - g[2]) * H.rimWhite) * H.rimGain, H.rimPower);
-      else u.value.set(0, 0, 0, H.rimPower);
+      u.value.set(0,0,0,GLOW_K.rimPower);
     } else if (u) { areaGlowInto(areaId, t, AREA_LOOK.muscleRimGain * hk, muscleRim); u.value.set(muscleRim[0], muscleRim[1], muscleRim[2], Number.isFinite(AREA_LOOK.muscleRimPower) ? AREA_LOOK.muscleRimPower : GLOW_K.rimPower); }
     if (u && pg > 0) {
       const r = PART_GLOW.rim * pg, areaRim = u.value.x + u.value.y + u.value.z > 0; // (raw: an area's own rim keeps its width)
@@ -10439,6 +10420,28 @@ export function createScene({
 
   /** Project named world points to viewport fractions: { name: { x: 0..1 left->right, y: 0..1 top->bottom, visible,
    * front } }. front (A2-render R1) is false for points behind the camera, whose x/y are not meaningful. */
+  let limbOffsetY = 0;
+  // Shift the sensor window vertically without changing camera position, orientation, focal length or resolution.
+  // Three's projection and inverse projection are shared by WebGL, the software renderer and mouse picking.
+  function frameLimbAtHeight(point, top = 0.25) {
+    if (typeof camera.setViewOffset !== 'function' || typeof camera.clearViewOffset !== 'function') return 0;
+    if (!point) {
+      if (limbOffsetY !== 0) camera.clearViewOffset();
+      limbOffsetY = 0;
+      return 0;
+    }
+    camera.updateMatrixWorld(true);
+    scratch.set(...point).applyMatrix4(camera.matrixWorldInverse);
+    if (!Number.isFinite(scratch.z) || scratch.z >= -Math.max(camera.near, 0.03)) return limbOffsetY;
+    scratch.applyMatrix4(camera.projectionMatrix);
+    if (!Number.isFinite(scratch.y) || !Number.isFinite(scratch.x)) return limbOffsetY;
+    const correction = (1 - scratch.y) / 2 - top;
+    if (Math.abs(correction) > 1e-7) {
+      limbOffsetY += correction;
+      camera.setViewOffset(camera.aspect, 1, 0, limbOffsetY, camera.aspect, 1);
+    }
+    return limbOffsetY;
+  }
   function projectWorld(points) {
     const out = {};
     for (const [name, p] of Object.entries(points || {})) {
@@ -12005,6 +12008,15 @@ export function createScene({
 
 
   const swell = { on: false, recs: [], busy: false, lastMs: 0, muscles: 0, applied: 0 };
+  const tissueTap=createTissueTap(THREE,id=>{
+    const b=bodyById.get(id);
+    if(b?.kind==='muscle')return {swell:bodySkin.get(id)?.sw,meshes:[b.mesh,b.mirror,b.inPlace]};
+    const m=muscles.find(m=>m.id===id || m.key===id || m.mesh.name===id);
+    return m ? {meshes:[m.mesh,m.mirror]} : null;
+  });
+  function setTissueMotion(rows) {
+    if (tissueTap.set(rows) && swell.on) swell.busy=true;
+  }
   function setBodySwell(data) {
     if (!(data instanceof Map)) fail('scene_input', 'setBodySwell needs a Map of swell records');
     const recs = [];
@@ -12035,6 +12047,12 @@ export function createScene({
         if (MA && MB && w.lRest > 1) sh = 1 - swLen(MA, MB, w.an.pa, w.an.pb) / w.lRest;
       }
       w.target = muscleSwellTarget(Number.isFinite(rec.b.lastDrive) ? rec.b.lastDrive : MUSCLE_REST_DRIVE, sh);
+      const direct=tissueTap.amount(rec.b.id);
+      if (direct>0 || w.directTap) {
+        if(!w.directTap)w.tapBase=w.s;
+        w.s=w.tapBase+(1-w.tapBase)*direct; w.q=Math.round(w.s/O.step)*O.step;
+        w.directTap=direct>0; busy=true; continue;
+      }
       const d = w.target - w.s;
       if (Math.abs(d) < 0.004) w.s = w.target; else { w.s += d * k; busy = true; }
       w.q = Math.round(w.s / O.step) * O.step;
@@ -13628,305 +13646,7 @@ export function createScene({
     const mCam = mCentre ? mirrorPlanCamFor(mCentre).refCam : null;
     return !mCam || NsArrows.keptTipsClear(NsArrows.anchorBoxesPx(M.plan.anchors, { cam: mCam, sizePx }), { grid: motorRestGrid(mCam), padPx: 1 });
   }
-  function updateArrows(mergeOk = false) {
-    if (!(cssW > 0 && cssH > 0)) return;
-    const B = arrowSets.brain, M = arrowSets.mirror, cam = arrowCam();
-    const hudObs = arrowObstacles(); // also keeps the HUD-panel key current for the under-panel mask below
-    // a tip that would have to move off its side's midpoint (see avoid) keeps clear of the HUD cards and the hint line,
-    // and no tip is planned on the box round the crosshair of its reference view (a look at the start must not rest on an
-    // arrow; with a literal mirror reflection the mirror body's head, and so its top side, is at eye level)
-    const keepOut = hudObs.filter(r => !r.crosshair), crossBox = hudObs.find(r => r.crosshair) || null;
-    // (24 November 2026, UI5, HUD_CLEAR.promptKeep: the tutorial card is kept clear by every tip, also one on its side's
-    // middle, as the crosshair's box is: at 800x600 the brain's up arrow lay half under it)
-    const promptBox = hudObs.find(r => r.prompt) || null;
-    const eye = referenceOriginSet ? referenceOrigin : [0, 0, 0];
-    // 18 November 2026, late (package FLAT): the tips are planned in the view the player gets: the eye view's camera
-    // stands behind and above the eye (ns-camera EYE_DOLLY), so the reference view is seen from there, not from the eye
-    // itself (from the eye the brain's lower tips were planned where your own body hides them in the real picture).
-    // (24 November 2026, CAM70: with the player camera, from its eye view's one place: planEye, arrowRefAt)
-    const refAt = arrowRefAt;
-    const U = tipBounds();
-    const planFov = planLensFov(); // (the lens without the punch-in: a plan is not made again for a punch)
-    const view = `${cssW}x${cssH}|${planFov}|${eye[0]},${eye[1]},${eye[2]}|${planEye ? planEye.join(',') : ''}|${U.x0},${U.y0},${U.x1},${U.y1}|${promptPlanKey}`;
-    const showB = Boolean(B.rig) && regionMode && brainTransformSet && Boolean(brainSupport) && brainGroup.visible;
-    if (mirrorSamplesSeen !== mirror.samples) { mirrorSamplesSeen = mirror.samples; mirrorSamplesRev++; }
-    const mirrorPlace = mirror.transform && mirror.samples && mirrorRoot.visible ? `${(mirror.transform.carryCentre || mirror.transform.centre).join(',')}|${mirror.transform.scale}|${mirrorSamplesRev}` : 'no-mirror';
-    // 22 November 2026 (H6, H7; ARROW_REPLAN.keepUnmoved): the mirror body's own plan key (its view and place, not the
-    // brain's plan), worked out first: when the mirror body's frame is NOT planned again on this frame, the brain's tips
-    // keep off its tips where they are.
-    const showM = Boolean(M.rig) && mirrorRoot.visible && mirror.transform !== null && mirror.samples !== null && Boolean(mirror.body);
-    const mOpeningLandscape = cssW >= cssH && !camPose && !mirror.worldCentre;
-    const mOpeningPortrait = cssW < cssH && !camPose && !mirror.worldCentre;
-    const mCentreNow = showM ? mirror.transform.carryCentre || mirror.transform.centre : null;
-    const mOwnKey = showM ? `${view}|${mCentreNow[0]},${mCentreNow[1]},${mCentreNow[2]}|${mirror.transform.scale}|${mOpeningLandscape}|${mOpeningPortrait}` : '';
-    // (the brain's FIRST plan still makes the mirror body's frame again, after it, as before: on a machine where the
-    // mirror body is ready before the brain the start places stay those of the brain-first order)
-    const mKeyNow = () => (ARROW_REPLAN.keepUnmoved ? `${mOwnKey}|${B.plan ? 'brain' : 'no-brain'}` : `${mOwnKey}|${B.serial || 0}`);
-    // (22 November 2026, second pass, ARROW_REPLAN.spreadFrames) the release of an item is planned two frames after it:
-    // until then its arrows stay hidden, as while it was held (heldNow), and the frame before the plan builds the grids
-    advanceRelease(mergeOk); // (UI3, ARROW_REPLAN.stepped; UI4: mergeOk from the drawing's calls)
-    const tRel = arrowReleased !== null && !arrowHeld ? nowMs() : 0;
-    const gRel = tRel ? arrowStats.restGrids || 0 : 0; // (UI4: the motor-area grids this call builds, for the readback)
-    const rel = arrowRelease(), heldNow = rel.held;
-    const releasing = rel.step === 'plan-all' || rel.step === 'plan-brain' || rel.step === 'plan-mirror', preparing = rel.step === 'prepare';
-    // the reference cameras of the two plans (the brain's: its placement direction, or the opening look in a landscape
-    // window at the start; the mirror body's: the start look while its centre is well inside that view)
-    const brainPlanCam = brainPlanCamFor, mirrorPlanCam = mirrorPlanCamFor;
-    // ARROW_REPLAN.keepUnmoved: the mirror body keeps its tips when its own key is the same, and (keepClearOfMotor, a
-    // check of the first pass) only while none of them lies on a motor area of the brain at the brain's place now:
-    // decided on the 'prepare' frame (releaseKeepsMirror), where also the grids the plan will need are built (the
-    // brain's always, the mirror body's only when its frame is to be planned again)
-    let mKeeps = ARROW_REPLAN.keepUnmoved && showM && Boolean(B.plan) && Boolean(M.plan && M.plan.anchors) && mKeyNow() === M.key && M.samplesRef === mirror.samples;
-    let mForce = false, bFromStart = false;
-    if ((preparing || releasing) && releaseKeepsM === null) {
-      releaseKeepsM = !(mKeeps && showB && ARROW_REPLAN.keepClearOfMotor) || releaseKeepsMirror(cam, mCentreNow);
-      arrowStats.keepDecided = { stage: rel.stage, age: rel.age, candidate: mKeeps, keeps: releaseKeepsM, serial: renderSerial };
-    }
-    // (UI4, RELEASE_FINE: on a step of its own, after the keep decision, which may build a grid of its own)
-    if ((releaseFine ? rel.step === 'grids' : preparing) && showB) {
-      // (the grid of the frame that will be planned: the brain's at a brain release; the mirror body's at its own release
-      // or when its tips may not stay)
-      // (UI4: at the mirror body's release too, when the brain's tips may have to move off the moved mirror body: a grid
-      // still in the memo costs nothing here, and one that is not was built inside the brain's plan before)
-      if (arrowReleased === 'brain' || releaseFine) motorRestGrid(brainPlanCam().refCam);
-      if (showM && (arrowReleased === 'mirror' || releaseKeepsM === false)) motorRestGrid(mirrorPlanCam(mCentreNow).refCam);
-    }
-    // (UI3, ARROW_REPLAN.stepped: the covers of your own body for the plans, each on a frame of its own; for the mirror
-    // body also the opening view's grid and cover, which its opening fit may ask for)
-    if (rel.step === 'tester-brain' && showB) {
-      // (not for a brain let go where it was: its frame is not planned again; at the mirror body's release the brain's
-      // tips are tested, and planned again when the moved mirror body lies on them)
-      const rc = brainPlanCam().refCam, at = B.planningTarget && B.planningTarget.centreWorldM, e = brainGroup.matrixWorld.elements, c = farEyeView.pw || [e[12], e[13], e[14]];
-      if (arrowReleased === 'mirror' || !B.plan || !at || arrowCameraKey(rc) !== B.planningCameraKey || at.some((v, i) => v !== c[i])) sightAheadFor(rc);
-    }
-    // (UI4, RELEASE_FINE: the opening view's grid and cover on a step of their own, 'tester-opening')
-    if ((rel.step === 'tester-mirror' || rel.step === 'tester-opening') && showM) {
-      const mc = mirrorPlanCam(mCentreNow);
-      if (rel.step === 'tester-mirror') sightAheadFor(mc.refCam);
-      if ((rel.step === 'tester-opening' || !releaseFine) && mc.look === mc.start && mOpeningLandscape) {
-        const oc = { ...mc.refCam, ...referenceLook, position: arrowRefAt(referenceLook) };
-        if (showB) motorRestGrid(oc);
-        sightAheadFor(oc);
-      }
-    }
-    // (UI3: which frame may be planned now: outside a release, while nothing is held; in a release, each on its own step)
-    const bMay = rel.stage === 'none' ? !heldNow : rel.step === 'plan-all' || rel.step === 'plan-brain';
-    const mMay = rel.stage === 'none' ? !heldNow : rel.step === 'plan-all' || rel.step === 'plan-mirror';
-    if (mKeeps && releasing && releaseKeepsM === false) { mKeeps = false; mForce = true; }
-    // (UI4, RELEASE_FINE: the plan forced at this release is made once; while its rescue waits for 'fit-mirror', a later
-    // call in the 'plan-mirror' step does not plan it again)
-    if (mForce && M.pendingFit) mForce = false;
-    // (ARROW_REPLAN.liveCrosshair) the crosshair box of the view in use, mapped into a plan's reference view, for the
-    // plans made as an item is let go (a reset or a new window plans as before, so a reset puts every tip back as at the
-    // start whatever the look)
-    // (second pass: not for the mirror body's own frame at the mirror body's own release: that frame is planned in the
-    // start view, as before this package, and browser-keyboard-aim carries the mirror body until a tip IS under the
-    // crosshair, on purpose; the H7 fault was the brain's frame, planned along the brain's carry)
-    const liveCrossFor = (refCam, centreW, target = 'brain') => {
-      if (!ARROW_REPLAN.liveCrosshair || !crossBox || !releasing || (target === 'mirror' && arrowReleased === 'mirror')) return null;
-      let p = null;
-      try { p = NsArrows.viewPointInPlan(refCam, centreW, cam, cssW / 2, cssH / 2); } catch { p = null; }
-      if (!p) return null;
-      const h = Math.max((crossBox.x1 - crossBox.x0) / 2, ARROW_REPLAN.liveCrossPx || 0);
-      if (Math.abs(p.x - cssW / 2) < 0.5 && Math.abs(p.y - cssH / 2) < 0.5 && h <= (crossBox.x1 - crossBox.x0) / 2) return null; // (the plan's own crosshair box covers it)
-      return { x0: p.x - h, y0: p.y - h, x1: p.x + h, y1: p.y + h, crosshair: true };
-    };
-    if (showB) {
-      const e = brainGroup.matrixWorld.elements, centre = farEyeView.pw || [e[12], e[13], e[14]], r = brainRestElements;
-      // In landscape, the narrower opening lens could put the brain's upper tip above the player's picture even
-      // though the whole motor strip was visible. Use the player's opening look for the default landscape plan.
-      // Portrait has a wider opening lens and keeps the existing framing; a carried brain uses its own direction.
-      const defaultLandscape = cssW >= cssH && Math.abs(arrowRef.yaw - referenceAngles.yaw) < 1e-6
-        && Math.abs(arrowRef.pitch - referenceAngles.pitch) < 1e-6;
-      const brainLook = defaultLandscape
-        ? referenceLook : arrowRef; // (the same as brainPlanCam, which the plan below and the release's 'prepare' use)
-      // R558 (hunt 2): the mirror body's place is part of the key: the brain's tips keep off the mirror body's box.
-      const key = `${view}|${compassBrainSourceRevision}|${centre[0]},${centre[1]},${centre[2]}|${brainLook.yaw},${brainLook.pitch}|${r ? Array.prototype.join.call(r, ',') : 'no-rest'}|${mirrorPlace}|own${body.length}`;
-      // (22 November 2026, ARROW_REPLAN.keepUnmoved: the same key without the mirror body's place)
-      const bOwn = `${view}|${compassBrainSourceRevision}|${centre[0]},${centre[1]},${centre[2]}|${brainLook.yaw},${brainLook.pitch}|${r ? Array.prototype.join.call(r, ',') : 'no-rest'}|own${body.length}`;
-      // (a turned brain whose transform carries no rest matrix keeps its frame: a frame is never fitted to a turned brain)
-      // R558 (performance): nor is a frame planned again while an item is held (setHeldItem): once it is let go
-      if (key !== B.key && (r || !B.frames) && (bMay || !B.key)) {
-        B.key = key;
-        const refCam = brainPlanCam().refCam;
-        const bSize = NsArrows.arrowTipSizePx(cam, 'brain');
-        // R558 (issue hunt 2, portrait: the brain's bottom tip lay across the mirror body's chest): the brain's tips keep off
-        // the mirror body's box (padded by a mirror tip, so the mirror's own tips keep their room) and off places your own
 
-
-        //  - the mirror body's TOP tip keeps its own place (the middle of its frame's top side): its click area there is
-        //    kept free of the brain's tips, which are planned first (mTop);
-        //  - no brain tip lies over a motor area (motorRestGrid): the left and right tips move out off the strip's ends;
-        //  - the brain's bottom tip, whose side's middle is where the mirror body's top tip is, moves up into the hollow
-        //    of the strip's U (BRAIN_TIP_RULES; the 0.5 default would stop it on the leg areas).
-        let mPad = null, mTop = null;
-        if (mirrorRoot.visible && mirror.transform && mirror.samples) {
-          const mb = mirrorBoxPx(refCam), o = NsArrows.arrowTipOutline(NsArrows.ARROW_DESIGN), grow = NsArrows.ARROW_LOOK.hoverScale;
-          const mSize = NsArrows.arrowTipSizePx(cam, 'mirror');
-          const pad = Math.max(o.halfAlong, o.halfAcross) * mSize * grow + 4;
-          if (mb) mPad = { x0: mb.x0 - pad, y0: mb.y0 - pad, x1: mb.x1 + pad, y1: mb.y1 + pad };
-          const fb = mirrorFrameBox(refCam, U, mSize), fr = fb ? NsArrows.frameRect(fb.box, NsArrows.FRAME_ASPECT.mirror, U, fb.keep) : null;
-          if (fr) {
-            const h = NsArrows.arrowHitHalfPx(mSize), ha = Math.max(h.halfAlongPx, o.halfAlong * mSize * grow), hc = Math.max(h.halfAcrossPx, o.halfAcross * mSize * grow);
-            const mx = (fr.x0 + fr.x1) / 2, ty = Math.max(fr.y0, U.y0 + o.halfAlong * mSize * grow);
-            mTop = { x0: mx - hc, y0: ty - ha, x1: mx + hc, y1: ty + ha };
-          }
-        }
-        // 22 November 2026 (ARROW_REPLAN.keepUnmoved): letting go of the mirror body moved only the mirror body, so the
-        // brain keeps its tips unless the mirror body (padded) or its top tip's room now lies on one of them (then the
-        // frame is planned again as before). A reset or a new window always plans again.
-        let keptB = false;
-        if (releasing && ARROW_REPLAN.keepUnmoved && B.plan && B.plan.anchors && B.ownKey === bOwn) {
-          keptB = NsArrows.keptTipsClear(NsArrows.anchorBoxesPx(B.plan.anchors, { cam: refCam, sizePx: B.plan.sizes.sizePx }), { avoid: [mPad, mTop] });
-        }
-        B.ownKey = bOwn;
-        if (!keptB) {
-        bFromStart = useStartPlan(B, key);
-        if (!bFromStart) {
-        const bAvoid = (crossBox ? [crossBox] : []).concat(mTop ? [mTop] : [], promptBox ? [promptBox] : []);
-        // (22 November 2026, ARROW_REPLAN: the mirror body's tips where they stay, and the crosshair the player sees)
-        if (mKeeps) for (const b of NsArrows.anchorBoxesPx(M.plan.anchors, { cam: refCam, sizePx: M.plan.sizes.sizePx })) bAvoid.push(b);
-        const bLive = liveCrossFor(refCam, Array.from(centre));
-        if (bLive) bAvoid.push(bLive);
-        const bBlocked = tipBlocker({ cam: refCam, centre: Array.from(centre), sizePx: bSize, box: mPad, grid: motorRestGrid(refCam) });
-        B.plan = planFrame(B, { box: motorRestBoxPx(refCam), aspect: NsArrows.FRAME_ASPECT.brain, bounds: U, cam: refCam, centre: Array.from(centre), sizePx: bSize,
-          avoid: bAvoid.length ? bAvoid : null, keepOut, rules: BRAIN_TIP_RULES, blocked: bBlocked },
-          { target: 'motor strip at rest', refLook: { yaw: brainLook.yaw, pitch: brainLook.pitch } });
-        const fitB = () => {
-        if (B.plan) rescueTips(B, B.plan, { cam: refCam, centre: Array.from(centre), sizePx: bSize, blocked: bBlocked, bounds: U, avoid: bAvoid, // 18 November 2026, late
-          looseBlocked: tipBlocker({ cam: refCam, centre: Array.from(centre), sizePx: bSize, box: mPad, grid: motorRestGrid(refCam), ownBody: false }) });
-        if (B.plan) B.plan.visAnchors = frameVisAnchors(B.plan, refCam, Array.from(centre)); // check fix: the frame FRAME_VIS samples
-        keepStartPlan(B, key);
-        };
-        // (22 November 2026, UI4, RELEASE_FINE: in a release, the rescue pass and the new tips wait for 'fit-brain')
-        if (releaseFine && rel.step === 'plan-brain') B.pendingFit = fitB; else fitB();
-        }
-        if (!B.pendingFit) showPlanned(B);
-        }
-      }
-    }
-    if (B.pendingFit && (rel.step !== 'plan-brain' || rel.stage === 'none')) finishPendingFit(B); // (UI4: 'fit-brain')
-    // (UI3: the release's state again, now that the mirror body's keep is decided)
-    const relNow = rel.stage === 'none' ? rel : arrowRelease(), hideNow = t => (relNow.hidden ? relNow.hidden[t] === true : heldNow === t);
-    B.shown = showB && Boolean(B.frames) && !B.frameHidden && !hideNow('brain');
-    if (B.rig && B.rig.group.visible !== B.shown) B.rig.group.visible = B.shown;
-    if (showM) {
-
-      // key leaves the orbit out, so an arrow tap (a turn or a tilt) neither re-plans nor moves the tips; a carry or a
-      // reset does.
-      const c = mCentreNow;
-      const openingLandscape = mOpeningLandscape;
-      // 20 November 2026 (package LAYOUT): in an upright window the mirror body's tips are planned in the view the player
-      // starts in (the opening look, 25.5 degrees down), not in the brain's placement direction (13 degrees down). Planned
-      // there, they came out about 170 px off in the picture the player gets: the left and right tips lay over the face
-      // areas of the strip and were drawn faint (the motor-colour rule only sees the real view). In a landscape window
-      // the older plan stays, with its own correction of the up tip (fitOpeningMirrorUp, DESIGN-DECISIONS section 146).
-      // (24 November 2026, CAM70 pass 2: with the player camera's plan eye the landscape opening plan is made on the start
-      // look too, PLAN_EYE_MIRROR; the up tip's correction then works in that same view)
-      const openingPortrait = mOpeningPortrait;
-      // (22 November 2026, ARROW_REPLAN.keepUnmoved: no longer the brain's plan serial; mKeyNow)
-      const key = mKeyNow();
-      // (second pass: a reset that took the brain's start plan back takes the mirror body's back too, when the mirror
-      // body's frame was planned again at a release since; keepClearOfMotor forces the plan, mForce)
-      const snapM = bFromStart && M.startPlans ? M.startPlans.get(key) : null;
-      const mBack = Boolean(snapM && snapM.plan !== M.plan);
-      if ((key !== M.key || M.samplesRef !== mirror.samples || mForce || mBack) && (mMay || !M.key)) { // (not while an item is held: setHeldItem)
-        M.key = key; M.samplesRef = mirror.samples;
-        // (a frame planned again because a kept tip lay on a motor area is planned afresh, not taken back from the start:
-        // the start's tips are the ones that lie there)
-        if (mForce || !useStartPlan(M, key)) {
-        const { start, look, refCam } = mirrorPlanCam(c);
-        // the brain's tips come first: mirror tips that would overlap one move, as a pair, to the nearest clear place
-        // (ns-arrows3d frameArrowSpots)
-        const avoid = (B.plan && B.plan.anchors ? NsArrows.anchorBoxesPx(B.plan.anchors, { cam: refCam, sizePx: B.plan.sizes.sizePx }) : []).concat(crossBox ? [crossBox] : [], promptBox ? [promptBox] : []);
-        const mLive = liveCrossFor(refCam, Array.from(c), 'mirror'); // (22 November 2026, ARROW_REPLAN.liveCrosshair)
-        if (mLive) avoid.push(mLive);
-        // R558 (issue hunt 2, portrait: the panels cover the mirror body's lower half, and the frame fitted to the
-        // whole body then cut at the panels ringed only its head): the frame is built from the part of its on-screen box
-        // inside the usable view (the space between the panels), padded by a tip so the tips sit just outside the body;
-        // an axis that had to be cut is not grown again for the 9:16 shape (ns-arrows3d frameRect keep).
-        const mSize = NsArrows.arrowTipSizePx(cam, 'mirror'), fb = mirrorFrameBox(refCam, U, mSize);
-        const mBox = fb ? fb.box : null, keep = fb ? fb.keep : null;
-        // R558 (hunt 2): a place your own body covers in this view is not taken (it would be hidden from the start,
-
-
-        const mBlocked = tipBlocker({ cam: refCam, centre: Array.from(c), sizePx: mSize, grid: showB ? motorRestGrid(refCam) : null });
-        M.plan = planFrame(M, { box: mBox, keep, aspect: NsArrows.FRAME_ASPECT.mirror, bounds: U, cam: refCam, centre: Array.from(c), sizePx: mSize, avoid, keepOut, blocked: mBlocked },
-          { target: 'mirror body', refLook: { yaw: look.yaw, pitch: look.pitch }, startLook: look === start, cutToView: keep });
-        const fitM = () => {
-        if (M.plan) rescueTips(M, M.plan, { cam: refCam, centre: Array.from(c), sizePx: mSize, blocked: mBlocked, bounds: U, avoid, // 18 November 2026, late
-          looseBlocked: tipBlocker({ cam: refCam, centre: Array.from(c), sizePx: mSize, grid: showB ? motorRestGrid(refCam) : null, ownBody: false }) });
-        if (M.plan && look === start && openingLandscape) {
-          const openingCam = { ...refCam, ...referenceLook, position: refAt(referenceLook) };
-          fitOpeningMirrorUp(M, B.plan, openingCam, U, keepOut.concat(crossBox ? [crossBox] : []), showB);
-        }
-        if (M.plan) M.plan.visAnchors = frameVisAnchors(M.plan, refCam, Array.from(c)); // check fix: the frame FRAME_VIS samples
-        keepStartPlan(M, key);
-        };
-        // (22 November 2026, UI4, RELEASE_FINE: in a release, the rescue pass, the opening fit and the new tips wait for
-        // 'fit-mirror')
-        if (releaseFine && rel.step === 'plan-mirror') M.pendingFit = fitM; else fitM();
-        }
-        if (!M.pendingFit) showPlanned(M);
-      }
-      if (M.pendingFit && (rel.step !== 'plan-mirror' || rel.stage === 'none')) finishPendingFit(M); // (UI4: 'fit-mirror')
-    }
-    M.shown = showM && Boolean(M.frames) && !M.frameHidden && !hideNow('mirror');
-    if (M.rig && M.rig.group.visible !== M.shown) M.rig.group.visible = M.shown;
-    // (UI3: the release's work on this frame, step by step, in the arrow readback)
-    if (tRel && relNow.stage !== 'none' && (relNow.stage !== 'hold') && Array.isArray(arrowStats.releaseSteps) && arrowStats.releaseSteps.length < 24) arrowStats.releaseSteps.push([relNow.step, Math.round((nowMs() - tRel) * 100) / 100, (arrowStats.restGrids || 0) - gRel]);
-    if (tRel) releaseSpent += nowMs() - tRel; // (UI4, RELEASE_FINE: the release's work in this drawn frame)
-    if (releaseWarm === 'no' && arrowReleased === null && !arrowHeld) askReleaseWarm(); // (UI4, RELEASE_WARM)
-    // (the release is over once its last step has run: both frames are planned, or kept; before UI3, on one call)
-    if (relNow.last) { arrowReleased = null; releaseKeepsM = null; overlayDirty = true; sightAhead.length = 0; }
-
-    // planned size on screen (ns-arrows3d facingArrowFrames: its depth axis along its own sight line, so the tilted solid
-    // looks the same everywhere in the wide view). A tip fixed in the world and seen from the side, e.g. when the player
-    // turns to look at a tip near the edge of the wide view, would be a thin sliver. Redone only when the camera or the plan
-    // changed (eight small matrices); picks and screen boxes use these same frames.
-    const outsideAnchors = outsideCompassAnchors(B, M, cam, hudObs);
-    const faceCamKey = arrowCameraKey(cam);
-    for (const set of [B, M]) {
-      if (!set.shown || !set.plan || !set.plan.anchors) continue;
-      // 18 November 2026, late (audit M9): the mirror body's tips slide with it in the outside view (viewAwayM), so they
-      // stay round it; a turn or a tilt still moves no tip (the stand-back and push are left out, as before).
-      const restingCamera = outsideAnchors && cam.position.every((v, axis) => v === outsideCompass.view.position[axis]);
-      const slide = set === M ? (restingCamera ? outsideCompass.slide : mirrorSlideVec()) : null;
-      const fk = `${faceCamKey}|${set.serial}|${slide ? slide.join(',') : ''}|${outsideCompass?.revision ?? ''}`;
-      if (fk === set.faceKey) continue;
-      set.faceKey = fk;
-      const base = outsideAnchors?.[set.target] || set.plan.anchors;
-      const anchors = slide ? Object.fromEntries(ARROW_DIRS.map(dir => {
-        const a = base[dir];
-        return [dir, a && a.map((v, axis) => v + slide[axis])];
-      })) : base;
-      try { set.frames = NsArrows.facingArrowFrames(anchors, { cam, sizePx: set.plan.sizes.sizePx, nearM: camera.near }); } catch (err) { arrowRigError = String((err && err.message) || err); }
-      set.rig.setFrames(set.frames);
-      applyTipOcclusion(set); // check fix: re-facing the tips to a moved camera must not show an occluded mirror tip again
-      arrowSerial++;
-    }
-    // A normal pick can replan before the render/overlay pass. Refresh the SAME boxes/panel mask before it uses them.
-    // No recursion: arrowScreenLayout -> arrowBoxes, and neither calls updateArrows. Unchanged cache inputs do no work.
-    // Include the brain pose so turning it rechecks both compasses against the motor strip.
-    const be = brainGroup.matrixWorld.elements;
-    const motorVisible = regionMode && brainTransformSet && brainGroup.visible;
-    const maskKey = `${faceCamKey}|${arrowSerial}|${B.shown},${M.shown}|${arrowPanelObsKey}|${motorVisible}|${be.join(',')}`;
-    if (maskKey !== arrowScreenMaskKey) {
-      arrowScreenMaskKey = maskKey; arrowMaskCameraKey = faceCamKey;
-      if (B.shown) arrowScreenLayout(); else { underPanel.brain.clear(); arrowBoxes(); }
-      for (const set of [B, M]) {
-        if (!set.rig) continue;
-        for (const dir of ARROW_DIRS) {
-          const box = set.shown ? set.boxes[dir] : null;
-          // Allow for the larger hover silhouette once, so pointing at the tip leaves the mask stable.
-          const hoverPad = box ? (NsArrows.ARROW_LOOK.hoverScale - 1) * Math.max(box.x1 - box.x0, box.y1 - box.y0) : 0;
-          const overlaps = Boolean(motorVisible && box && motorCoversRect(box, hoverPad));
-          if (overlaps) overMotorNow[set.target].add(dir); else overMotorNow[set.target].delete(dir);
-          set.rig.setMotorOverlap(dir, overlaps);
-        }
-      }
-    }
-  }
   /** Screen boxes (ns-arrows3d arrowScreenBox) and a click point (the point of the V, on the drawn stroke) of every shown arrow, for the
    * overlay, captions and QA; recomputed when the plan or the camera changed. */
   function arrowBoxes() {
@@ -13965,33 +13685,8 @@ export function createScene({
 
 
 
-  function pickArrows(x, y) {
-    const hits = [];
-    if (!(Number.isFinite(x) && Number.isFinite(y)) || !(cssW > 0 && cssH > 0)) return hits;
-    updateArrows();
-    arrowStats.picks++;
-    let ray = null;
-    try { ray = NsArrows.pixelRay(x, y, arrowCam()); } catch { ray = null; }
-    if (ray) {
-      for (const set of [arrowSets.brain, arrowSets.mirror]) {
-        if (!set.shown || !set.frames) continue;
-        let h = null;
-        const under = set.target === 'brain' ? underPanel.brain : null;
-        // R558 (hunt 2, FRAME_VIS): a tip your own body is in front of answers no click either.
-        const only = (under && under.size) || set.occluded.size ? ARROW_DIRS.filter(d => !(under && under.has(d)) && !set.occluded.has(d)) : null;
-        try { h = only && !only.length ? null : NsArrows.pickArrows(ray, set.frames, only ? { only } : {}); } catch { h = null; }
-        if (h && Number.isFinite(h.t)) hits.push({ kind: 'arrow', target: set.target, dir: h.dir, distance: h.t, onTip: h.dist <= 0 });
-      }
-
-      // tip's hit shape wins over a tip it only reaches through the pick padding, even if that one is nearer.
-      if (hits.length > 1 && hits.some(q => q.onTip)) for (let i = hits.length - 1; i >= 0; i--) if (!hits[i].onTip) hits.splice(i, 1);
-    }
-    if (!hits.length && regionMode && brainTransformSet && brainCoversRect({ x0: x - 0.5, y0: y - 0.5, x1: x + 0.5, y1: y + 0.5 })) {
-      hits.push({ kind: 'brain', distance: Number.isFinite(cameraRange.brainNearM) ? cameraRange.brainNearM : arrowRef.dist });
-    }
-    hits.sort((p, q) => p.distance - q.distance);
-    return hits;
-  }
+  // Historical scene API. All input now passes through to the anatomical pickers.
+  function pickArrows() { return []; }
   /** R5-scene: highlight the arrow under the pick point. hit: { target, dir, blocked? } (ns-controls arrowHitOf /
    * stepArrowInput's hover) or null. An unblocked arrow gets ns-arrows3d's hover look (brighter, warm white, 10 % larger)
    * and its plain caption; a mirror arrow the brain covers ('blocked') gets the rig's blocked look (grey, not enlarged, no
@@ -14503,83 +14198,7 @@ export function createScene({
   }
   /** R558 (hunt 2, FRAME_VIS): decide which tips are drawn and answer clicks. Runs before updateArrows in render(), at
    * most every FRAME_VIS.everyFrames frames while the camera, a pose, a plan or a target changed. */
-  function stepArrowVisibility() {
-    if (!(cssW > 0 && cssH > 0)) return;
-    frameVis.tick++;
-    const cam = arrowCam(), be = brainGroup.matrixWorld.elements;
-    const key = `${arrowCameraKey(cam)}|${arrowSerial}|${bodyPoseSerial}|${armPoseSerial}|${mirror.serial}|${camState.headInPlace}|${be[12]},${be[13]},${be[14]}`;
-    if (key === frameVis.key || frameVis.tick - frameVis.at < FRAME_VIS.everyFrames) return;
-    const t0 = nowMs();
-    frameVis.key = key; frameVis.at = frameVis.tick; frameVis.runs++; frameVis.lastRays = 0;
-    let test = null;
-    const covered = (x, y, m) => { if (!test) test = ownSightTester(); return test(x, y, m); };
-    let changed = false;
-    const heldVis = arrowRelease().held; // (22 November 2026: and for spreadFrames after it is let go)
-    for (const set of [arrowSets.brain, arrowSets.mirror]) {
-      if (set.target === heldVis) continue; // R558 (performance): a held item's arrows are not drawn (setHeldItem)
-      const A = set.plan && set.plan.anchors;
-      const targetOn = set.target === 'brain' ? brainGroup.visible && brainTransformSet : mirrorRoot.visible && mirror.transform !== null;
-      let hide = false;
-      const occ = new Set();
-      let vis = null;
-      // the frame's own side middles (planned frame, before any tip slid along its side; frameVisAnchors), else the tips
-      const F = set.plan && set.plan.visAnchors && ARROW_DIRS.every(d => set.plan.visAnchors[d]) ? set.plan.visAnchors : A;
-      if (set.rig && A && targetOn && ARROW_DIRS.every(d => A[d])) {
-        // the frame in the world: the plane rectangle through the four side middles of the planned frame (the left /
-        // right ones span its width, the top / bottom ones its height), sampled on a gridX x gridY grid of cell centres;
-        // a sample counts as seen when it lies in front of the camera, inside the view and with no part of your own body
-        // nearer than the target's centre on its sight line. (Sampling the world rectangle, not its projected box, keeps
-        // a frame that reaches behind the camera, e.g. the brain's when you turn far to one side, counted fairly.)
-        // Check fix (hunt 2): the frame, not the tips: a tip slid along its side (off your hand, off the mirror body)
-        // tilted and shifted the sampled rectangle toward your hands and legs, so a mirror body plainly in view lost its
-        // tips (share 0.125 at a 6-degree look down with the trunk leaning back).
-        const L = F.left, R = F.right, T = F.forward, Bm = F.back;
-        const C0 = [(L[0] + R[0]) / 2, (L[1] + R[1]) / 2, (L[2] + R[2]) / 2];
-        const hx = [(R[0] - L[0]) / 2, (R[1] - L[1]) / 2, (R[2] - L[2]) / 2], hy = [(T[0] - Bm[0]) / 2, (T[1] - Bm[1]) / 2, (T[2] - Bm[2]) / 2];
-        const c = set.target === 'brain' ? (farEyeView.pw || [be[12], be[13], be[14]]) : mirror.transform.centre;
-        const cd = Math.hypot(c[0] - cam.position[0], c[1] - cam.position[1], c[2] - cam.position[2]);
-        let n = 0, on = 0, seen = 0;
-        for (let i = 0; i < FRAME_VIS.gridX; i++) for (let j = 0; j < FRAME_VIS.gridY; j++) {
-          n++;
-          const u = (2 * (i + 0.5)) / FRAME_VIS.gridX - 1, v = (2 * (j + 0.5)) / FRAME_VIS.gridY - 1;
-          const q = NsArrows.projectWorldPx([C0[0] + u * hx[0] + v * hy[0], C0[1] + u * hx[1] + v * hy[1], C0[2] + u * hx[2] + v * hy[2]], cam);
-          if (!(q.depth > camera.near && q.x >= 0 && q.x <= cssW && q.y >= 0 && q.y <= cssH)) continue;
-          on++;
-          if (!covered(q.x, q.y, cd)) seen++;
-        }
-        const share = seen / n;
-        hide = share < FRAME_VIS.minShare;
-        vis = { share: Math.round(share * 1000) / 1000, onScreen: Math.round((on / n) * 1000) / 1000, bodyCovered: on ? Math.round(((on - seen) / on) * 1000) / 1000 : 0 };
-        if (!hide) {
-          // each tip: its middle and its two sides across its pointing direction; your body in front on two of three
-          const h = 0.35 * (set.plan.sizes && Number.isFinite(set.plan.sizes.sizePx) ? set.plan.sizes.sizePx : 40);
-          for (const d of ARROW_DIRS) {
-            const a = A[d], q = NsArrows.projectWorldPx(a, cam), e = NsArrows.COMPASS_SCREEN[d];
-            if (!(q.depth > camera.near)) continue;
-            const dist = Math.hypot(a[0] - cam.position[0], a[1] - cam.position[1], a[2] - cam.position[2]);
-            const ax = e[0] === 0 ? h : 0, ay = e[0] === 0 ? 0 : h;
-            let k = 0, done = 0;
-            for (const s of [0, -1, 1]) { done++; if (covered(q.x + s * ax, q.y + s * ay, dist)) k++; if (k >= 2 || k + (3 - done) < 2) break; }
-            if (k >= 2) occ.add(d);
-          }
-          if (occ.size) vis.occluded = [...occ];
 
-
-          // no longer hidden: the tips are drawn over everything (their material does not test depth) and keep their
-          // click. Where a free place exists the plan already put the tip there (rescueTips); this is the fallback.
-          if (occ.size) { vis.coveredShown = [...occ]; occ.clear(); }
-        }
-      }
-      const sameOcc = occ.size === set.occluded.size && [...occ].every(d => set.occluded.has(d));
-      if (hide !== set.frameHidden || !sameOcc) {
-        set.frameHidden = hide; set.occluded = occ; changed = true;
-        applyTipOcclusion(set);
-      }
-      set.vis = vis;
-    }
-    if (changed) { arrowSerial++; overlayDirty = true; }
-    frameVis.lastMs = Math.round((nowMs() - t0) * 100) / 100;
-  }
   let keyboardAreaTip = false;
   function setKeyboardAreaTip(shown) {
     if (keyboardAreaTip !== shown) { keyboardAreaTip = shown; overlayDirty = true; }
@@ -14652,7 +14271,6 @@ export function createScene({
   /** QA / tests: { source, error, silhouette, hover, brain / mirror: { shown, sizes, frontDepthM, dirs: { dir: { x, y
    * (click point), box, slidPx, overOutline, onScreen, blocked, depthMode, distanceM } } }, stats }. */
   function arrowsState() {
-    updateArrows();
     arrowBoxes();
     const r1 = v => (Number.isFinite(v) ? Math.round(v * 10) / 10 : null);
     const one = set => {
@@ -15717,7 +15335,7 @@ export function createScene({
    * muscles get the same fluorescent glow colour (ns-colors glowColor) and a soft additive ribbon joins them, on your
    * body and on the mirror body. Returns the number of links kept. */
   function setGlowLinks(links) {
-    glowState.links = normaliseGlowLinks(links);
+    glowState.links = normaliseGlowLinks(links).filter(link => !link.hint && !link.hover && link.line);
     glowState.set++;
     assignMuscleAreas(glowState.links);
     return glowState.links.length;
@@ -16000,24 +15618,40 @@ export function createScene({
       if (keySeen && active && !dischargedOwn.has(key)) {
         localDischarges(burstOwn, beamKeyW, nk, beamA, keySeed, age, level, hue); dischargedOwn.add(key);
       }
-      if (!connectedOwn.has(key)) connectedOwn.set(key,new Set());
-      if (!connectedMirror.has(key)) connectedMirror.set(key,new Set());
+      const pairId = link.targetMuscleId ? link.key+'|'+link.targetMuscleId : link.key;
+      if (!connectedOwn.has(pairId)) connectedOwn.set(pairId,new Set());
+      if (!connectedMirror.has(pairId)) connectedMirror.set(pairId,new Set());
       const targets = [];
       for (const id of Object.keys(link.body)) {
         const b = bodyById.get(id);
-        if (b?.kind === 'muscle') targets.push({ b, id });
+        if (b?.kind === 'muscle') targets.push({ b, id, weight:link.body[id] });
       }
       if (link.armNames.length || Object.keys(link.armKeys).length) {
         for (const m of muscles) {
           const name = m.lname ?? String(m.mesh.name || '').toLowerCase();
           if ((m.key !== null && link.armKeys[m.key] > 0) || link.armNames.some(q => name.includes(q)))
-            targets.push({ m, id: m.mesh.name });
+            targets.push({ m, id: m.id || m.mesh.name, weight:link.armKeys[m.key] || 1 });
         }
       }
-      const share = 1/Math.pow(Math.max(1,targets.length),0.36);
-      for (const {b,m,id} of targets) {
+      if (link.targetMuscleId) {
+        const b=bodyById.get(link.targetMuscleId);
+        const m=b?.kind==='muscle' ? null : muscles.find(m=>m.id===link.targetMuscleId || m.mesh.name===link.targetMuscleId || m.key===link.targetMuscleId);
+        targets.length=0;
+        if (b?.kind==='muscle' || m) targets.push({b:m?null:b,m,id:link.targetMuscleId,weight:1});
+      }
+      targets.sort((a,b)=>b.weight-a.weight);
+      const share = 1;
+      const primary=targets.find(({m,b}) => {
+        const n=m ? beamArmWorld(m,false,beamB) : beamBodyWorld(b,bodyGroup,beamB);
+        return n && (!b || (b.face ? b.inPlace?.visible : b.mesh.visible)) && inPicture(beamB);
+      }) || targets[0];
+      if (!primary) continue;
+      {
+        const {b,m,id} = primary;
+        if (active) mappedLight.sites(e.rec.material,m ? m.mat : b.material,shadeMatOf((m||b).mirror),hue,level);
         const target = b || m, seed = keySeed ^ strandSeed(String(id));
         const draw = (mirrorSide) => {
+          if ((mirrorSide ? connectedMirror : connectedOwn).get(pairId).size) return;
           const group = mirrorSide ? mirrorBodyGroup : bodyGroup;
           const n = m ? beamArmWorld(m, mirrorSide, beamB) : beamBodyWorld(b, group, beamB);
           if (!n || !inPicture(beamB)) return;
@@ -16028,13 +15662,17 @@ export function createScene({
             localDischarges(mirrorSide ? burstMirror : burstOwn, beamMusW, n, beamB, seed, age, level, hue);
             discharged.add(target);
           }
-          const connected = (mirrorSide ? connectedMirror : connectedOwn).get(key);
-          if (!keySeen || connected.has(target)) return;
+          const connected = (mirrorSide ? connectedMirror : connectedOwn).get(pairId);
+          if (!keySeen || connected.size) return;
           pointAt(beamMusW, surfaceContact(beamMusW, n, beamB, camera.position, seed), targetPoint);
           const alpha = mirrorSide ? GLOW_LINK.mirrorAlpha : LIGHT_BEAM.ownAlpha;
           if (emitStrand(mirrorSide ? beamMirror : beamOwn, keyRoot, targetPoint, seed, animateAt,
               level*alpha*share, wave, hue)) {
             connected.add(target);
+            if (active) {
+              const material = mirrorSide ? shadeMatOf(target.mirror) : m ? m.mat : b.face ? shadeMatOf(b.inPlace) : b.material;
+              mappedLight.connect(regionId,link.actionId,id,mirrorSide?'mirror':'player',e.rec.material,material,hue,level);
+            }
             glowState.beamLast = { lengthM: Math.hypot(...targetPoint.map((v,i) => v-keyRoot[i])),
               keyPoints: nk, musclePoints: n, segments: STRAND.segments };
           }
@@ -16157,8 +15795,6 @@ export function createScene({
   // R558: the rims of active areas and driven muscles are set with their colours (applyRegionStyle, shadeMuscle).
   /** Per frame: eased link levels (ns-colors stepGlow), the rims of the linked areas and muscles, and the ribbons. */
   let glowHull = null, glowFlag = '';
-  const retainedStrikes = new Map();
-  const strikeStartOf = id => powerUp.byArea.get(id)?.strikeAt ?? -Infinity;
   const glowMirrorPoint = new THREE.Vector3();
   // 18 November (MAP): the brain's midline for the links' crossing knot (x = the middle of the strip's own width in the
   // brain's frame, set at build; inv = the brain's world matrix inverted, once a frame while a link shows).
@@ -16179,11 +15815,12 @@ export function createScene({
     // glowLinks), so a second, wall-clock smoothing here would make the glow lag behind the area (and differ between
     // live play and QA step frames). A link that leaves the list is gone at once (it is below GLOW_LINK.minLevel then).
     glowState.eased.clear();
+    mappedLight.begin();
     glowOwn.n = 0; glowMirror.n = 0; beamOwn.n = 0; beamMirror.n = 0;
     const nowS = powerUpNow();
     const eyeAge = nowS - eyeStart;
-    const eyeGain = eyeAge >= 0 && eyeAge < ACTIVATION_WAVE_SECONDS
-      ? activationWaveGain(0.21, eyeAge, reducedMotion) : 0;
+    const eyeGain = glowState.links.length && eyeAge >= 0 && eyeAge < ACTIVATION_WAVE_SECONDS
+      ? MAPPED_EYE_SHARE * activationWaveGain(0.21, eyeAge, reducedMotion) : 0;
     eyeCharge.value.set(eyeGain, eyeGain > 0 && !reducedMotion ? eyeAge*3 : 0);
     burstOwn.n = 0; burstMirror.n = 0;
     connectedOwn.clear(); connectedMirror.clear(); dischargedOwn.clear(); dischargedMirror.clear();
@@ -16193,7 +15830,7 @@ export function createScene({
     const regionIds = [], targets = [];
     // R558: one entry per lit area (its strongest link level, all its links' targets), so an area gets at most ONE line.
     const byArea = new Map();
-    const visualLinks = strikeLinks(glowState.links, retainedStrikes, strikeStartOf, nowS, ACTIVATION_WAVE_SECONDS);
+    const visualLinks = glowState.links;
     for (const link of visualLinks) {
       const lv = link.level;
       // a hint (or a colour-only link) only colours its muscles (assignMuscleAreas); 18 November (MAP): a looked-at area's
@@ -16230,9 +15867,8 @@ export function createScene({
       // steady.
       const puAge = powerUpNow() - powerUpArea(regionId).t0;
       const areaPhase = reducedMotion ? NaN : linkPulsePhase(puAge, { hover: e.hover, pulseS: GLOW_LINK.pulseS });
-      const wave = e.hover || reducedMotion ? 2 : activationWaveRadius(puAge);
+      const wave = reducedMotion ? 2 : Math.min(1.2,0.18 + 1.02*Math.max(0,puAge)/0.075);
       if (wave < 0) continue;
-      env *= e.hover ? LINKS.hoverAlpha : reducedMotion ? activationWaveGain(0, puAge, true) : 1;
       if (!(env > 0)) continue;
       // 19 November 2026 (ns-links LIGHT_BEAM): cones of light, one from the movement's key to each muscle it drives,
       // in place of the one curved line to the middle of a muscle group.
@@ -16330,7 +15966,7 @@ export function createScene({
     glowState.cpuMs = nowMs() - t0;
   }
   function resetElectricity() {
-    eyeStart = grasp.start = -Infinity; eyeCharge.value.set(0, 0); retainedStrikes.clear();
+    eyeStart = grasp.start = -Infinity; eyeCharge.value.set(0, 0);
     grasp.capture = false; grasp.held = false; grasp.seq = -1; grasp.flying.length = 0;
     for (const c of powerUp.byArea.values()) {
       c.t0 = c.offAt = -1e4; c.strikeAt = -Infinity; c.on = false;
@@ -16340,7 +15976,7 @@ export function createScene({
     const clearSurface = mat => {
       const ud = mat?.userData;
       if (!ud?.nsCharge) return;
-      ud.nsWaveLevel = 0; ud.nsChargeOn = false; ud.nsStrikeStart = -Infinity; ud.nsStrikePeak = 0;
+      ud.nsChargeOn = false; ud.nsStrikeStart = -Infinity; ud.nsStrikePeak = 0;
       ud.nsCharge.value.set(-1e4, 0, 0, 0);
     };
     for (const rec of regions) {
@@ -16363,7 +15999,7 @@ export function createScene({
       cpuMs: Math.round(glowState.cpuMs * 1000) / 1000, rimShader: glowRim.applied, rimMaterials: glowRim.materials, muscleShare: muscleShareState(Boolean(opts && opts.audit === true)),
       halos: { built: haloState.built, shown: haloState.shown },
       // 21 November 2026 (ns-area-halo): the areas' halos now, the patch's state, the pick tint as written (one kept record)
-      areaHalo: haloStats,
+      areaHalo: haloStats, mapped: mappedLight.inspect(), tissueMotion: tissueTap.inspect(),
       electricity: { strands: glowState.strands || { player: 0, mirror: 0 }, bursts: { player: burstOwn.n, mirror: burstMirror.n },
         grasp: { starts: grasp.starts, held: grasp.held, player: graspOwn.n, mirror: graspMirror.n,
           digits: [...grasp.digits].filter(([, d]) => d.distal && (d.middle || d.proximal)).map(([name]) => name) },
@@ -16457,7 +16093,6 @@ export function createScene({
     brainOverlayOk = regionMode && brainTransformSet && projectBrainBounds();
     const inViewNow = brainOverlayOk && brainBoundsVisible(brainBoundsPx, cssW - reserveRight, cssH - reserveBottom, topPx);
     // R5-scene (D16): the 3D arrows' boxes this frame (labels, the face caption and the HUD keep clear of the shown ones).
-    updateArrows(true);
     arrowLayout = arrowScreenLayout();
     arrowsShown = Boolean(arrowLayout);
     // Polish: expose whether the brain is in view, so the HUD colour key can shrink while the player looks at the body
@@ -17095,8 +16730,6 @@ export function createScene({
       if (mirrorRoot.visible !== showMirror) { mirrorRoot.visible = showMirror; overlayDirty = true; }
     }
     const tArrows = nowMs(); // (UI3: the arrows' and the overlay's share of this render, ns-perf FRAME_NOTES)
-    stepArrowVisibility(); // R558 (hunt 2, FRAME_VIS): tips behind your body / sets mostly hidden, before the arrows update
-    updateArrows(true);
     const tOverlay = nowMs();
     updateFaceLayer();
     layoutOverlay();
@@ -17497,9 +17130,9 @@ export function createScene({
     setArrowHover, setKeyboardAreaTip,
     arrowsState,
     cachedArrowsState,
-    setGlowLinks,
+    setGlowLinks, setTissueMotion,
     glowLinkState,
-    setCameraPose, releaseCameraProjectionPlan, abandonCameraProjectionPlan, muscleAt,
+    setCameraPose, frameLimbAtHeight, releaseCameraProjectionPlan, abandonCameraProjectionPlan, muscleAt,
     cameraState,
     setMirrorView,
     /** R5-mirror's name for it (development check 4.1: scene.setMirror(NM.mirrorTransform(state))). */

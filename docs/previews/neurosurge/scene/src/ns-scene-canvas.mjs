@@ -185,6 +185,7 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
   // A triangle cut at the near plane has at most four corners: clip space (x, y, z, w) and screen (x, y, depth).
   const cutXYZW = new Float64Array(16),
     cutScreen = new Float64Array(12);
+  const mappedRGB = new Float64Array(3);
   const flatRGB = new Float64Array(3), // the colour of the current draw
     faceRGB = new Float64Array(3), // the colour of one shaded triangle
     pointXYZW = new Float64Array(4), // a point or line vertex in clip space (not rounded, as before)
@@ -530,6 +531,10 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     drawOpacity = opacity;
     drawDepthTest = mat.depthTest !== false;
     drawDepthWrite = mat.depthWrite !== false;
+    if (mesh.userData.nsStrand) {
+      drawStrandCores(mesh,g,start,count);
+      return;
+    }
     if (mesh.isLine || mesh.isPoints) {
       drawPointsOrLines(mesh, g, start, count, deformed);
       return;
@@ -600,8 +605,41 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
       }
     }
   }
+  // Compact drawing follows the same posed centre vertices as WebGL. The animated
+  // strips change shape each frame and cannot use the static surface simplifier.
+  function drawStrandCores(mesh, geometry, start, count) {
+    const { across, segments, indices } = mesh.userData.nsStrand;
+    const tint = geometry.attributes.color;
+    const first = start / indices, last = (start + count) / indices;
+    for (let strand = first; strand < last; strand++) {
+      const base = strand * (segments + 1) * across + (across - 1) / 2;
+      let previousVisible = false;
+      for (let row = 0; row <= segments; row++) {
+        const vertex = base + row * across;
+        position(mesh, geometry, vertex, false, pointXYZW, 0);
+        const visible = pointXYZW[3] > 0 && pointXYZW[2] >= -pointXYZW[3];
+        if (visible) {
+          toScreen(pointXYZW, 0, endB, 0);
+          if (previousVisible) {
+            const intensity = Math.max(tint.getX(vertex), tint.getY(vertex), tint.getZ(vertex));
+            if (intensity > 0.001) {
+              // Source colours contain the envelope; separate hue and coverage for the 2D blend.
+              drawOpacity = Math.min(1, intensity);
+              flatRGB[0] = byte(tint.getX(vertex) / intensity);
+              flatRGB[1] = byte(tint.getY(vertex) / intensity);
+              flatRGB[2] = byte(tint.getZ(vertex) / intensity);
+              segment(endA, endB, mobile ? Math.max(1, Math.round(ratio)) : 1);
+            }
+          }
+          endA.set(endB);
+        }
+        previousVisible = visible;
+      }
+    }
+  }
   // A line from screen point a to b (x, y, depth).
-  function segment(a, b) {
+  function segment(a, b, width=1) {
+    const firstOffset=-Math.floor((width-1)/2), horizontal=Math.abs(b[0]-a[0])>=Math.abs(b[1]-a[1]);
     const n = Math.max(
       1,
       Math.min(2 * (w + h), Math.ceil(Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]))))
@@ -610,8 +648,11 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
       const t = k / n,
         x = Math.round(a[0] + t * (b[0] - a[0])),
         y = Math.round(a[1] + t * (b[1] - a[1]));
-      if (x >= clip[0] && x < clip[2] && y >= clip[1] && y < clip[3])
-        pixel(x, y, a[2] + t * (b[2] - a[2]), drawDepthTest);
+      const z = a[2] + t * (b[2] - a[2]);
+      for (let offset=firstOffset;offset<firstOffset+width;offset++) {
+        const sx=horizontal ? x : x+offset, sy=horizontal ? y+offset : y;
+        if (sx >= clip[0] && sx < clip[2] && sy >= clip[1] && sy < clip[3]) pixel(sx,sy,z,drawDepthTest);
+      }
     }
     info.render.lines++;
   }
@@ -730,6 +771,19 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
           C = faceRGB;
           ca = 0;
         }
+      }
+      const contactLight = (mesh.userData.nsShade || mat).userData?.nsMappedLight?.value;
+      if (contactLight?.w > 0 && !corticalPass) {
+        // Compact fallback blends a translucent tissue colour with a deeper,
+        // position-anchored charge. The existing mesh and triangle pass are reused.
+        const v = verts[ia], pos=g.attributes.position;
+        const stripe = Math.sin(.18*pos.getY(v)+Math.sin(.083*pos.getX(v))+.054*pos.getZ(v));
+        const core = Math.max(0,1-Math.abs(stripe)/.36);
+        const gain = Math.min(.94,contactLight.w*(.57+.19*core));
+        mappedRGB[0]=C[ca]+(255-C[ca])*gain*contactLight.x;
+        mappedRGB[1]=C[ca+1]+(255-C[ca+1])*gain*contactLight.y;
+        mappedRGB[2]=C[ca+2]+(255-C[ca+2])*gain*contactLight.z;
+        C=mappedRGB; ca=0;
       }
       // a whole triangle of the cortical shell blends its corners' colours; everything else is flat
       const blend = corticalPass && whole;

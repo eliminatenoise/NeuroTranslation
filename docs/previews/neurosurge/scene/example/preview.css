@@ -11,15 +11,6 @@
    (a keyboard player); a mouse player sees no frame round the game in play. */
 html:not([data-ns-input="pointer"]) .ns-canvas:focus-visible { outline: 2px solid #7cc4ff; outline-offset: -4px; }
 
-/* The in-game view stays separate from the recording browser. */
-.preview-note .ns-electrical-toggle {
-  padding: 2px 6px; border: 1px solid #c37991; border-radius: 5px;
-  color: #ffd6e0; text-decoration: none;
-}
-.preview-note .ns-electrical-toggle[aria-pressed="true"] { background: #f1afc1; color: #28131c; font-weight: 700; }
-@media (pointer: coarse) {
-  .preview-note .ns-electrical-toggle { min-height: 28px; }
-}
 
 ::highlight(ns-ink-hover) { color:#fff7df; background-color:#594329; }
 ::highlight(ns-ink-press) { color:#151019; background-color:#ffdc92; }
@@ -27,3 +18,35 @@ html:not([data-ns-input="pointer"]) .ns-canvas:focus-visible { outline: 2px soli
   :is(.preview-note,#ns-hud,#ns-shell-root,#ns-device-touch) :is(a,button,summary,label):hover { text-decoration:underline; }
   :is(.preview-note,#ns-hud,#ns-shell-root,#ns-device-touch) :is(a,button,summary,label):active { color:#ffe39c; }
 }
+
+/* Keep the reach and swing controls in two rows under the left thumb.
+   View and pause remain visually distinct from actions under the right thumb. */
+#ns-device-touch .ns-device-motion {
+  grid-template-columns: repeat(2, minmax(44px, 1fr));
+  width: clamp(94px, 23vw, 126px);
+}
+#ns-device-touch .ns-device-motion [data-hold] { grid-column: auto; }
+#ns-device-touch .ns-device-motion button,
+#ns-device-touch .ns-device-actions button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #8b7777;
+  border-radius: 6px;
+  color: #f9f2ee;
+  background: #231e22;
+  font: 600 13px/1.15 system-ui, sans-serif;
+}
+#ns-device-touch .ns-device-motion button { background: #422c32; border-color: #b48c91; }
+#ns-device-touch :is([data-control="activate"], [data-hold="grip"]) {
+  background: #5a303b;
+  border-color: #e6a0aa;
+}
+#ns-device-touch button:focus-visible { outline: 3px solid #fff1bd; outline-offset: 2px; }
+#ns-device-touch button:active,
+#ns-device-touch button[aria-pressed="true"] { color: #1a1317; background: #ffdda6; border-color: #fff2c9; }
+#ns-device-touch [data-touch-turn] { touch-action: none; }
+
+#ns-device-touch .ns-device-motion [data-look-pad] { grid-column: 1 / -1; }
+
+.preview-note > :is(a,button) { margin-inline-end: .28rem; }
+.preview-note > :is(a,button):focus-visible { outline: 2px solid #fff1bd; outline-offset: 2px; }

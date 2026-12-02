@@ -679,7 +679,7 @@ export const BRAIN_FLESH = Object.freeze({
 // underlies the functional map, whose signal is still supplied by the area atlas.
 export const BRAIN_FLESH_RAW = Object.freeze({
   ...BRAIN_FLESH, raw: null,
-  crown: [0.84, 0.77, 0.685], groove: [0.64, 0.51, 0.435], grooveCurve: 0.9,
+  crown: [0.86, 0.80, 0.78], groove: [0.59, 0.48, 0.48], grooveCurve: 0.9,
   mottleMm: 10.5, mottleFineMm: 2.1, mottle: 0.10, bumpMm: 0.12,
   key: 0.68, wrap: 0.18, fill: 0.27, aoMin: 0.65, scatter: 0.038,
   sheen: 0.056, sheenPower: 17, glint: 0.012, glintPower: 73, rimGain: 0.17

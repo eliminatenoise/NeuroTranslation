@@ -649,13 +649,9 @@ const checkState = s => { if (!s || s.kind !== 'ns-camera-state') fail('camera_s
 export function createPlayerCamera(eye, initialLook) {
   const startingEye = vec3(eye, 'starting eye position');
   const stand = eyeDolly(initialLook);
-  // The horizontal offset clears the body at rest. The additional 0.82 m along the starting sightline
-  // leaves room for the outstretched hands in a narrow window without lifting them above the neutral aim.
-  const backM = 0.46;
-  const forward = gazeDirection(initialLook.yaw, 0);
-  const sight = gazeDirection(initialLook.yaw, initialLook.pitch);
+  // Set the opening eye position once. Keep the same lens and camera location during manual look.
   return Object.freeze({
-    first: Object.freeze(startingEye.map((value, i) => value + stand.offset[i] - backM * forward[i] - 0.82 * sight[i])),
+    first: Object.freeze(startingEye.map((value, i) => value + stand.offset[i])),
     centre: Object.freeze(followCentre(startingEye, LEVEL_AHEAD)),
     distanceM: THIRD_PERSON.distanceM
   });

@@ -151,9 +151,7 @@ export const DETAIL_KEY_LABEL = 'R';
 
 
 
-export const EMAP_CODE = 'KeyM';
 /** The map key's label for the Esc page controls list and the key cap ("M"). */
-export const EMAP_KEY_LABEL = 'M';
 
 
 
@@ -487,8 +485,11 @@ export function createControls({
     if (!isControlCode(code) || !state.keys[code]) return state;
     const keys = { ...state.keys, [code]: false };
     if (code !== 'Space') return { ...state, keys };
-    const r = spaceRelease(spaceOf(state), timeMs, opts?.releaseGrip === true);
-    return { ...state, keys, space: r.space, events: r.out.length ? [...state.events, ...r.out.map(ev => stamp(ev, timeMs))] : state.events };
+    // The release may arrive before the next draw. Insert the hold at its
+    // actual threshold so its duration is independent of rendering speed.
+    const pending = spaceOf(state).role === 'turn' ? tickSpace(state, timeMs) : state;
+    const r = spaceRelease(spaceOf(pending), timeMs, opts?.releaseGrip === true);
+    return { ...pending, keys, space: r.space, events: [...pending.events, ...r.out.map(ev => stamp(ev, timeMs))] };
   }
 
 
@@ -621,12 +622,6 @@ export function createControls({
    * the game queue or the reach axes. */
   function toggleDetail(state, timeMs) {
     return pushUi(state, { type: 'detail' }, timeMs);
-  }
-
-  /** 21 November 2026 (EMAP): the map key (EMAP_CODE): queue { type: 'emap' } on the UI queue. Like the More detail
-   * key it never touches the keys, the game queue or the reach axes. */
-  function toggleEmap(state, timeMs) {
-    return pushUi(state, { type: 'emap' }, timeMs);
   }
 
   /** Return queued UI events in order and empty that queue in place (each event is delivered once). */
@@ -833,7 +828,6 @@ export function createControls({
     lockChange,
     uiCommand,
     toggleDetail,
-    toggleEmap,
     drainUiEvents,
     setLookOptions,
     lookOptions,
@@ -1159,7 +1153,6 @@ function uiCommandOf(el, root) {
  *   - R4-arm: the information key (DETAIL_CODE, R) without Ctrl/Meta/Alt and not auto-repeat calls
  *     controls.toggleDetail (when present) and, when that reducer accepted it (returned a new state: a gating reducer
  *     can refuse it outside play), options.onDetail({ timeMs }). Game focus owns and prevents the shortcut.
- *   - 21 November 2026 (EMAP): the map key (EMAP_CODE, M) works like the More detail key: without Ctrl/Meta/Alt and not
  *     auto-repeat it calls controls.toggleEmap (when present) and, when that reducer accepted it, options.onEmap({ timeMs }).
  *   - R5-input: the view key (VIEW_CODE, E) works like the More detail key: without Ctrl/Meta/Alt, not auto-repeat, not
  *     on a native control or text field, it calls controls.toggleView and, when that reducer
@@ -1195,7 +1188,7 @@ export function bindDom(target, controls, getState, setState, options = {}) {
     if (!controls || typeof controls[name] !== 'function') fail('controls_dom', `controls.${name} must be a function`);
   }
   if (options === null || typeof options !== 'object' || Array.isArray(options)) fail('controls_dom', 'options must be an object');
-  const { onLockChange = null, onLockError = null, onDetail = null, onEmap = null, onView = null, onBeforeSafetyRelease = null, arrowAt = null, dragTargetAt = null, sensitivity, invertY, dragToLook = true, uiRoot = null, allowPointerCapture = null, acceptPointerLock = null } = options;
+  const { onLockChange = null, onLockError = null, onDetail = null, onView = null, onBeforeSafetyRelease = null, arrowAt = null, dragTargetAt = null, sensitivity, invertY, dragToLook = true, uiRoot = null, allowPointerCapture = null, acceptPointerLock = null } = options;
   if (dragTargetAt !== null && typeof dragTargetAt !== 'function') fail('controls_dom', 'dragTargetAt must be a function that returns a drag target or null');
   const canDrag = dragTargetAt !== null && typeof controls.dragStart === 'function' && typeof controls.dragMove === 'function' && typeof controls.dragEnd === 'function';
 
@@ -1232,7 +1225,6 @@ export function bindDom(target, controls, getState, setState, options = {}) {
   if (uiRoot !== null && typeof controls.uiCommand !== 'function') fail('controls_dom', 'controls.uiCommand is needed for uiRoot');
   if (onLockError !== null && typeof onLockError !== 'function') fail('controls_dom', 'onLockError must be a function');
   if (onDetail !== null && typeof onDetail !== 'function') fail('controls_dom', 'onDetail must be a function');
-  if (onEmap !== null && typeof onEmap !== 'function') fail('controls_dom', 'onEmap must be a function');
   if (typeof dragToLook !== 'boolean') fail('controls_dom', 'dragToLook must be a boolean');
   const doc = target.ownerDocument;
   const view = doc ? doc.defaultView : null;
@@ -1262,6 +1254,7 @@ export function bindDom(target, controls, getState, setState, options = {}) {
   // cancellation end the binding's private gesture flags too (a drag-to-look, an arrow hold, an item press-drag), so a
   // stale flag can never make the next press a turn or swallow its click.
   const cancelBoundInput = (at, discardQueued = false) => {
+    hoverClient = null;
     heldAreaKeys.clear();
     heldLookKeys.clear();
     clearPointerFlags();
@@ -1298,6 +1291,7 @@ export function bindDom(target, controls, getState, setState, options = {}) {
   let lockRequestedAt = NaN;  // handler time of that request (ms); an answerless request expires after LOCK_PENDING_MS
   let dragging = false;
   let lastClient = null;
+  let hoverClient = null;
   let arrowPress = false;     // R5-input: the held free-mouse press began on a 3D arrow (no drag-to-look while it lasts)
   let lockAfterArrow = false; // An unlocked arrow press may ask for capture at release.
   let pressDrag = false;      // R558: the held press began on the brain, the mirror body or an own limb (it may turn it)
@@ -1394,17 +1388,6 @@ export function bindDom(target, controls, getState, setState, options = {}) {
       const before = getState();
       const after = controls.toggleDetail(before, at);
       if (after !== before) { setState(after); call(onDetail, { timeMs: at }); }
-      return;
-    }
-    if (code === EMAP_CODE) {
-      // 21 November 2026 (EMAP): the electrical map on or off. Leave Alt chords to the browser.
-      if (e.altKey) return;
-      e.preventDefault();
-      if (e.repeat === true || typeof controls.toggleEmap !== 'function') return;
-      const at = eventTime(e);
-      const before = getState();
-      const after = controls.toggleEmap(before, at);
-      if (after !== before) { setState(after); call(onEmap, { timeMs: at }); }
       return;
     }
     if (code === VIEW_CODE) {
@@ -1687,6 +1670,11 @@ export function bindDom(target, controls, getState, setState, options = {}) {
   });
   on(doc, 'mousemove', e => {
     if (mouseFromTouch(e)) return;
+    const point = e.target === target && Number.isFinite(e.clientX) && Number.isFinite(e.clientY)
+      ? { x:e.clientX, y:e.clientY } : null;
+    const previousHover = hoverClient;
+    const freeHover = point && e.buttons === 0 && !isLocked() && options.freeCursorLook?.();
+    hoverClient = freeHover ? point : null;
     syncReach(e);
     const at = eventTime(e);
     // A release outside the page can be missed. Stop at the first reliable observation that the owner is up,
@@ -1725,7 +1713,15 @@ export function bindDom(target, controls, getState, setState, options = {}) {
     // With a free pointer (no capture) a held item still follows the pointer, button or not: the pointer turns the
     // look, and the look carries what the grasp holds (19 November 2026; before, the movement went to the item alone).
     const sp = getState().space, carrying = Boolean(sp && sp.holding === true);
-    if (!dragging && !carrying) return;
+    if (!dragging && !carrying) {
+      // A cursor entering the canvas establishes its starting point. Only further
+      // movement turns the view. Keep the actual pointer coordinates for aiming.
+      if (freeHover && previousHover) {
+        const dx=point.x-previousHover.x, dy=point.y-previousHover.y;
+        if (dx || dy) apply(s => controls.pointerMove(s,dx,dy,at));
+      }
+      return;
+    }
     let dx = e.movementX, dy = e.movementY;
     const client = Number.isFinite(e.clientX) && Number.isFinite(e.clientY) ? { x: e.clientX, y: e.clientY } : null;
     if (!Number.isFinite(dx) || !Number.isFinite(dy)) {
@@ -1737,7 +1733,7 @@ export function bindDom(target, controls, getState, setState, options = {}) {
     apply(s => controls.pointerMove(s, dx, dy, at));
   });
   on(target, 'contextmenu', e => e.preventDefault());
-  if (hasPointer) on(target, 'mouseleave', () => apply(s => controls.pointerLeave(s)));
+  if (hasPointer) on(target, 'mouseleave', () => { hoverClient = null; apply(s => controls.pointerLeave(s)); });
   if (uiRoot !== null) {
     // Overlay buttons: data-ns-ui="orbit-left" | ... | "reset-body" | "resume" | "pause" (UI_COMMANDS).
     on(uiRoot, 'click', e => {

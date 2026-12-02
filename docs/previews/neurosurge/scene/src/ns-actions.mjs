@@ -952,13 +952,22 @@ const HAND_ACTION_IDS = Object.freeze(['grasp_close', 'open_hand', 'spread_finge
 
 
 
+export const CLICK_HALF_S = 0.18;
+function clickDisplacement(startTime, start, peak, rest, time) {
+  const t = Math.max(0, (time - startTime) / CLICK_HALF_S);
+  if (t >= 2 - 1e-9) return { value: rest, velocity: 0, done: true };
+  const x = t <= 1 ? t : t - 1, from = t <= 1 ? start : peak, to = t <= 1 ? peak : rest;
+  const phase = Math.PI * x;
+  return { value: from + (to - from) * (1 - Math.cos(phase)) / 2,
+    velocity: (to - from) * Math.PI * Math.sin(phase) / (2 * CLICK_HALF_S), done: false };
+}
 const jerkMapOk = m => m !== null && typeof m === 'object' && !Array.isArray(m)
-  && Object.values(m).every(v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite) && v[1] >= 0 && (v[2] === -1 || v[2] === 0 || v[2] === 1));
-const copyJerkMap = (m, n) => { const o = {}; if (m && typeof m === 'object') for (const k of Object.keys(m)) if (Array.isArray(m[k]) && m[k].length === n && m[k].every(Number.isFinite)) o[k] = m[k].slice(); return o; };
+  && Object.values(m).every(v => Array.isArray(v) && (v.length === 3 || v.length === 5) && v.every(Number.isFinite) && v[1] >= 0 && (v[2] === -1 || v[2] === 0 || v[2] === 1));
+const copyJerkMap = (m, n) => { const o = {}; if (m && typeof m === 'object') for (const k of Object.keys(m)) if (Array.isArray(m[k]) && (m[k].length === n || m[k].length === n+2) && m[k].every(Number.isFinite)) o[k] = m[k].slice(); return o; };
 
 
 const armJerkOk = m => m !== null && typeof m === 'object' && !Array.isArray(m)
-  && Object.entries(m).every(([k, v]) => ACTION_IDS.includes(k) && Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) && v[0] >= 0);
+  && Object.entries(m).every(([k, v]) => ACTION_IDS.includes(k) && Array.isArray(v) && (v.length === 2 || v.length === 4) && v.every(Number.isFinite) && v[0] >= 0);
 
 /**
  * One exact step of a damped spring toward `goal`: x = pos - goal obeys x'' + 2 zeta omega x' + omega^2 x = 0
@@ -1257,7 +1266,7 @@ export const DOUBLE_TAP_SECONDS = DOUBLE_TAP_MS / 1000;
 
 
 
-export const ROTATION = Object.freeze({ defaultState: 'supinated', commandSeconds: 0.5, poseTau: 1 / 16, pronationRangeDeg: 150,
+export const ROTATION = Object.freeze({ defaultState: 'pronated', commandSeconds: 0.5, poseTau: 1 / 16, pronationRangeDeg: 150, restDeg: 15,
   // R5-pronation: the pose ease under prefers-reduced-motion (pass createActivity({ rotationTau:
   // ROTATION.reducedMotionPoseTau })): 95 % at about 0.15 s instead of 0.30 s; shorter, still eased (no snap). The whole
   // coupled motion (ns-arm ROTATION_COUPLING: upper arm, shoulder blade, trunk) follows the same eased value.
@@ -1955,7 +1964,8 @@ export function createActivity({
   const REGION_IDS = binding.regionIds;
   const BODY_KEYS = binding.bodyActionKeys;
   const JOINT_IDS = binding.jointIds;
-  const rotValue = st => (st === 'supinated' ? 1 : 0);
+  // Leave 15 degrees of active pronation from the dorsal resting pose.
+  const rotValue = st => (st === 'supinated' ? 1 : ROTATION.restDeg / TURN_RANGE_DEG);
   const channelFor = st => (st === 'supinated' ? 'supination' : 'pronation');
 
   // ---- contraction tables (see JOINT_LATCH and the "Contract, then return" paragraph above) ------
@@ -2007,9 +2017,7 @@ export function createActivity({
   // rule's margin). Every joint returns to its place after a contraction; the turn's joints too, to where the turn left
   // them.)
   for (const j of DANCE_BODY_JOINTS) if (!JOINT_IDS.includes(j)) fail('activity_option', `the body map binding lacks the dance joint ${j}`);
-  // 18 November 2026, late (the whole arm turns over in the limb switch, ns-dance ARM_TURN): the game arm starts with its
-  // upper arm at the end of the side its palm starts on (outward with the palm up: the underside), in the explicit
-  // mode (armHumeral a number), the pair of the right arm's start posture; Reset body returns there.
+  // The upper arm starts turned inward when the forearm is pronated. Reset uses the same pair.
   const armHumeralStart = () => DANCE_LIMBS.leftArm[1][rotValue(defaultRotation) >= 0.5 ? 'open' : 'closed'];
   const danceStart = () => createDance({ l_forearm: PRONATION_DEG_AT_VALUE(rotValue(defaultRotation)), l_shoulder_rot: armHumeralStart(), ...Object.fromEntries(DANCE_BODY_JOINTS.map(j => [j, REST[j]])) });
 
@@ -2173,7 +2181,7 @@ export function createActivity({
       && (s.rotation.speed === undefined || isFiniteNumber(s.rotation.speed))
       && (s.rotation.axialAnchor === undefined || unit(s.rotation.axialAnchor))
       && (s.rotation.hold === undefined || s.rotation.hold === null || unit(s.rotation.hold))
-      && (s.rotation.move === undefined || s.rotation.move === null || (Array.isArray(s.rotation.move) && s.rotation.move.length === 2 && unit(s.rotation.move[0]) && nonNegative(s.rotation.move[1])))
+      && (s.rotation.move === undefined || s.rotation.move === null || (Array.isArray(s.rotation.move) && (s.rotation.move.length === 2 || (s.rotation.move.length === 4 && s.rotation.move.every(Number.isFinite))) && unit(s.rotation.move[0]) && nonNegative(s.rotation.move[1])))
       && (s.armHumeral === undefined || s.armHumeral === null || isFiniteNumber(s.armHumeral))
       && (s.armTurnSeen === undefined || s.armTurnSeen === null || (isPlainObject(s.armTurnSeen) && isFiniteNumber(s.armTurnSeen.forearmDeg) && isFiniteNumber(s.armTurnSeen.humeralDeg)))
       && (s.dance === undefined || isDanceState(s.dance))
@@ -2326,7 +2334,7 @@ export function createActivity({
 
 
 
-  function contractBody(s, key, isolateForearm = false) {
+  function contractBody(s, key, isolateForearm = false, discrete = false) {
     const ends = ENDS.get(key);
     if (!ends) return false;
     if (hasOwn(ends, 'r_pronation')) s.isolatedRightForearm = isolateForearm;
@@ -2350,7 +2358,7 @@ export function createActivity({
       const lim = limitsBody && hasOwn(limitsBody, j) ? limitsBody[j] : null;
       const atStop = still && lim ? (Math.abs(end - lim[0]) <= eps ? -1 : Math.abs(end - lim[1]) <= eps ? 1 : 0) : 0;
       const dir = dirRest !== 0 ? dirRest : Math.abs(left) > eps ? Math.sign(left) : atStop;
-      s.bodyJerk[j] = [target + 0, moveS + 0, dir];
+      s.bodyJerk[j] = discrete ? [target,CLICK_HALF_S,dir,s.t,pos] : [target + 0, moveS + 0, dir];
       const isolatedAtRest = j === 'r_pronation' && isolateForearm && Math.abs(left) <= eps;
       if (kickShare > 0 && dir !== 0 && Number.isFinite(s.bodyVel[j]) && !isolatedAtRest) {
         // (a small joint is not given a swing larger than most of its own range: a lip would rattle between its ends)
@@ -2372,7 +2380,8 @@ export function createActivity({
         for (const k of JOINT_CONFLICTS[j]) {
           if (!hasOwn(s.bodyGoal, k) || hasOwn(ends, k)) continue;
           const d = REST[k] - (Number.isFinite(s.bodyPos[k]) ? s.bodyPos[k] : REST[k]);
-          s.bodyJerk[k] = [REST[k] + 0, moveS + 0, Math.abs(d) > eps ? Math.sign(d) : 0];
+          s.bodyJerk[k] = discrete ? [REST[k], CLICK_HALF_S, Math.sign(d), s.t, s.bodyPos[k]]
+            : [REST[k] + 0, moveS + 0, Math.abs(d) > eps ? Math.sign(d) : 0];
         }
       }
     }
@@ -2386,15 +2395,15 @@ export function createActivity({
 
 
 
-  function contractArm(s, id) {
+  function contractArm(s, id, discrete = false) {
     if (!s.armJerk) s.armJerk = {};
-    if (id === 'relax_release') { for (const h of HAND_ACTION_IDS) if (s.armJerk[h]) s.armJerk[h][0] = 0; return true; }
+    if (id === 'relax_release') { for (const h of HAND_ACTION_IDS) if (s.armJerk[h]) s.armJerk[h] = [0,s.armJerk[h][1]]; return true; }
     if (DISPLAY_ONLY_ARM_IDS.includes(id) || !s.drive || !Number.isFinite(s.drive[id])) return false;
     const opp = hasOwn(ARM_OPPOSITES, id) ? ARM_OPPOSITES[id] : null;
-    if (opp && s.armJerk[opp]) s.armJerk[opp][0] = 0;
+    if (opp && s.armJerk[opp]) s.armJerk[opp] = [0,s.armJerk[opp][1]];
     const nearShare = Number.isFinite(jointSpring.nearShare) ? jointSpring.nearShare : 0, prev = s.armJerk[id];
     const speed = kickShare > 0 && 1 - s.drive[id] < nearShare ? kickShare * springOmega : prev ? prev[1] : 0;
-    s.armJerk[id] = [moveS + 0, speed + 0];
+    s.armJerk[id] = discrete ? [CLICK_HALF_S, 0, s.t, s.drive[id]] : [moveS + 0, speed + 0];
     return true;
   }
 
@@ -2497,7 +2506,7 @@ export function createActivity({
 
 
 
-  function commitMove(s, hit) {
+  function commitMove(s, hit, discrete = false) {
     if (!hitMoves(hit)) return;
     if (hit.rotation) {
       // A word command turns the radius around the stationary ulna. The reach
@@ -2505,15 +2514,15 @@ export function createActivity({
       if (hit.isolateForearm) s.rotation.axialAnchor = s.rotation.hold ?? rotValue(s.rotationState);
       else delete s.rotation.axialAnchor;
     }
-    if (hit.bodyKey !== null && hit.bodyKey !== undefined) contractBody(s, hit.bodyKey, hit.isolateForearm);
-    if (hit.armAction !== null && hit.armAction !== undefined) contractArm(s, hit.armAction);
-    if (hit.rotation && !hit.isolateForearm) strikeTurn(s, hit.rotation);
+    if (hit.bodyKey !== null && hit.bodyKey !== undefined) contractBody(s, hit.bodyKey, hit.isolateForearm, discrete);
+    if (hit.armAction !== null && hit.armAction !== undefined) contractArm(s, hit.armAction, discrete);
+    if (!discrete && hit.rotation && !hit.isolateForearm) strikeTurn(s, hit.rotation);
     if (s.pulseRemaining > 0 && s.pulseRegion === hit.regionId && s.pulseBody === hit.bodyKey && s.pulseAction === hit.armAction && s.pulseRotation === hit.rotation) {
-      s.pulseRemaining = contractS;
+      s.pulseRemaining = discrete ? CLICK_HALF_S : contractS;
       s.pulseMove = true;
       // (21 November 2026, SEEMOVE: the left forearm's turn stays turned through the hold too: its own note, [the end
       // (0 palm down / 1 palm up), seconds left]; its light is the pulse's, contractS long, as for every movement)
-      if (hit.rotation !== null && hit.rotation !== undefined && isPlainObject(s.rotation)) s.rotation.move = [hit.rotation === 'supination' ? 1 : 0, moveS + 0];
+      if (hit.rotation !== null && hit.rotation !== undefined && isPlainObject(s.rotation)) s.rotation.move = discrete ? [hit.rotation === 'supination' ? 1 : 0, 2*CLICK_HALF_S, s.t, s.rotation.value] : [hit.rotation === 'supination' ? 1 : 0, moveS + 0];
     }
     s.moveSeq = (safeCount(s.moveSeq) ? s.moveSeq : 0) + 1;
     s.lastMove = { regionId: hit.regionId, actionId: hit.actionId, armAction: hit.armAction, bodyKey: hit.bodyKey, rotation: hit.rotation };
@@ -2546,7 +2555,7 @@ export function createActivity({
     }
     setPulseHit(s, hit);
     s.companionPulses = [];
-    s.pulseRemaining = pulseSeconds;
+    s.pulseRemaining = source === 'click' ? CLICK_HALF_S : pulseSeconds;
     s.pulseMove = false;
     s.pulseSeq += 1;          // each start is a distinct pulse
     s.lastTriggerAt = s.t;
@@ -2565,7 +2574,7 @@ export function createActivity({
     if (source !== 'moved') {
       s.latchPending = null;
       if (source === 'gaze' && latchS > 0 && typeof area === 'string') s.latchPending = { area, hit: { ...hit }, since: s.t };
-      else if (!(look && armOnly)) commitMove(s, hit);
+      else if (!(look && armOnly)) commitMove(s, hit, source === 'click');
       else if (source === 'gaze') tookByLook(s, hit); // no rest time asked: armed at once
     }
     // Persistent marks count deliberate activations: a click at once, a look only once the gaze has stayed on the area
@@ -2961,7 +2970,13 @@ export function createActivity({
           ? { regionId: r.id, actionId: null, armAction: null, bodyKey: null, rotation: null }
           : resolveGaze({ kind: 'region', regionId: r.id, actionId: ev.actionId === undefined ? null : ev.actionId }).hit;
 
-        if (hit !== null) startPulse(s, ev.isolateForearm === true ? { ...hit, isolateForearm: true } : hit, 'click', at, collect);
+        if (hit !== null) {
+          const report = collect && (ev.touch || ev.targetMuscleId)
+            ? mark => collect({...mark, ...(ev.touch ? {touch:true} : {}),
+              ...(typeof ev.targetMuscleId === 'string' && ev.targetMuscleId ? {targetMuscleId:ev.targetMuscleId}: {})}) : collect;
+          const started=startPulse(s, ev.isolateForearm === true ? { ...hit, isolateForearm: true } : hit, 'click', at, report);
+          if (started && ev.viaArea) setAnchor(s);
+        }
         return;
       }
       case 'muscleGroup': {
@@ -3061,7 +3076,7 @@ export function createActivity({
           const jk = s.bodyJerk ? s.bodyJerk[j] : undefined;
           if (jk === undefined || !(jk[1] > 0)) continue;
           const v = limitJoint(j, deg) + 0;
-          jk[0] = v; s.bodyPos[j] = v; s.bodyVel[j] = 0;
+          jk[0] = v; if (jk.length === 5) jk[4] = v; s.bodyPos[j] = v; s.bodyVel[j] = 0;
         }
         return;
       }
@@ -3163,7 +3178,12 @@ export function createActivity({
         // holds those fingers the grip wins them and the contraction ends.
         let jn = s.armJerk[id];
         if (jn !== undefined && s.graspHold && (id === 'grasp_close' || SPACE_COMPETING.includes(id))) { delete s.armJerk[id]; jn = undefined; }
-        if (jn !== undefined) {
+        if (jn?.length === 4) {
+          const motion = clickDisplacement(jn[2], jn[3], 1, P[id], s.t + b1);
+          s.drive[id] = Math.max(0, Math.min(1, motion.value));
+          jn[0] = Math.max(0, jn[2] + CLICK_HALF_S - (s.t + b1)); jn[1] = motion.velocity;
+          if (motion.done) delete s.armJerk[id];
+        } else if (jn !== undefined) {
           const driving = jn[0] > 0, goal = driving ? 1 : P[id];
           if (!(s.drive[id] === goal && jn[1] === 0)) {
             // (stepped in hundredths of the movement, so the spring's snap, JOINT_LATCH.snapDeg, is 0.02 of a hundredth)
@@ -3201,6 +3221,13 @@ export function createActivity({
       // off it with `restitution` of its speed (0: it stops dead there), so nothing ever passes a limit.
       for (const j of JOINT_IDS) {
         const place = s.bodyGoal[j], jk = s.bodyJerk[j], driving = jk !== undefined && jk[1] > 0;
+        if (jk?.length === 5) {
+          const motion = clickDisplacement(jk[3], jk[4], jk[0], place, s.t + b1);
+          s.bodyPos[j] = limitJoint(j, motion.value); s.bodyVel[j] = motion.velocity;
+          jk[1] = Math.max(0, jk[3] + CLICK_HALF_S - (s.t + b1));
+          if (motion.done) delete s.bodyJerk[j];
+          continue;
+        }
         const goal = driving ? jk[0] : place;
         if (!(s.bodyPos[j] === goal && s.bodyVel[j] === 0)) {
           const was = s.bodyPos[j];
@@ -3238,14 +3265,20 @@ export function createActivity({
         : pulseOn && !armed && s.pulseMove === true && rotationPulse !== null ? (rotationPulse === 'supination' ? 1 : 0)
         : isFiniteNumber(s.rotation.hold) ? s.rotation.hold : rotValue(s.rotationState);
       // R3-arm: critically damped ease (smooth start, ~0.30 s settle with the default poseTau); see stepRotationEase.
-      const eased = stepRotationEase(s.rotation.value, s.rotation.speed, goal, seg, rotationTau);
-      s.rotation.value = eased.value;
-      s.rotation.speed = eased.speed;
-      if (!turn && !(pulseOn && rotationPulse) && isFiniteNumber(s.rotation.axialAnchor) &&
-          Math.abs(eased.value - s.rotation.axialAnchor) < 0.0001 && Math.abs(eased.speed) < 0.001) {
-        s.rotation.value = s.rotation.axialAnchor;
-        s.rotation.speed = 0;
-        delete s.rotation.axialAnchor;
+      if (s.rotation.move?.length === 4) {
+        const [peak, , t0, start] = s.rotation.move;
+        const rest = isFiniteNumber(s.rotation.hold) ? s.rotation.hold : rotValue(s.rotationState);
+        const motion = clickDisplacement(t0, start, peak, rest, s.t + b1);
+        s.rotation.value = motion.value; s.rotation.speed = motion.velocity;
+      } else {
+        const eased = stepRotationEase(s.rotation.value, s.rotation.speed, goal, seg, rotationTau);
+        s.rotation.value = eased.value; s.rotation.speed = eased.speed;
+        if (!turn && !(pulseOn && rotationPulse) && isFiniteNumber(s.rotation.axialAnchor) &&
+            Math.abs(eased.value - s.rotation.axialAnchor) < 0.0001 && Math.abs(eased.speed) < 0.001) {
+          s.rotation.value = s.rotation.axialAnchor;
+          s.rotation.speed = 0;
+          delete s.rotation.axialAnchor;
+        }
       }
       // R558 (Space dance): history of every limb's turn, then the dance itself while Space is held.
       danceStep(s, seg);
@@ -3272,7 +3305,7 @@ export function createActivity({
     s.relaxRemaining = countdown(s.relaxRemaining, h);
     s.rotation.remaining = countdown(s.rotation.remaining, h);
     if (s.rotation.remaining === 0) s.rotation.channel = null;
-    if (Array.isArray(s.rotation.move)) { const left = countdown(s.rotation.move[1], h); s.rotation.move = left > 0 ? [s.rotation.move[0], left + 0] : null; }
+    if (Array.isArray(s.rotation.move)) { const left = countdown(s.rotation.move[1], h); if (left > 0) s.rotation.move[1] = left; else s.rotation.move = null; }
     s.t += h;
   }
 

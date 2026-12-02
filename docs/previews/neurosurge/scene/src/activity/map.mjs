@@ -1,6 +1,6 @@
 // Only the opener is needed in normal play. The recording and instrument
 // panels are mounted on their first visit and reused for later visits.
-export function bindActivityMap({dialog, trigger, canvas, canOpen, pause, resume, getBodyMap, getCurrentRegion, keyboardShortcut = true}) {
+export function bindActivityMap({dialog, trigger, canvas, canOpen, pause, resume, getBodyMap, getCurrentRegion}) {
   const doc = dialog.ownerDocument, win = doc.defaultView;
   const events = new AbortController();
   const on = (node, type, handler, capture = false) =>
@@ -117,9 +117,6 @@ export function bindActivityMap({dialog, trigger, canvas, canOpen, pause, resume
     if (e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
     if (dialog.open && e.key === 'Escape') {
       e.preventDefault(); e.stopImmediatePropagation(); close();
-    } else if (keyboardShortcut && !dialog.open && e.code === 'KeyM' && !e.repeat && canOpen() &&
-        !e.target?.isContentEditable && !e.target?.closest?.('input, textarea, select, button, a[href], dialog[open]')) {
-      e.preventDefault(); open();
     }
   }, true);
   for (const type of ['keydown', 'keyup']) on(dialog, type, e => e.stopPropagation());

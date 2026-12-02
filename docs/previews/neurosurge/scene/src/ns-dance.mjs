@@ -1,84 +1,9 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/** Tuning (display choices; see the rule above).
- *  stepStrokeS / slowStrokeS  seconds for a full end-to-end stroke: a double tap's quick switch (0.4 s for every limb;
- *                             it was 1.0 s before 18 November 2026) / the slow turn of a double tap held (1.0 s at
- *                             tempo 1; 2.6 s before 19 November 2026)
- *  tempo                      per-limb speed factors; ratios chosen so no two limbs stay in step (not coordinated)
- *  endEps                     a limb within this fraction of its range of the end it is heading for turns round
- *  moveEpsDeg                 a joint change smaller than this (degrees) is not counted as a movement (history)
- *  glowFullSpeed              turning speed (fraction of the range per second) shown as activity level 1
- *  followGlow                 a follower joint's share of that level (its turn is small and only accompanies the leader) */
+/** Simulated four-limb turn. A double tap turns each limb away from its present
+ * side on a shared clock. Holding the second tap keeps alternating at half speed.
+ * Releasing the hold leaves every joint at its current angle. */
 export const DANCE = Object.freeze({
   stepStrokeS: 0.4,
-
-
-  slowStrokeS: 1.0,
-  tempo: Object.freeze({ leftArm: 1.0, rightArm: 1.27, leftLeg: 0.86, rightLeg: 1.13 }),
+  slowStrokeS: 0.8,
   endEps: 0.004,
   moveEpsDeg: 0.05,
   glowFullSpeed: 1.2,
@@ -267,7 +192,7 @@ const easeRate = q => 0.5 * Math.PI * Math.sin(Math.PI * q); // d ease / d q
 /** A new stroke for limb l from the current angles in direction dir (null when the leading joint is already at that
  * end). The leader goes to its end; each follower turns the same way by its `follow` degrees times the share of a
  * whole stroke the leader still has to go, from where it is, inside its own range (and a narrower one in `ranges`). */
-function newStroke(l, angles, dir, ranges, strokeS, tempo = DANCE.tempo[l]) {
+function newStroke(l, angles, dir, ranges, strokeS) {
   const from = {}, to = {};
   const joints = DANCE_LIMBS[l], lead = joints[0], e0 = endsOf(lead, ranges);
   from[lead.id] = angles[lead.id];
@@ -295,23 +220,21 @@ function newStroke(l, angles, dir, ranges, strokeS, tempo = DANCE.tempo[l]) {
       to[j.id] = dir > 0 ? e.open : e.closed;
     }
   }
-  return { from, to, t: 0, T: (frac * strokeS) / tempo, frac };
+  return { from, to, t: 0, T: strokeS, frac };
 }
-
-
-
-
-
-
-
-
+/** A second double tap reverses an unfinished turn. Otherwise each limb turns
+ * away from its own starting side, even after the player dragged one limb. */
 export function startTurnStep(dance) {
-  let sum = 0;
-  for (const l of DANCE_LIMB_IDS) { const j = DANCE_LIMBS[l][0]; sum += clamp(openness(j, dance.seen[j.id]), 0, 1); }
-  const running = dance.mode === 'step' && (dance.target === 1 || dance.target === -1) && DANCE_LIMB_IDS.some(l => !dance.limbs[l].done);
-  const target = running ? -dance.target : (sum / DANCE_LIMB_IDS.length >= 0.5 ? -1 : 1);
   const limbs = {};
-  for (const l of DANCE_LIMB_IDS) limbs[l] = { ...dance.limbs[l], dir: target, stroke: null, done: false };
+  for (const limb of DANCE_LIMB_IDS) {
+    const state = dance.limbs[limb];
+    const joint = DANCE_LIMBS[limb][0];
+    const opening = openness(joint, dance.seen[joint.id]) < 0.5;
+    const dir = dance.mode === 'step' && !state.done ? -state.dir : (opening ? 1 : -1);
+    limbs[limb] = { ...state, dir, stroke: null, done: false };
+  }
+  const firstDir = limbs.leftArm.dir;
+  const target = DANCE_LIMB_IDS.every(limb => limbs[limb].dir === firstDir) ? firstDir : null;
   return { ...dance, limbs, mode: 'step', active: true, target };
 }
 
@@ -360,7 +283,7 @@ export function stepDance(dance, angles, h, { ranges = null } = {}) {
         const cur = {};
         for (const j of DANCE_LIMBS[l]) cur[j.id] = out[j.id];
         // A quick switch (rule 6) moves every limb at one speed and leaves a limb that is already on the wanted side.
-        let k = newStroke(l, cur, s.dir, ranges, strokeS, mode === 'step' ? 1 : DANCE.tempo[l]);
+        let k = newStroke(l, cur, s.dir, ranges, strokeS);
         if (!k && mode === 'step') { s.done = true; break; }
         if (!k) { s.dir = -s.dir; k = newStroke(l, cur, s.dir, ranges, strokeS); }
         if (!k) { s.done = true; break; } // a limb with no room at all (both ends at its angle) stays where it is

@@ -23,7 +23,7 @@ const KEYS = {
 
 
 
-export const GESTURES = Object.freeze({ lookStrip: 'point', pressArea: 'click', aimJoint: 'drag-up-down', dragLimb: 'drag', dragBrain: 'carry', orbit: 'drag' });
+export const GESTURES = Object.freeze({ lookStrip: 'click', pressArea: 'click', aimJoint: 'drag-up-down', dragLimb: 'drag', dragBrain: 'carry', orbit: 'drag' });
 let nextId = 0;
 
 function element(parent, tag, className, text) {
