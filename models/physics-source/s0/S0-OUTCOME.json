@@ -589,5 +589,22 @@
    "G4-GENERATION-PLAN.json": "0d157b66f49c9b36b1276c5abb3cff55a48747c648f30d6c39fc782e12257e77",
    "LEAD-DECISIONS.json": "2256b3aa5b560abb8a18304cebb0dc810cb46fc252653f9b6f8ab4f7b8d9d68b"
   }
+ },
+ "appended_notes_2026_12_02": {
+  "appended_utc": "2026-12-02T04:38:31Z",
+  "what": "A note appended on 2 December 2026. It qualifies the sentence 'Nothing above this block is changed' in block appended_notes: on 2 December 2026 the two values listed in values_updated, which stand above that block, were changed. No other value of this file changed, and no number, count or outcome changed.",
+  "change": "The wording of ../PROTOCOL-SIMPLE.md was changed to remove private references. Five passages (the plan in brief and sections 2.1, 14.5 and 16) named the person who made the request of 23 November 2026 or who would take the decisions listed in its section 14.5. The request, its date, the decisions and every number are unchanged.",
+  "values_updated": {
+   "protocol.PROTOCOL-SIMPLE.md_sha256": {
+    "before": "9b94c504defb590af4a1cf345abf66a59c1d33b092ff5e84c5408d417ac73d69",
+    "after": "b01e3d5debcef9e5b9e92b4cae195da1c4c1602b05a0cabe2cc93f20780939cd"
+   },
+   "sources['../PROTOCOL-SIMPLE.md']": {
+    "before": "9b94c504defb590af4a1cf345abf66a59c1d33b092ff5e84c5408d417ac73d69",
+    "after": "b01e3d5debcef9e5b9e92b4cae195da1c4c1602b05a0cabe2cc93f20780939cd"
+   }
+  },
+  "not_changed": "../PROTOCOL.md and ../PROTOCOL.json, whose sha256 the step S0 records and code check",
+  "also_recorded_in": "README.md and README-SIMPLE.md, section 9"
  }
 }
