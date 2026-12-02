@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>The forearm’s muscle signal did not improve the finger forecast · NeuroTranslation</title>
+  <title>Index-finger voltage forecasts · Hyser · NeuroTranslation</title>
   <link rel="stylesheet" href="screen.css">
   <script defer src="weights.js"></script>
   <script defer src="wfdb.js"></script>
@@ -18,11 +18,26 @@
 <main>
   <header>
     <p class="scope">NeuroTranslation · Hyser</p>
-    <h1>The forearm’s muscle signal did not improve the finger forecast</h1>
-    <p>Select a moment in a 25-second trial. The forecast sees 400 ms of recent voltage and estimates the index sensor reading 120 ms later. In the population mode, adding forearm activity gives the model four 100 ms windows. The last ends 20 ms before the cutoff.</p>
+    <h1>Index-finger voltage forecasts</h1>
+    <nav aria-label="Reader sections"><a href="#recorded-results">Recorded results</a> · <a href="#record-title">Try a trial</a></nav>
   </header>
+  <section id="recorded-results" class="recorded" aria-labelledby="recorded-title">
+    <h2 id="recorded-title">A half-second gap in the index sensor</h2>
+    <p>The same four previously studied participants pressed the finger sensors on two days. They chose their own contractions in one task and followed prescribed combinations in the other. At each forecast, the latest index reading was 500 ms old. The forecast was scored against the index voltage 100 ms later.</p>
+    <table class="error-comparison">
+  <caption>Mean absolute error (mV) · lower is better</caption>
+  <thead><tr><th scope="col">Forecast</th><th scope="col">Self-selected</th><th scope="col">Prescribed</th></tr></thead>
+  <tbody><tr><th scope="row">Hold the last index reading</th><td>62.66</td><td>26.03</td></tr><tr><th scope="row">Fit with the other fingers</th><td>72.40</td><td><strong>23.33</strong></td></tr><tr><th scope="row">Fit with index history alone</th><td><strong>59.94</strong></td><td>25.05</td></tr></tbody></table>
+    <p>Index history had the lowest average error for self-selected contractions. The fit with the other fingers had the lowest average for prescribed contractions. It beat both simpler methods and a timing check for two of the four people on prescribed contractions and none on self-selected contractions.</p>
+    <details><summary>How the forecasts used the readings</summary>
+      <p>Holding repeats the last index voltage. Both fitted methods learn from the same person’s recent readings. One uses the index history alone. The other adds the changes in the four fingers whose sensors still have current readings.</p>
+      <p>The two tasks contributed 15,760 and 47,280 forecasts from the same four development participants. The gap was introduced during analysis. The timing check used changes from the preceding half-second in the other fingers. The errors measure sensor voltage in millivolts.</p>
+    </details>
+    <p class="guide-links"><a href="feedback-simple.html">Simple</a> · <a href="feedback-technical.html">Technical</a> · <a href="feedback-results.json">Full-precision results (JSON)</a></p>
+  </section>
   <section aria-labelledby="record-title" class="record">
-    <h2 id="record-title">Choose recordings</h2>
+    <h2 id="record-title" tabindex="-1">Try a trial</h2>
+    <p>The trial reader opens an invented example. You can also choose a recording below. These forecasts use 400 ms of recent voltage and estimate the index reading 120 ms after the cutoff. In population mode the forearm recording supplies four 100 ms windows ending 20 ms before cutoff.</p>
     <div class="record-row">
       <label>Forecast mode
         <select id="mode" disabled>
@@ -137,7 +152,7 @@
   <section class="interpret" aria-labelledby="evidence">
     <h2 id="evidence">What the forecast measures</h2>
     <p>Hyser recorded five finger-force sensors as adults pressed in self-chosen or prescribed combinations on two separate days. This forecast uses the index sensor’s voltage. The two recording systems shared a start trigger. Their drift and the processing delay in the released force trace remain uncertain.</p>
-    <p id="finger-evidence" hidden>Does seeing the other fingers help the forecast? When fitted models are included, compare the index-only forecast with one that reads all five histories and one that adds just the latest voltage and fitted slope of each of the other fingers. All three predict the same index reading from samples through the same cutoff. To judge any gain, compare errors at matched cutoffs across people.</p>
+    <p id="finger-evidence" hidden>When fitted models are included, compare the index-only forecast with one that reads all five histories and one that adds just the latest voltage and fitted slope of each of the other fingers. All three predict the same index reading from samples through the same cutoff. To judge any gain, compare errors at matched cutoffs across people.</p>
     <p id="finger-fit-evidence" hidden>The finger-context forecasts learned from the Random task. Across the same four development participants scored in the earlier study, all five histories averaged 14.161 mV of absolute error on that task. The index history alone averaged 14.355 mV. Both scored the same 18,000 cutoffs over two days. Two people improved, and the middle 95% of the paired resampled gains included zero. On cross-validation with training participants, the index history had lower mean absolute error. The four reserved participants remain unopened.</p>
     <p id="prescribed-evidence" hidden>In N-DoF, participants followed prescribed finger combinations and force trajectories. “Index cued” describes the instruction. The sensor can still record voltage when the index finger is uncued. The forecasts use voltage through the cutoff and receive no cue. A trial score here covers one selected recording. <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/hyser-index/prescribed">Read the prescribed-task study</a></p>
     <p>On four development participants, the force-history model (a straight-line fit on the index sensor’s recent readings) averaged 14.355 mV of absolute error. Adding aligned forearm EMG gave 14.457 mV, 0.10 mV higher, with a 95% range for that change that includes zero; EMG taken from 400 ms earlier gave 14.426 mV. Two people improved and two did worse. Both models scored the same 18,000 cutoffs across the two days.</p>

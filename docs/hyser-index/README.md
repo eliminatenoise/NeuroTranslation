@@ -2,6 +2,10 @@
 
 Extract the ZIP, then use **Open Hyser on Windows**, **Open Hyser on macOS** or **Open Hyser on Linux**. You can open `index.html` directly in a browser. The reader starts with an invented trial and runs on your device.
 
+## Compare the recorded tasks
+
+Open the reader to compare measured index-finger voltage forecasts from the same four people during self-selected and prescribed contractions. The table gives the average miss in millivolts when the latest index reading was 500 ms old and the forecast was for 100 ms ahead. Read the [Simple](feedback-simple.html) or [Technical](feedback-technical.html) guide for the timing, methods and limits. The trial controls below the table use a separate 120 ms forecast.
+
 ## Try a recording
 
 1. Choose one original `random_dataset/subjectNN_sessionD` folder from the [Hyser 2.0.0 release](https://physionet.org/content/hd-semg/2.0.0/), or use the matching-files selector.

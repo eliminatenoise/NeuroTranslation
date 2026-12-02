@@ -1,0 +1,60 @@
+{
+  "title": "Index-finger feedback delay",
+  "source": {
+    "dataset": "Hyser 2.0.0",
+    "doi": "10.13026/hxan-pe94",
+    "license": "ODC-By-1.0",
+    "license_url": "https://physionet.org/content/hd-semg/view-license/2.0.0/"
+  },
+  "quantity": "Measured index-finger transducer voltage",
+  "unit": "mV",
+  "metric": "Mean absolute error, each participant weighted equally",
+  "people": 4,
+  "participant_scope": "Same four previously studied development participants in both tasks",
+  "sensor_age_ms": 500,
+  "forecast_horizon_ms": 100,
+  "forecast_times_s": {
+    "first": 4.2,
+    "last": 23.85,
+    "spacing": 0.05
+  },
+  "fit": {
+    "earlier_examples": 150,
+    "example_spacing_ms": 20,
+    "normalized_ridge_penalty": 0.0625
+  },
+  "method_labels": {
+    "hold": "Hold the last index reading",
+    "personal": "Fit with the other fingers",
+    "own": "Fit with index history alone",
+    "old_neighbors": "Use older changes in the other fingers"
+  },
+  "tasks": {
+    "Random": {
+      "task": "Self-selected",
+      "readings": 15760,
+      "days_per_person": 2,
+      "trials_per_day": 5,
+      "people_lower_than_all_three_controls": 0,
+      "mae_mV": {
+        "hold": 62.661193891108624,
+        "personal": 72.39906672926801,
+        "own": 59.93912566788556,
+        "old_neighbors": 84.62993993947383
+      }
+    },
+    "NDoF": {
+      "task": "Prescribed",
+      "readings": 47280,
+      "days_per_person": 2,
+      "trials_per_day": 15,
+      "people_lower_than_all_three_controls": 2,
+      "mae_mV": {
+        "hold": 26.032284732791418,
+        "personal": 23.326848334871038,
+        "own": 25.047180256569238,
+        "old_neighbors": 31.96414886612687
+      }
+    }
+  }
+}

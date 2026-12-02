@@ -883,8 +883,8 @@
     },
     {
       "path": "benchmarks/hyser-index/README.md",
-      "bytes": 3890,
-      "sha256": "55238c1dbb277f17ace19f2b47365add63cf3276b9654c4ec5b0ced8d0f9c5fc"
+      "bytes": 4697,
+      "sha256": "a0c22e0c80d1bee2fbface881eace7739e333b8d76042aa49cfe7468e7868f06"
     },
     {
       "path": "benchmarks/hyser-index/RESULTS.json",
@@ -933,8 +933,8 @@
     },
     {
       "path": "benchmarks/hyser-index/downloads/Hyser-Index-Voltage-Reader.zip",
-      "bytes": 43730,
-      "sha256": "f12d9b61e8593dfadc1c4857f1c212c2988b454cbd1493b2a8b3106fbe5d65fe"
+      "bytes": 49966,
+      "sha256": "8b3e3bea5b1dae642d2e1946050e2f194b504bf7d005ecddbae9f4c8d5cd1edb"
     },
     {
       "path": "benchmarks/hyser-index/hyser_index.py",
@@ -2690,6 +2690,11 @@
       "path": "docs/START.html",
       "bytes": 96704,
       "sha256": "45ff6901d6f6a466d0b6e2d2b8b1574c5cb45292de935d4433ba00f5f99cfe32"
+    },
+    {
+      "path": "docs/agent-resources.json",
+      "bytes": 9463,
+      "sha256": "73ee73ef8541f99a5a75e94f86ee39e4fd3c3069767231f4fff21c8d7064ee59"
     },
     {
       "path": "docs/app.fd4a9716a01d1edf6dcc57d4e0bb253186a91bae15393d98d304c1880e41ff66.mjs",
@@ -5003,13 +5008,28 @@
     },
     {
       "path": "docs/hyser-index/README.md",
-      "bytes": 10447,
-      "sha256": "9b25ad6e1843c0cc3f75111a2e50eeeadffd11bec3923fc9dcfd576e67c75884"
+      "bytes": 10942,
+      "sha256": "e60b3c5276efe1d46395fc2581795200f936c04b6cabe737138b0200b97c5169"
     },
     {
       "path": "docs/hyser-index/SHA256SUMS",
-      "bytes": 1067,
-      "sha256": "a1d4ac589e72939f7c1ee138fd20ae1ac178b264e04d6d8d7d35c49f35e76104"
+      "bytes": 1332,
+      "sha256": "335a5cad8f4eaf275dfdee293edd3edc03d790dce9dd743bb394688a010b7784"
+    },
+    {
+      "path": "docs/hyser-index/feedback-results.json",
+      "bytes": 1699,
+      "sha256": "5650d0b66e21413be27715067c89e373252d82d95f28a8348c3da499dcc6edd3"
+    },
+    {
+      "path": "docs/hyser-index/feedback-simple.html",
+      "bytes": 4514,
+      "sha256": "5052ab9e91596499f4448d6ca80dad140e45080e60e43dd446283774f630de29"
+    },
+    {
+      "path": "docs/hyser-index/feedback-technical.html",
+      "bytes": 3792,
+      "sha256": "6625f91b9fbe1f90eb515615e98936dd673517316e58ccc62ad5331f3a287cca"
     },
     {
       "path": "docs/hyser-index/finger-context-weights.js",
@@ -5028,8 +5048,8 @@
     },
     {
       "path": "docs/hyser-index/index.html",
-      "bytes": 13798,
-      "sha256": "0b91d10f07d3f4394e43b19ddd6504716975dc4e1c2eaac290b270136b6b4a85"
+      "bytes": 15995,
+      "sha256": "b948f9ae89d9e1a7ef25cdebe91f589c4669215b137c75d23fd5a56011403af5"
     },
     {
       "path": "docs/hyser-index/personalize.js",
@@ -5043,8 +5063,8 @@
     },
     {
       "path": "docs/hyser-index/screen.css",
-      "bytes": 5393,
-      "sha256": "cdc76ac5bf172cb5e9b0342b82d2484863b10f10607e77e834f4688b742b1dc7"
+      "bytes": 6336,
+      "sha256": "e543936954f723686ca5b2cc42568fb367ed99019c7d25a1b94edb7e52bcab24"
     },
     {
       "path": "docs/hyser-index/weights.js",
@@ -21347,8 +21367,8 @@
     "entry": "docs/hyser-index/index.html",
     "offline_download": {
       "path": "benchmarks/hyser-index/downloads/Hyser-Index-Voltage-Reader.zip",
-      "bytes": 43730,
-      "sha256": "f12d9b61e8593dfadc1c4857f1c212c2988b454cbd1493b2a8b3106fbe5d65fe"
+      "bytes": 49966,
+      "sha256": "8b3e3bea5b1dae642d2e1946050e2f194b504bf7d005ecddbae9f4c8d5cd1edb"
     },
     "shared_train_predictors": {
       "path": "benchmarks/hyser-index/predictors.json",
@@ -21447,6 +21467,15 @@
         "sha256": "c237d6b59268c22d9e2844d32fe4ffd36dccf0584a8ad99b3465cc94cd2254d2"
       },
       "scope": "Unchanged Random-task weights scored on 360 prescribed N-DoF trials in 12 original fit participants and 120 in four previously evaluated development participants. Across all combinations, persistence gave lowest MAE and five histories lowest RMSE in each group. No refits. Original final participants remain excluded."
+    },
+    "recorded_feedback_delay": {
+      "url": "https://eliminatenoise.github.io/NeuroTranslation/hyser-index/#recorded-results",
+      "source": "https://doi.org/10.13026/hxan-pe94",
+      "aggregate": {
+        "path": "docs/hyser-index/feedback-results.json",
+        "bytes": 1699,
+        "sha256": "5650d0b66e21413be27715067c89e373252d82d95f28a8348c3da499dcc6edd3"
+      }
     }
   },
   "hyser_crossday": {

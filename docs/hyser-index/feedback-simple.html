@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'"><title>Index-finger feedback delay · Simple</title><link rel="stylesheet" href="screen.css"></head>
+<body><main class="guide"><header><a href="index.html#recorded-results">Back to the Hyser reader</a><h1>Index-finger feedback delay</h1><p class="scope">Simple</p></header>
+<p>Four people rested a hand on a device with a sensor for each finger. On two days, each person chose when and how to press in some trials and followed given finger combinations in others. These four people had already taken part in earlier comparisons.</p>
+<h2>Read the two columns</h2>
+<p>Each forecast tries to guess the next index-finger sensor voltage. The table gives the average size of its miss. A miss of 20 mV below the answer counts just as much as a miss of 20 mV above it. Each person counts equally. The sensor reports electrical voltage in millivolts. The recordings supply no conversion to newtons of force.</p>
+<table class="error-comparison">
+  <caption>Mean absolute error (mV) · lower is better</caption>
+  <thead><tr><th scope="col">Forecast</th><th scope="col">Self-selected</th><th scope="col">Prescribed</th></tr></thead>
+  <tbody><tr><th scope="row">Hold the last index reading</th><td>62.66</td><td>26.03</td></tr><tr><th scope="row">Fit with the other fingers</th><td>72.40</td><td><strong>23.33</strong></td></tr><tr><th scope="row">Fit with index history alone</th><td><strong>59.94</strong></td><td>25.05</td></tr><tr><th scope="row">Use older changes in the other fingers</th><td>84.63</td><td>31.96</td></tr></tbody></table>
+<p>The lowest errors are in bold. In the self-selected task, the index history alone did best. In the prescribed task, using the other fingers did best on average. That method beat all three alternatives for two of the four people in the prescribed task and for none in the self-selected task.</p>
+<h2>Follow one forecast</h2>
+<p>Imagine pausing a recording at 10.0 seconds. The last index reading you may use is at 9.5 seconds, but the other four sensors are visible through 10.0. The answer is the recorded index voltage at 10.1 seconds. That makes the answer 600 milliseconds later than the last visible index reading. The researchers repeated this exercise at different points. The original device continued recording throughout.</p>
+<ol><li><strong>Hold the last index reading.</strong> Repeat the value at 9.5 seconds.</li>
+<li><strong>Fit with the other fingers.</strong> Look at how the index had changed over its last tenth of a second and how the other four fingers changed from 9.5 to 10.0. Use those changes to adjust the last index reading.</li>
+<li><strong>Fit with index history alone.</strong> Make an adjustment using just that earlier change in the index finger.</li>
+<li><strong>Use older changes in the other fingers.</strong> Keep the same fitted rule, but give it their changes from 9.0 to 9.5 seconds. This checks whether the timing of their movements mattered.</li></ol>
+<h2>Where the fit and the scores came from</h2>
+<p>For each forecast, both fitted methods learned afresh from the same person and trial. They had 150 earlier examples spaced 20 ms apart, spanning about three seconds. The latest answer they could learn from was the last index reading still visible. Dividing each kind of input by its usual size put changes on a similar scale. A fixed penalty of 1/16 kept the fitted weights from growing too large.</p>
+<p>There were 394 forecasts per trial, every 50 ms from 4.20 through 23.85 seconds. The five self-selected trials per person per day gave 15,760 forecasts. In the prescribed task, the first repetition of each of 15 combinations gave 47,280. The two days and four people are the same in both columns. The recordings were processed before release, so their live timing is uncertain.</p>
+
+<p><a href="feedback-technical.html">Technical</a> · <a href="feedback-results.json">Full-precision results (JSON)</a> · <a href="index.html#record-title">Try a trial</a></p>
+<footer><p><a href="https://doi.org/10.13026/hxan-pe94">Jiang, Dai, Liu and Fan, Hyser 2.0.0</a> · <a href="https://physionet.org/content/hd-semg/view-license/2.0.0/">Open Data Commons Attribution 1.0</a> · <a href="https://doi.org/10.1109/TNSRE.2021.3082551">Original study</a></p></footer></main></body></html>

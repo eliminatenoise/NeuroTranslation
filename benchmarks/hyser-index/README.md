@@ -13,6 +13,10 @@ The main score in these four studies is the plain average miss (mean absolute er
 
 [Open the interactive trial reader](https://eliminatenoise.github.io/NeuroTranslation/hyser-index/) · [Download the reader for Windows, macOS or Linux](downloads/Hyser-Index-Voltage-Reader.zip) · [The plan](PROTOCOL.md)
 
+## Index-finger feedback delay
+
+With the last index reading 500 ms old, using changes in the other fingers gave lower average error on prescribed contractions (23.33 mV) than holding the last reading (26.03 mV) or using index history alone (25.05 mV). On self-selected contractions, index history alone had the lowest error (59.94 mV). The [reader](https://eliminatenoise.github.io/NeuroTranslation/hyser-index/#recorded-results) shows both tasks for the same four previously studied people over two days. [Simple](https://eliminatenoise.github.io/NeuroTranslation/hyser-index/feedback-simple.html) · [Technical](https://eliminatenoise.github.io/NeuroTranslation/hyser-index/feedback-technical.html) · [Aggregate data](https://eliminatenoise.github.io/NeuroTranslation/hyser-index/feedback-results.json)
+
 ## Use the model
 
 The reader opens the dataset's original Random-task files (WFDB format) without sending them anywhere. Use a force pair alone, or add the matching raw forearm recording from the same person, day and trial. The invented example needs no recording. In the reader, **Finger sensor context** shows the other fingers up to the cutoff, and **Score trial** compares the three forecasts of study 16 across all 450 cutoffs of the trial you opened, or the four forecasts of study 17 on a prescribed-combination trial.

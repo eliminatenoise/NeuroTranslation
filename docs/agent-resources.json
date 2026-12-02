@@ -157,6 +157,32 @@
         "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/kuopio-turning-lift/results.json",
         "contentType": "application/json"
       }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#hyser-feedback",
+      "identifier": "hyser-feedback",
+      "name": "Compare index-finger voltage forecasts",
+      "description": "Compare errors during simulated gaps in self-selected and prescribed contractions from four previously studied participants.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/hyser-index/#recorded-results",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#hyser-feedback-data",
+      "identifier": "hyser-feedback-data",
+      "name": "Read the Hyser voltage errors",
+      "description": "Group mean absolute errors in millivolts, with sensor timing and task counts.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/hyser-index/feedback-results.json",
+        "contentType": "application/json"
+      }
     }
   ]
 }

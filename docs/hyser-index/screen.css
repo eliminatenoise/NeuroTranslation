@@ -77,3 +77,22 @@ footer { border-top:1px solid #c7d4cd; padding-top:.7rem; font-size:.94rem; }
   #finger-score th:first-child { padding-inline-start: 0; }
   #finger-score th:last-child, #finger-score td:last-child { padding-inline-end: 0; }
 }
+
+.recorded { max-width: 52rem; border-block: 2px solid #37665b; padding-block: 1rem; }
+.recorded h2 { margin-bottom: .45rem; }
+.recorded p, .guide p { max-width: 70ch; }
+.error-comparison { width: 100%; max-width: 39rem; margin-block: .9rem; table-layout: fixed; }
+.error-comparison caption { padding-bottom: .35rem; }
+.error-comparison th, .error-comparison td { padding: .45rem .35rem; overflow-wrap: anywhere; }
+.error-comparison th:first-child { text-align: left; width: 44%; }
+.error-comparison thead { background: #e6efe9; }
+.error-comparison strong { color: #135342; }
+.guide-links { margin-top: .75rem; }
+.guide header { margin-bottom: 1rem; }
+.guide h2 { margin-top: 1.45rem; }
+.guide ul, .guide ol { max-width: 68ch; padding-left: 1.45rem; }
+.guide li + li { margin-top: .4rem; }
+@media (max-width: 26rem) {
+  .error-comparison th:first-child { width: 40%; }
+  .error-comparison th, .error-comparison td { padding-inline: .2rem; }
+}
