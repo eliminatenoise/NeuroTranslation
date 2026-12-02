@@ -160,7 +160,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-first-touch-lessons-20261203/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-first-touch-lessons-20261203/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-touch-tutorial-20261203/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-touch-tutorial-20261203/NeuroSurge-Full.zip)
 
 ## Input and movement
 
@@ -181,6 +181,10 @@ Extra sharing parameters leave the selected edition intact. An unrecognized edit
 ## Touch and controller controls
 
 Touch arrows use the same movement axes as WASD. The selected limb is shown in the limb chips. Drag **Look** or an empty part of the canvas to aim. Tap a motor area or use the area arrows and **Activate**. In the first two touch lessons, each completed tap advances one step when the selected motor area moves the body. Tapping Activate also counts. Dragging across a motor area can move the body without advancing either lesson. Holding **Grip** takes hold at the centre of the view. Lifting the finger releases it. **View** changes the view mode and **Pause** opens the game menu.
+
+The second touch activation can use the first motor area or a different motor area that moves a body part. On touch, the limb-choice lesson advances when the player switches to a different named limb. A vertical drag on Look or empty space must move the wrist or ankle at least 2.5 cm relative to the joint. The arrows must move the limb on both axes. Drag an exposed arm or leg through at least 12 degrees. The drag cue checks that a touch at the centre of the square can select the indicated limb.
+
+Hold Grip, carry the brain at least 0.2 game metres with the arrows or turn the held brain through at least 0.12 radians, then release. Drag the brain to turn it in the next lesson. Switch View for at least one second of game time and switch back. Info cycles the information display. To pass the current lesson, tap Skip step on the card, or open Pause, choose View tutorial, then tap Skip step.
 
 For a controller with the browser’s standard mapping, the left stick moves the selected limb and the right stick aims. Each stick ignores values within 20% of its centre. Use the bumpers to choose a limb, the direction pad left or right to step between motor areas, and up or down to change the vertical aim. A activates the area under the aiming mark. The right trigger grips until released. Y switches views. X opens the Command box. The View or Back button opens the recorder, while Start pauses or resumes. B closes a panel or pauses play. Press the left stick to open or close the electrical map.
 
