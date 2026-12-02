@@ -1,0 +1,65 @@
+{
+  "study": "ARC Prize Foundation comparison of two harnesses on interactive puzzles",
+  "what": "ARC-AGI-3 semi-private puzzles. Two harnesses at the same reasoning effort in each pair. Scores use Relative Human Action Efficiency. These are external benchmark results.",
+  "sources": {
+    "experiment": "https://arcprize.org/blog/astra",
+    "score_definition": "https://docs.arcprize.org/methodology"
+  },
+  "numbers": [
+    {
+      "macro": "AstraHighStandard",
+      "value": 54.8,
+      "print": "54.8",
+      "what": "high effort with the Standard harness",
+      "source": {
+        "file": "https://arcprize.org/blog/astra",
+        "pointer": "Astra Results table, high, Standard harness"
+      },
+      "unit": "percent RHAE"
+    },
+    {
+      "macro": "AstraHighAdapter",
+      "value": 99.9,
+      "print": "99.9",
+      "what": "high effort with the Provider Adapter harness",
+      "source": {
+        "file": "https://arcprize.org/blog/astra",
+        "pointer": "Astra Results table, high, Provider Adapter harness"
+      },
+      "unit": "percent RHAE"
+    },
+    {
+      "macro": "AstraMediumStandard",
+      "value": 38.6,
+      "print": "38.6",
+      "what": "medium effort with the Standard harness",
+      "source": {
+        "file": "https://arcprize.org/blog/astra",
+        "pointer": "Astra Results table, medium, Standard harness"
+      },
+      "unit": "percent RHAE"
+    },
+    {
+      "macro": "AstraMediumAdapter",
+      "value": 98.4,
+      "print": "98.4",
+      "what": "medium effort with the Provider Adapter harness",
+      "source": {
+        "file": "https://arcprize.org/blog/astra",
+        "pointer": "Astra Results table, medium, Provider Adapter harness"
+      },
+      "unit": "percent RHAE"
+    },
+    {
+      "macro": "AstraMediumRatio",
+      "value": 2.5492227979274613,
+      "print": "2.55",
+      "what": "ratio of the medium-effort scores",
+      "source": {
+        "file": "https://arcprize.org/blog/astra",
+        "pointer": "98.4 divided by 38.6, using the published values"
+      },
+      "unit": "ratio"
+    }
+  ]
+}

@@ -1,12 +1,18 @@
 # NeuroTranslation
 
-NeuroTranslation tests whether brain and muscle recordings improve forecasts of movement. The studies compare forecasts based on earlier movement with forecasts that also use an electrical recording. They score both against later measurements such as wrist position.
+**NeuroTranslate proposes using a physics engine during training and deployment to decouple what a brain intends from the body that carries it out.** A hand and a robot gripper can both lift a cup. They need different commands and feedback. During training, recordings link neural activity, muscle activity, movement and force where they were measured together. Real motion and force give the model a way to check the simulated result. During use, the engine checks commands against the receiving body’s joints, muscles or motors. Live control needs current feedback, including at a distance. Replaying a saved action needs a check of what has changed in the body or scene. End-to-end emulation would reproduce the whole loop from neural activity through action and back to sensory input. [Physics and body transfer](models/neuromechanics/)
+
+In 2012, Hochberg and colleagues showed brain-controlled reach and grasp with robotic arms. NDT3 learns across recordings from inside the brain to predict movement-related signals. μSim uses sensory feedback to train controllers for a simulated body. NeuroTranslate’s proposed contribution is to link evidence across recording types and test whether the intended action carries over to unfamiliar biological or artificial anatomy. A walking study tested training with simulated examples. A separate simulated arm replay tested command correction. The camera demo below tests transfer of visible movement across body shapes. [Hochberg et al.](https://www.nature.com/articles/nature11076) · [NDT3](https://papers.nips.cc/paper_files/paper/2025/file/a00000e6a2208172700510bcd69d48e9-Paper-Conference.pdf) · [μSim](https://pubmed.ncbi.nlm.nih.gov/38405828/)
 
 ## Start here
 
+### [Compare movements across body shapes](https://eliminatenoise.github.io/NeuroTranslation/first-use-body/)
+
+Try the landmark forecaster on animals with different body plans. It predicts visible movement from earlier camera positions. The [methods guide](models/neuromechanics/) explains what would also have to transfer for a brain to control another body.
+
 ### [Try a movement forecast](https://eliminatenoise.github.io/NeuroTranslation/shared-motion/)
 
-Change an earlier reading and see how the forecast changes.
+Change an earlier reading in a worked example and see the forecast move. For a measured outcome, [compare the forecast with the recorded wrist angle](benchmarks/wrist-pointing-temporal/).
 
 ### [Download models](https://github.com/eliminatenoise/NeuroTranslation/tree/main/models#current-downloads)
 
@@ -94,6 +100,12 @@ Read [NeuroTranslation](https://github.com/eliminatenoise/Papers-and-Publication
 </details>
 
 ## What the studies found
+
+In an arm replay, a command decoded from a macaque recording drove the shoulder and elbow of a simulated human arm. The correction kept joint motion inside the stated tolerance throughout the replay. In an earlier compact walking trial, replacing half the training examples with simulated walks increased error on measured human heels. These tests show where physics can catch an error and where a model of the body needs better data. [Arm replay results](papers/current/results/simulated-arm.json) · [Walking protocol, section 3](models/physics-source/PROTOCOL.md)
+
+NeuroTranslate tests what a brain or muscle recording adds once you know how the body was already moving. In one wrist study, repeating the last angle gave {{ S(1).cmp(0, 'rule', 2) }} of error a quarter of a second later. A small model using recent wrist angles and the time since the cue cut that to **{{ S(1).cmp(0, 'fitted', 2) }}**. Giving the model electrical readings from eight scalp electrodes raised its error to **{{ S(1).cmp(1, 'with_', 2) }}**. All three forecasts were scored on the same three people, separate from the six used for training. [Wrist-pointing study and replay](benchmarks/wrist-pointing-temporal/)
+
+A separate test puts NeuroTranslate and the published NDT3 decoder on the same brain recordings. Each forecasts electrical activity in 16 muscles. NDT3 made smaller errors for one macaque, while compact NeuroTranslate made smaller errors for the other. These seven recording days had been used in development. [Matched comparison with NDT3](benchmarks/cortical-muscle-comparison/) · [NDT3 paper](https://papers.nips.cc/paper_files/paper/2025/file/a00000e6a2208172700510bcd69d48e9-Paper-Conference.pdf)
 
 The first {{ n_studies() }} [studies](benchmarks/README.md) use publicly shared recordings to predict what a hand or arm will do a fraction of a second later. They forecast measurements such as wrist angle, palm position and grip force. Later studies follow movement from head to foot.
 

@@ -1,5 +1,9 @@
 # NeuroTranslate models
 
+The aim is to reuse what a model learns about an intended action when the body changes. Training would compare simulated movement and load with recordings. A deployed model would use the receiving body's mechanics to check a command and the next sensor reading to correct it. The downloads below run individual parts of this design. [How the parts fit together](neuromechanics/)
+
+Start with the movement you want to predict. The walking models forecast foot loading. The finger models forecast joint angles. For each task, compare a fitted model with a rule that uses readings already in hand. For example, the floor-force replay lets you delay the force sensor and see how much the muscle signal then helps.
+
 **Model versions** · 0.0 browser forecasts, 0.1 walking fits and the 0.2 pooled training study. [Simple guide](versions/SIMPLE.md) · [Technical guide](versions/TECHNICAL.md)
 
 ## Current downloads

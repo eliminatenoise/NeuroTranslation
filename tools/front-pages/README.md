@@ -52,6 +52,8 @@ The last three carry no comment naming their template. The two pages of the pape
 
 ## Add a study
 
+When writing up a new result, name the simplest prediction it had to beat and the closest published method on that task. Give the outcome, units and test population beside the claim. Link the recorded result and the original method. If a published model predicts a different quantity, explain the difference in one sentence. For a new interface, name the reference material it uses and the action a reader can now try.
+
 First publish the study itself: its folder with its results files, under `benchmarks/` or `models/`, and its page under `docs/` if it has one. Then choose how the front pages show it.
 
 - **Leave it to the builder.** A new folder under `benchmarks/` is listed at the next build after the studies page's newer studies, under "Published after this page was last written", with the first heading of its own `README.md` and a link. It enters no count. A new folder under `models/` is not listed by itself. A new page under `docs/` needs a card on the start page (below); the website's file list then gives it a line of its own, with a link.

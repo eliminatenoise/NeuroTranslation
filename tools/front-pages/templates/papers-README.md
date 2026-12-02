@@ -1,5 +1,5 @@
 # NeuroTranslation and Brain2Body
-Choose a PDF or find a study in the table below.
+Read NeuroTranslation for the proposal to decouple a brain's intended action from the body that executes it, the role of physics in training and deployment, and the evidence from movement forecasts and a simulated arm. Read Brain2Body for the test of what a learner can still do after guidance ends.
 
 NeuroTranslation tests how much brain and muscle recordings add to forecasts that already use recent movement. It reports all {{ n_in_papers() }} studies in the [numbered table](../benchmarks/README.md). Chapter 7 adds walking forecasts and a separate Next Neuron Prediction test on one rat recording.
 

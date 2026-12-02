@@ -1,4 +1,4 @@
-# NeuroTranslate model versions
+# NeuroTranslate model versions · Simple
 
 To try a movement forecast now, open a **0.0** browser example. **0.1** includes downloadable walking models. **0.2** is a study of whether learning from a wider range of recordings improves forecasts for new people. Its trained model and scores on new people have yet to be released. [Technical guide](TECHNICAL.md) · [Model downloads](../README.md#current-downloads)
 
@@ -10,9 +10,11 @@ One early 0.0 model learned from wrist movement recorded by a headset and from a
 
 ## 0.1 · Compare walking models
 
-The Research Edition reads the last 200 milliseconds of muscle activity and the push on a floor plate. It estimates whether the plate will start carrying weight and how much upward or downward force will accumulate over the next tenth of a second. You can run the saved walking fit with the TML-d24 Research Edition base, the larger set of weights named in the setup instructions. Another 0.1 walking fit uses a different base called Inkling 2 Mini. Each fit needs its own base. [Research Edition walking download and setup](https://github.com/eliminatenoise/NeuroTranslation/releases/tag/expanded-walking-2026-11-24) · [Inkling walking example](../neurotranslate-0.1/README.md)
+On a treadmill at another lab, eight people new to the model walked while force plates measured the push under their feet. The models saw earlier force readings. Extending the recent trend gave an average error of **9.64 newton-seconds (N·s)** in the force accumulated over the next tenth of a second. This accumulated force is called impulse. A steady force of 100 newtons for a tenth of a second gives an impulse of 10 newton-seconds. The best Research Edition setting for this forecast, three passes, gave **10.69 N·s**. One pass gave the lowest squared error for a different outcome, the chance that a belt would start carrying a new load. [Eight-person treadmill test](../../benchmarks/expanded-walking-research/cross-lab-force/SIMPLE.md)
 
-A pass means sending the same example through the Research Edition’s middle layers again. On nine previously scored walks from three people, three passes gave smaller errors for both forecasts than two or four passes. This tests how many times to run the same fitted model. [Walking study comparing two, three and four passes](../../benchmarks/expanded-walking-research/pass-count/near-three/SIMPLE.md)
+The Research Edition reads the last 200 milliseconds of muscle activity and vertical force on a floor plate. It estimates the chance that the plate starts carrying weight and how much upward or downward force will build over the next tenth of a second. The treadmill test supplied force readings alone. Run the expanded walking fit with the TML-d24 Research Edition base, the larger set of weights named in the setup instructions. The companion 0.1 walking fit uses the Inkling 2 Mini base. Each fit needs its own base. [Research Edition walking download and setup](https://github.com/eliminatenoise/NeuroTranslation/releases/tag/expanded-walking-2026-11-24) · [Inkling walking example](../neurotranslate-0.1/README.md)
+
+The pass count tells you how many times part of the model works on the same input. The values learned in training stay fixed. On nine previously scored walks from three people, three passes gave smaller errors for both forecasts than two or four passes. [Walking study comparing two, three and four passes](../../benchmarks/expanded-walking-research/pass-count/near-three/SIMPLE.md)
 
 ## 0.2 · Test learning across recordings
 

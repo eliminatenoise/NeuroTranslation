@@ -1,0 +1,66 @@
+{
+  "study": "Tests of simulated actions and simulated training data",
+  "what": "The arm replay measured excursions of a simulated human joint. A separate compact walking study measured heel prediction error on human recordings. The walking study used a single simulated anatomy.",
+  "numbers": [
+    {
+      "macro": "EmbRawFrames",
+      "value": 75,
+      "print": "75",
+      "what": "raw arm commands outside the angular tolerance",
+      "source": {
+        "file": "artifacts/motor_transfer_physics_metrics.json",
+        "pointer": "/metrics/raw/anatomical_violating_frames_at1mrad"
+      },
+      "unit": "frames"
+    },
+    {
+      "macro": "EmbCorrectedFrames",
+      "value": 0,
+      "print": "0",
+      "what": "corrected arm commands outside the same tolerance",
+      "source": {
+        "file": "artifacts/motor_transfer_physics_metrics.json",
+        "pointer": "/metrics/corrected/anatomical_violating_frames_at1mrad"
+      },
+      "unit": "frames"
+    },
+    {
+      "macro": "EmbTotalFrames",
+      "value": 500,
+      "print": "500",
+      "what": "compared command frames",
+      "source": {
+        "file": "artifacts/motor_transfer_physics_metrics.json",
+        "pointer": "/frames"
+      },
+      "unit": "frames"
+    },
+    {
+      "macro": "EmbHeelMeasured",
+      "value": 42.311355657058876,
+      "print": "42.31",
+      "what": "mean heel error using measured training examples",
+      "source": {
+        "file": "models/physics-source/PROTOCOL.md",
+        "pointer": "section 3, earlier single-anatomy compact test"
+      },
+      "unit": "mm"
+    },
+    {
+      "macro": "EmbHeelMixture",
+      "value": 52.56101871957453,
+      "print": "52.56",
+      "what": "mean heel error when half the training examples were simulated",
+      "source": {
+        "file": "models/physics-source/PROTOCOL.md",
+        "pointer": "section 3, earlier single-anatomy compact test"
+      },
+      "unit": "mm"
+    }
+  ],
+  "sources": {
+    "walking_protocol": "https://github.com/eliminatenoise/NeuroTranslation/blob/3436475fe1a2f11310264ffe68020ba135a2ce5c/models/physics-source/PROTOCOL.md",
+    "arm_model": "https://github.com/MyoHub/myo_sim/tree/93b0ca8f4ec90c9899ee7f05fee561e9911da91b",
+    "arm_recording": "https://doi.org/10.5281/zenodo.3854034"
+  }
+}

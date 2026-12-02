@@ -28,18 +28,18 @@
     },
     {
       "path": "PROJECT-CONTEXT.json",
-      "bytes": 91562,
-      "sha256": "4e98bcde8343e8decfab931f2f6c983dcb15aca1282177c560f45f9b3a7ebe6d"
+      "bytes": 91487,
+      "sha256": "cd6678b7d5d5c94cf00e7b83875fffc413d35a7f2ed3f11f7549968af38e68c5"
     },
     {
       "path": "README.md",
-      "bytes": 146894,
-      "sha256": "b626bb9b8c637f0a46b7344b2699d07474003012afd8100fe006aca1d3dfc1e4"
+      "bytes": 150451,
+      "sha256": "9bfc46329f10d21d8395ce039cec8f073835a80f66bc55dee62c39f9942c7ee5"
     },
     {
       "path": "benchmarks/README.md",
-      "bytes": 141949,
-      "sha256": "a850aab06d406df65d6fa75c5242fdbe8bfbdfd1a137b032a61c0bf922fdb070"
+      "bytes": 142549,
+      "sha256": "d4d46530095d613499e22a7deb94b5785807206e9ffb04a7cfaa4822e0faebdc"
     },
     {
       "path": "benchmarks/cemhsey-arrays/BROWSER-FITTING.md",
@@ -275,6 +275,21 @@
       "path": "benchmarks/cemhsey-transfer/RESULTS.json",
       "bytes": 58106,
       "sha256": "9f9b3f9dfd1727cd562aa3f2f661e53a69ae07dcf837c8740a785964d1fdb394"
+    },
+    {
+      "path": "benchmarks/cortical-muscle-comparison/README.md",
+      "bytes": 4329,
+      "sha256": "62b30cc2711c90944545f7b708e675f75c95064b6219b684a03242c8cf403b52"
+    },
+    {
+      "path": "benchmarks/cortical-muscle-comparison/TECHNICAL.md",
+      "bytes": 2580,
+      "sha256": "4869d8637d1c1ddfbd97235cfce632ff6e7b83c0810768e44cf5302d74868d7f"
+    },
+    {
+      "path": "benchmarks/cortical-muscle-comparison/scores.json",
+      "bytes": 5899,
+      "sha256": "334969f15bfac95e65a8dc4d7a32853533d4c204ac9863a4f267137320eb9a79"
     },
     {
       "path": "benchmarks/daily-sports-arm/.gitattributes",
@@ -2883,8 +2898,8 @@
     },
     {
       "path": "docs/body-adaptation.md",
-      "bytes": 4307,
-      "sha256": "dc34ca88e43c479e05929d39d626359e32e450c4b8d5d109060cc8092926003d"
+      "bytes": 4271,
+      "sha256": "6fccfd5b3f05749767d0c987a23b886ca85c6e33f7f2eb29d96f36063cfd5646"
     },
     {
       "path": "docs/build-manifest.json",
@@ -5903,23 +5918,23 @@
     },
     {
       "path": "docs/papers/current/index.html",
-      "bytes": 20992,
-      "sha256": "7cafbdc87995636ac2d71ddd65a6e04cb312fe2e781958d06d93e13c5c6a41db"
+      "bytes": 25520,
+      "sha256": "728489e9548d7cd714eb8f6c13d9495b0e26d8ae0be745d7c5169cd5ec1de719"
     },
     {
       "path": "docs/papers/current/manifest.json",
-      "bytes": 2085,
-      "sha256": "81dd9e82f39bcccb0e683efc44b9a7fec7ef174b8b7834d118154ce540048935"
+      "bytes": 2142,
+      "sha256": "82e425322f3779c37cd7cf72d9145b6f0ee3f8687013361fe05d9c6bb9628abf"
     },
     {
       "path": "docs/papers/current/neurotranslation-simple.pdf",
-      "bytes": 286250,
-      "sha256": "c07cb08d1e38a3c65143247cfc72aad8130707acbf00ba63702f7ba5f2ce0967"
+      "bytes": 297372,
+      "sha256": "dcc14c9cd50e077cad9111c449c315c0405f2355865922ecb458c47e3e8e6191"
     },
     {
       "path": "docs/papers/current/neurotranslation-technical.pdf",
-      "bytes": 271793,
-      "sha256": "30666ae3841147ee5dc8d50d64a22bd864b1e0f32713c00f3a15cadf71c6f297"
+      "bytes": 282593,
+      "sha256": "64cba31ce162cddf38397086f303cb10b16ce17229f03bbe66645c7c156a038a"
     },
     {
       "path": "docs/papers/cylinder-rotation/cylinder-rotation-source.zip",
@@ -8538,8 +8553,8 @@
     },
     {
       "path": "models/README.md",
-      "bytes": 41248,
-      "sha256": "ad87ad7fa83fc403e5e3d0b15267448ef17df6f5999b3a47ecbc1fdbf387137d"
+      "bytes": 43018,
+      "sha256": "da449f61f6cd401d6f73e7af015488c90e51b1854992992e0c401f2f50bcb31b"
     },
     {
       "path": "models/arm-transfer-model.zip",
@@ -14197,6 +14212,16 @@
       "sha256": "6548f19ec5c1935fbb4bdbb434d5578bf7979197b08bd0e8d76bf038d8219ac2"
     },
     {
+      "path": "models/neuromechanics/README.md",
+      "bytes": 6743,
+      "sha256": "cc8d21072631430467dfc61aca7eb2bd8fe0a3b9093eee83abef8c88a356df44"
+    },
+    {
+      "path": "models/neuromechanics/TECHNICAL.md",
+      "bytes": 4898,
+      "sha256": "b5f64e3ae48fd9d90a6a6877a3f9da1160a4bbcd16a81dc01857f2b5bcbbc9af"
+    },
+    {
       "path": "models/neurotranslate-0.0.zip",
       "bytes": 6796578,
       "sha256": "d2aa2cc41cfe01269e0cf90dc1f857343895dfc2387f319154d9d53778fc9e9c"
@@ -19482,6 +19507,16 @@
       "sha256": "3416909011a7d570d744ccbaaf0f99523f5393485fe2599db3a414eabed7ec4f"
     },
     {
+      "path": "models/versions/SIMPLE.md",
+      "bytes": 4565,
+      "sha256": "3c9cd4ae0393214764c19d20db6c067f33b7e6a758a8504c8a04f01ef78a7fe6"
+    },
+    {
+      "path": "models/versions/TECHNICAL.md",
+      "bytes": 2978,
+      "sha256": "9095b613ed46b0eaea101f274d48afe684a7d009db04653e433e8e87e6d2119c"
+    },
+    {
       "path": "models/vertebrate-neural-data/README.md",
       "bytes": 7823,
       "sha256": "b96990be047adcbe554f1a470c333231a29c6e530938de965b4d430c9fb7a6dc"
@@ -20473,13 +20508,13 @@
     },
     {
       "path": "papers/README.md",
-      "bytes": 55149,
-      "sha256": "5ff90571661229d1183561273957ba56d331f6a8eaa8f786c6cdd5a2e6600ca5"
+      "bytes": 55402,
+      "sha256": "1ab45071800b164298ef711fea307fbbf6bc6ac8fbb55210c9bd6577480ff8f1"
     },
     {
       "path": "papers/current.json",
-      "bytes": 1284,
-      "sha256": "2f982d29ef8817f9aba2d46149668bfdc225a63510abd76f2d25fa7e9dd2c541"
+      "bytes": 1523,
+      "sha256": "d014b17371710bda45636cccaa9e261986f8b655b95e8573cd1f21fc5a616e7e"
     },
     {
       "path": "papers/current/NOTICE.md",
@@ -20488,8 +20523,8 @@
     },
     {
       "path": "papers/current/README.md",
-      "bytes": 8736,
-      "sha256": "c1bdda91166fd654b98591c20f3ff1ee2168bfc25425f5c761068a74cc034d77"
+      "bytes": 9095,
+      "sha256": "5dc334043e94ad0391d8bbfb2ee348c70f60281048403b1e90044fcdfb667f9b"
     },
     {
       "path": "papers/current/brain2body-simple.pdf",
@@ -20504,32 +20539,42 @@
     {
       "path": "papers/current/font-provenance.json",
       "bytes": 7821,
-      "sha256": "9341b041bf9157b11adbb5f18c8f33d565d5dc717a86378e13d2bc09974e7096"
+      "sha256": "640036f17df86b6b43c29873dbb609d228a1e5900adc18ca93026be19079f78a"
     },
     {
       "path": "papers/current/index.html",
-      "bytes": 10719,
-      "sha256": "daba1f20bd448606ded2d5d4f389fda8e48973df4d6a0ac8499e207fbbb15a23"
+      "bytes": 11098,
+      "sha256": "0c21638cd3dcfd290237464a88d574ab8475137d7d254143f2d7a0e73517b6b4"
     },
     {
       "path": "papers/current/manifest.json",
-      "bytes": 23757,
-      "sha256": "27a6b559b33ebdd2c371bdacb68d09a4d4f65e3a779bd42fb19e60d67fa6047c"
+      "bytes": 24223,
+      "sha256": "bb340b9bc9c28c13e74ac8ec3f5ef3a15869e61a1a74b268b2a64b201252945c"
     },
     {
       "path": "papers/current/neurotranslation-simple.pdf",
-      "bytes": 286250,
-      "sha256": "c07cb08d1e38a3c65143247cfc72aad8130707acbf00ba63702f7ba5f2ce0967"
+      "bytes": 297372,
+      "sha256": "dcc14c9cd50e077cad9111c449c315c0405f2355865922ecb458c47e3e8e6191"
     },
     {
       "path": "papers/current/neurotranslation-technical.pdf",
-      "bytes": 271793,
-      "sha256": "30666ae3841147ee5dc8d50d64a22bd864b1e0f32713c00f3a15cadf71c6f297"
+      "bytes": 282593,
+      "sha256": "64cba31ce162cddf38397086f303cb10b16ce17229f03bbe66645c7c156a038a"
+    },
+    {
+      "path": "papers/current/results/arc-harness.json",
+      "bytes": 2079,
+      "sha256": "6758e37e135af68c8ddb3e3702fd5ec072f444d2e4816303c60fed9672fb7bfa"
     },
     {
       "path": "papers/current/results/earlier-decoding.json",
       "bytes": 21357,
       "sha256": "9568d7c7e23433f239f817ef18cc6cbfda00eeb5446ab78ccbea339514bd928b"
+    },
+    {
+      "path": "papers/current/results/embodiment.json",
+      "bytes": 2285,
+      "sha256": "6b5be36e342169f51dbd7dab845c698298aeefdaada660571fb4c57c5790b66f"
     },
     {
       "path": "papers/current/results/finger-intent-and-replay.json",
@@ -20578,23 +20623,23 @@
     },
     {
       "path": "papers/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-      "bytes": 2542699,
-      "sha256": "decf3ec4b4c5e9f92f33c8dc512a5a9d2682b491c820ab171af7e947b57fcc2e"
+      "bytes": 2553764,
+      "sha256": "8db598389b3f2a82a1815949c1505a6395cb0f00bc429c17ae53ab7e515c6306"
     },
     {
       "path": "papers/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip.sha256",
       "bytes": 112,
-      "sha256": "be81078812d2c4ef657ace12df2bcc04a02683b872c3e160ca2739973b43c142"
+      "sha256": "6cecacdcb662a4fc0212a74b8a4dace267073c38e17aab499b5e0d4512cb27ff"
     },
     {
       "path": "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip",
-      "bytes": 890559,
-      "sha256": "ba908c66820dd699fb9c170e2efb71db338ea9d53b41a966e039ab7d683740c6"
+      "bytes": 914363,
+      "sha256": "3681bb94c2e44303684cccb2eca736c20b2df3b24b5f113fa5147633b49a8b07"
     },
     {
       "path": "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256",
       "bytes": 105,
-      "sha256": "e8ed500eb34742def172af6265199a413db7bb38a584ea284527e1931d705545"
+      "sha256": "98e51699123ce1108af7f0c097adcb9097ca037521cd116814ae042f74972767"
     },
     {
       "path": "tools/front-pages/.gitignore",
@@ -20603,13 +20648,13 @@
     },
     {
       "path": "tools/front-pages/README.md",
-      "bytes": 9829,
-      "sha256": "fc5d62326a97167afbad1e29df86bdf7f27d1d8ca37d2ee7212ba25de55eb855"
+      "bytes": 10249,
+      "sha256": "b0c32ad0750eda789272e07dc9b20456a6667f54f9c57f1ae2945c62b0f36dfb"
     },
     {
       "path": "tools/front-pages/build_front.py",
-      "bytes": 306300,
-      "sha256": "f0890833aceee9997d1a69ca672d51331f156cd8ccf9bec2075f0f8b0b377e8a"
+      "bytes": 306850,
+      "sha256": "8554b75728bcb70e68ba3a9930ba3adcbc543a893ba5d933313f8bed0bbffd15"
     },
     {
       "path": "tools/front-pages/later_studies.py",
@@ -20628,13 +20673,13 @@
     },
     {
       "path": "tools/front-pages/templates/README.md",
-      "bytes": 169596,
-      "sha256": "78992adfa029936a9745f24227d431cf5981783884944d995f8ce2de1ba5446f"
+      "bytes": 173223,
+      "sha256": "886729991443a0a35853e0555140c39db1c2899a468bc42bdde9b9d2876bcd89"
     },
     {
       "path": "tools/front-pages/templates/benchmarks-README.md",
-      "bytes": 134488,
-      "sha256": "23ec510a6fc000868a7a68e068fc0e19c46ba163ee655ca4083c622bde0a780a"
+      "bytes": 134848,
+      "sha256": "d30cb607829811d9c333dd706c008ba21cc1438944756b556d2406a92b64f443"
     },
     {
       "path": "tools/front-pages/templates/demo-README.md",
@@ -20663,8 +20708,8 @@
     },
     {
       "path": "tools/front-pages/templates/docs-papers-current-index.html",
-      "bytes": 11129,
-      "sha256": "fd41ac8a829294649dfade355203241f8be1e97738ebae0d4ee448100899780e"
+      "bytes": 11793,
+      "sha256": "f6f2b7c63eae9b05907f597bdd413641ef1b9c74dad2553503ea55c4deab59be"
     },
     {
       "path": "tools/front-pages/templates/docs-preview.html",
@@ -20673,18 +20718,18 @@
     },
     {
       "path": "tools/front-pages/templates/papers-README.md",
-      "bytes": 53766,
-      "sha256": "b9b388c7b72a61a9a0b8ab3f83c607509bb5ef84ce7f8b273889c361e3c753af"
+      "bytes": 54592,
+      "sha256": "f0214b3ff4d6638201266bf58ce2af0649c24fc7eda0aff3f5d91677dfeeae9a"
     },
     {
       "path": "tools/front-pages/templates/papers-current-README.md",
-      "bytes": 3071,
-      "sha256": "1b3798fa4b0abce096d6b36bb92b323d87518bde425d3e6d01b08e3a7312031f"
+      "bytes": 3430,
+      "sha256": "2225283f0f14947c552554a9b757762dbbcb7fb5b7bebf994d9be42b2613a91b"
     },
     {
       "path": "tools/front-pages/templates/papers-current-index.html",
-      "bytes": 2869,
-      "sha256": "8166e1b44c7aa7ccc71ae917329b95c04e171127773e3756c65d0d7f7068209e"
+      "bytes": 3248,
+      "sha256": "0ece6bb284505c5420759eee7f5a089e38531b9d25e2529d13af1a0c6d5d77f2"
     },
     {
       "path": "tools/front-pages/templates/portable-NOTICE.md",
@@ -20975,15 +21020,15 @@
   "paper_content": {
     "path": "papers/current",
     "manifest": "papers/current/manifest.json",
-    "manifest_sha256": "27a6b559b33ebdd2c371bdacb68d09a4d4f65e3a779bd42fb19e60d67fa6047c",
-    "scope": "The public research edition dated 21 November 2026, with standardised names from 29 November. NeuroTranslation has Technical (60 pages) and Simple (67 pages). Brain2Body has Technical (31 pages) and Simple (35 pages).",
+    "manifest_sha256": "bb340b9bc9c28c13e74ac8ec3f5ef3a15869e61a1a74b268b2a64b201252945c",
+    "scope": "NeuroTranslation on decoupling intended action from body mechanics, revised 2 December 2026. Technical (63 pages) and Simple (70 pages). Brain2Body retains its 1 December revision, Technical (31 pages) and Simple (35 pages).",
     "download_bundle": {
-      "path": "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip",
-      "bytes": 890559,
-      "sha256": "ba908c66820dd699fb9c170e2efb71db338ea9d53b41a966e039ab7d683740c6",
-      "members": 19,
+      "path": "downloads/NeuroTranslation-Brain2Body-Papers.zip",
+      "bytes": 914363,
+      "sha256": "3681bb94c2e44303684cccb2eca736c20b2df3b24b5f113fa5147633b49a8b07",
+      "members": 21,
       "extraction_folder": "NeuroTranslation-Brain2Body-Papers",
-      "scope": "The four PDFs, the reading index (README.md and index.html), NOTICE.md, the file manifest, font provenance, the two font licence texts, the long training run's result file and the seven small result files under results/."
+      "scope": "Four papers with their reading guides, source credits, font notices, result summaries and checksums."
     }
   },
   "context_overlay_basis": {
@@ -20993,15 +21038,15 @@
   },
   "latest_paper_candidate": {
     "manifest": "papers/current/manifest.json",
-    "sha256": "27a6b559b33ebdd2c371bdacb68d09a4d4f65e3a779bd42fb19e60d67fa6047c",
+    "sha256": "bb340b9bc9c28c13e74ac8ec3f5ef3a15869e61a1a74b268b2a64b201252945c",
     "zip": "papers/downloads/NeuroTranslation-Brain2Body-Papers.zip",
-    "zip_sha256": "ba908c66820dd699fb9c170e2efb71db338ea9d53b41a966e039ab7d683740c6",
+    "zip_sha256": "3681bb94c2e44303684cccb2eca736c20b2df3b24b5f113fa5147633b49a8b07",
     "selected_source": {
-      "path": "papers/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-      "bytes": 2542699,
-      "sha256": "decf3ec4b4c5e9f92f33c8dc512a5a9d2682b491c820ab171af7e947b57fcc2e",
-      "members": 109,
-      "scope": "The complete source of the four PDFs (93 files: TeX, bibliography, figure, fonts and tools), the build script, and the ledger and small result files its number check reads. The TeX engine and its package files are named in the ZIP, not included."
+      "path": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
+      "bytes": 2553764,
+      "sha256": "8db598389b3f2a82a1815949c1505a6395cb0f00bc429c17ae53ab7e515c6306",
+      "members": 113,
+      "scope": "Editable source files for all four paper editions (95 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately."
     }
   },
   "latest_contact_force_preview": {

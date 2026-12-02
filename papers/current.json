@@ -1,25 +1,27 @@
 {
-  "version": "2026-11-21",
+  "version": "2026-12-02",
   "status": "Working drafts",
   "manifest": "current/manifest.json",
-  "manifest_sha256": "27a6b559b33ebdd2c371bdacb68d09a4d4f65e3a779bd42fb19e60d67fa6047c",
+  "manifest_sha256": "bb340b9bc9c28c13e74ac8ec3f5ef3a15869e61a1a74b268b2a64b201252945c",
   "matching_public_source_bundle_provided": true,
-  "source_scope": "The complete source of the four PDFs (93 files: TeX, bibliography, figure, fonts and tools), the build script, and the ledger and small result files its number check reads. The TeX engine and its package files are named in the ZIP, not included.",
+  "source_scope": "Editable source files for all four paper editions (95 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately.",
   "download_bundle": {
     "path": "downloads/NeuroTranslation-Brain2Body-Papers.zip",
-    "bytes": 890559,
-    "sha256": "ba908c66820dd699fb9c170e2efb71db338ea9d53b41a966e039ab7d683740c6",
+    "bytes": 914363,
+    "sha256": "3681bb94c2e44303684cccb2eca736c20b2df3b24b5f113fa5147633b49a8b07",
     "checksum": "downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256",
-    "members": 19,
+    "members": 21,
     "extraction_folder": "NeuroTranslation-Brain2Body-Papers"
   },
   "selected_manuscript_source": {
     "path": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-    "bytes": 2542699,
-    "sha256": "decf3ec4b4c5e9f92f33c8dc512a5a9d2682b491c820ab171af7e947b57fcc2e",
+    "bytes": 2553764,
+    "sha256": "8db598389b3f2a82a1815949c1505a6395cb0f00bc429c17ae53ab7e515c6306",
     "checksum": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip.sha256",
-    "members": 109,
-    "extraction_folder": "NeuroTranslation-Brain2Body-Papers-Source"
+    "members": 113,
+    "extraction_folder": "NeuroTranslation-Brain2Body-Papers-Source",
+    "scope": "Editable source files for all four paper editions (95 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately."
   },
-  "edition_naming_revision": "2026-11-29"
+  "edition_naming_revision": "2026-11-29",
+  "neurotranslation_revision": "2026-12-02"
 }

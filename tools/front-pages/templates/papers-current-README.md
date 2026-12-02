@@ -1,5 +1,7 @@
 # NeuroTranslation and Brain2Body
 
+NeuroTranslate proposes to decouple a brain's intended action from the body that carries it out. The paper examines physics in training and deployment, linked neural, muscle, movement and force recordings, and transfer to biological and robotic bodies. [Read the implications in the Simple edition](neurotranslation-simple.pdf#nameddest=cross-body-control).
+
 NeuroTranslation tests how much brain and muscle recordings add to forecasts that already use recent movement. It reports all {{ n_in_papers() }} studies in the numbered table. Chapter 7 adds walking forecasts and a separate Next Neuron Prediction test on one rat recording.
 
 *Brain2Body: The Next Generation In Body-Brain Interfacing.* proposes testing what a person retains after a machine stops guiding their hand through a skill. The paper reports no experiment on skill retention.

@@ -1,0 +1,175 @@
+{
+  "task": "Forecast 16 processed muscle signals using the preceding 320 ms of cortical spike activity. The target averages the two 20 ms bins ending 100 ms after the forecast.",
+  "metric": "Mean absolute error divided by each muscle’s fitting standard deviation, then averaged across observations and muscles within each day. Days receive equal weight.",
+  "data": {
+    "L": "https://dandiarchive.org/dandiset/000941",
+    "X": "https://dandiarchive.org/dandiset/001209"
+  },
+  "reference": {
+    "NDT3": "https://papers.nips.cc/paper_files/paper/2025/file/a00000e6a2208172700510bcd69d48e9-Paper-Conference.pdf",
+    "code": "https://github.com/joel99/ndt3/tree/877f9f5edbcd47f20af6e6c0ba11926da7a22354",
+    "benchmark": "https://github.com/snel-repo/falcon-challenge"
+  },
+  "prediction_scope": "Previously used public calibration recordings. The three later L days occur in the tuned NDT3 checkpoint’s listed training or tuning history. Local CPU execution of NDT3. Original GPU numerical equivalence unverified.",
+  "animals": {
+    "L": {
+      "fitting_dates": [
+        "20120924",
+        "20120926"
+      ],
+      "tuning_dates": [
+        "20120927"
+      ],
+      "scorable_times_per_evaluation_day": {
+        "20121004": 216,
+        "20121017": 213,
+        "20121024": 212
+      },
+      "calibrations": {
+        "joint_output": {
+          "Training median": {
+            "per_day": {
+              "20121004": 0.5538876161580032,
+              "20121017": 0.49227620268524314,
+              "20121024": 0.6373450795765154
+            },
+            "mean": 0.5611696328065873
+          },
+          "Compact NeuroTranslate component": {
+            "per_day": {
+              "20121004": 0.5656978350915345,
+              "20121017": 0.6096389590414424,
+              "20121024": 0.71452762052706
+            },
+            "mean": 0.629954804886679
+          },
+          "M1-tuned NDT3, 45M": {
+            "per_day": {
+              "20121004": 0.4938335345972832,
+              "20121017": 0.5087423079966827,
+              "20121024": 0.5647114475883874
+            },
+            "mean": 0.5224290967274511
+          },
+          "Full five-pass NeuroTranslate 0.1 with a fitted output": {
+            "per_day": {
+              "20121004": 0.5902762146684144,
+              "20121017": 0.6493489223862371,
+              "20121024": 0.7216903074983966
+            },
+            "mean": 0.653771814851016
+          }
+        },
+        "per_muscle": {
+          "Training median": {
+            "per_day": {
+              "20121004": 0.5538876161580032,
+              "20121017": 0.49227620268524314,
+              "20121024": 0.6373450795765154
+            },
+            "mean": 0.5611696328065873
+          },
+          "Compact NeuroTranslate component": {
+            "per_day": {
+              "20121004": 0.6858743541711351,
+              "20121017": 0.7329343802783762,
+              "20121024": 0.8030743059918125
+            },
+            "mean": 0.7406276801471079
+          },
+          "M1-tuned NDT3, 45M": {
+            "per_day": {
+              "20121004": 0.40049815568569413,
+              "20121017": 0.38739517808533575,
+              "20121024": 0.46484179788870356
+            },
+            "mean": 0.41757837721991115
+          },
+          "Full five-pass NeuroTranslate 0.1 with a fitted output": {
+            "per_day": {
+              "20121004": 0.6964697196549902,
+              "20121017": 0.7455859368785969,
+              "20121024": 0.8035907932285471
+            },
+            "mean": 0.748548816587378
+          }
+        }
+      }
+    },
+    "X": {
+      "fitting_dates": [
+        "20121206",
+        "20121207"
+      ],
+      "tuning_dates": [
+        "20121210"
+      ],
+      "scorable_times_per_evaluation_day": {
+        "20121213": 223,
+        "20121214": 221,
+        "20121218": 227,
+        "20121219": 227
+      },
+      "calibrations": {
+        "joint_output": {
+          "Training median": {
+            "per_day": {
+              "20121213": 0.43797728683403936,
+              "20121214": 0.4709274024311294,
+              "20121218": 0.5156364421671031,
+              "20121219": 0.41290602562436735
+            },
+            "mean": 0.4593617892641598
+          },
+          "Compact NeuroTranslate component": {
+            "per_day": {
+              "20121213": 0.38269176496887775,
+              "20121214": 0.4319243913884784,
+              "20121218": 0.3777976812813958,
+              "20121219": 0.397862398541968
+            },
+            "mean": 0.39756905904518
+          },
+          "M1-tuned NDT3, 45M": {
+            "per_day": {
+              "20121213": 0.39994671331018194,
+              "20121214": 0.42871586380185767,
+              "20121218": 0.46021561145009554,
+              "20121219": 0.4307040556516458
+            },
+            "mean": 0.42989556105344523
+          }
+        },
+        "per_muscle": {
+          "Training median": {
+            "per_day": {
+              "20121213": 0.43797728683403936,
+              "20121214": 0.4709274024311294,
+              "20121218": 0.5156364421671031,
+              "20121219": 0.41290602562436735
+            },
+            "mean": 0.4593617892641598
+          },
+          "Compact NeuroTranslate component": {
+            "per_day": {
+              "20121213": 0.39259759257236004,
+              "20121214": 0.4339150192576398,
+              "20121218": 0.3777555159233711,
+              "20121219": 0.43091655130623624
+            },
+            "mean": 0.4087961697649018
+          },
+          "M1-tuned NDT3, 45M": {
+            "per_day": {
+              "20121213": 0.4160467234641871,
+              "20121214": 0.43655786959848397,
+              "20121218": 0.47767568164945723,
+              "20121219": 0.4001699650311556
+            },
+            "mean": 0.432612559935821
+          }
+        }
+      }
+    }
+  }
+}
