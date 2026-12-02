@@ -98,7 +98,7 @@
       "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#grip-feedback-delay",
       "identifier": "grip-feedback-delay",
       "name": "Compare delayed grip feedback",
-      "description": "Select a virtual gripper, contact pad, time window and sensor delay to compare three controllers against the same force request.",
+      "description": "Compare forecasts against measured human grip at five sensor ages. In two separate virtual grippers, compare simulated contact force with the same saved request.",
       "target": {
         "@type": "EntryPoint",
         "httpMethod": "GET",
@@ -111,7 +111,7 @@
       "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#grip-feedback-delay-data",
       "identifier": "grip-feedback-delay-data",
       "name": "Read the aggregate grip errors",
-      "description": "Use tracking_MAE_N for simulated errors and fit for controller settings. The follow_up field compares equal response weights. frozen_forecast describes the original one-person EEG benchmark.",
+      "description": "Read measured_grip for recorded-force forecast errors and timing controls. tracking_MAE_N, fit and follow_up describe simulated force tracking. frozen_forecast gives the original EEG benchmark.",
       "target": {
         "@type": "EntryPoint",
         "httpMethod": "GET",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Compare force tracking in a simulated bending finger and sliding jaw at four local sensor delays.">
+<meta name="description" content="Compare grip forecasts against recorded human force at five sensor ages. Explore delayed feedback in two virtual grippers.">
 <title>Grip with delayed feedback · NeuroTranslate</title>
 <style>
 :root{color-scheme:light;--ink:#142f36;--sub:#435e64;--paper:#f7f7f0;--line:#bbc9bf;--teal:#007565;--orange:#b95229;--slate:#516977;--card:#fffef8;font:100%/1.48 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
@@ -53,15 +53,90 @@ a:hover{text-decoration-thickness:.16em}
 @media(max-width:48rem){main{padding:1.2rem 1rem 2.5rem}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.context{display:block;margin:1.6rem 0}.context article+article{margin-top:1.2rem}}
 @media(max-width:24rem){.controls{grid-template-columns:1fr}.name{font-size:.95rem}}
 @media(forced-colors:active){.bar{background:CanvasText}.track{border:1px solid CanvasText}}
+.jump {display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; margin-top:1rem}
+.jump a {display:inline-flex; align-items:center; min-height:2.75rem; font-weight:650}
+.section-title {font-size:clamp(1.55rem,4vw,2.4rem); line-height:1.14; letter-spacing:-.035em}
+#measured, #simulated {scroll-margin-top:1rem}
+#simulated {margin-top:2rem; border-top:.22rem solid var(--ink); padding-top:1.5rem}
+.lead {max-width:66ch; margin:.65rem 0 1.25rem; font-size:1.07rem}
+.lead strong {white-space:nowrap}
+.ages {border:0; padding:0; margin:1rem 0}
+.ages legend {font-weight:670; padding:0; margin:0 0 .4rem}
+.age-options {display:flex; flex-wrap:wrap; gap:.38rem}
+.age-options label {position:relative; min-height:2.8rem; cursor:pointer}
+.age-options input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
+.age-options span {display:flex; align-items:center; justify-content:center; min-height:2.8rem; padding:.4rem .85rem; border:1px solid #718b80; border-radius:.35rem; color:var(--ink); background:var(--card); font-size:1rem}
+.age-options input:checked + span {border:2px solid var(--ink); color:white; background:var(--ink); padding:calc(.4rem - 1px) calc(.85rem - 1px)}
+.age-options input:focus-visible + span {outline:.18rem solid #005d78; outline-offset:.17rem}
+.human-row {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.2rem .8rem; margin-top:.8rem}
+.force-value {font-weight:730; font-variant-numeric:tabular-nums; align-self:end}
+.force-bar {height:100%; background:var(--slate); border-radius:0 .13rem .13rem 0}
+[data-forecast=native_change] .force-bar {background:var(--orange)}
+[data-forecast=previous_trial_change] .force-bar {background:repeating-linear-gradient(135deg,#977763 0 4px,#f4e1ce 4px 6px)}
+[data-forecast=compact_change] .force-bar {background:var(--teal)}
+.context h3 {font-size:1.15rem; line-height:1.3; margin-bottom:.5rem}
+@media(forced-colors:active) {
+  .force-bar {background:CanvasText}
+  .age-options input:checked + span {outline:2px solid Highlight; outline-offset:-3px}
+}
 </style>
 </head>
 <body>
 <main>
 <header>
-<p class="brand">NeuroTranslate · Simulated grip</p>
+<p class="brand">NeuroTranslate · Grip force</p>
 <h1>Grip with delayed feedback</h1>
-<p>Choose a gripper and change the pad beneath it. Compare how closely three controllers followed the same requested force when a sensor reading arrived late.</p>
+<nav class="jump" aria-label="Experiments"><a href="#measured">Recorded grip</a><a href="#simulated">Simulated grippers</a></nav>
 </header>
+<section id="measured" aria-labelledby="human-title">
+<h2 class="section-title" id="human-title">Forecasting a person’s grip</h2>
+<p class="lead">When the last force reading was half a second old, repeating it missed the later grip by <strong>1.193 N</strong>. A five-pass model used scalp electrical activity (EEG) to adjust the forecast. Its error rose to <strong>1.271 N</strong>. It made the forecast worse in all nine recording series from one person.</p>
+<fieldset class="ages">
+<legend>Age of the last force reading</legend>
+<div class="age-options"><label><input type="radio" name="age" value="0"><span>0 ms</span></label>
+<label><input type="radio" name="age" value="100"><span>100 ms</span></label>
+<label><input type="radio" name="age" value="200"><span>200 ms</span></label>
+<label><input type="radio" name="age" value="500" checked><span>500 ms</span></label>
+<label><input type="radio" name="age" value="1000"><span>1,000 ms</span></label></div>
+</fieldset>
+<section class="panel" aria-labelledby="human-plot">
+<h3 id="human-plot">Mean absolute forecast error</h3>
+<p class="kicker" id="human-condition">500 ms · Registered comparison</p>
+<ul class="results" id="human-bars"><li class="human-row" data-forecast="hold"><span class="name">Last measured force</span><span class="force-value">1.193 N</span><div class="track" aria-hidden="true"><div class="force-bar" style="width:49.725211%"></div></div></li>
+<li class="human-row" data-forecast="native_change"><span class="name">Last force + current-trial EEG change (five-pass)</span><span class="force-value">1.271 N</span><div class="track" aria-hidden="true"><div class="force-bar" style="width:52.938725%"></div></div></li>
+<li class="human-row" data-forecast="previous_trial_change"><span class="name">Last force + earlier-trial EEG change (five-pass)</span><span class="force-value">1.296 N</span><div class="track" aria-hidden="true"><div class="force-bar" style="width:54.014062%"></div></div></li>
+<li class="human-row" data-forecast="compact_change"><span class="name">Last force + current-trial EEG change (compact)</span><span class="force-value">1.183 N</span><div class="track" aria-hidden="true"><div class="force-bar" style="width:49.301158%"></div></div></li></ul>
+<div class="axis" aria-hidden="true"><span>0</span><span>0.8</span><span>1.6</span><span>2.4 N</span></div>
+<p class="chart-note">Shorter bars mean a closer forecast of measured grip. Each miss counts by its size in newtons (N), whether the estimate was too high or too low.</p>
+<p id="human-announce" class="sr" role="status"></p>
+</section>
+<div class="context">
+<article><h3>EEG from the current or an earlier lift</h3>
+<p>The force sensor recorded how hard one person squeezed an object. Scalp electrodes recorded electrical activity (EEG). The forecast could use a force reading up to one second old. The researchers applied the delay when they analysed the recordings. It restricted which stored force readings the forecast could use.</p>
+<p>The five-pass model estimated the change in grip from EEG. One correction used the current trial. Another used EEG from an earlier trial at the same two elapsed times after its cue. This checks how much a shared lifting schedule could explain.</p></article>
+<article><h3>The one-second gap</h3>
+<p>At 1,000 ms, a secondary comparison, holding the last force missed by 2.011 N. The current-trial correction missed by 1.873 N and improved on holding in all nine series. The earlier-trial correction missed by 1.910 N and improved on holding in six series. Current EEG beat the earlier-trial comparison in seven of nine series. All nine series came from the same previously studied person.</p></article>
+</div>
+<details id="human-scores"><summary>All eight forecasts at the selected sensor age</summary>
+<div class="tablewrap"><table><caption id="human-caption">500 ms since the last measured force</caption>
+<thead><tr><th scope="col">Forecast</th><th scope="col">Mean error</th></tr></thead><tbody><tr><th scope="row">Last measured force</th><td data-forecast="hold">1.193 N</td></tr>
+<tr><th scope="row">Last force + current-trial EEG change (five-pass)</th><td data-forecast="native_change">1.271 N</td></tr>
+<tr><th scope="row">Last force + earlier-trial EEG change (five-pass)</th><td data-forecast="previous_trial_change">1.296 N</td></tr>
+<tr><th scope="row">Last force + current-trial EEG change (compact)</th><td data-forecast="compact_change">1.183 N</td></tr>
+<tr><th scope="row">Last force + half the current five-pass change</th><td data-forecast="half_native_change">1.198 N</td></tr>
+<tr><th scope="row">Trend from two measured forces</th><td data-forecast="trend">1.608 N</td></tr>
+<tr><th scope="row">Current EEG alone (five-pass)</th><td data-forecast="native">2.545 N</td></tr>
+<tr><th scope="row">Current EEG alone (compact)</th><td data-forecast="compact">2.252 N</td></tr></tbody></table></div>
+<p>The force trend extends the change between the last two available force readings, 100 ms apart. The EEG-only forecasts have the same inputs and errors at every force-sensor age. The half correction adds half the five-pass estimate of change.</p></details>
+<details id="human-method"><summary>Forecast timing, scoring and uncertainty</summary>
+<p>The target was the mean grip force from 62 to 100 ms after issue, sampled every 2 ms. The last force reading was the mean of the 20 samples ending at the selected age before issue. Each model correction subtracts an earlier forecast from its forecast at issue. That earlier forecast was issued one sensor age plus 100 ms before the current forecast and targeted the window of the last force reading. For the timing control, both forecasts came from the same earlier completed trial in the same series.</p>
+<p>All eight methods and five ages used the same 9,079 forecast times in 285 trials. The score averages absolute errors within each trial, trials within each series and the nine series equally. The registered 500 ms increase was 0.077 N, calculated before rounding. Resampling the nine paired series gave a descriptive 95% interval of 0.056 to 0.100 N. The range describes variation among this person’s recordings. Performance in a new person or a physical device remains untested.</p></details>
+<noscript><p>The chart shows the registered 500 ms comparison. The aggregate JSON includes all five sensor ages.</p></noscript>
+</section>
+
+<section id="simulated" aria-labelledby="sim-title">
+<h2 class="section-title" id="sim-title">Following a force request in simulation</h2>
+<p class="lead">Choose a virtual gripper and change the pad beneath it. Compare the force it produced with the force requested by the model.</p>
 <form class="controls" aria-label="Grip comparison settings">
 <label for="body">Virtual body
 <select id="body"><option value="flexure">Bending finger</option><option value="slider">Sliding jaw</option></select></label>
@@ -114,6 +189,7 @@ a:hover{text-decoration-thickness:.16em}
 <p>The bending finger carried 10 g during fitting and 35 g during testing. The corresponding jaw masses were 60 g and 100 g. The original pad had a stiffness of 10,000 newtons per metre. The tests changed it to 0.45 or 2.2 times that stiffness, then restored it. The unchanged condition uses the same trial windows. All three methods received immediate motor commands. The only added delay was in the local sensor reading.</p>
 <p>The score averages absolute error at 2 ms intervals within each trial window. Each recording series contributes two equally weighted trials. The final average gives all nine series equal weight.</p>
 </details>
+</section>
 <footer>
 <p>Matthew D. Luciw, Ewa Jarocka and Benoni B. Edin collected the WAY-EEG-GAL grasp recordings. The recording archive and this project's figure and aggregate results each carry a CC0 dedication.</p>
 <nav aria-label="Data and sources">
@@ -127,7 +203,7 @@ a:hover{text-decoration-thickness:.16em}
 </main>
 <script type="application/json" id="dataset">{
   "id": "neurotranslate-grip-feedback-delay",
-  "version": "2026-12-02.1",
+  "version": "2026-12-03.1",
   "measurement": "Simulated absolute contact-force error relative to the fixed requested force. Smaller is better.",
   "unit": "N",
   "outcome_type": "simulated",
@@ -896,6 +972,118 @@ a:hover{text-decoration-thickness:.16em}
     "controller_checkpoint_sha256": "08435fa48c0a0d0374ee3de4272efa19ed75976b168a37598de7db9621f5cfeb",
     "full_evaluation_sha256": "3acdfc81b76d4393f01d61ae52c10be2d21807a4ad29a6db65abe9709cfc853b",
     "follow_up_verification_sha256": "148ccb75b5ddcc045211ae343873c5da93a55f33480793a8bdb3d1b99e4184ef"
+  },
+  "outcome_type_scope": "Top-level controller tracking errors are simulated. measured_grip records a separate comparison against observed human force.",
+  "measured_grip": {
+    "outcome_type": "measured",
+    "source": "WAY-EEG-GAL, one previously studied development participant",
+    "unit": "N, positive grip compression",
+    "target": "Mean of the 20 measured samples at +62 to +100 ms after forecast issue, at 500 Hz.",
+    "last_force": "Mean of 20 samples ending at the selected sensor age before forecast issue.",
+    "correction": "Add the frozen EEG forecast at issue minus its forecast issued one sensor age plus 100 ms earlier. The latter targeted the window of the last available force reading.",
+    "earlier_trial_control": "Use both forecasts from the same, most recent eligible earlier completed trial in the same recording series at matched elapsed times after the cue. Keep the current trial’s last available force.",
+    "assessment": "Retrospective forecast comparison with frozen weights, without changing the participant’s sensory feedback.",
+    "sensor_age_ms": [
+      0,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "forecast_target_end_ms": 100,
+    "participants": 1,
+    "recording_series": 9,
+    "trials": 285,
+    "eligible_forecast_times": 9079,
+    "candidate_forecast_times": 12962,
+    "common_times": "All eight methods at all five ages used the same eligible times, with available outcomes, continuous cue histories and earlier-trial matches.",
+    "aggregation": "Mean absolute error within each trial. Average trials within each series, then average the nine series equally.",
+    "forecasts": {
+      "hold": "Last measured force",
+      "native_change": "Last force + current-trial EEG change (five-pass)",
+      "previous_trial_change": "Last force + earlier-trial EEG change (five-pass)",
+      "compact_change": "Last force + current-trial EEG change (compact)",
+      "half_native_change": "Last force + half the current five-pass change",
+      "trend": "Trend from two measured forces",
+      "native": "Current EEG alone (five-pass)",
+      "compact": "Current EEG alone (compact)"
+    },
+    "series_balanced_MAE_N": {
+      "hold": [
+        0.2330442976078806,
+        0.44741047925874433,
+        0.6476504109275683,
+        1.193405067762865,
+        2.0112318008658554
+      ],
+      "trend": [
+        0.1460941330002988,
+        0.36333403241852147,
+        0.6328914710938466,
+        1.6080547511122338,
+        3.3603045793053576
+      ],
+      "compact": [
+        2.251910222809786,
+        2.251910222809786,
+        2.251910222809786,
+        2.251910222809786,
+        2.251910222809786
+      ],
+      "native": [
+        2.544550377855137,
+        2.544550377855137,
+        2.544550377855137,
+        2.544550377855137,
+        2.544550377855137
+      ],
+      "compact_change": [
+        0.23801341131044365,
+        0.45122928252421496,
+        0.6487444609672864,
+        1.1832277875447064,
+        1.9801575637810045
+      ],
+      "native_change": [
+        0.4269474258005324,
+        0.6269692569683755,
+        0.8148143005415152,
+        1.2705293963034208,
+        1.8733528202242051
+      ],
+      "previous_trial_change": [
+        0.4254343690332503,
+        0.6280354890758313,
+        0.8202981860973098,
+        1.2963374835449113,
+        1.9104359309160341
+      ],
+      "half_native_change": [
+        0.31103879891514885,
+        0.5146062469468997,
+        0.7042779340312529,
+        1.1983009721715017,
+        1.904388911346202
+      ]
+    },
+    "primary": {
+      "sensor_age_ms": 500,
+      "contrast": "Five-pass current-trial correction minus holding the last measured force.",
+      "added_error_N": 0.07712432854055562,
+      "series_with_larger_error": 9,
+      "descriptive_95pct_paired_series_bootstrap_N": [
+        0.056232993149093406,
+        0.09962045370364951
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 1203
+    },
+    "secondary_1000_ms": {
+      "current_lower_than_hold_series": 9,
+      "earlier_lower_than_hold_series": 6,
+      "current_lower_than_earlier_series": 7
+    },
+    "scope": "Nine series from a single previously studied person. The earlier-trial result tests shared trial timing. New participants, neural causation and physical-device performance remain untested."
   }
 }
 </script>
@@ -903,6 +1091,32 @@ a:hover{text-decoration-thickness:.16em}
 "use strict";
 const jsonText = document.querySelector("#dataset").textContent;
 const dataset = JSON.parse(jsonText);
+const measured = dataset.measured_grip;
+const ageControls = document.querySelector(".ages");
+function showForecasts() {
+  const age = Number(ageControls.querySelector("input:checked").value);
+  const index = measured.sensor_age_ms.indexOf(age);
+  const label = age.toLocaleString("en-US") + " ms";
+  const condition = label + (age === measured.primary.sensor_age_ms ? " · Registered comparison" : " · Secondary comparison");
+  document.querySelector("#human-condition").textContent = condition;
+  document.querySelector("#human-caption").textContent = label + " since the last measured force";
+  const announcements = [];
+  for (const row of document.querySelectorAll("#human-bars li")) {
+    const key = row.dataset.forecast;
+    const error = measured.series_balanced_MAE_N[key][index];
+    const shown = error.toFixed(3) + " N";
+    row.querySelector(".force-value").textContent = shown;
+    row.querySelector(".force-bar").style.width = (error / 2.4 * 100) + "%";
+    announcements.push(measured.forecasts[key] + ", " + shown);
+  }
+  for (const cell of document.querySelectorAll("td[data-forecast]")) {
+    cell.textContent = measured.series_balanced_MAE_N[cell.dataset.forecast][index].toFixed(3) + " N";
+  }
+  document.querySelector("#human-announce").textContent = condition + ". " + announcements.join(". ");
+}
+ageControls.addEventListener("change", showForecasts);
+showForecasts();
+
 const form = document.querySelector(".controls");
 const elements = form.elements;
 const phaseNames = {onset_200ms:"Onset",sustained:"Sustained change",restoration_200ms:"Restoration",all_decisions:"Whole trial"};

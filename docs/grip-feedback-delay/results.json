@@ -1,6 +1,6 @@
 {
   "id": "neurotranslate-grip-feedback-delay",
-  "version": "2026-12-02.1",
+  "version": "2026-12-03.1",
   "measurement": "Simulated absolute contact-force error relative to the fixed requested force. Smaller is better.",
   "unit": "N",
   "outcome_type": "simulated",
@@ -769,5 +769,117 @@
     "controller_checkpoint_sha256": "08435fa48c0a0d0374ee3de4272efa19ed75976b168a37598de7db9621f5cfeb",
     "full_evaluation_sha256": "3acdfc81b76d4393f01d61ae52c10be2d21807a4ad29a6db65abe9709cfc853b",
     "follow_up_verification_sha256": "148ccb75b5ddcc045211ae343873c5da93a55f33480793a8bdb3d1b99e4184ef"
+  },
+  "outcome_type_scope": "Top-level controller tracking errors are simulated. measured_grip records a separate comparison against observed human force.",
+  "measured_grip": {
+    "outcome_type": "measured",
+    "source": "WAY-EEG-GAL, one previously studied development participant",
+    "unit": "N, positive grip compression",
+    "target": "Mean of the 20 measured samples at +62 to +100 ms after forecast issue, at 500 Hz.",
+    "last_force": "Mean of 20 samples ending at the selected sensor age before forecast issue.",
+    "correction": "Add the frozen EEG forecast at issue minus its forecast issued one sensor age plus 100 ms earlier. The latter targeted the window of the last available force reading.",
+    "earlier_trial_control": "Use both forecasts from the same, most recent eligible earlier completed trial in the same recording series at matched elapsed times after the cue. Keep the current trial’s last available force.",
+    "assessment": "Retrospective forecast comparison with frozen weights, without changing the participant’s sensory feedback.",
+    "sensor_age_ms": [
+      0,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "forecast_target_end_ms": 100,
+    "participants": 1,
+    "recording_series": 9,
+    "trials": 285,
+    "eligible_forecast_times": 9079,
+    "candidate_forecast_times": 12962,
+    "common_times": "All eight methods at all five ages used the same eligible times, with available outcomes, continuous cue histories and earlier-trial matches.",
+    "aggregation": "Mean absolute error within each trial. Average trials within each series, then average the nine series equally.",
+    "forecasts": {
+      "hold": "Last measured force",
+      "native_change": "Last force + current-trial EEG change (five-pass)",
+      "previous_trial_change": "Last force + earlier-trial EEG change (five-pass)",
+      "compact_change": "Last force + current-trial EEG change (compact)",
+      "half_native_change": "Last force + half the current five-pass change",
+      "trend": "Trend from two measured forces",
+      "native": "Current EEG alone (five-pass)",
+      "compact": "Current EEG alone (compact)"
+    },
+    "series_balanced_MAE_N": {
+      "hold": [
+        0.2330442976078806,
+        0.44741047925874433,
+        0.6476504109275683,
+        1.193405067762865,
+        2.0112318008658554
+      ],
+      "trend": [
+        0.1460941330002988,
+        0.36333403241852147,
+        0.6328914710938466,
+        1.6080547511122338,
+        3.3603045793053576
+      ],
+      "compact": [
+        2.251910222809786,
+        2.251910222809786,
+        2.251910222809786,
+        2.251910222809786,
+        2.251910222809786
+      ],
+      "native": [
+        2.544550377855137,
+        2.544550377855137,
+        2.544550377855137,
+        2.544550377855137,
+        2.544550377855137
+      ],
+      "compact_change": [
+        0.23801341131044365,
+        0.45122928252421496,
+        0.6487444609672864,
+        1.1832277875447064,
+        1.9801575637810045
+      ],
+      "native_change": [
+        0.4269474258005324,
+        0.6269692569683755,
+        0.8148143005415152,
+        1.2705293963034208,
+        1.8733528202242051
+      ],
+      "previous_trial_change": [
+        0.4254343690332503,
+        0.6280354890758313,
+        0.8202981860973098,
+        1.2963374835449113,
+        1.9104359309160341
+      ],
+      "half_native_change": [
+        0.31103879891514885,
+        0.5146062469468997,
+        0.7042779340312529,
+        1.1983009721715017,
+        1.904388911346202
+      ]
+    },
+    "primary": {
+      "sensor_age_ms": 500,
+      "contrast": "Five-pass current-trial correction minus holding the last measured force.",
+      "added_error_N": 0.07712432854055562,
+      "series_with_larger_error": 9,
+      "descriptive_95pct_paired_series_bootstrap_N": [
+        0.056232993149093406,
+        0.09962045370364951
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 1203
+    },
+    "secondary_1000_ms": {
+      "current_lower_than_hold_series": 9,
+      "earlier_lower_than_hold_series": 6,
+      "current_lower_than_earlier_series": 7
+    },
+    "scope": "Nine series from a single previously studied person. The earlier-trial result tests shared trial timing. New participants, neural causation and physical-device performance remain untested."
   }
 }
