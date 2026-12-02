@@ -50,7 +50,7 @@ A commit also records a second time, the committer time: the time at which the c
 - **Ranged read**: a request for a stated span of bytes of the archive instead of the whole file.
 - **Redirect and signed address**: a request to the dataset's stable address is answered with a temporary storage address, which works for about 10 seconds. Each read asks for a new one.
 - **429 and 5xx**: answers a server can give, meaning "too many requests" (429) and "server error" (500 to 599).
-- **Lease**: the project's permission for a download stage.
+- **Lease**: the permission to run a download stage.
 - **Q6, QP, X**: the classes a walk or a person can get in the header probe. Q6 means the file passes every check, including the presence of six named muscle channels. QP means it passes every check except the six names but has at least four muscle-voltage channels. X means it fails some other check. Section 4.3 of the protocol gives the full list.
 - **Groups**: the evaluation group (E) is the new people on whom the final scores are measured. The physics-source group (P) belongs to a separate part of the project and is never downloaded by this code. The training pool (T) is the people added to the 12 earlier people at the rungs. The physics supplement is the QP people, also never downloaded here.
 - **Supplement**: extra tables computed after the final scoring from the same sealed forecasts, and saved as `RESULTS-SUPPLEMENT.json`. It is not the physics supplement, which is a group of people.

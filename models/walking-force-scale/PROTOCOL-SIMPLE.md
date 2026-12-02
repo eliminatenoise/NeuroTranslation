@@ -39,7 +39,7 @@ This is the Simple edition of protocol version 1, fixed on 27 November 2026. It 
 - **Hash (SHA-256)**: a fingerprint of a file or a piece of text, written as 64 letters and digits. The same input always gives the same fingerprint; any change, even of one character, gives a completely different one.
 - **Repository, commit and push**: the project's files are kept in a public repository that stores every saved version. A commit is one saved version of the files, identified by its own fingerprint, usually written in short form by its first 7 characters (for example `03e76d4`). Changing anything in a commit afterwards would change that fingerprint. Commits are first made on the project's own computer. Pushing copies them to the public repository, where anyone can see them and when they arrived, so a pushed step gets a public time.
 - **Sealed**: a file, or its fingerprint, has been recorded in a commit, so any later change would be noticed.
-- **Admission**: formal acceptance of a plan, or of a step in it, by a separate reviewer or by the project. Where this plan names an admission, the step it covers may not start before it.
+- **Admission**: formal acceptance of a plan, or of a step in it, by a separate reviewer or by the project itself. Where this plan names an admission, the step it covers may not start before it.
 - **Evaluation group**: the new people on whom the final scores are measured. Their recordings are downloaded only after every model has been fitted.
 - **95% interval**: a range that shows how much a figure could vary by chance, for example with a different sample of people. Section 10 explains how the intervals of the results are computed.
 
