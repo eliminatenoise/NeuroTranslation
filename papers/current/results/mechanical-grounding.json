@@ -1,0 +1,437 @@
+{
+  "study": "Sliding grip and treadmill load references",
+  "what": "Recorded human force and treadmill load comparisons. Block displacement, pad forces and actuator commands are simulated. Full-model five-pass EEG estimates were issued before the simulations.",
+  "sources": [
+    {
+      "title": "Luciw, Jarocka and Edin, WAY-EEG-GAL",
+      "url": "https://doi.org/10.1038/sdata.2014.47",
+      "licence": "CC0 for the archived dataset"
+    },
+    {
+      "title": "Katmah et al., multimodal gait dataset, version 1.0.0",
+      "url": "https://doi.org/10.13026/r0ea-7161",
+      "licence": "CC BY 4.0 for the dataset"
+    },
+    {
+      "title": "MuJoCo simulation engine",
+      "url": "https://doi.org/10.1109/IROS.2012.6386109"
+    }
+  ],
+  "open_loop": {
+    "eligible_windows": 768,
+    "loaded_windows": 486,
+    "development_people": 1,
+    "trials": 18,
+    "recording_series": 9,
+    "sensor_age_ms": 100,
+    "pulse_ms": 100,
+    "load_floor_N": 1,
+    "movement_threshold_mm": 2,
+    "virtual_payload_g": 330,
+    "recorded_object_mass_g": [
+      165,
+      330,
+      660
+    ],
+    "coefficient_assumed_by_load_rule": 0.5,
+    "weighted_cells": [
+      {
+        "mu": 0.25,
+        "policy": "load_rule",
+        "crossing_percent": 100.0,
+        "peak_travel_mm": 28.074943764862088,
+        "mean_realized_normal_N": 3.313239574763125
+      },
+      {
+        "mu": 0.25,
+        "policy": "held_grip",
+        "crossing_percent": 88.2779912653101,
+        "peak_travel_mm": 21.777637761206705,
+        "mean_realized_normal_N": 4.451460394971523
+      },
+      {
+        "mu": 0.25,
+        "policy": "native_eeg",
+        "crossing_percent": 84.61173938520682,
+        "peak_travel_mm": 31.47583024433018,
+        "mean_realized_normal_N": 2.959522361593495
+      },
+      {
+        "mu": 0.25,
+        "policy": "blend",
+        "crossing_percent": 96.82489002412373,
+        "peak_travel_mm": 29.574126136001034,
+        "mean_realized_normal_N": 3.1191378042820377
+      },
+      {
+        "mu": 0.25,
+        "policy": "shifted_blend",
+        "crossing_percent": 98.54942706116077,
+        "peak_travel_mm": 31.746291990222947,
+        "mean_realized_normal_N": 2.802774769541764
+      },
+      {
+        "mu": 0.85,
+        "policy": "load_rule",
+        "crossing_percent": 6.219649468441739,
+        "peak_travel_mm": 1.1551544290258666,
+        "mean_realized_normal_N": 3.6087377211229827
+      },
+      {
+        "mu": 0.85,
+        "policy": "held_grip",
+        "crossing_percent": 1.5268628312106574,
+        "peak_travel_mm": 0.8245634062650358,
+        "mean_realized_normal_N": 4.730636317973312
+      },
+      {
+        "mu": 0.85,
+        "policy": "native_eeg",
+        "crossing_percent": 28.37811691797199,
+        "peak_travel_mm": 4.2809833157478225,
+        "mean_realized_normal_N": 3.2000612035244806
+      },
+      {
+        "mu": 0.85,
+        "policy": "blend",
+        "crossing_percent": 19.57363998275834,
+        "peak_travel_mm": 1.0803368193926182,
+        "mean_realized_normal_N": 3.4049035250317607
+      },
+      {
+        "mu": 0.85,
+        "policy": "shifted_blend",
+        "crossing_percent": 18.750594715268626,
+        "peak_travel_mm": 1.295975513804153,
+        "mean_realized_normal_N": 3.0791329551572346
+      }
+    ],
+    "method": "Two previously selected trials in each of nine series. Equal window weight in trial, trial weight in series, and series weight overall. Recorded lift-axis force magnitude acts downward with gravity zero. The virtual block starts stationary at a 2 N preload on each pad. One command per pulse."
+  },
+  "closed_loop": {
+    "conditions": [
+      {
+        "mass_kg": 0.22,
+        "friction": 0.25,
+        "hybrid_slip": 0.668982088756993,
+        "feedback_slip": 0.6595953977730797,
+        "hybrid_drive_N": 7.144835620904325,
+        "feedback_drive_N": 7.837752577377602,
+        "hybrid_cross_percent": 66.89820887569931,
+        "physical_cross_percent": 65.95953977730798
+      },
+      {
+        "mass_kg": 0.22,
+        "friction": 0.85,
+        "hybrid_slip": 0.1779671717171717,
+        "feedback_slip": 0.15480850168350171,
+        "hybrid_drive_N": 6.639807351289357,
+        "feedback_drive_N": 7.548589638468979,
+        "hybrid_cross_percent": 17.79671717171717,
+        "physical_cross_percent": 15.480850168350171
+      },
+      {
+        "mass_kg": 0.33,
+        "friction": 0.25,
+        "hybrid_slip": 0.6633891220529151,
+        "feedback_slip": 0.6368434356724586,
+        "hybrid_drive_N": 6.825356054911243,
+        "feedback_drive_N": 7.821778213042488,
+        "hybrid_cross_percent": 66.3389122052915,
+        "physical_cross_percent": 63.68434356724586
+      },
+      {
+        "mass_kg": 0.33,
+        "friction": 0.85,
+        "hybrid_slip": 0.005324074074074074,
+        "feedback_slip": 0.0,
+        "hybrid_drive_N": 6.639680073910942,
+        "feedback_drive_N": 7.545382729817678,
+        "hybrid_cross_percent": 0.5324074074074074,
+        "physical_cross_percent": 0.0
+      },
+      {
+        "mass_kg": 0.44,
+        "friction": 0.25,
+        "hybrid_slip": 0.6554424780909455,
+        "feedback_slip": 0.5229664605119586,
+        "hybrid_drive_N": 6.796010957307648,
+        "feedback_drive_N": 7.741512590146944,
+        "hybrid_cross_percent": 65.54424780909454,
+        "physical_cross_percent": 52.296646051195864
+      },
+      {
+        "mass_kg": 0.44,
+        "friction": 0.85,
+        "hybrid_slip": 0.0,
+        "feedback_slip": 0.0,
+        "hybrid_drive_N": 6.6335285237877795,
+        "feedback_drive_N": 7.542976362177544,
+        "hybrid_cross_percent": 0.0,
+        "physical_cross_percent": 0.0
+      }
+    ],
+    "state_age_ms": 20,
+    "command_interval_ms": 10,
+    "EEG_fraction_of_reference": 0.25,
+    "downstream_synthetic_training_rollouts": 2160,
+    "registry": "Five worse crossing frequencies, one tie for adding the frozen EEG reference relative to physical feedback. Lower actual mean commanded drive in all six. Each outcome was simulated."
+  },
+  "treadmill": {
+    "fixed_speed_m_s": 0.5,
+    "fixed_fit_people": 24,
+    "validation_people": 8,
+    "target": "95th percentile of absolute Fz on each belt over a 40 s trial window. Absolute error in N, equal weight for both belts and people. Separate marginal percentiles.",
+    "fixed_speed_MAE_N": {
+      "mass_only": 11.346941832324127,
+      "emg": 11.293904303550107,
+      "scalp_emg": 11.297697739436643
+    },
+    "endpoint_fit_people": 23,
+    "endpoint_fit_speeds_m_s": [
+      0.5,
+      1.0
+    ],
+    "omitted_speed_m_s": 0.75,
+    "omitted_speed_MAE_N": {
+      "weight": 17.040806937499994,
+      "linear_speed": 23.408499875434142,
+      "squared_speed": 22.013923377434587,
+      "speed_rhythm": 23.023874391811276,
+      "wrong_rhythm": 22.93213462269353
+    }
+  },
+  "numbers": [
+    {
+      "macro": "GripBlockWindows",
+      "value": 768,
+      "print": "768",
+      "what": "eligible windows",
+      "unit": "windows",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/open_loop/eligible_windows"
+      }
+    },
+    {
+      "macro": "GripBlockLoaded",
+      "value": 486,
+      "print": "486",
+      "what": "loaded windows",
+      "unit": "windows",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/open_loop/loaded_windows"
+      }
+    },
+    {
+      "macro": "GripBlockLowMu",
+      "value": 0.25,
+      "print": "0.25",
+      "what": "blend at friction 0.25, mu",
+      "unit": "coefficient",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/open_loop/weighted_cells/3/mu"
+      }
+    },
+    {
+      "macro": "GripBlockHighMu",
+      "value": 0.85,
+      "print": "0.85",
+      "what": "blend at friction 0.85, mu",
+      "unit": "coefficient",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/open_loop/weighted_cells/8/mu"
+      }
+    },
+    {
+      "macro": "GripBlockLowBlend",
+      "value": 96.82489002412373,
+      "print": "96.82",
+      "what": "blend at friction 0.25, crossing_percent",
+      "unit": "%",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/open_loop/weighted_cells/3/crossing_percent"
+      }
+    },
+    {
+      "macro": "GripBlockHighBlend",
+      "value": 19.57363998275834,
+      "print": "19.57",
+      "what": "blend at friction 0.85, crossing_percent",
+      "unit": "%",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/open_loop/weighted_cells/8/crossing_percent"
+      }
+    },
+    {
+      "macro": "GripBlockLowHeld",
+      "value": 88.2779912653101,
+      "print": "88.28",
+      "what": "held_grip at friction 0.25, crossing_percent",
+      "unit": "%",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/open_loop/weighted_cells/1/crossing_percent"
+      }
+    },
+    {
+      "macro": "GripBlockHighHeld",
+      "value": 1.5268628312106574,
+      "print": "1.53",
+      "what": "held_grip at friction 0.85, crossing_percent",
+      "unit": "%",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/open_loop/weighted_cells/6/crossing_percent"
+      }
+    },
+    {
+      "macro": "GripBlockLowNativeTravel",
+      "value": 31.47583024433018,
+      "print": "31.48",
+      "what": "native_eeg at friction 0.25, peak_travel_mm",
+      "unit": "mm",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/open_loop/weighted_cells/2/peak_travel_mm"
+      }
+    },
+    {
+      "macro": "GripClosedPhysical",
+      "value": 0.0,
+      "print": "0.00",
+      "what": "330 g, friction 0.85, physical_cross_percent",
+      "unit": "%",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/closed_loop/conditions/3/physical_cross_percent"
+      }
+    },
+    {
+      "macro": "GripClosedHybrid",
+      "value": 0.5324074074074074,
+      "print": "0.53",
+      "what": "330 g, friction 0.85, hybrid_cross_percent",
+      "unit": "%",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/closed_loop/conditions/3/hybrid_cross_percent"
+      }
+    },
+    {
+      "macro": "GripClosedDrive",
+      "value": 7.545382729817678,
+      "print": "7.55",
+      "what": "330 g, friction 0.85, feedback_drive_N",
+      "unit": "N",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/closed_loop/conditions/3/feedback_drive_N"
+      }
+    },
+    {
+      "macro": "GripClosedHybridDrive",
+      "value": 6.639680073910942,
+      "print": "6.64",
+      "what": "330 g, friction 0.85, hybrid_drive_N",
+      "unit": "N",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/closed_loop/conditions/3/hybrid_drive_N"
+      }
+    },
+    {
+      "macro": "GaitGroundMass",
+      "value": 11.346941832324127,
+      "print": "11.35",
+      "what": "mass_only trial-level mean absolute error",
+      "unit": "N",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/treadmill/fixed_speed_MAE_N/mass_only"
+      }
+    },
+    {
+      "macro": "GaitGroundEmg",
+      "value": 11.293904303550107,
+      "print": "11.29",
+      "what": "emg trial-level mean absolute error",
+      "unit": "N",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/treadmill/fixed_speed_MAE_N/emg"
+      }
+    },
+    {
+      "macro": "GaitGroundBoth",
+      "value": 11.297697739436643,
+      "print": "11.30",
+      "what": "scalp_emg trial-level mean absolute error",
+      "unit": "N",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/treadmill/fixed_speed_MAE_N/scalp_emg"
+      }
+    },
+    {
+      "macro": "GaitGroundRhythm",
+      "value": 23.023874391811276,
+      "print": "23.02",
+      "what": "speed_rhythm trial-level mean absolute error",
+      "unit": "N",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/treadmill/omitted_speed_MAE_N/speed_rhythm"
+      }
+    },
+    {
+      "macro": "GaitGroundLinear",
+      "value": 23.408499875434142,
+      "print": "23.41",
+      "what": "linear_speed trial-level mean absolute error",
+      "unit": "N",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/treadmill/omitted_speed_MAE_N/linear_speed"
+      }
+    },
+    {
+      "macro": "GaitGroundSquared",
+      "value": 22.013923377434587,
+      "print": "22.01",
+      "what": "squared_speed trial-level mean absolute error",
+      "unit": "N",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/treadmill/omitted_speed_MAE_N/squared_speed"
+      }
+    },
+    {
+      "macro": "GaitGroundReassigned",
+      "value": 22.93213462269353,
+      "print": "22.93",
+      "what": "wrong_rhythm trial-level mean absolute error",
+      "unit": "N",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/treadmill/omitted_speed_MAE_N/wrong_rhythm"
+      }
+    },
+    {
+      "macro": "GaitGroundDirect",
+      "value": 17.040806937499994,
+      "print": "17.04",
+      "what": "weight trial-level mean absolute error",
+      "unit": "N",
+      "source": {
+        "file": "results-public/mechanical-grounding.json",
+        "pointer": "/treadmill/omitted_speed_MAE_N/weight"
+      }
+    }
+  ]
+}
