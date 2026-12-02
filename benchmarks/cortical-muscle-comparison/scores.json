@@ -6,11 +6,14 @@
     "X": "https://dandiarchive.org/dandiset/001209"
   },
   "reference": {
-    "NDT3": "https://papers.nips.cc/paper_files/paper/2025/file/a00000e6a2208172700510bcd69d48e9-Paper-Conference.pdf",
+    "NDT3": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/a00000e6a2208172700510bcd69d48e9-Abstract-Conference.html",
     "code": "https://github.com/joel99/ndt3/tree/877f9f5edbcd47f20af6e6c0ba11926da7a22354",
-    "benchmark": "https://github.com/snel-repo/falcon-challenge"
+    "benchmark": "https://github.com/snel-repo/falcon-challenge",
+    "model_release": "https://huggingface.co/joel99/ndt3",
+    "data_licence": "CC BY 4.0",
+    "model_release_licence": "CC BY-NC 4.0"
   },
-  "prediction_scope": "Previously used public calibration recordings. The three later L days occur in the tuned NDT3 checkpoint’s listed training or tuning history. Local CPU execution of NDT3. Original GPU numerical equivalence unverified.",
+  "prediction_scope": "Previously used public calibration recordings. All three later L dates are listed in the tuned NDT3 checkpoint's session metadata. The seven X dates are absent from the list. Complete pretraining and exact trial exposure are unknown. Local CPU execution used publisher weights, with original GPU numerical parity unverified. The official FALCON M1 endpoint uses contemporaneous EMG and a separate split.",
   "animals": {
     "L": {
       "fitting_dates": [
@@ -168,6 +171,910 @@
             },
             "mean": 0.432612559935821
           }
+        }
+      }
+    }
+  },
+  "ndt3_at_fitting_time": {
+    "target": "Same 16 processed EMG channels and two 20 ms bins ending at +100 ms. The archive uses session-normalized, acausally processed envelopes. Stored-unit error describes the archive's mV scale.",
+    "metrics": {
+      "normalized_mae": "Mean absolute error divided by each muscle’s fitting standard deviation, then averaged across observations and muscles within each day. Days receive equal weight.",
+      "mae_recorded": "Mean absolute error in the archive's stored units, averaged by day.",
+      "variance_weighted_r2": "R² weighted by muscle variance within each day, then averaged across days."
+    },
+    "l_full_strict": {
+      "context": "L. Exactly 320 ms per issue. Frozen five-pass NeuroTranslate 0.1 and 144 fitting plus 72 separate tuning examples. The paired target was 50% recorded EMG and 50% calibrated NDT3. The fitted NeuroTranslate output uses no NDT3 input during evaluation.",
+      "equal_day": {
+        "measured_only_fit": {
+          "normalized_mae": 0.6511976786484498,
+          "mae_recorded": 0.24426344847248174,
+          "variance_weighted_r2": -0.05073845997430104
+        },
+        "ndt3_trained_fit": {
+          "normalized_mae": 0.5574102271848269,
+          "mae_recorded": 0.20736160831404238,
+          "variance_weighted_r2": 0.08111223141529507
+        },
+        "shuffled_ndt3_fit": {
+          "normalized_mae": 0.5914530962677863,
+          "mae_recorded": 0.2210003620881337,
+          "variance_weighted_r2": -0.09342117268757062
+        },
+        "earlier_full_only_fit_different_issue_schedule": {
+          "normalized_mae": 0.6027697607345512,
+          "mae_recorded": 0.20158847186741888,
+          "variance_weighted_r2": -0.1898606918443632
+        },
+        "calibrated_ndt3_alone": {
+          "normalized_mae": 0.41757837721991115,
+          "mae_recorded": 0.14388104790614784,
+          "variance_weighted_r2": 0.2771262742163605
+        },
+        "original_full_output": {
+          "normalized_mae": 0.7425490095326123,
+          "mae_recorded": 0.2974977442440316,
+          "variance_weighted_r2": -0.7740187796775988
+        },
+        "fitting_mean": {
+          "normalized_mae": 0.6334236415485279,
+          "mae_recorded": 0.2335763245725353,
+          "variance_weighted_r2": -0.06613541812129031
+        }
+      },
+      "by_day": {
+        "20121004": {
+          "measured_only_fit": {
+            "normalized_mae": 0.632672227967001,
+            "mae_recorded": 0.2337004730059005,
+            "variance_weighted_r2": 0.118872819542444
+          },
+          "ndt3_trained_fit": {
+            "normalized_mae": 0.530409270114403,
+            "mae_recorded": 0.19844914331081046,
+            "variance_weighted_r2": 0.1861703556744504
+          },
+          "shuffled_ndt3_fit": {
+            "normalized_mae": 0.5707617517144232,
+            "mae_recorded": 0.209624863056397,
+            "variance_weighted_r2": 0.05342703206068278
+          },
+          "earlier_full_only_fit_different_issue_schedule": {
+            "normalized_mae": 0.5932682874179982,
+            "mae_recorded": 0.205236890978489,
+            "variance_weighted_r2": -0.16592406948816407
+          },
+          "calibrated_ndt3_alone": {
+            "normalized_mae": 0.40049815568569413,
+            "mae_recorded": 0.14219541782407583,
+            "variance_weighted_r2": 0.3628226677498808
+          },
+          "original_full_output": {
+            "normalized_mae": 0.7017843293536791,
+            "mae_recorded": 0.26921840879389974,
+            "variance_weighted_r2": -0.2841560595834751
+          },
+          "fitting_mean": {
+            "normalized_mae": 0.6568019271668116,
+            "mae_recorded": 0.24737170042005904,
+            "variance_weighted_r2": -0.07164957729771526
+          }
+        },
+        "20121017": {
+          "measured_only_fit": {
+            "normalized_mae": 0.6726116479396137,
+            "mae_recorded": 0.25937086065371584,
+            "variance_weighted_r2": -0.20740006418151524
+          },
+          "ndt3_trained_fit": {
+            "normalized_mae": 0.5530731201339013,
+            "mae_recorded": 0.2132944880467202,
+            "variance_weighted_r2": 0.024357354349037963
+          },
+          "shuffled_ndt3_fit": {
+            "normalized_mae": 0.5594070660481754,
+            "mae_recorded": 0.21681895946888172,
+            "variance_weighted_r2": -0.11394886916998437
+          },
+          "earlier_full_only_fit_different_issue_schedule": {
+            "normalized_mae": 0.5369922740502218,
+            "mae_recorded": 0.18193935104811493,
+            "variance_weighted_r2": -0.13122814144931771
+          },
+          "calibrated_ndt3_alone": {
+            "normalized_mae": 0.3873951780853357,
+            "mae_recorded": 0.13596277901108275,
+            "variance_weighted_r2": 0.23406111667723395
+          },
+          "original_full_output": {
+            "normalized_mae": 0.7416866414126224,
+            "mae_recorded": 0.3065183308143586,
+            "variance_weighted_r2": -0.9587612023282557
+          },
+          "fitting_mean": {
+            "normalized_mae": 0.573492272901882,
+            "mae_recorded": 0.21620496196659905,
+            "variance_weighted_r2": -0.05813098584908971
+          }
+        },
+        "20121024": {
+          "measured_only_fit": {
+            "normalized_mae": 0.648309160038735,
+            "mae_recorded": 0.23971901175782895,
+            "variance_weighted_r2": -0.06368813528383188
+          },
+          "ndt3_trained_fit": {
+            "normalized_mae": 0.5887482913061762,
+            "mae_recorded": 0.21034119358459644,
+            "variance_weighted_r2": 0.032808984222396864
+          },
+          "shuffled_ndt3_fit": {
+            "normalized_mae": 0.6441904710407602,
+            "mae_recorded": 0.2365572637391225,
+            "variance_weighted_r2": -0.2197416809534103
+          },
+          "earlier_full_only_fit_different_issue_schedule": {
+            "normalized_mae": 0.6780487207354338,
+            "mae_recorded": 0.21758917357565272,
+            "variance_weighted_r2": -0.2724298645956078
+          },
+          "calibrated_ndt3_alone": {
+            "normalized_mae": 0.46484179788870356,
+            "mae_recorded": 0.15348494688328493,
+            "variance_weighted_r2": 0.2344950382219667
+          },
+          "original_full_output": {
+            "normalized_mae": 0.7841760578315351,
+            "mae_recorded": 0.31675649312383636,
+            "variance_weighted_r2": -1.0791390771210656
+          },
+          "fitting_mean": {
+            "normalized_mae": 0.6699767245768902,
+            "mae_recorded": 0.23715231133094786,
+            "variance_weighted_r2": -0.06862569121706596
+          }
+        }
+      },
+      "counts": {
+        "20121004": {
+          "issued": 226,
+          "scorable": 216,
+          "trials": 10
+        },
+        "20121017": {
+          "issued": 223,
+          "scorable": 213,
+          "trials": 10
+        },
+        "20121024": {
+          "issued": 221,
+          "scorable": 212,
+          "trials": 10
+        }
+      },
+      "fit_selection": {
+        "measured_only_fit": {
+          "family": "joint affine ridge",
+          "penalty": 100
+        },
+        "ndt3_trained_fit": {
+          "family": "joint affine ridge",
+          "penalty": 100
+        },
+        "shuffled_ndt3_fit": {
+          "family": "per-muscle affine ridge",
+          "penalty": 0.01
+        }
+      },
+      "tuning_day_normalized_mae": {
+        "measured_only_fit": 0.43926731550875,
+        "ndt3_trained_fit": 0.45743846823389156,
+        "shuffled_ndt3_fit": 0.4954838845149136
+      }
+    },
+    "x_frozen_l_strict_subset": {
+      "context": "Frozen L fits applied to X's original five-pass output and X-specific adapter. Four first issues, one per day, matched the strict 320 ms inputs exactly. Within-day R² is undefined with one observation per day.",
+      "equal_day": {
+        "original_x_full_output": {
+          "normalized_mae": 0.2091597731914357,
+          "mae_recorded": 0.07228620042455856,
+          "variance_weighted_r2": null
+        },
+        "frozen_l_measured_only_fit": {
+          "normalized_mae": 0.7661277648822701,
+          "mae_recorded": 0.2384244132599378,
+          "variance_weighted_r2": null
+        },
+        "frozen_l_ndt3_trained_fit": {
+          "normalized_mae": 0.5490967123604442,
+          "mae_recorded": 0.17888046753964476,
+          "variance_weighted_r2": null
+        },
+        "frozen_l_shuffled_ndt3_fit": {
+          "normalized_mae": 0.3702491389678387,
+          "mae_recorded": 0.11922490199206515,
+          "variance_weighted_r2": null
+        }
+      },
+      "by_day": {
+        "20121213": {
+          "original_x_full_output": {
+            "normalized_mae": 0.16711897434527156,
+            "mae_recorded": 0.056189302806321215,
+            "variance_weighted_r2": null
+          },
+          "frozen_l_measured_only_fit": {
+            "normalized_mae": 0.7328928625951812,
+            "mae_recorded": 0.22757401196881777,
+            "variance_weighted_r2": null
+          },
+          "frozen_l_ndt3_trained_fit": {
+            "normalized_mae": 0.5524129161340141,
+            "mae_recorded": 0.17647014479934545,
+            "variance_weighted_r2": null
+          },
+          "frozen_l_shuffled_ndt3_fit": {
+            "normalized_mae": 0.38621079552657867,
+            "mae_recorded": 0.11777297998701344,
+            "variance_weighted_r2": null
+          }
+        },
+        "20121214": {
+          "original_x_full_output": {
+            "normalized_mae": 0.27376997698689515,
+            "mae_recorded": 0.08777029661685404,
+            "variance_weighted_r2": null
+          },
+          "frozen_l_measured_only_fit": {
+            "normalized_mae": 0.6391378602302153,
+            "mae_recorded": 0.20524490246947805,
+            "variance_weighted_r2": null
+          },
+          "frozen_l_ndt3_trained_fit": {
+            "normalized_mae": 0.47187044226232355,
+            "mae_recorded": 0.16157594098870331,
+            "variance_weighted_r2": null
+          },
+          "frozen_l_shuffled_ndt3_fit": {
+            "normalized_mae": 0.4065953258876126,
+            "mae_recorded": 0.13238924345063818,
+            "variance_weighted_r2": null
+          }
+        },
+        "20121218": {
+          "original_x_full_output": {
+            "normalized_mae": 0.16293175958678285,
+            "mae_recorded": 0.05332944450827953,
+            "variance_weighted_r2": null
+          },
+          "frozen_l_measured_only_fit": {
+            "normalized_mae": 0.7791858732312369,
+            "mae_recorded": 0.23324788528471274,
+            "variance_weighted_r2": null
+          },
+          "frozen_l_ndt3_trained_fit": {
+            "normalized_mae": 0.5544887559402019,
+            "mae_recorded": 0.17086593827550003,
+            "variance_weighted_r2": null
+          },
+          "frozen_l_shuffled_ndt3_fit": {
+            "normalized_mae": 0.34788834796111706,
+            "mae_recorded": 0.11117561729870065,
+            "variance_weighted_r2": null
+          }
+        },
+        "20121219": {
+          "original_x_full_output": {
+            "normalized_mae": 0.23281838184679332,
+            "mae_recorded": 0.09185575776677947,
+            "variance_weighted_r2": null
+          },
+          "frozen_l_measured_only_fit": {
+            "normalized_mae": 0.9132944634724471,
+            "mae_recorded": 0.2876308533167427,
+            "variance_weighted_r2": null
+          },
+          "frozen_l_ndt3_trained_fit": {
+            "normalized_mae": 0.6176147351052377,
+            "mae_recorded": 0.2066098460950303,
+            "variance_weighted_r2": null
+          },
+          "frozen_l_shuffled_ndt3_fit": {
+            "normalized_mae": 0.3403020864960464,
+            "mae_recorded": 0.11556176723190836,
+            "variance_weighted_r2": null
+          }
+        }
+      },
+      "scorable_times_per_day": {
+        "20121213": 1,
+        "20121214": 1,
+        "20121218": 1,
+        "20121219": 1
+      }
+    },
+    "x_frozen_l_recording_context": {
+      "context": "Frozen L fits applied to X's original five-pass output and X-specific adapter. The original recording context can carry information from earlier trials.",
+      "equal_day": {
+        "original_x_full_output": {
+          "normalized_mae": 0.44393145279735247,
+          "mae_recorded": 0.14840114235231977,
+          "variance_weighted_r2": 0.31556496244760524
+        },
+        "frozen_l_measured_only_fit": {
+          "normalized_mae": 1.5819302704456555,
+          "mae_recorded": 0.46748867158160606,
+          "variance_weighted_r2": -4.116627569548578
+        },
+        "frozen_l_ndt3_trained_fit": {
+          "normalized_mae": 1.1328341721427437,
+          "mae_recorded": 0.34142163942951187,
+          "variance_weighted_r2": -1.654610481252265
+        },
+        "frozen_l_shuffled_ndt3_fit": {
+          "normalized_mae": 0.5615697891311314,
+          "mae_recorded": 0.186598771617002,
+          "variance_weighted_r2": 0.06352985382563792
+        }
+      },
+      "by_day": {
+        "20121213": {
+          "original_x_full_output": {
+            "normalized_mae": 0.4342352146652128,
+            "mae_recorded": 0.14718572438406363,
+            "variance_weighted_r2": 0.35489899493226884
+          },
+          "frozen_l_measured_only_fit": {
+            "normalized_mae": 1.7206071086859427,
+            "mae_recorded": 0.50909289704077,
+            "variance_weighted_r2": -5.4453655927282405
+          },
+          "frozen_l_ndt3_trained_fit": {
+            "normalized_mae": 1.2165689345943342,
+            "mae_recorded": 0.3633702037918923,
+            "variance_weighted_r2": -2.1394267610682065
+          },
+          "frozen_l_shuffled_ndt3_fit": {
+            "normalized_mae": 0.5501535848009033,
+            "mae_recorded": 0.18169069030239599,
+            "variance_weighted_r2": 0.17216883344793332
+          }
+        },
+        "20121214": {
+          "original_x_full_output": {
+            "normalized_mae": 0.46428083703436407,
+            "mae_recorded": 0.1581171120402851,
+            "variance_weighted_r2": 0.3014845435666522
+          },
+          "frozen_l_measured_only_fit": {
+            "normalized_mae": 1.6383662403347325,
+            "mae_recorded": 0.4913165771292046,
+            "variance_weighted_r2": -3.9354325598802316
+          },
+          "frozen_l_ndt3_trained_fit": {
+            "normalized_mae": 1.1679306310696067,
+            "mae_recorded": 0.35969116144794094,
+            "variance_weighted_r2": -1.5394441823914198
+          },
+          "frozen_l_shuffled_ndt3_fit": {
+            "normalized_mae": 0.6119865392615803,
+            "mae_recorded": 0.20509422471269187,
+            "variance_weighted_r2": 0.026614090179033933
+          }
+        },
+        "20121218": {
+          "original_x_full_output": {
+            "normalized_mae": 0.40992895855561057,
+            "mae_recorded": 0.13177215182409732,
+            "variance_weighted_r2": 0.5161949031834785
+          },
+          "frozen_l_measured_only_fit": {
+            "normalized_mae": 1.5221669545854484,
+            "mae_recorded": 0.4411489948721443,
+            "variance_weighted_r2": -3.387323186114039
+          },
+          "frozen_l_ndt3_trained_fit": {
+            "normalized_mae": 1.1074570415440461,
+            "mae_recorded": 0.3252132855523623,
+            "variance_weighted_r2": -1.297115918636429
+          },
+          "frozen_l_shuffled_ndt3_fit": {
+            "normalized_mae": 0.5320261970341997,
+            "mae_recorded": 0.17569172631457014,
+            "variance_weighted_r2": 0.23208613966345804
+          }
+        },
+        "20121219": {
+          "original_x_full_output": {
+            "normalized_mae": 0.46728080093422253,
+            "mae_recorded": 0.15652958116083304,
+            "variance_weighted_r2": 0.08968140810802139
+          },
+          "frozen_l_measured_only_fit": {
+            "normalized_mae": 1.4465807781764983,
+            "mae_recorded": 0.4283962172843052,
+            "variance_weighted_r2": -3.6983889394717995
+          },
+          "frozen_l_ndt3_trained_fit": {
+            "normalized_mae": 1.0393800813629879,
+            "mae_recorded": 0.3174119069258522,
+            "variance_weighted_r2": -1.642455062913005
+          },
+          "frozen_l_shuffled_ndt3_fit": {
+            "normalized_mae": 0.5521128354278423,
+            "mae_recorded": 0.18391844513834993,
+            "variance_weighted_r2": -0.17674964798787363
+          }
+        }
+      },
+      "counts": {
+        "20121213": {
+          "issued": 234,
+          "scored": 223,
+          "trials_scored": 10
+        },
+        "20121214": {
+          "issued": 230,
+          "scored": 221,
+          "trials_scored": 10
+        },
+        "20121218": {
+          "issued": 236,
+          "scored": 227,
+          "trials_scored": 10
+        },
+        "20121219": {
+          "issued": 236,
+          "scored": 227,
+          "trials_scored": 10
+        }
+      }
+    },
+    "x_compact_strict_local_fit": {
+      "context": "X. Compact and NDT3 used exactly 320 ms per issue. Local fitting used 144 fitting and 72 separate tuning examples. Only compact outputs are required during evaluation of its fitted output.",
+      "equal_day": {
+        "original_compact_output": {
+          "normalized_mae": 0.4428427459188182,
+          "mae_recorded": 0.14888615118426102,
+          "variance_weighted_r2": 0.31197102227020923
+        },
+        "measured_only_fit": {
+          "normalized_mae": 0.5498437793339976,
+          "mae_recorded": 0.18605373163617883,
+          "variance_weighted_r2": 0.2467843993339518
+        },
+        "ndt3_trained_fit": {
+          "normalized_mae": 0.44804136121027294,
+          "mae_recorded": 0.15227078983569978,
+          "variance_weighted_r2": 0.2837349021245721
+        },
+        "shuffled_ndt3_fit": {
+          "normalized_mae": 0.45699456742123923,
+          "mae_recorded": 0.15520256279504405,
+          "variance_weighted_r2": 0.2801738770618887
+        },
+        "calibrated_ndt3_alone": {
+          "normalized_mae": 0.432612559935821,
+          "mae_recorded": 0.15158100280016817,
+          "variance_weighted_r2": -0.12976035314096968
+        },
+        "fitting_mean": {
+          "normalized_mae": 0.6316411103557196,
+          "mae_recorded": 0.2192666305063653,
+          "variance_weighted_r2": -0.07619588165949903
+        }
+      },
+      "by_day": {
+        "20121213": {
+          "original_compact_output": {
+            "normalized_mae": 0.4304316052067285,
+            "mae_recorded": 0.14689178472480557,
+            "variance_weighted_r2": 0.3480036157961882
+          },
+          "measured_only_fit": {
+            "normalized_mae": 0.5801471282301749,
+            "mae_recorded": 0.19448972460751407,
+            "variance_weighted_r2": 0.23676086464404578
+          },
+          "ndt3_trained_fit": {
+            "normalized_mae": 0.44194408637432636,
+            "mae_recorded": 0.1494483177731976,
+            "variance_weighted_r2": 0.35243057671163436
+          },
+          "shuffled_ndt3_fit": {
+            "normalized_mae": 0.4319556586228241,
+            "mae_recorded": 0.14828259230672233,
+            "variance_weighted_r2": 0.3713032077761317
+          },
+          "calibrated_ndt3_alone": {
+            "normalized_mae": 0.4160467234641871,
+            "mae_recorded": 0.15021438449041064,
+            "variance_weighted_r2": -0.16994133817644674
+          },
+          "fitting_mean": {
+            "normalized_mae": 0.6138589741768863,
+            "mae_recorded": 0.21581767740525773,
+            "variance_weighted_r2": -0.0642881245457041
+          }
+        },
+        "20121214": {
+          "original_compact_output": {
+            "normalized_mae": 0.4693582743135345,
+            "mae_recorded": 0.16027507217193976,
+            "variance_weighted_r2": 0.2948876201873817
+          },
+          "measured_only_fit": {
+            "normalized_mae": 0.6092075619812884,
+            "mae_recorded": 0.20450086474911666,
+            "variance_weighted_r2": 0.2204968137445169
+          },
+          "ndt3_trained_fit": {
+            "normalized_mae": 0.4815350409956512,
+            "mae_recorded": 0.16241315952597923,
+            "variance_weighted_r2": 0.2855630065439655
+          },
+          "shuffled_ndt3_fit": {
+            "normalized_mae": 0.4943753062862057,
+            "mae_recorded": 0.16802294284374916,
+            "variance_weighted_r2": 0.2585662461785784
+          },
+          "calibrated_ndt3_alone": {
+            "normalized_mae": 0.43655786959848397,
+            "mae_recorded": 0.1544330075410981,
+            "variance_weighted_r2": -0.07416827983168317
+          },
+          "fitting_mean": {
+            "normalized_mae": 0.657208859529121,
+            "mae_recorded": 0.2269735147223265,
+            "variance_weighted_r2": -0.06010458697478205
+          }
+        },
+        "20121218": {
+          "original_compact_output": {
+            "normalized_mae": 0.4085437122420153,
+            "mae_recorded": 0.13183972214035622,
+            "variance_weighted_r2": 0.5064608580688077
+          },
+          "measured_only_fit": {
+            "normalized_mae": 0.4948723650663435,
+            "mae_recorded": 0.1700569994821245,
+            "variance_weighted_r2": 0.4065220601135251
+          },
+          "ndt3_trained_fit": {
+            "normalized_mae": 0.43370915421828105,
+            "mae_recorded": 0.14849169638274654,
+            "variance_weighted_r2": 0.34976842980729805
+          },
+          "shuffled_ndt3_fit": {
+            "normalized_mae": 0.43941073571931594,
+            "mae_recorded": 0.14824890233619678,
+            "variance_weighted_r2": 0.3634253105992905
+          },
+          "calibrated_ndt3_alone": {
+            "normalized_mae": 0.47767568164945706,
+            "mae_recorded": 0.16302815989707492,
+            "variance_weighted_r2": -0.14293065626176138
+          },
+          "fitting_mean": {
+            "normalized_mae": 0.6492380530372706,
+            "mae_recorded": 0.22586856516231765,
+            "variance_weighted_r2": -0.06250887199439292
+          }
+        },
+        "20121219": {
+          "original_compact_output": {
+            "normalized_mae": 0.4630373919129947,
+            "mae_recorded": 0.1565380256999425,
+            "variance_weighted_r2": 0.09853199502845944
+          },
+          "measured_only_fit": {
+            "normalized_mae": 0.5151480620581839,
+            "mae_recorded": 0.17516733770596019,
+            "variance_weighted_r2": 0.12335785883371941
+          },
+          "ndt3_trained_fit": {
+            "normalized_mae": 0.4349771632528329,
+            "mae_recorded": 0.14872998566087584,
+            "variance_weighted_r2": 0.14717759543539044
+          },
+          "shuffled_ndt3_fit": {
+            "normalized_mae": 0.46223656905661126,
+            "mae_recorded": 0.15625581369350797,
+            "variance_weighted_r2": 0.12740074369355403
+          },
+          "calibrated_ndt3_alone": {
+            "normalized_mae": 0.4001699650311556,
+            "mae_recorded": 0.13864845927208908,
+            "variance_weighted_r2": -0.1320011382939874
+          },
+          "fitting_mean": {
+            "normalized_mae": 0.6062585546796007,
+            "mae_recorded": 0.20840676473555925,
+            "variance_weighted_r2": -0.11788194312311706
+          }
+        }
+      },
+      "scorable_times_per_day": {
+        "20121213": 223,
+        "20121214": 221,
+        "20121218": 227,
+        "20121219": 227
+      }
+    },
+    "x_full_recording_context_local_correction": {
+      "context": "X. Five-pass NeuroTranslate forecasts use the original recording context and can include earlier trials. The NDT3 teacher uses 320 ms of cortical spikes. The correction used one example per trial from 72 distinct December 10 trials, in time order. The first 36 supplied the correction fit and the next two blocks of 18 supplied the acceptance checks. The December 10 recording had already contributed to NeuroTranslate checkpoint selection. Both blocks rejected the teacher correction. The acceptance rule kept the original output at all 936 issues.",
+      "equal_day": {
+        "original_x_full_output": {
+          "normalized_mae": 0.44393145279735247,
+          "mae_recorded": 0.14840114235231977,
+          "variance_weighted_r2": 0.31556496244760524
+        },
+        "ndt3_trained_correction": {
+          "normalized_mae": 0.5306442855210677,
+          "mae_recorded": 0.18059171559920972,
+          "variance_weighted_r2": 0.2539159748658222
+        },
+        "measured_only_correction": {
+          "normalized_mae": 0.5370441713385072,
+          "mae_recorded": 0.18189673478613236,
+          "variance_weighted_r2": 0.22760308236243884
+        },
+        "half_measured_only_correction": {
+          "normalized_mae": 0.47551629376157445,
+          "mae_recorded": 0.1598923185010538,
+          "variance_weighted_r2": 0.30633795069820846
+        },
+        "shuffled_ndt3_correction": {
+          "normalized_mae": 0.5395587429812461,
+          "mae_recorded": 0.183341522754078,
+          "variance_weighted_r2": 0.2420004672362339
+        },
+        "median_bias_adjustment": {
+          "normalized_mae": 0.4493304888575175,
+          "mae_recorded": 0.15048876047948959,
+          "variance_weighted_r2": 0.3128892548008539
+        },
+        "output_after_earlier_acceptance_checks": {
+          "normalized_mae": 0.44393145279735247,
+          "mae_recorded": 0.14840114235231977,
+          "variance_weighted_r2": 0.31556496244760524
+        },
+        "ndt3_alone_fixed_earlier_calibration": {
+          "normalized_mae": 0.5930370752044196,
+          "mae_recorded": 0.2072172875043483,
+          "variance_weighted_r2": -0.025112157059524104
+        },
+        "ndt3_alone_historical_calibration": {
+          "normalized_mae": 0.432612559935821,
+          "mae_recorded": 0.15158100280016817,
+          "variance_weighted_r2": -0.12976035314096968
+        }
+      },
+      "by_day": {
+        "20121213": {
+          "original_x_full_output": {
+            "normalized_mae": 0.4342352146652128,
+            "mae_recorded": 0.14718572438406363,
+            "variance_weighted_r2": 0.35489899493226884
+          },
+          "ndt3_trained_correction": {
+            "normalized_mae": 0.5148281158481391,
+            "mae_recorded": 0.1779877427718976,
+            "variance_weighted_r2": 0.27608993394532977
+          },
+          "measured_only_correction": {
+            "normalized_mae": 0.536381120984575,
+            "mae_recorded": 0.18612345398243493,
+            "variance_weighted_r2": 0.1834062544646089
+          },
+          "half_measured_only_correction": {
+            "normalized_mae": 0.4724993568672615,
+            "mae_recorded": 0.16236264273022727,
+            "variance_weighted_r2": 0.30534767762000814
+          },
+          "shuffled_ndt3_correction": {
+            "normalized_mae": 0.5113097044547354,
+            "mae_recorded": 0.17769032507476398,
+            "variance_weighted_r2": 0.2857533932594569
+          },
+          "median_bias_adjustment": {
+            "normalized_mae": 0.4532794443126434,
+            "mae_recorded": 0.1536447503977107,
+            "variance_weighted_r2": 0.3282469046861305
+          },
+          "output_after_earlier_acceptance_checks": {
+            "normalized_mae": 0.4342352146652128,
+            "mae_recorded": 0.14718572438406363,
+            "variance_weighted_r2": 0.35489899493226884
+          },
+          "ndt3_alone_fixed_earlier_calibration": {
+            "normalized_mae": 0.5795463547541211,
+            "mae_recorded": 0.20531284875533576,
+            "variance_weighted_r2": -0.04180606593239333
+          },
+          "ndt3_alone_historical_calibration": {
+            "normalized_mae": 0.4160467234641871,
+            "mae_recorded": 0.15021438449041064,
+            "variance_weighted_r2": -0.16994133817644674
+          }
+        },
+        "20121214": {
+          "original_x_full_output": {
+            "normalized_mae": 0.46428083703436407,
+            "mae_recorded": 0.1581171120402851,
+            "variance_weighted_r2": 0.3014845435666522
+          },
+          "ndt3_trained_correction": {
+            "normalized_mae": 0.5738284268000664,
+            "mae_recorded": 0.1974666653953478,
+            "variance_weighted_r2": 0.21451139987325618
+          },
+          "measured_only_correction": {
+            "normalized_mae": 0.5830084047212474,
+            "mae_recorded": 0.20034703311343494,
+            "variance_weighted_r2": 0.17317469283645315
+          },
+          "half_measured_only_correction": {
+            "normalized_mae": 0.5126444988442405,
+            "mae_recorded": 0.1754671058489199,
+            "variance_weighted_r2": 0.26789681238663077
+          },
+          "shuffled_ndt3_correction": {
+            "normalized_mae": 0.581273392957091,
+            "mae_recorded": 0.2000221935591615,
+            "variance_weighted_r2": 0.1987220199738977
+          },
+          "median_bias_adjustment": {
+            "normalized_mae": 0.4809571511694638,
+            "mae_recorded": 0.1636062881940504,
+            "variance_weighted_r2": 0.28389574182916366
+          },
+          "output_after_earlier_acceptance_checks": {
+            "normalized_mae": 0.46428083703436407,
+            "mae_recorded": 0.1581171120402851,
+            "variance_weighted_r2": 0.3014845435666522
+          },
+          "ndt3_alone_fixed_earlier_calibration": {
+            "normalized_mae": 0.6246663383423998,
+            "mae_recorded": 0.2166416106613839,
+            "variance_weighted_r2": 0.02303809871519502
+          },
+          "ndt3_alone_historical_calibration": {
+            "normalized_mae": 0.43655786959848397,
+            "mae_recorded": 0.1544330075410981,
+            "variance_weighted_r2": -0.07416827983168317
+          }
+        },
+        "20121218": {
+          "original_x_full_output": {
+            "normalized_mae": 0.40992895855561057,
+            "mae_recorded": 0.13177215182409732,
+            "variance_weighted_r2": 0.5161949031834785
+          },
+          "ndt3_trained_correction": {
+            "normalized_mae": 0.48269501996980535,
+            "mae_recorded": 0.16325672547306874,
+            "variance_weighted_r2": 0.4320792947897759
+          },
+          "measured_only_correction": {
+            "normalized_mae": 0.4865303995786516,
+            "mae_recorded": 0.1612761978279741,
+            "variance_weighted_r2": 0.4571300703173278
+          },
+          "half_measured_only_correction": {
+            "normalized_mae": 0.43069824853801386,
+            "mae_recorded": 0.14016972321282195,
+            "variance_weighted_r2": 0.5133412913795921
+          },
+          "shuffled_ndt3_correction": {
+            "normalized_mae": 0.5033418647705857,
+            "mae_recorded": 0.16905932903034887,
+            "variance_weighted_r2": 0.40730155655212386
+          },
+          "median_bias_adjustment": {
+            "normalized_mae": 0.40119482271183016,
+            "mae_recorded": 0.129950714337302,
+            "variance_weighted_r2": 0.5247883937656956
+          },
+          "output_after_earlier_acceptance_checks": {
+            "normalized_mae": 0.40992895855561057,
+            "mae_recorded": 0.13177215182409732,
+            "variance_weighted_r2": 0.5161949031834785
+          },
+          "ndt3_alone_fixed_earlier_calibration": {
+            "normalized_mae": 0.5927590884354116,
+            "mae_recorded": 0.20887255017058187,
+            "variance_weighted_r2": 0.002683187666501996
+          },
+          "ndt3_alone_historical_calibration": {
+            "normalized_mae": 0.47767568164945706,
+            "mae_recorded": 0.16302815989707492,
+            "variance_weighted_r2": -0.14293065626176138
+          }
+        },
+        "20121219": {
+          "original_x_full_output": {
+            "normalized_mae": 0.46728080093422253,
+            "mae_recorded": 0.15652958116083304,
+            "variance_weighted_r2": 0.08968140810802139
+          },
+          "ndt3_trained_correction": {
+            "normalized_mae": 0.5512255794662599,
+            "mae_recorded": 0.1836557287565248,
+            "variance_weighted_r2": 0.09298327085492686
+          },
+          "measured_only_correction": {
+            "normalized_mae": 0.5422567600695547,
+            "mae_recorded": 0.1798402542206855,
+            "variance_weighted_r2": 0.09670131183136554
+          },
+          "half_measured_only_correction": {
+            "normalized_mae": 0.48622307079678206,
+            "mae_recorded": 0.16156980221224604,
+            "variance_weighted_r2": 0.13876602140660277
+          },
+          "shuffled_ndt3_correction": {
+            "normalized_mae": 0.562310009742572,
+            "mae_recorded": 0.18659424335203761,
+            "variance_weighted_r2": 0.07622489915945707
+          },
+          "median_bias_adjustment": {
+            "normalized_mae": 0.46189053723613227,
+            "mae_recorded": 0.1547532889888953,
+            "variance_weighted_r2": 0.11462597892242576
+          },
+          "output_after_earlier_acceptance_checks": {
+            "normalized_mae": 0.46728080093422253,
+            "mae_recorded": 0.15652958116083304,
+            "variance_weighted_r2": 0.08968140810802139
+          },
+          "ndt3_alone_fixed_earlier_calibration": {
+            "normalized_mae": 0.575176519285746,
+            "mae_recorded": 0.1980421404300917,
+            "variance_weighted_r2": -0.0843638486874001
+          },
+          "ndt3_alone_historical_calibration": {
+            "normalized_mae": 0.4001699650311556,
+            "mae_recorded": 0.13864845927208908,
+            "variance_weighted_r2": -0.1320011382939874
+          }
+        }
+      },
+      "counts": {
+        "20121213": {
+          "issued": 234,
+          "scored": 223,
+          "trials": 10,
+          "feature_supported_issued": 194,
+          "feature_supported_scored": 183,
+          "student_corrected_issued": 0,
+          "student_corrected_scored": 0
+        },
+        "20121214": {
+          "issued": 230,
+          "scored": 221,
+          "trials": 10,
+          "feature_supported_issued": 212,
+          "feature_supported_scored": 203,
+          "student_corrected_issued": 0,
+          "student_corrected_scored": 0
+        },
+        "20121218": {
+          "issued": 236,
+          "scored": 227,
+          "trials": 10,
+          "feature_supported_issued": 203,
+          "feature_supported_scored": 194,
+          "student_corrected_issued": 0,
+          "student_corrected_scored": 0
+        },
+        "20121219": {
+          "issued": 236,
+          "scored": 227,
+          "trials": 10,
+          "feature_supported_issued": 229,
+          "feature_supported_scored": 220,
+          "student_corrected_issued": 0,
+          "student_corrected_scored": 0
         }
       }
     }
