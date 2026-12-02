@@ -495,7 +495,7 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
           if (f.bodyRevision===bodyRevision && (kind!=='clip' || !video.paused)) {
             let pose=f.pose;
             if (embedded && (kind==='camera' || Object.hasOwn(sideLegs,captureChoice))) {
-              lastKneeTime=kind==='camera' ? performance.now() : f.t*1000;
+              lastKneeTime=f.t*1000;
               pose=calibratedPose(kneeState,captureChoice,pose,lastKneeTime);
             }
             const selected = embedded ? poseForFollow(pose, followControl.value) : pose;

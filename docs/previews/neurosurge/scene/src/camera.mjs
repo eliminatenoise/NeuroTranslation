@@ -775,7 +775,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
             return waitForFrame(session);
           }
           const observed = data.result;
-          const tracked = calibratedPose(session.knees, limb, observed, now);
+          const tracked = calibratedPose(session.knees, limb, observed, capturedAt);
           let result = tracked;
           if (liveBends?.wantsPoints()) result = liveBends.observe(capturedAt, data.xy, result);
           if (cuePractice?.wants()) cuePractice.observe(capturedAt, data.fingerAngles);

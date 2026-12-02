@@ -22,6 +22,8 @@ Open **C · Follow movement** or press **C** in Full or Lite. In **Full body (li
 
 When the camera loses sight of one knee, that knee stays still on the avatar. The other knee can keep moving. If the camera sees your knee again in under six tenths of a second, the avatar follows it on the first clear picture. If the gap lasts six tenths of a second or more, bring your knee back straight or bent. The first clear picture shows **Checking knee position**. Keep the knee in view. On the second clear picture in a row, the label changes to **Following** and the avatar moves its knee. In the Movement mirror or any other live knee choice, show the starting bend again for two pictures in a row after a gap of six tenths of a second or more.
 
+The game counts the time your knee was out of view from the pictures it can use. If the tracker temporarily takes longer to read a picture, you may see the movement later on screen.
+
 On a touchscreen, select **Hide camera setup** to bring back the touch controls. The small camera picture stays visible and the avatar keeps following you. Drag the **Look** pad to turn the view. Select **Show camera setup** to see which parts the avatar is following. Select **Stop camera** when you finish. Video stays on your device and this mode saves no take. We tested with recorded colour video in Chromium on Linux, including phone-size touch layouts with WebGL and software drawing. Physical built-in, USB and phone cameras still need testing.
 
 Press F and choose Compare finger motion to replay a recording or its forecast on either virtual hand. Press C, choose a hand, then select Start camera. Enable Predict finger bends 0.30 s ahead to check predictions against later camera frames. [Open the finger viewer](scene/src/joint/fingers/index.html).
@@ -168,7 +170,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-touch-tutorial-20261203/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-touch-tutorial-20261203/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-camera-gap-20261203/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-camera-gap-20261203/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
