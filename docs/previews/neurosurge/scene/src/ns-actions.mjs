@@ -2941,7 +2941,9 @@ export function createActivity({
         if (s.gazeArrow !== null) { doOrbit(s, s.gazeArrow); return; } // hover an arrow, then click: orbit
         // Re-trigger one pulse for the valid area under the crosshair only.
         if (s.gazeHit !== null) {
-          startPulse(s, s.gazeHit, 'click', at, collect);
+          // Preserve the input for the tutorial only when this press actually starts a pulse.
+          const report = (ev.touch === true || ev.touchControl === true) && collect ? mark => collect({ ...mark, touch: true }) : collect;
+          startPulse(s, s.gazeHit, 'click', at, report);
           setAnchor(s);
         }
         return;

@@ -798,6 +798,7 @@ export function createControls({
     const event = { type: 'click' };
     if (opts?.behind === true) event.behind = true;
     if (opts?.touch === true) event.touch = true;
+    if (opts?.touchControl === true) event.touchControl = true;
     return { ...state, events: [...state.events, stamp(event, timeMs)] };
   }
 

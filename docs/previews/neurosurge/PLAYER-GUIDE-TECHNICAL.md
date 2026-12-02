@@ -160,7 +160,7 @@ The first-person start adds 0.82 m of backward displacement along the initial li
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-native-mobile-density-20261202/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-native-mobile-density-20261202/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-first-touch-lessons-20261203/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-first-touch-lessons-20261203/NeuroSurge-Full.zip)
 
 ## Input and movement
 
@@ -180,7 +180,7 @@ Extra sharing parameters leave the selected edition intact. An unrecognized edit
 
 ## Touch and controller controls
 
-Touch arrows use the same movement axes as WASD. The selected limb is shown in the limb chips. Drag **Look** or an empty part of the canvas to aim. Tap a motor area or use the area arrows and **Activate**. Holding **Grip** takes hold at the centre of the view. Lifting the finger releases it. **View** changes the view mode and **Pause** opens the game menu.
+Touch arrows use the same movement axes as WASD. The selected limb is shown in the limb chips. Drag **Look** or an empty part of the canvas to aim. Tap a motor area or use the area arrows and **Activate**. In the first two touch lessons, each completed tap advances one step when the selected motor area moves the body. Tapping Activate also counts. Dragging across a motor area can move the body without advancing either lesson. Holding **Grip** takes hold at the centre of the view. Lifting the finger releases it. **View** changes the view mode and **Pause** opens the game menu.
 
 For a controller with the browser’s standard mapping, the left stick moves the selected limb and the right stick aims. Each stick ignores values within 20% of its centre. Use the bumpers to choose a limb, the direction pad left or right to step between motor areas, and up or down to change the vertical aim. A activates the area under the aiming mark. The right trigger grips until released. Y switches views. X opens the Command box. The View or Back button opens the recorder, while Start pauses or resumes. B closes a panel or pauses play. Press the left stick to open or close the electrical map.
 

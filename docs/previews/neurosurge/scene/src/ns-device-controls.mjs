@@ -20,7 +20,7 @@ export function stick(horizontal, vertical) {
 }
 
 /** Device input feeds the same control reducer as the keyboard and mouse. */
-export function bindDeviceControls({view, panel, toggle, scope, perform}) {
+export function bindDeviceControls({view, panel, toggle, scope, perform, onGamepadInput}) {
   const listeners = [];
   const listen = (target, type, fn) => {
     target.addEventListener(type, fn);
@@ -31,6 +31,7 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
   let previousMode = null;
   const pointers = new Map();
   let lookContact = null;
+  let activateContact = null;
   let touchAxes = REST, padAxes = REST, padGrip = false, grip = false;
   let activePad = null, armed = false, previous = [], previousTime = null;
   let getPads = typeof view.navigator?.getGamepads === 'function' ? () => view.navigator.getGamepads() : null;
@@ -87,6 +88,7 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
   function clearTouchContacts() {
     pointers.clear();
     lookContact = null;
+    activateContact = null;
     touchAxes = REST;
   }
 
@@ -107,6 +109,9 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
       updateTouch(scope());
     });
     listen(panel, 'pointerdown', event => {
+      const activate = event.target.closest('button[data-control="activate"]');
+      activateContact = activate && event.pointerType === 'touch' && event.isPrimary !== false
+        ? { button: activate, id: event.pointerId, releasedAt: null } : null;
       const key = event.target.closest('button[data-hold], button[data-look-pad]');
       if (!key || (event.pointerType === 'mouse' && event.button !== 0) || scope() !== 'game') return;
       const looking = key.hasAttribute('data-look-pad');
@@ -130,6 +135,13 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
       if (dx || dy) perform('look', [dx, dy]);
     });
     const releasePointer = event => {
+      if (activateContact?.id === event.pointerId) {
+        if (event.type === 'pointercancel') activateContact = null;
+        else if (event.type === 'pointerup') {
+          if (event.target.closest?.('button[data-control="activate"]') === activateContact.button) activateContact.releasedAt = event.timeStamp;
+          else activateContact = null;
+        }
+      }
       if (lookContact?.id === event.pointerId) lookContact = null;
       if (!pointers.delete(event.pointerId)) return;
       updateTouchAxes();
@@ -141,8 +153,23 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
     listen(panel, 'click', event => {
       if (scope() !== 'game') return;
       const key = event.target.closest('button[data-control]');
-      if (key) perform(key.dataset.control);
+      const contact = activateContact;
+      activateContact = null;
+      if (!key) return;
+      // Some browsers follow a touch release with a MouseEvent. Accept the matching button release there.
+      const releasedHere = contact?.button === key && contact.releasedAt !== null;
+      const recentRelease = releasedHere && event.timeStamp >= contact.releasedAt &&
+        event.timeStamp - contact.releasedAt < 1000;
+      const touch = key.dataset.control === 'activate' && event.detail > 0 && releasedHere &&
+        (event.pointerType === 'touch' || (!event.pointerType && recentRelease));
+      if (touch) perform('activate', { touchControl: true });
+      else perform(key.dataset.control);
     });
+  }
+
+  function performFromGamepad(action, value) {
+    onGamepadInput?.();
+    perform(action, value);
   }
 
   function poll(now) {
@@ -169,8 +196,8 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
     if (changedMode || changedPad) previous = buttons;
     const pressed = name => buttons[BUTTON[name]] && !previous[BUTTON[name]];
     if (mode !== 'game') {
-      if (mode === 'panel' && (pressed('back') || pressed('pause'))) perform('back');
-      if (mode === 'menu' && (pressed('activate') || pressed('back') || pressed('pause'))) perform('pause');
+      if (mode === 'panel' && (pressed('back') || pressed('pause'))) performFromGamepad('back');
+      if (mode === 'menu' && (pressed('activate') || pressed('back') || pressed('pause'))) performFromGamepad('pause');
       previous = buttons;
       return;
     }
@@ -184,14 +211,15 @@ export function bindDeviceControls({view, panel, toggle, scope, perform}) {
       return;
     }
     const changePanel = ['back', 'pause', 'command', 'camera'].find(pressed);
-    if (changePanel) perform(changePanel);
+    if (changePanel) performFromGamepad(changePanel);
     else {
       padAxes = x || y ? {x, z: -y} : REST;
-      if (padAxes !== REST) perform('intent');
-      if (lookX || lookY) perform('look', [lookX * seconds * LOOK_PIXELS_PER_SECOND, lookY * seconds * LOOK_PIXELS_PER_SECOND]);
+      if (padAxes !== REST) performFromGamepad('intent');
+      if (lookX || lookY) performFromGamepad('look', [lookX * seconds * LOOK_PIXELS_PER_SECOND, lookY * seconds * LOOK_PIXELS_PER_SECOND]);
       for (const action of ['previousLimb','nextLimb','previous','next','up','down','activate','view','map']) {
-        if (pressed(action)) perform(action);
+        if (pressed(action)) performFromGamepad(action);
       }
+      if (pressed('grip')) onGamepadInput?.();
       padGrip = buttons[BUTTON.grip] === true;
       syncGrip();
     }
