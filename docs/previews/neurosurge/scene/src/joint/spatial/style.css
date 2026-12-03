@@ -11,3 +11,5 @@
 @media(prefers-reduced-motion:reduce){.point-ring{animation:none}}
 @media(pointer:coarse){.point-label{min-height:44px}}
 .pulse-choice{display:inline-flex;align-items:center;gap:.35rem;font-weight:500}.stage:has(#pulse:not(:checked)) .point-ring{animation:none}
+
+@media(any-pointer:coarse){.stage .buttons>button{min-height:44px;min-width:44px}}

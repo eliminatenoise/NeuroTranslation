@@ -49,23 +49,28 @@ export async function mechanicalView(canvas){
   }
   const gl=canvas.getContext('webgl2',{antialias:true,alpha:false});
   if(!gl)throw Error('This browser needs WebGL 2 to display the model. The model download and readings are still available.');
-  const program=gl.createProgram();gl.attachShader(program,shader(gl,gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl,gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('3D graphics could not start.');
-  gl.useProgram(program);
-  const loc=Object.fromEntries(['model','color','angle','aspect','scale','center'].map(n=>[n,gl.getUniformLocation(program,n)]));
-  const meshes=doc.meshes.map(item=>{
-    const p=item.primitives[0],pos=access(p.attributes.POSITION),index=access(p.indices),vao=gl.createVertexArray();
-    gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,pos,gl.STATIC_DRAW);
-    const accessor=doc.accessors[p.attributes.POSITION],view=doc.bufferViews[accessor.bufferView];
-    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,accessor.componentType,false,view.byteStride??0,0);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,index,gl.STATIC_DRAW);
-    return {vao,count:index.length,color:doc.materials[p.material].pbrMetallicRoughness.baseColorFactor.slice(0,3)};
-  });
+  function prepareGraphics(){
+    const program=gl.createProgram();gl.attachShader(program,shader(gl,gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl,gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('3D graphics could not start.');
+    gl.useProgram(program);
+    const loc=Object.fromEntries(['model','color','angle','aspect','scale','center'].map(n=>[n,gl.getUniformLocation(program,n)]));
+    const meshes=doc.meshes.map(item=>{
+      const p=item.primitives[0],pos=access(p.attributes.POSITION),index=access(p.indices),vao=gl.createVertexArray();
+      gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,pos,gl.STATIC_DRAW);
+      const accessor=doc.accessors[p.attributes.POSITION],view=doc.bufferViews[accessor.bufferView];
+      gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,accessor.componentType,false,view.byteStride??0,0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,index,gl.STATIC_DRAW);
+      return {vao,count:index.length,color:doc.materials[p.material].pbrMetallicRoughness.baseColorFactor.slice(0,3)};
+    });
+    return {loc,meshes};
+  }
+  let graphics=prepareGraphics();
   const anim=doc.animations[0],motion=doc.nodes.map(()=>({}));
   for(const c of anim.channels)motion[c.target.node][c.target.path]=access(anim.samplers[c.sampler].output);
   const extra=doc.scenes[0].extras;let frame=0,side='both',yaw=0,pitch=-.20,drag=null;
   function draw(){
-    if(!canvas.clientWidth||!canvas.clientHeight)return;
+    if(!graphics||gl.isContextLost()||!canvas.clientWidth||!canvas.clientHeight)return;
+    const {loc,meshes}=graphics;
     const ratio=Math.min(2,window.devicePixelRatio||1),w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
     gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.clearColor(.045,.094,.115,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -84,6 +89,15 @@ export async function mechanicalView(canvas){
   canvas.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.012;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag[1])*.012));drag=[e.clientX,e.clientY];draw();}};
   canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null;};
   canvas.onkeydown=e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(d){e.preventDefault();yaw+=d[0];pitch=Math.max(-1.5,Math.min(1.5,pitch+d[1]));draw();}};
+  canvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();
+    graphics=null;
+    delete canvas.dataset.drawn;
+  });
+  canvas.addEventListener('webglcontextrestored',()=>{
+    graphics=prepareGraphics();
+    draw();
+  });
   new ResizeObserver(draw).observe(canvas);draw();
   return {frames:extra.frames,show(t,which){if(!Number.isInteger(t)||t<0||t>=extra.frames||!['both','left','right'].includes(which))return;frame=t;side=which;draw();}};
 }

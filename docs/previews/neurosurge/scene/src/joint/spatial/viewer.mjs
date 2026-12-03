@@ -68,6 +68,13 @@ canvas.addEventListener('pointermove',event=>{
     const next=nearest(event);if(next!==hovered){hovered=next;showPoint();}
   }
 });
+// Keep recognized camera gestures from starting a browser touch gesture.
+canvas.addEventListener('touchmove',event=>{
+  if(!event.cancelable)return;
+  const finger=event.targetTouches[0];
+  const dragged=press&&finger&&(press.moved||Math.hypot(finger.clientX-press.x,finger.clientY-press.y)>5);
+  if(dragged||event.targetTouches.length>1)event.preventDefault();
+},{passive:false});
 canvas.addEventListener('pointerleave',event=>{
   if(event.relatedTarget===label)return;
   hovered=-1;showPoint();
