@@ -16,7 +16,8 @@ body:has(.activity-map[open]) #ns-shell-root { visibility:hidden }
 .activity-map p { margin:.65rem 0 }
 .activity-map .activity-kicker { color:#9bd4c7; font-size:.71rem; font-weight:700; letter-spacing:.11em }
 .activity-map button,.activity-map select { font:inherit; font-size:.9rem; color:inherit; background:#192938; border:1px solid #607789; border-radius:.35rem; padding:.38rem .6rem; cursor:pointer }
-.activity-switch [aria-pressed=true],.activity-map [data-play],.activity-map [data-move] { background:#bce9dd; color:#132c25; border-color:#bce9dd }
+.activity-switch [aria-pressed=true],.activity-map [data-play],.activity-map [data-move],.activity-map .movement-pan[aria-pressed=true] { background:#bce9dd; color:#132c25; border-color:#bce9dd }
+.activity-map .movement-pan[aria-pressed=true] { text-decoration:underline 2px; text-underline-offset:.16em }
 .activity-map :focus-visible { outline:3px solid #f1d66b; outline-offset:2px }
 .activity-map [data-replay] { margin-top:1rem }
 .activity-transport { position:sticky; top:0; z-index:1; padding:.4rem 0; background:#101922 }
@@ -370,6 +371,7 @@ function bindMovementView(canvas, { orbit, draw, home, resetButton, enabled = ()
     panMode = !panMode;
     pan.setAttribute("aria-pressed", String(panMode));
   });
+  pan.className = "movement-pan";
   pan.setAttribute("aria-pressed", "false");
   const out = doc.createElement("output");
   out.setAttribute("aria-label", "View magnification");
@@ -412,7 +414,7 @@ function bindMovementView(canvas, { orbit, draw, home, resetButton, enabled = ()
   else action("Reset view", reset);
   const help = doc.createElement("details"), summary = doc.createElement("summary"), description = doc.createElement("div");
   summary.textContent = "View controls";
-  description.textContent = "Point to a marker to see its name and position. Click or tap to select it. Use the marker menu with a keyboard. Click a word in the page text to underline it. Escape clears the underline. Drag to rotate. To move the view, select Pan or hold Shift while dragging. Touchscreens also support two-finger pan and pinch. Scroll to zoom. On the keyboard, focus the view and use arrows to rotate, Shift + arrows to pan, + or \u2212 to zoom, and Home to reset.";
+  description.textContent = "Press Tab to reach Pan, then press Space to turn it on. Keep focus on Pan and use the arrow keys to move the view. Press Space again to turn it off. When the model view has focus, arrows rotate with Pan off and move the view with Pan on. Shift + arrow moves the view in either mode. Use + or \u2212 to zoom and Home to reset. Point to a marker to see its name and position. Click or tap to select it, or use the marker menu with a keyboard. Click a word in the page text to underline it. Escape clears the underline. Drag to rotate with Pan off. Turn Pan on or hold Shift while dragging to move the view. On a touchscreen, use two fingers to pan or pinch. Scroll to zoom.";
   help.append(summary, description);
   group.append(help);
   listen(
@@ -475,18 +477,20 @@ function bindMovementView(canvas, { orbit, draw, home, resetButton, enabled = ()
   for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
     listen(canvas, type, (e) => pointers.delete(e.pointerId));
   listen(canvas, "contextmenu", (e) => e.preventDefault());
-  listen(canvas, "keydown", (e) => {
+  const arrows = {
+    ArrowLeft: [-1, 0],
+    ArrowRight: [1, 0],
+    ArrowUp: [0, 1],
+    ArrowDown: [0, -1]
+  };
+  function cameraKey(e) {
     if (!enabled() || e.ctrlKey || e.altKey || e.metaKey) return;
-    const arrows = {
-      ArrowLeft: [-1, 0],
-      ArrowRight: [1, 0],
-      ArrowUp: [0, 1],
-      ArrowDown: [0, -1]
-    };
-    if (arrows[e.key]) {
+    const direction = Object.hasOwn(arrows, e.key) ? arrows[e.key] : null;
+    if (e.currentTarget === pan && (!panMode || !direction)) return;
+    if (direction) {
       e.preventDefault();
-      const [x, y] = arrows[e.key];
-      if (e.shiftKey) {
+      const [x, y] = direction;
+      if (panMode || e.shiftKey) {
         state.panX += 24 * x;
         state.panY -= 24 * y;
         draw();
@@ -499,7 +503,9 @@ function bindMovementView(canvas, { orbit, draw, home, resetButton, enabled = ()
       e.preventDefault();
       reset();
     }
-  });
+  }
+  listen(canvas, "keydown", cameraKey);
+  listen(pan, "keydown", cameraKey);
   signal?.addEventListener(
     "abort",
     () => {

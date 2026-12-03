@@ -10,7 +10,8 @@ body:has(.activity-map[open]) #ns-shell-root { visibility:hidden }
 .activity-map p { margin:.65rem 0 }
 .activity-map .activity-kicker { color:#9bd4c7; font-size:.71rem; font-weight:700; letter-spacing:.11em }
 .activity-map button,.activity-map select { font:inherit; font-size:.9rem; color:inherit; background:#192938; border:1px solid #607789; border-radius:.35rem; padding:.38rem .6rem; cursor:pointer }
-.activity-switch [aria-pressed=true],.activity-map [data-play],.activity-map [data-move] { background:#bce9dd; color:#132c25; border-color:#bce9dd }
+.activity-switch [aria-pressed=true],.activity-map [data-play],.activity-map [data-move],.activity-map .movement-pan[aria-pressed=true] { background:#bce9dd; color:#132c25; border-color:#bce9dd }
+.activity-map .movement-pan[aria-pressed=true] { text-decoration:underline 2px; text-underline-offset:.16em }
 .activity-map :focus-visible { outline:3px solid #f1d66b; outline-offset:2px }
 .activity-map [data-replay] { margin-top:1rem }
 .activity-transport { position:sticky; top:0; z-index:1; padding:.4rem 0; background:#101922 }

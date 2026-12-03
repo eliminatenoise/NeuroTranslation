@@ -43,6 +43,7 @@ export function bindMovementView(
     panMode = !panMode;
     pan.setAttribute('aria-pressed', String(panMode));
   });
+  pan.className = 'movement-pan';
   pan.setAttribute('aria-pressed', 'false');
   const out = doc.createElement('output');
   out.setAttribute('aria-label', 'View magnification');
@@ -89,7 +90,7 @@ export function bindMovementView(
     description = doc.createElement('div');
   summary.textContent = 'View controls';
   description.textContent =
-    'Point to a marker to see its name and position. Click or tap to select it. Use the marker menu with a keyboard. Click a word in the page text to underline it. Escape clears the underline. Drag to rotate. To move the view, select Pan or hold Shift while dragging. Touchscreens also support two-finger pan and pinch. Scroll to zoom. On the keyboard, focus the view and use arrows to rotate, Shift + arrows to pan, + or − to zoom, and Home to reset.';
+    'Press Tab to reach Pan, then press Space to turn it on. Keep focus on Pan and use the arrow keys to move the view. Press Space again to turn it off. When the model view has focus, arrows rotate with Pan off and move the view with Pan on. Shift + arrow moves the view in either mode. Use + or − to zoom and Home to reset. Point to a marker to see its name and position. Click or tap to select it, or use the marker menu with a keyboard. Click a word in the page text to underline it. Escape clears the underline. Drag to rotate with Pan off. Turn Pan on or hold Shift while dragging to move the view. On a touchscreen, use two fingers to pan or pinch. Scroll to zoom.';
   help.append(summary, description);
   group.append(help);
   listen(
@@ -159,18 +160,20 @@ export function bindMovementView(
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
     listen(canvas, type, (e) => pointers.delete(e.pointerId));
   listen(canvas, 'contextmenu', (e) => e.preventDefault());
-  listen(canvas, 'keydown', (e) => {
+  const arrows = {
+    ArrowLeft: [-1, 0],
+    ArrowRight: [1, 0],
+    ArrowUp: [0, 1],
+    ArrowDown: [0, -1]
+  };
+  function cameraKey(e) {
     if (!enabled() || e.ctrlKey || e.altKey || e.metaKey) return;
-    const arrows = {
-      ArrowLeft: [-1, 0],
-      ArrowRight: [1, 0],
-      ArrowUp: [0, 1],
-      ArrowDown: [0, -1]
-    };
-    if (arrows[e.key]) {
+    const direction = Object.hasOwn(arrows, e.key) ? arrows[e.key] : null;
+    if (e.currentTarget === pan && (!panMode || !direction)) return;
+    if (direction) {
       e.preventDefault();
-      const [x, y] = arrows[e.key];
-      if (e.shiftKey) {
+      const [x, y] = direction;
+      if (panMode || e.shiftKey) {
         state.panX += 24 * x;
         state.panY -= 24 * y;
         draw();
@@ -183,7 +186,9 @@ export function bindMovementView(
       e.preventDefault();
       reset();
     }
-  });
+  }
+  listen(canvas, 'keydown', cameraKey);
+  listen(pan, 'keydown', cameraKey);
   signal?.addEventListener(
     'abort',
     () => {
