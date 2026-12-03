@@ -3,6 +3,7 @@
 const el = id => document.getElementById(id);
 const data = window.WRIST_LABS;
 const order = ['last', 'trend', 'local', 'shared', 'conditioned'];
+const controls = ['site', 'direction', 'gap', 'lead'];
 const methods = {
   last: { label: 'Repeat last reading', color: '#495e75' },
   trend: { label: 'Damped torque trend', color: '#985616' },
@@ -49,6 +50,31 @@ function state() {
   const lead = data.horizonsMs.indexOf(Number(el('lead').value));
   return { site, collection, gap, lead, shown: collection.directions[el('direction').value],
     last: data.historyMs.length - gap - 2 };
+}
+
+function restoreComparisonRoute() {
+  const query = new URLSearchParams(location.search);
+  for (const id of controls) {
+    const control = el(id);
+    const choice = query.get(id);
+    if (Array.from(control.options).some(option => option.value === choice)) control.value = choice;
+  }
+  revealed = query.get('measured') === 'true';
+  if (query.has('lines')) {
+    const requested = query.get('lines');
+    const lines = requested ? requested.split(',') : [];
+    if (lines.every(name => order.includes(name))) {
+      active.clear();
+      for (const name of lines) active.add(name);
+    }
+  }
+}
+
+function updateComparisonLinks() {
+  const query = new URLSearchParams(controls.map(id => [id, el(id).value]));
+  query.set('measured', String(revealed));
+  query.set('lines', order.filter(name => active.has(name)).join(','));
+  carryComparisonRoute(query);
 }
 
 function frame(canvas) {
@@ -209,9 +235,11 @@ function reflect() {
     `${String(timeMs).replace('-', '−')} ms`, i > last ? 'Left out' : number(shown.torque[i]), number(shown.angle[i]),
   ])));
   draw();
+  updateComparisonLinks();
 }
 
 if (ready(data)) {
+  restoreComparisonRoute();
   el('download').hidden = !['https:', 'http:'].includes(window.location.protocol);
   for (const name of order) {
     const button = document.createElement('button');
@@ -227,10 +255,11 @@ if (ready(data)) {
       else active.add(name);
       button.setAttribute('aria-pressed', String(active.has(name)));
       draw();
+      updateComparisonLinks();
     });
     el('legend').append(button);
   }
-  for (const select of ['site', 'direction', 'gap', 'lead']) {
+  for (const select of controls) {
     el(select).addEventListener('change', () => {
       if (select === 'site' || select === 'direction') revealed = false;
       reflect();
