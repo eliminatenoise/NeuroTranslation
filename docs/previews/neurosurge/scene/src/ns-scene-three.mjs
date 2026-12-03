@@ -7702,27 +7702,41 @@ export function createScene({
     } else grasp.flying.length = 0;
     finishRibbons(graspOwn); finishRibbons(graspMirror);
   }
-  const onLost = e => {
-    e.preventDefault();
-    if (renderer.isCanvasSceneRenderer) return;
+  let webglContextLost = false, cameraCanvasActive = false;
+  function selectRenderer(next) {
     const previous = renderer;
-    let fallback;
+    const previousBufferKey = bufferKey;
     try {
-      fallback = createCanvasSceneRenderer({ THREE, canvas });
-      renderer = fallback;
+      renderer = next;
       bufferKey = '';
-      if (cssW > 0 && cssH > 0) applyBuffer(cssW, cssH, drawRatio(cssW, cssH));
-      lost = false;
-    } catch {
-      renderer = previous;
-      bufferKey = '';
-      lost = true;
-      fallback?.dispose();
-    }
-  };
-  const onRestored = () => {
-    if (gpuRenderer && renderer.isCanvasSceneRenderer) {renderer.dispose();renderer=gpuRenderer;bufferKey='';if(cssW>0 && cssH>0) applyBuffer(cssW,cssH,drawRatio(cssW,cssH));}
-    lost = false;
+      if (cssW <= 0 || cssH <= 0 || applyBuffer(cssW, cssH, drawRatio(cssW, cssH))) {
+        lastSampleAt = null;
+        lastBusyMs = NaN;
+        return true;
+      }
+    } catch { /* Keep the current renderer if setting up the requested draw surface fails. */ }
+    renderer = previous;
+    bufferKey = previousBufferKey;
+    if (failedBuffer?.renderer === next) failedBuffer = null;
+    return false;
+  }
+  function selectCanvasRenderer() {
+    if (renderer.isCanvasSceneRenderer) return true;
+    let fallback;
+    try { fallback = createCanvasSceneRenderer({ THREE, canvas }); }
+    catch { return false; }
+    if (selectRenderer(fallback)) return true;
+    fallback.dispose();
+    return false;
+  }
+  function restoreWebGLRenderer() {
+    if (!gpuRenderer || webglContextLost || gpuRenderer.getContext().isContextLost() || !renderer.isCanvasSceneRenderer) return false;
+    const fallback = renderer;
+    if (!selectRenderer(gpuRenderer)) return false;
+    fallback.dispose();
+    return true;
+  }
+  function invalidateRecoveredPose() {
     lastMatrices = null; // re-skin and recolour on the next frame
     outline.invalidate();
     ghost.touchBrain(); // 19 November 2026 (SEE): and the brain's picture
@@ -7730,6 +7744,26 @@ export function createScene({
     lastStripDrives = null;
     for (const m of muscles) m.lastT = NaN;
     if (strip) strip.cpuDrives = null;
+  }
+  function useCameraCanvas() {
+    if (lost || disposed || renderer.isCanvasSceneRenderer || !selectCanvasRenderer()) return null;
+    cameraCanvasActive = true;
+    return () => {
+      if (!cameraCanvasActive) return;
+      cameraCanvasActive = false;
+      if (!disposed && restoreWebGLRenderer()) invalidateRecoveredPose();
+    };
+  }
+  const onLost = e => {
+    e.preventDefault();
+    webglContextLost = true;
+    lost = !selectCanvasRenderer();
+  };
+  const onRestored = () => {
+    webglContextLost = false;
+    if (!cameraCanvasActive) restoreWebGLRenderer();
+    lost = false;
+    invalidateRecoveredPose();
   };
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onRestored);
@@ -16286,14 +16320,22 @@ export function createScene({
   /** Drawing buffer at CSS size w x h and pixel ratio pr (one allocation; skipped when nothing changed) and the arm
    * see-through window in drawing-buffer pixels. */
   let bufferKey = '';
+  let failedBuffer = null;
   function applyBuffer(width, height, pr) {
     const key = `${width}x${height}@${pr}`;
     if (key !== bufferKey) {
-      bufferKey = key;
-      if (typeof renderer.setDrawingBufferSize === 'function') renderer.setDrawingBufferSize(
-        mobile && !renderer.isCanvasSceneRenderer ? (Math.round(width * pr) + 1e-7) / pr : width,
-        mobile && !renderer.isCanvasSceneRenderer ? (Math.round(height * pr) + 1e-7) / pr : height, pr);
-      else { renderer.setPixelRatio(pr); renderer.setSize(width, height, false); }
+      if (failedBuffer?.renderer === renderer && failedBuffer.key === key && nowMs() < failedBuffer.retryAt) return false;
+      if (typeof renderer.setDrawingBufferSize === 'function') {
+        const resized = renderer.setDrawingBufferSize(
+          mobile && !renderer.isCanvasSceneRenderer ? (Math.round(width * pr) + 1e-7) / pr : width,
+          mobile && !renderer.isCanvasSceneRenderer ? (Math.round(height * pr) + 1e-7) / pr : height, pr);
+        if (resized === false) {
+          // Let the next size notification or frame retry, with space between allocation attempts.
+          failedBuffer = {renderer, key, retryAt: nowMs() + 250};
+          return false;
+        }
+      } else { renderer.setPixelRatio(pr); renderer.setSize(width, height, false); }
+      failedBuffer = null;
     }
     if (!renderer.isCanvasSceneRenderer) outline.setSize(width, height, pr);
     if (!renderer.isCanvasSceneRenderer) { const b = typeof renderer.getDrawingBufferSize === 'function' ? renderer.getDrawingBufferSize(hdrSize) : null; hdr.setSize(b ? b.x : width * pr, b ? b.y : height * pr); }
@@ -16303,6 +16345,8 @@ export function createScene({
     borderShared.nsLineW.value.w = pr; // R558: area border widths are CSS pixels
     glassInkUniforms.nsGInk.value.w = pr; // R558 BB: the glass ink widths too
     for (const k of ['brain', 'mirror']) { const r = arrowSets[k] && arrowSets[k].rig; if (r && typeof r.setPixelRatio === 'function') r.setPixelRatio(pr); } // and the arrows' ink
+    bufferKey = key;
+    return true;
   }
 
   /** Renderer size (CSS size kept by the stylesheet), camera aspect and projection. One drawing-buffer allocation
@@ -16311,7 +16355,7 @@ export function createScene({
     if (info) scheduleFitCaveats(); // (WORDS2, second pass: the card's box changes with the window)
     if (!(width > 0 && height > 0)) return false;
     const pr = drawRatio(width, height, Number.isFinite(pixelRatio) && pixelRatio > 0 ? pixelRatio : 1);
-    applyBuffer(width, height, pr);
+    if (!applyBuffer(width, height, pr)) return false;
     // Optional narrow-layout FOV from ns-app (effectiveFovYDeg); absent or invalid keeps the current FOV.
     if (Number.isFinite(fov) && fov > 0 && fov < 179) {
       eyeFovY = fov;
@@ -17133,6 +17177,8 @@ export function createScene({
     motorCoversRect,
     guideCueKeepOut, // (24 November 2026, UI5: what the tutorial cue's words keep clear of)
     qualityState,
+    useCameraCanvas,
+    get webglDrawing() { return !renderer.isCanvasSceneRenderer; },
     setBrainDistanceScale,
     // R5-scene (round 5: D16 arrows, D17 glow, D18 third person, D19 mirror body; development check)
     pickArrows,

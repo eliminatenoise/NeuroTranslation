@@ -79,7 +79,8 @@ function createTrackingFeedback(document) {
   };
 }
 
-export function createCameraCapture({ onPose, onArmPose, openForecast, returnFocus = () => {}, host = document.body }) {
+export function createCameraCapture({ onPose, onArmPose, openForecast, returnFocus = () => {},
+  useSessionDrawing = () => null, host = document.body }) {
   let current = null, panel, video, preview, feedback, status, startButton, button, select, disposed = false;
   let setup, controls, setupToggle, compactStop, setupHidden = false;
   let forecastButton, searchLabel, searchHands;
@@ -616,6 +617,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         video.pause();
         video.srcObject = null;
       }
+      session.releaseDrawing?.();
       clearPose();
     }
     if (panel) show(message ?? (session?.kind === 'stills' ? 'Picture tracking stopped.' :
@@ -759,6 +761,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         resetTracking(session);
         show(WAITING_FOR_VIDEO, true);
       });
+      session.releaseDrawing = useSessionDrawing();
       video.srcObject = stream;
       show('Camera on. Loading the local pose tracker…', true);
       session.workerDeadline = setTimeout(() => noVideo(session), FRAME_TIMEOUT_MS);

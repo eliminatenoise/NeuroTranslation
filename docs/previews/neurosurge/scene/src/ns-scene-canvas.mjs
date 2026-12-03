@@ -203,20 +203,35 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     screen.style.height = cssH + 'px';
   };
   function resize(width, height, pr) {
-    cssW = Math.max(1, width);
-    cssH = Math.max(1, height);
-    ratio = mobile ? nativePixelRatio(doc.defaultView) : Math.min(pr || 1, 1, Math.sqrt(68000 / (cssW * cssH)));
-    w = Math.max(1, Math.round(cssW * ratio));
-    h = Math.max(1, Math.round(cssH * ratio));
-    if (screen.width !== w || screen.height !== h || !image) {
-      screen.width = w;
-      screen.height = h;
-      image = ctx.createImageData(w,h); rgba = image.data;
-      packedPixels = new Uint32Array(rgba.buffer,rgba.byteOffset,w*h);
-      zbuf = new Float32Array(w*h); motorMask = new Uint8Array(w*h);
+    const nextCssWidth = Math.max(1, width), nextCssHeight = Math.max(1, height);
+    const nextRatio = mobile ? nativePixelRatio(doc.defaultView) : Math.min(pr || 1, 1, Math.sqrt(68000 / (nextCssWidth * nextCssHeight)));
+    const nextWidth = Math.max(1, Math.round(nextCssWidth * nextRatio));
+    const nextHeight = Math.max(1, Math.round(nextCssHeight * nextRatio));
+    if (screen.width !== nextWidth || screen.height !== nextHeight || !image) {
+      const pixelCount = nextWidth * nextHeight;
+      let nextImage, nextPackedPixels, nextDepth, nextMotorMask;
+      // Keep the current image and surface usable if the new buffers cannot be allocated.
+      try {
+        nextImage = ctx.createImageData(nextWidth, nextHeight);
+        nextPackedPixels = new Uint32Array(nextImage.data.buffer, nextImage.data.byteOffset, pixelCount);
+        nextDepth = new Float32Array(pixelCount);
+        nextMotorMask = new Uint8Array(pixelCount);
+      } catch {
+        return false;
+      }
+      screen.width = nextWidth;
+      screen.height = nextHeight;
+      image = nextImage;
+      rgba = image.data;
+      packedPixels = nextPackedPixels;
+      zbuf = nextDepth;
+      motorMask = nextMotorMask;
     }
+    cssW = nextCssWidth; cssH = nextCssHeight;
+    ratio = nextRatio; w = nextWidth; h = nextHeight;
     canvasStyle();
     viewport = null;
+    return true;
   }
   function area() {
     const on = scissorOn && scissor;
@@ -1004,7 +1019,7 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     } else addJob(o, g, total, o.matrixWorld, false, 0, 0, white);
   }
   function render(scene, camera) {
-    if (!image) resize(canvas.clientWidth || 1, canvas.clientHeight || 1, 1);
+    if (!image && !resize(canvas.clientWidth || 1, canvas.clientHeight || 1, 1)) return;
     if (scene.matrixWorldAutoUpdate) scene.updateMatrixWorld();
     if (!camera.parent && camera.matrixWorldAutoUpdate) camera.updateMatrixWorld();
     pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
@@ -1102,7 +1117,9 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     }
   };
   const rect = mobile ? canvas.getBoundingClientRect() : null;
-  resize(rect?.width || canvas.clientWidth || 1, rect?.height || canvas.clientHeight || 1, nativePixelRatio(doc.defaultView));
+  if (!resize(rect?.width || canvas.clientWidth || 1, rect?.height || canvas.clientHeight || 1, nativePixelRatio(doc.defaultView))) {
+    throw Error('Canvas drawing buffers could not be allocated.');
+  }
   // An allocation failure must leave the input canvas visible for WebGL recovery.
   canvas.after(screen);
   return api;

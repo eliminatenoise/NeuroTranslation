@@ -5711,22 +5711,26 @@ export function lookScale(settings) {
  * continuous change. The first size applies at once. Reframing on apply is silent (stepFrame silentGaze). */
 export const RESIZE_DEBOUNCE = Object.freeze({ delayMs: 150, maxWaitMs: 600 });
 
-/** Pure resize debouncer: update({ width, height, pixelRatio }, nowMs) -> { apply: size | null, pending }. */
+/** Resize debouncer. An optional commit callback can defer a size that could not be applied yet. */
 export function createResizeDebouncer({ delayMs = RESIZE_DEBOUNCE.delayMs, maxWaitMs = RESIZE_DEBOUNCE.maxWaitMs } = {}) {
   const delay = Number.isFinite(delayMs) && delayMs >= 0 ? delayMs : RESIZE_DEBOUNCE.delayMs;
   const maxWait = Number.isFinite(maxWaitMs) && maxWaitMs >= delay ? maxWaitMs : Math.max(delay, RESIZE_DEBOUNCE.maxWaitMs);
   let applied = null, pending = null, firstSeen = null, lastChange = null;
   const same = (a, b) => Boolean(a) && Boolean(b) && a.width === b.width && a.height === b.height && a.pixelRatio === b.pixelRatio;
   const copy = z => ({ width: z.width, height: z.height, pixelRatio: z.pixelRatio });
-  const take = () => { applied = pending; pending = null; firstSeen = null; lastChange = null; return { apply: applied, pending: false }; };
+  const take = commit => {
+    if (commit?.(pending) === false) return { apply: null, pending: true };
+    applied = pending; pending = null; firstSeen = null; lastChange = null;
+    return { apply: applied, pending: false };
+  };
   return {
-    update(size, nowMs) {
+    update(size, nowMs, commit) {
       if (!size || !(size.width > 0 && size.height > 0)) return { apply: null, pending: pending !== null };
-      if (applied === null) { pending = copy(size); return take(); }
+      if (applied === null) { pending = copy(size); return take(commit); }
       if (same(size, applied)) { pending = null; firstSeen = null; lastChange = null; return { apply: null, pending: false }; }
-      if (!Number.isFinite(nowMs)) { pending = copy(size); return take(); }
+      if (!Number.isFinite(nowMs)) { pending = copy(size); return take(commit); }
       if (!same(size, pending)) { pending = copy(size); lastChange = nowMs; if (firstSeen === null) firstSeen = nowMs; }
-      if (nowMs - lastChange >= delay || nowMs - firstSeen >= maxWait) return take();
+      if (nowMs - lastChange >= delay || nowMs - firstSeen >= maxWait) return take(commit);
       return { apply: null, pending: true };
     },
     get applied() { return applied; },
@@ -7055,6 +7059,7 @@ export function start(params = {}) {
     if (sequenceStatus && sequenceStatus.textContent !== message) sequenceStatus.textContent = message;
   }
   let readJointRig = null, lastDrawSeconds = 0;
+  let lastLiveDrawAt = null, lastSlowWebGLAt = -Infinity;
   let jointView = null, motionCamera = null, pendingCameraPose = null, trackedJoints = null, trackedLeftArm = null, trackedLeftHand = null, trackedRightHand = null;
   let liveBodyBlend = null;
   let cameraOpenAfterUnlock = null;
@@ -7982,6 +7987,10 @@ export function start(params = {}) {
     // Context loss freezes drawing without changing shell mode. Discard input on both flag transitions;
     // lastMs remains unchanged here so the existing wall-clock pulse aging is retained on restoration.
     if (before.contextLost !== after.contextLost) cancelPendingGameplay(after.contextLost ? 'context-lost' : 'context-restored');
+    if (!shellIsPlaying(after) || before.contextLost !== after.contextLost) {
+      lastLiveDrawAt = null;
+      lastSlowWebGLAt = -Infinity;
+    }
     if (mirrorBackend && after.contextLost && !before.contextLost) {
       // Loss can arrive with C open and idle, a modal above the notice, or the pointer captured.
       jointView?.close();
@@ -8418,6 +8427,11 @@ export function start(params = {}) {
 
   if (cameraOpen) {
     motionCamera = createCameraCapture({host:doc.body,onPose:applyTrackedPose,openForecast:openMovementForecast,
+      useSessionDrawing() {
+        if (!wholeArmOption && clockMs() - lastSlowWebGLAt <= 3000 &&
+            sceneFn('useCameraCanvas')) return callScene('useCameraCanvas');
+        return null;
+      },
       returnFocus() {if (gameReady() && shellIsPlaying(shellState)) canvas.focus({preventScroll:true});}});
     if (takeRecorder) {
       takeRecorder.hidden = false;
@@ -9215,6 +9229,7 @@ export function start(params = {}) {
       simState = sim.initialState();
       syncActivityPause();
       const resizer = createResizeDebouncer(mobileDisplay(view) ? {delayMs: 0, maxWaitMs: 0} : resizeDebounce || {});
+      const applySceneSize = size => scene.resize({ ...size, fovYDeg: sim.fovFor(size.width / size.height) });
       const announcer = createAnnouncer();
       let anchors = null, frameMs = null;
       let brainHit = false, raycastKey = null, raycastAt = -Infinity;
@@ -10385,6 +10400,34 @@ export function start(params = {}) {
       // 25 November 2026 (section 213, LIMB_CUE): the place of the tutorial's ring for the chosen limb: a point of the
       // limb where a press takes that limb (this frame's own pick), found one try a frame and asked again every
       // checkFrames; nothing is picked while something is held, a button is down or the camera is on its way.
+      const motorCueOffsets = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1],
+        [-2, 0], [2, 0], [0, -2], [0, 2]];
+      let motorCuePick = null;
+      function touchMotorCue(point, regionId, width, height, now) {
+        const x = Math.round(point.x * width), y = Math.round(point.y * height);
+        const key = `${regionId}|${width}|${height}|${x}|${y}|${camSceneKey}`;
+        const cueAt = offset => !offset ? null : offset[0] === 0 && offset[1] === 0 ? point
+          : { ...point, x: (x + offset[0]) / width, y: (y + offset[1]) / height };
+        // Recheck a fixed projection periodically so a body part can still obscure this point.
+        if (motorCuePick?.key === key && now - motorCuePick.checkedAt < 120) return cueAt(motorCuePick.offset);
+        const reachesArea = (px, py) => {
+          if (px <= 0 || px >= width || py <= 0 || py >= height) return false;
+          const hit = targetsAt(px, py);
+          return !hit?.arrow && hit?.front?.item === 'brain' && hit.front.kind === 'area' && hit.front.regionId === regionId;
+        };
+        // Use the ordinary visible/front picker. A fractional projected anchor can round to glass.
+        const previous = motorCuePick?.key === key ? motorCuePick.offset : null;
+        let offset = previous && reachesArea(x + previous[0], y + previous[1]) ? previous : null;
+        if (!offset && (!previous || previous[0] !== 0 || previous[1] !== 0) && reachesArea(x, y)) offset = [0, 0];
+        if (!offset) offset = motorCueOffsets.find(([dx, dy]) => {
+          const px = x + dx, py = y + dy, half = 0.5;
+          return reachesArea(px, py) && reachesArea(px - half, py) && reachesArea(px + half, py)
+            && reachesArea(px, py - half) && reachesArea(px, py + half);
+        });
+        motorCuePick = { key, checkedAt: now, offset };
+        return cueAt(offset);
+      }
+
       const LIMB_CUE_RECIPES = limbCueRecipes();
       let limbCueSt = { limb: null, idx: 0, found: null, checkedAt: -Infinity, tries: 0 };
       function limbCuePath(limb, ends, o) {
@@ -12825,10 +12868,9 @@ export function start(params = {}) {
         const t0 = perf ? perf.now() : null;
         const measured = scene.measure();
         if (!(measured.width > 0 && measured.height > 0)) return false; // hidden canvas: nothing to fit or draw
-        const rs = resizer.update(measured, now);
+        // Keep the previous fit until the scene has applied the new buffers and projection together.
+        const rs = resizer.update(measured, now, applySceneSize);
         if (rs.apply) {
-          // The camera uses the same effective (narrow-layout) FOV as the simulation's fit and framing.
-          scene.resize({ ...rs.apply, fovYDeg: sim.fovFor(rs.apply.width / rs.apply.height) });
           appliedSize = rs.apply;
           // R4-scene: the orbit arrows keep clear of the arm over its whole A/D x W/S range at the default look.
           if (sceneFn('setArmEnvelope') && typeof sim.armEnvelope === 'function') {
@@ -12836,6 +12878,7 @@ export function start(params = {}) {
           }
         }
         const size = appliedSize;
+        if (!size) return false;
         const live = fixed === true || shellIsPlaying(shellState);
         // Frozen (intro / Esc overlay): no input is consumed and no simulated time passes. Draw only the first frame,
         // an applied resize (a silent reframe) or an explicit render request (settings, reset).
@@ -15018,8 +15061,10 @@ export function start(params = {}) {
             const selectedLimb = chosenLimb();
             const targeted = step === 'lookStrip' || step === 'pressArea'
               ? sim.guideMotorTarget(camPose, out.brainTransform, camPose.viewFovYDeg || holdFov(), aspect, out.gaze?.regionId) : null;
-            const motor = targeted ? guidePoint(targeted.world, targeted.area.label || targeted.area.id,
+            const projectedMotor = targeted ? guidePoint(targeted.world, targeted.area.label || targeted.area.id,
               mods.colors?.areaColorCss?.(targeted.area.id)) : null;
+            const motor = projectedMotor && touchTutorial && size.width <= 440 && size.width < size.height
+              ? touchMotorCue(projectedMotor, targeted.area.id, size.width, size.height, now) : projectedMotor;
             const limbKeysStep = step === 'chooseLimb' || step === 'aimJoint' || step === 'moveHand' || step === 'dragLimb';
             // (section 213, LIMB_CUE: on the limb where a press takes it; the wrist or ankle as projected until such a
             // place is found, and when none is)
@@ -15179,6 +15224,13 @@ export function start(params = {}) {
         // event from supplied link data. The feature remains available; visibility/guide completion stays unverified.
         glowRendered = glowWired && sceneFn('glowLinkState') ? callScene('glowLinkState') : null;
         frames++;
+        if (live && fixed !== true && scene.webglDrawing) {
+          if (lastLiveDrawAt !== null && now - lastLiveDrawAt >= 100) lastSlowWebGLAt = now;
+          lastLiveDrawAt = now;
+        } else {
+          lastLiveDrawAt = null;
+          lastSlowWebGLAt = -Infinity;
+        }
         lastDrawSeconds = now / 1000;
         startPose.fresh = false; // a picture has now been shown at this window size (START_POSE_SEARCH)
         lastGoodCam = cam; // the camera state this drawn frame used (a refused change of view is undone to it)

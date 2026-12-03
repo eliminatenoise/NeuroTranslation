@@ -77,15 +77,15 @@ function descriptionLink(prompt, id, add) {
 const WORDS_FONT = Object.freeze({ font: '600 12px system-ui, sans-serif', lineHeight: 14.4, padX: 5, padY: 2, maxRem: 13, maxVw: 0.34 });
 let measureCtx = null;
 const wordsSizes = new Map();
-function wordsSize(doc, text, viewWidth) {
-  const key = text + '|' + viewWidth;
+function wordsSize(doc, text, viewWidth, maxVw = WORDS_FONT.maxVw) {
+  const key = text + '|' + viewWidth + '|' + maxVw;
   const known = wordsSizes.get(key);
   if (known) return known;
   try {
     if (!measureCtx) { const c = doc && typeof doc.createElement === 'function' ? doc.createElement('canvas') : null; measureCtx = c && typeof c.getContext === 'function' ? c.getContext('2d') : null; }
     if (!measureCtx || typeof measureCtx.measureText !== 'function') return null;
     measureCtx.font = WORDS_FONT.font;
-    const textW = measureCtx.measureText(text).width, maxW = Math.min(WORDS_FONT.maxRem * 16, WORDS_FONT.maxVw * viewWidth);
+    const textW = measureCtx.measureText(text).width, maxW = Math.min(WORDS_FONT.maxRem * 16, maxVw * viewWidth);
     if (!(textW > 0)) return null;
     const lines = Math.max(1, Math.ceil(textW / Math.max(1, maxW - 2 * WORDS_FONT.padX)));
     const size = { w: Math.ceil(Math.min(textW + 2 * WORDS_FONT.padX, maxW)), h: Math.ceil(lines * WORDS_FONT.lineHeight + 2 * WORDS_FONT.padY) };
@@ -117,9 +117,9 @@ export const CUE_APART = Object.freeze({ on: true, ringWeight: 4, wordsWeight: 8
  * boxes again at once; a ring that follows a turning view goes a few px a frame and is left to the tip's usual reading). */
 export const CUE_MOVED_PX = 8;
 
-// The first motor target can sit above a full-width tutorial on a compact phone.
-// Give its caption a second search below the card if all nearby positions are covered.
-const PORTRAIT_MOTOR_WORDS = Object.freeze({ ...CUE_WORDS, maxGapPx: 112 });
+// Compact portrait captions use either side of the motor ring to stay close to it.
+const PORTRAIT_MOTOR_WORDS = Object.freeze({ ...CUE_WORDS, topPx: 4, gapPx: 4, maxGapPx: 29,
+  stepXPx: 2, stepYPx: 2, sameHalf: false });
 
 function marker(layer, name) {
   const node = element(layer, 'span', 'ns-guide-mark ns-guide-mark-' + name);
@@ -136,7 +136,7 @@ function marker(layer, name) {
   // (pass 3) the side the words have, the side they last left and until which placement it is avoided
   let side = '', leftSide = '', avoidUntil = 0, placements = 0;
   let movedX = NaN, movedY = NaN, moves = 0; // (CUE_MOVED_PX: the words' place from the ring when last counted as moved)
-  const keep = { dx: NaN, dy: NaN }, placed = {}, placedWithRoom = {};
+  const keep = { dx: NaN, dy: NaN }, placed = {};
   function forget() { kx = NaN; keepDx = NaN; keepDy = NaN; prevX = NaN; prevY = NaN; side = ''; leftSide = ''; avoidUntil = 0; movedX = NaN; movedY = NaN; }
   function unplace() {
     forget();
@@ -153,6 +153,7 @@ function marker(layer, name) {
       unplace(); return;
     }
     const step = place.step || '';
+    const compactMotor = name === 'motor' && place.width <= 440 && place.width < place.height;
     if (caption !== sCaption || place.width !== sWidth || place.height !== sHeight || step !== sStep) {
       // (a new step or size: the words' place is chosen afresh; pass 3, CUE_WORDS.keepAcross: a new caption alone keeps
       // it, the edge nearer the ring where it was: beside the ring on the left, the right edge; otherwise the left edge
@@ -165,7 +166,7 @@ function marker(layer, name) {
       // page: the caption changes as the look crosses the strip, and a read there laid the page out again in the middle
       // of the frame, which the frame table's look phase showed)
       if (!(ringHalf > 0)) { ringHalf = node.offsetWidth / 2; ringHalfY = node.offsetHeight / 2; ringEdge = node.clientLeft || 0; ringEdgeY = node.clientTop || 0; }
-      const size = wordsSize(node.ownerDocument, caption, place.width);
+      const size = wordsSize(node.ownerDocument, caption, place.width, compactMotor ? 0.44 : undefined);
       wordsW = size ? size.w : label.offsetWidth; wordsH = size ? size.h : label.offsetHeight;
       if (across && oldW > 0 && oldH > 0) {
         keepDx += (oldSide === 'left' ? -1 : 1) * (wordsW - oldW) / 2;
@@ -184,15 +185,19 @@ function marker(layer, name) {
     const placement = { x, y, ringHalfPx: ringHalf, ringHalfYPx: ringHalfY, w: wordsW, h: wordsH, width: place.width, height: place.height,
       keepOut: place.keepOut.boxes, keep: Number.isFinite(keepDx) ? keep : null, half, out: placed, lagDx, lagDy,
       avoid: leftSide && placements <= avoidUntil ? leftSide : null };
-    let b = placeCueWords(placement);
-    if (!b?.clear && name === 'motor' && place.width <= 440 && place.width < place.height) {
-      const farther = placeCueWords({ ...placement, rules: PORTRAIT_MOTOR_WORDS, out: placedWithRoom });
-      if (farther?.clear) b = farther;
-    }
+    if (compactMotor) placement.rules = PORTRAIT_MOTOR_WORDS;
+    const b = placeCueWords(placement);
     const coveredByControls = place.keepOut.boxes.some(box => box.touchPanel && (!b ||
       (b.x0 < box.x1 && b.x1 > box.x0 && b.y0 < box.y1 && b.y1 > box.y0)));
-    const visibility = coveredByControls ? 'hidden' : '';
+    const hidden = coveredByControls || (compactMotor && !b?.clear);
+    const visibility = hidden ? 'hidden' : '';
     if (label.style.visibility !== visibility) label.style.visibility = visibility;
+    if (compactMotor && hidden) {
+      // Keep the failed placement's key so stationary frames do not repeat the search.
+      wordsBox.x1 = wordsBox.x0;
+      keepDx = NaN; keepDy = NaN;
+      return;
+    }
     if (!b || coveredByControls) { unplace(); return; }
     wordsBox.x0 = b.x0; wordsBox.y0 = b.y0; wordsBox.x1 = b.x1; wordsBox.y1 = b.y1; wordsBox.on = true;
     if (!(Math.abs(b.x0 - x - movedX) <= CUE_MOVED_PX && Math.abs(b.y0 - y - movedY) <= CUE_MOVED_PX) || Math.abs(lagDx) > CUE_MOVED_PX || Math.abs(lagDy) > CUE_MOVED_PX) { movedX = b.x0 - x; movedY = b.y0 - y; moves++; }
