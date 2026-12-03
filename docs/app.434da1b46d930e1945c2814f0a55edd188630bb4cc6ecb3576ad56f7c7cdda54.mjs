@@ -1,10 +1,10 @@
-import {parsePacket,parseCsv,validatePacket,combinePackets,summarizePackets,alignPackets,examplePacket,stringifyRecording} from './core.9f92b578af10686c9f83b1a1316b9e11e1b4e01b517c5a3212a021f19752f7ec.mjs';
-import {normalizeFinite,buildPlotSegments} from './plot.9f92b578af10686c9f83b1a1316b9e11e1b4e01b517c5a3212a021f19752f7ec.mjs';
-import {toPolicyEnvelope} from './packet-policy-bridge.9f92b578af10686c9f83b1a1316b9e11e1b4e01b517c5a3212a021f19752f7ec.mjs';
-import {evaluate as evaluateMetadata} from './compat-policy.9f92b578af10686c9f83b1a1316b9e11e1b4e01b517c5a3212a021f19752f7ec.mjs';
-import {renderMetadataReport} from './policy-report-view.9f92b578af10686c9f83b1a1316b9e11e1b4e01b517c5a3212a021f19752f7ec.mjs';
-import {createPalmReplay} from './replay-view.9f92b578af10686c9f83b1a1316b9e11e1b4e01b517c5a3212a021f19752f7ec.mjs';
-import {showCalibrationStudy} from './calibration-view.9f92b578af10686c9f83b1a1316b9e11e1b4e01b517c5a3212a021f19752f7ec.mjs';
+import {parsePacket,parseCsv,validatePacket,combinePackets,summarizePackets,alignPackets,examplePacket,stringifyRecording} from './core.434da1b46d930e1945c2814f0a55edd188630bb4cc6ecb3576ad56f7c7cdda54.mjs';
+import {normalizeFinite,buildPlotSegments} from './plot.434da1b46d930e1945c2814f0a55edd188630bb4cc6ecb3576ad56f7c7cdda54.mjs';
+import {toPolicyEnvelope} from './packet-policy-bridge.434da1b46d930e1945c2814f0a55edd188630bb4cc6ecb3576ad56f7c7cdda54.mjs';
+import {evaluate as evaluateMetadata} from './compat-policy.434da1b46d930e1945c2814f0a55edd188630bb4cc6ecb3576ad56f7c7cdda54.mjs';
+import {renderMetadataReport} from './policy-report-view.434da1b46d930e1945c2814f0a55edd188630bb4cc6ecb3576ad56f7c7cdda54.mjs';
+import {createPalmReplay} from './replay-view.434da1b46d930e1945c2814f0a55edd188630bb4cc6ecb3576ad56f7c7cdda54.mjs';
+import {showCalibrationStudy} from './calibration-view.434da1b46d930e1945c2814f0a55edd188630bb4cc6ecb3576ad56f7c7cdda54.mjs';
 
 const $=id=>document.getElementById(id);
 const colors={neural:'#7757d8',muscle:'#cd6446',displacement:'#287dba',mechanics:'#278476'};
@@ -243,7 +243,13 @@ function setCsvMode(enabled){
   for(const control of fields.querySelectorAll('input,select'))control.disabled=!enabled;
 }
 setCsvMode(false);
-$('load-example').addEventListener('click',loadExample);$('import-open').addEventListener('click',openImport);$('add-source').addEventListener('click',openImport);$('import-close').addEventListener('click',()=>$('import-dialog').close());
+$('load-example').addEventListener('click', () => {
+  loadExample();
+  const heading = $('signal-explorer');
+  heading.focus({preventScroll: true});
+  heading.scrollIntoView({behavior: 'instant', block: 'start'});
+});
+$('import-open').addEventListener('click',openImport);$('add-source').addEventListener('click',openImport);$('import-close').addEventListener('click',()=>$('import-dialog').close());
 $('clear-all').addEventListener('click',()=>{state.packets=[];clearAlignment();render();message('Recordings cleared.');});
 $('file').addEventListener('change',()=>setCsvMode(Boolean($('file').files[0]?.name.toLowerCase().endsWith('.csv'))));
 $('import-form').addEventListener('submit',async event=>{
@@ -289,7 +295,7 @@ $('export-metadata').addEventListener('click',()=>{if(state.metadata)download('n
 $('download-template').addEventListener('click',()=>download('neurotranslator-example.json',examplePacket()));
 window.addEventListener('resize',drawTraces);
 async function catalogue(){
-  try{const response=await fetch('datasets.9f92b578af10686c9f83b1a1316b9e11e1b4e01b517c5a3212a021f19752f7ec.json');if(!response.ok)return;const data=await response.json();for(const d of data.datasets||data){const card=element('article','dataset-card');card.append(element('h3','',d.name),element('p','',d.modalities?.join(' · ')||d.modality||''),element('p','',d.description||d.coverage||''),element('p','catalogue-limit',d.limit||d.pairingLimit||''));card.append(element('p','',`Reference metadata · ${(d.license||[]).join(', ')} · recordings not included`));if(d.url&&/^https:\/\//i.test(d.url)){const link=element('a','',`Source ↗`);link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';card.append(link);}$('catalogue-list').append(card);}$('catalogue-section').hidden=!$('catalogue-list').children.length;}catch{/* Optional catalogue is independent of data import and alignment. */}
+  try{const response=await fetch('datasets.434da1b46d930e1945c2814f0a55edd188630bb4cc6ecb3576ad56f7c7cdda54.json');if(!response.ok)return;const data=await response.json();for(const d of data.datasets||data){const card=element('article','dataset-card');card.append(element('h3','',d.name),element('p','',d.modalities?.join(' · ')||d.modality||''),element('p','',d.description||d.coverage||''),element('p','catalogue-limit',d.limit||d.pairingLimit||''));card.append(element('p','',`Reference metadata · ${(d.license||[]).join(', ')} · recordings not included`));if(d.url&&/^https:\/\//i.test(d.url)){const link=element('a','',`Source ↗`);link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';card.append(link);}$('catalogue-list').append(card);}$('catalogue-section').hidden=!$('catalogue-list').children.length;}catch{/* Optional catalogue is independent of data import and alignment. */}
 }
 loadExample();catalogue();showCalibrationStudy();
 

@@ -123,6 +123,18 @@
 }
 .wrist-links { margin-top: 6px; gap: 0 16px; font-size: 14px; }
 .wrist-links a { padding-inline: 0; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 12px; }
+.intro .wrist-links { grid-column: 1 / -1; margin-top: 0; }
+.introactions { flex-wrap: wrap; }
+#signal-explorer { scroll-margin-top: 1rem; }
+#signal-explorer:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+@media (min-width: 501px) {
+  .topbar { height: auto; min-height: 76px; }
+}
+@media (max-width: 700px) {
+  .intro { grid-template-columns: minmax(0, 1fr); }
+  .introactions { margin-top: 0; }
+}
 @media (max-width: 840px) {
   .local-status { display: none; }
 }

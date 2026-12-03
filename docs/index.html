@@ -5,7 +5,7 @@
   <title>NeuroTranslator</title>
   <meta name="description" content="Inspect and align neural, muscle, movement and mechanics recordings. Keep their clocks, units and provenance in view.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b5bff'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial,sans-serif' font-size='46' font-weight='700' fill='white'%3EN%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.9f92b578af10686c9f83b1a1316b9e11e1b4e01b517c5a3212a021f19752f7ec.css">
+  <link rel="stylesheet" href="style.434da1b46d930e1945c2814f0a55edd188630bb4cc6ecb3576ad56f7c7cdda54.css">
 <link rel="describedby" type="application/json" title="Machine-readable resources (JSON)" href="https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json">
 </head>
 <body>
@@ -14,6 +14,7 @@
     <div class="topmeta">
       <span class="local-status"><span class="statusdot" aria-hidden="true"></span>Files stay in this browser</span>
       <nav class="section-links" aria-label="On this page">
+        <a href="#signal-explorer">Signal explorer</a>
         <a href="./joint-alpha/" data-pages-href="./joint-alpha/">Joint alpha demo</a>
         <a href="#palm-replay">Palm replay</a>
         <a href="#personal-calibration">Calibration</a>
@@ -25,38 +26,38 @@
     <section class="intro">
       <div>
         <p class="eyebrow">NEURAL · MUSCLE · MOVEMENT · MECHANICS</p><h1>Movement forecasts and recordings</h1><p class="introtext">Open a study below to compare a forecast with measurements. To inspect signals directly, load the example or import your own recording.</p>
-        <nav class="section-links wrist-links" aria-label="Study recordings">
-          <a href="./first-use-body/index.html" data-pages-href="./first-use-body/index.html">Forecast a moving body</a>
-
-          <a href="./next-neuron-prediction/index.html" data-pages-href="./next-neuron-prediction/index.html">Try Next Neuron Prediction</a>
-
-          <a href="./cross-person-wrist/index.html" data-pages-href="./cross-person-wrist/index.html">Try the forecast on a different body</a>
-          <a href="./human-wrist/index.html" data-pages-href="./human-wrist/index.html">Forecast both wrists on a second day</a>
-          <a href="./reach-feedback/one-week/index.html" data-pages-href="./reach-feedback/one-week/index.html">Try the reach forecast one week later</a>
-          <a href="./reach-feedback/index.html" data-pages-href="./reach-feedback/index.html">Forecast a reach and later cortical activity</a>
-          <a href="./cylinder-rotation/index.html" data-pages-href="./cylinder-rotation/index.html">Forecast how a cylinder turns</a>
-          <a href="./target-reach/index.html" data-pages-href="./target-reach/index.html">Move a cylinder to a target</a>
-          <a href="./contact-forecast/index.html" data-pages-href="./contact-forecast/index.html">Forecast next-day brain activity</a>
-          <a href="./cortical-reach/index.html" data-pages-href="./cortical-reach/index.html">Forecast a push and a reach</a>
-          <a href="./muscle-spindle/index.html" data-pages-href="./muscle-spindle/index.html">Forecast sensory spikes during a stretch</a>
-          <a href="./cross-limb-movement/index.html" data-pages-href="./cross-limb-movement/index.html">Forecast wrist and sacrum movement</a>
-          <a href="./muscle-and-motion/index.html" data-pages-href="./muscle-and-motion/index.html">Forecast leg-muscle activity and pelvic movement</a>
-          <a href="./visual-balance/index.html" data-pages-href="./visual-balance/index.html">Forecast balance after a visual rotation</a>
-          <a href="./walking-instructions/index.html" data-pages-href="./walking-instructions/index.html">Change the walking instruction</a>
-          <a href="./heel-and-force/index.html" data-pages-href="./heel-and-force/index.html">Forecast a heel marker and the force underfoot</a>
-          <a href="./pedal-load/index.html" data-pages-href="./pedal-load/index.html">Forecast the next pedal reading</a>
-          <a href="./muscle-tracking/index.html" data-pages-href="./muscle-tracking/index.html">Forecast a change in muscle length</a>
-          <a href="./back-rotation/index.html" data-pages-href="./back-rotation/index.html">Forecast back sensor rotation</a>
-          <a href="./cervical-forecast/index.html" data-pages-href="./cervical-forecast/index.html">Forecast the neck electrode reading</a>
-          <a href="./scalp-forecast/index.html" data-pages-href="./scalp-forecast/index.html">Test scalp and eye readings in an arm forecast</a>
-          <a href="./arm-transfer/index.html" data-pages-href="./arm-transfer/index.html">Forecast movement in a new person</a>
-          <a href="./shared-motion/index.html#cued-arm" data-pages-href="./shared-motion/index.html#cued-arm">Give the model an arm instruction</a>
-          <a href="./walking-landmarks/index.html" data-pages-href="./walking-landmarks/index.html">Try the six-point walking forecast</a>
-          <a href="#study-readers">Choose a study reader</a>
-          <a href="./START.html" data-pages-href="./START.html">Start page: examples, recordings and downloads</a>
-        </nav>
       </div>
       <div class="introactions"><button class="button secondary" id="load-example">Load invented example</button><button class="button primary" id="import-open">＋ Import recordings</button></div>
+      <nav class="section-links wrist-links" aria-label="Study recordings">
+        <a href="./first-use-body/index.html" data-pages-href="./first-use-body/index.html">Forecast a moving body</a>
+
+        <a href="./next-neuron-prediction/index.html" data-pages-href="./next-neuron-prediction/index.html">Try Next Neuron Prediction</a>
+
+        <a href="./cross-person-wrist/index.html" data-pages-href="./cross-person-wrist/index.html">Try the forecast on a different body</a>
+        <a href="./human-wrist/index.html" data-pages-href="./human-wrist/index.html">Forecast both wrists on a second day</a>
+        <a href="./reach-feedback/one-week/index.html" data-pages-href="./reach-feedback/one-week/index.html">Try the reach forecast one week later</a>
+        <a href="./reach-feedback/index.html" data-pages-href="./reach-feedback/index.html">Forecast a reach and later cortical activity</a>
+        <a href="./cylinder-rotation/index.html" data-pages-href="./cylinder-rotation/index.html">Forecast how a cylinder turns</a>
+        <a href="./target-reach/index.html" data-pages-href="./target-reach/index.html">Move a cylinder to a target</a>
+        <a href="./contact-forecast/index.html" data-pages-href="./contact-forecast/index.html">Forecast next-day brain activity</a>
+        <a href="./cortical-reach/index.html" data-pages-href="./cortical-reach/index.html">Forecast a push and a reach</a>
+        <a href="./muscle-spindle/index.html" data-pages-href="./muscle-spindle/index.html">Forecast sensory spikes during a stretch</a>
+        <a href="./cross-limb-movement/index.html" data-pages-href="./cross-limb-movement/index.html">Forecast wrist and sacrum movement</a>
+        <a href="./muscle-and-motion/index.html" data-pages-href="./muscle-and-motion/index.html">Forecast leg-muscle activity and pelvic movement</a>
+        <a href="./visual-balance/index.html" data-pages-href="./visual-balance/index.html">Forecast balance after a visual rotation</a>
+        <a href="./walking-instructions/index.html" data-pages-href="./walking-instructions/index.html">Change the walking instruction</a>
+        <a href="./heel-and-force/index.html" data-pages-href="./heel-and-force/index.html">Forecast a heel marker and the force underfoot</a>
+        <a href="./pedal-load/index.html" data-pages-href="./pedal-load/index.html">Forecast the next pedal reading</a>
+        <a href="./muscle-tracking/index.html" data-pages-href="./muscle-tracking/index.html">Forecast a change in muscle length</a>
+        <a href="./back-rotation/index.html" data-pages-href="./back-rotation/index.html">Forecast back sensor rotation</a>
+        <a href="./cervical-forecast/index.html" data-pages-href="./cervical-forecast/index.html">Forecast the neck electrode reading</a>
+        <a href="./scalp-forecast/index.html" data-pages-href="./scalp-forecast/index.html">Test scalp and eye readings in an arm forecast</a>
+        <a href="./arm-transfer/index.html" data-pages-href="./arm-transfer/index.html">Forecast movement in a new person</a>
+        <a href="./shared-motion/index.html#cued-arm" data-pages-href="./shared-motion/index.html#cued-arm">Give the model an arm instruction</a>
+        <a href="./walking-landmarks/index.html" data-pages-href="./walking-landmarks/index.html">Try the six-point walking forecast</a>
+        <a href="#study-readers">Choose a study reader</a>
+        <a href="./START.html" data-pages-href="./START.html">Start page: examples, recordings and downloads</a>
+      </nav>
     </section>
     <div class="notice" id="example-notice"><span class="notice-icon">i</span><p><strong>Constructed example.</strong> This example shows invented signals supplied to test the interface.</p><button id="clear-all" class="textbutton">Clear example</button></div>
     <section class="study-readers" id="study-readers" aria-labelledby="study-readers-title">
@@ -365,7 +366,7 @@
         <div class="coverage"><p class="eyebrow">NEURAL COVERAGE</p><div id="neural-coverage"></div><p class="quiet coverage-note">Coverage comes from declared streams. A brain recording does not establish activity elsewhere in the body.</p></div>
       </aside>
       <div class="signal-pane">
-        <div class="signal-heading"><div><h2>Signal explorer</h2><p id="alignment-caption">Inspect each recording on its own clock.</p></div><span class="mode-badge" id="mode-badge">Original samples</span></div>
+        <div class="signal-heading"><div><h2 id="signal-explorer" tabindex="-1">Signal explorer</h2><p id="alignment-caption">Inspect each recording on its own clock.</p></div><span class="mode-badge" id="mode-badge">Original samples</span></div>
         <div class="alignment-controls">
           <label>Method<select id="method"><option value="linear">Linear interpolation</option><option value="nearest">Nearest sample</option></select></label>
           <label>Step <span class="quiet">s</span><input id="step" type="number" value="0.02" min="0.001" step="0.01"></label>
@@ -538,6 +539,6 @@
     document.getElementById("study-choice-label").hidden = false;
     showStudy();
   </script>
-  <script type="module" src="app.9f92b578af10686c9f83b1a1316b9e11e1b4e01b517c5a3212a021f19752f7ec.mjs"></script>
+  <script type="module" src="app.434da1b46d930e1945c2814f0a55edd188630bb4cc6ecb3576ad56f7c7cdda54.mjs"></script>
 </body>
 </html>

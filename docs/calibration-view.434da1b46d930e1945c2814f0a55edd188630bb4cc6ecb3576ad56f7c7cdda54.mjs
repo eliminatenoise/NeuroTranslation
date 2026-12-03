@@ -38,7 +38,7 @@ export async function showCalibrationStudy() {
   const byId = id => document.getElementById(id);
   const status = byId('calibration-status');
   try {
-    const response = await fetch('./calibration-summary.9f92b578af10686c9f83b1a1316b9e11e1b4e01b517c5a3212a021f19752f7ec.json');
+    const response = await fetch('./calibration-summary.434da1b46d930e1945c2814f0a55edd188630bb4cc6ecb3576ad56f7c7cdda54.json');
     if (!response.ok) throw new Error('Archived results unavailable');
     const study = await response.json();
     const people = Object.entries(study.participants ?? {});

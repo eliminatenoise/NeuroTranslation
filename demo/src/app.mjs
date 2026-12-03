@@ -243,7 +243,13 @@ function setCsvMode(enabled){
   for(const control of fields.querySelectorAll('input,select'))control.disabled=!enabled;
 }
 setCsvMode(false);
-$('load-example').addEventListener('click',loadExample);$('import-open').addEventListener('click',openImport);$('add-source').addEventListener('click',openImport);$('import-close').addEventListener('click',()=>$('import-dialog').close());
+$('load-example').addEventListener('click', () => {
+  loadExample();
+  const heading = $('signal-explorer');
+  heading.focus({preventScroll: true});
+  heading.scrollIntoView({behavior: 'instant', block: 'start'});
+});
+$('import-open').addEventListener('click',openImport);$('add-source').addEventListener('click',openImport);$('import-close').addEventListener('click',()=>$('import-dialog').close());
 $('clear-all').addEventListener('click',()=>{state.packets=[];clearAlignment();render();message('Recordings cleared.');});
 $('file').addEventListener('change',()=>setCsvMode(Boolean($('file').files[0]?.name.toLowerCase().endsWith('.csv'))));
 $('import-form').addEventListener('submit',async event=>{
