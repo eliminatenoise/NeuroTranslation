@@ -121,7 +121,8 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
   let manifestRequest;
   let searchVersion = 0;
   let cancelPendingStudy;
-  const generated = bindWordMotion(dialog.querySelector('[data-word-motion]'), () => dismiss());
+  const generatedPanel = dialog.querySelector('[data-word-motion]');
+  const generated = bindWordMotion(generatedPanel, () => dismiss());
 
   async function playArchive(request, reply) {
     clearSearch();
@@ -862,7 +863,10 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     clearSearch();
     field.value = '';
     message.textContent = '';
-    if (dialog.open && (cancelPendingStudy || !gripPanel.hidden || !wristPanel.hidden || !dialog.querySelector('[data-reach-study]').hidden)) dismiss(null, false);
+    if (dialog.open && (cancelPendingStudy || !gripPanel.hidden || !wristPanel.hidden ||
+        !generatedPanel.hidden || !dialog.querySelector('[data-reach-study]').hidden)) {
+      dismiss(null, false);
+    }
     named.clear();
   }
   on(win, 'pagehide', clearSession);
