@@ -1065,7 +1065,11 @@ export function isPanelShortcut(event, code) {
   if (event.code !== code || event.defaultPrevented || event.repeat || event.isComposing ||
       event.ctrlKey || event.metaKey || event.altKey) return false;
   const target = event.target;
-  if (target?.isContentEditable || target?.closest?.('dialog[open]') || insideGamePanel(target)) return false;
+  if (target?.isContentEditable || target?.closest?.('dialog[open]')) return false;
+  // C moves focus here. Keep C and F available from camera buttons, while leaving fields to the browser.
+  const cameraPanel = target?.closest?.('#ns-motion-camera:not([hidden])');
+  if (cameraPanel) return target === cameraPanel || Boolean(target.closest('button:not(:disabled)'));
+  if (insideGamePanel(target)) return false;
   return !isPageControl(target) || Boolean(target?.closest?.('[data-ns-panel-shortcuts] button:not(:disabled)'));
 }
 
