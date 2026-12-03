@@ -33,8 +33,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "eb568ff8a56a81e22d108493a7269f5953c3d4db9b3fd949c413f28340beef8e",
-      "bytes": 150847
+      "sha256": "c347a682ca3698a059b5b51b2127a7204af04c89799ab366d6222505dc1ef8c4",
+      "bytes": 150831
     },
     {
       "path": "benchmarks/README.md",
@@ -6513,23 +6513,23 @@
     },
     {
       "path": "docs/previews/neurosurge/PLAYER-GUIDE-TECHNICAL.html",
-      "bytes": 55784,
-      "sha256": "fc82cc599f6993a603295b09e7cc0044bb9530cde580b405e20f43c24653e80b"
+      "bytes": 55776,
+      "sha256": "65ad8a692dc86024312950964e0ef66d08f08fd4145761d46cfc68ff9c32209c"
     },
     {
       "path": "docs/previews/neurosurge/PLAYER-GUIDE-TECHNICAL.md",
-      "bytes": 46731,
-      "sha256": "2b514850154339e6909b18dbc9bac8eefa662510e6b64676b3fb0dd1570b81bf"
+      "bytes": 46723,
+      "sha256": "daab40361707690a57a87e30de076e3d418b7f08b103dde67d75157e5561f2d2"
     },
     {
       "path": "docs/previews/neurosurge/PLAYER-GUIDE.html",
-      "bytes": 65794,
-      "sha256": "0b115332f24e699db51ba506f4ca42aae0b3eb84030776f30f87b847283f5185"
+      "bytes": 65786,
+      "sha256": "df662a61c85bfc7bdf6c60be5055a6566a7a112aba898578b439f0b32322928a"
     },
     {
       "path": "docs/previews/neurosurge/PLAYER-GUIDE.md",
-      "bytes": 54800,
-      "sha256": "88dbc9f2f40d2885cf59c4cc79fa4ce02c8a05eb600009a50eab602ba073e5aa"
+      "bytes": 54792,
+      "sha256": "daac423103d1424deef6baaadadf5cc3b604a2c871749a89de6505e3d0adbb4d"
     },
     {
       "path": "docs/previews/neurosurge/PREVIEW-NOTES.html",
@@ -6538,8 +6538,8 @@
     },
     {
       "path": "docs/previews/neurosurge/START.html",
-      "bytes": 6944,
-      "sha256": "38d7a07527b5595a12c1a4bdad41c7877078db27429e0bda675f87cbca3eb2ab"
+      "bytes": 6932,
+      "sha256": "308313ddd434ee0b50090c6bf02c3dac392df7a88452ac603551e20ad474cb6d"
     },
     {
       "path": "docs/previews/neurosurge/assets/player-guides/ACTIVITY-MAP.txt",
@@ -6613,28 +6613,38 @@
     },
     {
       "path": "docs/previews/neurosurge/index.html",
-      "bytes": 16547,
-      "sha256": "a1884434b248619af56e43aaeb58e6c600544114ecf0f3a92c8ca40f87df67cd"
+      "bytes": 16539,
+      "sha256": "7b253344bbb0b3e958dce8ab415b38c3b1818a750c22f78a18e5c7bf963d03dc"
     },
     {
       "path": "docs/previews/neurosurge/lite/README.md",
-      "bytes": 14700,
-      "sha256": "200df46c40a93ff0564707c15be29cfc62d47c7408b4ba132e588665978b36b3"
+      "bytes": 14696,
+      "sha256": "1352e2cc7ce934728f2a03e97c74ba2d933e3d5f5d23dbfedf78039f0f7e274d"
     },
     {
       "path": "docs/previews/neurosurge/lite/simple.html",
-      "bytes": 31521,
-      "sha256": "857d5191b98ff358b320d4c8f5aeb253963d5d6d9606fd2c0f01d93ae207bf42"
+      "bytes": 31517,
+      "sha256": "12d2c450244aaef9fe9204225882553f88e1b0bd0bc20e23ec5e389c15355355"
     },
     {
       "path": "docs/previews/neurosurge/lite/technical.html",
-      "bytes": 28786,
-      "sha256": "9b2fa136b5a83aa23e50702f14772ffc596df87ef7d463fe428a18ea13007ec0"
+      "bytes": 28782,
+      "sha256": "4a0bb9be9ecd3de29e00a055e32f937f5953bf4ffbad0eea45f1ffee6d3f59e9"
     },
     {
       "path": "docs/previews/neurosurge/manifest.json",
-      "bytes": 181789,
-      "sha256": "260325ba79dd1c98629a90584075add0a138fff0990a3b8676913870a725b74d"
+      "bytes": 182347,
+      "sha256": "bf2aab7689dcbe1bcac9bad1e3a41fc5ab94f3ae0754d06439a73ae91a5a063d"
+    },
+    {
+      "path": "docs/previews/neurosurge/recorded-viewer-controls-simple.md",
+      "bytes": 1298,
+      "sha256": "5aae7559da5d7eb251dbab4555302531fc769c345846776a5cefe62d629c73ee"
+    },
+    {
+      "path": "docs/previews/neurosurge/recorded-viewer-controls-technical.md",
+      "bytes": 745,
+      "sha256": "c789aef16258d5f6435128cd4c89b0227621edcb4d4bb4df684fcd0760764aca"
     },
     {
       "path": "docs/previews/neurosurge/scene/example/early-load.mjs",
@@ -6832,9 +6842,19 @@
       "sha256": "c7f1eb5a47058b671657391a3ea832e8f43fb74c5793aa50c7c63c7ac72a6754"
     },
     {
+      "path": "docs/previews/neurosurge/scene/src/joint/camera-contact/index.html",
+      "bytes": 3696,
+      "sha256": "1615b088d372a79a022f3942f36594ee53ab83f2dc402029213b88afd8dcfedd"
+    },
+    {
       "path": "docs/previews/neurosurge/scene/src/joint/camera-contact/rig-view.mjs",
-      "bytes": 6650,
-      "sha256": "404210386e11c614acac7f243b294363e2236d3daccc7ada7b8da0219aae205d"
+      "bytes": 7001,
+      "sha256": "53ed9f54a4191edfd919b46b11af36be342134ea3c9000bf33d465f067b9a182"
+    },
+    {
+      "path": "docs/previews/neurosurge/scene/src/joint/camera-contact/style.css",
+      "bytes": 2099,
+      "sha256": "6df6855985ded85b22e03236bec75fd095851d2bd8fc14cc135860963aee288c"
     },
     {
       "path": "docs/previews/neurosurge/scene/src/joint/grasp-panel.mjs",
@@ -7023,8 +7043,8 @@
     },
     {
       "path": "docs/previews/neurosurge/scene/src/joint/spatial/index.html",
-      "bytes": 3258,
-      "sha256": "11740d4c434898ee39db2b3759039b6af132d2b47f57738a0c38063b395bc748"
+      "bytes": 3265,
+      "sha256": "e340cf5060c1ed6f163f78343e19f1960f3f52f5c3fe9b4f706b6909529c36d0"
     },
     {
       "path": "docs/previews/neurosurge/scene/src/joint/spatial/live.mjs",
@@ -7083,8 +7103,8 @@
     },
     {
       "path": "docs/previews/neurosurge/scene/src/joint/spatial/simple.html",
-      "bytes": 16914,
-      "sha256": "581be88abce78a69ec183f0556fe3263fae038772cb04881b17b9f6f94c385fe"
+      "bytes": 16910,
+      "sha256": "c2178893b2eb8f55a54d7d6c5a64f592f3cbc77fe25fcdfc26b3757f3ddd2f7e"
     },
     {
       "path": "docs/previews/neurosurge/scene/src/joint/spatial/stereo.mjs",
@@ -7093,18 +7113,18 @@
     },
     {
       "path": "docs/previews/neurosurge/scene/src/joint/spatial/style.css",
-      "bytes": 3130,
-      "sha256": "d348bc3b969d2b5127700f68347627ad7d65c7caa3dff1297e048d4e66872f50"
+      "bytes": 3138,
+      "sha256": "656ba59f255082c7750f58be788c4575ce50a83b98d74f0e272671ec252c615f"
     },
     {
       "path": "docs/previews/neurosurge/scene/src/joint/spatial/technical.html",
-      "bytes": 13295,
-      "sha256": "bd905dde3e0b848b3d73414494db8d1493896667e8280129b29e37bab2633f31"
+      "bytes": 13291,
+      "sha256": "b0e171da7b382e6c4924351d17ffc813151424eae05c127aa0199c6664ed94f9"
     },
     {
       "path": "docs/previews/neurosurge/scene/src/joint/spatial/viewer.mjs",
-      "bytes": 12112,
-      "sha256": "607a3a39ae791d0400414e3110fd3f61078a1acb1a6282b68e0e6129bf9667ce"
+      "bytes": 11963,
+      "sha256": "e438bd6de90e4a8b1dddd5d588164016d3687389da68786cc0b6aa6b6140cd77"
     },
     {
       "path": "docs/previews/neurosurge/scene/src/joint/spatial/weights.mjs",
@@ -7323,8 +7343,8 @@
     },
     {
       "path": "docs/previews/neurosurge/technical.html",
-      "bytes": 14052,
-      "sha256": "1303f5388e6827f599aa5bf32564b7f8bee775ec3ffd4f4e2731581c5ea06ad6"
+      "bytes": 14044,
+      "sha256": "db2c6a541229209fbd4f9ecd9e90d0ce907bb78fe7235b1981c3ad1dcbd6e618"
     },
     {
       "path": "docs/previews/neurosurge/tools/browser-startup/boot.mjs",
@@ -7373,13 +7393,13 @@
     },
     {
       "path": "docs/projects/index.html",
-      "bytes": 20850,
-      "sha256": "84fbda5fc689a10bd69fb3a86c43658016ef7f80c9053905ddd988d17c0b02a0"
+      "bytes": 20842,
+      "sha256": "8d35b09b4a48b99938c981b1e3bf155d159d37edd963ac89aa9fdc9d912ae82e"
     },
     {
       "path": "docs/projects/technical.html",
-      "bytes": 16136,
-      "sha256": "ccca0e3d242f7d40dc764300f16bea8863c0e61efcf33e113688a09948836b5a"
+      "bytes": 16128,
+      "sha256": "daeb67761b418a7d6162b3753edda0c03d190b8301d6bfc1fa59c9c18fbee8e2"
     },
     {
       "path": "docs/r2-calibration-state.fd4a9716a01d1edf6dcc57d4e0bb253186a91bae15393d98d304c1880e41ff66.json",
@@ -8873,8 +8893,8 @@
     },
     {
       "path": "models/README.md",
-      "bytes": 43619,
-      "sha256": "0113472fd0ea09e031586679ebb3d73c1945fa283ce4206ca8c8bb82590ec9b9"
+      "bytes": 43615,
+      "sha256": "629941667653a3388347cab07d8a6309d6e8728a31634d6f484889d38d2bd6fa"
     },
     {
       "path": "models/arm-transfer-model.zip",
@@ -19028,18 +19048,18 @@
     },
     {
       "path": "models/spatial-motion/README.md",
-      "bytes": 2590,
-      "sha256": "eb8623227f87ef44b6fc8b71616ae6c4ecfe7b02a911d9ae6f3737a0c7598632"
+      "bytes": 2586,
+      "sha256": "c219d324dbd664d8bd01387af9ccc535d641908ef05e03f9a618eb23df166816"
     },
     {
       "path": "models/spatial-motion/SIMPLE.md",
-      "bytes": 15149,
-      "sha256": "8c0818c579aa2750afd0ce32d43ac2542ac40e2fec9a4d8d2bfa0b1b4fd0ea50"
+      "bytes": 15145,
+      "sha256": "108af9f576d831458579ba2a353be9ac4143d2e8e75a7e9cdcaad761d0226de6"
     },
     {
       "path": "models/spatial-motion/TECHNICAL.md",
-      "bytes": 11592,
-      "sha256": "87b611eb70d42506709fffbc5665473c873e0c0bb189a39bbea19998b6151bb6"
+      "bytes": 11588,
+      "sha256": "0d28395295387a213b27afec009b3d2dd6a1bb1c1b3ec9cea567cd1e83c24377"
     },
     {
       "path": "models/spatial-motion/camera_model.py",
@@ -20998,8 +21018,8 @@
     },
     {
       "path": "tools/front-pages/templates/README.md",
-      "bytes": 173619,
-      "sha256": "03d0802bfc02506dc884de943c2fda387cc10473d6f9fd1e73dc66de59bf91b6"
+      "bytes": 173603,
+      "sha256": "4b568b1ed2a9448aa95582f4b82fbce1120835e40b16c97833f0c97abd9ca93f"
     },
     {
       "path": "tools/front-pages/templates/benchmarks-README.md",
@@ -21148,7 +21168,7 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "3536dfd84d35b2974cf0ef8ce69fd6e9d1791cc3",
+  "previous_public_commit": "7b601f386d68d14c9f7c68919ec0dfbf2737903b",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
@@ -21336,14 +21356,17 @@
       "docs/previews/neurosurge/lite/simple.html",
       "docs/previews/neurosurge/lite/technical.html",
       "docs/previews/neurosurge/manifest.json",
+      "docs/previews/neurosurge/recorded-viewer-controls-simple.md",
+      "docs/previews/neurosurge/recorded-viewer-controls-technical.md",
+      "docs/previews/neurosurge/scene/src/joint/camera-contact/index.html",
       "docs/previews/neurosurge/scene/src/joint/camera-contact/rig-view.mjs",
+      "docs/previews/neurosurge/scene/src/joint/camera-contact/style.css",
+      "docs/previews/neurosurge/scene/src/joint/spatial/index.html",
       "docs/previews/neurosurge/scene/src/joint/spatial/simple.html",
       "docs/previews/neurosurge/scene/src/joint/spatial/style.css",
       "docs/previews/neurosurge/scene/src/joint/spatial/technical.html",
       "docs/previews/neurosurge/scene/src/joint/spatial/viewer.mjs",
       "docs/previews/neurosurge/technical.html",
-      "docs/previews/neurosurge/viewer-stability-simple.md",
-      "docs/previews/neurosurge/viewer-stability-technical.md",
       "docs/projects/index.html",
       "docs/projects/technical.html",
       "models/README.md",
@@ -22756,7 +22779,7 @@
     "scope": "Two optional human-camera forecasting choices. Earlier model selections and earlier release tags remain available."
   },
   "spatial_motion": {
-    "version": "interactive-viewer-stability-20261203",
+    "version": "recorded-viewer-controls-20261203",
     "study": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/spatial/",
     "model": "models/spatial-motion/README.md",
     "weights": "56af95edf426e9b3d8047cb8a67608feb59e11cbe0d127a64d7e0014151ff70d",
@@ -22767,42 +22790,42 @@
     "assets": [
       {
         "file": "NeuroSurge-Full.zip",
-        "bytes": 89247014,
-        "sha256": "407345b92ead1c037641025314d45e8aa900885d284dcd695130bbac739a6295",
+        "bytes": 89247113,
+        "sha256": "ff5c00c9bf27371399ec7771339d8786b4d38a2c40bc6d24f075025cec0269ad",
         "entries": 770
       },
       {
         "file": "NeuroSurge-Lite.zip",
-        "bytes": 83471190,
-        "sha256": "c6d65efd90d182d9c0dd978ad08c8d713ec4075181d50e210efe49f2175eb6f6",
+        "bytes": 83471291,
+        "sha256": "488c6e0da842bd0f62cc488a9655d9cb199811ecb6646394bdfeb9db2dbf56d6",
         "entries": 759
       },
       {
         "file": "NeuroTranslate-Spatial-Motion.zip",
-        "bytes": 685159,
-        "sha256": "2a48a412d3ce0551cd579c3e45c0d1b7987bda48b008d8c5e0ff932366516cd9",
+        "bytes": 685094,
+        "sha256": "2c8cac94165691eb13dcca6512416df1f948bd616d0818d3c64f6770bb4c919f",
         "entries": 70
       }
     ],
     "previous_package_release": {
-      "version": "movement-mirror-generated-study-navigation-20261203",
+      "version": "interactive-viewer-stability-20261203",
       "assets": [
         {
           "file": "NeuroSurge-Full.zip",
-          "sha256": "9b39876d855fa9f4b62eeec8e29da7db74593d2a41785a5d63ff92d86a051a55",
-          "bytes": 89247246,
+          "bytes": 89247014,
+          "sha256": "407345b92ead1c037641025314d45e8aa900885d284dcd695130bbac739a6295",
           "entries": 770
         },
         {
           "file": "NeuroSurge-Lite.zip",
-          "sha256": "b4e3371ad02582a0f98f8843aa68e82c457dac1f0c9ad8d59746300ac55304d0",
-          "bytes": 83471439,
+          "bytes": 83471190,
+          "sha256": "c6d65efd90d182d9c0dd978ad08c8d713ec4075181d50e210efe49f2175eb6f6",
           "entries": 759
         },
         {
           "file": "NeuroTranslate-Spatial-Motion.zip",
-          "sha256": "fd614e785630085f51d8c092d7ae26c6de2b90cc2e2adc156f4a4b9db35d7993",
-          "bytes": 684970,
+          "bytes": 685159,
+          "sha256": "2a48a412d3ce0551cd579c3e45c0d1b7987bda48b008d8c5e0ff932366516cd9",
           "entries": 70
         }
       ]
@@ -23016,5 +23039,15 @@
       "sha256": "07a8ba2ebf9fad3c9609329e59c3135a15c25d4e0ef1d55f300ff1dcfba87504"
     },
     "study": "Recorded Camera Movement and Touch"
+  },
+  "camera_contact_viewer_controls": {
+    "version": "recorded-viewer-controls-20261203",
+    "asset": {
+      "file": "NeuroTranslate-Camera-Contact-Viewer.zip",
+      "bytes": 258749,
+      "sha256": "7900c947f760e7dd5b6e365ea923555669ab8af9bc3fc89bf42a94892fc0d478",
+      "entries": 22
+    },
+    "study": "Camera Movement and Touch"
   }
 }

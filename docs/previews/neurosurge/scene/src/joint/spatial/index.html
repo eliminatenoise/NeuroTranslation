@@ -7,7 +7,7 @@
 <div class="controls"><label>Recording<select id="record"></select></label><label>Body point<select id="point"></select></label><label>Coordinates<select id="space"><option value="lab">Room axes</option><option value="hips">Relative to hips</option></select></label>
 <label>Forecast method<select id="method"><option value="model">Trained 3D model</option><option value="linear">Linear model</option><option value="velocity">Continue the latest speed</option><option value="hold">Keep the last position</option><option value="image_feedback" disabled>Two-camera tracking feedback</option></select></label></div>
 <div class="body"><section class="stage"><div class="pose-surface"><canvas id="body" width="720" height="480" aria-label="Current body position, forecast and later measurement when revealed"></canvas>
-<div class="pose-overlay" hidden><span class="point-ring"></span><button type="button" class="point-label" aria-expanded="false"></button></div></div>
+<div class="pose-overlay" hidden><span class="point-ring"></span></div><button type="button" class="point-label" aria-expanded="false" hidden></button></div>
 <div class="legend"><span>● Current pose</span><span class="green">○ Forecast</span><span class="orange">× Later measurement</span></div>
 <div class="buttons"><button id="left">Turn left</button><button id="right">Turn right</button><button id="reset">Reset view</button><label class="pulse-choice"><input id="pulse" type="checkbox" checked> Pulse selected point</label></div>
 </section><section class="reading"><h2 id="name">Selected point</h2><p id="delta" class="number"></p><p id="axes"></p>

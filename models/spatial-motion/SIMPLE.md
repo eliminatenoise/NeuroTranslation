@@ -2,7 +2,7 @@
 
 Choose a recording in the 3D viewer. Select a wrist, shoulder, elbow, hip, knee or ankle. The dark body shows the current positions. The green outline shows where the forecast puts them 120 milliseconds later, about one eighth of a second. Choose **Reveal later measurement** to show the orange crosses. The distance between a forecast and its cross is the error, in millimetres.
 
-[Open the 3D viewer](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/spatial/) · [Open NeuroSurge](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/) · [Download the portable study](https://github.com/eliminatenoise/NeuroTranslation/releases/download/interactive-viewer-stability-20261203/NeuroTranslate-Spatial-Motion.zip)
+[Open the 3D viewer](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/spatial/) · [Open NeuroSurge](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/) · [Download the portable study](https://github.com/eliminatenoise/NeuroTranslation/releases/download/recorded-viewer-controls-20261203/NeuroTranslate-Spatial-Motion.zip)
 
 ## Use the viewer and the game
 

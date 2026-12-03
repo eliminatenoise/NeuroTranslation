@@ -14,24 +14,25 @@ bindReadingMark(document);
 const canvas=get('body');
 const overlay=document.querySelector('.pose-overlay');
 const ring=overlay.querySelector('.point-ring');
-const label=overlay.querySelector('.point-label');
+const label=document.querySelector('.point-label');
 let pose=null,angle=-.3,tilt=.14,projected=[],hovered=-1,showPosition=false,press=null,tapped=-1;
 
 function showPoint(){
   const index=hovered>=0?hovered:pose?.selected;
   const point=projected[index];
+  label.hidden=!point;
   overlay.hidden=!point||point[0]<0||point[0]>canvas.width||point[1]<0||point[1]>canvas.height;
-  if(overlay.hidden)return;
-  const x=point[0]*canvas.clientWidth/canvas.width;
-  const y=point[1]*canvas.clientHeight/canvas.height;
-  ring.style.left=x+'px';ring.style.top=y+'px';
+  if(!point)return;
+  if(!overlay.hidden){
+    const x=point[0]*canvas.clientWidth/canvas.width;
+    const y=point[1]*canvas.clientHeight/canvas.height;
+    ring.style.left=x+'px';ring.style.top=y+'px';
+  }
   const expanded=showPosition&&index===pose.selected;
   const text=expanded?names[index]+' · current '+pose.current[index].map(v=>v.toFixed(1)).join(', ')+' mm':names[index];
   if(label.textContent!==text)label.textContent=text;
   label.setAttribute('aria-expanded',String(expanded));
-  label.setAttribute('aria-label',names[index]+(expanded?' · hide current coordinates':' · show current coordinates'));
-  label.style.left=Math.max(4,Math.min(canvas.clientWidth-label.offsetWidth-4,x+12))+'px';
-  label.style.top=Math.max(4,Math.min(canvas.clientHeight-label.offsetHeight-4,y-label.offsetHeight-9))+'px';
+  label.setAttribute('aria-label',expanded?text+' · hide current coordinates':names[index]+' · show current coordinates');
 }
 function nearest(event){
   const box=canvas.getBoundingClientRect();
