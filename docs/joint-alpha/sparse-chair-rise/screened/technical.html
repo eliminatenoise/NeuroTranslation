@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chair-rise forecasts after force screening · Technical</title>
+<style>
+:root {color-scheme: light dark; font: 1rem/1.6 system-ui, sans-serif}
+body {margin: 0; background: Canvas; color: CanvasText}
+main {max-width: 48rem; padding: 2rem 1.25rem 4rem; margin: auto}
+h1,h2 {line-height: 1.18; letter-spacing: -.025em}
+h1 {font-size: clamp(2.1rem, 6vw, 3.75rem); margin: .8em 0 .44em}
+h2 {font-size: clamp(1.35rem, 3vw, 1.7rem); margin: 1.7em 0 .4em}
+nav {display: flex; flex-wrap: wrap; gap: .6rem 1.4rem}
+nav a {padding: .4rem 0}
+.lead {font-size: 1.2rem}
+.table-scroll {overflow-x: auto; margin-block: 1rem}
+table {border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums}
+th,td {text-align: left; border-bottom: 1px solid GrayText; padding: .55rem .7rem}
+th:first-child {padding-inline-start: 0}
+td {white-space: nowrap}
+</style>
+<main>
+<nav aria-label="Study editions"><a href="../">Original chair-rise report</a><span>Technical</span><a href="./">Simple</a></nav>
+<h1>Chair-rise forecasts after force screening</h1>
+<p class="lead">This retrospective comparison isolates a change to the fitting records under the fixed chair-rise recipe. The task is vertical displacement of the mean of four pelvis markers 100 ms after the forecast.</p>
+<h2>Input check and split</h2>
+<p>The original development archive contains 3,893 input windows. Of the 3,592 with a measured outcome, 25 used invalid force histories from two trials. Screening the force components before averaging left 3,567 fitting rows from the original 65 people. Every model used that same fitting support. The original confirmation role had 1,357 forecasts, of which 1,254 had finite outcomes. The source check verified all raw force windows in that role and excluded zero. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a>.</p>
+<h2>Model settings and scoring</h2>
+<p>Each separate attention model and the shared attention model were fitted for 640 AdamW updates with seeds 11, 23 and 37. We used the original input patterns, 256 sampled rows per update and the original camera-only ridge penalty of 0.001. We kept that recipe fixed while recalculating the feature and target scales from the screened development support.</p>
+<p>Full camera history has four observation times and trailing 50 ms marker changes. Sparse camera history keeps the first and last positions. Shared attention uses one set of weights across input patterns. Separate attention fits each pattern independently. The evaluation preserves equal weighting by participant and trial and uses 10,000 paired participant resamples for 95% intervals. Predictions and support were frozen before scoring the later position values.</p>
+<h2>Adding force to camera observations</h2>
+<p>Negative differences in the next table favour the model with floor force. The intervals describe the variation across these participants.</p>
+<div class="table-scroll" role="region" aria-label="Forecast results" tabindex="0"><table><thead><tr><th scope="col">Training and camera input</th><th scope="col">Force minus camera (mm)</th><th scope="col">95% interval (mm)</th></tr></thead><tbody><tr><th scope="row">Separate · four readings</th><td>-0.126</td><td>-0.231 to -0.023</td></tr><tr><th scope="row">Separate · two readings</th><td>-0.260</td><td>-0.540 to +0.010</td></tr><tr><th scope="row">Shared · four readings</th><td>-0.054</td><td>-0.122 to +0.017</td></tr><tr><th scope="row">Shared · two readings</th><td>-0.091</td><td>-0.184 to +0.011</td></tr></tbody></table></div>
+<p>Only the full-camera separate attention comparison showed an interval entirely below zero. A larger force benefit with sparse camera input was unresolved in both architectures. The full-camera ridge regression used camera data alone and had the smallest mean error.</p>
+<h2>All primary forecasts</h2>
+<div class="table-scroll" role="region" aria-label="Forecast results" tabindex="0"><table><thead><tr><th scope="col">Forecast</th><th scope="col">Original error (mm)</th><th scope="col">Screened error (mm)</th><th scope="col">Screened minus original (mm)</th></tr></thead><tbody><tr><th scope="row">Hold the last measurement</th><td>30.356</td><td>30.356</td><td>+0.000</td></tr><tr><th scope="row">Continue measured velocity · four camera readings</th><td>8.502</td><td>8.502</td><td>+0.000</td></tr><tr><th scope="row">Camera-only ridge · four camera readings</th><td>2.367</td><td>2.375</td><td>+0.008</td></tr><tr><th scope="row">Continue measured velocity · two camera readings</th><td>13.688</td><td>13.688</td><td>+0.000</td></tr><tr><th scope="row">Camera-only ridge · two camera readings</th><td>4.606</td><td>4.610</td><td>+0.004</td></tr><tr><th scope="row">Separate attention · four camera readings, camera only</th><td>3.062</td><td>3.057</td><td>-0.004</td></tr><tr><th scope="row">Separate attention · four camera readings, with force</th><td>3.029</td><td>2.931</td><td>-0.097</td></tr><tr><th scope="row">Separate attention · four camera readings, with muscle readings</th><td>3.212</td><td>3.204</td><td>-0.007</td></tr><tr><th scope="row">Separate attention · four camera readings, with force and muscle readings</th><td>3.169</td><td>3.091</td><td>-0.078</td></tr><tr><th scope="row">Separate attention · two camera readings, camera only</th><td>3.921</td><td>3.913</td><td>-0.008</td></tr><tr><th scope="row">Separate attention · two camera readings, with force</th><td>3.819</td><td>3.652</td><td>-0.167</td></tr><tr><th scope="row">Separate attention · two camera readings, with muscle readings</th><td>3.933</td><td>3.921</td><td>-0.013</td></tr><tr><th scope="row">Separate attention · two camera readings, with force and muscle readings</th><td>3.938</td><td>3.883</td><td>-0.055</td></tr><tr><th scope="row">Shared attention · four camera readings, camera only</th><td>3.182</td><td>3.120</td><td>-0.063</td></tr><tr><th scope="row">Shared attention · four camera readings, with force</th><td>3.192</td><td>3.066</td><td>-0.126</td></tr><tr><th scope="row">Shared attention · four camera readings, with muscle readings</th><td>3.271</td><td>3.228</td><td>-0.044</td></tr><tr><th scope="row">Shared attention · four camera readings, with force and muscle readings</th><td>3.287</td><td>3.178</td><td>-0.108</td></tr><tr><th scope="row">Shared attention · two camera readings, camera only</th><td>3.632</td><td>3.610</td><td>-0.023</td></tr><tr><th scope="row">Shared attention · two camera readings, with force</th><td>3.625</td><td>3.519</td><td>-0.107</td></tr><tr><th scope="row">Shared attention · two camera readings, with muscle readings</th><td>3.798</td><td>3.833</td><td>+0.035</td></tr><tr><th scope="row">Shared attention · two camera readings, with force and muscle readings</th><td>3.801</td><td>3.750</td><td>-0.050</td></tr></tbody></table></div>
+<p>The <a href="results.json">machine-readable results</a> include the original subgroup with a preceding height increase of at least 5 mm over 150 ms. Both comparisons reuse the previously scored cohort of healthy adult men. The camera histories were gap-filled and smoothed during archive preparation, which limits what they establish about live forecasting.</p>
+<p><a href="NeuroTranslate-chair-rise-screened-Gait120-replay.zip">Download the screened shared model</a> or return to the <a href="../">original chair-rise report</a>.</p>
+
+</main>
+</html>

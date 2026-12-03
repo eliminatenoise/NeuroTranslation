@@ -25,7 +25,7 @@ a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #11
 <h1>Chair-rise forecasts with fewer camera readings</h1>
 <aside class="data-correction" aria-labelledby="force-correction">
 <h2 id="force-correction">Training data correction</h2>
-<p id="force-correction-simple"><strong>Simple</strong> Two stand-up recordings in the Gait120 training data contain invalid floor-force readings. The published scores and downloadable model come from the original run. A new fit on checked recordings and a separate test are needed to say how much floor-force readings help. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
+<p id="force-correction-simple"><strong>Simple</strong> Two stand-up recordings in the Gait120 training data contain invalid floor-force readings. The published scores and downloadable model come from the original run. The <a href="screened/">screened replay</a> repeats this test with checked training inputs and includes the updated research model. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
 <details id="force-correction-technical"><summary>Technical</summary>
 <p>Both trials passed the original check for finite values. The force features reached the scale calculations and the model trained across input combinations. The floor-force arms and comparisons to that shared model should be read as results from the original pipeline. Scores and weights are retained for reproduction. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
 </details>
@@ -62,7 +62,7 @@ a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #11
 </details>
 <section aria-labelledby="offline"><h2 id="offline">Run the shared model on your computer</h2>
 <p>Try a forecast with the included invented readings. Unzip the package and open the launcher for your operating system. It needs Python and NumPy. The Linux launcher passed a test with the network disabled. The package also includes launchers for macOS and Windows.</p>
-<p><a href="NeuroTranslate-chair-rise.zip" download>Download the offline chair-rise model</a> · <a href="runtime.json">Package checks</a></p></section>
+<p><a href="NeuroTranslate-chair-rise.zip" download>Download the original offline model</a> · <a href="runtime.json">Package checks</a></p></section>
 <p><a href="results.json" download>Download the aggregate results</a></p>
 <p>Recordings by Seungbum Koo, Junyo Boo, Dongwook Seo and Minseung Kim. <a href="https://doi.org/10.1038/s41597-025-05391-0">Recording methods</a> · <a href="https://doi.org/10.6084/m9.figshare.27677016.v1">Source archive</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </main>

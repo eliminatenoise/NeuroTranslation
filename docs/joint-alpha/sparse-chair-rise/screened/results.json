@@ -1,0 +1,1309 @@
+{
+  "scope": "Retrospective comparison on the previously scored chair-rise cohort",
+  "forecast_horizon_ms": 100,
+  "development_people": 65,
+  "screened_fitting_rows": 3567,
+  "screened_fit_sha256": "36d0983934e3ac0574ee6ed216826796ea3ddf680e74089493a80c2cbcc2980e",
+  "analyses": {
+    "primary": {
+      "screened_minus_original": {
+        "persistence": {
+          "change_in_error_mm": 0.0,
+          "ci95_mm": [
+            0.0,
+            0.0
+          ],
+          "people_with_lower_error": 0
+        },
+        "velocity_full": {
+          "change_in_error_mm": 0.0,
+          "ci95_mm": [
+            0.0,
+            0.0
+          ],
+          "people_with_lower_error": 0
+        },
+        "ridge_full": {
+          "change_in_error_mm": 0.007681936495770183,
+          "ci95_mm": [
+            0.0020417555599012483,
+            0.013952284087169751
+          ],
+          "people_with_lower_error": 9
+        },
+        "velocity_sparse": {
+          "change_in_error_mm": 0.0,
+          "ci95_mm": [
+            0.0,
+            0.0
+          ],
+          "people_with_lower_error": 0
+        },
+        "ridge_sparse": {
+          "change_in_error_mm": 0.004159813230939522,
+          "ci95_mm": [
+            -0.0005688783755467823,
+            0.009354279709006715
+          ],
+          "people_with_lower_error": 8
+        },
+        "attention_full_camera": {
+          "change_in_error_mm": -0.004483530541038874,
+          "ci95_mm": [
+            -0.021476341548491654,
+            0.012472621008320991
+          ],
+          "people_with_lower_error": 13
+        },
+        "attention_full_force": {
+          "change_in_error_mm": -0.09720441588917628,
+          "ci95_mm": [
+            -0.18189880733716124,
+            -0.013581199351780354
+          ],
+          "people_with_lower_error": 15
+        },
+        "attention_full_muscle": {
+          "change_in_error_mm": -0.007233655629842764,
+          "ci95_mm": [
+            -0.02513654143039424,
+            0.009975192382479766
+          ],
+          "people_with_lower_error": 11
+        },
+        "attention_full_both": {
+          "change_in_error_mm": -0.07797807983347667,
+          "ci95_mm": [
+            -0.1747143496404352,
+            0.018485762564899203
+          ],
+          "people_with_lower_error": 15
+        },
+        "attention_sparse_camera": {
+          "change_in_error_mm": -0.008121708865880383,
+          "ci95_mm": [
+            -0.02797698174800682,
+            0.009676735279194361
+          ],
+          "people_with_lower_error": 10
+        },
+        "attention_sparse_force": {
+          "change_in_error_mm": -0.166994926883623,
+          "ci95_mm": [
+            -0.4009405885745509,
+            0.06079051114805987
+          ],
+          "people_with_lower_error": 13
+        },
+        "attention_sparse_muscle": {
+          "change_in_error_mm": -0.012601170691612403,
+          "ci95_mm": [
+            -0.033138959078893096,
+            0.008605625930435536
+          ],
+          "people_with_lower_error": 12
+        },
+        "attention_sparse_both": {
+          "change_in_error_mm": -0.05476656901988277,
+          "ci95_mm": [
+            -0.1901601299519463,
+            0.08351180522853721
+          ],
+          "people_with_lower_error": 11
+        },
+        "shared_full_camera": {
+          "change_in_error_mm": -0.06255526879765944,
+          "ci95_mm": [
+            -0.12464879605087378,
+            0.0019974333642846774
+          ],
+          "people_with_lower_error": 16
+        },
+        "shared_full_force": {
+          "change_in_error_mm": -0.1259784477963768,
+          "ci95_mm": [
+            -0.1968223146857671,
+            -0.05266150330506685
+          ],
+          "people_with_lower_error": 15
+        },
+        "shared_full_muscle": {
+          "change_in_error_mm": -0.04363077400420094,
+          "ci95_mm": [
+            -0.11098018561477682,
+            0.02491796791358526
+          ],
+          "people_with_lower_error": 13
+        },
+        "shared_full_both": {
+          "change_in_error_mm": -0.10836411418590419,
+          "ci95_mm": [
+            -0.18810605381895246,
+            -0.02558504470812486
+          ],
+          "people_with_lower_error": 15
+        },
+        "shared_sparse_camera": {
+          "change_in_error_mm": -0.02255804157010267,
+          "ci95_mm": [
+            -0.09771582396537669,
+            0.055267369204621004
+          ],
+          "people_with_lower_error": 10
+        },
+        "shared_sparse_force": {
+          "change_in_error_mm": -0.106777443617688,
+          "ci95_mm": [
+            -0.197455688570321,
+            -0.008174400719143868
+          ],
+          "people_with_lower_error": 16
+        },
+        "shared_sparse_muscle": {
+          "change_in_error_mm": 0.035209313048975115,
+          "ci95_mm": [
+            -0.07687292354366831,
+            0.1496427838296961
+          ],
+          "people_with_lower_error": 8
+        },
+        "shared_sparse_both": {
+          "change_in_error_mm": -0.05049020319905831,
+          "ci95_mm": [
+            -0.15960062678137069,
+            0.056483242167467855
+          ],
+          "people_with_lower_error": 16
+        }
+      },
+      "historical_matched": {
+        "scope": "primary",
+        "rows": 1254,
+        "people": 22,
+        "trials": 103,
+        "mae_mm": {
+          "persistence": 30.356007273917058,
+          "velocity_full": 8.502318920800459,
+          "ridge_full": 2.367291155141726,
+          "velocity_sparse": 13.688437671692292,
+          "ridge_sparse": 4.605514849250758,
+          "attention_full_camera": 3.061724545015176,
+          "attention_full_force": 3.0286392852661805,
+          "attention_full_muscle": 3.2115761679414008,
+          "attention_full_both": 3.169035110700226,
+          "attention_sparse_camera": 3.920889757069872,
+          "attention_sparse_force": 3.819462045908644,
+          "attention_sparse_muscle": 3.9334988385028375,
+          "attention_sparse_both": 3.9379920561668276,
+          "shared_full_camera": 3.1821056422850487,
+          "shared_full_force": 3.191832906569638,
+          "shared_full_muscle": 3.271367850805676,
+          "shared_full_both": 3.2866302914057544,
+          "shared_sparse_camera": 3.6322107157906576,
+          "shared_sparse_force": 3.625353566521243,
+          "shared_sparse_muscle": 3.798106325183681,
+          "shared_sparse_both": 3.800801510723093
+        },
+        "paired": {
+          "attention_full_force_minus_camera": {
+            "difference_mm": -0.03308525974899585,
+            "people_with_smaller_first_quantity": 16,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.0970765217232078,
+              0.0372964058309243
+            ]
+          },
+          "attention_full_muscle_minus_camera": {
+            "difference_mm": 0.14985162292622556,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.05202979098685498,
+              0.2581871413961459
+            ]
+          },
+          "attention_full_both_minus_camera": {
+            "difference_mm": 0.10731056568505028,
+            "people_with_smaller_first_quantity": 8,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.012998088110915846,
+              0.21668415281479642
+            ]
+          },
+          "attention_sparse_force_minus_camera": {
+            "difference_mm": -0.1014277111612281,
+            "people_with_smaller_first_quantity": 12,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.31449358505101116,
+              0.11727188164035902
+            ]
+          },
+          "attention_sparse_muscle_minus_camera": {
+            "difference_mm": 0.012609081432965392,
+            "people_with_smaller_first_quantity": 10,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.2335982877532859,
+              0.2518880143485217
+            ]
+          },
+          "attention_sparse_both_minus_camera": {
+            "difference_mm": 0.017102299096955497,
+            "people_with_smaller_first_quantity": 10,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.22958964808773566,
+              0.26069214391483203
+            ]
+          },
+          "attention_force_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.06834245141223226,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.2879653445249097,
+              0.15933139701338037
+            ]
+          },
+          "attention_muscle_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.1372425414932602,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.40270204246485247,
+              0.11588623153412876
+            ]
+          },
+          "attention_both_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.09020826658809476,
+            "people_with_smaller_first_quantity": 12,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.3580054178218181,
+              0.17478400960974888
+            ]
+          },
+          "shared_full_force_minus_camera": {
+            "difference_mm": 0.009727264284590132,
+            "people_with_smaller_first_quantity": 8,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.007888419264449631,
+              0.026442214975733548
+            ]
+          },
+          "shared_full_muscle_minus_camera": {
+            "difference_mm": 0.0892622085206281,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.006827628732061024,
+              0.18585437834083918
+            ]
+          },
+          "shared_full_both_minus_camera": {
+            "difference_mm": 0.10452464912070672,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.008985038747390922,
+              0.2022058592495505
+            ]
+          },
+          "shared_sparse_force_minus_camera": {
+            "difference_mm": -0.0068571492694152044,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.04427102729843304,
+              0.03150955595774846
+            ]
+          },
+          "shared_sparse_muscle_minus_camera": {
+            "difference_mm": 0.16589560939302264,
+            "people_with_smaller_first_quantity": 6,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.042253730221874355,
+              0.29452255506237224
+            ]
+          },
+          "shared_sparse_both_minus_camera": {
+            "difference_mm": 0.16859079493243534,
+            "people_with_smaller_first_quantity": 6,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.047537732362218026,
+              0.30067697616228334
+            ]
+          },
+          "shared_force_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.016584413554005337,
+            "people_with_smaller_first_quantity": 12,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.05225487312604598,
+              0.020399252302286675
+            ]
+          },
+          "shared_muscle_extra_effect_sparse_minus_full": {
+            "difference_mm": 0.07663340087239452,
+            "people_with_smaller_first_quantity": 10,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.05775136879357799,
+              0.23830718333080206
+            ]
+          },
+          "shared_both_extra_effect_sparse_minus_full": {
+            "difference_mm": 0.06406614581172862,
+            "people_with_smaller_first_quantity": 10,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.0748737737833844,
+              0.23233943308370308
+            ]
+          },
+          "shared_minus_separate_full_camera": {
+            "difference_mm": 0.12038109726987273,
+            "people_with_smaller_first_quantity": 6,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.01295987835697704,
+              0.254548999296061
+            ]
+          },
+          "shared_minus_separate_full_force": {
+            "difference_mm": 0.1631936213034587,
+            "people_with_smaller_first_quantity": 6,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.05117375279149403,
+              0.2714001843969702
+            ]
+          },
+          "shared_minus_separate_full_muscle": {
+            "difference_mm": 0.059791682864275233,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.09486176972171885,
+              0.20486667036074283
+            ]
+          },
+          "shared_minus_separate_full_both": {
+            "difference_mm": 0.11759518070552918,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.039575526706790945,
+              0.25919915091768875
+            ]
+          },
+          "shared_minus_separate_sparse_camera": {
+            "difference_mm": -0.2886790412792141,
+            "people_with_smaller_first_quantity": 16,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.5305758239518884,
+              -0.055309012378853224
+            ]
+          },
+          "shared_minus_separate_sparse_force": {
+            "difference_mm": -0.19410847938740125,
+            "people_with_smaller_first_quantity": 13,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.3999770963338248,
+              -0.011840336546286481
+            ]
+          },
+          "shared_minus_separate_sparse_muscle": {
+            "difference_mm": -0.1353925133191569,
+            "people_with_smaller_first_quantity": 15,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.3101451417631824,
+              0.05183290857164829
+            ]
+          },
+          "shared_minus_separate_sparse_both": {
+            "difference_mm": -0.1371905454437343,
+            "people_with_smaller_first_quantity": 14,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.31615850917587246,
+              0.05359926294224033
+            ]
+          }
+        }
+      },
+      "screened_fit_matched": {
+        "scope": "primary",
+        "rows": 1254,
+        "people": 22,
+        "trials": 103,
+        "mae_mm": {
+          "persistence": 30.356007273917058,
+          "velocity_full": 8.502318920800459,
+          "ridge_full": 2.3749730916374956,
+          "velocity_sparse": 13.688437671692292,
+          "ridge_sparse": 4.609674662481698,
+          "attention_full_camera": 3.057241014474137,
+          "attention_full_force": 2.9314348693770036,
+          "attention_full_muscle": 3.204342512311559,
+          "attention_full_both": 3.0910570308667493,
+          "attention_sparse_camera": 3.912768048203992,
+          "attention_sparse_force": 3.652467119025021,
+          "attention_sparse_muscle": 3.9208976678112255,
+          "attention_sparse_both": 3.883225487146945,
+          "shared_full_camera": 3.119550373487389,
+          "shared_full_force": 3.065854458773261,
+          "shared_full_muscle": 3.227737076801475,
+          "shared_full_both": 3.17826617721985,
+          "shared_sparse_camera": 3.6096526742205555,
+          "shared_sparse_force": 3.518576122903555,
+          "shared_sparse_muscle": 3.833315638232656,
+          "shared_sparse_both": 3.7503113075240346
+        },
+        "paired": {
+          "attention_full_force_minus_camera": {
+            "difference_mm": -0.12580614509713325,
+            "people_with_smaller_first_quantity": 16,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.23132248477107592,
+              -0.023161186806554733
+            ]
+          },
+          "attention_full_muscle_minus_camera": {
+            "difference_mm": 0.1471014978374217,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.047485126406239676,
+              0.25482396644042826
+            ]
+          },
+          "attention_full_both_minus_camera": {
+            "difference_mm": 0.033816016392612475,
+            "people_with_smaller_first_quantity": 10,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.09883950635034754,
+              0.17090788145810862
+            ]
+          },
+          "attention_sparse_force_minus_camera": {
+            "difference_mm": -0.2603009291789707,
+            "people_with_smaller_first_quantity": 14,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.5398219100846271,
+              0.010275499296196283
+            ]
+          },
+          "attention_sparse_muscle_minus_camera": {
+            "difference_mm": 0.008129619607233372,
+            "people_with_smaller_first_quantity": 10,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.22664640607657224,
+              0.2377114844727477
+            ]
+          },
+          "attention_sparse_both_minus_camera": {
+            "difference_mm": -0.02954256105704688,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.27609085283438684,
+              0.22470223063322287
+            ]
+          },
+          "attention_force_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.13449478408183746,
+            "people_with_smaller_first_quantity": 12,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.3945694652240244,
+              0.12372668341418257
+            ]
+          },
+          "attention_muscle_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.13897187823018833,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.39693802810689194,
+              0.10858864609194906
+            ]
+          },
+          "attention_both_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.06335857744965935,
+            "people_with_smaller_first_quantity": 12,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.319311454065734,
+              0.20292981848964295
+            ]
+          },
+          "shared_full_force_minus_camera": {
+            "difference_mm": -0.05369591471412723,
+            "people_with_smaller_first_quantity": 13,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.12173178561640977,
+              0.017311137004735962
+            ]
+          },
+          "shared_full_muscle_minus_camera": {
+            "difference_mm": 0.1081867033140866,
+            "people_with_smaller_first_quantity": 8,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.022724713930624897,
+              0.19465454715041602
+            ]
+          },
+          "shared_full_both_minus_camera": {
+            "difference_mm": 0.058715803732461984,
+            "people_with_smaller_first_quantity": 9,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.03204564425676891,
+              0.14920945516386616
+            ]
+          },
+          "shared_sparse_force_minus_camera": {
+            "difference_mm": -0.09107655131700053,
+            "people_with_smaller_first_quantity": 16,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.18399346987999235,
+              0.011299492129963723
+            ]
+          },
+          "shared_sparse_muscle_minus_camera": {
+            "difference_mm": 0.2236629640121004,
+            "people_with_smaller_first_quantity": 5,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.09881185820765478,
+              0.3577517458982893
+            ]
+          },
+          "shared_sparse_both_minus_camera": {
+            "difference_mm": 0.14065863330347972,
+            "people_with_smaller_first_quantity": 9,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.004772357462976797,
+              0.2954063615618197
+            ]
+          },
+          "shared_force_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.0373806366028733,
+            "people_with_smaller_first_quantity": 12,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.09704106643065001,
+              0.02401794759106901
+            ]
+          },
+          "shared_muscle_extra_effect_sparse_minus_full": {
+            "difference_mm": 0.11547626069801381,
+            "people_with_smaller_first_quantity": 8,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.005006748093892702,
+              0.263671903736305
+            ]
+          },
+          "shared_both_extra_effect_sparse_minus_full": {
+            "difference_mm": 0.08194282957101773,
+            "people_with_smaller_first_quantity": 9,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.047581175196902505,
+              0.23738465964892874
+            ]
+          },
+          "shared_minus_separate_full_camera": {
+            "difference_mm": 0.062309359013252165,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.07993663901623385,
+              0.21047145937548928
+            ]
+          },
+          "shared_minus_separate_full_force": {
+            "difference_mm": 0.1344195893962582,
+            "people_with_smaller_first_quantity": 8,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.04774507342408918,
+              0.22325126534015552
+            ]
+          },
+          "shared_minus_separate_full_muscle": {
+            "difference_mm": 0.023394564489917058,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.11960247133661031,
+              0.16362438267014834
+            ]
+          },
+          "shared_minus_separate_full_both": {
+            "difference_mm": 0.08720914635310167,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.02195400076603016,
+              0.1897707201296194
+            ]
+          },
+          "shared_minus_separate_sparse_camera": {
+            "difference_mm": -0.3031153739834364,
+            "people_with_smaller_first_quantity": 16,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.56605494724867,
+              -0.07197211654210858
+            ]
+          },
+          "shared_minus_separate_sparse_force": {
+            "difference_mm": -0.13389099612146624,
+            "people_with_smaller_first_quantity": 14,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.34211614527442286,
+              0.07786063964312555
+            ]
+          },
+          "shared_minus_separate_sparse_muscle": {
+            "difference_mm": -0.08758202957856936,
+            "people_with_smaller_first_quantity": 12,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.2640145583112759,
+              0.09022760504964353
+            ]
+          },
+          "shared_minus_separate_sparse_both": {
+            "difference_mm": -0.13291417962290983,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.3383228597016634,
+              0.0672030007292924
+            ]
+          }
+        }
+      }
+    },
+    "rising": {
+      "screened_minus_original": {
+        "persistence": {
+          "change_in_error_mm": 0.0,
+          "ci95_mm": [
+            0.0,
+            0.0
+          ],
+          "people_with_lower_error": 0
+        },
+        "velocity_full": {
+          "change_in_error_mm": 0.0,
+          "ci95_mm": [
+            0.0,
+            0.0
+          ],
+          "people_with_lower_error": 0
+        },
+        "ridge_full": {
+          "change_in_error_mm": 0.006771675907569098,
+          "ci95_mm": [
+            0.0014145736887156261,
+            0.012534241815221283
+          ],
+          "people_with_lower_error": 7
+        },
+        "velocity_sparse": {
+          "change_in_error_mm": 0.0,
+          "ci95_mm": [
+            0.0,
+            0.0
+          ],
+          "people_with_lower_error": 0
+        },
+        "ridge_sparse": {
+          "change_in_error_mm": 0.004688846168026864,
+          "ci95_mm": [
+            -0.0006190749467744514,
+            0.01033442870794266
+          ],
+          "people_with_lower_error": 7
+        },
+        "attention_full_camera": {
+          "change_in_error_mm": -0.0054781158314203375,
+          "ci95_mm": [
+            -0.02512939091030308,
+            0.012769170688758413
+          ],
+          "people_with_lower_error": 10
+        },
+        "attention_full_force": {
+          "change_in_error_mm": -0.1276495116896181,
+          "ci95_mm": [
+            -0.2244827949569923,
+            -0.0416020203354292
+          ],
+          "people_with_lower_error": 16
+        },
+        "attention_full_muscle": {
+          "change_in_error_mm": -0.008165306393847584,
+          "ci95_mm": [
+            -0.026725857531162224,
+            0.009685995157604151
+          ],
+          "people_with_lower_error": 13
+        },
+        "attention_full_both": {
+          "change_in_error_mm": -0.11141900372188179,
+          "ci95_mm": [
+            -0.2126670161932464,
+            -0.015209482387607673
+          ],
+          "people_with_lower_error": 15
+        },
+        "attention_sparse_camera": {
+          "change_in_error_mm": -0.00762338979833174,
+          "ci95_mm": [
+            -0.029561340448013788,
+            0.012327946520798216
+          ],
+          "people_with_lower_error": 9
+        },
+        "attention_sparse_force": {
+          "change_in_error_mm": -0.22546918826194223,
+          "ci95_mm": [
+            -0.491969034771955,
+            0.03605566730399759
+          ],
+          "people_with_lower_error": 14
+        },
+        "attention_sparse_muscle": {
+          "change_in_error_mm": -0.01810161101919615,
+          "ci95_mm": [
+            -0.04090495321064733,
+            0.005104140858606818
+          ],
+          "people_with_lower_error": 12
+        },
+        "attention_sparse_both": {
+          "change_in_error_mm": -0.09705597548572907,
+          "ci95_mm": [
+            -0.2478083631028277,
+            0.05257765397451748
+          ],
+          "people_with_lower_error": 12
+        },
+        "shared_full_camera": {
+          "change_in_error_mm": -0.05229487694493422,
+          "ci95_mm": [
+            -0.11717611103603784,
+            0.015776590647065457
+          ],
+          "people_with_lower_error": 15
+        },
+        "shared_full_force": {
+          "change_in_error_mm": -0.13087316205947128,
+          "ci95_mm": [
+            -0.21316700433824842,
+            -0.04549799768640023
+          ],
+          "people_with_lower_error": 16
+        },
+        "shared_full_muscle": {
+          "change_in_error_mm": -0.025492472771163732,
+          "ci95_mm": [
+            -0.09813306427017948,
+            0.05009541153220698
+          ],
+          "people_with_lower_error": 12
+        },
+        "shared_full_both": {
+          "change_in_error_mm": -0.10753965004909408,
+          "ci95_mm": [
+            -0.19479891773277838,
+            -0.018227188729979183
+          ],
+          "people_with_lower_error": 14
+        },
+        "shared_sparse_camera": {
+          "change_in_error_mm": -0.003029295077744167,
+          "ci95_mm": [
+            -0.08321618255227797,
+            0.08056720124434613
+          ],
+          "people_with_lower_error": 11
+        },
+        "shared_sparse_force": {
+          "change_in_error_mm": -0.11811945787787742,
+          "ci95_mm": [
+            -0.22596545497547504,
+            -0.003967733323880261
+          ],
+          "people_with_lower_error": 17
+        },
+        "shared_sparse_muscle": {
+          "change_in_error_mm": 0.06772471663373886,
+          "ci95_mm": [
+            -0.045813131286301996,
+            0.19029209673858258
+          ],
+          "people_with_lower_error": 8
+        },
+        "shared_sparse_both": {
+          "change_in_error_mm": -0.05905622646775696,
+          "ci95_mm": [
+            -0.1788376238805943,
+            0.06255352487057914
+          ],
+          "people_with_lower_error": 16
+        }
+      },
+      "historical_matched": {
+        "scope": "rising",
+        "rows": 1062,
+        "people": 22,
+        "trials": 103,
+        "mae_mm": {
+          "persistence": 34.89889096862948,
+          "velocity_full": 9.632904913707002,
+          "ridge_full": 2.3985299683311014,
+          "velocity_sparse": 15.626862058547506,
+          "ridge_sparse": 4.6521484339146735,
+          "attention_full_camera": 3.2858053373143106,
+          "attention_full_force": 3.269010947325464,
+          "attention_full_muscle": 3.461302553630833,
+          "attention_full_both": 3.420120585401426,
+          "attention_sparse_camera": 4.199656101292025,
+          "attention_sparse_force": 4.127600388773676,
+          "attention_sparse_muscle": 4.2235756712519,
+          "attention_sparse_both": 4.219386228360523,
+          "shared_full_camera": 3.4306188125413826,
+          "shared_full_force": 3.4388406563272076,
+          "shared_full_muscle": 3.515777749237177,
+          "shared_full_both": 3.529135188181078,
+          "shared_sparse_camera": 3.9353839188426503,
+          "shared_sparse_force": 3.930568265129727,
+          "shared_sparse_muscle": 4.077441303151291,
+          "shared_sparse_both": 4.084072983950794
+        },
+        "paired": {
+          "attention_full_force_minus_camera": {
+            "difference_mm": -0.016794389988846102,
+            "people_with_smaller_first_quantity": 13,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.08718650034589621,
+              0.0572304854895481
+            ]
+          },
+          "attention_full_muscle_minus_camera": {
+            "difference_mm": 0.17549721631652304,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.07247093298314279,
+              0.2915019392668622
+            ]
+          },
+          "attention_full_both_minus_camera": {
+            "difference_mm": 0.13431524808711573,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.03345438521502701,
+              0.24680088563191588
+            ]
+          },
+          "attention_sparse_force_minus_camera": {
+            "difference_mm": -0.07205571251834905,
+            "people_with_smaller_first_quantity": 12,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.3196237830730392,
+              0.1807601293002935
+            ]
+          },
+          "attention_sparse_muscle_minus_camera": {
+            "difference_mm": 0.023919569959875483,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.2384290996424645,
+              0.276422326394461
+            ]
+          },
+          "attention_sparse_both_minus_camera": {
+            "difference_mm": 0.01973012706849815,
+            "people_with_smaller_first_quantity": 10,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.2420478892627305,
+              0.2775308865571582
+            ]
+          },
+          "attention_force_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.05526132252950293,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.2962827192153716,
+              0.19216409254571445
+            ]
+          },
+          "attention_muscle_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.15157764635664756,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.4299098684425217,
+              0.11323078257587732
+            ]
+          },
+          "attention_both_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.1145851210186176,
+            "people_with_smaller_first_quantity": 13,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.39626282225092785,
+              0.1629681029203102
+            ]
+          },
+          "shared_full_force_minus_camera": {
+            "difference_mm": 0.008221843785824528,
+            "people_with_smaller_first_quantity": 8,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.012002815769761416,
+              0.028330829014678083
+            ]
+          },
+          "shared_full_muscle_minus_camera": {
+            "difference_mm": 0.08515893669579457,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.022621670709373015,
+              0.19035575904003277
+            ]
+          },
+          "shared_full_both_minus_camera": {
+            "difference_mm": 0.09851637563969523,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.0077157461467686475,
+              0.20597833554899853
+            ]
+          },
+          "shared_sparse_force_minus_camera": {
+            "difference_mm": -0.004815653712923867,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.04587785139838862,
+              0.03777989371024546
+            ]
+          },
+          "shared_sparse_muscle_minus_camera": {
+            "difference_mm": 0.14205738430864095,
+            "people_with_smaller_first_quantity": 9,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.0066129384095514575,
+              0.29030149924350196
+            ]
+          },
+          "shared_sparse_both_minus_camera": {
+            "difference_mm": 0.14868906510814434,
+            "people_with_smaller_first_quantity": 9,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.015969833420126794,
+              0.3024127492272137
+            ]
+          },
+          "shared_force_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.013037497498748395,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.05239849810925316,
+              0.02760736696344767
+            ]
+          },
+          "shared_muscle_extra_effect_sparse_minus_full": {
+            "difference_mm": 0.056898447612846376,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.10166686405301137,
+              0.2500981970546834
+            ]
+          },
+          "shared_both_extra_effect_sparse_minus_full": {
+            "difference_mm": 0.05017268946844911,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.11132356211876115,
+              0.25062766701675926
+            ]
+          },
+          "shared_minus_separate_full_camera": {
+            "difference_mm": 0.14481347522707247,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.006582392550890681,
+              0.29521266032702687
+            ]
+          },
+          "shared_minus_separate_full_force": {
+            "difference_mm": 0.1698297090017431,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.04003608575096771,
+              0.2991690819291152
+            ]
+          },
+          "shared_minus_separate_full_muscle": {
+            "difference_mm": 0.054475195606344014,
+            "people_with_smaller_first_quantity": 10,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.123745073677801,
+              0.21578998674294753
+            ]
+          },
+          "shared_minus_separate_full_both": {
+            "difference_mm": 0.10901460277965196,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.07767167614111642,
+              0.27742752280382776
+            ]
+          },
+          "shared_minus_separate_sparse_camera": {
+            "difference_mm": -0.26427218244937406,
+            "people_with_smaller_first_quantity": 15,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.5303373082951631,
+              -0.006489376129751085
+            ]
+          },
+          "shared_minus_separate_sparse_force": {
+            "difference_mm": -0.19703212364394893,
+            "people_with_smaller_first_quantity": 14,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.4284644087310985,
+              0.004316110475722612
+            ]
+          },
+          "shared_minus_separate_sparse_muscle": {
+            "difference_mm": -0.14613436810060862,
+            "people_with_smaller_first_quantity": 15,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.34202287508277474,
+              0.06161726016188182
+            ]
+          },
+          "shared_minus_separate_sparse_both": {
+            "difference_mm": -0.1353132444097279,
+            "people_with_smaller_first_quantity": 14,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.3365962113088853,
+              0.0785284834329943
+            ]
+          }
+        }
+      },
+      "screened_fit_matched": {
+        "scope": "rising",
+        "rows": 1062,
+        "people": 22,
+        "trials": 103,
+        "mae_mm": {
+          "persistence": 34.89889096862948,
+          "velocity_full": 9.632904913707002,
+          "ridge_full": 2.4053016442386705,
+          "velocity_sparse": 15.626862058547506,
+          "ridge_sparse": 4.6568372800827005,
+          "attention_full_camera": 3.2803272214828905,
+          "attention_full_force": 3.1413614356358455,
+          "attention_full_muscle": 3.4531372472369855,
+          "attention_full_both": 3.308701581679544,
+          "attention_sparse_camera": 4.192032711493695,
+          "attention_sparse_force": 3.9021312005117332,
+          "attention_sparse_muscle": 4.205474060232705,
+          "attention_sparse_both": 4.122330252874795,
+          "shared_full_camera": 3.3783239355964487,
+          "shared_full_force": 3.3079674942677366,
+          "shared_full_muscle": 3.4902852764660137,
+          "shared_full_both": 3.4215955381319834,
+          "shared_sparse_camera": 3.9323546237649065,
+          "shared_sparse_force": 3.8124488072518488,
+          "shared_sparse_muscle": 4.14516601978503,
+          "shared_sparse_both": 4.025016757483039
+        },
+        "paired": {
+          "attention_full_force_minus_camera": {
+            "difference_mm": -0.13896578584704386,
+            "people_with_smaller_first_quantity": 14,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.2663301035339371,
+              -0.02011901984010413
+            ]
+          },
+          "attention_full_muscle_minus_camera": {
+            "difference_mm": 0.17281002575409576,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.06430146311856046,
+              0.2888104781522449
+            ]
+          },
+          "attention_full_both_minus_camera": {
+            "difference_mm": 0.028374360196654312,
+            "people_with_smaller_first_quantity": 9,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.11327211610376581,
+              0.16935116633138747
+            ]
+          },
+          "attention_sparse_force_minus_camera": {
+            "difference_mm": -0.2899015109819596,
+            "people_with_smaller_first_quantity": 13,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.5906971961919256,
+              9.096957485285475e-05
+            ]
+          },
+          "attention_sparse_muscle_minus_camera": {
+            "difference_mm": 0.01344134873901106,
+            "people_with_smaller_first_quantity": 10,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.23485648463376388,
+              0.25598755205529566
+            ]
+          },
+          "attention_sparse_both_minus_camera": {
+            "difference_mm": -0.06970245861889919,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.3166942277457843,
+              0.1727852189796071
+            ]
+          },
+          "attention_force_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.1509357251349157,
+            "people_with_smaller_first_quantity": 12,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.4329133702642346,
+              0.12723955427971725
+            ]
+          },
+          "attention_muscle_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.15936867701508473,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.43308384471674755,
+              0.10065525338770029
+            ]
+          },
+          "attention_both_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.09807681881555351,
+            "people_with_smaller_first_quantity": 13,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.3495767223870922,
+              0.15965420273989833
+            ]
+          },
+          "shared_full_force_minus_camera": {
+            "difference_mm": -0.07035644132871254,
+            "people_with_smaller_first_quantity": 13,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.14763743470450288,
+              0.010265977354158365
+            ]
+          },
+          "shared_full_muscle_minus_camera": {
+            "difference_mm": 0.11196134086956508,
+            "people_with_smaller_first_quantity": 8,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.01725669910315835,
+              0.20688546274320563
+            ]
+          },
+          "shared_full_both_minus_camera": {
+            "difference_mm": 0.04327160253553537,
+            "people_with_smaller_first_quantity": 10,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.0593578411500147,
+              0.14324307019450386
+            ]
+          },
+          "shared_sparse_force_minus_camera": {
+            "difference_mm": -0.11990581651305711,
+            "people_with_smaller_first_quantity": 16,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.23217636422872037,
+              0.004640394352741816
+            ]
+          },
+          "shared_sparse_muscle_minus_camera": {
+            "difference_mm": 0.212811396020124,
+            "people_with_smaller_first_quantity": 6,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.07388310185809008,
+              0.36548971739932584
+            ]
+          },
+          "shared_sparse_both_minus_camera": {
+            "difference_mm": 0.09266213371813156,
+            "people_with_smaller_first_quantity": 10,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.06553677257784053,
+              0.28373030421184264
+            ]
+          },
+          "shared_force_extra_effect_sparse_minus_full": {
+            "difference_mm": -0.04954937518434459,
+            "people_with_smaller_first_quantity": 13,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.11760507980723753,
+              0.020973387784086268
+            ]
+          },
+          "shared_muscle_extra_effect_sparse_minus_full": {
+            "difference_mm": 0.1008500551505589,
+            "people_with_smaller_first_quantity": 9,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.04194895846253875,
+              0.2817638010017047
+            ]
+          },
+          "shared_both_extra_effect_sparse_minus_full": {
+            "difference_mm": 0.049390531182596176,
+            "people_with_smaller_first_quantity": 13,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.09859674003298009,
+              0.23984110178195603
+            ]
+          },
+          "shared_minus_separate_full_camera": {
+            "difference_mm": 0.09799671411355858,
+            "people_with_smaller_first_quantity": 10,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.06484078935213863,
+              0.26953754859137874
+            ]
+          },
+          "shared_minus_separate_full_force": {
+            "difference_mm": 0.16660605863188993,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              0.06026575020883907,
+              0.2752008621603209
+            ]
+          },
+          "shared_minus_separate_full_muscle": {
+            "difference_mm": 0.037148029229027865,
+            "people_with_smaller_first_quantity": 10,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.12498856260807284,
+              0.19613373202944195
+            ]
+          },
+          "shared_minus_separate_full_both": {
+            "difference_mm": 0.11289395645243964,
+            "people_with_smaller_first_quantity": 7,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.016177664014509253,
+              0.2410152959541478
+            ]
+          },
+          "shared_minus_separate_sparse_camera": {
+            "difference_mm": -0.2596780877287865,
+            "people_with_smaller_first_quantity": 13,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.5371613637702041,
+              -0.0066859762949446995
+            ]
+          },
+          "shared_minus_separate_sparse_force": {
+            "difference_mm": -0.08968239325988407,
+            "people_with_smaller_first_quantity": 13,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.3287500832018574,
+              0.15414127694199217
+            ]
+          },
+          "shared_minus_separate_sparse_muscle": {
+            "difference_mm": -0.0603080404476736,
+            "people_with_smaller_first_quantity": 12,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.2396112554589469,
+              0.12320039882895617
+            ]
+          },
+          "shared_minus_separate_sparse_both": {
+            "difference_mm": -0.09731349539175578,
+            "people_with_smaller_first_quantity": 11,
+            "paired_person_bootstrap_95_percentile_mm": [
+              -0.3076601034120954,
+              0.11498346099700245
+            ]
+          }
+        }
+      }
+    }
+  }
+}
