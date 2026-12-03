@@ -56,6 +56,32 @@
     },
     {
       "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#treadmill-muscle-gaps",
+      "identifier": "treadmill-muscle-gaps",
+      "name": "Compare treadmill forecasts with gaps in muscle readings",
+      "description": "See how seven methods forecast the force accumulated over 100 ms on Georgia Tech treadmill recordings from nine people. Use Muscle input to compare saved scores for complete readings, a simulated 20 ms delay and a simulated gap in the latest 60 ms.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/treadmill-muscle-gaps/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#treadmill-muscle-gaps-data",
+      "identifier": "treadmill-muscle-gaps-data",
+      "name": "Read treadmill scores and find the compact NeuroTranslate 0.1 checkpoint",
+      "description": "Use scopes for mean absolute errors in newton-seconds and paired intervals. With the latest 60 ms of muscle readings hidden, the compact model trained with interruptions averaged 12.03 N·s of error over the full recordings. The linear fit averaged 12.81 N·s. Use tested_checkpoint_bundle for the ZIP and its SHA-256 digest. The source field gives the recording citation and licence.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/treadmill-muscle-gaps/results.json",
+        "contentType": "application/json"
+      }
+    },
+    {
+      "@type": "ReadAction",
       "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#compact-demo",
       "identifier": "compact-demo",
       "name": "Open the NeuroTranslate 0.0 example",
