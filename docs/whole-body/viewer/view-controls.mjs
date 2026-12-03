@@ -119,10 +119,17 @@ export function bindMovementView(
     e.preventDefault();
     canvas.focus({ preventScroll: true });
     canvas.setPointerCapture(e.pointerId);
+    const touch = e.pointerType === 'touch';
+    const other = pointers.values().next().value;
+    const joinsTouch = touch && other?.touch === true;
+    // A contact used for a pinch may move while the reader lifts their fingers.
+    if (joinsTouch) other.singlePointerDrag = false;
     pointers.set(e.pointerId, {
       x: e.clientX,
       y: e.clientY,
-      pan: e.button !== 0 || e.shiftKey || panMode
+      pan: e.button !== 0 || e.shiftKey || panMode,
+      touch,
+      singlePointerDrag: !joinsTouch
     });
   });
   listen(canvas, 'pointermove', (e) => {
@@ -150,11 +157,13 @@ export function bindMovementView(
       state.panX += dx / 2;
       state.panY += dy / 2;
       draw();
-    } else if (old.pan || e.shiftKey) {
-      state.panX += dx;
-      state.panY += dy;
-      draw();
-    } else orbit(dx * 0.5, dy * 0.35);
+    } else if (old.singlePointerDrag) {
+      if (old.pan || e.shiftKey) {
+        state.panX += dx;
+        state.panY += dy;
+        draw();
+      } else orbit(dx * 0.5, dy * 0.35);
+    }
     pointers.set(e.pointerId, next);
   });
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
@@ -251,6 +260,7 @@ function bindLandmarkInspection(canvas, group, {selectPoint, pointName, signal})
     paint();
   });
   let points = [], selected = -1, hover = null, pinned = null, drag = null;
+  const markerTapDistance = 5;
   const key = p => p.index+'|'+p.layer;
   function nearest(e) {
     const box=canvas.getBoundingClientRect(), x=e.clientX-box.left, y=e.clientY-box.top;
@@ -289,16 +299,24 @@ function bindLandmarkInspection(canvas, group, {selectPoint, pointName, signal})
   });
   on(canvas,'pointermove',e=>{
     if(drag) {
-      if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5) drag.cancelled=true;
+      if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>markerTapDistance) drag.cancelled=true;
       return;
     }
     if(e.pointerType==='touch' || e.buttons) return;
     const p=nearest(e);
     hover=p?key(p):null;canvas.toggleAttribute('data-over-landmark',!!p);paint();
   });
+  // A canvas drag can otherwise leave the browser suppressing the next button click.
+  canvas.addEventListener('touchmove', event => {
+    if (!event.cancelable || event.targetTouches.length !== 1 || !drag) return;
+    const finger = event.targetTouches[0];
+    if (Math.hypot(finger.clientX - drag.x, finger.clientY - drag.y) > markerTapDistance) {
+      event.preventDefault();
+    }
+  }, { passive: false, signal });
   on(canvas,'pointerleave',()=>{hover=null;canvas.removeAttribute('data-over-landmark');paint();});
   on(canvas,'pointerup',e=>{
-    const tap=drag && e.pointerId===drag.id && !drag.cancelled && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<=5;
+    const tap=drag && e.pointerId===drag.id && !drag.cancelled && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<=markerTapDistance;
     if(drag?.id===e.pointerId) drag=null;
     if(!tap) return;
     const p=nearest(e);
