@@ -28,8 +28,8 @@
     },
     {
       "path": "PROJECT-CONTEXT.json",
-      "sha256": "6ba03c58326e4d646c28d514b0582b32ff4b84775897bde0436f13b217af5cbe",
-      "bytes": 91697
+      "bytes": 91835,
+      "sha256": "7c1179232a494bd98c2d6b46c6a50787e3b7bb5a6b96db19143e89e9f290e96b"
     },
     {
       "path": "README.md",
@@ -3763,8 +3763,18 @@
     },
     {
       "path": "docs/cross-limb-controls/index.html",
-      "bytes": 115623,
-      "sha256": "8eee54ee0a16f445401c6537e46825ef086dc22107b86f3872c99a4ad23400a7"
+      "bytes": 116797,
+      "sha256": "75ce4429e7bad7be13da230bf6a40ea9cf38d79b7688b6c5bc20d689d2fcd78e"
+    },
+    {
+      "path": "docs/cross-limb-controls/simple.html",
+      "bytes": 4115,
+      "sha256": "385ebf5149ccab970953295668bbc0dc011adc2520869be847211bf97f5c6bd6"
+    },
+    {
+      "path": "docs/cross-limb-controls/technical.html",
+      "bytes": 3590,
+      "sha256": "74e8410a3ef737cf5ff83d6eae4b79da3bee9a383143cfd517bfdce84b49de36"
     },
     {
       "path": "docs/cross-limb-movement-offline.zip",
@@ -23218,5 +23228,14 @@
         "entries": 759
       }
     ]
+  },
+  "cross_limb_controls_viewer": {
+    "source_basis": "a0c1fac38f7cf808840493c33fe2e35f91270654",
+    "viewer": "docs/cross-limb-controls/index.html",
+    "editions": {
+      "technical": "docs/cross-limb-controls/technical.html",
+      "simple": "docs/cross-limb-controls/simple.html"
+    },
+    "scope": "Point selection and display-axis rotation on synthetic examples. Recorded comparison tables retain their original values."
   }
 }

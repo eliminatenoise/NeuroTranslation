@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A wrist and a pelvis on the same clock · Technical</title>
+  <style>*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(18px,5vw,52px);max-width:850px;background:#f4f4ee;
+     color:#193732;font:1.0625rem/1.6 system-ui,sans-serif}
+h1{margin:.4em 0;font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;letter-spacing:-.035em}
+h2{font-size:1.4rem;margin:1.8em 0 .4em}
+p,li{max-width:67ch}
+li{padding:.2em 0}
+a{color:#146859;text-underline-offset:.18em}
+a:focus-visible{outline:2px solid #a95231;outline-offset:4px}
+main{background:#fff;border:1px solid #c5d0c8;border-radius:10px;padding:clamp(18px,5vw,42px)}
+.return{font-weight:650}</style>
+</head>
+<body>
+<main>
+  <a class="return" href="index.html">Open Cross-limb controls</a>
+  <h1>A wrist and a pelvis on the same clock</h1>
+<h2>Technical</h2>
+
+<p>Open <a href="https://eliminatenoise.github.io/NeuroTranslation/cross-limb-controls/">Cross-limb controls</a> in a browser. To use it offline, open <code>docs/cross-limb-controls/index.html</code> from the NeuroTranslation repository. The examples and results tables are embedded in the page.</p>
+
+<p>In <strong>Recording type</strong>, choose <strong>Arm · grasp and lift</strong> for the right wrist or <strong>Leg · visual balance</strong> for the sacrum marker at the base of the spine. Both interactive histories are invented. Each represents 625 ms of input in 20 bins. The path contains 32 forecast positions through 125 ms on the study clock.</p>
+
+<p>In <strong>Forecast method</strong>, start with <strong>Hold muscle amplitude, continue recent velocity</strong>. The solid line shows earlier movement and the dotted line shows the forecast. <strong>Forecast point</strong> starts at point 32. Drag the slider or focus it and use the arrow keys. Home selects point 1 and End selects point 32. The ring marks the selected point in the X–Y projection. The numerical readout gives X, Y and Z offsets in millimetres, with the last observation as the origin.</p>
+
+<p>Select <strong>Typical reading for the recorded task</strong> and set <strong>Rotate the first two axes</strong> to +90°. The display maps the original offsets <code>(X, Y, Z)</code> to <code>(−Y, X, Z)</code>. The selected point and path use the new axes. For the arm example at point 32, with the other controls at their defaults, the offsets change from <code>(9.50, −23.19, 12.61) mm</code> to <code>(23.19, 9.50, 12.61) mm</code>.</p>
+
+<p><strong>First muscle’s voltage scale</strong> multiplies the first input channel. <strong>Arm channels supplied</strong> sets the available arm inputs. The muscle readout gives predicted root-mean-square amplitude over the forecast interval. Balance uses microvolts. Arm values retain their source amplitude scale.</p>
+
+<p><strong>People scored</strong> switches between the existing recorded comparisons. The historical assessment covers 882 grasp-and-lift events from three people and 1,759 balance events from six. Development uses held-person folds covering 1,764 events from six people and 5,179 events from 18, respectively. The table uses eligible muscle channels. <strong>Path error</strong> averages distance over the forecast path, and <strong>End error</strong> uses its final point. The point and angle controls leave these scores unchanged. The recordings support comparisons between the two separate tasks. Live processing delay and skill transfer require separate tests.</p>
+</main>
+</body>
+</html>

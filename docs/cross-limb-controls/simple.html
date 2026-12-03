@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A wrist and a pelvis on the same clock · Simple</title>
+  <style>*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(18px,5vw,52px);max-width:850px;background:#f4f4ee;
+     color:#193732;font:1.0625rem/1.6 system-ui,sans-serif}
+h1{margin:.4em 0;font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;letter-spacing:-.035em}
+h2{font-size:1.4rem;margin:1.8em 0 .4em}
+p,li{max-width:67ch}
+li{padding:.2em 0}
+a{color:#146859;text-underline-offset:.18em}
+a:focus-visible{outline:2px solid #a95231;outline-offset:4px}
+main{background:#fff;border:1px solid #c5d0c8;border-radius:10px;padding:clamp(18px,5vw,42px)}
+.return{font-weight:650}</style>
+</head>
+<body>
+<main>
+  <a class="return" href="index.html">Open Cross-limb controls</a>
+  <h1>A wrist and a pelvis on the same clock</h1>
+<h2>Simple</h2>
+
+<p>Open <a href="https://eliminatenoise.github.io/NeuroTranslation/cross-limb-controls/">Cross-limb controls</a> in your browser. If you have a local copy of the NeuroTranslation repository, open <code>docs/cross-limb-controls/index.html</code>. The examples and tables are inside the page, so you can use them offline.</p>
+
+<ol>
+<li>Under <strong>Recording type</strong>, choose <strong>Arm · grasp and lift</strong> to follow a right wrist, or <strong>Leg · visual balance</strong> to follow a marker at the base of the spine. Both examples use made-up readings. They give the forecast 20 summaries of the previous 625 milliseconds. The forecast then gives 32 positions over the next 125 milliseconds, one eighth of a second.</li>
+<li>Under <strong>Forecast method</strong>, choose <strong>Hold muscle amplitude, continue recent velocity</strong>. This rule keeps the estimated muscle amplitude steady and continues the recent motion at the same speed and direction. The solid line shows the earlier movement. The dotted line shows the forecast.</li>
+<li>Move <strong>Forecast point</strong> from point 32, where it starts, to an earlier point. You can drag it or select it with the keyboard and use the arrow keys. Press Home for the first point or End for the last. The ring shows the point on the dotted line. The numbers tell you how far the forecast moves along X, Y and Z from the last observation, in millimetres. The chart draws X across the screen and Y up it. Use the numbers to read Z.</li>
+</ol>
+
+<p>Try <strong>Typical reading for the recorded task</strong> with the arm example and the other controls at their starting settings. At point 32, the X, Y and Z offsets are 9.50, −23.19 and 12.61 mm. Set <strong>Rotate the first two axes</strong> to +90°. X takes the old Y value with its sign reversed, Y takes the old X value, and Z stays the same. The readout now gives 23.19, 9.50 and 12.61 mm.</p>
+
+<p><strong>First muscle’s voltage scale</strong> changes the size of the first muscle input. <strong>Arm channels supplied</strong> lets you choose how many of the arm signals to use. The predicted muscle amplitude summarizes the size of the electrical readings over the forecast interval. It squares the readings, averages those squares and takes the square root. The balance values use microvolts. The arm values use the scale stored by its equipment.</p>
+
+<p>Use <strong>People scored</strong> to see the earlier results from recorded movement. The historical assessment used 882 lifts from three people and 1,759 balance events from six people. In development, the study set some people aside for each round of scoring. It covered 1,764 lift events from six people and 5,179 balance events from 18. Each muscle score uses the channels available for that event. <strong>Path error</strong> averages how far the forecast missed along the path. <strong>End error</strong> measures the miss at the last point. The point slider and the turn of the axes leave those results in place. These are stored results from two separate tasks. Checking live delay or whether a skill carries to another limb would need a separate test.</p>
+</main>
+</body>
+</html>
