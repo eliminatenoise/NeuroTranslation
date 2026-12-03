@@ -383,6 +383,8 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
 
   function submit(event) {
     event.preventDefault();
+    // Keep late speech results from changing a submitted draft or its search.
+    stopVoice();
     const direct = !event.submitter || event.submitter === form.querySelector('button[type=submit]');
     const text = direct ? normalize(field.value) : '';
     if (text === 'repeat last virtual command') {
