@@ -1,4 +1,6 @@
 // On-device English dictation for the Command box. Setup and audio have separate controls.
+import {createOfflineSpeech} from './ns-offline-voice.mjs';
+
 const LANGUAGE = 'en-US';
 const LABELS = Object.freeze({
   unavailable: 'Use voice',
@@ -11,10 +13,12 @@ const LABELS = Object.freeze({
 
 export function bindLocalVoice({dialog, field, button, help, status, onListen, onTranscript}) {
   const win = dialog.ownerDocument.defaultView;
-  const Recognition = win.SpeechRecognition || win.webkitSpeechRecognition;
-  const localSpeech = typeof Recognition === 'function' && Recognition.prototype && 'processLocally' in Recognition.prototype;
-  const canCheck = localSpeech && typeof Recognition.available === 'function';
-  const canInstall = localSpeech && typeof Recognition.install === 'function';
+  const Native = [win.SpeechRecognition, win.webkitSpeechRecognition].find(candidate =>
+    typeof candidate === 'function' && candidate.prototype && 'processLocally' in candidate.prototype);
+  const offline = Native ? null : createOfflineSpeech(win);
+  const Recognition = Native ?? offline?.Recognition;
+  const canCheck = typeof Recognition?.available === 'function';
+  const canInstall = typeof Recognition?.install === 'function';
   const options = {langs:[LANGUAGE], processLocally:true};
   const unavailable = 'Voice is unavailable on this device. Type your movement.';
   const stopped = 'Dictation stopped. Type your movement or try again.';
@@ -60,7 +64,9 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
       if (state === 'available') {
         show('ready', readyMessage);
       } else if (state === 'downloadable' && canInstall) {
-        show('setup', 'Your browser may download English speech files. You can type a command at any time.');
+        show('setup', offline
+          ? 'Set up about 44 MB of local English voice files. You can type a command at any time.'
+          : 'Your browser may download English speech files. You can type a command at any time.');
       } else if (state === 'downloading') {
         show('retry', 'The browser is preparing voice files. Choose Check voice again when it finishes.');
       } else {
@@ -186,10 +192,23 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
     stop();
   }
 
+  function hidePage() {
+    close();
+    offline.release();
+  }
+
+  function restorePage(event) {
+    if (event.persisted && dialog.open) void checkVoice();
+  }
+
   button.addEventListener('click', press);
+  if (offline) {
+    win.addEventListener('pagehide', hidePage);
+    win.addEventListener('pageshow', restorePage);
+  }
   return {
     open() {
-      if (localSpeech) void checkVoice();
+      if (Recognition) void checkVoice();
       else {
         show('unavailable');
         status.textContent = unavailable;
@@ -200,6 +219,11 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
     dispose() {
       disposed = true;
       close();
+      if (offline) {
+        offline.release();
+        win.removeEventListener('pagehide', hidePage);
+        win.removeEventListener('pageshow', restorePage);
+      }
       button.removeEventListener('click', press);
     },
   };

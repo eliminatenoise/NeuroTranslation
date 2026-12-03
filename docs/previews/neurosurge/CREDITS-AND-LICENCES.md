@@ -7,6 +7,7 @@ NeuroSurge releases its own code under CC0. Third-party materials keep their ori
 | NeuroSurge project code: game modules, game page and stylesheet, release kit (`serve-local.mjs`, build and export tools) | `scene/src/`, `scene/example/`, `serve-local.mjs` | CC0 1.0 Universal (public-domain dedication) | NeuroSurge project contributors |
 | Project-authored data: mesh manifests, movement map, attribution index | `inputs/`, `ASSET-ATTRIBUTION-INDEX.md` | CC0 1.0 for project-authored content. Quoted third-party notices and cited literature remain their authors'. | NeuroSurge project contributors |
 | three.js r170 (3D engine) | `vendor/three.module.js`, `vendor/LICENSE` | MIT | three.js authors |
+| Vosk Browser 0.0.8 and Vosk small US English model 0.15 | `scene/voice-offline/` | Apache License 2.0 | Ciaran O’Reilly and Alpha Cephei |
 | BodyParts3D 4.0 anatomy meshes | `packets/pov-demo-assets/meshes/`, `packets/pov-demo-assets-r2/meshes/`, `packets/bodyparts3d-fullbody-r1/meshes/`, `packets/missing-muscles-r1/meshes/` (`FJ*.obj`) | CC BY 4.0 | The Database Center for Life Science (DBCLS) |
 | Z-Anatomy face and chewing muscle meshes (round 5) | `packets/face-muscles-r1/meshes/` (`zf-*.obj`, 54 files) | CC BY-SA 4.0 (share-alike) | Z-Anatomy (built on BodyParts3D, DBCLS) |
 | BodyParts3D 4.0 cranium and eye meshes (R558) | `packets/bodyparts3d-head-r1/meshes/` (`FJ*.obj`, 10 files) | CC BY 4.0 | The Database Center for Life Science (DBCLS) |
@@ -17,6 +18,8 @@ NeuroSurge releases its own code under CC0. Third-party materials keep their ori
 | The same for the Z-Anatomy meshes (19 November; adaptations, see section 1a) | `packs/face-muscles.nspack`, `packs/missing-muscles.nspack` (its 18 Z-Anatomy files) | CC BY-SA 4.0 (share-alike; an adaptation of a CC BY-SA 4.0 work stays CC BY-SA 4.0) | Z-Anatomy (built on BodyParts3D, DBCLS); simplification by NeuroSurge contributors |
 | Body rig data derived from the BodyParts3D and Z-Anatomy meshes (19 November; joint pivots, axes and which bone each muscle follows; no mesh geometry) | `packs/BODY-RIG.json` | CC BY 4.0 and, for the rows of Z-Anatomy muscles, CC BY-SA 4.0 (derived data, as its sources) | DBCLS; Z-Anatomy; derivation by NeuroSurge contributors |
 | Nerve-route points derived from the BodyParts3D and Z-Anatomy meshes and the vessel centre lines (21 November; the points of typical nerve courses, of the vertebral canal and one point in each muscle; no mesh geometry) | the generated block `WIRING_GENERATED` of `scene/src/ns-wiring-data.mjs` | CC BY 4.0 and, for the points laid on or in Z-Anatomy muscles, CC BY-SA 4.0 (derived data, as its sources); the rest of that module (tables, rules, code) is project code, CC0 1.0 | DBCLS; Z-Anatomy; derivation by NeuroSurge contributors |
+
+The bundled voice option uses [Vosk Browser 0.0.8](https://github.com/ccoreilly/vosk-browser) and [Vosk small US English 0.15](https://alphacephei.com/vosk/models). The browser wrapper uses a separate worker and WebAssembly binary with static JavaScript bindings. The model files keep their original contents in a new archive. The licence and notices are in `scene/voice-offline/`.
 
 See `SHA256SUMS` and `release-manifest.json` for the exact files in this build. The repository’s `LICENSE` contains the full CC0 1.0 text.
 

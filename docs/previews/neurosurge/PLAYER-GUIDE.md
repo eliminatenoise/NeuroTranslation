@@ -174,7 +174,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-quiet-room-20261203/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-quiet-room-20261203/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-offline-voice-20261203/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-offline-voice-20261203/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
@@ -226,9 +226,10 @@ You can name a single finger or toe. Type **bend my left index finger** or **cur
 
 ### Speak a movement
 
-1. If you see **Set up English voice**, select it. Your browser may need to download files that turn English speech into text on your device. That step needs an internet connection. You can keep typing while it works. If you see **Check voice again**, use it to see whether the files are ready.
-2. Choose **Use voice** when it is available. Allow the microphone if the browser asks. This is the step that starts listening. You can type whenever voice is unavailable.
-3. Check the words in the box and correct any mistakes. Choose **Move** or press **Enter** when the command is ready.
+1. Open the Command box with **F** or tap **Command** in Full or Lite. You can type while voice is getting ready.
+2. Choose **Set up English voice** if it appears. The game uses your browser’s own offline English speech if it has that feature. The browser may need to get its English files. On the website, the game’s other voice option loads about 44 MB. The downloaded game already includes those files. Open it with the supplied launcher. Choose **Check voice again** if it appears while setup finishes.
+3. Choose **Use voice** and allow the microphone when asked. Say a movement such as “raise my left arm”. Your voice stays on your device. The words appear in the box, where you can read and change them.
+4. Choose **Move** or press **Enter** when you’re ready. You can type anytime. **Cancel** closes the box.
 
 ## Follow a movement or save a take
 

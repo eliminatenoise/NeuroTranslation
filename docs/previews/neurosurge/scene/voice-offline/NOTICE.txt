@@ -1,0 +1,7 @@
+Optional English speech recognition
+
+Vosk Browser 0.0.8 by Ciaran O'Reilly. https://github.com/ccoreilly/vosk-browser
+Vosk speech recognition and small US English model 0.15 by Alpha Cephei. https://alphacephei.com/vosk/models
+The model and browser wrapper are distributed under Apache License 2.0, included here.
+The original model files are unchanged. The tar archive preserves the model directories.
+The browser wrapper loads a separate local worker and the original WASM binary. Static JavaScript functions replace generated bindings. Embedded upstream notices remain in the code.
