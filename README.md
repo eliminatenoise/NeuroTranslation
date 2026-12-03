@@ -335,7 +335,7 @@ Start with Simple for a step-by-step explanation. Technical gives the methods an
 
 | | Technical | Simple |
 | --- | --- | --- |
-| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, 68 pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.pdf) | [PDF, 76 pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.pdf) |
+| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, 68 pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.pdf) | [PDF, 77 pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.pdf) |
 | *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, 31 pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.pdf) | [PDF, 35 pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.pdf) |
 
 The first paper asks what a recording of brain or muscle adds once a model already knows how the body has been moving. It reports every row of the numbered table above, with the macaque study told in full, and [the papers page](papers/README.md) links each study to its place in it. The second asks what a person keeps when a machine guides their hand through a skill and then stops. It is a proposal: it reports no experiment of its own on that question. Brain2Body is also the name of the whole programme, of which NeuroTranslation is one part.
