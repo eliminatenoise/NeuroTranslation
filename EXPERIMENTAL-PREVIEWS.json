@@ -4413,8 +4413,8 @@
     },
     {
       "path": "docs/first-use-body-offline.zip",
-      "bytes": 311078,
-      "sha256": "4b8e2d4ca3699e883d8d702f62575a3456186f36cc7a92d3c5ed47d80a227277"
+      "bytes": 316398,
+      "sha256": "12a987ecff72ce6c3ca51ee2a388dfd7b0d78ee6c72e7e91dda4db3003aa396d"
     },
     {
       "path": "docs/first-use-body/CC-BY-4.0.txt",
@@ -4458,8 +4458,8 @@
     },
     {
       "path": "docs/first-use-body/app.js",
-      "bytes": 7733,
-      "sha256": "be948e502b86e9019f4d896ddd2c57905dcad3dc4a6113bddbd6a7e991a1ba09"
+      "bytes": 8053,
+      "sha256": "d224eea38304983cb79f6af3cf6d723921d238e6f017a4c0b601522d705c3288"
     },
     {
       "path": "docs/first-use-body/example.json",
@@ -4473,13 +4473,23 @@
     },
     {
       "path": "docs/first-use-body/index.html",
-      "bytes": 3248,
-      "sha256": "be21f6e306522cdd205febde4ea23f6648dea557637abb546dd63a04509d7eea"
+      "bytes": 3496,
+      "sha256": "68f032d3987787c4f7d16a2b26c70f5d23dba504e9fb6dea4ae0f72b46046c6b"
+    },
+    {
+      "path": "docs/first-use-body/simple.html",
+      "bytes": 6493,
+      "sha256": "7e61df354650eb8bf4801ac0c8552b98a5fe23a2b4ee2e8670967871bd6457f5"
     },
     {
       "path": "docs/first-use-body/style.css",
       "bytes": 1777,
       "sha256": "cc5f62fc107c4eb5ca510b9ab8edc5efe6ebe654e41d2b3aea1c9b726aa4af8e"
+    },
+    {
+      "path": "docs/first-use-body/technical.html",
+      "bytes": 5178,
+      "sha256": "afd39926aec7960d037cca751c2196d49dcc9dd5cdc345e7da4d7e13cf9bd0fb"
     },
     {
       "path": "docs/first-use-body/trained.js",
@@ -21198,7 +21208,7 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "5fd0599ae955fefa323101c9b33c378670d80961",
+  "previous_public_commit": "6ea84965d336136eb83b0d38b556db468828b235",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
@@ -21375,29 +21385,11 @@
     "preserved_other_rows": true,
     "latest_change_paths": [
       "EXPERIMENTAL-PREVIEWS.json",
-      "README.md",
-      "docs/previews/neurosurge/PLAYER-GUIDE-TECHNICAL.html",
-      "docs/previews/neurosurge/PLAYER-GUIDE-TECHNICAL.md",
-      "docs/previews/neurosurge/PLAYER-GUIDE.html",
-      "docs/previews/neurosurge/PLAYER-GUIDE.md",
-      "docs/previews/neurosurge/START.html",
-      "docs/previews/neurosurge/graphics-recovery-simple.md",
-      "docs/previews/neurosurge/graphics-recovery-technical.md",
-      "docs/previews/neurosurge/index.html",
-      "docs/previews/neurosurge/lite/README.md",
-      "docs/previews/neurosurge/lite/simple.html",
-      "docs/previews/neurosurge/lite/technical.html",
-      "docs/previews/neurosurge/manifest.json",
-      "docs/previews/neurosurge/scene/example/play-2942139f134dafa1455fde52594acfa263d7c57a2e26415c2e1978b77724fc6d.mjs",
-      "docs/previews/neurosurge/scene/example/play-c523efe371c7d09579bcec9639a06f373c4cdedd8e1ef50af2764df2935fe039.mjs",
-      "docs/previews/neurosurge/scene/example/preview.html",
-      "docs/previews/neurosurge/scene/example/quiet.css",
-      "docs/previews/neurosurge/scene/src/ns-app.mjs",
-      "docs/previews/neurosurge/technical.html",
-      "docs/previews/neurosurge/tools/browser-startup/sources.json",
-      "docs/projects/index.html",
-      "docs/projects/technical.html",
-      "tools/front-pages/templates/README.md"
+      "docs/first-use-body-offline.zip",
+      "docs/first-use-body/app.js",
+      "docs/first-use-body/index.html",
+      "docs/first-use-body/simple.html",
+      "docs/first-use-body/technical.html"
     ]
   },
   "paper_content": {

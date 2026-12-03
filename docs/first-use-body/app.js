@@ -57,13 +57,22 @@
     const label={learned:'Fitted model',last_position:'Last position',unobserved:'Unseen'};
     const show=v=>valid(v)?v.map(x=>x.toFixed(2)).join(', '):'—';
     const rows=byId('rows');rows.replaceChildren();
-    result.forEach((r,j)=>{const tr=rows.insertRow();for (const value of [String(j+1),show(here[j]),show(r.xy),label[r.how]])tr.insertCell().textContent=value;});
+    const showLater = reveal && after !== null;
+    byId('later-heading').hidden = !showLater;
+    result.forEach((forecast, j) => {
+      const row = rows.insertRow();
+      const values = [String(j + 1), show(here[j]), show(forecast.xy)];
+      if (showLater) values.push(show(after[j]));
+      values.push(label[forecast.how]);
+      for (const value of values) row.insertCell().textContent = value;
+    });
     byId('frameLabel').textContent=(i+1)+' of '+data.xy.length+' · '+data.seconds[i].toFixed(3)+' s';
     const learned=result.filter(p=>p.how==='learned').length,visible=here.filter(valid).length;
     const gap=times.slice(1).some((t,j)=>t-times[j]>bodyFit.protocol.maximum_interframe_gap_s)||times.at(-1)-times[0]>bodyFit.protocol.maximum_history_span_s;
     byId('status').textContent=learned+' of '+visible+' visible points use the fitted model. '+
       (mode==='persistence'?'This comparison holds each visible point at its last position.':earlier.length<5?'The first four frames hold each visible point at its last position.':gap?'A timing gap interrupts the recent history. Visible points stay at their last positions until five sufficiently close frames are available.':'Points need at least three observations in the latest five frames to use the fit.')+
-      (reveal&&exact<0?' There is no recorded frame at this exact horizon.':'');
+      (reveal ? (showLater ? ' Later positions at ' + data.seconds[exact].toFixed(3) + ' s.'
+        : ' No source frame at this exact horizon.') : '');
     return result;
   }
   function stop(){if(timer!==null)clearTimeout(timer);timer=null;byId('play').textContent='Play';}

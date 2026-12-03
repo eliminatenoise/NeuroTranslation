@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forecast an unfamiliar body · Simple</title>
+  <link rel="stylesheet" href="style.css">
+  <style>code { font: inherit; font-weight: 650; }</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="index.html">Back to the forecast viewer</a>
+    <h1>Forecast an unfamiliar body</h1>
+    <p><strong>Simple</strong> · <a href="technical.html">Technical</a></p>
+  </header>
+  <p>Choose a moving figure and see where the viewer expects one of its points to go. The viewer reads positions in a flat plane and uses the time of each frame. You can reveal the later frame to see where the same point ended up. The bending strand and both figures with legs use invented movement. The positions in these examples have no physical units.</p>
+
+  <section>
+    <h2>Follow one point on the six-legged figure</h2>
+    <ol>
+      <li>Open the viewer in a browser. If you have the ZIP, extract the folder and open <code>index.html</code>.</li>
+      <li>Choose <strong>Six-legged figure</strong> under <strong>Movement</strong>. Under <strong>Forecast</strong>, choose <strong>With body geometry</strong>. Set <strong>Look ahead</strong> to <strong>200 milliseconds</strong>. That tells the viewer how far into the motion to aim its estimate.</li>
+      <li>Move the <strong>Observation</strong> slider until it reads frame 26 of 60 at 1.000 s. Open <strong>Read the coordinates</strong>. In the first row, <strong>Observed</strong> gives point 1’s position now, (76.00, 67.46). The first number gives its horizontal position and the second its vertical position.</li>
+      <li>Select <strong>Reveal later positions</strong>. Two tenths of a second after 1.000 s is 1.200 s. In row 1, read the predicted position (79.93, 66.90) under <strong>Forecast</strong>. The next column, <strong>Later position</strong>, shows (80.80, 66.05). In the drawing the same three positions appear as a filled point, a ring and a cross.</li>
+    </ol>
+    <p>Clear <strong>Reveal later positions</strong> when you want to see the observation and forecast without the later position. If your recording skips the requested time, the status reads “No source frame at this exact horizon.” You can still read the forecast. When the later frame exists but a point was unseen in that frame, the later column shows a dash for that point. If the point was unseen at the start, <strong>Forecast</strong> shows a dash too.</p>
+  </section>
+
+  <section>
+    <h2>The three forecast choices</h2>
+    <p><strong>Hold last position</strong> puts the forecast at the point’s current location, as if it stopped moving. You can compare a trained forecast with that simple estimate. Both trained choices use how a point moved and how the other points moved as a group. <strong>With body geometry</strong> also uses how far apart the eligible points are and how they are arranged. <strong>Without body geometry</strong> uses a separately trained model that learned with those layout inputs set to zero.</p>
+    <p>For a trained forecast, the viewer looks at the current frame and the four immediately before it. Those five frames must fit within 0.96 s, and each pair of neighbours in time can be at most 0.24 s apart. A point must be visible now and in at least two other frames in the group. This means two visible points in the same frame can get different methods. For a point with too little history, the viewer holds its current position. Look in <strong>Method used</strong> to see what happened in each row.</p>
+  </section>
+
+  <section>
+    <h2>Try a recording of your own</h2>
+    <p>Expand <strong>Open my own tracked movement</strong> and select a JSON file up to 8 MiB. The <code>seconds</code> list gives the frame times in seconds. Use 1 to 20,000 finite times, each greater than the previous one. The <code>xy</code> list gives one row of positions for each time. Pick 1 to 256 points and give each point the same slot in every row. For example, if slot 1 follows the nose, keep the nose in slot 1 even when it disappears from view.</p>
+    <p>Give each visible point two finite numbers, <code>[x, y]</code>. Put <code>null</code> in its slot when it is unseen. The file stays on your device. The viewer applies the weights it already has to your recent positions. Set how far ahead to forecast using <strong>Look ahead</strong>.</p>
+    <p>The example JSON shows how to organise the file. You can select <code>example.json</code> from the extracted ZIP. If you open the link here, save the sample as a <code>.json</code> file and then select it in the viewer. Use the six-legged figure for the exercise with a later frame at the exact target time. <a href="example.json">Open the example JSON</a>.</p>
+  </section>
+
+  <section>
+    <h2>Results from animal recordings</h2>
+    <p>The viewer uses the version trained on mouse and gerbil tracks plus one fly recording and two worm recordings. The study tested both trained versions on the same later point positions from other recordings. It left missing points as recorded. Over ten recordings with look-aheads near 120 ms, the model with geometry scored 0.140 after training on just the mouse and gerbil tracks and 0.156 after the broader training. Lower error is better. On those same ten recordings the broadly trained version scored 0.149 when it used no layout information.</p>
+    <p>One locust recording had five tracks and five frames per second, so looking ahead 200 ms meant looking one frame ahead. The model with geometry scored 0.161 after training on the mouse and gerbil tracks and 0.146 after broader training. Adding the recordings also changed how often training drew examples from each animal group. The comparison leaves open which change helped on that locust recording.</p>
+    <p>The study measured the gap between a forecast and the later position from the recording. To express that gap relative to the spread of the points, it used only points eligible for the fitted forecast in the starting frame. It squared each point’s distance from their centre, averaged the squares and took the square root. It divided the forecast error by that radius and gave each recording equal weight. <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/models/first-use-body">Study methods and results</a> · <a href="SOURCES.md">Source credits and reuse terms</a></p>
+  </section>
+</main>
+</body>
+</html>

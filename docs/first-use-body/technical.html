@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forecast an unfamiliar body · Technical</title>
+  <link rel="stylesheet" href="style.css">
+  <style>code { font: inherit; font-weight: 650; }</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="index.html">Back to the forecast viewer</a>
+    <h1>Forecast an unfamiliar body</h1>
+    <p><strong>Technical</strong> · <a href="simple.html">Simple</a></p>
+  </header>
+  <p>Forecast where tracked points will move in a two-dimensional view and compare the estimate with the source at the target time. The browser uses timed coordinates and assumes each point keeps its identity within a recording. The bending strand and both legged figures are invented. Their coordinates use arbitrary units.</p>
+
+  <section>
+    <h2>Compare a forecast at 1.200 s</h2>
+    <ol>
+      <li>Open the viewer. From the extracted ZIP, open <code>index.html</code> in a browser.</li>
+      <li>Set <strong>Movement</strong> to <strong>Six-legged figure</strong>, <strong>Forecast</strong> to <strong>With body geometry</strong> and <strong>Look ahead</strong> to <strong>200 milliseconds</strong>.</li>
+      <li>Move <strong>Observation</strong> to frame 26 of 60 at 1.000 s. Open <strong>Read the coordinates</strong> and select <strong>Reveal later positions</strong>.</li>
+    </ol>
+    <p>Point 1 starts at (76.00, 67.46). At 1.200 s <strong>Forecast</strong> shows (79.93, 66.90) and <strong>Later position</strong> shows (80.80, 66.05). Read each pair as horizontal, then vertical. The drawing uses a filled point for the current observation, a ring for the forecast and a cross for the revealed later position.</p>
+    <p>Clear <strong>Reveal later positions</strong> to hide the later column. If the target time has no source frame, the forecast remains and the status reads “No source frame at this exact horizon.” A frame at the target time can still have an unseen point. Its later cell shows a dash. A point unseen now has a dash in <strong>Forecast</strong>.</p>
+  </section>
+
+  <section>
+    <h2>Forecast methods</h2>
+    <p><strong>Hold last position</strong> predicts no displacement for each visible point. This is the persistence baseline. Both fitted methods use recent motion of individual points and pooled motion across points. <strong>With body geometry</strong> also uses the relative layout of eligible points. <strong>Without body geometry</strong> uses a separate fit trained with the geometry features set to zero.</p>
+    <p>A fitted forecast requires five recent frames including the current one, a total span of at most 0.96 s and adjacent gaps of at most 0.24 s. A point needs at least three observations in that window, including its current position. Visible points with insufficient history fall back to their current positions. <strong>Method used</strong> shows the choice for each row.</p>
+  </section>
+
+  <section>
+    <h2>Open a local recording</h2>
+    <p>Expand <strong>Open my own tracked movement</strong> and select a JSON file up to 8 MiB. The <code>seconds</code> array holds 1 to 20,000 finite, strictly increasing timestamps in seconds. The <code>xy</code> array has one frame per timestamp. Every frame must use the same 1 to 256 point slots in the same order. Enter each position as a finite <code>[x, y]</code> pair and each unseen position as <code>null</code>. The browser keeps the file on your device and applies the existing weights. Set the interval with <strong>Look ahead</strong>.</p>
+    <p>The sample illustrates the file format. To try the import, select <code>example.json</code> from the extracted ZIP or save the linked sample as a <code>.json</code> file and select it. Use the six-legged figure for an exact target-time comparison. <a href="example.json">Open the example JSON</a>.</p>
+  </section>
+
+  <section>
+    <h2>Recorded movement results</h2>
+    <p>The viewer uses the mixed fit, which added one fly recording and two worm recordings to the mouse and gerbil training tracks. The study compared methods on the same held-out positions with missing points left as recorded. Across ten recordings near 120 ms, the model with geometry had mean error 0.140 for the mammal fit and 0.156 for the mixed fit. On those same recordings the mixed fit without geometry scored 0.149.</p>
+    <p>On one 5 Hz locust recording with five tracks, the geometry model’s mean error at 200 ms fell from 0.161 for the mammal fit to 0.146 for the mixed fit. Adding recordings also changed how often different animal groups were sampled during training, so the improvement on this recording cannot isolate an effect of training diversity. To score a point, the study divided the distance from its forecast to its later optical position by the root-mean-square distance of eligible points from their centre at the forecast’s starting frame. Each recording has equal weight. <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/models/first-use-body">Study methods and results</a> · <a href="SOURCES.md">Source credits and reuse terms</a></p>
+  </section>
+</main>
+</body>
+</html>
