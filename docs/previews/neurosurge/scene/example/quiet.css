@@ -634,13 +634,13 @@ button.ns-prompt-skip:focus-visible { outline: 2px solid currentColor; border-ra
 }
 .ns-app:has(.ns-device-touch:not([hidden])) :is(.ns-infopanel-keyhint, .ns-read-chip) { display: none; }
 
-/* Clear the high motor target during the first touch tutorial steps.
+/* Clear the high motor target during the first tutorial steps.
    Leave more room above the card on taller phones. */
 @media (max-width: 440px) and (orientation: portrait) {
-  .ns-app:has(.ns-device-touch:not([hidden])):has(.ns-guide-cues:not([hidden]) .ns-guide-mark-motor:not([hidden])) .ns-prompt {
+  .ns-app:has(.ns-guide-cues:not([hidden]) .ns-guide-mark-motor:not([hidden])) .ns-prompt {
     top: calc(env(safe-area-inset-top) + clamp(28px, 13vh - 46px, 100px));
   }
-  .ns-app:has(.ns-device-touch:not([hidden])):has(.ns-guide-cues:not([hidden]) .ns-guide-mark-motor:not([hidden])) .ns-prompt-words {
+  .ns-app:has(.ns-guide-cues:not([hidden]) .ns-guide-mark-motor:not([hidden])) .ns-prompt-words {
     padding-top: 6px;
   }
 }

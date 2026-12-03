@@ -10403,7 +10403,7 @@ export function start(params = {}) {
       const motorCueOffsets = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1],
         [-2, 0], [2, 0], [0, -2], [0, 2]];
       let motorCuePick = null;
-      function touchMotorCue(point, regionId, width, height, now) {
+      function verifiedMotorCue(point, regionId, width, height, now) {
         const x = Math.round(point.x * width), y = Math.round(point.y * height);
         const key = `${regionId}|${width}|${height}|${x}|${y}|${camSceneKey}`;
         const cueAt = offset => !offset ? null : offset[0] === 0 && offset[1] === 0 ? point
@@ -13015,9 +13015,10 @@ export function start(params = {}) {
             clicked: timing.events.some(e => e && e.type === 'click'),
             pressSeq: cs.button && cs.button.via === 'pointer' && Number.isSafeInteger(cs.button.seq) ? cs.button.seq : null });
           aimSeen = a.seen;
-          // A touch supplies its aim and click together on release. Record the aim without starting a gaze pulse.
-          const touchClick = timing.events.some(event => event?.type === 'click' && event.touch === true);
-          aimNow = touchClick ? { ...a, silent: true, arrivedFrom: undefined } : a;
+          // A touch or a resolved motor-area click owns this frame's activation.
+          const directActivation = timing.events.some(event => event?.type === 'click' &&
+            (event.touch === true || (event.pressHit?.item === 'brain' && event.pressHit.kind === 'area')));
+          aimNow = directActivation ? { ...a, silent: true, arrivedFrom: undefined } : a;
           aimRay = null;
           // (section 208: what the aiming pointer is on is what this frame's click presses: the look's event is placed at the
           // start of the frame, as for a reach-behind click, so a click that comes in the same frame as the press that gave
@@ -15063,8 +15064,8 @@ export function start(params = {}) {
               ? sim.guideMotorTarget(camPose, out.brainTransform, camPose.viewFovYDeg || holdFov(), aspect, out.gaze?.regionId) : null;
             const projectedMotor = targeted ? guidePoint(targeted.world, targeted.area.label || targeted.area.id,
               mods.colors?.areaColorCss?.(targeted.area.id)) : null;
-            const motor = projectedMotor && touchTutorial && size.width <= 440 && size.width < size.height
-              ? touchMotorCue(projectedMotor, targeted.area.id, size.width, size.height, now) : projectedMotor;
+            const motor = projectedMotor && size.width <= 440 && size.width < size.height
+              ? verifiedMotorCue(projectedMotor, targeted.area.id, size.width, size.height, now) : projectedMotor;
             const limbKeysStep = step === 'chooseLimb' || step === 'aimJoint' || step === 'moveHand' || step === 'dragLimb';
             // (section 213, LIMB_CUE: on the limb where a press takes it; the wrist or ankle as projected until such a
             // place is found, and when none is)
