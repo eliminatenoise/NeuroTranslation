@@ -89,7 +89,7 @@ function bindMovementView(
     description = doc.createElement('div');
   summary.textContent = 'View controls';
   description.textContent =
-    'Point to a marker to see its name and position. Click or tap to select it. Use the marker menu with a keyboard. Click a word in the page text to underline it. Escape clears the underline. Drag to rotate. To move the view, select Pan or hold Shift while dragging. Touchscreens also support two-finger pan and pinch. Scroll to zoom. On the keyboard, focus the view and use arrows to rotate, Shift + arrows to pan, + or − to zoom, and Home to reset.';
+    'Point to a marker to see its name and position. Click or tap to select it. Use the marker menu with a keyboard. Click a word in the page text to underline it. Escape clears the underline. Drag to rotate. To move the view, select Pan or hold Shift while dragging. Touchscreens also support two-finger pan and pinch. Scroll to zoom. On the keyboard, focus the view and use arrows to rotate, Shift + arrows to pan, + or − to zoom, and Home to reset. Turn on Pan. While the button has keyboard focus, use the arrow keys to move the view.';
   help.append(summary, description);
   group.append(help);
   listen(
@@ -159,21 +159,29 @@ function bindMovementView(
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
     listen(canvas, type, (e) => pointers.delete(e.pointerId));
   listen(canvas, 'contextmenu', (e) => e.preventDefault());
+  const arrows = {
+    ArrowLeft: [-1, 0],
+    ArrowRight: [1, 0],
+    ArrowUp: [0, 1],
+    ArrowDown: [0, -1]
+  };
+  function panByArrow(x, y) {
+    state.panX += 24 * x;
+    state.panY -= 24 * y;
+    draw();
+  }
+  listen(pan, 'keydown', (e) => {
+    if (!enabled() || !panMode || e.ctrlKey || e.altKey || e.metaKey || !Object.prototype.hasOwnProperty.call(arrows, e.key)) return;
+    e.preventDefault();
+    panByArrow(...arrows[e.key]);
+  });
   listen(canvas, 'keydown', (e) => {
     if (!enabled() || e.ctrlKey || e.altKey || e.metaKey) return;
-    const arrows = {
-      ArrowLeft: [-1, 0],
-      ArrowRight: [1, 0],
-      ArrowUp: [0, 1],
-      ArrowDown: [0, -1]
-    };
-    if (arrows[e.key]) {
+    if (Object.prototype.hasOwnProperty.call(arrows, e.key)) {
       e.preventDefault();
       const [x, y] = arrows[e.key];
       if (e.shiftKey) {
-        state.panX += 24 * x;
-        state.panY -= 24 * y;
-        draw();
+        panByArrow(x, y);
       } else orbit(x * 6, y * 6);
     } else if (['+', '=', '-', '_'].includes(e.key)) {
       e.preventDefault();

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The next stride · Technical</title>
+<style>
+  body { margin: 0; background: #f1f5f4; color: #142e32; font: 1rem/1.58 system-ui, sans-serif; }
+  main { width: min(42rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
+  h1, h2 { line-height: 1.2; }
+  h2 { margin-top: 1.8rem; }
+  a { color: #075863; }
+  :focus-visible { outline: 3px solid #a44800; outline-offset: 3px; }
+  code { overflow-wrap: anywhere; }
+</style>
+<main>
+  <h1>The next stride</h1>
+  <p>Technical</p>
+  <nav aria-label="Stride guide"><a href="index.html">Open Stride</a> · <a href="simple.html">Simple</a></nav>
+  <h2>Compare a forecast with a recording</h2>
+  <p>Choose a bundled walk or run under <b>Observed movement</b>. The model reads 11 observed poses spanning 0.50 s. Time zero is the last observed pose. It forecasts 12 poses at 0.05 s intervals, ending at +0.60 s. Turn on <b>Later recorded movement</b>, set the slider to +0.30 s and choose <b>Right heel</b> under <b>Inspect a landmark</b>. Compare the forecast and recorded XYZ positions in millimetres. Both bundled recordings were used in fitting.</p>
+  <p>At +0.30 s, the walk (CMU 07_01, source frame 331) gives a measured heel Z of 177.1 mm and a forecast of 207.9 mm. The run (CMU 09_01, source frame 300) gives 494.2 mm measured and 529.4 mm forecast. Z is height in the lab coordinate system.</p>
+  <p>Tab to <b>Pan</b> and press Space to turn it on. While the button has keyboard focus, use the arrow keys to move the view. With the figure focused, arrows rotate, Shift + arrows pan, + and − zoom, and Home resets the view. You can also choose <b>Reset view</b>. Camera changes leave the recorded frame and coordinates in place.</p>
+  <h2>Change the model input</h2>
+  <p>Change <b>Requested action</b> to vary the walk or run label while keeping the 11 poses fixed. The recorded overlay still shows the performed gait. Under <b>Comparison</b>, select the transformer or linear model that uses movement alone. Surface markers describe the measured motion. Lines between them are drawing aids.</p>
+  <p>For a local recording, select <b>My pose window</b> and use the example input template. The JSON needs <code>action</code>, <code>timesS</code> and <code>positionsMm</code>. Use 11 times 0.05 s apart and 18 sites in template order with XYZ millimetres in a right-handed frame, +Z up. The waist sites must be at least 40 mm apart horizontally at time zero. Local coordinates stay in the page. The measured overlay is available for the bundled examples.</p>
+  <h2>Accuracy on new catalogue groups</h2>
+  <p>Across 351 overlapping windows from 12 recordings in six CMU catalogue groups, average body-site error relative to the pelvis was 69.1 mm for action plus movement, 71.9 mm for the movement-only transformer and 85.6 mm for the linear model. For pelvis position in the lab, the linear model had 59.0 mm error and the action-plus-movement model had 66.7 mm. One group ran. A person may appear under more than one CMU catalogue number.</p>
+  <p><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/models/stride-continuation">Model, source files and full results</a> · <a href="https://mocap.cs.cmu.edu/faqs.php">CMU data terms</a></p>
+</main>
+</html>

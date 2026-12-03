@@ -5,9 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>The next stride · NeuroTranslation</title>
 <style>/* STYLE */</style></head><body>
-<header class="mast"><b>NeuroTranslation</b><a id="save" download="stride-continuation.html" href="index.html">Save offline copy</a></header>
+<header class="mast"><b>NeuroTranslation</b><nav aria-label="Stride guide editions"><a href="technical.html">Technical</a> · <a href="simple.html">Simple</a></nav><a id="save" download="stride-continuation.html" href="index.html">Save offline copy</a></header>
 <main>
-<div class="intro"><div><h1>The next stride</h1></div><p>Watch half a second of a person in motion. Where will their heels land next? Give the model a walk or run label, then play its forecast beside the recording.</p></div>
+<div class="intro"><div><h1>The next stride</h1></div><p>Choose a recorded walk or run. Play the forecast beside the recording to compare where the markers move.</p></div>
 <div class="bench">
 <section class="player" aria-label="Movement player">
 <div class="stage-head"><strong id="phase">Stride continuation</strong><span id="view-label">3D marker view</span></div>
@@ -36,9 +36,9 @@
 </div>
 <details class="inspect"><summary>Inspect a landmark</summary><label for="point">Body site</label><select id="point" autocomplete="off"></select><div id="readout"></div></details>
 <div class="notes">
-<section><h2>What does the word add?</h2><p>The eleven observed poses give the model the stride already under way. The action label tells it which gait to continue. Keep the same movement and switch the label to see how far the forecast moves.</p><p>Each recording has one catalogue label. Switching a walk to “run” here gives a different prediction for the same history. The recording can only show the gait the person actually performed.</p>
+<section><h2>Effect of the action label</h2><p>The eleven observed poses give the model the stride already under way. The action label tells it which gait to continue. Keep the same movement and switch the label to see how far the forecast moves.</p><p>Each recording has one catalogue label. Switching a walk to “run” here gives a different prediction for the same history. The recording can only show the gait the person actually performed.</p>
 <p id="outcome"></p></section>
-<section><h2>How close did it get?</h2><p id="measure"></p><div id="scores"></div><p id="counts"></p></section>
+<section><h2>Forecast accuracy</h2><p id="measure"></p><div id="scores"></div><p id="counts"></p></section>
 </div>
 <details><summary>Use your own measured coordinates</summary><p>Choose “My pose window” under Observed movement. Paste or drop a JSON object with <b>action</b> (“walk” or “run”), <b>timesS</b> (11 timestamps, 0.05 seconds apart) and <b>positionsMm</b> (11 frames × 18 sites × XYZ). Use the original right-handed lab frame, millimetres and +Z up. The last observed frame defines time zero on the player. The model accepts an arbitrary starting clock.</p>
 <p>Each left and right waist site averages that side’s front and back waist markers. The two waist sites must be at least 40 mm apart in the last frame’s horizontal plane. The full list below gives the sites in file order. Two names in parentheses mean take their average. A flat camera image cannot supply these coordinates.</p><ol id="site-order"></ol><p><button id="sample">Download an example input</button></p></details>

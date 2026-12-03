@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The next stride · Simple</title>
+<style>
+  body { margin: 0; background: #f1f5f4; color: #142e32; font: 1rem/1.58 system-ui, sans-serif; }
+  main { width: min(42rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
+  h1, h2 { line-height: 1.2; }
+  h2 { margin-top: 1.8rem; }
+  li { margin: .4rem 0; }
+  a { color: #075863; }
+  :focus-visible { outline: 3px solid #a44800; outline-offset: 3px; }
+  code { overflow-wrap: anywhere; }
+</style>
+<main>
+  <h1>The next stride</h1>
+  <p>Simple</p>
+  <nav aria-label="Stride guide"><a href="index.html">Open Stride</a> · <a href="technical.html">Technical</a></nav>
+  <h2>Follow one heel</h2>
+  <ol>
+    <li>Choose a recorded walk or run under <b>Observed movement</b>. The model sees 11 poses covering half a second. The last one is at time zero.</li>
+    <li>Turn on <b>Later recorded movement</b> and move the slider to +0.30 s. The viewer now shows the recorded movement at that time alongside the forecast. The model makes 12 forecasts, each a twentieth of a second apart, through +0.60 s.</li>
+    <li>Open <b>Inspect a landmark</b> and choose <b>Right heel</b>. Each reading gives the heel’s position along three axes, in millimetres. The two examples are recordings the model saw during training.</li>
+  </ol>
+  <p>Look at the last coordinate, Z. It gives the heel’s height in the lab coordinate system. In the walk, CMU 07_01, the recording at source frame 331 shows 177.1 mm. The model forecasts 207.9 mm. In the run, CMU 09_01, the recording at source frame 300 shows 494.2 mm and the forecast gives 529.4 mm. Each comparison is at +0.30 s.</p>
+  <p>To slide the drawing across the screen from the keyboard, Tab to <b>Pan</b> and press Space to turn it on. Use the arrow keys while the button has keyboard focus. You can also put keyboard focus on the figure. There, the arrow keys turn it, Shift with an arrow slides it, + and − change its size, and Home resets the view. You can also choose <b>Reset view</b>. Moving the camera keeps the same frame and readings.</p>
+  <h2>Compare three forecasts</h2>
+  <p>Switch <b>Requested action</b> between Walk and Run. The model gets the new label and the same 11 poses. The later recording still shows what the person did. Use <b>Comparison</b> to see forecasts from a transformer and a linear model that use the poses alone. The dots follow markers placed on the body surface. The lines make the dots easier to follow.</p>
+  <h2>Open a recording of your own</h2>
+  <p>Select <b>My pose window</b> and download the example input to see the order of the sites. Use <code>action</code> for walk or run, <code>timesS</code> for 11 times spaced 0.05 s apart, and <code>positionsMm</code> for the positions at the 18 sites. Use the same XYZ convention as the template, with +Z pointing up, and keep distances in millimetres. In the last observed frame the two waist sites must be at least 40 mm apart across the horizontal plane. Your input stays in the page. The bundled examples include the measured poses that can be shown after time zero.</p>
+  <h2>Read the accuracy figures</h2>
+  <p>The study compared 351 overlapping pieces of movement taken from 12 recordings in six new catalogue groups. Measuring the body sites relative to the pelvis, the model that got both the movement and the action label missed by 69.1 mm on average. The transformer with movement alone missed by 71.9 mm and the linear model by 85.6 mm. For the pelvis position in the room, the linear model missed by 59.0 mm and the model with both inputs missed by 66.7 mm. A smaller error means a closer prediction under that measurement.</p>
+  <p>Only one of the six groups ran. A person can have more than one catalogue number, so these figures describe the recorded groups.</p>
+  <p><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/models/stride-continuation">Model, source files and full results</a> · <a href="https://mocap.cs.cmu.edu/faqs.php">CMU data terms</a></p>
+</main>
+</html>

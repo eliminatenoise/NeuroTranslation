@@ -8,9 +8,9 @@
 *{box-sizing:border-box}body{margin:0}main,.mast{max-width:1200px;margin:0 auto;padding-inline:clamp(15px,4vw,50px)}.mast{min-height:56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:.9rem}.mast b{letter-spacing:-.03em}.mast a{font-size:.82rem}a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}.intro{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:end;padding:clamp(1.6rem,4vw,3.6rem) 0 clamp(1.5rem,3vw,2.6rem)}h1,h2,p{margin:0}h1{font-size:clamp(3rem,7.8vw,6.4rem);letter-spacing:-.08em;line-height:.94;font-weight:650}.intro p{max-width:44ch;font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.45}.bench{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(245px,.85fr);gap:clamp(1rem,3.2vw,3rem);align-items:start}.player{min-width:0}.controls{min-width:0}h2{font-size:1.4rem;letter-spacing:-.045em;font-weight:650;margin-bottom:.75rem}button,select,textarea,input{font:inherit}button,select,summary,input[type=range],input[type=checkbox]{cursor:pointer}button,select,textarea{border-radius:5px;border:1px solid #a3b5b0;color:var(--ink);background:#fff}button{padding:.46rem .78rem;font-size:.86rem;font-weight:600;min-height:36px}select,textarea{width:100%;padding:.58rem .55rem;font-size:.88rem}label:not(.key),legend{display:block;font-weight:600;font-size:.86rem;margin:.67rem 0 .35rem}.controls p,details p,.notes p,.hint,#readout{font-size:.88rem;line-height:1.52;color:var(--quiet)}#status,#comparison,.hint{margin-top:.55rem}.controls fieldset{margin:1.15rem 0 0;padding:.1rem 0 .3rem;border:0;border-top:1px solid var(--line)}.controls legend{padding-right:.65rem}.key{display:flex;align-items:center;gap:.45rem;font-size:.89rem;min-height:36px}.key input{accent-color:var(--ink);width:17px;height:17px}.sw{display:inline-block;width:18px;height:0;border-top:3px solid;filter:brightness(.58)}.sw.obs{color:var(--obs);border-top-style:dotted}.sw.pred{color:var(--pred)}.sw.alt{color:var(--alt);border-top-style:dashed}.sw.ref{color:#47695b;border-top-style:double;border-top-width:5px}#method{width:calc(100% - 28px);margin-left:28px}#drop{margin:.6rem 0;padding:.55rem .7rem;border:1px dashed #90a69e;border-radius:6px}#drop.over{background:#dceee4}#file{width:100%;font-size:.75rem}#apply{margin-top:.55rem}.stage-head,.stage-foot,canvas{color:#f5faf4;background:#11282c}.stage-head,.stage-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem .9rem;font-size:.83rem}.stage-head{border-radius:9px 9px 0 0;padding-top:.9rem}.stage-head span,.stage-foot span{color:#bfcecc;font-size:.76rem}canvas{width:100%;height:clamp(325px,34vw,447px);display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.stage-foot{border-radius:0 0 9px 9px}.stage-foot button{background:transparent;border-color:#5b7476;color:inherit;font-size:.75rem;min-height:30px}.transport{display:flex;gap:.8rem;align-items:center;margin-top:.75rem}.transport button{background:var(--ink);color:#fff;min-width:4.2rem}.clock{flex:1;min-width:0}.clock input{width:100%;margin:0;accent-color:#305d59}.clock-labels{position:relative;display:flex;justify-content:space-between;color:#445c5a;font-size:.69rem}.clock-labels span:nth-child(2){position:absolute;left:45.45%;transform:translateX(-50%)}.transport output{min-width:4.1rem;text-align:right;font-size:.87rem;font-variant-numeric:tabular-nums}.hint{font-size:.8rem}.notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,5vw,5rem);margin:1.4rem 0 1.4rem;border-block-start:1px solid var(--line);padding-top:1.4rem}.notes p+p,details p+p{margin-top:.67rem}summary{font-size:.92rem;font-weight:600}details{border-block-start:1px solid var(--line);padding:.85rem 0}details[open]>summary{margin-bottom:.75rem}.inspect{margin-top:1.45rem}#point{max-width:18rem}#readout{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap;margin-top:.45rem;font-variant-numeric:tabular-nums}#scores table{width:100%;border-collapse:collapse;margin:.6rem 0 .8rem;font-size:.85rem}#scores th,#scores td{border-block-end:1px solid var(--line);padding:.45rem .2rem;text-align:left}#scores td:last-child,#scores th:last-child{text-align:right}#site-order{columns:2;font-size:.86rem;line-height:1.6;margin-left:1.6rem;padding:0}#site-order li{break-inside:avoid}.sources{padding-bottom:2.5rem}#status.error{color:#8b3719}textarea{resize:vertical}button:disabled,input:disabled,select:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #f29421;outline-offset:2px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:730px){.intro{grid-template-columns:1fr;gap:.85rem}.bench{grid-template-columns:1fr;gap:1.45rem}.controls{grid-row:2}.notes{grid-template-columns:1fr;gap:1.25rem}canvas{height:clamp(272px,66vw,390px)}.transport{gap:.5rem}.mast{min-height:50px}.key{min-height:38px}.stage-head span{font-size:.7rem}.stage-head,.stage-foot{padding-inline:.64rem}.intro p{font-size:.98rem}}
 </style></head><body>
-<header class="mast"><b>NeuroTranslation</b><a id="save" download="stride-continuation.html" href="index.html">Save offline copy</a></header>
+<header class="mast"><b>NeuroTranslation</b><nav aria-label="Stride guide editions"><a href="technical.html">Technical</a> · <a href="simple.html">Simple</a></nav><a id="save" download="stride-continuation.html" href="index.html">Save offline copy</a></header>
 <main>
-<div class="intro"><div><h1>The next stride</h1></div><p>Watch half a second of a person in motion. Where will their heels land next? Give the model a walk or run label, then play its forecast beside the recording.</p></div>
+<div class="intro"><div><h1>The next stride</h1></div><p>Choose a recorded walk or run. Play the forecast beside the recording to compare where the markers move.</p></div>
 <div class="bench">
 <section class="player" aria-label="Movement player">
 <div class="stage-head"><strong id="phase">Stride continuation</strong><span id="view-label">3D marker view</span></div>
@@ -39,9 +39,9 @@
 </div>
 <details class="inspect"><summary>Inspect a landmark</summary><label for="point">Body site</label><select id="point" autocomplete="off"></select><div id="readout"></div></details>
 <div class="notes">
-<section><h2>What does the word add?</h2><p>The eleven observed poses give the model the stride already under way. The action label tells it which gait to continue. Keep the same movement and switch the label to see how far the forecast moves.</p><p>Each recording has one catalogue label. Switching a walk to “run” here gives a different prediction for the same history. The recording can only show the gait the person actually performed.</p>
+<section><h2>Effect of the action label</h2><p>The eleven observed poses give the model the stride already under way. The action label tells it which gait to continue. Keep the same movement and switch the label to see how far the forecast moves.</p><p>Each recording has one catalogue label. Switching a walk to “run” here gives a different prediction for the same history. The recording can only show the gait the person actually performed.</p>
 <p id="outcome"></p></section>
-<section><h2>How close did it get?</h2><p id="measure"></p><div id="scores"></div><p id="counts"></p></section>
+<section><h2>Forecast accuracy</h2><p id="measure"></p><div id="scores"></div><p id="counts"></p></section>
 </div>
 <details><summary>Use your own measured coordinates</summary><p>Choose “My pose window” under Observed movement. Paste or drop a JSON object with <b>action</b> (“walk” or “run”), <b>timesS</b> (11 timestamps, 0.05 seconds apart) and <b>positionsMm</b> (11 frames × 18 sites × XYZ). Use the original right-handed lab frame, millimetres and +Z up. The last observed frame defines time zero on the player. The model accepts an arbitrary starting clock.</p>
 <p>Each left and right waist site averages that side’s front and back waist markers. The two waist sites must be at least 40 mm apart in the last frame’s horizontal plane. The full list below gives the sites in file order. Two names in parentheses mean take their average. A flat camera image cannot supply these coordinates.</p><ol id="site-order"></ol><p><button id="sample">Download an example input</button></p></details>
@@ -340,7 +340,7 @@ function bindMovementView(
     description = doc.createElement('div');
   summary.textContent = 'View controls';
   description.textContent =
-    'Point to a marker to see its name and position. Click or tap to select it. Use the marker menu with a keyboard. Click a word in the page text to underline it. Escape clears the underline. Drag to rotate. To move the view, select Pan or hold Shift while dragging. Touchscreens also support two-finger pan and pinch. Scroll to zoom. On the keyboard, focus the view and use arrows to rotate, Shift + arrows to pan, + or − to zoom, and Home to reset.';
+    'Point to a marker to see its name and position. Click or tap to select it. Use the marker menu with a keyboard. Click a word in the page text to underline it. Escape clears the underline. Drag to rotate. To move the view, select Pan or hold Shift while dragging. Touchscreens also support two-finger pan and pinch. Scroll to zoom. On the keyboard, focus the view and use arrows to rotate, Shift + arrows to pan, + or − to zoom, and Home to reset. Turn on Pan. While the button has keyboard focus, use the arrow keys to move the view.';
   help.append(summary, description);
   group.append(help);
   listen(
@@ -410,21 +410,29 @@ function bindMovementView(
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
     listen(canvas, type, (e) => pointers.delete(e.pointerId));
   listen(canvas, 'contextmenu', (e) => e.preventDefault());
+  const arrows = {
+    ArrowLeft: [-1, 0],
+    ArrowRight: [1, 0],
+    ArrowUp: [0, 1],
+    ArrowDown: [0, -1]
+  };
+  function panByArrow(x, y) {
+    state.panX += 24 * x;
+    state.panY -= 24 * y;
+    draw();
+  }
+  listen(pan, 'keydown', (e) => {
+    if (!enabled() || !panMode || e.ctrlKey || e.altKey || e.metaKey || !Object.prototype.hasOwnProperty.call(arrows, e.key)) return;
+    e.preventDefault();
+    panByArrow(...arrows[e.key]);
+  });
   listen(canvas, 'keydown', (e) => {
     if (!enabled() || e.ctrlKey || e.altKey || e.metaKey) return;
-    const arrows = {
-      ArrowLeft: [-1, 0],
-      ArrowRight: [1, 0],
-      ArrowUp: [0, 1],
-      ArrowDown: [0, -1]
-    };
-    if (arrows[e.key]) {
+    if (Object.prototype.hasOwnProperty.call(arrows, e.key)) {
       e.preventDefault();
       const [x, y] = arrows[e.key];
       if (e.shiftKey) {
-        state.panX += 24 * x;
-        state.panY -= 24 * y;
-        draw();
+        panByArrow(x, y);
       } else orbit(x * 6, y * 6);
     } else if (['+', '=', '-', '_'].includes(e.key)) {
       e.preventDefault();
