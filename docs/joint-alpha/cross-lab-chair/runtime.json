@@ -1,6 +1,6 @@
 {
-  "archive_sha256": "623cd0c1977f43761a03e5234fce6093d19213626eb890cc221b8260220e4cda",
-  "archive_bytes": 234058,
+  "archive_sha256": "6a68d82354f5c5b71b3bb0c54a375d7f8af2470e4454a0bdbd58135391cb749b",
+  "archive_bytes": 234428,
   "files": [
     "NeuroTranslate-cross-lab/LICENSE.txt",
     "NeuroTranslate-cross-lab/README.md",
@@ -28,5 +28,15 @@
   "native_verification_pending": [
     "macOS",
     "Windows"
-  ]
+  ],
+  "historical_results": {
+    "status": "original_run_with_documented_training_data_issue",
+    "results": "results.json",
+    "results_sha256": "f39ba9ffdcf9a3c2437c9702636a12705fb670a5cc711079084134e5611b5ff2",
+    "notice": "index.html#force-correction",
+    "source_archive": "https://doi.org/10.6084/m9.figshare.27677016.v1",
+    "affected_recordings": 3,
+    "simple": "Three Gait120 training recordings contain invalid floor-force readings. The results describe the original run. A refit on checked recordings and a separate test are needed to establish how much floor-force readings help across labs.",
+    "technical": "The one-lab and two-lab attention models both used a transformed vertical force channel from Gait120 standing-up and sitting-down recordings. Each model shares weights across camera and force input combinations, including when only camera readings are supplied. The camera-only linear references were fitted separately. The size and direction of any effect on the attention scores require a separate fit and test."
+  }
 }

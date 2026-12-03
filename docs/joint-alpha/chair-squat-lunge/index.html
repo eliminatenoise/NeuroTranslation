@@ -1,7 +1,7 @@
 <!doctype html><html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can a chair forecast predict a squat or a lunge? · NeuroTranslation</title>
+<title>Chair, squat and lunge forecasts · NeuroTranslation</title>
 <style>
 :root{font:17px/1.55 system-ui,sans-serif;color:#15352d;background:#f9faf4}
 body{margin:0}main{max-width:58rem;margin:auto;padding:1.8rem 1rem 3.6rem}h1{font-size:clamp(2rem,5.8vw,3.1rem);line-height:1.08;max-width:16em;margin-block:1.1rem}
@@ -13,12 +13,20 @@ table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeri
 th,td{border-bottom:1px solid #bdcdc4;text-align:left;padding:.45rem .32rem;overflow-wrap:anywhere}th:first-child{width:52%}tbody th{font-weight:500}caption{text-align:left;font-size:.96rem;margin:.25rem 0}
 a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #116454;outline-offset:3px}
 @media(forced-colors:active){td,th,select{border-color:CanvasText}}
+.data-correction{margin-block:1rem 1.4rem;padding:.65rem .9rem;border-inline-start:3px solid #116454;background:#edf3ed}.data-correction h2{margin:.15rem 0 .35rem}.data-correction p{margin:.35rem 0}.data-correction details{margin:.45rem 0 .1rem}
 </style></head>
 <body><main>
 <a href="../">NeuroTranslation studies</a>
-<h1>Can a chair forecast predict a squat or a lunge?</h1>
-<p>The models had learned how the hips move during standing up, sitting down and the first steps away from a chair. We took those same models to a new archive and asked them to predict a rise or fall over the next tenth of a second. The new recordings also include squats and lunges.</p>
-<p>The simple linear fit gave the smallest average error with full camera history across all three movements. For 107 people in the chair trials, the one-archive fit averaged <strong>3.62 mm</strong>. For the movements held out of training, the two-archive fit averaged <strong>3.01 mm</strong> in squats from 29 people and <strong>3.51 mm</strong> in lunges from 36 people.</p><p>When the two-archive attention model had just two camera positions, adding measured floor force lowered error in all three tasks. The chair error fell from 6.32 to 5.74 mm. On lunges with sparse camera readings the two-archive linear fit still had lower error than that attention model.</p><p>The chair catalogue had 135 people. One supplied the technical sample. 121 other chair trial files lacked at least one required marker label. The results describe the people and trials with matching camera and force histories.</p>
+<h1>Chair, squat and lunge forecasts</h1>
+<aside class="data-correction" aria-labelledby="force-correction">
+<h2 id="force-correction">Training data correction</h2>
+<p id="force-correction-simple"><strong>Simple</strong> This study used the earlier cross-lab models on a separate Leeds recording collection. Three recordings in the Gait120 training source contain invalid floor-force readings. The scores shown here are from the original models. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
+<details id="force-correction-technical"><summary>Technical</summary>
+<p>The documented recording issue is in the training source. The same attention weights produced the Leeds camera-only and force-assisted forecasts. A refit on checked training data and a new evaluation are needed to establish how much floor-force readings contribute to the transfer result. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
+</details>
+</aside>
+<p>The models learned hip movement from standing up, sitting down and the first steps away from a chair. We tested the same models on a separate archive that also contains squats and lunges. Each forecast covers the next tenth of a second.</p>
+<p>The simple linear fit gave the smallest average error with full camera history across all three movements. For 107 people in the chair trials, the one-archive fit averaged <strong>3.62 mm</strong>. For the movements held out of training, the two-archive fit averaged <strong>3.01 mm</strong> in squats from 29 people and <strong>3.51 mm</strong> in lunges from 36 people.</p><p>In the original run, adding measured floor force to two camera positions lowered the two-archive attention model’s error in all three tasks. The chair error fell from 6.32 to 5.74 mm. On lunges with sparse camera readings the two-archive linear fit still had lower error than that attention model.</p><p>The chair catalogue had 135 people. One supplied the technical sample. 121 other chair trial files lacked at least one required marker label. The results describe the people and trials with matching camera and force histories.</p>
 <h2>Compare predictions on the same recordings</h2>
 <p>Change the movement, how much the model could see, and which archived camera samples to count. Each result averages trials within a person, then gives each person and each movement direction equal weight.</p>
 <div class="controls" id="controls" hidden>

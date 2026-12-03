@@ -1,7 +1,7 @@
 <!doctype html><html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What can your muscles tell us when the camera sees less? · NeuroTranslation</title>
+<title>Chair-rise forecasts with fewer camera readings · NeuroTranslation</title>
 <style>
 :root{font:17px/1.55 system-ui,sans-serif;color:#13332d;background:#f9faf4}
 body{margin:0} main{max-width:54rem;margin:auto;padding:2rem 1rem 4rem} h1{font-size:clamp(2rem,5.5vw,3.1rem);line-height:1.08;max-width:16em;margin-block:1.2rem}
@@ -17,11 +17,19 @@ th,td{border-bottom:1px solid #bfcec5;text-align:left;padding:.45rem .3rem;overf
 th:first-child{width:42%} tbody th{font-weight:500}
 a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #116454;outline-offset:3px}
 @media(forced-colors:active){th,td,select{border-color:CanvasText}small{color:CanvasText}}
+.data-correction{margin-block:1rem 1.4rem;padding:.65rem .9rem;border-inline-start:3px solid #116454;background:#edf3ed}.data-correction h2{margin:.15rem 0 .35rem}.data-correction p{margin:.35rem 0}.data-correction details{margin:.45rem 0 .1rem}
 </style>
 </head>
 <body><main>
 <a href="../">NeuroTranslation studies</a>
-<h1>What can your muscles tell us when the camera sees less?</h1>
+<h1>Chair-rise forecasts with fewer camera readings</h1>
+<aside class="data-correction" aria-labelledby="force-correction">
+<h2 id="force-correction">Training data correction</h2>
+<p id="force-correction-simple"><strong>Simple</strong> Two stand-up recordings in the Gait120 training data contain invalid floor-force readings. The published scores and downloadable model come from the original run. A new fit on checked recordings and a separate test are needed to say how much floor-force readings help. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
+<details id="force-correction-technical"><summary>Technical</summary>
+<p>Both trials passed the original check for finite values. The force features reached the scale calculations and the model trained across input combinations. The floor-force arms and comparisons to that shared model should be read as results from the original pipeline. Scores and weights are retained for reproduction. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
+</details>
+</aside>
 <p>Stand up from a stool and three things change together. Your hips rise, your feet press against the floor, and the electrical readings over your leg muscles change. We asked how much those last two signals help predict where the hips will be a tenth of a second later.</p>
 <p>At every forecast the models saw the same latest camera position. With full tracking they also saw three earlier positions and recent changes. With sparse tracking they saw only the latest frame and the one from 150 milliseconds earlier. Both tests used 1,254 forecasts across 22 people kept out of training and model selection.</p>
 
@@ -39,9 +47,9 @@ a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #11
 <p><small>The last column shows the average error with a signal added minus the error using camera alone. Negative values mean the signal helped in that comparison.</small></p>
 </section>
 
-<h2>What changed when the camera saw less?</h2>
-<p><strong>Full camera history.</strong> The separate model using cameras alone averaged 3.06 mm error. Floor force reduced average error by 0.03 mm. Muscle readings increased average error by 0.15 mm. Together the two signals increased average error by 0.11 mm.</p>
-<p><strong>Sparse camera history.</strong> The separate model using cameras alone averaged 3.92 mm error. Floor force reduced average error by 0.10 mm. Muscle readings increased average error by 0.01 mm. Together the two signals increased average error by 0.02 mm.</p>
+<h2>Results with full and sparse camera history</h2>
+<p><strong>Full camera history.</strong> The separate model using cameras alone averaged 3.06 mm error. In the original run, adding floor force lowered average error by 0.03 mm. Muscle readings increased average error by 0.15 mm. Together the two signals increased average error by 0.11 mm.</p>
+<p><strong>Sparse camera history.</strong> The separate model using cameras alone averaged 3.92 mm error. In the original run, adding floor force lowered average error by 0.10 mm. Muscle readings increased average error by 0.01 mm. Together the two signals increased average error by 0.02 mm.</p>
 <ul><li>For floor force, the data left open whether adding the signal helped more with sparse camera history (estimate -0.07 mm, interval -0.29 to +0.16 mm).</li><li>For muscle readings, the data left open whether adding the signal helped more with sparse camera history (estimate -0.14 mm, interval -0.40 to +0.12 mm).</li><li>For both signals, the data left open whether adding the signal helped more with sparse camera history (estimate -0.09 mm, interval -0.36 to +0.17 mm).</li></ul>
 <p>With sparse camera history, the shared model using cameras alone averaged <strong>3.63 mm</strong> error. The model trained only for that input averaged 3.92 mm. The shared model had lower error for 16 of 22 people. The interval for the change was -0.53 to -0.06 mm.</p>
 <p>With full camera history, a simpler linear fit to the same movement inputs had the lowest average error in the comparison, at <strong>2.37 mm</strong>. The intervals come from resampling people and describe this test group.</p>

@@ -1,6 +1,6 @@
 {
-  "zip_sha256": "213b09767865645761186c68734e501cea70b248e0bad1b6316f13672852560d",
-  "bytes": 156485,
+  "zip_sha256": "395870c2670dd2880799273092707982674346c63ed8f8e7d76924a79bd8881a",
+  "bytes": 156807,
   "included_files": [
     "NeuroTranslate-chair-movement/LICENSE.txt",
     "NeuroTranslate-chair-movement/README.md",
@@ -28,5 +28,15 @@
     "stand_up": 1357
   },
   "matched_input_combinations": 8,
-  "largest_difference_mm": 1.3708819459168353e-05
+  "largest_difference_mm": 1.3708819459168353e-05,
+  "historical_results": {
+    "status": "original_run_with_documented_training_data_issue",
+    "results": "results.json",
+    "results_sha256": "572232d5f88fc6f11220c5aefce3351a13f16704462f139fdce210395eecbc67",
+    "notice": "index.html#force-correction",
+    "source_archive": "https://doi.org/10.6084/m9.figshare.27677016.v1",
+    "affected_recordings": 3,
+    "simple": "Three Gait120 recordings used in training contain invalid floor-force readings. Two show someone standing up and one shows someone sitting down. The page and download show the original results. A new fit on checked recordings and a separate test are needed to compare how well the models carry from one direction to the other.",
+    "technical": "The affected trials reached the standing-up-only, sitting-down-only and combined attention fits. Each attention model shares one set of weights across input combinations, so the affected comparisons include its camera-only predictions. The test scores and downloadable models retain their original values."
+  }
 }

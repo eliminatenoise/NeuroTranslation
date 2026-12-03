@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can a model trained to stand predict a sit? · NeuroTranslation</title>
+<title>Forecasting standing up and sitting down · NeuroTranslation</title>
 <style>
 :root{font:17px/1.55 system-ui,sans-serif;color:#14342c;background:#f9faf3}
 body{margin:0} main{max-width:56rem;margin:auto;padding:1.8rem 1rem 3.5rem} h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.09;max-width:15em;margin-block:1.25rem}
@@ -16,10 +16,18 @@ th,td{border-bottom:1px solid #c1cfc6;text-align:left;padding:.42rem .3rem;overf
 th:first-child{width:72%} tbody th{font-weight:500}
 a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #116454;outline-offset:3px}
 @media(forced-colors:active){th,td,select{border-color:CanvasText}}
+.data-correction{margin-block:1rem 1.4rem;padding:.65rem .9rem;border-inline-start:3px solid #116454;background:#edf3ed}.data-correction h2{margin:.15rem 0 .35rem}.data-correction p{margin:.35rem 0}.data-correction details{margin:.45rem 0 .1rem}
 </style></head>
 <body><main>
 <a href="../">NeuroTranslation studies</a>
-<h1>Can a model trained to stand predict a sit?</h1>
+<h1>Forecasting standing up and sitting down</h1>
+<aside class="data-correction" aria-labelledby="force-correction">
+<h2 id="force-correction">Training data correction</h2>
+<p id="force-correction-simple"><strong>Simple</strong> Three Gait120 recordings used in training contain invalid floor-force readings. Two show someone standing up and one shows someone sitting down. The page and download show the original results. A new fit on checked recordings and a separate test are needed to compare how well the models carry from one direction to the other. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
+<details id="force-correction-technical"><summary>Technical</summary>
+<p>The affected trials reached the standing-up-only, sitting-down-only and combined attention fits. Each attention model shares one set of weights across input combinations, so the affected comparisons include its camera-only predictions. The test scores and downloadable models retain their original values. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
+</details>
+</aside>
 <p>Standing up and sitting down both move the hips between two heights. To test whether a model learned the movement or just one direction, we gave it earlier readings from people sitting down and asked how far four hip markers would move in the next tenth of a second.</p>
 <p>With two camera positions, the stand-only model missed the sit-down displacement by <strong>19.84 mm</strong> on average. Training on both directions brought that to <strong>3.63 mm</strong> and lowered error for all 22 people. A model trained to sit averaged 3.10 mm. The comparison used 1,692 forecasts from 22 people.</p><p>On the earlier standing-up recordings, the joint model averaged 4.17 mm with two camera positions. The stand-only model averaged 3.63 mm. One model learned both directions. Training each model on one movement gave the lowest camera-only attention error for that movement.</p>
 <section aria-labelledby="compare">
