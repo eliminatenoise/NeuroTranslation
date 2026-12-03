@@ -23,11 +23,11 @@
       "grip_page": 65,
       "development_page": null,
       "filename": "neurotranslation-technical.pdf",
-      "sha256": "bfacbee7464f03124f90c221c658918104675fb4306a25309b82dc35858a0ee0",
-      "bytes": 297838,
+      "sha256": "7edf9bd795431c31cd33f4a792c7d862f5cf703f76c69d2ca277f94616da11f1",
+      "bytes": 298027,
       "pages": 67,
-      "previous_pdf_sha256": "99e35fd15c8981a5d4b03095048c695e3366c79d6fdfa9d6dddc3142a54c1ba7",
-      "previous_pages": 66,
+      "previous_pdf_sha256": "bfacbee7464f03124f90c221c658918104675fb4306a25309b82dc35858a0ee0",
+      "previous_pages": 67,
       "hyser_end_page": 65,
       "reference_pages": [
         48
@@ -148,7 +148,7 @@
         "ndt3-readout-transfer": 24,
         "grip-sensor-gap": 46,
         "grip-block-motion": 46,
-        "treadmill-load-reference": 47
+        "treadmill-load-reference": 48
       },
       "title": "NeuroTranslation: A New Paradigm In Brain-Body Mapping.",
       "edition": "Technical"
@@ -164,11 +164,11 @@
       "grip_page": 72,
       "development_page": null,
       "filename": "neurotranslation-simple.pdf",
-      "sha256": "055e60e5c50c21b6248bf83e632fb52dd2e1dbf8bbf531f86f70e8b83628d873",
-      "bytes": 314838,
+      "sha256": "e47b5e5dfb492f4b4e068a0da0e9065e885efb0a7fa2ff86ad8d176ef88ec9c0",
+      "bytes": 314905,
       "pages": 75,
-      "previous_pdf_sha256": "b5f9753788d7262b3a4077d68908f1c9363041403604c954e62eb566b6c14bc1",
-      "previous_pages": 74,
+      "previous_pdf_sha256": "055e60e5c50c21b6248bf83e632fb52dd2e1dbf8bbf531f86f70e8b83628d873",
+      "previous_pages": 75,
       "hyser_end_page": 72,
       "reference_pages": [
         56
@@ -391,7 +391,7 @@
     }
   ],
   "named_destinations_note": "Each NeuroTranslation PDF has a named destination at every study's row in its appendix B (and appendix.A, the macaque study in full, and appendix.B, the table of every study), with the page it lands on; link to <file>.pdf#nameddest=<name>. The page keys above give the page of the same row. The Brain2Body editions have no study rows, so their page keys are null; development_page there is the page of section 6, on the marsupial.",
-  "source_manifest_sha256": "8fe4e9cf7607ac16b0c2660381cb454f739b12a13090e428c8594bee5a7c44b7",
+  "source_manifest_sha256": "ebca58452355c28318c86d5abbdd4f34b6525c9096e607b9a81df177487aecca",
   "evidence_revision_date": "2026-12-03",
   "build": "Four PDFs built offline with the Tectonic 0.17 TeX engine, SOURCE_DATE_EPOCH 1795219200 (21 November 2026, 00:00 UTC). The source ZIP holds everything but the engine and its package files; built from it, the four PDFs come out byte for byte the same.",
   "files_excluding_this_manifest": [
@@ -417,7 +417,7 @@
     },
     {
       "path": "font-provenance.json",
-      "sha256": "a49353cf5f2deae875a0a3deb3f9adf416ec777af77c16b92b86aa58a28d8cf3",
+      "sha256": "acf3164a0a244423d5084020669c0b750e3d62450185030062e8d3949f6f6df4",
       "bytes": 7821
     },
     {
@@ -427,13 +427,13 @@
     },
     {
       "path": "neurotranslation-simple.pdf",
-      "sha256": "055e60e5c50c21b6248bf83e632fb52dd2e1dbf8bbf531f86f70e8b83628d873",
-      "bytes": 314838
+      "sha256": "e47b5e5dfb492f4b4e068a0da0e9065e885efb0a7fa2ff86ad8d176ef88ec9c0",
+      "bytes": 314905
     },
     {
       "path": "neurotranslation-technical.pdf",
-      "sha256": "bfacbee7464f03124f90c221c658918104675fb4306a25309b82dc35858a0ee0",
-      "bytes": 297838
+      "sha256": "7edf9bd795431c31cd33f4a792c7d862f5cf703f76c69d2ca277f94616da11f1",
+      "bytes": 298027
     },
     {
       "path": "results/arc-harness.json",
@@ -690,7 +690,7 @@
   "edition_naming_revision": "2026-11-29",
   "brain2body_revision": "2026-12-01",
   "neurotranslation_revision": "2026-12-03",
-  "previous_canonical_paper_commit": "f15e83d4b9d4f680b653e1087cc023d1b776e55f",
+  "previous_canonical_paper_commit": "582b45d7b8a65f2082c43b9891fcf47108173534",
   "grip_sensor_gap_evidence": {
     "file": "results/grip-sensor-gap.json",
     "sha256": "484bffd67d948cad36680220a7a1b7c64949dc9dba0fe9e5ca72e0a5a6bcd722",
