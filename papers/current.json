@@ -2,26 +2,27 @@
   "version": "2026-12-03",
   "status": "Working drafts",
   "manifest": "current/manifest.json",
-  "manifest_sha256": "5a8fd8da4b1ff6ccd67350108ca7d0641fb006e28b1204223d5b3be61c712e7d",
+  "manifest_sha256": "fc715fbdd98e42b2dc187b0fef7452d5466c2b809a2ecea7f93587ba4f086be1",
   "matching_public_source_bundle_provided": true,
   "source_scope": "Editable source files for all four paper editions (100 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately.",
   "download_bundle": {
     "path": "downloads/NeuroTranslation-Brain2Body-Papers.zip",
-    "bytes": 962100,
-    "sha256": "eeb4f74198d9199d2b927ec3ce073929bcf63e6dd65bfa5a2786ad23acf7f625",
+    "bytes": 962325,
+    "sha256": "262c9cb35ef023cb56e10f43e7657b40579ae7b9086a1d1db833ea248e5d35dc",
     "checksum": "downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256",
     "members": 24,
     "extraction_folder": "NeuroTranslation-Brain2Body-Papers"
   },
   "selected_manuscript_source": {
     "path": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-    "bytes": 2586492,
-    "sha256": "d1fe4ae1b459410139828294f81bd6183411f9ec63547b3ba55368cf3a617dbd",
+    "bytes": 2586621,
+    "sha256": "a52639903741a2184884b01780b707226119be3d4cef9f59af191c32edc7ec47",
     "checksum": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip.sha256",
     "members": 121,
     "extraction_folder": "NeuroTranslation-Brain2Body-Papers-Source",
     "scope": "Editable source files for all four paper editions (100 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately."
   },
   "edition_naming_revision": "2026-11-29",
-  "neurotranslation_revision": "2026-12-03"
+  "neurotranslation_revision": "2026-12-03",
+  "brain2body_revision": "2026-12-03"
 }
