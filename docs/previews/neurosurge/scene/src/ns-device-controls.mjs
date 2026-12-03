@@ -1,4 +1,9 @@
+import { DRAG_CLICK_SLOP_PX } from './ns-controls.mjs';
+
 const DEAD_ZONE = 0.2;
+const ACTIVATE = 'button[data-control="activate"]';
+const ACTIVATE_CLICK_GRACE_MS = 80;
+const RECENT_ACTIVATE_RELEASES = 8;
 const LOOK_PIXELS_PER_SECOND = 480;
 const DIRECTIONS = {
   forward: [0, 1], back: [0, -1], left: [-1, 0], right: [1, 0],
@@ -30,8 +35,11 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
   let touchShown = coarse?.matches === true;
   let previousMode = null;
   const pointers = new Map();
+  const activeTouchIds = new Set();
   let lookContact = null;
   let activateContact = null;
+  const deliveredTouches = new Map();
+  let legacyRelease = null;
   let touchAxes = REST, padAxes = REST, padGrip = false, grip = false;
   let activePad = null, armed = false, previous = [], previousTime = null;
   let getPads = typeof view.navigator?.getGamepads === 'function' ? () => view.navigator.getGamepads() : null;
@@ -87,8 +95,11 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
 
   function clearTouchContacts() {
     pointers.clear();
+    activeTouchIds.clear();
     lookContact = null;
     activateContact = null;
+    deliveredTouches.clear();
+    legacyRelease = null;
     touchAxes = REST;
   }
 
@@ -109,11 +120,28 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
       updateTouch(scope());
     });
     listen(panel, 'pointerdown', event => {
-      const activate = event.target.closest('button[data-control="activate"]');
-      activateContact = activate && event.pointerType === 'touch' && event.isPrimary !== false
-        ? { button: activate, id: event.pointerId, releasedAt: null } : null;
+      if (scope() !== 'game') return;
+      const activate = event.target.closest(ACTIVATE);
+      const touch = event.pointerType === 'touch';
+      const trustedTouch = touch && event.isTrusted;
+      if (trustedTouch) activeTouchIds.add(event.pointerId);
+      const overlap = trustedTouch && activeTouchIds.size > 1;
+      if (overlap && activateContact?.trusted && activateContact.releasedAt === null) activateContact.overlap = true;
+      if (activate) {
+        if (event.isTrusted) {
+          deliveredTouches.delete(event.pointerId);
+          legacyRelease = null;
+        }
+        const tracksTap = touch && (event.isPrimary !== false || overlap);
+        if (!activateContact || activateContact.releasedAt !== null || event.isPrimary !== false) {
+          activateContact = tracksTap ? {
+            button: activate, id: event.pointerId, releasedAt: null, trusted: event.isTrusted,
+            x: event.clientX, y: event.clientY, overlap, dragged: false,
+          } : null;
+        }
+      }
       const key = event.target.closest('button[data-hold], button[data-look-pad]');
-      if (!key || (event.pointerType === 'mouse' && event.button !== 0) || scope() !== 'game') return;
+      if (!key || (event.pointerType === 'mouse' && event.button !== 0)) return;
       const looking = key.hasAttribute('data-look-pad');
       if (looking && lookContact) return;
       event.preventDefault();
@@ -128,6 +156,10 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
       syncGrip();
     });
     listen(view, 'pointermove', event => {
+      if (activateContact?.id === event.pointerId &&
+          Math.hypot(event.clientX - activateContact.x, event.clientY - activateContact.y) >= DRAG_CLICK_SLOP_PX) {
+        activateContact.dragged = true;
+      }
       if (lookContact?.id !== event.pointerId || scope() !== 'game') return;
       const dx = event.clientX - lookContact.x, dy = event.clientY - lookContact.y;
       lookContact.x = event.clientX;
@@ -135,11 +167,34 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
       if (dx || dy) perform('look', [dx, dy]);
     });
     const releasePointer = event => {
-      if (activateContact?.id === event.pointerId) {
-        if (event.type === 'pointercancel') activateContact = null;
-        else if (event.type === 'pointerup') {
-          if (event.target.closest?.('button[data-control="activate"]') === activateContact.button) activateContact.releasedAt = event.timeStamp;
-          else activateContact = null;
+      activeTouchIds.delete(event.pointerId);
+      if (event.type === 'pointercancel') {
+        deliveredTouches.delete(event.pointerId);
+        if (legacyRelease?.id === event.pointerId) legacyRelease = null;
+      }
+      const contact = activateContact;
+      if (contact?.id === event.pointerId) {
+        if (event.type === 'pointercancel' || (event.type === 'lostpointercapture' && contact.releasedAt === null)) {
+          activateContact = null;
+        } else if (event.type === 'pointerup') {
+          if (event.target.closest?.(ACTIVATE) !== contact.button) activateContact = null;
+          else {
+            contact.releasedAt = event.timeStamp;
+            const nearby = Math.hypot(event.clientX - contact.x, event.clientY - contact.y) < DRAG_CLICK_SLOP_PX;
+            if (contact.overlap && !contact.dragged && nearby && event.isTrusted && event.pointerType === 'touch' &&
+                scope() === 'game' && !panel.hidden && !contact.button.disabled &&
+                panel.ownerDocument.elementFromPoint?.(event.clientX, event.clientY)?.closest(ACTIVATE) === contact.button) {
+              // The browser can omit Click after a second touch, even when this finger completes a tap.
+              const release = { button: contact.button, id: contact.id, at: event.timeStamp,
+                x: event.clientX, y: event.clientY };
+              deliveredTouches.set(contact.id, release);
+              if (deliveredTouches.size > RECENT_ACTIVATE_RELEASES)
+                deliveredTouches.delete(deliveredTouches.keys().next().value);
+              legacyRelease = release;
+              activateContact = null;
+              perform('activate', { touchControl: true });
+            }
+          }
         }
       }
       if (lookContact?.id === event.pointerId) lookContact = null;
@@ -153,17 +208,31 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
     listen(panel, 'click', event => {
       if (scope() !== 'game') return;
       const key = event.target.closest('button[data-control]');
-      const contact = activateContact;
-      activateContact = null;
       if (!key) return;
-      // Some browsers follow a touch release with a MouseEvent. Accept the matching button release there.
+      if (!key.matches(ACTIVATE) || event.detail === 0) {
+        perform(key.dataset.control);
+        return;
+      }
+      // Ignore the echo before examining any newer contact on this button.
+      if (event.isTrusted) {
+        const sent = event.pointerType === 'touch' ? deliveredTouches.get(event.pointerId) : null;
+        if (sent?.button === key && event.timeStamp >= sent.at) return;
+        if (legacyRelease?.button === key && (!event.pointerType || event.pointerType === 'mouse') &&
+            event.sourceCapabilities?.firesTouchEvents === true &&
+            event.timeStamp >= legacyRelease.at && event.timeStamp - legacyRelease.at < ACTIVATE_CLICK_GRACE_MS &&
+            Math.hypot(event.clientX - legacyRelease.x, event.clientY - legacyRelease.y) <= 1) return;
+      }
+      // Some browsers follow a single touch release with a MouseEvent.
+      const contact = activateContact;
       const releasedHere = contact?.button === key && contact.releasedAt !== null;
       const recentRelease = releasedHere && event.timeStamp >= contact.releasedAt &&
         event.timeStamp - contact.releasedAt < 1000;
-      const touch = key.dataset.control === 'activate' && event.detail > 0 && releasedHere &&
-        (event.pointerType === 'touch' || (!event.pointerType && recentRelease));
-      if (touch) perform('activate', { touchControl: true });
-      else perform(key.dataset.control);
+      const matchingTouch = event.pointerType === 'touch' &&
+        (event.pointerId === undefined || event.pointerId === contact?.id);
+      if (releasedHere && (matchingTouch || (!event.pointerType && recentRelease))) {
+        activateContact = null;
+        perform('activate', { touchControl: true });
+      } else perform('activate');
     });
   }
 
