@@ -7704,12 +7704,21 @@ export function createScene({
   }
   const onLost = e => {
     e.preventDefault();
+    if (renderer.isCanvasSceneRenderer) return;
+    const previous = renderer;
+    let fallback;
     try {
-      if (!renderer.isCanvasSceneRenderer) renderer = createCanvasSceneRenderer({THREE,canvas});
+      fallback = createCanvasSceneRenderer({ THREE, canvas });
+      renderer = fallback;
       bufferKey = '';
       if (cssW > 0 && cssH > 0) applyBuffer(cssW, cssH, drawRatio(cssW, cssH));
       lost = false;
-    } catch { lost = true; }
+    } catch {
+      renderer = previous;
+      bufferKey = '';
+      lost = true;
+      fallback?.dispose();
+    }
   };
   const onRestored = () => {
     if (gpuRenderer && renderer.isCanvasSceneRenderer) {renderer.dispose();renderer=gpuRenderer;bufferKey='';if(cssW>0 && cssH>0) applyBuffer(cssW,cssH,drawRatio(cssW,cssH));}

@@ -113,12 +113,8 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     margin: '0',
     padding: '0'
   });
-  canvas.after(screen);
   const ctx = screen.getContext('2d', { alpha: false });
-  if (!ctx) {
-    screen.remove();
-    throw Error('Canvas 2D is unavailable.');
-  }
+  if (!ctx) throw Error('Canvas 2D is unavailable.');
   const mobile = mobileDisplay(doc.defaultView);
   let packedPixels = null;
   const capabilities = {
@@ -1107,5 +1103,7 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
   };
   const rect = mobile ? canvas.getBoundingClientRect() : null;
   resize(rect?.width || canvas.clientWidth || 1, rect?.height || canvas.clientHeight || 1, nativePixelRatio(doc.defaultView));
+  // An allocation failure must leave the input canvas visible for WebGL recovery.
+  canvas.after(screen);
   return api;
 }
