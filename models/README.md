@@ -19,7 +19,9 @@ Start with the movement you want to predict. The walking models forecast foot lo
 
 [Grasp model, measurements and source](neural-grasp/) · [Grasp viewer](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grasp/) · [Research Edition](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neural-grasp-2026-11-29/NeuroTranslate-Grasp-Research.zip)
 
-[3D movement model and source](spatial-motion/) · [Interactive 3D viewer](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/spatial/) · [Download the complete model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/spatial-motion-2026-11-29/NeuroTranslate-Spatial-Motion.zip)
+Choose a joint in the 3D viewer and reveal where it was measured 120 ms later. The compact NeuroTranslate 0.1 model forecasts its position from five earlier poses. In the two-camera MoVi study, keeping the last position gave a mean error of 77.76 mm. Forecasting directly in 3D gave 73.13 mm. Using the human image model with tracking feedback before combining the two camera views brought the error to 69.99 mm. The average gives equal weight to each of the 86 people, whose recordings had been studied in 2D.
+
+[Open the 3D viewer](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/spatial/) · [Download the model and offline viewer](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-camera-source-candidate-20261203/NeuroTranslate-Spatial-Motion.zip) · [Model and source](spatial-motion/) · [Simple](spatial-motion/SIMPLE.md) · [Technical](spatial-motion/TECHNICAL.md)
 
 [Human camera motion · interactive viewer](https://eliminatenoise.github.io/NeuroTranslation/camera-motion/) · [Small model and offline viewer](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroTranslate-Camera-Motion.zip) · [Full Research Edition](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroTranslate-Camera-Research.zip) · [Setup and results](camera-motion/)
 
