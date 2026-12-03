@@ -530,6 +530,7 @@ button.ns-prompt-skip:focus-visible { outline: 2px solid currentColor; border-ra
 @media (max-width: 640px) and (max-aspect-ratio: 999/1000) {
   .ns-app:has(.ns-device-touch:not([hidden])) {
     --ns-touch-gap: 4px;
+    --ns-touch-row: 44px;
     --ns-touch-floor: calc(var(--ns-limbs-reserve) + 12px);
     --ns-touch-left: max(8px, env(safe-area-inset-left));
     --ns-touch-right: max(8px, env(safe-area-inset-right));
@@ -537,7 +538,7 @@ button.ns-prompt-skip:focus-visible { outline: 2px solid currentColor; border-ra
   }
   .ns-device-touch .ns-device-motion, .ns-device-touch .ns-device-actions {
     bottom: var(--ns-touch-floor);
-    grid-auto-rows: 44px;
+    grid-auto-rows: var(--ns-touch-row);
     gap: var(--ns-touch-gap);
   }
   .ns-device-touch .ns-device-actions {
@@ -556,7 +557,7 @@ button.ns-prompt-skip:focus-visible { outline: 2px solid currentColor; border-ra
   .ns-app:has(.ns-device-touch:not([hidden])) .ns-shell-root .ns-shell-toast {
     left: auto;
     right: var(--ns-touch-right);
-    bottom: calc(var(--ns-touch-floor) + 176px + 4 * var(--ns-touch-gap));
+    bottom: calc(var(--ns-touch-floor) + 5 * var(--ns-touch-row) + 5 * var(--ns-touch-gap));
     max-width: var(--ns-touch-actions-width);
     box-sizing: border-box;
     text-align: left;
@@ -596,4 +597,49 @@ button.ns-prompt-skip:focus-visible { outline: 2px solid currentColor; border-ra
     grid-template-columns: repeat(3, minmax(44px, auto));
   }
 }
+/* On a short phone, leave the tutorial above the motion buttons and give
+   the playing hint the space between both thumb zones. */
+@media (orientation: landscape) and (min-width: 540px) and (max-width: 700px) and (max-height: 380px) {
+  .ns-app:has(.ns-device-touch:not([hidden])) {
+    --ns-short-motion-width: clamp(94px, 23vw, 126px);
+    --ns-short-actions-width: 202px;
+    --ns-short-motion-floor: max(calc(48px + env(safe-area-inset-bottom)), var(--ns-preview-tools-bottom, 0px));
+    --ns-short-actions-floor: calc(var(--ns-limbs-reserve, 92px) + env(safe-area-inset-bottom) + 10px);
+  }
+  .ns-device-touch .ns-device-motion {
+    bottom: var(--ns-short-motion-floor);
+    grid-auto-rows: 44px;
+  }
+  .ns-device-touch .ns-device-actions {
+    bottom: var(--ns-short-actions-floor);
+    width: var(--ns-short-actions-width);
+  }
+  .ns-app:has(.ns-device-touch:not([hidden])) .ns-prompt {
+    top: max(4px, env(safe-area-inset-top));
+    left: max(6px, env(safe-area-inset-left));
+    max-height: calc(100% - var(--ns-short-motion-floor) - 3 * 44px - 2 * 5px - max(4px, env(safe-area-inset-top)) - 8px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* The desktop guidance script can set an inline position near the limb selector. */
+  .ns-app:has(.ns-device-touch:not([hidden])) .ns-shell-root .ns-shell-toast {
+    left: calc(max(8px, env(safe-area-inset-left)) + var(--ns-short-motion-width) + 8px) !important;
+    right: calc(max(8px, env(safe-area-inset-right)) + var(--ns-short-actions-width) + 8px) !important;
+    top: auto !important;
+    bottom: var(--ns-short-actions-floor) !important;
+    max-width: none !important;
+    transform: none !important;
+    text-align: center !important;
+  }
+}
 .ns-app:has(.ns-device-touch:not([hidden])) :is(.ns-infopanel-keyhint, .ns-read-chip) { display: none; }
+
+/* Keep the top edge of the brain available during the touch motor tutorial. */
+@media (max-width: 360px) and (orientation: portrait) {
+  .ns-app:has(.ns-device-touch:not([hidden])):has(.ns-guide-mark-motor:not([hidden])) .ns-prompt {
+    top: calc(max(0px, env(safe-area-inset-top)) + 28px);
+  }
+  .ns-app:has(.ns-device-touch:not([hidden])):has(.ns-guide-mark-motor:not([hidden])) .ns-prompt-words {
+    padding-top: 6px;
+  }
+}

@@ -117,6 +117,10 @@ export const CUE_APART = Object.freeze({ on: true, ringWeight: 4, wordsWeight: 8
  * boxes again at once; a ring that follows a turning view goes a few px a frame and is left to the tip's usual reading). */
 export const CUE_MOVED_PX = 8;
 
+// The first motor target can sit above a full-width tutorial on a compact phone.
+// Give its caption a second search below the card if all nearby positions are covered.
+const PORTRAIT_MOTOR_WORDS = Object.freeze({ ...CUE_WORDS, maxGapPx: 112 });
+
 function marker(layer, name) {
   const node = element(layer, 'span', 'ns-guide-mark ns-guide-mark-' + name);
   node.hidden = true;
@@ -132,7 +136,7 @@ function marker(layer, name) {
   // (pass 3) the side the words have, the side they last left and until which placement it is avoided
   let side = '', leftSide = '', avoidUntil = 0, placements = 0;
   let movedX = NaN, movedY = NaN, moves = 0; // (CUE_MOVED_PX: the words' place from the ring when last counted as moved)
-  const keep = { dx: NaN, dy: NaN }, placed = {};
+  const keep = { dx: NaN, dy: NaN }, placed = {}, placedWithRoom = {};
   function forget() { kx = NaN; keepDx = NaN; keepDy = NaN; prevX = NaN; prevY = NaN; side = ''; leftSide = ''; avoidUntil = 0; movedX = NaN; movedY = NaN; }
   function unplace() {
     forget();
@@ -177,9 +181,14 @@ function marker(layer, name) {
     kx = rx; ky = ry; kKeep = place.keepOut.key; kHalf = half; kW = wordsW; kH = wordsH;
     keep.dx = keepDx; keep.dy = keepDy;
     placements++;
-    const b = placeCueWords({ x, y, ringHalfPx: ringHalf, ringHalfYPx: ringHalfY, w: wordsW, h: wordsH, width: place.width, height: place.height,
+    const placement = { x, y, ringHalfPx: ringHalf, ringHalfYPx: ringHalfY, w: wordsW, h: wordsH, width: place.width, height: place.height,
       keepOut: place.keepOut.boxes, keep: Number.isFinite(keepDx) ? keep : null, half, out: placed, lagDx, lagDy,
-      avoid: leftSide && placements <= avoidUntil ? leftSide : null });
+      avoid: leftSide && placements <= avoidUntil ? leftSide : null };
+    let b = placeCueWords(placement);
+    if (!b?.clear && name === 'motor' && place.width <= 440 && place.width < place.height) {
+      const farther = placeCueWords({ ...placement, rules: PORTRAIT_MOTOR_WORDS, out: placedWithRoom });
+      if (farther?.clear) b = farther;
+    }
     const coveredByControls = place.keepOut.boxes.some(box => box.touchPanel && (!b ||
       (b.x0 < box.x1 && b.x1 > box.x0 && b.y0 < box.y1 && b.y1 > box.y0)));
     const visibility = coveredByControls ? 'hidden' : '';
