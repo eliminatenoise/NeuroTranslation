@@ -23,7 +23,7 @@ a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #11
 <h1>Forecasting standing up and sitting down</h1>
 <aside class="data-correction" aria-labelledby="force-correction">
 <h2 id="force-correction">Training data correction</h2>
-<p id="force-correction-simple"><strong>Simple</strong> Three Gait120 recordings used in training contain invalid floor-force readings. Two show someone standing up and one shows someone sitting down. The page and download show the original results. A new fit on checked recordings and a separate test are needed to compare how well the models carry from one direction to the other. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
+<p id="force-correction-simple"><strong>Simple</strong> Three Gait120 recordings used in training contain invalid floor-force readings. Two show someone standing up and one shows someone sitting down. The page and download show the original results. The <a href="../chair-force-screening/">Screened chair forecasts</a> repeat this comparison after checking the training inputs. A test on new people remains open. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
 <details id="force-correction-technical"><summary>Technical</summary>
 <p>The affected trials reached the standing-up-only, sitting-down-only and combined attention fits. Each attention model shares one set of weights across input combinations, so the affected comparisons include its camera-only predictions. The test scores and downloadable models retain their original values. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
 </details>

@@ -21,7 +21,7 @@ a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #11
 <h1>Chair movement forecasts across recording labs</h1>
 <aside class="data-correction" aria-labelledby="force-correction">
 <h2 id="force-correction">Training data correction</h2>
-<p id="force-correction-simple"><strong>Simple</strong> Three Gait120 training recordings contain invalid floor-force readings. The results describe the original run. A refit on checked recordings and a separate test are needed to establish how much floor-force readings help across labs. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
+<p id="force-correction-simple"><strong>Simple</strong> Three Gait120 training recordings contain invalid floor-force readings. The results describe the original run. The <a href="../chair-force-screening/">Screened chair forecasts</a> repeat the comparison on the original assessment recordings. A test on new people remains open. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
 <details id="force-correction-technical"><summary>Technical</summary>
 <p>The one-lab and two-lab attention models both used a transformed vertical force channel from Gait120 standing-up and sitting-down recordings. Each model shares weights across camera and force input combinations, including when only camera readings are supplied. The camera-only linear references were fitted separately. The size and direction of any effect on the attention scores require a separate fit and test. <a href="https://springernature.figshare.com/articles/dataset/27677016">Gait120 source archive</a></p>
 </details>
