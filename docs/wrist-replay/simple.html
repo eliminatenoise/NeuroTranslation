@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'">
+  <title>Wrist Replay · Simple</title>
+  <link rel="stylesheet" href="replay.css">
+</head>
+<body>
+  <main>
+    <header>
+      <nav aria-label="Wrist Replay"><a href="./index.html">Open Wrist Replay</a><span aria-hidden="true"> / </span><a href="technical.html">Technical</a></nav>
+      <h1>Wrist Replay</h1>
+      <p>Simple</p>
+    </header>
+    <section aria-label="Simple guide">
+<p>Open <strong>Wrist Replay</strong> to see how far the models missed their targets in the study. If you have a file for one recorded movement, you can also compare the forecast and the measured angles for that movement.</p>
+<h2>How the models read a movement</h2>
+<p>After a cue, each person turned their right wrist toward a target. A device called an encoder measured the wrist from two directions. One measurement follows bending and straightening. The other follows a side-to-side tilt. In the viewer, positive angles mean straightening the wrist toward extension on the first axis or tilting toward the thumb on the second.</p>
+<p>Each model read the previous half second of wrist movement. The recording stored 512 samples each second, so the half second supplied 256 samples. The model read them in 16 groups. Both models also used the last measured angle in each direction and the time since the cue. One model received another input. Eight scalp electrodes had recorded electrical activity, known as EEG, during the same half second.</p>
+<p>Both models estimated the two wrist angles 250 milliseconds after the last input. This is one quarter of a second, or 128 samples on the stored recording. The chart shows six forecasts from 0.75 to 2.00 seconds after the cue. The lead is measured using times in the recording. The study did not time a physical device.</p>
+<h2>Read the development results</h2>
+<p>Six people provided the movements the models learned from. Three different people provided the 960 trials used for the development results. Six other participants were set aside and do not enter these scores. The default view uses the average of three forecasts before calculating the errors. The three fits start from different numbered settings, called seeds. Choose seed 17, 29 or 43 under <strong>Model fit</strong> to see a single fit, or leave it on <strong>Three-model mean</strong> to see the average.</p>
+<p>Across both wrist axes and all six forecast times, the motion-only error was 4.053°. With EEG it was 4.523°. Repeating the last measured angle, a simple way to make a forecast, gave an error of 7.925°. The study used root mean square error, which counts larger misses more heavily. Each of the three people counted equally. For these recorded pointing movements, adding EEG increased the error.</p>
+<p>Choose one direction under <strong>Wrist axis</strong>. Open <strong>Values for this view</strong> to read the numbers behind the chart. The table rounds angles and errors to the nearest thousandth of a degree, shown as 0.001°.</p>
+<h2>Open a recorded trial</h2>
+<p>Follow the converter instructions below to save a trial in the format the viewer reads, a JSON file. In the viewer, choose the file under <strong>Open a recorded trial</strong>. The browser checks that the file matches one of the study’s development trials. Once you have the converted file, the extracted download can replay it offline if your browser supports Web Crypto, the browser feature used for the file check. The file stays in this tab.</p>
+<p>In <strong>Loaded recording</strong>, diamonds mark angles the encoder measured. Circles are forecasts based on wrist motion. Squares are forecasts from the model that also received EEG. If a replacement file fails the check, select <strong>View this recording</strong> to return to the last verified trial. Use <strong>Clear recording</strong> to close it and return to <strong>Development results</strong>.</p>
+    </section>
+    <footer>
+      <p><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/wrist-pointing-temporal#replay-a-recorded-trial">Trial converter and instructions</a> · <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/wrist-pointing-temporal">Temporal forecasting study</a></p>
+      <p>Jorge German Perez Blanco and Javier Mauricio Anteliz Ortiz recorded the <a href="https://doi.org/10.6084/m9.figshare.29666735.v3">EEG-EMG-WristMotion Dataset v3</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. NeuroTranslation prepared the selected recordings, fitted the forecasts and produced the viewer.</p>
+    </footer>
+  </main>
+</body>
+</html>

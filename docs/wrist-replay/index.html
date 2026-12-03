@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-  <title>Scalp EEG made the wrist forecast worse · NeuroTranslation</title>
+  <title>Wrist Replay · NeuroTranslation</title>
   <link rel="stylesheet" href="replay.css">
   <script src="study.js" defer></script>
   <script src="wrist-recorded.js" defer></script>
@@ -14,10 +14,11 @@
   <main>
     <header>
       <nav aria-label="Breadcrumb"><a href="https://eliminatenoise.github.io/NeuroTranslation/START.html">NeuroTranslation</a><span aria-hidden="true"> / </span> Wrist studies</nav>
-      <h1>Scalp EEG made the wrist forecast worse</h1>
-      <p>A person sees a target and turns their wrist. Given half a second of movement, where will their wrist be a quarter of a second later? A small learned network made that forecast from wrist motion alone, and again with electrical activity measured at eight scalp electrodes (EEG).</p>
-      <p>Over both wrist axes and all six moments, it missed by 4.053° from motion alone and by 4.523° with EEG added. The error is root mean square (large misses count more), with each of the three development participants counting equally. Holding the last angle missed by 7.925°.</p>
+      <h1>Adding scalp EEG raised wrist forecast error in the development trials</h1>
+      <p>Participants turned their wrists to point to a target after a cue. The study used 500 ms of wrist motion and the time since the cue to forecast two wrist angles 250 ms after the last input. Both models used wrist motion and the time since the cue. One also used electrical signals from eight scalp electrodes (EEG).</p>
+      <p>Across both wrist axes and six target times, the error was 4.053° for motion alone, 4.523° with EEG and 7.925° when the last angle was carried forward. These are root mean square errors, which give larger misses more weight. Each of the three development participants contributed equally.</p>
       <a href="#load-title">Open a trial from the study</a>
+      <nav aria-label="Wrist Replay guide">Guide <a href="technical.html">Technical</a><span aria-hidden="true"> / </span><a href="simple.html">Simple</a></nav>
     </header>
 
     <section class="figure" aria-labelledby="chart-title">
@@ -36,10 +37,11 @@
           <li><span class="mark square"></span>Motion + EEG</li>
           <li><span class="mark diamond"></span><span id="reference-label">Last angle held</span></li>
         </ul>
-        <canvas id="plot" role="img" aria-label="Six time points, with exact values in the table below."></canvas>
+        <canvas id="plot" role="img" aria-label="Six time points, with values rounded to 0.001° in the table below."></canvas>
       </div>
       <details id="data-table">
-        <summary>Exact values for this view</summary>
+        <summary>Values for this view</summary>
+        <p>Angles and errors in the table are rounded to 0.001°.</p>
         <table>
           <caption id="table-caption">Development error for flexion and extension, in degrees. Predictions are averaged across three fitted models before scoring.</caption>
           <thead><tr><th scope="col">After cue</th><th scope="col">Motion only</th><th scope="col">Motion + EEG</th><th scope="col" id="reference-head">Last angle held</th></tr></thead>
@@ -53,13 +55,13 @@
 </tbody>
         </table>
       </details>
-      <p id="axis-note">Positive angles indicate extension on the first axis and movement towards the thumb on the second. All forecasts end 250 ms after the last input on the stored recording clock. Physical device delays were not measured.</p>
+      <p id="axis-note">Positive angles indicate extension on the first axis and movement towards the thumb on the second. Each forecast ends 250 ms after the last input on the 512 Hz recording clock. Physical device delays are outside this measurement.</p>
     </section>
 
     <section class="load" aria-labelledby="load-title">
       <div>
         <h2 id="load-title">Open a recorded trial</h2>
-        <p>Use the converter to prepare one of the study’s 960 development trials. Open its JSON file here to compare six measured angles on each axis with forecasts from the released models. The file stays in this tab.</p>
+        <p>Follow the converter instructions to prepare one of the study’s 960 development trials. Choose the resulting JSON file below. The chart compares the measured angles with forecasts at six times on each wrist axis. The file stays in this tab.</p>
         <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/wrist-pointing-temporal#replay-a-recorded-trial">Get the trial converter and instructions</a>
       </div>
       <div class="file-controls">

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'">
+  <title>Wrist Replay · Technical</title>
+  <link rel="stylesheet" href="replay.css">
+</head>
+<body>
+  <main>
+    <header>
+      <nav aria-label="Wrist Replay"><a href="./index.html">Open Wrist Replay</a><span aria-hidden="true"> / </span><a href="simple.html">Simple</a></nav>
+      <h1>Wrist Replay</h1>
+      <p>Technical</p>
+    </header>
+    <section aria-label="Technical guide">
+<p>Open <strong>Wrist Replay</strong> to compare development errors or replay one verified trial. Both views share the <strong>Wrist axis</strong> and <strong>Model fit</strong> controls.</p>
+<h2>Forecast input and target</h2>
+<p>Participants turned their right wrists toward a target after a cue. Both models use a 500 ms window of encoder motion, the absolute joint angles at its end and the time since the cue. The input window contains 256 samples grouped into 16 bins. The second model also uses EEG, electrical activity recorded at eight scalp electrodes. Both models forecast flexion–extension and radial–ulnar deviation 128 samples after the input ends. That is 250 ms on the stored 512 Hz clock. Six targets fall 0.75 to 2.00 s after the cue. Physical device delays are outside this measurement.</p>
+<h2>Development results</h2>
+<p>Six people supplied the fitting data. The 960 development trials came from three other people. Six other participants were set aside and do not enter these scores. The default view averages forecasts from seeds 17, 29 and 43 before scoring. Across both axes and all six targets, the root mean square errors were 4.053° for motion only, 4.523° with EEG and 7.925° for holding the last angle. This measure gives more weight to larger misses and weights the three development participants equally. Adding EEG raised the error for this recorded pointing task.</p>
+<p>Select a single seed or <strong>Three-model mean</strong>. Positive values represent extension or movement toward the thumb, depending on the axis. <strong>Values for this view</strong> opens a table whose angles and errors are displayed to 0.001°.</p>
+<h2>Replay one trial</h2>
+<p>Use the linked converter to produce a development trial JSON file. Choose it under <strong>Open a recorded trial</strong>. The browser verifies the file contents against the fixed development list. In <strong>Loaded recording</strong>, diamonds, circles and squares represent measured encoder angles, motion-only forecasts and motion-plus-EEG forecasts, respectively. <strong>View this recording</strong> reopens the verified trial after a rejected file. <strong>Clear recording</strong> returns to Development results. The file stays in the browser tab. If you already have the converted file, you can replay it in the extracted package without a network connection in a browser that supports Web Crypto.</p>
+    </section>
+    <footer>
+      <p><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/wrist-pointing-temporal#replay-a-recorded-trial">Trial converter and instructions</a> · <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/wrist-pointing-temporal">Temporal forecasting study</a></p>
+      <p>Jorge German Perez Blanco and Javier Mauricio Anteliz Ortiz recorded the <a href="https://doi.org/10.6084/m9.figshare.29666735.v3">EEG-EMG-WristMotion Dataset v3</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. NeuroTranslation prepared the selected recordings, fitted the forecasts and produced the viewer.</p>
+    </footer>
+  </main>
+</body>
+</html>

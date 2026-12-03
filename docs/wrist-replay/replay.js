@@ -8,6 +8,7 @@
   const seed = element("seed");
   const input = element("packet");
   const clear = element("clear");
+  const loadedActions = element("loaded-actions");
   const status = element("file-status");
   const trialOption = view.querySelector('[value="trial"]');
   const hasStudy = Array.isArray(window.WristStudy) && window.WristStudy.length === 6;
@@ -95,9 +96,9 @@
     const isTrial = view.value === "trial" && recording !== null;
     const rows = displayRows();
     const axisLabel = axis.selectedOptions[0].textContent.toLowerCase();
-    element("chart-title").textContent = isTrial ? "Where did the wrist go?" : "Forecast error during the turn";
+    element("chart-title").textContent = isTrial ? "Measured and forecast wrist angles" : "Forecast error during the turn";
     element("figure-note").textContent = isTrial
-      ? "Each diamond is an angle measured by the wrist encoder. The circle and square are forecasts made from the preceding movement. The six points mark separate target times within this recording."
+      ? "Diamonds mark angles measured by the wrist encoder. Circles show forecasts from motion alone, and squares show forecasts from motion and scalp EEG. The chart shows six target times from this recording."
       : "Three development participants made 960 pointing movements. Each person contributes equally to the plotted root mean square error. Smaller values mean a closer forecast.";
     for (const id of ["reference-head", "reference-label"]) {
       element(id).textContent = isTrial ? "Measured angle" : "Last angle held";
@@ -127,13 +128,19 @@
     recording = null;
     trialOption.disabled = true;
     view.value = "study";
-    element("loaded-actions").hidden = true;
+    loadedActions.hidden = true;
     draw();
   }
 
   function message(text, state) {
     status.dataset.state = state;
     status.textContent = text;
+  }
+
+  function rejectFile(text) {
+    input.value = "";
+    if (recording) text += " The previous recording is still available.";
+    message(text, "error");
   }
 
   function parseUniqueFields(text) {
@@ -175,6 +182,10 @@
 
   input.disabled = false;
   message("Choose a converted trial. Its contents must match a recording in the published development study.", "ready");
+  loadedActions.querySelector("a").addEventListener("click", () => {
+    view.value = "trial";
+    draw();
+  });
   clear.addEventListener("click", () => {
     selection++;
     input.value = "";
@@ -185,13 +196,11 @@
   input.addEventListener("change", async () => {
     const current = ++selection;
     const file = input.files[0];
-    forgetRecording();
     if (!file) {
       message("Choose a converted wrist trial.", "ready"); return;
     }
     if (!file.size || file.size > 64 * 1024) {
-      input.value = "";
-      message("Choose a nonempty wrist trial JSON file of 64 KiB or less.", "error"); return;
+      rejectFile("Choose a nonempty wrist trial JSON file of 64 KiB or less."); return;
     }
     message("Checking the trial against the development recordings…", "working");
     try {
@@ -201,14 +210,12 @@
       recording = result;
       trialOption.disabled = false;
       view.value = "trial";
-      element("loaded-actions").hidden = false;
+      loadedActions.hidden = false;
       draw();
       message("Recording verified. Six measured target times and all six fitted models are available above.", "verified");
     } catch {
       if (current !== selection) return;
-      input.value = "";
-      forgetRecording();
-      message("This file could not be matched to an original development trial. Recreate it with the wrist trial converter and open it again.", "error");
+      rejectFile("This file could not be matched to an original development trial. Recreate it with the wrist trial converter and open it again.");
     }
   });
 })();
