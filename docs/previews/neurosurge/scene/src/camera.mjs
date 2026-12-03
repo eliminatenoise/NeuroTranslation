@@ -15,6 +15,7 @@ const FRAME_TIMEOUT_MS = 15000;
 const POLL_INTERVAL_MS = 90;
 const MIN_FRAME_INTERVAL_MS = 50;
 const WAITING_FOR_VIDEO = 'Camera on. Waiting for video.';
+const SELECTED_CAMERA_UNAVAILABLE = 'Camera off. The selected camera is unavailable. Choose another camera.';
 const WAITING_FOR_PERMISSION = 'Allow video to move the avatar. Video stays on this device.';
 const WAITING_FOR_CLIP_FRAME = 'Waiting for a current video frame.';
 const choices = {
@@ -82,7 +83,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   let current = null, panel, video, preview, feedback, status, startButton, button, select, disposed = false;
   let setup, controls, setupToggle, compactStop, setupHidden = false;
   let forecastButton, searchLabel, searchHands;
-  let cameraWrap, cameraSelect, cameraListRequest = 0;
+  let cameraWrap, cameraSelect, cameraListRequest = 0, unavailableCameraId = '';
   let sourceMode = 'camera', sourceSelect, fileWrap, fileInput, videoSave, videoSaveStatus, videoTake;
   let pictureWrap, pictureFiles, pictureTimes, pictureNames, pictureSave, pictureTake;
   let limb = 'rightArm', recordableLimb = limb, bodyOption, selection = 0;
@@ -179,6 +180,12 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       'This mode saves no take. Choose Hide camera setup to use touch controls while following.';
     return framing() + ' Select Start camera when ready. Video stays on this device.';
   }
+  function selectedCameraUnavailable() {
+    return sourceMode === 'camera' && unavailableCameraId !== '' && cameraSelect.value === unavailableCameraId;
+  }
+  function updateStartAvailability() {
+    startButton.disabled = startButton.hidden || selectedCameraUnavailable();
+  }
   function updateCameraChooser() {
     cameraWrap.hidden = sourceMode !== 'camera' || cameraSelect.options.length < 2;
     cameraSelect.disabled = current !== null;
@@ -194,6 +201,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     const cameras = devices.filter(device => device.kind === 'videoinput' && device.deviceId);
     // Some browsers hide the list after the stream stops. Keep choices learned while it was open.
     if (!cameras.length) return;
+    const wasUnavailable = selectedCameraUnavailable();
+    if (cameras.some(camera => camera.deviceId === unavailableCameraId)) unavailableCameraId = '';
     const selected = cameraSelect.value;
     cameraSelect.replaceChildren(new Option('Browser default', ''));
     for (const [index, camera] of cameras.entries()) {
@@ -204,6 +213,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     }
     cameraSelect.value = selected;
     updateCameraChooser();
+    updateStartAvailability();
+    if (wasUnavailable && !selectedCameraUnavailable() && !current) status.textContent = beforeStart();
   }
   function trackingMessage(result) {
     if (!result) return framing();
@@ -389,6 +400,10 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       cameraSelect = document.createElement('select');
       cameraSelect.style.maxWidth = '100%';
       cameraSelect.add(new Option('Browser default', ''));
+      cameraSelect.addEventListener('change', () => {
+        updateStartAvailability();
+        status.textContent = selectedCameraUnavailable() ? SELECTED_CAMERA_UNAVAILABLE : beforeStart();
+      });
       cameraLabel.append(cameraSelect);
       cameraWrap.append(cameraLabel);
       const cameraHelp = document.createElement('small');
@@ -548,7 +563,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     fileInput.disabled = active;
     pictureWrap.hidden = !pictures;
     pictureFiles.disabled = pictureTimes.disabled = active;
-    if (status.textContent !== message) status.textContent = message;
+    const shownMessage = !active && selectedCameraUnavailable() ? SELECTED_CAMERA_UNAVAILABLE : message;
+    if (status.textContent !== shownMessage) status.textContent = shownMessage;
     // Preserve the keyboard path across a live start or stop, including device loss.
     const focusStop = sourceMode === 'camera' && active && document.activeElement === startButton;
     const focusStart = sourceMode === 'camera' && !active && startButton.hidden && document.activeElement === button;
@@ -557,7 +573,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     updateSetup(canHideSetup);
     startButton.textContent = pictures ? 'Track pictures' : recorded ? 'Play video' : 'Start camera';
     startButton.hidden = active;
-    startButton.disabled = active;
+    updateStartAvailability();
     if (forecastButton) forecastButton.hidden=active || sourceMode!=='camera' || Boolean(fileInput.files?.length || pictureFiles.files?.length);
     button.textContent = active ? (pictures ? 'Stop tracking' : recorded ? 'Stop video' : 'Stop camera') : 'Dismiss';
     if (focusStop) button.focus({preventScroll:true});
@@ -700,6 +716,10 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   async function start() {
     if (disposed || current) return;
     if (take?.playing) { stop(); return; }
+    if (selectedCameraUnavailable()) {
+      show(SELECTED_CAMERA_UNAVAILABLE, false);
+      return;
+    }
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
       show('Camera unavailable. Open the preview on localhost or HTTPS in a browser with camera access.', false);
       return;
@@ -802,9 +822,13 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         NotFoundError: 'Camera off. No video camera was found.',
         NotReadableError: 'Camera off. The device is busy or unavailable.'
       }[error.name];
-      const missing = deviceId && (error.name === 'NotFoundError' ||
+      const missing = deviceId && !session.stream && (error.name === 'NotFoundError' ||
         (error.name === 'OverconstrainedError' && error.constraint === 'deviceId'));
-      failed(session, missing ? 'Camera off. The selected camera is unavailable. Choose another camera.' :
+      if (missing && current === session) {
+        unavailableCameraId = deviceId;
+        cameraListRequest++;
+      }
+      failed(session, missing ? SELECTED_CAMERA_UNAVAILABLE :
         reason || 'Camera off. The browser could not start the camera or local tracker.');
     }
   }
