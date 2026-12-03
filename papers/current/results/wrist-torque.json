@@ -1,0 +1,153 @@
+{
+  "study": "BHaM wrist torque forecasts",
+  "what": "Offline 300 ms forecasts for seven people using the same dynamometer task. Means give equal weight to people.",
+  "public_result": {
+    "url": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/aeeb7fa7bd4cbf603427a20dabede910d59d92d5/models/bham-wrist-torque/results.json",
+    "sha256": "0c1112d5a689370c8e7241fe071938f800151c20cf33465832759abce71bc04e"
+  },
+  "numbers": [
+    {
+      "macro": "WristTorqueWindows",
+      "value": 7033,
+      "print": "7,033",
+      "what": "Matched windows at 300 ms",
+      "unit": "forecasts",
+      "source": {
+        "file": "models/bham-wrist-torque/results.json",
+        "pointer": "scored/1"
+      }
+    },
+    {
+      "macro": "WristTorqueMotion",
+      "value": 0.6328116950127413,
+      "print": "0.633",
+      "what": "Selected motion plus torque error",
+      "unit": "N·m",
+      "source": {
+        "file": "models/bham-wrist-torque/results.json",
+        "pointer": "mean_absolute_errors/motion-torque:selected/1"
+      }
+    },
+    {
+      "macro": "WristTorqueHold",
+      "value": 0.80898495647552,
+      "print": "0.809",
+      "what": "Selected trend error, equal to holding at 300 ms",
+      "unit": "N·m",
+      "source": {
+        "file": "models/bham-wrist-torque/results.json",
+        "pointer": "mean_absolute_errors/physical-trend/1"
+      }
+    },
+    {
+      "macro": "WristTorqueGain",
+      "value": 0.1761732614627788,
+      "print": "0.176",
+      "what": "Mean paired reduction in error",
+      "unit": "N·m",
+      "source": {
+        "file": "models/bham-wrist-torque/results.json",
+        "pointer": "motion_and_torque_reference/gain_over_physical_trend_Nm_at_300ms"
+      }
+    },
+    {
+      "macro": "WristTorqueGainLow",
+      "value": 0.11985522843643295,
+      "print": "0.120",
+      "what": "Lower participant-bootstrap bound",
+      "unit": "N·m",
+      "source": {
+        "file": "models/bham-wrist-torque/results.json",
+        "pointer": "motion_and_torque_reference/paired_95_percent_interval_Nm/0"
+      }
+    },
+    {
+      "macro": "WristTorqueGainHigh",
+      "value": 0.24846915493560548,
+      "print": "0.248",
+      "what": "Upper participant-bootstrap bound",
+      "unit": "N·m",
+      "source": {
+        "file": "models/bham-wrist-torque/results.json",
+        "pointer": "motion_and_torque_reference/paired_95_percent_interval_Nm/1"
+      }
+    },
+    {
+      "macro": "WristTorqueEmg",
+      "value": 0.7092933029810923,
+      "print": "0.709",
+      "what": "Error with motion, torque and EMG",
+      "unit": "N·m",
+      "source": {
+        "file": "models/bham-wrist-torque/results.json",
+        "pointer": "mean_absolute_errors/motion-torque-emg:selected/1"
+      }
+    },
+    {
+      "macro": "WristTorqueEmgGain",
+      "value": -0.07648160796835098,
+      "print": "-0.076",
+      "what": "Paired reduction in error when adding EMG",
+      "unit": "N·m",
+      "source": {
+        "file": "models/bham-wrist-torque/results.json",
+        "pointer": "paired_improvements/motion-torque-emg:selected vs motion-torque:selected/1/gain_Nm"
+      }
+    },
+    {
+      "macro": "WristTorqueEmgLow",
+      "value": -0.21254298473770314,
+      "print": "-0.213",
+      "what": "Lower participant-bootstrap bound for added EMG",
+      "unit": "N·m",
+      "source": {
+        "file": "models/bham-wrist-torque/results.json",
+        "pointer": "paired_improvements/motion-torque-emg:selected vs motion-torque:selected/1/paired_95_pct_Nm/0"
+      }
+    },
+    {
+      "macro": "WristTorqueEmgHigh",
+      "value": 0.010229868210553146,
+      "print": "0.010",
+      "what": "Upper participant-bootstrap bound for added EMG",
+      "unit": "N·m",
+      "source": {
+        "file": "models/bham-wrist-torque/results.json",
+        "pointer": "paired_improvements/motion-torque-emg:selected vs motion-torque:selected/1/paired_95_pct_Nm/1"
+      }
+    },
+    {
+      "macro": "WristTorqueEmgExtra",
+      "value": 0.07648160796835098,
+      "print": "0.076",
+      "what": "Mean increase in error when adding EMG (sign reversed from gain)",
+      "unit": "N·m",
+      "source": {
+        "file": "models/bham-wrist-torque/results.json",
+        "pointer": "paired_improvements/motion-torque-emg:selected vs motion-torque:selected/1/gain_Nm"
+      }
+    },
+    {
+      "macro": "WristTorqueEmgLess",
+      "value": 0.010229868210553146,
+      "print": "0.010",
+      "what": "Magnitude of lower error-change bound, reported as less error",
+      "unit": "N·m",
+      "source": {
+        "file": "models/bham-wrist-torque/results.json",
+        "pointer": "paired_improvements/motion-torque-emg:selected vs motion-torque:selected/1/paired_95_pct_Nm/1"
+      }
+    },
+    {
+      "macro": "WristTorqueEmgMore",
+      "value": 0.21254298473770314,
+      "print": "0.213",
+      "what": "Upper error-change bound, reported as more error (sign reversed from gain)",
+      "unit": "N·m",
+      "source": {
+        "file": "models/bham-wrist-torque/results.json",
+        "pointer": "paired_improvements/motion-torque-emg:selected vs motion-torque:selected/1/paired_95_pct_Nm/0"
+      }
+    }
+  ]
+}

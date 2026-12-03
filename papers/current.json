@@ -1,28 +1,28 @@
 {
-  "version": "2026-12-03",
+  "version": "2026-12-04",
   "status": "Working drafts",
   "manifest": "current/manifest.json",
-  "manifest_sha256": "fc715fbdd98e42b2dc187b0fef7452d5466c2b809a2ecea7f93587ba4f086be1",
+  "manifest_sha256": "4d3f142a913f659d3e3394dfe055bd9e007ebc2b37636453f46c67c53fb538c4",
   "matching_public_source_bundle_provided": true,
-  "source_scope": "Editable source files for all four paper editions (100 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately.",
+  "source_scope": "Editable source files for all four paper editions (101 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately.",
   "download_bundle": {
     "path": "downloads/NeuroTranslation-Brain2Body-Papers.zip",
-    "bytes": 962325,
-    "sha256": "262c9cb35ef023cb56e10f43e7657b40579ae7b9086a1d1db833ea248e5d35dc",
+    "bytes": 969599,
+    "sha256": "8ec699488b111422417fd211c49adddd75526e61102751cad282b8a1f1909836",
     "checksum": "downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256",
-    "members": 24,
+    "members": 25,
     "extraction_folder": "NeuroTranslation-Brain2Body-Papers"
   },
   "selected_manuscript_source": {
     "path": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-    "bytes": 2586621,
-    "sha256": "a52639903741a2184884b01780b707226119be3d4cef9f59af191c32edc7ec47",
+    "bytes": 2591618,
+    "sha256": "3d6b2dd4ab5be8201f88d286b828f7ebf98109b8062370c5a45ce19e40a470e4",
     "checksum": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip.sha256",
-    "members": 121,
+    "members": 123,
     "extraction_folder": "NeuroTranslation-Brain2Body-Papers-Source",
-    "scope": "Editable source files for all four paper editions (100 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately."
+    "scope": "Editable source files for all four paper editions (101 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately."
   },
   "edition_naming_revision": "2026-11-29",
-  "neurotranslation_revision": "2026-12-03",
+  "neurotranslation_revision": "2026-12-04",
   "brain2body_revision": "2026-12-03"
 }

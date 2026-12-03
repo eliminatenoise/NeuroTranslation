@@ -8,6 +8,14 @@ These papers contain no recordings. For each dataset below, this work selected t
 
 ## Recordings of people
 
+### BHaM Biomechanics Hand Modeling Dataset (N)
+
+- Made by: Maximillian T. Diaz and colleagues. See the dataset description for the author list.
+- Version and where: Version 6, Kaggle, <https://doi.org/10.34740/kaggle/ds/7895310>. Descriptor: <https://doi.org/10.1038/s41597-026-06939-4>.
+- Licence: CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/>.
+- Used for: Forecasts during device-guided wrist flexion and extension. The study used recorded wrist movement, torque and surface muscle signals. The papers and download give aggregate errors.
+
+
 ### EEG-EMG-WristMotion Dataset (N, B)
 
 - Made by: Jorge German Perez Blanco and Javier Mauricio Anteliz Ortiz

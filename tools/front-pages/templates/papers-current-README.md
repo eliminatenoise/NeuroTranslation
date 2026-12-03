@@ -15,6 +15,9 @@ Start with Simple for a step-by-step explanation. Technical gives the methods an
 | NeuroTranslation | [PDF, {{ pages(0) }} pages](neurotranslation-technical.pdf) | [PDF, {{ pages(1) }} pages](neurotranslation-simple.pdf) |
 | Brain2Body | [PDF, {{ pages(2) }} pages](brain2body-technical.pdf) | [PDF, {{ pages(3) }} pages](brain2body-simple.pdf) |
 
+Recent motion and measured torque improved a 300 ms wrist torque forecast for seven people performing the same guided task. Adding surface muscle readings raised mean error in this test. [Technical results](neurotranslation-technical.pdf#nameddest=wrist-torque-forecast) · [Simple results](neurotranslation-simple.pdf#nameddest=wrist-torque-forecast).
+
+
 These papers are working drafts. Project reviewers checked the results against their sources and read the current text for clarity. They have not been peer reviewed.
 
 ## Where each study is
