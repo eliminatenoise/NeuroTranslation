@@ -27,6 +27,7 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
   let installation = null;
   let checkVersion = 0;
   let disposed = false;
+  let pageSuspended = false;
 
   function updateButton() {
     button.textContent = LABELS[mode];
@@ -47,7 +48,7 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
   }
 
   async function checkVoice(readyMessage = '') {
-    if (!dialog.open || disposed) return;
+    if (!dialog.open || disposed || pageSuspended) return;
     if (installation) {
       showInstalling();
       return;
@@ -93,7 +94,7 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
     } finally {
       installation = null;
     }
-    if (disposed || !dialog.open) return;
+    if (disposed || pageSuspended || !dialog.open) return;
     if (ready) {
       void checkVoice('English voice is ready. Choose Use voice to dictate.');
     } else {
@@ -181,7 +182,7 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
   }
 
   function press() {
-    if (!dialog.open || disposed || button.disabled) return;
+    if (!dialog.open || disposed || pageSuspended || button.disabled) return;
     if (mode === 'ready') dictate();
     else if (mode === 'setup') void setupVoice();
     else if (mode === 'retry') void checkVoice();
@@ -193,16 +194,19 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
   }
 
   function hidePage() {
+    pageSuspended = true;
     close();
-    offline.release();
+    offline?.release();
   }
 
   function restorePage(event) {
-    if (event.persisted && dialog.open) void checkVoice();
+    if (!event.persisted || !pageSuspended) return;
+    pageSuspended = false;
+    if (dialog.open) void checkVoice();
   }
 
   button.addEventListener('click', press);
-  if (offline) {
+  if (Recognition) {
     win.addEventListener('pagehide', hidePage);
     win.addEventListener('pageshow', restorePage);
   }
@@ -219,8 +223,8 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
     dispose() {
       disposed = true;
       close();
-      if (offline) {
-        offline.release();
+      if (Recognition) {
+        offline?.release();
         win.removeEventListener('pagehide', hidePage);
         win.removeEventListener('pageshow', restorePage);
       }
