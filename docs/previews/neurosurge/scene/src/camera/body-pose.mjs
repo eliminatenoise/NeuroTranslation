@@ -1,6 +1,7 @@
 // Retarget one person's visible movement to the rig. Depth comes from the monocular
 // pose model. Nothing in this packet measures distance from the camera.
-import {ankleJoints, ankleLimits, poseForSelection, shinsOverlap} from './limb-pose.mjs';
+import {ankleJoints, ankleLimits, hipAbductionJoints, hipAbductionLimits, hipJoints, hipLimits,
+  poseForSelection, shinsOverlap, sideArmFlexLimits} from './limb-pose.mjs';
 
 const torsoSites = [11, 12, 23, 24];
 
@@ -110,7 +111,7 @@ export function bodyPose(image, world, w, h, hasDetail) {
           const elevation = degrees(Math.atan2(horizontal,upper[1]));
           const scale = horizontal > 0 ? elevation / horizontal : 0;
           joints.r_shoulder_abd = bounded(scale*outward,0,180);
-          joints.r_shoulder_flex = bounded(scale*forward,-60,180);
+          joints.r_shoulder_flex = bounded(scale*forward,...sideArmFlexLimits);
           joints.r_elbow_flex = elbowDeg;
         }
         confidence[arm] = visibility(image,[...torsoSites,elbow,wrist]);
@@ -120,8 +121,8 @@ export function bodyPose(image, world, w, h, hasDetail) {
     if (hipEvidence && kneeIsDistinct && hasDetail(hip)) {
       const upper = direction(world,pelvis,thigh,frame,0.28);
       if (upper && Math.hypot(upper[1],upper[2])>0.15) {
-        joints['hip_flex_'+S] = bounded(degrees(Math.atan2(upper[2],upper[1])),-30,120);
-        joints['hip_abd_'+S] = bounded(degrees(Math.asin(bounded(sign*upper[0],-1,1))),-30,45);
+        joints[hipJoints[hip]] = bounded(degrees(Math.atan2(upper[2],upper[1])),...hipLimits);
+        joints[hipAbductionJoints[hip]] = bounded(degrees(Math.asin(bounded(sign*upper[0],-1,1))),...hipAbductionLimits);
         confidence[hip] = hipEvidence;
       }
     }

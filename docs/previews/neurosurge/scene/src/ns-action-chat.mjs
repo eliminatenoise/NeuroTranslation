@@ -730,11 +730,12 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
         return;
       }
       const requested = take[1] || take[2];
-      const selection = /^whole[ -]body$/.test(requested) ? 'both arms and knees' : requested;
+      const selection = requested?.replace(/^(full|whole)-body$/, '$1 body');
+      const wholeBody = selection === 'whole body' && (latest.limb === 'bodyPose' || latest.limb === 'armsAndKnees');
       const armOnly = Object.hasOwn(sideArmParts, latest.limb) && !Object.hasOwn(sideLegs, latest.limb);
       const sideArm = armOnly ? trackingChoices[sideArmParts[latest.limb]].name.toLowerCase() : null;
       const sideLeg = Object.hasOwn(sideLegs, latest.limb) ? name.toLowerCase().replace(/ from the side$/, '') : null;
-      if (selection && selection !== name.toLowerCase() && selection !== sideArm && selection !== sideLeg) {
+      if (selection && !wholeBody && selection !== name.toLowerCase() && selection !== sideArm && selection !== sideLeg) {
         message.textContent = 'The finished take in this tab is “' + name + '”. Choose that take or return to the game. ' +
           takeRecorderInstruction;
         field.focus();

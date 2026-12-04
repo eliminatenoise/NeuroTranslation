@@ -1,6 +1,7 @@
 // Each take lives in this page's memory. The camera passes only its selected
 // rig pose, frame time and projected arm points after side and tracking checks.
-import {ankleJoints, hipJoints, sideArmParts, sideLegs, supportsPartialTake, trackingChoices} from './limb-pose.mjs';
+import {ankleJoints, bodyTrackingChoice, hipAbductionJoints, hipJoints, sideArmParts, sideLegs,
+  supportsPartialTake, trackingChoices} from './limb-pose.mjs';
 import {leftHandTargets, rightHandTargets} from './hand-pose.mjs';
 
 export const TAKE_LIMIT_MS = 8000;
@@ -24,8 +25,14 @@ const jointKeys = {
   rightAnkle: [ankleJoints.rightAnkle]
 };
 const leftFingerKeys = Object.keys(leftHandTargets);
+const fullBodyPartNames = ['left arm', 'right arm', 'left hip', 'right hip', 'left knee', 'right knee', 'left ankle', 'right ankle'];
+const takeChoice = selection => selection === 'bodyPose' ? bodyTrackingChoice : trackingChoices[selection];
+const bodyHipJoints = {
+  leftHip: [...jointKeys.leftHip, hipAbductionJoints.leftHip],
+  rightHip: [...jointKeys.rightHip, hipAbductionJoints.rightHip]
+};
 
-function canUseLimb(result, limb) {
+function canUseLimb(result, limb, keys = jointKeys[limb]) {
   if (!result) return false;
   if (limb === 'leftHand' || limb === 'rightHand') {
     if (leftFingerKeys.some(key => Number.isFinite(result[limb]?.[key]))) return true;
@@ -36,7 +43,7 @@ function canUseLimb(result, limb) {
     const direction = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
     return !!arm && direction(arm.bearing) && direction(arm.upper) && Number.isFinite(arm.elbowDeg);
   }
-  return jointKeys[limb].every(key => Number.isFinite(result.joints?.[key]));
+  return keys.every(key => Number.isFinite(result.joints?.[key]));
 }
 
 function hasEnoughSamples(limb, counts) {
@@ -45,8 +52,8 @@ function hasEnoughSamples(limb, counts) {
 }
 
 // Keep only the game channels named here if the worker gains new outputs.
-function copyLimb(result, limb, pose) {
-  if (!canUseLimb(result, limb)) return false;
+function copyLimb(result, limb, pose, keys = jointKeys[limb]) {
+  if (!canUseLimb(result, limb, keys)) return false;
   if (limb === 'leftHand' || limb === 'rightHand') {
     const angles = leftFingerKeys.filter(key => Number.isFinite(result[limb]?.[key]));
     if (angles.length) pose[limb] = Object.fromEntries(angles.map(key => [key, result[limb][key]]));
@@ -63,7 +70,7 @@ function copyLimb(result, limb, pose) {
     return true;
   }
   const joints = pose.joints ??= {};
-  for (const key of jointKeys[limb]) joints[key] = result.joints[key];
+  for (const key of keys) joints[key] = result.joints[key];
   return true;
 }
 
@@ -78,8 +85,9 @@ export function poseForFollow(result, selection) {
 // One timestamp covers both sides of a camera frame. A missing side contributes
 // no channels. On playback the ordinary camera controller releases that side.
 export function createTakeTimeline(limb, start, {includeEnd = false} = {}) {
-  const sides = trackingChoices[limb].parts;
-  const fromSide = Object.hasOwn(sideArmParts, limb);
+  const sides = takeChoice(limb).parts;
+  const fullBody = limb === 'bodyPose';
+  const keepsWristPaths = !fullBody && !Object.hasOwn(sideArmParts, limb);
   const counts = sides.map(() => 0);
   const frames = [];
   let count = 0, lastObservation = -Infinity;
@@ -97,10 +105,10 @@ export function createTakeTimeline(limb, start, {includeEnd = false} = {}) {
     const pose = {}, frame = {time, pose};
     for (let i = 0; i < sides.length; i++) {
       const side = sides[i];
-      if (!copyLimb(result, side, pose)) continue;
+      if (!copyLimb(result, side, pose, fullBody ? bodyHipJoints[side] : undefined)) continue;
       counts[i]++;
       const point = wrists?.[side];
-      if (!fromSide && (side === 'leftArm' || side === 'rightArm') && Array.isArray(point) &&
+      if (keepsWristPaths && (side === 'leftArm' || side === 'rightArm') && Array.isArray(point) &&
           point.length === 2 && point.every(Number.isFinite)) {
         (frame.wrists ??= {})[side] = [...point];
       }
@@ -267,10 +275,10 @@ export function createLimbTake({panel, emit, onFinish, onReplay, returnFocus}) {
     recording = null;
     stopClock();
     if (take) {
-      saved = {...take, name};
+      saved = limb === 'bodyPose' ? {...take, name, source: 'camera'} : {...take, name};
       info.textContent = summary();
     } else {
-      const reason = supportsPartialTake(limb) ? 'Show one tracked part for two frames to keep a take.' : trackingChoices[limb].parts.length > 1 ? 'A paired take needs two visible samples from each side.' : 'Too few visible samples for a take.';
+      const reason = supportsPartialTake(limb) ? 'Show one tracked part for two frames to keep a take.' : takeChoice(limb).parts.length > 1 ? 'A paired take needs two visible samples from each side.' : 'Too few visible samples for a take.';
       info.textContent = reason + (saved ? ' Previous take available.' : '');
     }
     refresh();
@@ -279,6 +287,10 @@ export function createLimbTake({panel, emit, onFinish, onReplay, returnFocus}) {
   function summary() {
     const title = saved.source === 'pictures' ? 'Picture take · ' + saved.name :
       saved.source === 'video' ? 'Video take · ' + saved.name : saved.name;
+    if (saved.limb === 'bodyPose') {
+      const counts = fullBodyPartNames.map((part, i) => part + ': ' + saved.counts[i]);
+      return title + ' · ' + seconds(saved.duration) + ' · ' + saved.count + ' pose samples (' + counts.join(', ') + ').';
+    }
     if (saved.limb === 'armsAndKnees') {
       const counts = ['left arm', 'right arm', 'left knee', 'right knee'].map((side, i) => saved.counts[i] + ' ' + side);
       return title + ' · ' + seconds(saved.duration) + ' · ' + saved.count + ' pose samples (' + counts.join(', ') + ').';
@@ -359,7 +371,11 @@ export function createLimbTake({panel, emit, onFinish, onReplay, returnFocus}) {
       if (take.source === 'pictures' && before?.pose && after?.pose && before.time >= start &&
           elapsed > before.time && after.time <= end) {
         emit(betweenPictures(before.pose, after.pose, (elapsed - before.time) / (after.time - before.time), take.limb), take.limb);
-      } else if (last) emit(last.pose, take.limb);
+      } else if (last) {
+        // Use the same short drawing transition as live full-body following.
+        if (take.limb === 'bodyPose') emit(last.pose, take.limb, began + last.time - start);
+        else emit(last.pose, take.limb);
+      }
       if (elapsed >= take.duration && !last) advanceStep(sequence);
       else animation = requestAnimationFrame(tick);
     }
@@ -400,7 +416,9 @@ export function createLimbTake({panel, emit, onFinish, onReplay, returnFocus}) {
       live = active;
       limb = side;
       name = displayName;
-      hint.textContent = recordHint + (supportsPartialTake(limb) ? ' Only visible movements enter the take.' : trackingChoices[limb].parts.length > 1 ? ' Show each side at least twice.' : '');
+      hint.textContent = limb === 'bodyPose'
+        ? 'Record up to 8 s of estimated avatar movement in this tab. Only tracked regions enter the take. No images or audio are saved.'
+        : recordHint + (supportsPartialTake(limb) ? ' Only visible movements enter the take.' : takeChoice(limb).parts.length > 1 ? ' Show each side at least twice.' : '');
       refresh();
     },
     clear() {

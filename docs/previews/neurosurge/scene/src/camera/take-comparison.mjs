@@ -2,10 +2,10 @@ import {ankleJoints, hipJoints} from './limb-pose.mjs';
 
 // Capture selections share a comparable bend target only on the same joint and side.
 const joints = [
-  {label: 'Left elbow', limbs: ['leftArm', 'leftArmSide', 'leftArmLegSide', 'bothArms', 'armsAndKnees'], read: pose => pose?.leftArm?.elbowDeg},
-  {label: 'Right elbow', limbs: ['rightArm', 'rightArmSide', 'rightArmLegSide', 'bothArms', 'armsAndKnees'], read: pose => pose?.joints?.r_elbow_flex},
-  {label: 'Left knee', limbs: ['leftLeg', 'leftLegSide', 'leftArmLegSide', 'bothKnees', 'armsAndKnees'], read: pose => pose?.joints?.knee_ext_L, sign: -1},
-  {label: 'Right knee', limbs: ['rightLeg', 'rightLegSide', 'rightArmLegSide', 'bothKnees', 'armsAndKnees'], read: pose => pose?.joints?.knee_ext_R, sign: -1}
+  {label: 'Left elbow', limbs: ['leftArm', 'leftArmSide', 'leftArmLegSide', 'bothArms', 'armsAndKnees', 'bodyPose'], read: pose => pose?.leftArm?.elbowDeg},
+  {label: 'Right elbow', limbs: ['rightArm', 'rightArmSide', 'rightArmLegSide', 'bothArms', 'armsAndKnees', 'bodyPose'], read: pose => pose?.joints?.r_elbow_flex},
+  {label: 'Left knee', limbs: ['leftLeg', 'leftLegSide', 'leftArmLegSide', 'bothKnees', 'armsAndKnees', 'bodyPose'], read: pose => pose?.joints?.knee_ext_L, sign: -1},
+  {label: 'Right knee', limbs: ['rightLeg', 'rightLegSide', 'rightArmLegSide', 'bothKnees', 'armsAndKnees', 'bodyPose'], read: pose => pose?.joints?.knee_ext_R, sign: -1}
 ];
 export function commonBends(first, second) {
   return joints.filter(joint => joint.limbs.includes(first.limb) && joint.limbs.includes(second.limb));
@@ -36,14 +36,14 @@ const lifts = [
     description: 'Left upper-arm angle in the side view. Down is 0°. Positive angles point towards the front. Overhead is both −180° and 180°. Speed follows the shorter turn across that point.'},
   {label: 'Right shoulder forward lift', limbs: ['rightArmSide', 'rightArmLegSide'], read: pose => pose?.joints?.r_shoulder_flex,
     description: 'Right shoulder target from the side view. Down is 0°. Positive angles point towards the front.'},
-  {label: 'Left hip lift', limbs: ['leftHip', 'leftLegSide', 'leftArmLegSide'], read: pose => pose?.joints?.[hipJoints.leftHip],
-    description: 'Left thigh angle in the side view. A thigh pointing down along the torso is 0°. Positive angles move it towards the front of the body.'},
-  {label: 'Right hip lift', limbs: ['rightHip', 'rightLegSide', 'rightArmLegSide'], read: pose => pose?.joints?.[hipJoints.rightHip],
-    description: 'Right thigh angle in the side view. A thigh pointing down along the torso is 0°. Positive angles move it towards the front of the body.'},
-  {label: 'Left ankle bend', limbs: ['leftLegSide', 'leftArmLegSide'], read: pose => pose?.joints?.[ankleJoints.leftAnkle],
-    description: 'Left ankle target from the side view. Positive values raise the toes towards the shin.'},
-  {label: 'Right ankle bend', limbs: ['rightLegSide', 'rightArmLegSide'], read: pose => pose?.joints?.[ankleJoints.rightAnkle],
-    description: 'Right ankle target from the side view. Positive values raise the toes towards the shin.'}
+  {label: 'Left hip lift', limbs: ['leftHip', 'leftLegSide', 'leftArmLegSide', 'bodyPose'], read: pose => pose?.joints?.[hipJoints.leftHip],
+    description: 'Left hip target. A thigh pointing down along the torso is 0°. Positive angles move it towards the front of the body.'},
+  {label: 'Right hip lift', limbs: ['rightHip', 'rightLegSide', 'rightArmLegSide', 'bodyPose'], read: pose => pose?.joints?.[hipJoints.rightHip],
+    description: 'Right hip target. A thigh pointing down along the torso is 0°. Positive angles move it towards the front of the body.'},
+  {label: 'Left ankle bend', limbs: ['leftLegSide', 'leftArmLegSide', 'bodyPose'], read: pose => pose?.joints?.[ankleJoints.leftAnkle],
+    description: 'Left ankle target. Positive values raise the toes towards the shin.'},
+  {label: 'Right ankle bend', limbs: ['rightLegSide', 'rightArmLegSide', 'bodyPose'], read: pose => pose?.joints?.[ankleJoints.rightAnkle],
+    description: 'Right ankle target. Positive values raise the toes towards the shin.'}
 ];
 
 export function commonAngles(first, second) {

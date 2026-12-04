@@ -15,6 +15,8 @@ const chains = {
 
 export const hipJoints = Object.freeze({leftHip: 'hip_flex_L', rightHip: 'hip_flex_R'});
 export const hipLimits = Object.freeze([-30, 120]);
+export const hipAbductionJoints = Object.freeze({leftHip: 'hip_abd_L', rightHip: 'hip_abd_R'});
+export const hipAbductionLimits = Object.freeze([-30, 45]);
 export const ankleJoints = Object.freeze({leftAnkle: 'ankle_dorsi_L', rightAnkle: 'ankle_dorsi_R'});
 export const ankleLimits = Object.freeze([-50, 20]);
 export const ankleNames = Object.freeze({leftAnkle: 'Left ankle', rightAnkle: 'Right ankle'});
@@ -33,6 +35,11 @@ export const sideArmParts = Object.freeze({
   rightArmLegSide: 'rightArm'
 });
 export const sideArmFlexLimits = Object.freeze([-60, 180]);
+export const bodyTrackingChoice = Object.freeze({
+  name: 'Full body',
+  frame: 'Face the camera with your shoulders, wrists, hips, heels and toes in view. Bend each knee to begin tracking it.',
+  parts: Object.freeze(['leftArm', 'rightArm', 'leftHip', 'rightHip', 'leftLeg', 'rightLeg', ...Object.keys(ankleNames)])
+});
 
 export function sideArmAngle(forward, down) {
   const degrees = Math.atan2(forward, down) * 180 / Math.PI;
@@ -88,7 +95,8 @@ export const kneeJoints = {
 };
 
 export function supportsPartialTake(selection) {
-  return selection === 'armsAndKnees' || selection === 'bothHands' || Object.hasOwn(sideLegs, selection);
+  return selection === 'bodyPose' || selection === 'armsAndKnees' || selection === 'bothHands' ||
+    Object.hasOwn(sideLegs, selection);
 }
 
 // Each knee starts with two consecutive clear bends. After a longer occlusion
@@ -115,7 +123,7 @@ export function calibratedPose(stored, selection, result, now) {
     }
   }
   if (selection === 'bodyPose') {
-    for (const key of ['hip_flex_L','hip_abd_L','hip_flex_R','hip_abd_R',...Object.values(ankleJoints)]) {
+    for (const key of [...Object.values(hipJoints), ...Object.values(hipAbductionJoints), ...Object.values(ankleJoints)]) {
       if (Number.isFinite(result?.joints?.[key])) joints[key] = result.joints[key];
     }
   }

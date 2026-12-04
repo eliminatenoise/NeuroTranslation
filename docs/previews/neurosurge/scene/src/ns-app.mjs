@@ -8460,13 +8460,13 @@ export function start(params = {}) {
     }, true);
   }
   const takeRecorderInstruction = takeRecorder?.hidden === false
-    ? 'Choose “Record a limb take” in the game toolbar.'
+    ? 'Press C for full-body camera tracking, or choose “Record a limb take” for other selections.'
     : 'Press C to open the recorder.';
   if (takeRecorder?.hidden === false) {
     const cameraHelp = doc.getElementById?.('ns-camera-key-help');
     const recorderHelp = doc.getElementById?.('ns-take-recorder-help');
-    if (cameraHelp) cameraHelp.textContent = 'Press C to follow your movement with the camera. ' +
-      'To record for replay, choose “Record a limb take” in the game toolbar.';
+    if (cameraHelp) cameraHelp.textContent = 'Press C for full-body camera tracking and recording. ' +
+      'Choose “Record a limb take” in the game toolbar to follow a specific limb.';
     if (recorderHelp) recorderHelp.textContent = takeRecorderInstruction;
   }
   const dialogControls = {
