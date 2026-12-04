@@ -5,6 +5,7 @@ import {evaluate as evaluateMetadata} from './compat-policy.mjs';
 import {renderMetadataReport} from './policy-report-view.mjs';
 import {createPalmReplay} from './replay-view.mjs';
 import {showCalibrationStudy} from './calibration-view.mjs';
+import {discardTemporaryReport,prepareAlignedReport} from './report-export.mjs';
 
 const $=id=>document.getElementById(id);
 const colors={neural:'#7757d8',muscle:'#cd6446',displacement:'#287dba',mechanics:'#278476'};
@@ -17,13 +18,18 @@ const sampleLabels={
   outside_range:'Outside recording range'
 };
 const state={packets:[],aligned:null,cursor:0,animationFrame:null,traces:[],metadata:null,metadataPackets:null};
+const temporaryReportKey='neurotranslator-prepared-report';
 let importRevision=0;
+let activeExport=null;
+let preparedReport=null;
+let exportFeedback='';
 const originalSelections = new WeakMap();
 const isExample=()=>state.packets.length>0&&state.packets.every(p=>p.dataset.origin==='constructed_example');
 const streams=()=>state.packets.flatMap(p=>p.streams.map(s=>({...s,dataset:p.dataset,originalStream:s})));
 function element(tag,className,text){const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=text;return e;}
 function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error);}
-function download(name,value,space=2){const blob=new Blob([stringifyRecording(value,space)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function downloadFile(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function download(name,value,space=2){downloadFile(name,new Blob([stringifyRecording(value,space)],{type:'application/json'}));}
 const setReplayPackets = createPalmReplay({openImport, download});
 const exactNumber = value => Object.is(value, -0) ? '-0' : String(value);
 function stop(){
@@ -34,6 +40,77 @@ function stop(){
 }
 function clearAlignment(){stop();state.aligned=null;state.cursor=0;}
 function getAlignedStreams(){return state.aligned?.streams||[];}
+function rememberTemporaryReport(name){
+  if(name)sessionStorage.setItem(temporaryReportKey,name);
+  else sessionStorage.removeItem(temporaryReportKey);
+}
+
+function recoverTemporaryReport(){
+  try{
+    const name=sessionStorage.getItem(temporaryReportKey);
+    if(!name)return;
+    preparedReport={async discard(){
+      await discardTemporaryReport(navigator.storage,name);
+      rememberTemporaryReport(null);
+    }};
+  }catch{/* This browser disallows tab storage. Ordinary exports still work. */}
+}
+
+function renderReportControls(){
+  if(activeExport&&activeExport.alignment!==state.aligned) activeExport.controller.abort();
+  const readyForCurrent=preparedReport&&preparedReport.alignment===state.aligned;
+  $('export').disabled=!state.aligned||Boolean(activeExport||preparedReport);
+  $('report-cancel').hidden=!activeExport||activeExport.controller.signal.aborted;
+  $('report-clear').hidden=!preparedReport;
+  $('report-download').hidden=!readyForCurrent;
+  $('report-status').textContent=preparedReport&&!readyForCurrent
+    ?'Clear the prepared report before exporting the current alignment.'
+    :exportFeedback;
+  $('report-export').hidden=!activeExport&&!preparedReport&&!exportFeedback;
+}
+
+async function exportAlignedData(){
+  if(!state.aligned||activeExport||preparedReport)return;
+  const request={alignment:state.aligned,controller:new AbortController()};
+  activeExport=request;
+  exportFeedback='Preparing the report on this device…';
+  renderReportControls();
+  const report={application:'NeuroTranslator',operation:'declared-clock alignment, not learned translation',
+    example:isExample(),sourcePackets:state.packets,alignment:request.alignment,metadataCheck:state.metadata};
+  const {signal}=request.controller;
+  const help='This browser could not save the full report. Use Save session to keep the recordings and alignment settings.';
+  try{
+    const result=await prepareAlignedReport(report,{signal,storage:navigator.storage,rememberTemporary:rememberTemporaryReport});
+    if(signal.aborted){
+      await result?.discard?.();
+      exportFeedback='Export cancelled.';
+    }else if(!result){
+      exportFeedback=help;
+    }else if(result.name.endsWith('.gz')){
+      try{
+        const link=$('report-download');
+        link.href=URL.createObjectURL(result.blob);
+        link.download=result.name;
+        preparedReport={...result,alignment:request.alignment,url:link.href};
+        exportFeedback=result.discard
+          ?'After the download finishes, clear the temporary copy from this browser. Unzip the report to read the JSON.'
+          :'Download the compressed report and unzip it to read the JSON.';
+      }catch(error){
+        await result.discard?.();
+        throw error;
+      }
+    }else{
+      downloadFile(result.name,result.blob);
+      exportFeedback='';
+    }
+  }catch{
+    recoverTemporaryReport();
+    exportFeedback=signal.aborted?'Export cancelled.':help;
+  }finally{
+    activeExport=null;
+    renderReportControls();
+  }
+}
 function renderMetadata(){
   if(state.metadataPackets!==state.packets){
     state.metadataPackets=state.packets;state.metadata=null;
@@ -86,7 +163,7 @@ function render(){
   $('play').disabled=sampleCount<2;
   $('cursor').disabled=sampleCount<2;
   $('cursor').max=Math.max(0,sampleCount-1);
-  $('export').disabled=!aligned;
+  renderReportControls();
   $('save-session').disabled=!all.length;
   $('align').disabled=!all.length;
   renderMetadata();renderTraces();setReplayPackets(state.packets);
@@ -328,7 +405,30 @@ $('play').addEventListener('click',()=>{
   }
   state.animationFrame=requestAnimationFrame(tick);
 });
-$('export').addEventListener('click',()=>{if(state.aligned)download('neurotranslator-aligned.json',{application:'NeuroTranslator',operation:'declared-clock alignment, not learned translation',example:isExample(),sourcePackets:state.packets,alignment:state.aligned,metadataCheck:state.metadata});});
+$('export').addEventListener('click',exportAlignedData);
+$('report-cancel').addEventListener('click',()=>{
+  activeExport?.controller.abort();
+  exportFeedback='Cancelling export…';
+  renderReportControls();
+});
+$('report-clear').addEventListener('click',async()=>{
+  const button=$('report-clear');
+  button.disabled=true;
+  try{
+    await preparedReport.discard?.();
+    if(preparedReport.url)URL.revokeObjectURL(preparedReport.url);
+    $('report-download').removeAttribute('href');
+    preparedReport=null;
+    exportFeedback='';
+    renderReportControls();
+    if(!$('export').disabled)$('export').focus();
+  }catch{
+    exportFeedback='The browser could not clear the prepared report. Try again.';
+    $('report-status').textContent=exportFeedback;
+  }finally{
+    button.disabled=false;
+  }
+});
 $('save-session').addEventListener('click',()=>{if(state.packets.length)download('neurotranslator-session.json',makeSession(state.packets,state.aligned,state.cursor),0);});
 $('export-metadata').addEventListener('click',()=>{if(state.metadata)download('neurotranslator-inspection.json',{application:'NeuroTranslator',operation:'Original source samples and metadata checks; no pairing or learned translation',example:isExample(),sourcePackets:state.packets,metadataCheck:state.metadata});});
 $('download-template').addEventListener('click',()=>download('neurotranslator-example.json',examplePacket()));
@@ -336,7 +436,7 @@ window.addEventListener('resize',drawTraces);
 async function catalogue(){
   try{const response=await fetch('datasets.json');if(!response.ok)return;const data=await response.json();for(const d of data.datasets||data){const card=element('article','dataset-card');card.append(element('h3','',d.name),element('p','',d.modalities?.join(' · ')||d.modality||''),element('p','',d.description||d.coverage||''),element('p','catalogue-limit',d.limit||d.pairingLimit||''));card.append(element('p','',`Reference metadata · ${(d.license||[]).join(', ')} · recordings not included`));if(d.url&&/^https:\/\//i.test(d.url)){const link=element('a','',`Source ↗`);link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';card.append(link);}$('catalogue-list').append(card);}$('catalogue-section').hidden=!$('catalogue-list').children.length;}catch{/* Optional catalogue is independent of data import and alignment. */}
 }
-loadExample();catalogue();showCalibrationStudy();
+recoverTemporaryReport();loadExample();catalogue();showCalibrationStudy();
 
 // An inspection light for the launcher chrome. It never changes values inside a plot.
 (() => {

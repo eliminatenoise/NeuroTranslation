@@ -5,7 +5,7 @@
   <title>NeuroTranslator</title>
   <meta name="description" content="Inspect and align neural, muscle, movement and mechanics recordings. Keep their clocks, units and provenance in view.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b5bff'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial,sans-serif' font-size='46' font-weight='700' fill='white'%3EN%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.70ec3b49c2ee23c7da172f1582850569c9179740a84c11bfc551f56a8edbe8df.css">
+  <link rel="stylesheet" href="style.a8f7d4603747cd2804b70bd61b80d0b03ab659529d5d6bd461221dc69439c5a4.css">
 <link rel="describedby" type="application/json" title="Machine-readable resources (JSON)" href="https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json">
 </head>
 <body>
@@ -386,6 +386,12 @@
           </div>
           <button id="export" class="button small secondary" disabled>Export aligned data</button>
         </div>
+        <div id="report-export" hidden>
+          <p id="report-status" class="message" role="status" aria-live="polite"></p>
+          <button id="report-cancel" type="button" class="button small secondary" hidden>Cancel export</button>
+          <a id="report-download" class="button small secondary" hidden>Download compressed report</a>
+          <button id="report-clear" type="button" class="button small secondary" hidden>Clear prepared report</button>
+        </div>
         <div id="traces" class="traces"><p class="empty">Import a recording or load the constructed example.</p></div>
       </div>
     </section>
@@ -540,6 +546,6 @@
     document.getElementById("study-choice-label").hidden = false;
     showStudy();
   </script>
-  <script type="module" src="app.70ec3b49c2ee23c7da172f1582850569c9179740a84c11bfc551f56a8edbe8df.mjs"></script>
+  <script type="module" src="app.a8f7d4603747cd2804b70bd61b80d0b03ab659529d5d6bd461221dc69439c5a4.mjs"></script>
 </body>
 </html>

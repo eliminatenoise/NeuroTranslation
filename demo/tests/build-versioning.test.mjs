@@ -12,7 +12,7 @@ after(() => rm(ownedScratch, {recursive: true, force: true}));
 const scratch = await realpath(ownedScratch);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const expectedSources = [
-  'app.mjs', 'core.mjs', 'datasets.json', 'index.html', 'plot.mjs', 'style.css',
+  'app.mjs', 'core.mjs', 'datasets.json', 'index.html', 'plot.mjs', 'style.css', 'report-export.mjs',
   'packet-policy-bridge.mjs', 'policy-report-view.mjs', 'compat-policy.mjs',
   'hash.mjs', 'reasons.mjs', 'vocabulary.mjs',
   'palm-model.json', 'palm-model.mjs', 'replay-view.mjs',
@@ -20,6 +20,7 @@ const expectedSources = [
   'r2-replay.mjs', 'r2-calibration-state.json', 'r2-source.json', 'r2-trial-index.json'
 ];
 const fixtures = {
+  'report-export.mjs': 'export const prepareAlignedReport = async () => null;\n',
   'r2-replay.mjs': "import './palm-model.mjs'; export const scoreR2Replay = () => null;\n",
   'r2-calibration-state.json': '{"kind":"build-test-state"}\n',
   'r2-source.json': '{"kind":"build-test-source"}\n',
@@ -30,7 +31,7 @@ const fixtures = {
   'palm-model.mjs': 'export const fixtureOnly = true;\n',
   'replay-view.mjs': "import './palm-model.mjs'; import './r2-replay.mjs';\nexport const load = () => [fetch('./palm-model.json'), fetch('./r2-calibration-state.json'), fetch('./r2-source.json'), fetch('./r2-trial-index.json')];\n",
   'index.html': `<!doctype html>\n<link rel="stylesheet" href="style.css">\n<script type="module" src='./app.mjs'></script>\n<a href="./datasets.json?download=1#catalogue">Data</a>\n<link rel="preload" href=/core.mjs>\n<script type="module">import './core.mjs';</script>\n<link rel="icon" href="data:image/svg+xml,%3Csvg%3Eapp.mjs%3C/svg%3E">\n<script src="https://example.test/app.mjs"></script>\n<a href="//example.test/style.css">External</a>\n<div data-note='href="app.mjs"'>app.mjs</div>\n<!-- <script src="./app.mjs"></script> -->\n`,
-  'app.mjs': `import './calibration-view.mjs';\nimport {value} from './core.mjs';\nimport './plot.mjs';\nimport {project} from './packet-policy-bridge.mjs';\nimport {renderReport} from './policy-report-view.mjs';\nexport {value as other} from './core.mjs?rev=1#entry';\nconst lazy = () => import('./plot.mjs');\nconst data = () => fetch('./datasets.json');\nconst bareData = () => fetch('datasets.json?mode=1#data');\nconst resource = new URL('./datasets.json', import.meta.url);\nconst external = () => fetch('https://example.test/datasets.json');\nconst bareModule = () => import('core.mjs');\nconst words = "fetch('./datasets.json')";\nconst template = \`fetch('./datasets.json')\`;\nconst regex = /fetch\\('datasets.json'\\)/;\nconst embedded = \`value \${JSON.stringify({x: fetch('./datasets.json')})}\`;\nconst nested = \`value \${\`inner \${fetch("./datasets.json")}\`}\`;\n// fetch('./datasets.json')\n/* import './core.mjs'; */\n`,
+  'app.mjs': `import './report-export.mjs';\nimport './calibration-view.mjs';\nimport {value} from './core.mjs';\nimport './plot.mjs';\nimport {project} from './packet-policy-bridge.mjs';\nimport {renderReport} from './policy-report-view.mjs';\nexport {value as other} from './core.mjs?rev=1#entry';\nconst lazy = () => import('./plot.mjs');\nconst data = () => fetch('./datasets.json');\nconst bareData = () => fetch('datasets.json?mode=1#data');\nconst resource = new URL('./datasets.json', import.meta.url);\nconst external = () => fetch('https://example.test/datasets.json');\nconst bareModule = () => import('core.mjs');\nconst words = "fetch('./datasets.json')";\nconst template = \`fetch('./datasets.json')\`;\nconst regex = /fetch\\('datasets.json'\\)/;\nconst embedded = \`value \${JSON.stringify({x: fetch('./datasets.json')})}\`;\nconst nested = \`value \${\`inner \${fetch("./datasets.json")}\`}\`;\n// fetch('./datasets.json')\n/* import './core.mjs'; */\n`,
   'core.mjs': `export {normalize} from "./plot.mjs";\nexport const value = 'é';\n`,
   'plot.mjs': 'export const normalize = value => value;\n',
   'style.css': '/* app.mjs is ordinary text here. */\nbody { font-family: Arial, sans-serif; }\n',
@@ -97,6 +98,7 @@ async function checkFixtureReferences(paths, manifest) {
   assert.ok(calibration.includes(outputFor(manifest, 'calibration-summary.json')));
   const module = await readFile(join(paths.outputDir, outputFor(manifest, 'app.mjs')), 'utf8');
   assert.ok(module.includes(outputFor(manifest, 'calibration-view.mjs')));
+  assert.ok(module.includes(outputFor(manifest, 'report-export.mjs')));
   const html = await readFile(join(paths.outputDir, 'index.html'), 'utf8');
   const core = await readFile(join(paths.outputDir, outputFor(manifest, 'core.mjs')), 'utf8');
   const app = outputFor(manifest, 'app.mjs');

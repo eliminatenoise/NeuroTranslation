@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url';
 // This is the reviewed selection for the existing data companion, not the game.
 // New production inputs require an explicitly reviewed extension of this list.
 export const SOURCE_FILES = Object.freeze([
-  'app.mjs', 'core.mjs', 'datasets.json', 'index.html', 'plot.mjs', 'style.css',
+  'app.mjs', 'core.mjs', 'datasets.json', 'index.html', 'plot.mjs', 'style.css', 'report-export.mjs',
   'packet-policy-bridge.mjs', 'policy-report-view.mjs', 'compat-policy.mjs',
   'hash.mjs', 'reasons.mjs', 'vocabulary.mjs',
   'palm-model.json', 'palm-model.mjs', 'replay-view.mjs',
