@@ -4336,7 +4336,8 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
       // from the coupled palm turn.
       const at = inputs && inputs.armTurn;
       if (at && Number.isFinite(at.forearmDeg) && Number.isFinite(at.humeralDeg)) danceRangeEv.push({ type: 'armTurn', forearmDeg: at.forearmDeg, humeralDeg: at.humeralDeg });
-      act = activity.stepGated(actIn, [...danceRangeEv, gazeEv, ...evs, { type: 'reach', axes, depthRate: rr.depth, xRate: rr.x }], wall);
+      act = activity.stepGated(actIn, [...danceRangeEv, gazeEv, ...evs, { type: 'reach', axes, depthRate: rr.depth, xRate: rr.x }],
+        wall, inputs?.confirmedPresentation);
     } else {
       // Legacy model (no stepGated): seed by gazeAction, per-frame 'moved' boolean and the elbow-rate linkage.
       if (silentGaze) actIn = seedActivityGaze(activity, actIn, gaze.actionId);
@@ -4658,7 +4659,9 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
     };
     return {
       state: nextState,
+      confirmedPresentation: act.pendingPresentation,
       out: {
+        shownPresentation: act.shownPresentation,
         fit, pose, base, gaze, drives, displayDrives: display, muscle, rotationMuscles, armReach, reachShow, grip, placement, reframed, silentGaze, elbowRate, elbow, pulse,
         reachBlocked: reachBlockedS >= REACH_BLOCKED.seconds,
         reachMoved: { x: movedX, z: movedZ }, // R4-fix (RP3): the hand really moved this frame (net, key direction)
@@ -7053,6 +7056,7 @@ export function start(params = {}) {
   let shellState = createShellState({ autoPlay: !useShell });
   let shell = null;
   let actionSequence = null;
+  let confirmedPresentation = null;
   const sequenceStatus = doc.getElementById?.('ns-sequence-status');
   function endActionSequence(message = '') {
     actionSequence = null;
@@ -7896,6 +7900,7 @@ export function start(params = {}) {
     deviceInputs?.cancel();
     cameraOpenAfterUnlock = null;
     dialogResumeAfterUnlock = null;
+    confirmedPresentation = null;
     endActionSequence();
     const atMs = clockMs();
     const before = cs;
@@ -8485,7 +8490,7 @@ export function start(params = {}) {
         action();
       } else if (action?.type === 'sequence') {
         actionSequence = {steps: action.steps, next: 0, moveSeq: null};
-      } else if (action) carryRawEvents.push({ ...action, timeMs: clockMs() });
+      } else if (action) carryRawEvents.push({ ...action, timeMs: clockMs(), showConfirmedMovement: true });
     },
     getBodyMap: () => bodyMapOf(mods.bodyMap)
   };
@@ -8507,7 +8512,12 @@ export function start(params = {}) {
     replayTakes: steps => { if (gameReady() && shellIsPlaying(shellState)) motionCamera?.replayTakes(steps); }
   }) : null;
   // Players can inspect a movement from either camera and switch its display while a command runs.
-  const manualOverride = () => { if (actionSequence) endActionSequence(); };
+  const manualOverride = () => {
+    if (actionSequence) endActionSequence();
+    if (!shellIsPlaying(shellState)) return;
+    confirmedPresentation = null;
+    for (const event of carryRawEvents) delete event.showConfirmedMovement;
+  };
   const displayAndFocusKeys = new Set([VIEW_CODE, DETAIL_CODE, 'Tab', 'ShiftLeft', 'ShiftRight']);
   const isDisplayButton = target => target?.closest?.('#ns-device-toggle, [data-control="view"], [data-control="info"], .ns-prompt-skip');
   listen(view, 'keydown', event => {
@@ -13786,6 +13796,7 @@ export function start(params = {}) {
           ...(turnSideArm ? { armDisplay: turnSideArm } : {})
         };
         const prevSim = simState;
+        if (live && confirmedPresentation) stepInputs.confirmedPresentation = confirmedPresentation;
         const step = wholeArmOption ? captureWholeArm(() => sim.stepFrame(simState, stepInputs, timing.dt)) : sim.stepFrame(simState, stepInputs, timing.dt);
         frameTimer.mark('sim');
         return { timing, look, ctlLook, head, wholeArmDisplayPlan, actualCameraFit, mirrorGuideEvents, stepInputs, prevSim, step, holdAxes, carryKeep: carryNow.keep, walkKeep: walkNow.keep };
@@ -13974,6 +13985,7 @@ export function start(params = {}) {
         carryArrival = attempted.carryKeep || null; // (CARRY_ARRIVAL: kept only by a frame that was applied)
         areaWalkQuiet = attempted.walkKeep || null; areaWalkHeldStep = false; areaWalkReleased = false; // (LOOK2, AREA_WALK_QUIET: the same)
         simState = step.state;
+        confirmedPresentation = step.confirmedPresentation ?? null;
         if (sequenceStep && actionSequence) {
           const activity = simState.activity;
           const movements = sequenceStep.actions;
@@ -14232,7 +14244,12 @@ export function start(params = {}) {
         // movement it makes, shoulderStripDrives)
         scene.updateStrip(shoulderStripDrives(out.displayDrives, reachShown));
         scene.highlightMarker(out.gaze.actionId);
+        const shownMovement = out.shownPresentation;
         let regionActivityShown = out.regionActivity;
+        if (shownMovement && regionActivityShown) {
+          const { regionId, regionLevel } = shownMovement;
+          regionActivityShown = { ...regionActivityShown, [regionId]: Math.max(regionActivityShown[regionId] || 0, regionLevel) };
+        }
         if (headGlow && regionActivityShown) {
           for (const [rid, v] of Object.entries(headGlow.regions)) if ((hasOwn(regionActivityShown, rid) || GRIP_LIT_IDS.includes(rid)) && !(regionActivityShown[rid] >= v)) {
             if (regionActivityShown === out.regionActivity) regionActivityShown = { ...out.regionActivity };
@@ -14262,11 +14279,26 @@ export function start(params = {}) {
           // drive change with unchanged targets is still shown (U2b wiring item 3).
           // ns-body bodyMuscleDrives(activeActions): the activity's active non-arm region actions (ns-actions).
           const active = typeof sim.activity.activeBodyActions === 'function' ? sim.activity.activeBodyActions(simState.activity) : [];
+          if (shownMovement) {
+            for (const row of shownMovement.active) {
+              const at = active.findIndex(action => action.key === row.key);
+              if (at < 0) active.push(row);
+              else if (active[at].level < row.level) active[at] = row;
+            }
+          }
           // R558: the activity's own absolute joint angles (out.bodyJointTargets: every joint where it is now: at its place,
 
           // unfrozen object each frame (the Space dance's rotation joints are among the activity's own joints, R558).
           if (!bodyRestAngles && bodyBaked && typeof mods.body.bodyPostureAngles === 'function') bodyRestAngles = mods.body.bodyPostureAngles(bodyBaked);
           let targets = { ...(bodyRestAngles || {}), ...(out.bodyJointTargets || {}) };
+          let shownToes = null;
+          if (shownMovement) {
+            for (const [joint, angle] of Object.entries(shownMovement.joints)) {
+              // Keep a missed toe display out of the live leg-range calculation.
+              if (joint.startsWith('toe_flex_') || joint.startsWith('hallux_flex_')) (shownToes ??= {})[joint] = angle;
+              else targets[joint] = angle;
+            }
+          }
           // R558 (HEAD_LOOK): the head, neck and trunk are where the look (plus any held offset) put them this frame: the
           // same pose the eye camera, the arm's shoulder root and the mirror body use.
           // (the look's angles are counted from the start posture: its own neck and trunk bend is added back)
@@ -14281,8 +14313,14 @@ export function start(params = {}) {
             // 21 November 2026 (SEEMOVE, section 189): a toe movement from the brain goes from the look's toe pose to its
             // own end (digitUnderMove); "the more curled of the two" cancelled "Lift toes" and "Lift big toe" whenever
             // the look was more than 8 degrees under level (from the start look: nothing moved).
-            const tj = simState && simState.activity ? simState.activity : null;
-            const toe = (j, lookDeg, closing, gripDeg) => digitUnderMove(num(j), lookDeg, closing, tj && tj.bodyJerk ? tj.bodyJerk[j] : null, tj && tj.bodyGoal ? tj.bodyGoal[j] : null, gripDeg);
+            const liveMotion = simState?.activity;
+            const toe = (j, lookDeg, closing, gripDeg) => {
+              if (shownToes && hasOwn(shownToes, j)) {
+                const motion = shownMovement.activity;
+                shownToes[j] = digitUnderMove(shownToes[j], lookDeg, closing, motion.bodyJerk[j], motion.bodyGoal[j], gripDeg);
+              }
+              return digitUnderMove(num(j), lookDeg, closing, liveMotion?.bodyJerk?.[j], liveMotion?.bodyGoal?.[j], gripDeg);
+            };
             for (const [S, grip] of [['L', leftGrip], ['R', rightGrip]]) {
               const close = Math.max(grip, down);
               if (close > 0) { targets[`toe_flex_${S}`] = toe(`toe_flex_${S}`, GRIP_FEET.toeDeg * close, true, GRIP_FEET.toeDeg * grip); targets[`hallux_flex_${S}`] = toe(`hallux_flex_${S}`, GRIP_FEET.halluxDeg * close, true, GRIP_FEET.halluxDeg * grip); }
@@ -14451,6 +14489,7 @@ export function start(params = {}) {
           }
           const fittedBodyChanged = !BodyArmBridge.sameFittedBodyBridge(previousBodyArmBridge, bodyArmBridge);
           const poseOptionsKey = `${bodyLayers ? amount : '-'}|${JSON.stringify(armFollow)}|${headShown ? JSON.stringify(headPoseOptions(headShown)) : '-'}|${JSON.stringify(cameraRightHand)}`;
+          if (shownToes) targets = { ...targets, ...shownToes };
           const key = `${JSON.stringify(targets)}|${poseOptionsKey}`;
           // ns-body bodyMuscleDrives(active, { rig }): the rig carries the face packet's names (D20); the shoulder turners of the
           // palm turn are max-merged in.
@@ -14578,6 +14617,14 @@ export function start(params = {}) {
         // scene adapter resolves each existing action to its catalog/mesh targets; no new motor map or signal is added.
         if (sceneFn('setGlowLinks') && sim.regionMode && typeof sim.activity.glowLinks === 'function') {
           glowData = sim.activity.glowLinks(simState.activity, { movement: inputs.binding });
+          if (shownMovement) {
+            const sampled = sim.activity.glowLinks(shownMovement.activity, { movement: inputs.binding });
+            for (const [key, links] of Object.entries(glowData)) {
+              if (!Array.isArray(links) || !Array.isArray(sampled[key])) continue;
+              const regionId = shownMovement.regionId;
+              glowData[key] = [...links.filter(link => link.regionId !== regionId), ...sampled[key].filter(link => link.regionId === regionId)];
+            }
+          }
           // A confirmed pulse stays associated with the picked specimen throughout
           // its active and passive motion. Only the contracting half emits light.
           const nowS = simState.t, halfS = NsActions.CLICK_HALF_S;
