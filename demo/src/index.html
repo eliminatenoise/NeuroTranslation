@@ -373,6 +373,7 @@
           <label>Max gap <span class="quiet">s</span><input id="max-gap" type="number" value="1" min="0.001" step="0.01"></label>
           <button class="button primary" id="align">Align recordings</button>
           <button class="button secondary" id="show-originals" hidden>Show original samples</button>
+          <button class="button secondary" id="save-session" disabled>Save session</button>
         </div>
         <div id="message" class="message" role="status" aria-live="polite"></div>
         <div id="alignment-warnings" class="alignment-warnings" role="note" hidden></div>
@@ -474,14 +475,14 @@
     </section>
     <section class="lower-grid" id="how-it-works" tabindex="-1">
       <article class="explanation"><p class="eyebrow">RECORDING ALIGNMENT</p><h2>Requirements for aligning recordings</h2><p>The viewer aligns files that declare the same subject, recording and clock. It displays unpaired recordings separately.</p><p>Each trace keeps its units and the label for how it was obtained. Interpolation estimates values only across allowed gaps between samples.</p><button class="textbutton" id="download-template">Download the JSON example ↓</button></article>
-      <article class="format-card"><div class="panel-heading"><h2>Recording file formats</h2><span class="smalltag">JSON / CSV</span></div><p>Files are processed in this browser. The application does not upload recording contents to a server.</p><dl><div><dt>JSON</dt><dd>One dataset with named streams, timestamps in seconds, units and provenance.</dd></div><div><dt>CSV</dt><dd><code>time,value</code> columns; time is in seconds. Declare the organism, recording, signal type, units and origin at import.</dd></div><div><dt>Limits</dt><dd>5 MiB per file and combined packets. Up to 64 selected streams, 50,000 input samples, 5,000 aligned time points and 500,000 aligned values.</dd></div></dl><p class="quiet">Use only data you have permission to process. Import checks validate structure; they do not verify your source or licence.</p></article>
+      <article class="format-card"><div class="panel-heading"><h2>Recording file formats</h2><span class="smalltag">JSON / CSV</span></div><p>Files are processed in this browser. The application does not upload recording contents to a server.</p><dl><div><dt>JSON</dt><dd>One dataset with named streams, timestamps in seconds, units and provenance.</dd></div><div><dt>CSV</dt><dd><code>time,value</code> columns; time is in seconds. Declare the organism, recording, signal type, units and origin at import.</dd></div><div><dt>Limits</dt><dd>5 MiB per recording file and for the combined source packets. Up to 64 selected streams, 50,000 input samples, 5,000 aligned time points and 500,000 aligned values.</dd></div></dl><p class="quiet">Use only data you have permission to process. Import checks validate structure; they do not verify your source or licence.</p></article>
     </section>
     <section class="catalogue" hidden id="catalogue-section"><div class="catalogue-title"><div><p class="eyebrow">DATASET REFERENCES</p><h2>Dataset catalogue</h2></div><p>Reference entries do not load recordings or establish compatibility.</p></div><div class="catalogue-grid" id="catalogue-list"></div></section>
   </main>
   <footer><span>NeuroTranslator · NeuroTranslation / Brain2Body</span><span>Experimental data interface · no clinical or biological validation implied</span></footer>
   <dialog id="import-dialog" aria-labelledby="import-dialog-title">
     <form id="import-form"><div class="dialog-heading"><div><p class="eyebrow">LOCAL FILE IMPORT</p><h2 id="import-dialog-title">Add a recording</h2></div><button type="button" id="import-close" class="closebutton" aria-label="Close import">×</button></div>
-      <p class="quiet">JSON carries its metadata. For CSV, fill in the fields below. Leave unknown identity fields empty; those files cannot be synchronized across datasets.</p>
+      <p class="quiet">Choose a recording or a file from <strong>Save session</strong>. A session restores its source samples and the selected position on an aligned timeline. For CSV, fill in the fields below. Leave unknown identity fields blank.</p>
       <p class="study-import-hint">For an original CEMHSEY two-finger pinch <code>.mat</code> file, <a href="https://eliminatenoise.github.io/NeuroTranslation/cemhsey-arrays/" data-pages-href="./cemhsey-arrays/index.html">open the pinch reader</a>.</p>
       <label class="filedrop">Choose JSON or CSV<input id="file" type="file" accept=".json,.csv,application/json,text/csv" required></label>
       <div id="csv-fields" class="form-grid" hidden>

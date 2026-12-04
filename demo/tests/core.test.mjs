@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LIMITS, validatePacket, parsePacket, parseCsv, combinePackets, summarizePackets,
-  assessCompatibility, alignPackets, examplePacket, stringifyRecording } from '../src/core.mjs';
+  assessCompatibility, alignPackets, examplePacket, stringifyRecording,
+  makeSession, parseRecordingFile, SESSION_FILE_LIMIT } from '../src/core.mjs';
 
 test('numeric downloads preserve signed zeros alongside arbitrary user labels', () => {
   const source = { '@negative-zero@': 'literal', value: [-0, 0, null], label: '@negative-zero@@negative-zero@' };
@@ -23,6 +24,45 @@ function packet(overrides = {}, streams = [stream()]) {
 }
 const options = { stepSeconds: 0.5, maxGapSeconds: 2, method: 'linear' };
 const metadata = () => ({ dataset: packet().dataset, stream: { id: 'csv', label: 'CSV force', modality: 'mechanics', unit: 'N', frame: 'local x', origin: 'measured' } });
+
+test('save and reopen two recording files and recompute their aligned samples', () => {
+  const a = packet({}, [stream({ values: [-0, null, 4] })]);
+  const b = packet({ id: 'dataset-b' }, [stream({ id: 'force', label: 'Force',
+    modality: 'mechanics', region: null, unit: 'N', frame: 'local x',
+    t: [0, 2], values: [0, 40] })]);
+  const packets = [a, b];
+  const aligned = alignPackets(packets, options);
+  const saved = makeSession(packets, aligned, 1);
+  assert.deepEqual(Object.keys(saved.view), ['stepSeconds', 'maxGapSeconds', 'method', 'cursor']);
+  const { session } = parseRecordingFile(stringifyRecording({ ...saved, alignment: { t: [12] } }));
+  assert.deepEqual(session, { packets, aligned, cursor: 1 });
+  assert.ok(Object.is(session.packets[0].streams[0].values[0], -0));
+  assert.deepEqual(session.aligned.streams.map(s => [s.values[1], s.status[1]]),
+    [[null, 'missing_input'], [10, 'linear']]);
+});
+
+test('original sample sessions reopen without forcing unrelated recordings to align', () => {
+  const packets = [packet(), packet({ id: 'separate', timebase: 'elsewhere', split: 'train' })];
+  const { session } = parseRecordingFile(stringifyRecording(makeSession(packets, null, 0)));
+  assert.deepEqual(session, { packets, aligned: null, cursor: 0 });
+  assert.throws(() => parseRecordingFile(stringifyRecording(makeSession(packets, options, 0))), /different timebase/);
+  assert.deepEqual(parseRecordingFile(stringifyRecording(packets[0])).packet,
+    parsePacket(stringifyRecording(packets[0])));
+});
+
+test('bad saved sessions leave the file and replay limits in place', () => {
+  const inputs = [packet()];
+  const valid = makeSession(inputs, alignPackets(inputs, options), 0);
+  for (const value of [-1, 5, 100, 0.5, '0', undefined]) {
+    assert.throws(() => parseRecordingFile(stringifyRecording({ ...valid, view: { ...valid.view, cursor: value } })), /position/);
+  }
+  assert.throws(() => parseRecordingFile(stringifyRecording({ ...valid, view: { ...valid.view, method: undefined } })), /original sampling method/);
+  assert.throws(() => parseRecordingFile(stringifyRecording({ ...valid, schemaVersion: 2 })), /schemaVersion/);
+  assert.throws(() => parseRecordingFile(stringifyRecording(makeSession([packet({},
+    Array.from({ length: 65 }, (_, i) => stream({ id: `stream-${i}` })))], null, 0))), /64 selected streams/);
+  assert.throws(() => parseRecordingFile(' '.repeat(SESSION_FILE_LIMIT + 1)), /saved session/);
+  assert.throws(() => parseRecordingFile(' '.repeat(LIMITS.maxBytes) + stringifyRecording(inputs[0])), /5 MiB/);
+});
 
 test('valid multi-rate streams align on overlap and retain separate units and provenance', () => {
   const a = packet({}, [stream()]);

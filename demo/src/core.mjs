@@ -6,7 +6,11 @@
  * Optional metadata is retained. Importing a held-out split does not train on it.
  */
 export const LIMITS = Object.freeze({ maxBytes: 5 * 1024 * 1024, maxRows: 50000,
-  maxGridSamples: 5000, maxAlignedValues: 500000 });
+  maxGridSamples: 5000, maxAlignedValues: 500000, maxStreams: 64 });
+// Signed zero can add a byte per digit when the compact inputs are saved.
+// Keep the existing packet and grid limits after parsing the outer file.
+export const SESSION_FILE_LIMIT = 2 * LIMITS.maxBytes + 1024;
+const SESSION_KIND = 'neurotranslator-session';
 export const MODALITIES = Object.freeze(['neural', 'muscle', 'displacement', 'mechanics']);
 export const NEURAL_REGIONS = Object.freeze(['brain', 'spinal', 'peripheral', 'autonomic', 'visceral']);
 export const ORIGINS = Object.freeze(['measured', 'derived', 'inferred', 'simulated']);
@@ -129,8 +133,49 @@ export function parsePacket(text) {
   const byteLength = assertTextSize(text, 'The JSON file');
   let packet;
   try { packet = JSON.parse(text); } catch { fail('The JSON could not be read. Check commas, quotes and brackets.'); }
+  return importedPacket(packet, byteLength);
+}
+
+function importedPacket(packet, byteLength) {
   validatePacket(packet);
   return { ...packet, importInfo: { format: 'json', byteLength, ...countsFor(packet.streams) } };
+}
+
+/** Save originals and enough information to rebuild the view. The saved file
+ * does not include computed samples and never needs permission to run a model. */
+export function makeSession(sourcePackets, alignment, cursor) {
+  const view = alignment ? {
+    stepSeconds: alignment.stepSeconds, maxGapSeconds: alignment.maxGapSeconds,
+    method: alignment.method, cursor,
+  } : null;
+  return { schemaVersion: 1, kind: SESSION_KIND, sourcePackets, view };
+}
+
+/** Accept a single source packet or a session created by this app. Rebuild an
+ * aligned session from validated sources instead of trusting saved results. */
+export function parseRecordingFile(text) {
+  if (typeof text !== 'string' || encoder.encode(text).byteLength > SESSION_FILE_LIMIT) {
+    fail('The file exceeds the browser limit for a saved session.');
+  }
+  let file;
+  try { file = JSON.parse(text); } catch { fail('The JSON could not be read. Check commas, quotes and brackets.'); }
+  if (file?.kind !== SESSION_KIND) {
+    const byteLength = assertTextSize(text, 'The JSON file');
+    return { packet: importedPacket(file, byteLength) };
+  }
+  if (file.schemaVersion !== 1) fail('Use a saved session with schemaVersion: 1.');
+  const packets = validatedPackets(file.sourcePackets);
+  if (packets.reduce((count, packet) => count + packet.streams.length, 0) > LIMITS.maxStreams) {
+    fail(`This browser preview supports ${LIMITS.maxStreams} selected streams. Import a session with fewer streams.`);
+  }
+  if (file.view === null) return { session: { packets, aligned: null, cursor: 0 } };
+  if (!isObject(file.view) || !Number.isSafeInteger(file.view.cursor) || file.view.cursor < 0) {
+    fail('The saved session needs a valid position on the aligned timeline.');
+  }
+  if (!['nearest', 'linear'].includes(file.view.method)) fail('The saved session needs its original sampling method.');
+  const aligned = alignPackets(packets, file.view);
+  if (file.view.cursor >= aligned.t.length) fail('The saved position falls outside the aligned timeline.');
+  return { session: { packets, aligned, cursor: file.view.cursor } };
 }
 
 function csvRows(text) {

@@ -1,4 +1,4 @@
-import {parsePacket,parseCsv,validatePacket,combinePackets,summarizePackets,alignPackets,examplePacket,stringifyRecording} from './core.mjs';
+import {LIMITS,SESSION_FILE_LIMIT,parseRecordingFile,makeSession,parseCsv,validatePacket,combinePackets,summarizePackets,alignPackets,examplePacket,stringifyRecording} from './core.mjs';
 import {normalizeFinite,buildPlotSegments} from './plot.mjs';
 import {toPolicyEnvelope} from './packet-policy-bridge.mjs';
 import {evaluate as evaluateMetadata} from './compat-policy.mjs';
@@ -17,12 +17,13 @@ const sampleLabels={
   outside_range:'Outside recording range'
 };
 const state={packets:[],aligned:null,cursor:0,animationFrame:null,traces:[],metadata:null,metadataPackets:null};
+let importRevision=0;
 const originalSelections = new WeakMap();
 const isExample=()=>state.packets.length>0&&state.packets.every(p=>p.dataset.origin==='constructed_example');
 const streams=()=>state.packets.flatMap(p=>p.streams.map(s=>({...s,dataset:p.dataset,originalStream:s})));
 function element(tag,className,text){const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=text;return e;}
 function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error);}
-function download(name,value){const blob=new Blob([stringifyRecording(value,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function download(name,value,space=2){const blob=new Blob([stringifyRecording(value,space)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 const setReplayPackets = createPalmReplay({openImport, download});
 const exactNumber = value => Object.is(value, -0) ? '-0' : String(value);
 function stop(){
@@ -86,6 +87,7 @@ function render(){
   $('cursor').disabled=sampleCount<2;
   $('cursor').max=Math.max(0,sampleCount-1);
   $('export').disabled=!aligned;
+  $('save-session').disabled=!all.length;
   $('align').disabled=!all.length;
   renderMetadata();renderTraces();setReplayPackets(state.packets);
 }
@@ -237,36 +239,72 @@ function align(){
   }catch(error){clearAlignment();render();message(error.message||String(error),true);}
 }
 function loadExample(){state.packets=[validatePacket(examplePacket())];clearAlignment();render();align();}
-function openImport(){$('import-error').textContent='';$('import-dialog').showModal();}
+function openImport(){importRevision++;$('import-error').textContent='';$('import-dialog').showModal();}
+function showExplorer(){
+  const heading = $('signal-explorer');
+  heading.focus({preventScroll: true});
+  heading.scrollIntoView({behavior: 'instant', block: 'start'});
+}
 function setCsvMode(enabled){
   const fields=$('csv-fields');fields.hidden=!enabled;
   for(const control of fields.querySelectorAll('input,select'))control.disabled=!enabled;
 }
+function finishImport(){
+  render();
+  $('import-dialog').close();
+  $('import-form').reset();
+  setCsvMode(false);
+}
+function reopenSession(session){
+  if(state.packets.length && !isExample() && !window.confirm('Replace the recordings currently open?'))return;
+  stop();
+  state.packets=session.packets;
+  state.aligned=session.aligned;
+  state.cursor=session.cursor;
+  if(session.aligned){
+    $('step').value=session.aligned.stepSeconds;
+    $('max-gap').value=session.aligned.maxGapSeconds;
+    $('method').value=session.aligned.method;
+  }
+  finishImport();
+  showExplorer();
+  message('Session reopened.');
+}
 setCsvMode(false);
 $('load-example').addEventListener('click', () => {
   loadExample();
-  const heading = $('signal-explorer');
-  heading.focus({preventScroll: true});
-  heading.scrollIntoView({behavior: 'instant', block: 'start'});
+  showExplorer();
 });
 $('import-open').addEventListener('click',openImport);$('add-source').addEventListener('click',openImport);$('import-close').addEventListener('click',()=>$('import-dialog').close());
 $('clear-all').addEventListener('click',()=>{state.packets=[];clearAlignment();render();message('Recordings cleared.');});
-$('file').addEventListener('change',()=>setCsvMode(Boolean($('file').files[0]?.name.toLowerCase().endsWith('.csv'))));
+$('file').addEventListener('change',()=>{
+  importRevision++;
+  setCsvMode(Boolean($('file').files[0]?.name.toLowerCase().endsWith('.csv')));
+});
 $('import-form').addEventListener('submit',async event=>{
   event.preventDefault();$('import-error').textContent='';const file=$('file').files[0];if(!file)return;
+  const revision=++importRevision;
   try{
-    if(file.size>5*1024*1024)throw new Error('Use a file no larger than 5 MiB.');const text=await file.text();let packet;
-    if(file.name.toLowerCase().endsWith('.csv')){
-      const f=Object.fromEntries(new FormData(event.target));
+    const csv = file.name.toLowerCase().endsWith('.csv');
+    if(file.size>(csv ? LIMITS.maxBytes : SESSION_FILE_LIMIT))throw new Error(csv ? 'Use a CSV no larger than 5 MiB.' : 'The JSON file exceeds the browser limit for a saved session.');
+    const fields=csv ? Object.fromEntries(new FormData(event.target)) : null;
+    const text=await file.text();let packet;
+    if(revision!==importRevision||!$('import-dialog').open)return;
+    if(csv){
+      const f=fields;
       packet=parseCsv(text,{dataset:{id:f.datasetId,name:f.name,sourceUrl:f.sourceUrl,license:f.license,organism:f.organism,subjectId:f.subjectId,recordingId:f.recordingId,task:f.task,timebase:f.timebase,split:f.split},stream:{id:`${f.datasetId}-${f.modality}`,modality:f.modality,region:f.modality==='neural'?(f.region||undefined):undefined,label:f.label,unit:f.unit,frame:f.frame||undefined,origin:f.origin}});
-    }else packet=parsePacket(text);
+    }else{
+      const result=parseRecordingFile(text);
+      if(result.session){reopenSession(result.session);return;}
+      packet=result.packet;
+    }
     const kept=isExample()&&packet.dataset.origin!=='constructed_example'?[]:state.packets;
     if(kept.some(p=>p.dataset.id===packet.dataset.id))throw new Error('That dataset ID is already loaded. Remove it first or use a distinct ID.');
     const prospective=[...kept,packet];
-    if(prospective.reduce((n,p)=>n+p.streams.length,0)>64)throw new Error('This browser preview supports 64 selected streams. Import a smaller channel selection.');
+    if(prospective.reduce((n,p)=>n+p.streams.length,0)>LIMITS.maxStreams)throw new Error('This browser preview supports 64 selected streams. Import a smaller channel selection.');
     combinePackets(prospective); // Enforce aggregate byte/row/identity bounds before mutating UI state.
-    state.packets=prospective;clearAlignment();render();$('import-dialog').close();$('import-form').reset();setCsvMode(false);message('Recording imported. Inspect its metadata, then align compatible recordings.');
-  }catch(error){$('import-error').textContent=error.message||String(error);}
+    state.packets=prospective;clearAlignment();finishImport();message('Recording imported. Inspect its metadata, then align compatible recordings.');
+  }catch(error){if(revision===importRevision&&$('import-dialog').open)$('import-error').textContent=error.message||String(error);}
 });
 $('align').addEventListener('click',align);
 $('show-originals').addEventListener('click',()=>{
@@ -291,6 +329,7 @@ $('play').addEventListener('click',()=>{
   state.animationFrame=requestAnimationFrame(tick);
 });
 $('export').addEventListener('click',()=>{if(state.aligned)download('neurotranslator-aligned.json',{application:'NeuroTranslator',operation:'declared-clock alignment, not learned translation',example:isExample(),sourcePackets:state.packets,alignment:state.aligned,metadataCheck:state.metadata});});
+$('save-session').addEventListener('click',()=>{if(state.packets.length)download('neurotranslator-session.json',makeSession(state.packets,state.aligned,state.cursor),0);});
 $('export-metadata').addEventListener('click',()=>{if(state.metadata)download('neurotranslator-inspection.json',{application:'NeuroTranslator',operation:'Original source samples and metadata checks; no pairing or learned translation',example:isExample(),sourcePackets:state.packets,metadataCheck:state.metadata});});
 $('download-template').addEventListener('click',()=>download('neurotranslator-example.json',examplePacket()));
 window.addEventListener('resize',drawTraces);
