@@ -15,6 +15,8 @@ Start with Simple for a step-by-step explanation. Technical gives the methods an
 | NeuroTranslation | [PDF, {{ pages(0) }} pages](neurotranslation-technical.pdf) | [PDF, {{ pages(1) }} pages](neurotranslation-simple.pdf) |
 | Brain2Body | [PDF, {{ pages(2) }} pages](brain2body-technical.pdf) | [PDF, {{ pages(3) }} pages](brain2body-simple.pdf) |
 
+The paper proposes checking how well forecast probabilities match measured slip rates when sensor readings are late or missing. The test reports how often the controller issues a forecast and assesses changes to the controller separately. [Technical protocol](neurotranslation-technical.pdf#page=49) · [Simple protocol](neurotranslation-simple.pdf#page=57)
+
 Recent motion and measured torque improved a 300 ms wrist torque forecast for seven people performing the same guided task. Adding surface muscle readings raised mean error in this test. [Technical results](neurotranslation-technical.pdf#nameddest=wrist-torque-forecast) · [Simple results](neurotranslation-simple.pdf#nameddest=wrist-torque-forecast).
 
 
