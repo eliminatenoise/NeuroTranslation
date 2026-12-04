@@ -38,6 +38,16 @@ export function stringifyRecording(value, space) {
 }
 const clone = value => JSON.parse(stringifyRecording(value));
 
+/** Copy containers from an already normalized JSON snapshot. Primitive
+ * strings can be reused without giving the copies shared mutable state. */
+function copySnapshot(value) {
+  if (Array.isArray(value)) return value.map(copySnapshot);
+  if (value !== null && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, copySnapshot(child)]));
+  }
+  return value;
+}
+
 function textField(value, path, { optional = false, max = 2000 } = {}) {
   if (optional && (value === undefined || value === null || value === '')) return;
   if (!present(value)) fail(`${path} needs a non-empty text value.`);
@@ -300,8 +310,11 @@ function coverageFor(streams) {
 /** Collect streams for separate inspection. This never labels them synchronized. */
 export function combinePackets(packets) {
   validatedPackets(packets);
-  const datasets = [...new Map(packets.map(p => [p.dataset.id, clone(p.dataset)])).values()];
-  const streams = packets.flatMap(p => p.streams.map(s => ({ ...clone(s), key: JSON.stringify([p.dataset.id, s.id]), datasetId: p.dataset.id, dataset: clone(p.dataset) })));
+  const snapshots = packets.map(p => ({ id: p.dataset.id, dataset: clone(p.dataset), streams: p.streams }));
+  const datasets = [...new Map(snapshots.map(p => [p.id, p.dataset])).values()];
+  const streams = snapshots.flatMap(p => p.streams.map(s => ({
+    ...clone(s), key: JSON.stringify([p.id, s.id]), datasetId: p.id, dataset: copySnapshot(p.dataset)
+  })));
   return { schemaVersion: 1, kind: 'separate_inspection', synchronized: false, datasets, streams,
     counts: { datasetCount: datasets.length, packetCount: packets.length, ...countsFor(streams) }, coverage: coverageFor(streams) };
 }

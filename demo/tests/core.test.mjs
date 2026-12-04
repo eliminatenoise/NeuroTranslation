@@ -25,6 +25,44 @@ function packet(overrides = {}, streams = [stream()]) {
 const options = { stepSeconds: 0.5, maxGapSeconds: 2, method: 'linear' };
 const metadata = () => ({ dataset: packet().dataset, stream: { id: 'csv', label: 'CSV force', modality: 'mechanics', unit: 'N', frame: 'local x', origin: 'measured' } });
 
+test('normalized dataset metadata keeps independent stream containers and JSON keys', () => {
+  const fields = Object.assign(Object.create(null), {
+    omitted: undefined, nested: [undefined, , { cutoff: -0 }], note: 'original metadata'
+  });
+  Object.defineProperty(fields, '__proto__', { value: { tag: 'stored key' }, enumerable: true });
+  const source = packet({ fields }, [stream(), stream({ id: 'second' })]);
+  const combined = combinePackets([source]);
+  const [first, second] = combined.streams.map(s => s.dataset.fields);
+  const snapshot = combined.datasets[0].fields;
+  assert.notEqual(first, second);
+  assert.notEqual(first, snapshot);
+  assert.equal(Object.getPrototypeOf(first), Object.prototype);
+  assert.equal(Object.hasOwn(first, '__proto__'), true);
+  assert.equal(Object.hasOwn(first, 'omitted'), false);
+  assert.deepEqual(first.nested.slice(0, 2), [null, null]);
+  assert.ok(Object.is(first.nested[2].cutoff, -0));
+  first.__proto__.tag = 'changed';
+  first.nested[2].cutoff = 1;
+  first.nested.push('added');
+  assert.equal(second.__proto__.tag, 'stored key');
+  assert.equal(snapshot.__proto__.tag, 'stored key');
+  assert.equal(fields.__proto__.tag, 'stored key');
+  assert.equal(second.nested.length, 3);
+  assert.ok(Object.is(second.nested[2].cutoff, -0));
+  assert.ok(Object.is(snapshot.nested[2].cutoff, -0));
+  assert.ok(Object.is(fields.nested[2].cutoff, -0));
+});
+
+test('shared dataset IDs keep each packet’s signed-zero metadata in its streams', () => {
+  const first = packet({ extra: { value: -0 } });
+  const second = packet({ extra: { value: 0 } }, [stream({ id: 'second' })]);
+  const combined = combinePackets([first, second]);
+  assert.equal(combined.datasets.length, 1);
+  assert.ok(Object.is(combined.datasets[0].extra.value, 0));
+  assert.ok(Object.is(combined.streams[0].dataset.extra.value, -0));
+  assert.ok(Object.is(combined.streams[1].dataset.extra.value, 0));
+});
+
 test('save and reopen two recording files and recompute their aligned samples', () => {
   const a = packet({}, [stream({ values: [-0, null, 4] })]);
   const b = packet({ id: 'dataset-b' }, [stream({ id: 'force', label: 'Force',
