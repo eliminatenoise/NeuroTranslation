@@ -115,7 +115,7 @@ export function calibratedPose(stored, selection, result, now) {
     }
   }
   if (selection === 'bodyPose') {
-    for (const key of ['hip_flex_L','hip_abd_L','hip_flex_R','hip_abd_R']) {
+    for (const key of ['hip_flex_L','hip_abd_L','hip_flex_R','hip_abd_R',...Object.values(ankleJoints)]) {
       if (Number.isFinite(result?.joints?.[key])) joints[key] = result.joints[key];
     }
   }
@@ -315,7 +315,7 @@ export function poseForLimb(points, width, height, limb) {
 // When the detector fits both shins to nearly the same line, a visible shoe
 // cannot tell which knee it belongs to. Measure separation in image pixels
 // relative to the shorter shin, so moving closer to the lens changes neither test.
-function shinsOverlap(points, width, height) {
+export function shinsOverlap(points, width, height) {
   const shins = [25, 26, 27, 28].map(index => points?.[index]);
   if (!shins.every(visible)) return false;
   const distance = (a, b) => Math.hypot((a.x - b.x) * width, (a.y - b.y) * height);

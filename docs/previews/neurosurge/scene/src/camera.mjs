@@ -21,8 +21,8 @@ const WAITING_FOR_CLIP_FRAME = 'Waiting for a current video frame.';
 const choices = {
   bodyPose: {
     name: 'Full body (live)',
-    frame: 'Face the camera with your shoulders, wrists, hips and feet in view. Bend each knee to begin tracking it.',
-    parts: ['leftArm', 'rightArm', 'leftHip', 'rightHip', 'leftLeg', 'rightLeg']
+    frame: 'Face the camera with your shoulders, wrists, hips, heels and toes in view. Bend each knee to begin tracking it.',
+    parts: ['leftArm', 'rightArm', 'leftHip', 'rightHip', 'leftLeg', 'rightLeg', ...Object.keys(ankleNames)]
   },
   ...trackingChoices
 };
@@ -221,8 +221,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     if (!result) return framing();
     if (limb === 'bodyPose') {
       const count = trackedLimbs(result).length;
-      return count === choices.bodyPose.parts.length ? 'Following both arms, hips and knees.' :
-        'Following ' + count + ' of 6 regions. Check the limbs listed below.';
+      return count === choices.bodyPose.parts.length ? 'Following both arms, hips, knees and ankles.' :
+        'Following ' + count + ' of ' + choices.bodyPose.parts.length + ' regions. Check the limbs listed below.';
     }
     if (limb === 'armsAndKnees' || limb === 'bothHands' || Object.hasOwn(sideLegs, limb)) {
       const visible = trackedLimbs(result).map(side => partName(side).toLowerCase());

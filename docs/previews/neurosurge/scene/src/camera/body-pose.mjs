@@ -1,6 +1,6 @@
 // Retarget one person's visible movement to the rig. Depth comes from the monocular
 // pose model. Nothing in this packet measures distance from the camera.
-import {poseForSelection} from './limb-pose.mjs';
+import {ankleJoints, ankleLimits, poseForSelection, shinsOverlap} from './limb-pose.mjs';
 
 const torsoSites = [11, 12, 23, 24];
 
@@ -51,6 +51,28 @@ function direction(world, from, to, frame, minimum) {
   return vector && [dot(vector,frame.left), dot(vector,frame.down), dot(vector,frame.front)];
 }
 
+function imageDistance(image, a, b, w, h) {
+  return Math.hypot((image[a].x-image[b].x)*w,(image[a].y-image[b].y)*h);
+}
+
+function feetOverlap(image, w, h) {
+  if (!visibility(image,[29,30,31,32])) return false;
+  const separation = Math.min(imageDistance(image,29,31,w,h),imageDistance(image,30,32,w,h))/4;
+  return imageDistance(image,29,30,w,h) < separation && imageDistance(image,31,32,w,h) < separation;
+}
+
+function anklePitch(world, frame, knee, ankle, heel, toe) {
+  const shin = direction(world,knee,ankle,frame,0.5);
+  const foot = direction(world,heel,toe,frame,0.18);
+  if (!shin || !foot || Math.min(Math.hypot(shin[1],shin[2]),Math.hypot(foot[1],foot[2])) < 0.5) return null;
+  // In the chest's down/forward plane a neutral foot turns 90 degrees from
+  // the shin. A turn in the opposite direction cannot establish this axis.
+  const signed = shin[1]*foot[2]-shin[2]*foot[1];
+  if (signed <= 0) return null;
+  const along = shin[1]*foot[1]+shin[2]*foot[2];
+  return bounded(degrees(Math.atan2(signed,along))-90,...ankleLimits);
+}
+
 // World coordinates set the upper arm's direction and the thigh's direction.
 // Elbow and knee evidence still requires the usable projected limb in the source image.
 export function bodyPose(image, world, w, h, hasDetail) {
@@ -60,6 +82,10 @@ export function bodyPose(image, world, w, h, hasDetail) {
   const projected = poseForSelection(image,w,h,'armsAndKnees',hasDetail);
   const kneeIsDistinct = !visibility(image,[25,26]) ||
     Math.hypot((image[25].x-image[26].x)*w,(image[25].y-image[26].y)*h) > 0.025*Math.min(w,h);
+  const imageTorso = Math.hypot((image[23].x+image[24].x-image[11].x-image[12].x)*w,
+    (image[23].y+image[24].y-image[11].y-image[12].y)*h)/2;
+  const anklesDistinct = Number.isFinite(imageTorso) && imageTorso >= 0.08*Math.min(w,h) &&
+    !shinsOverlap(image,w,h) && !feetOverlap(image,w,h);
   for (const [side,S,offset,sign] of [['left','L',0,1],['right','R',1,-1]]) {
     const arm = side+'Arm', hip = side+'Hip', knee = side+'Leg';
     const shoulder = 11+offset, elbow = 13+offset, wrist = 15+offset, pelvis = 23+offset, thigh = 25+offset;
@@ -104,6 +130,16 @@ export function bodyPose(image, world, w, h, hasDetail) {
     if (kneeEvidence && Number.isFinite(ext)) {
       joints['knee_ext_'+S] = ext;
       confidence[knee] = kneeEvidence;
+    }
+    const lower = 27+offset, heel = 29+offset, toe = 31+offset, foot = side+'Ankle';
+    const ankleEvidence = anklesDistinct && visibility(image,[...torsoSites,thigh,lower,heel,toe]);
+    if (ankleEvidence && imageDistance(image,thigh,lower,w,h) >= 0.5*imageTorso &&
+        imageDistance(image,heel,toe,w,h) >= 0.18*imageTorso) {
+      const pitch = anklePitch(world,frame,thigh,lower,heel,toe);
+      if (pitch !== null && hasDetail(foot)) {
+        joints[ankleJoints[foot]] = pitch;
+        confidence[foot] = ankleEvidence;
+      }
     }
   }
   if (Object.keys(joints).length) result.joints = joints;

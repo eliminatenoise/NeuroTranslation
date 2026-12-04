@@ -18,7 +18,7 @@ In the recorded whole-body replay or the generated walk and run viewer, drag the
 
 Open Full or Lite. At rest, pale muscle fibres and tendons stand out against a dim room. Press **F**, enter **bend my left elbow** and press **Enter**. Watch the light spread across the active tissue in the body and its mirror. Each connected pair has one lightning strand. The eyes light up during activation. A grasp sends brief sparks from the fingertips and toes. These effects illustrate simulated activity. With reduced motion on, the tissue light stays steadier and the flying sparks are hidden.
 
-Open **C · Follow movement** or press **C** in Full or Lite. In **Full body (live)**, choose a camera if there is a list, then select **Start camera**. Allow video when the browser asks. Face the lens with your shoulders, wrists, hips and feet in view. Turn slightly sideways and hold each knee bent until the camera sees a bend of at least 45° (half a right angle) in two pictures in a row.
+Open **C · Follow movement** or press **C** in Full or Lite. In **Full body (live)**, choose a camera if there is a list, then select **Start camera**. Allow video when the browser asks. Face the lens with your shoulders, wrists, hips and feet in view. Turn slightly sideways and hold each knee bent until the camera sees a bend of at least 45° (half a right angle) in two pictures in a row. Keep each shin, heel and front of the foot in view so Full body (live) can follow that ankle’s up-and-down tilt.
 
 Play starts in first person, with the backs of the hands and the tops of the feet visible. Choose a limb and move the pointer up or down. The shoulder or hip moves as you look. The hand or foot stays near a quarter of the way down the screen while you move sideways. Press E to see the body from behind. Click a muscle on your own limb to select that limb and activate the muscle. Clicking its mirror image or a motor area on the brain activates the movement and keeps your limb selection.
 
@@ -28,7 +28,7 @@ When the camera loses sight of one knee, that knee stays still on the avatar. Th
 
 The game counts the time your knee was out of view from the pictures it can use. If the tracker temporarily takes longer to read a picture, you may see the movement later on screen.
 
-On a touchscreen, select **Hide camera setup** to bring back the touch controls. The small camera picture stays visible and the avatar keeps following you. Drag the **Look** pad to turn the view. Select **Show camera setup** to see which parts the avatar is following. Select **Stop camera** when you finish. Video stays on your device and this mode saves no take. We tested with recorded colour video in Chromium on Linux, including phone-size touch layouts with WebGL and software drawing. Physical built-in, USB and phone cameras still need testing.
+On a touchscreen, select **Hide camera setup** to bring back the touch controls. The small camera picture stays visible and the avatar keeps following you. Drag the **Look** pad to turn the view. Select **Show camera setup** to see which parts the avatar is following. Select **Stop camera** when you finish. Video stays on your device and this mode saves no take. Earlier camera tests used recorded colour video in Chromium on Linux, including phone-size touch layouts with WebGL and software drawing. Physical built-in, USB and phone cameras still need testing.
 
 Press F and choose Compare finger motion to replay a recording or its forecast on either virtual hand. Press C, choose a hand, then select Start camera. Enable Predict finger bends 0.30 s ahead to check predictions against later camera frames. [Open the finger viewer](scene/src/joint/fingers/index.html).
 
@@ -174,7 +174,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-camera-keys-20261204/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-camera-keys-20261204/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-full-body-ankles-20261204/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-full-body-ankles-20261204/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
