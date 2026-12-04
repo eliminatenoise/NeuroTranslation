@@ -532,6 +532,9 @@ button.ns-prompt-skip:focus-visible { outline: 2px solid currentColor; border-ra
     --ns-touch-gap: 4px;
     --ns-touch-row: 44px;
     --ns-touch-floor: calc(var(--ns-limbs-reserve) + 12px);
+    /* The motion pad has three rows, including Look, with a gap above it. */
+    --ns-touch-feedback-floor: calc(var(--ns-touch-floor) + 3 * (var(--ns-touch-row) + var(--ns-touch-gap)));
+    --ns-touch-safe-top: max(8px, env(safe-area-inset-top));
     --ns-touch-left: max(8px, env(safe-area-inset-left));
     --ns-touch-right: max(8px, env(safe-area-inset-right));
     --ns-touch-actions-width: min(154px, calc(50% - var(--ns-touch-right) - 8px));
@@ -564,11 +567,11 @@ button.ns-prompt-skip:focus-visible { outline: 2px solid currentColor; border-ra
   }
   .ns-app:has(.ns-device-touch:not([hidden]))[data-ns-read] .ns-infopanel {
     top: auto;
-    bottom: calc(var(--ns-touch-floor) + 88px + 2 * var(--ns-touch-gap));
+    bottom: var(--ns-touch-feedback-floor);
     left: var(--ns-touch-left);
     right: auto;
     width: min(200px, calc(50% - var(--ns-touch-left) - 8px));
-    max-height: min(34dvh, 240px) !important;
+    max-height: min(34dvh, 240px, calc(100% - var(--ns-touch-feedback-floor) - var(--ns-touch-feedback-top, var(--ns-touch-safe-top)))) !important;
     padding: 6px 8px;
     transform: none;
     overflow-y: auto;
@@ -585,6 +588,26 @@ button.ns-prompt-skip:focus-visible { outline: 2px solid currentColor; border-ra
   .ns-app:has(.ns-device-touch:not([hidden]))[data-ns-read="read"] .ns-infopanel-keyhint {
     position: static;
     margin-top: 4px;
+  }
+}
+
+/* On short portrait screens, share the space above Look when both cards are open. */
+@media (max-width: 640px) and (max-height: 540px) and (max-aspect-ratio: 999/1000) {
+  .ns-app:has(.ns-device-touch:not([hidden])):has(.ns-prompt:not([hidden])):has(.ns-infopanel[data-mode="region"]:not([hidden])) {
+    --ns-touch-prompt-space: min(108px, max(0px, (100dvh - var(--ns-touch-feedback-floor) - var(--ns-touch-safe-top) - 4px) / 2));
+    --ns-touch-feedback-top: calc(var(--ns-touch-safe-top) + var(--ns-touch-prompt-space) + 4px);
+  }
+  .ns-app:has(.ns-device-touch:not([hidden])):has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-prompt:not([hidden]) {
+    top: var(--ns-touch-safe-top);
+    box-sizing: border-box;
+    max-height: var(--ns-touch-prompt-space);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* Keep the short region card readable by scrolling when its contents do not fit. */
+  .ns-app:has(.ns-device-touch:not([hidden]))[data-ns-read="read"] .ns-infopanel[data-mode="region"] :is(.ns-infopanel-plain, .ns-infopanel-rows):not([hidden]) {
+    display: block;
+    overflow-wrap: anywhere;
   }
 }
 
