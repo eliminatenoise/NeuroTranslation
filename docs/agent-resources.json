@@ -84,8 +84,8 @@
       "@type": "ReadAction",
       "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#compact-demo",
       "identifier": "compact-demo",
-      "name": "Open the NeuroTranslate 0.0 example",
-      "description": "Choose a task and change an earlier input to see the forecast update in the browser.",
+      "name": "Run NeuroTranslate 0.0 locally",
+      "description": "Download and extract the ZIP. With Python 3.10 or later and NumPy installed, open the launcher for your operating system. In the local demo, choose a task, change an earlier reading and run the forecast.",
       "target": {
         "@type": "EntryPoint",
         "httpMethod": "GET",
