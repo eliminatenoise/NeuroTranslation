@@ -2,7 +2,7 @@
    All of the region text remains scrollable. Opening More detail keeps its existing layout. */
 @media (max-width: 1366px) and (min-aspect-ratio: 1/1) {
   .ns-app[data-ns-read="read"] .ns-infopanel[data-mode="region"] {
-    top: auto; bottom: 12px; max-height: min(108px, 19vh) !important;
+    top: auto; bottom: max(12px, var(--ns-preview-tools-bottom, 0px)); max-height: min(108px, 19vh) !important;
     overflow: auto; pointer-events: auto; scrollbar-width: thin; overscroll-behavior: contain;
     padding: 8px 10px;
   }
