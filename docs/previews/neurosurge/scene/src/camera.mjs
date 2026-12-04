@@ -315,6 +315,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       });
       panel.style.maxHeight = 'calc(100dvh - 46px)';
       panel.style.overflowY = 'auto';
+      panel.style.overflowAnchor = 'none';
       video = document.createElement('video');
       video.autoplay = true;
       video.muted = true;
@@ -520,8 +521,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         returnFocus();
       });
       setup.append(sourceLabel, label, searchLabel, cameraWrap, fileWrap, pictureWrap);
-      controls.append(status, feedback.element, startButton, button, videoTakeControls, pictureSave, pointView.element);
-      if (forecastButton) controls.append(forecastButton);
+      controls.append(startButton, button);
       take = createLimbTake({
         panel: controls, emit, returnFocus,
         onFinish: () => stop(),
@@ -531,6 +531,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
           select.value = side;
         }
       });
+      controls.append(status, feedback.element, videoTakeControls, pictureSave, pointView.element);
+      if (forecastButton) controls.append(forecastButton);
       liveBends = bindLiveBends(document);
       fingerFeedback = bindFingerFeedback(document);
       movementPaths = bindMovementPaths(document);
