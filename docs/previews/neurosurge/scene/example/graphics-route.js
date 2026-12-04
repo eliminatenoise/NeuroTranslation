@@ -122,10 +122,16 @@ export function installGraphicsRoute(startModules) {
       showOptions('Choose the graphics for your next game start.', lostWebGL);
     });
     switcher.addEventListener('click', clearMarker);
-    document.getElementById('ns-canvas')?.addEventListener('webglcontextlost', () => {
+    const canvas = document.getElementById('ns-canvas');
+    canvas?.addEventListener('webglcontextlost', () => {
       lostWebGL = true;
       recovery.hidden = false;
       recovery.href = urlFor('software').href;
+    });
+    canvas?.addEventListener('neurosurge-webgl-drawn-after-restore', () => {
+      lostWebGL = false;
+      recovery.href = urlFor('compact').href;
+      if (app.dataset.nsPhase === 'playing') recovery.hidden = true;
     });
     void loadForPlay();
   }

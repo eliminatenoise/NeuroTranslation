@@ -7702,7 +7702,7 @@ export function createScene({
     } else grasp.flying.length = 0;
     finishRibbons(graspOwn); finishRibbons(graspMirror);
   }
-  let webglContextLost = false, cameraCanvasActive = false;
+  let webglContextLost = false, cameraCanvasActive = false, waitingForRestoredDraw = false;
   function selectRenderer(next) {
     const previous = renderer;
     const previousBufferKey = bufferKey;
@@ -7757,6 +7757,7 @@ export function createScene({
   const onLost = e => {
     e.preventDefault();
     webglContextLost = true;
+    waitingForRestoredDraw = true;
     lost = !selectCanvasRenderer();
   };
   const onRestored = () => {
@@ -16915,6 +16916,11 @@ export function createScene({
     if (renderer.info && renderer.info.render) { mainPassInfo.calls = renderer.info.render.calls; mainPassInfo.triangles = renderer.info.render.triangles; }
     renderFaceLayer();
     if (hdrOn) hdr.end();
+    if (waitingForRestoredDraw && renderer === gpuRenderer && !webglContextLost &&
+        !gpuRenderer.getContext().isContextLost() && mainPassInfo.calls > 0 && mainPassInfo.triangles > 0) {
+      waitingForRestoredDraw = false;
+      canvas.dispatchEvent(new Event('neurosurge-webgl-drawn-after-restore'));
+    }
     if (!renderer.isCanvasSceneRenderer && globalThis.__nsShadeProbe === true) shadeProbe(); // QA only (section 188): this frame's pixels and muscle codes
     const end = nowMs();
     lastRenderCpuMs = end - now;
