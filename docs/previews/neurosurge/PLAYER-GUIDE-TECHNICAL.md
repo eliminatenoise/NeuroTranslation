@@ -32,43 +32,43 @@ The compact model issues 300 ms forecasts from eight 50 ms observations. The cam
 
 ## Touch a screen target and compare pad pressure
 
-F → Touch a screen target opens the opt-in point tracker with an adjustable virtual target. An observed point must enter from outside and stay for at least 150 ms. A tracking gap or a hidden page interrupts the attempt. Replaying a trace adds no hits. F → Compare pad pressure opens recorded camera and pad forecasts using four elapsed 3 Hz observations. The camera layout and the later sensor map belong to the selected physical trial.
+F → Recordings and forecasts → Touch a screen target opens the opt-in point tracker with an adjustable virtual target. An observed point must enter from outside and stay for at least 150 ms. A tracking gap or a hidden page interrupts the attempt. Replaying a trace adds no hits. F → Recordings and forecasts → Compare pad pressure opens recorded camera and pad forecasts using four elapsed 3 Hz observations. The camera layout and the later sensor map belong to the selected physical trial.
 
 [Open the pressure-pad recordings](scene/src/joint/pressure-pad/)
 
 ## Camera movement and touch
 
-F opens Compare camera and touch for recorded 300 ms contact forecasts. C → Follow an image point tracks a selected 2D patch on the active camera or video. Select it by touch, mouse or arrow keys and Enter. The readout gives displacement as a percentage of image width and height. Stop the source to replay the numeric positions. Contact measurements in the study belong to the recorded glove.
+Press F, open **Recordings and forecasts**, then choose Compare camera and touch for recorded 300 ms contact forecasts. C → Follow an image point tracks a selected 2D patch on the active camera or video. Select it by touch, mouse or arrow keys and Enter. The readout gives displacement as a percentage of image width and height. Stop the source to replay the numeric positions. Contact measurements in the study belong to the recorded glove.
 
 [Open the recordings](scene/src/joint/camera-contact/)
 
 ## Finger movement and grip force
 
-Press F and choose Compare grasp loads. Select an object, a sensor input and a forecast time. Reveal the later fingertip forces and the change in bottle height. You can replay the movement on the matching virtual hand.
+Press F, open **Recordings and forecasts**, then choose Compare grasp loads. Select an object, a sensor input and a forecast time. Reveal the later fingertip forces and the change in bottle height. You can replay the movement on the matching virtual hand.
 
 [Compare a recorded grasp](scene/src/joint/grasp-load/)
 
 ## Finger movement and pressing force
 
-F opens Compare finger movement and force. Select the issue time and sensor inputs, compare a 100, 300 or 600 ms forecast with the later measured angles, and replay the selected movement. The pressing exercise has six calibrated sensors and a separate 14-person summary. F accepts “forecast my left hand”, “forecast my right hand” and “forecast both hands”. C starts optical input only on request. The default holds the most recent visible angle. Optional forecasts and subsequent camera estimates can be replayed on the virtual hand after capture ends.
+Press F, open **Recordings and forecasts**, then choose Compare finger movement and force. Select the issue time and sensor inputs, compare a 100, 300 or 600 ms forecast with the later measured angles, and replay the selected movement. The pressing exercise has six calibrated sensors and a separate 14-person summary. F accepts “forecast my left hand”, “forecast my right hand” and “forecast both hands”. C starts optical input only on request. The default holds the most recent visible angle. Optional forecasts and subsequent camera estimates can be replayed on the virtual hand after capture ends.
 
 [Open the hand comparison](scene/src/joint/untimed-hand/)
 
 ## Hand instructions and finger bends
 
-F opens Compare glove movement. Each retained example contains twelve calibrated joint-angle changes at 100, 300 and 600 ms. Compare archived estimates from the signal model and the text-only test, recompute the word estimate, or play the prediction and later glove samples on the virtual right hand.
+Press F, open **Recordings and forecasts**, then choose Compare glove movement. Each retained example contains twelve calibrated joint-angle changes at 100, 300 and 600 ms. Compare archived estimates from the signal model and the text-only test, recompute the word estimate, or play the prediction and later glove samples on the virtual right hand.
 
 [Open the glove study](scene/src/joint/glove/)
 
 ## Scalp signals and movement cues
 
-F → Compare movement cues opens PhysioNet EEG at 1, 2 and 3 s after the cue. Recalculate from this EEG runs the fitted 22-electrode model. Play the model’s choice uses the recalculated probability. Revealing the task label enables a separate instruction-based rehearsal. Both actions animate the virtual hands or toes. The opt-in C hand exercise measures threshold crossings in camera-estimated bends and accepts a live camera or recorded video.
+F → Recordings and forecasts → Compare movement cues opens PhysioNet EEG at 1, 2 and 3 s after the cue. Recalculate from this EEG runs the fitted 22-electrode model. Play the model’s choice uses the recalculated probability. Revealing the task label enables a separate instruction-based rehearsal. Both actions animate the virtual hands or toes. The opt-in C hand exercise measures threshold crossings in camera-estimated bends and accepts a live camera or recorded video.
 
 [Open the cue study](scene/src/joint/cues/)
 
 ## Wrist and ankle paths
 
-F → Compare limb paths opens recorded 3D trajectories with separate 100, 200 and 300 ms endpoints. Show later measurements displays interval and endpoint errors in millimetres. Choose the recurrent checkpoint, fixed linear filter, continued recent velocity or held position.
+F → Recordings and forecasts → Compare limb paths opens recorded 3D trajectories with separate 100, 200 and 300 ms endpoints. Show later measurements displays interval and endpoint errors in millimetres. Choose the recurrent checkpoint, fixed linear filter, continued recent velocity or held position.
 
 In C, enable Show the tracked path and forecast for a wrist or ankle. Up to 24 earlier camera outcomes set a separate weight for each endpoint. Compared with holding, mean 300 ms optical endpoint errors fell by 0.265 px on MoVi and 0.121 px on SUMediPose. MoVi ankle error increased by 0.356 px.
 
@@ -118,27 +118,27 @@ The recent-error blend combines persistence, ridge regression and the personaliz
 
 ## Replay a hand grip
 
-Press F and enter `replay thumb and ring finger with biceps` to move the player and mirror on the recorded clock. Choose **Compare recorded hand grips** to choose the electrode that colours the virtual limb. The biceps electrode covers both heads of the upper-arm muscle. **Stop grip replay** returns control immediately. [View the three recordings](scene/src/joint/grips/index.html)
+Press F and enter `replay thumb and ring finger with biceps` to move the player and mirror on the recorded clock. In the Command Box, open **Recordings and forecasts**, then choose **Compare recorded hand grips** to choose the electrode that colours the virtual limb. The biceps electrode covers both heads of the upper-arm muscle. **Stop grip replay** returns control immediately. [View the three recordings](scene/src/joint/grips/index.html)
 
 ## Replay a recorded movement
 
-Press F and enter `replay phone high knees` to move the player and mirror. Choose **Replay elbow and knee movement** to compare the measured version with a model estimate. In the C recorder, **Show estimate** reads a visible bend locally. **Start camera** opens the camera when you choose it. [Replay and instructions](scene/src/joint/movement/bends/index.html)
+Press F and enter `replay phone high knees` to move the player and mirror. In the Command Box, open **Recordings and forecasts**, then choose **Replay elbow and knee movement** to compare the measured version with a model estimate. In the C recorder, **Show estimate** reads a visible bend locally. **Start camera** opens the camera when you choose it. [Replay and instructions](scene/src/joint/movement/bends/index.html)
 
 ## Compare recorded knee motion
 
-Press **F** and type `compare knee movement`. Choose a recording, rotate the optical marker view, then reveal the measured knee displacement. The same study opens from **Compare recordings**. **Return to game** resumes play. [Phone and optical motion](scene/src/joint/movement/phone/index.html)
+Press **F** and type `compare knee movement`. Choose a recording, rotate the optical marker view, then reveal the measured knee displacement. The same study opens from **Compare recordings** under **Recordings and forecasts**. **Return to game** resumes play. [Phone and optical motion](scene/src/joint/movement/phone/index.html)
 
 ## Compare recordings
 
-Press **F**, choose **Compare recordings**, then select a human, macaque or zebra finch recording. Choose the signals, run a forecast and reveal the later measurement. **Return to game** restores your view. [Open movement forecasts](scene/src/joint/movement/index.html)
+Press **F**, open **Recordings and forecasts**, then choose **Compare recordings**, then select a human, macaque or zebra finch recording. Choose the signals, run a forecast and reveal the later measurement. **Return to game** restores your view. [Open movement forecasts](scene/src/joint/movement/index.html)
 
 ## Birdsong forecasts
 
-Press **F** and choose **Show birdsong**, or type **show birdsong** and press Enter. Choose electrodes, sound or both, run a forecast and reveal the later recording. **Return to game** closes the model. [Open the birdsong viewer](scene/src/joint/birdsong/index.html)
+Press **F**, open **Recordings and forecasts**, then choose **Show birdsong**, or type **show birdsong** and press Enter. Choose electrodes, sound or both, run a forecast and reveal the later recording. **Return to game** closes the model. [Open the birdsong viewer](scene/src/joint/birdsong/index.html)
 
 ## Grasp signals
 
-Press **F**, choose **Show grasp signals** or type **show grasp signals** and press Enter. Pick a recording, compare the forecast with the next measurement, then select **Return to game**. [Open the recorded study](scene/src/joint/grasp/index.html)
+Press **F**, open **Recordings and forecasts**, then choose **Show grasp signals** or type **show grasp signals** and press Enter. Pick a recording, compare the forecast with the next measurement, then select **Return to game**. [Open the recorded study](scene/src/joint/grasp/index.html)
 
 ## Forecast in three dimensions
 
@@ -160,7 +160,7 @@ The opening eye position frames the player’s torso and limbs. The lens stays f
 
 Press **E** for the outside view. When the layout has room, the limb selector and hint move to the side of the simulated head and trunk. On narrower screens their position depends on the space left by the information cards. The camera position stays under player control.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-stable-recorder-20261205/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-stable-recorder-20261205/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-compact-command-20261205/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-compact-command-20261205/NeuroSurge-Full.zip)
 
 ## Input and movement
 

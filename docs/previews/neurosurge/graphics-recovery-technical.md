@@ -2,7 +2,7 @@
 
 ## Technical
 
-Choose [Play Full preview or Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/) to open the experimental game. For offline use, download the matching ZIP from the [current release](https://github.com/eliminatenoise/NeuroTranslation/releases/tag/movement-mirror-stable-recorder-20261205). Compare its SHA-256 with the [checksum file](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-stable-recorder-20261205/SHA256SUMS), then extract the ZIP. With Node.js 18 or newer installed, run the launcher for your operating system from the edition folder.
+Choose [Play Full preview or Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/) to open the experimental game. For offline use, download the matching ZIP from the [current release](https://github.com/eliminatenoise/NeuroTranslation/releases/tag/movement-mirror-compact-command-20261205). Compare its SHA-256 with the [checksum file](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-compact-command-20261205/SHA256SUMS), then extract the ZIP. With Node.js 18 or newer installed, run the launcher for your operating system from the edition folder.
 
 Full and Lite share the renderer change. On WebGL context loss, initialize the Canvas 2D pixel buffer before inserting the fallback canvas. Dispose of the fallback if later sizing fails. When the browser restores WebGL, the original canvas draws the scene again.
 
