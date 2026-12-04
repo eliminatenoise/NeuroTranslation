@@ -75,9 +75,29 @@ a:hover{text-decoration-thickness:.16em}
 [data-forecast=previous_trial_change] .force-bar {background:repeating-linear-gradient(135deg,#977763 0 4px,#f4e1ce 4px 6px)}
 [data-forecast=compact_change] .force-bar {background:var(--teal)}
 .context h3 {font-size:1.15rem; line-height:1.3; margin-bottom:.5rem}
+.forecast-clock {--forecast-zero:91.666667%; margin:0; padding:clamp(.9rem,2.5vw,1.45rem); border:1px solid var(--line); border-radius:.65rem; background:#edf1e8}
+.forecast-clock figcaption {font-size:1.1rem; font-weight:720}
+.forecast-clock p {color:var(--sub); font-size:.92rem; margin-top:.25rem; max-width:58ch}
+.forecast-clock dl {margin:.8rem 0 0}
+.clock-row {display:grid; grid-template-columns:minmax(0,min(13rem,40%)) minmax(0,1fr); gap:.35rem 1rem; align-items:center; padding:.38rem 0}
+.clock-row dt {font-size:.94rem; font-weight:650}
+.clock-row dd {display:grid; grid-template-columns:minmax(0,1fr) min(8.3rem,55%); align-items:center; gap:.75rem; margin:0}
+.clock-lane {display:block; position:relative; height:.64rem; background:#dce6da; border-radius:.32rem}
+.clock-lane::after {content:""; position:absolute; top:-.18rem; bottom:-.18rem; left:var(--forecast-zero); border-left:1px dashed #537069}
+.clock-mark {position:absolute; top:0; bottom:0; min-width:2px; background:var(--slate); border-radius:.24rem; z-index:1}
+[data-clock-event=latest] .clock-mark {background:var(--teal)}
+[data-clock-event=current] .clock-mark {background:var(--ink); min-width:3px}
+[data-clock-event=scored] .clock-mark {background:var(--orange)}
+.clock-value {font-size:.88rem; font-variant-numeric:tabular-nums; text-align:right; overflow-wrap:anywhere}
+@media(max-width:33rem) {
+  .clock-row {grid-template-columns:minmax(0,1fr); gap:.3rem}
+  .clock-row dd {grid-template-columns:minmax(0,1fr) min(7.6rem,58%); gap:.6rem}
+}
 @media(forced-colors:active) {
   .force-bar {background:CanvasText}
   .age-options input:checked + span {outline:2px solid Highlight; outline-offset:-3px}
+  .clock-lane {border:1px solid CanvasText}
+  .clock-mark {background:CanvasText !important; forced-color-adjust:none}
 }
 </style>
 </head>
@@ -99,6 +119,17 @@ a:hover{text-decoration-thickness:.16em}
 <label><input type="radio" name="age" value="500" checked><span>500 ms</span></label>
 <label><input type="radio" name="age" value="1000"><span>1,000 ms</span></label></div>
 </fieldset>
+<figure class="forecast-clock" aria-labelledby="force-clock-title">
+<figcaption id="force-clock-title">Forecast timing</figcaption>
+<p>Choose a reading age to see which force samples the forecast can use. Zero is when the new forecast is made.</p>
+<dl>
+<div class="clock-row" data-clock-event="earlier"><dt>Earlier forecast</dt><dd><span class="clock-lane" aria-hidden="true"><span class="clock-mark" style="left:41.666667%"></span></span><span class="clock-value">−600 ms</span></dd></div>
+<div class="clock-row" data-clock-event="latest"><dt>Last force reading</dt><dd><span class="clock-lane" aria-hidden="true"><span class="clock-mark" style="left:46.833333%;width:3.166667%"></span></span><span class="clock-value">−538 to −500 ms</span></dd></div>
+<div class="clock-row" data-clock-event="current"><dt>New forecast</dt><dd><span class="clock-lane" aria-hidden="true"><span class="clock-mark" style="left:91.666667%"></span></span><span class="clock-value">0 ms</span></dd></div>
+<div class="clock-row" data-clock-event="scored"><dt>Force used to score</dt><dd><span class="clock-lane" aria-hidden="true"><span class="clock-mark" style="left:96.833333%;width:3.166667%"></span></span><span class="clock-value">+62 to +100 ms</span></dd></div>
+</dl>
+<p>The earlier forecast predicts force during the last reading’s window. The model subtracts it from the new forecast to estimate the change in force.</p>
+</figure>
 <section class="panel" aria-labelledby="human-plot">
 <h3 id="human-plot">Mean absolute forecast error</h3>
 <p class="kicker" id="human-condition">500 ms · Registered comparison</p>
@@ -1093,6 +1124,35 @@ const jsonText = document.querySelector("#dataset").textContent;
 const dataset = JSON.parse(jsonText);
 const measured = dataset.measured_grip;
 const ageControls = document.querySelector(".ages");
+const forecastClock = document.querySelector(".forecast-clock");
+const clockRows = forecastClock.querySelectorAll("[data-clock-event]");
+const targetEnd = measured.forecast_target_end_ms;
+// Each measured force window has 20 samples separated by 2 ms.
+const sampleSpan = (20 - 1) * 2;
+const clockStart = -Math.max(...measured.sensor_age_ms) - targetEnd;
+const clockRange = targetEnd - clockStart;
+const localNumber = new Intl.NumberFormat("en-US");
+forecastClock.style.setProperty("--forecast-zero", (100 * -clockStart / clockRange) + "%");
+function clockLabel(time) {
+  const sign = time < 0 ? "−" : time > 0 ? "+" : "";
+  return sign + localNumber.format(Math.abs(time));
+}
+function setForecastClock(age) {
+  const intervals = {
+    earlier: [-age - targetEnd, -age - targetEnd],
+    latest: [-age - sampleSpan, -age],
+    current: [0, 0],
+    scored: [targetEnd - sampleSpan, targetEnd]
+  };
+  for (const row of clockRows) {
+    const [first, last] = intervals[row.dataset.clockEvent];
+    const mark = row.querySelector(".clock-mark");
+    mark.style.left = (100 * (first - clockStart) / clockRange) + "%";
+    mark.style.width = (100 * (last - first) / clockRange) + "%";
+    const description = first === last ? clockLabel(first) : clockLabel(first) + " to " + clockLabel(last);
+    row.querySelector(".clock-value").textContent = description + " ms";
+  }
+}
 function showForecasts() {
   const age = Number(ageControls.querySelector("input:checked").value);
   const index = measured.sensor_age_ms.indexOf(age);
@@ -1100,6 +1160,7 @@ function showForecasts() {
   const condition = label + (age === measured.primary.sensor_age_ms ? " · Registered comparison" : " · Secondary comparison");
   document.querySelector("#human-condition").textContent = condition;
   document.querySelector("#human-caption").textContent = label + " since the last measured force";
+  setForecastClock(age);
   const announcements = [];
   for (const row of document.querySelectorAll("#human-bars li")) {
     const key = row.dataset.forecast;
@@ -1115,6 +1176,9 @@ function showForecasts() {
   document.querySelector("#human-announce").textContent = condition + ". " + announcements.join(". ");
 }
 ageControls.addEventListener("change", showForecasts);
+window.addEventListener("pageshow", event => {
+  if (event.persisted) showForecasts();
+});
 showForecasts();
 
 const form = document.querySelector(".controls");
