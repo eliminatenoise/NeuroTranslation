@@ -198,17 +198,22 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     const wasUnavailable = selectedCameraUnavailable();
     if (cameras.some(camera => camera.deviceId === unavailableCameraId)) unavailableCameraId = '';
     const selected = cameraSelect.value;
+    const selectedMissing = Boolean(selected) && !cameras.some(camera => camera.deviceId === selected);
     cameraSelect.replaceChildren(new Option('Browser default', ''));
     for (const [index, camera] of cameras.entries()) {
       cameraSelect.add(new Option(camera.label || 'Camera ' + (index + 1), camera.deviceId));
     }
-    if (selected && !cameras.some(camera => camera.deviceId === selected)) {
-      cameraSelect.add(new Option('Previously selected camera (unavailable)', selected));
+    if (selectedMissing) {
+      unavailableCameraId = selected;
+      cameraSelect.add(new Option('Camera unavailable', selected));
     }
     cameraSelect.value = selected;
     updateCameraChooser();
     updateStartAvailability();
-    if (wasUnavailable && !selectedCameraUnavailable() && !current) status.textContent = beforeStart();
+    const unavailable = selectedCameraUnavailable();
+    if (!current && wasUnavailable !== unavailable) {
+      status.textContent = unavailable ? SELECTED_CAMERA_UNAVAILABLE : beforeStart();
+    }
   }
   function trackingMessage(result) {
     if (!result) return framing();
