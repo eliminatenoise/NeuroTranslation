@@ -22,7 +22,7 @@ select{font:inherit;font-size:1rem;font-weight:550;color:var(--ink);width:100%;m
 :focus-visible{outline:.18rem solid #005d78;outline-offset:.19rem}
 .panel{margin:1.1rem 0 0;padding:clamp(1rem,3vw,2rem);background:var(--card);border:1px solid var(--line);border-radius:.65rem}
 .kicker{color:var(--sub);font-variant-numeric:tabular-nums;margin-top:.35rem}
-.results{list-style:none;padding:0;margin:1.5rem 0 .7rem}
+.results{list-style:none;padding:0;margin:1.5rem 0 .7rem;container-type:inline-size}
 .method{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .8rem;margin-top:1.1rem}
 .name{font-weight:675;align-self:end}
 .num{font-variant-numeric:tabular-nums;font-weight:730}
@@ -51,7 +51,14 @@ a{color:#005f56;text-decoration-thickness:.08em;text-underline-offset:.15em}
 a:hover{text-decoration-thickness:.16em}
 .sr{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden;white-space:nowrap}
 @media(max-width:48rem){main{padding:1.2rem 1rem 2.5rem}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.context{display:block;margin:1.6rem 0}.context article+article{margin-top:1.2rem}}
-@media(max-width:24rem){.controls{grid-template-columns:1fr}.name{font-size:.95rem}}
+@media(max-width:24rem){
+  .controls{grid-template-columns:1fr}
+  h1,.name,th,td,caption{overflow-wrap:anywhere}
+  .name{font-size:.95rem}
+  table{table-layout:fixed}
+  thead th:last-child{width:44%}
+  td{white-space:normal}
+}
 @media(forced-colors:active){.bar{background:CanvasText}.track{border:1px solid CanvasText}}
 .jump {display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; margin-top:1rem}
 .jump a {display:inline-flex; align-items:center; min-height:2.75rem; font-weight:650}
@@ -74,6 +81,18 @@ a:hover{text-decoration-thickness:.16em}
 [data-forecast=native_change] .force-bar {background:var(--orange)}
 [data-forecast=previous_trial_change] .force-bar {background:repeating-linear-gradient(135deg,#977763 0 4px,#f4e1ce 4px 6px)}
 [data-forecast=compact_change] .force-bar {background:var(--teal)}
+[data-signal=current_trial_mix] .force-bar {background:var(--teal)}
+[data-signal=earlier_trial_mix] .force-bar {background:repeating-linear-gradient(135deg,#977763 0 4px,#f4e1ce 4px 6px)}
+.signal-panel h3 {font-size:1.15rem;line-height:1.3}
+.signal-panel .results {margin-top:1rem}
+.signal-panel .age-link {display:inline-flex;align-items:center;min-height:2.75rem;font-size:.9rem}
+.signal-panel details {margin-top:1rem;padding-bottom:0}
+.signal-panel details p {max-width:66ch}
+.original-grip {margin-top:1.6rem}
+.original-grip .panel {margin-top:.5rem}
+@container (max-width:12em) {
+  .human-row,.method {grid-template-columns:minmax(0,1fr)}
+}
 .context h3 {font-size:1.15rem; line-height:1.3; margin-bottom:.5rem}
 .forecast-clock {--forecast-zero:91.666667%; margin:0; padding:clamp(.9rem,2.5vw,1.45rem); border:1px solid var(--line); border-radius:.65rem; background:#edf1e8}
 .forecast-clock figcaption {font-size:1.1rem; font-weight:720}
@@ -94,7 +113,7 @@ a:hover{text-decoration-thickness:.16em}
   .clock-row dd {grid-template-columns:minmax(0,1fr) min(7.6rem,58%); gap:.6rem}
 }
 @media(forced-colors:active) {
-  .force-bar {background:CanvasText}
+  .force-bar {background:CanvasText !important}
   .age-options input:checked + span {outline:2px solid Highlight; outline-offset:-3px}
   .clock-lane {border:1px solid CanvasText}
   .clock-mark {background:CanvasText !important; forced-color-adjust:none}
@@ -110,8 +129,8 @@ a:hover{text-decoration-thickness:.16em}
 </header>
 <section id="measured" aria-labelledby="human-title">
 <h2 class="section-title" id="human-title">Forecasting a person’s grip</h2>
-<p class="lead">When the last force reading was half a second old, repeating it missed the later grip by <strong>1.193 N</strong>. A five-pass model used scalp electrical activity (EEG) to adjust the forecast. Its error rose to <strong>1.271 N</strong>. It made the forecast worse in all nine recording series from one person.</p>
-<fieldset class="ages">
+<p class="lead">When the last force reading was half a second old, the best forecast used force history and missed by <strong>1.120 N</strong>. At a one-second delay, blending it with a fitted forecast based on force and scalp electrical activity (EEG) lowered the best earlier error from <strong>1.645 N</strong> to <strong>1.621 N</strong>.</p>
+<fieldset class="ages" id="reading-age">
 <legend>Age of the last force reading</legend>
 <div class="age-options"><label><input type="radio" name="age" value="0"><span>0 ms</span></label>
 <label><input type="radio" name="age" value="100"><span>100 ms</span></label>
@@ -128,8 +147,30 @@ a:hover{text-decoration-thickness:.16em}
 <div class="clock-row" data-clock-event="current"><dt>New forecast</dt><dd><span class="clock-lane" aria-hidden="true"><span class="clock-mark" style="left:91.666667%"></span></span><span class="clock-value">0 ms</span></dd></div>
 <div class="clock-row" data-clock-event="scored"><dt>Force used to score</dt><dd><span class="clock-lane" aria-hidden="true"><span class="clock-mark" style="left:96.833333%;width:3.166667%"></span></span><span class="clock-value">+62 to +100 ms</span></dd></div>
 </dl>
-<p>The earlier forecast predicts force during the last reading’s window. The model subtracts it from the new forecast to estimate the change in force.</p>
+<p>In the original EEG comparison, the earlier forecast estimates force during the last reading’s window. Subtracting it from the new forecast estimates the change in force.</p>
 </figure>
+<section class="panel signal-panel" id="signal-timing" aria-labelledby="signal-title">
+<h3 id="signal-title">Force history and scalp signals</h3>
+<p class="kicker" id="signal-condition">500 ms since the last force reading</p>
+<a class="age-link" href="#reading-age">Change the reading age</a>
+<ul class="results" id="signal-bars">
+<li class="human-row" data-signal="trend"><span class="name">Straight-line force trend</span><span class="force-value">1.608 N</span><div class="track" aria-hidden="true"><div class="force-bar" style="width:40.2014%"></div></div></li>
+<li class="human-row" data-signal="history_blend"><span class="name">Force-history blend</span><span class="force-value">1.120 N</span><div class="track" aria-hidden="true"><div class="force-bar" style="width:27.9915%"></div></div></li>
+<li class="human-row" data-signal="compact_readout"><span class="name">Fitted force and EEG forecast</span><span class="force-value">1.224 N</span><div class="track" aria-hidden="true"><div class="force-bar" style="width:30.5904%"></div></div></li>
+<li class="human-row" data-signal="current_trial_mix"><span class="name">Blend with current-trial EEG</span><span class="force-value">1.121 N</span><div class="track" aria-hidden="true"><div class="force-bar" style="width:28.0366%"></div></div></li>
+<li class="human-row" data-signal="earlier_trial_mix"><span class="name">Blend with earlier-trial EEG</span><span class="force-value">1.134 N</span><div class="track" aria-hidden="true"><div class="force-bar" style="width:28.3411%"></div></div></li>
+</ul>
+<div class="axis" aria-hidden="true"><span>0</span><span>1⅓</span><span>2⅔</span><span>4 N</span></div>
+<p class="chart-note">Each bar shows the average size of the miss in newtons (N), whether the forecast was high or low. All five use the same scale.</p>
+<details id="signal-method"><summary>Scoring and sources</summary>
+<p>The force-history blend adjusts the last reading using two available force readings. The fitted force and EEG forecast uses those same readings and a compact model’s estimate of the change in grip from scalp signals. The current-trial blend combines the two forecasts. The earlier-trial blend uses the same force readings and fitted rule, with the EEG estimate taken from matching times after the cue in an earlier lift from the same recording.</p>
+<p>The rules were fitted on five people. All forecasts were compared at the same 9,079 times across nine recordings from one other person whose data had been used in development. The delays were applied while replaying the recorded readings. At 1,000 ms, the earlier-trial mix missed by 1.664 N and the current-trial mix missed by 1.621 N. The current-trial mix had lower error in eight of the nine recordings.</p>
+<p><a href="https://doi.org/10.1038/sdata.2014.47">Read about the WAY-EEG-GAL recordings</a></p>
+</details>
+<p id="human-announce" class="sr" role="status"></p>
+</section>
+<details class="original-grip">
+<summary>Original eight forecasts</summary>
 <section class="panel" aria-labelledby="human-plot">
 <h3 id="human-plot">Mean absolute forecast error</h3>
 <p class="kicker" id="human-condition">500 ms · Registered comparison</p>
@@ -139,7 +180,6 @@ a:hover{text-decoration-thickness:.16em}
 <li class="human-row" data-forecast="compact_change"><span class="name">Last force + current-trial EEG change (compact)</span><span class="force-value">1.183 N</span><div class="track" aria-hidden="true"><div class="force-bar" style="width:49.301158%"></div></div></li></ul>
 <div class="axis" aria-hidden="true"><span>0</span><span>0.8</span><span>1.6</span><span>2.4 N</span></div>
 <p class="chart-note">Shorter bars mean a closer forecast of measured grip. Each miss counts by its size in newtons (N), whether the estimate was too high or too low.</p>
-<p id="human-announce" class="sr" role="status"></p>
 </section>
 <div class="context">
 <article><h3>EEG from the current or an earlier lift</h3>
@@ -148,7 +188,7 @@ a:hover{text-decoration-thickness:.16em}
 <article><h3>The one-second gap</h3>
 <p>At 1,000 ms, a secondary comparison, holding the last force missed by 2.011 N. The current-trial correction missed by 1.873 N and improved on holding in all nine series. The earlier-trial correction missed by 1.910 N and improved on holding in six series. Current EEG beat the earlier-trial comparison in seven of nine series. All nine series came from the same previously studied person.</p></article>
 </div>
-<details id="human-scores"><summary>All eight forecasts at the selected sensor age</summary>
+<details id="human-scores"><summary>All eight scores at the selected sensor age</summary>
 <div class="tablewrap"><table><caption id="human-caption">500 ms since the last measured force</caption>
 <thead><tr><th scope="col">Forecast</th><th scope="col">Mean error</th></tr></thead><tbody><tr><th scope="row">Last measured force</th><td data-forecast="hold">1.193 N</td></tr>
 <tr><th scope="row">Last force + current-trial EEG change (five-pass)</th><td data-forecast="native_change">1.271 N</td></tr>
@@ -162,7 +202,8 @@ a:hover{text-decoration-thickness:.16em}
 <details id="human-method"><summary>Forecast timing, scoring and uncertainty</summary>
 <p>The target was the mean grip force from 62 to 100 ms after issue, sampled every 2 ms. The last force reading was the mean of the 20 samples ending at the selected age before issue. Each model correction subtracts an earlier forecast from its forecast at issue. That earlier forecast was issued one sensor age plus 100 ms before the current forecast and targeted the window of the last force reading. For the timing control, both forecasts came from the same earlier completed trial in the same series.</p>
 <p>All eight methods and five ages used the same 9,079 forecast times in 285 trials. The score averages absolute errors within each trial, trials within each series and the nine series equally. The registered 500 ms increase was 0.077 N, calculated before rounding. Resampling the nine paired series gave a descriptive 95% interval of 0.056 to 0.100 N. The range describes variation among this person’s recordings. Performance in a new person or a physical device remains untested.</p></details>
-<noscript><p>The chart shows the registered 500 ms comparison. The aggregate JSON includes all five sensor ages.</p></noscript>
+</details>
+<noscript><p>The charts show the 500 ms examples. The aggregate JSON includes all five sensor ages.</p></noscript>
 </section>
 
 <section id="simulated" aria-labelledby="sim-title">
@@ -1115,6 +1156,70 @@ a:hover{text-decoration-thickness:.16em}
       "current_lower_than_earlier_series": 7
     },
     "scope": "Nine series from a single previously studied person. The earlier-trial result tests shared trial timing. New participants, neural causation and physical-device performance remain untested."
+  },
+  "trial_signal_timing": {
+    "sensor_age_ms": [
+      0,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "fitting_people": 5,
+    "development_people": 1,
+    "recordings": 9,
+    "forecast_times_each_age": 9079,
+    "source": "https://doi.org/10.1038/sdata.2014.47",
+    "forecast_target_ms": [
+      62,
+      100
+    ],
+    "timing_control": "EEG estimate from the same elapsed time in an earlier trial.",
+    "setting": "Offline replay of a previously used development participant. Sensor delays applied to recorded readings.",
+    "mae_N": {
+      "trend": [
+        0.1460941330002988,
+        0.36333403241852147,
+        0.6328914710938466,
+        1.6080547511122338,
+        3.3603045793053576
+      ],
+      "history_blend": [
+        0.15730080132851465,
+        0.3768439909334777,
+        0.589270762214205,
+        1.119660730554512,
+        1.6850153983607474
+      ],
+      "compact_readout": [
+        0.1548755336938932,
+        0.37561028350257497,
+        0.6165007437824563,
+        1.2236161641725254,
+        1.6448684374431213
+      ],
+      "current_trial_mix": [
+        0.15530161207131504,
+        0.37393087012865145,
+        0.5868781917999465,
+        1.1214640735907784,
+        1.6214861376552598
+      ],
+      "earlier_trial_mix": [
+        0.15526883463421204,
+        0.3738680789790612,
+        0.586955787173639,
+        1.1336437979585965,
+        1.664368755155878
+      ]
+    },
+    "current_better_recordings_than_timing_control": [
+      4,
+      4,
+      4,
+      8,
+      8
+    ]
   }
 }
 </script>
@@ -1123,6 +1228,7 @@ a:hover{text-decoration-thickness:.16em}
 const jsonText = document.querySelector("#dataset").textContent;
 const dataset = JSON.parse(jsonText);
 const measured = dataset.measured_grip;
+const trialSignals = dataset.trial_signal_timing;
 const ageControls = document.querySelector(".ages");
 const forecastClock = document.querySelector(".forecast-clock");
 const clockRows = forecastClock.querySelectorAll("[data-clock-event]");
@@ -1168,12 +1274,20 @@ function showForecasts() {
     const shown = error.toFixed(3) + " N";
     row.querySelector(".force-value").textContent = shown;
     row.querySelector(".force-bar").style.width = (error / 2.4 * 100) + "%";
-    announcements.push(measured.forecasts[key] + ", " + shown);
   }
   for (const cell of document.querySelectorAll("td[data-forecast]")) {
     cell.textContent = measured.series_balanced_MAE_N[cell.dataset.forecast][index].toFixed(3) + " N";
   }
-  document.querySelector("#human-announce").textContent = condition + ". " + announcements.join(". ");
+  const signalCondition = label + " since the last force reading";
+  document.querySelector("#signal-condition").textContent = signalCondition;
+  for (const row of document.querySelectorAll("#signal-bars li")) {
+    const error = trialSignals.mae_N[row.dataset.signal][index];
+    const shown = error.toFixed(3) + " N";
+    row.querySelector(".force-value").textContent = shown;
+    row.querySelector(".force-bar").style.width = (error / 4 * 100) + "%";
+    announcements.push(row.querySelector(".name").textContent + ", " + shown);
+  }
+  document.querySelector("#human-announce").textContent = signalCondition + ". " + announcements.join(". ");
 }
 ageControls.addEventListener("change", showForecasts);
 window.addEventListener("pageshow", event => {

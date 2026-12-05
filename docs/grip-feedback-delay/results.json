@@ -881,5 +881,69 @@
       "current_lower_than_earlier_series": 7
     },
     "scope": "Nine series from a single previously studied person. The earlier-trial result tests shared trial timing. New participants, neural causation and physical-device performance remain untested."
+  },
+  "trial_signal_timing": {
+    "sensor_age_ms": [
+      0,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "fitting_people": 5,
+    "development_people": 1,
+    "recordings": 9,
+    "forecast_times_each_age": 9079,
+    "source": "https://doi.org/10.1038/sdata.2014.47",
+    "forecast_target_ms": [
+      62,
+      100
+    ],
+    "timing_control": "EEG estimate from the same elapsed time in an earlier trial.",
+    "setting": "Offline replay of a previously used development participant. Sensor delays applied to recorded readings.",
+    "mae_N": {
+      "trend": [
+        0.1460941330002988,
+        0.36333403241852147,
+        0.6328914710938466,
+        1.6080547511122338,
+        3.3603045793053576
+      ],
+      "history_blend": [
+        0.15730080132851465,
+        0.3768439909334777,
+        0.589270762214205,
+        1.119660730554512,
+        1.6850153983607474
+      ],
+      "compact_readout": [
+        0.1548755336938932,
+        0.37561028350257497,
+        0.6165007437824563,
+        1.2236161641725254,
+        1.6448684374431213
+      ],
+      "current_trial_mix": [
+        0.15530161207131504,
+        0.37393087012865145,
+        0.5868781917999465,
+        1.1214640735907784,
+        1.6214861376552598
+      ],
+      "earlier_trial_mix": [
+        0.15526883463421204,
+        0.3738680789790612,
+        0.586955787173639,
+        1.1336437979585965,
+        1.664368755155878
+      ]
+    },
+    "current_better_recordings_than_timing_control": [
+      4,
+      4,
+      4,
+      8,
+      8
+    ]
   }
 }
