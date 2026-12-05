@@ -623,6 +623,12 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     if (current === session) stop(message);
   }
 
+  function disconnected(session, message) {
+    if (current !== session) return;
+    const saved = take?.keepRecording();
+    stop(saved ? message + ' Partial take kept in this tab. Press F, type “replay my take”, and press Enter.' : message);
+  }
+
   function canReadVideo(session) {
     return video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0 &&
       !session.stream.getVideoTracks()[0]?.muted;
@@ -748,8 +754,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       const track = stream.getVideoTracks()[0];
       if (!track || track.readyState === 'ended') throw new DOMException('No camera track', 'NotFoundError');
       refreshCameras();
-      track.addEventListener('ended', () => failed(session, 'Camera off. The camera was disconnected.'), {once: true});
-      stream.addEventListener('inactive', () => failed(session, 'Camera off. The video stream ended.'), {once: true});
+      track.addEventListener('ended', () => disconnected(session, 'Camera disconnected.'), {once: true});
+      stream.addEventListener('inactive', () => disconnected(session, 'Camera stream ended.'), {once: true});
       track.addEventListener('mute', () => {
         if (current !== session) return;
         selection++;

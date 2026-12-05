@@ -269,8 +269,8 @@ export function createLimbTake({panel, emit, onFinish, onReplay, returnFocus}) {
     deadline = setTimeout(finish, TAKE_LIMIT_MS);
     refresh();
   }
-  function finish() {
-    if (!recording) return;
+  function keepRecording() {
+    if (!recording) return false;
     const take = recording.finish(performance.now());
     recording = null;
     stopClock();
@@ -282,6 +282,11 @@ export function createLimbTake({panel, emit, onFinish, onReplay, returnFocus}) {
       info.textContent = reason + (saved ? ' Previous take available.' : '');
     }
     refresh();
+    return Boolean(take);
+  }
+  function finish() {
+    if (!recording) return;
+    keepRecording();
     onFinish();
   }
   function summary() {
@@ -398,7 +403,7 @@ export function createLimbTake({panel, emit, onFinish, onReplay, returnFocus}) {
   }
   refresh();
   return {
-    observe, interrupt, play, playSteps,
+    observe, interrupt, play, playSteps, keepRecording,
     save(take, displayName, source) {
       saved = {...take, name: displayName, source};
       info.textContent = summary();
