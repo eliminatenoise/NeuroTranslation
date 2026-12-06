@@ -2513,8 +2513,8 @@
     },
     {
       "path": "demo/build.mjs",
-      "bytes": 10998,
-      "sha256": "bee0352ee453ec00274641a9ca99832879a9a6e537f56ef6c804c86e0880b9cb"
+      "bytes": 13289,
+      "sha256": "7106b6e875114d2bb464a34d12a2593e68a41ba47aa6f0e6c2d12cd13388e2d6"
     },
     {
       "path": "demo/docs/METADATA.md",
@@ -2523,13 +2523,13 @@
     },
     {
       "path": "demo/docs/movement-take-simple.md",
-      "bytes": 843,
-      "sha256": "7e91ec32594836f6f493ff49d1569f430ec03fbcff33c3b639c3337a1a1f2f7a"
+      "bytes": 1609,
+      "sha256": "caa36030f4f0684d40c7f2b3c5daaacee05e833f7581c530457346c8563ffa6d"
     },
     {
       "path": "demo/docs/movement-take-technical.md",
-      "bytes": 547,
-      "sha256": "1ef9f321372ea36e64174cd98d76ac5a4a925d7d8bf0b00f416ae9eb03b89581"
+      "bytes": 1432,
+      "sha256": "5403649d2298257fb5df03ca4b3709cc100f1b4a26aabc83b5847324fcf330ea"
     },
     {
       "path": "demo/package.json",
@@ -2538,8 +2538,8 @@
     },
     {
       "path": "demo/src/app.mjs",
-      "bytes": 35894,
-      "sha256": "c33e1bbf4f2b8c3329cc6c4f8fdf85ca67bd7a1b77721ce16babf7a905a10948"
+      "bytes": 36092,
+      "sha256": "59c447a4dc9a74b3b0cc5043655882545e3cbcb5bcd8fe11c56d3b398288f4eb"
     },
     {
       "path": "demo/src/calibration-summary.json",
@@ -2573,8 +2573,8 @@
     },
     {
       "path": "demo/src/index.html",
-      "bytes": 60867,
-      "sha256": "f173481da4c786de15ca0e1447c40f04888c3f4aa11bd362dc4fd6ff44da427f"
+      "bytes": 62156,
+      "sha256": "cd23beeb9d7f82a8763f2d7221e1f610a13592acfc25e243f02df4414b082140"
     },
     {
       "path": "demo/src/packet-policy-bridge.mjs",
@@ -2633,8 +2633,18 @@
     },
     {
       "path": "demo/src/style.css",
-      "bytes": 25273,
-      "sha256": "127231d8a8f884de2061f31e8e9bf23aeb226e8b4ef3f3c5196ea797d2b3415a"
+      "bytes": 25806,
+      "sha256": "e551c7a7ef4029be6a624257378bb71e837a3441db605db3e5da1ed3d7005ac1"
+    },
+    {
+      "path": "demo/src/take-leg-renderer.mjs",
+      "bytes": 7103,
+      "sha256": "3d303f019d50c289cd53582789f6fd7d2ca94ddab6a5f6a68cbce96cc7d45333"
+    },
+    {
+      "path": "demo/src/take-leg.mjs",
+      "bytes": 3001,
+      "sha256": "312b77c4a4c3cf7fde1ac2860a9371b396a10e7500558b847ab713c521dd1c55"
     },
     {
       "path": "demo/src/vocabulary.mjs",
@@ -2643,8 +2653,8 @@
     },
     {
       "path": "demo/tests/build-versioning.test.mjs",
-      "bytes": 20695,
-      "sha256": "511f2675e5883e03c92cb71e72c8a576fda0ded0dce53a73dbd4cc1b0f7c6b28"
+      "bytes": 23449,
+      "sha256": "caca4bcec972eb89382c2257d9f8df30dc3b095c37bed427012c4f1b852c75b6"
     },
     {
       "path": "demo/tests/calibration-summary.test.mjs",
@@ -2708,13 +2718,13 @@
     },
     {
       "path": "docs/agent-resources.json",
-      "bytes": 13408,
-      "sha256": "182f62b7abd170371d4703f304eaaa078a35fbcb361b4b288886ca3d2fd37286"
+      "bytes": 13517,
+      "sha256": "f1ec8d0c55321d8966459bd9ec8899c134ae1c3023dc7544603a26649a28cde4"
     },
     {
-      "path": "docs/app.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "bytes": 36674,
-      "sha256": "1f1c71852ae20b3e0705475ff3fd63f935fa781747826ad0fbebd43fefebe846"
+      "path": "docs/app.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "bytes": 36937,
+      "sha256": "7583679f462e912a1f078b880e5b6e170ac961b9e2cd809ce5616178131dcb59"
     },
     {
       "path": "docs/app.fd4a9716a01d1edf6dcc57d4e0bb253186a91bae15393d98d304c1880e41ff66.mjs",
@@ -2928,11 +2938,11 @@
     },
     {
       "path": "docs/build-manifest.json",
-      "bytes": 9514,
-      "sha256": "a0a0750cd1e1779887174927bf5b041cf19546f23d2896d4d9d4b3328f1ddf1e"
+      "bytes": 16802,
+      "sha256": "7a1b9f4a72d3a5a489fa0d41401ca5a10eb70e369682597d24aa4951caae9cce"
     },
     {
-      "path": "docs/calibration-summary.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.json",
+      "path": "docs/calibration-summary.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
       "bytes": 2664,
       "sha256": "c9d73ef23493f894eb7fba96460b7fcbcddbd74d604f6d2a75fab976f4a20210"
     },
@@ -2942,9 +2952,9 @@
       "sha256": "c9d73ef23493f894eb7fba96460b7fcbcddbd74d604f6d2a75fab976f4a20210"
     },
     {
-      "path": "docs/calibration-view.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/calibration-view.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 4560,
-      "sha256": "66065207b66d40102b5a9cfe63dbb8da8d6bdc07c7817a4e8806634c2dbad51f"
+      "sha256": "4cf383cd0712b69d963454a06db7e8958023128d89bdd5b2b65fc2c43f582463"
     },
     {
       "path": "docs/calibration-view.fd4a9716a01d1edf6dcc57d4e0bb253186a91bae15393d98d304c1880e41ff66.mjs",
@@ -3582,9 +3592,9 @@
       "sha256": "a63ae446576524f3c6cd79ee3b958aea9e1d5508c82c31edd6118c66146d85ac"
     },
     {
-      "path": "docs/compat-policy.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/compat-policy.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 116582,
-      "sha256": "3fc4b2ef1753212d05542181febac793321820e8621e7d02c41cd21d14eaa2bb"
+      "sha256": "f49438a0b0c91a1b5476357d48b8afea4c10d69a7db641ef70ef8c12951e5e4e"
     },
     {
       "path": "docs/compat-policy.fd4a9716a01d1edf6dcc57d4e0bb253186a91bae15393d98d304c1880e41ff66.mjs",
@@ -3717,7 +3727,7 @@
       "sha256": "5b70615d74f5ab8c802387a087596bda731e21e02f489a381dafcd5ce2a0a92e"
     },
     {
-      "path": "docs/core.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/core.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 31522,
       "sha256": "363e6a2e87e9692f5ac952b4e659074855d14b44e4cfdfe428e0b70ff60aa73d"
     },
@@ -4092,7 +4102,7 @@
       "bytes": 6025
     },
     {
-      "path": "docs/datasets.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.json",
+      "path": "docs/datasets.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
       "bytes": 8441,
       "sha256": "946af84785a10e2454adda11d720ca6e0c2bda36b810ce86de00883937eb3c63"
     },
@@ -4647,9 +4657,9 @@
       "sha256": "0d7509c63749cc9734730826de73e706570e66fd770ff5e1065131ce080ef7b1"
     },
     {
-      "path": "docs/hand-pose.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/hand-pose.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 6679,
-      "sha256": "b24f807b41beac0933863d940b6d7ff454299505089a817c73bdc4ce8d45466f"
+      "sha256": "f15f614e1e8e75aeddf8276a7beed625378b330dc3fa2f67b3ad758a67fc2e23"
     },
     {
       "path": "docs/hand-search/.gitignore",
@@ -4817,12 +4827,12 @@
       "sha256": "485a79b772b56d2e211fc05daa5120dbbce6696af5c16f7a17b4bd755b968ded"
     },
     {
-      "path": "docs/hand.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/hand.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 3895,
       "sha256": "b196646b8a056c981a4b435f74f31deb58022d0c5b0ff75472efae119066019c"
     },
     {
-      "path": "docs/hash.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/hash.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 5130,
       "sha256": "50f6794017f4d73af8775d83a22332d40e29da5511702187a4d5804995697317"
     },
@@ -5158,8 +5168,8 @@
     },
     {
       "path": "docs/index.html",
-      "bytes": 56759,
-      "sha256": "6f58898ed210480d14257484ea9bbc4eb3ed53c2c61f9fdb351640e525b2b563"
+      "bytes": 58178,
+      "sha256": "c8cdcae268766ebfd107e9c0ae18ff8e0e2dab4ed87d1bd47f25bce6523d60f2"
     },
     {
       "path": "docs/joint-alpha/index.html",
@@ -5472,14 +5482,14 @@
       "sha256": "6d32bc691bd1bf228963d55de53475fa734caca6539cc59ad2f1ba36997e9123"
     },
     {
-      "path": "docs/limb-pose.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/limb-pose.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 22487,
-      "sha256": "1073b499a062ab7741043243795e24ccb05700ddef06b64f439160a4a2f07ee7"
+      "sha256": "699b7564f5f3fd510b32a95838d0aeb57440f6a897b633141da818644c1c1968"
     },
     {
-      "path": "docs/limb-take.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/limb-take.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 19783,
-      "sha256": "ac2fff58742b68abe938aff7c65a0a5284073fd169c2dae9d5f6da96a746f11b"
+      "sha256": "b4fbda5df39405e680e9b81d145454664fa99061cde6d43a8a681190fb7a7800"
     },
     {
       "path": "docs/muscle-and-motion-offline.zip",
@@ -5787,9 +5797,9 @@
       "bytes": 3682918
     },
     {
-      "path": "docs/neurosurge-recording.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/neurosurge-recording.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 4628,
-      "sha256": "42a9784c4c126db3b0a49f54bb6458c4e0e7cf5ea962d02a1e4f1292e09e16ad"
+      "sha256": "38a7afdd42b6f3b7dee03fcaef5396b572fd7d99b225f8ffd6d16e7e754c6bc3"
     },
     {
       "path": "docs/next-neuron-prediction-offline.zip",
@@ -5857,9 +5867,49 @@
       "sha256": "df3cc94aa96e3a6af218bd28c88731356cd5a93f1470b65148c41eeb6cc4f506"
     },
     {
-      "path": "docs/packet-policy-bridge.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/ns-body-arm-bridge.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "bytes": 10534,
+      "sha256": "2bbfec9d88aa32adb8d6be5f316f2907f24d0a38dab2bedb3d4f7673dda8bb62"
+    },
+    {
+      "path": "docs/ns-body-shape.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "bytes": 7492,
+      "sha256": "e0042fa4137f553b6b263da2938fc422e890bfccfce16f72a10192ab04499d18"
+    },
+    {
+      "path": "docs/ns-body.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "bytes": 571940,
+      "sha256": "b6f0f404be7a1e42035edbdd762fe0fb30ffe03e8ac9cd3c6238ea898d2d45ef"
+    },
+    {
+      "path": "docs/ns-bodymap.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "bytes": 233330,
+      "sha256": "766b490ab6bfcb25a3efbf10df66e3829145892849b013554654fe5a172ab470"
+    },
+    {
+      "path": "docs/ns-math.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "bytes": 15063,
+      "sha256": "04bd03516ce716682f019f889fc0a2b16608fe2a27a3c61d95ee793888b3553d"
+    },
+    {
+      "path": "docs/ns-pack.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "bytes": 13435,
+      "sha256": "ff34c027b5457e9df9879c3db8f4f1335ee0ea6cbbc783290eaf2a0565f01e4d"
+    },
+    {
+      "path": "docs/ns-regional-layers.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "bytes": 54721,
+      "sha256": "716583eb4b1168a2151803a456c9a17f1332072106b3665983b2e9d0c5b36bfc"
+    },
+    {
+      "path": "docs/ns-rig.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "bytes": 93989,
+      "sha256": "b77b7bed5f10032036e721e157a631542b5990f87f997ee6238a9e6ad7a9d222"
+    },
+    {
+      "path": "docs/packet-policy-bridge.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 19918,
-      "sha256": "606d2bc327c573a6fe321e7259eeac7e0d18ba852261e2ec9aedd66466f95cf5"
+      "sha256": "30462a5355b041c9f397c0844c1bca917b22862964a70d5653a8191fc4db65f0"
     },
     {
       "path": "docs/packet-policy-bridge.fd4a9716a01d1edf6dcc57d4e0bb253186a91bae15393d98d304c1880e41ff66.mjs",
@@ -5867,12 +5917,12 @@
       "sha256": "d696f49b84031a7015845f4d425fd64091e80a49359e90c14bdcff12070cba15"
     },
     {
-      "path": "docs/palm-model.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.json",
+      "path": "docs/palm-model.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
       "bytes": 6775,
       "sha256": "c9c9e6a5c357274103e339f69517ae6a11f1d90c39f1d172585ad81a38ee8337"
     },
     {
-      "path": "docs/palm-model.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/palm-model.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 22945,
       "sha256": "ed3354ee1c78abcfb24b2f2669cac687bb6d0ed819650019006f1d49699c71ac"
     },
@@ -6592,7 +6642,7 @@
       "sha256": "78e94ffffc1f39fb2961db9ffc857215a1910ccdbeaf938784530dcd86db7e40"
     },
     {
-      "path": "docs/plot.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/plot.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 1605,
       "sha256": "282de0be6ac0f919902a198e9bc549a4a8c3004143062f137051a54db189cacb"
     },
@@ -6602,7 +6652,7 @@
       "sha256": "282de0be6ac0f919902a198e9bc549a4a8c3004143062f137051a54db189cacb"
     },
     {
-      "path": "docs/policy-report-view.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/policy-report-view.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 5545,
       "sha256": "c2bcb980f583edfe49e4fc23cb2bfda096a0238d98dae088f414f5a3720a9888"
     },
@@ -7662,7 +7712,7 @@
       "sha256": "da35470deb89e8f46f0f25bb21652d8e74893b5713632490b47b17f5d3db2231"
     },
     {
-      "path": "docs/r2-calibration-state.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.json",
+      "path": "docs/r2-calibration-state.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
       "bytes": 10839,
       "sha256": "14ab9c33101f7f8eb379b646a61b391557096151d2f75ea235965281e3dd5818"
     },
@@ -7672,9 +7722,9 @@
       "sha256": "14ab9c33101f7f8eb379b646a61b391557096151d2f75ea235965281e3dd5818"
     },
     {
-      "path": "docs/r2-replay.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/r2-replay.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 18641,
-      "sha256": "70f4d864c6eb5c09b22693c48655e165261d862c2679ee1c387eef58553c18c9"
+      "sha256": "6de26de3e06d1d4ead62ad2a49159615acfba8afa87655a2f207c584d98f235a"
     },
     {
       "path": "docs/r2-replay.fd4a9716a01d1edf6dcc57d4e0bb253186a91bae15393d98d304c1880e41ff66.mjs",
@@ -7682,7 +7732,7 @@
       "sha256": "c5d34c19ecb0e4e9528f59f9cb8eb9e87b13cd5f05fbbe78faaca3f7aacb0007"
     },
     {
-      "path": "docs/r2-source.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.json",
+      "path": "docs/r2-source.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
       "bytes": 17870,
       "sha256": "a8068a70b4ae0fe11184d5d49741b38d49cd3f368faff9b96799dc09d0ec719c"
     },
@@ -7692,7 +7742,7 @@
       "sha256": "a8068a70b4ae0fe11184d5d49741b38d49cd3f368faff9b96799dc09d0ec719c"
     },
     {
-      "path": "docs/r2-trial-index.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.json",
+      "path": "docs/r2-trial-index.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
       "bytes": 46993,
       "sha256": "729f006faa0880031127777a95369f95a3034fc72c5e4b42e81181c93d511b48"
     },
@@ -7887,7 +7937,7 @@
       "sha256": "1ee407bb64b81e0fecf237e346359224728ae4136262df06fbee98159d1a0af6"
     },
     {
-      "path": "docs/reasons.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/reasons.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 29360,
       "sha256": "fbc93b07cf1a1e398972aa824ab0513124cf10193bb8dc71bcfcb78a964fa762"
     },
@@ -7897,9 +7947,9 @@
       "sha256": "fbc93b07cf1a1e398972aa824ab0513124cf10193bb8dc71bcfcb78a964fa762"
     },
     {
-      "path": "docs/replay-view.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/replay-view.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 15339,
-      "sha256": "d40116f547df3d6d4e7c99a476260dee47572d167a0506c88e8a181acb82be61"
+      "sha256": "ca9795fa40c58dd6fa0354f4987bb35ca22b4bcb9883f9135dd68a22670a172b"
     },
     {
       "path": "docs/replay-view.fd4a9716a01d1edf6dcc57d4e0bb253186a91bae15393d98d304c1880e41ff66.mjs",
@@ -7907,7 +7957,7 @@
       "sha256": "ce986dc1c2ccd5cd326a3d71fc8d233454f9a185c1f5c44185fa41b245389df1"
     },
     {
-      "path": "docs/report-export.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/report-export.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 5111,
       "sha256": "ef542f37ff53c5fb85a5589fc89b5ab6906fd34fa4616a9bec4dab7bdc8f91dd"
     },
@@ -8207,9 +8257,9 @@
       "sha256": "c9f4bb2371e68ff516cee4dd90ea2d77fdea7a35c40aba8d60f3fca67848f413"
     },
     {
-      "path": "docs/style.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.css",
-      "bytes": 25273,
-      "sha256": "127231d8a8f884de2061f31e8e9bf23aeb226e8b4ef3f3c5196ea797d2b3415a"
+      "path": "docs/style.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.css",
+      "bytes": 25806,
+      "sha256": "e551c7a7ef4029be6a624257378bb71e837a3441db605db3e5da1ed3d7005ac1"
     },
     {
       "path": "docs/style.fd4a9716a01d1edf6dcc57d4e0bb253186a91bae15393d98d304c1880e41ff66.css",
@@ -8217,14 +8267,79 @@
       "sha256": "a4dbb542003cdb04d9b83cee30d87b09affed31ea26fdd4edd1533fb6b59e839"
     },
     {
-      "path": "docs/take-file.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "bytes": 12051,
-      "sha256": "20fc2c23fe3254fee64f8c98ef3aac9926aee05dfe98b9fa5de4147e51f6ed6f"
+      "path": "docs/take-anatomy-credits.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.txt",
+      "bytes": 4549,
+      "sha256": "0934295fa6420e7ccdb1d6b53d9da19548b81850b2b6279e3ad4c9dcfd24fab2"
     },
     {
-      "path": "docs/take-handoff.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/take-anatomy.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
+      "bytes": 1167339,
+      "sha256": "0c0bd7f125d91d542604b4b2f142bf7e2f1b75eb2e3240f3818e81d953070b8c"
+    },
+    {
+      "path": "docs/take-arm-manifest.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
+      "bytes": 224242,
+      "sha256": "48030c7b8fb30164b7a0c6f333f260cc7a1a6fe518e55e26d9765285643e3103"
+    },
+    {
+      "path": "docs/take-body-rig.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
+      "bytes": 224072,
+      "sha256": "ac3db58a8e4585c2f891bad6e87e8e65e1cf26128ed6c0d75eb5991c03e171ac"
+    },
+    {
+      "path": "docs/take-body.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.nspack",
+      "bytes": 1232169,
+      "sha256": "bc204991692ca2942295276e018b8bc73873a22345b79f1a65dea693549d1d33"
+    },
+    {
+      "path": "docs/take-face-manifest.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
+      "bytes": 223877,
+      "sha256": "19bf7bc6f52859584c35bd1b3ee5c144240020d8a9217e5bd2a34847d9ee6a05"
+    },
+    {
+      "path": "docs/take-file.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "bytes": 12051,
+      "sha256": "3c2032f346ab10a9d88b12e930b7d9bc102852f73bc412edb871eaaaf2946e2b"
+    },
+    {
+      "path": "docs/take-handoff.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 3921,
-      "sha256": "d8d75b4836844259d92e811765f3e4b640ff9d540128efafdb0552439946b120"
+      "sha256": "9b3e1719e5f6819183e82d1c79e114296ea915db5eb46fd65dd4a80d1032ad63"
+    },
+    {
+      "path": "docs/take-head-manifest.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
+      "bytes": 24099,
+      "sha256": "9a71a4b9663f509a0e4861435ad561202a9eebf85fea1d52b9d513741b70b52c"
+    },
+    {
+      "path": "docs/take-leg-renderer.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "bytes": 7818,
+      "sha256": "fcfff0c6dbd15e6435596df60281c16e538f1011ad0a8446aa4285e0449cbec8"
+    },
+    {
+      "path": "docs/take-leg.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "bytes": 3066,
+      "sha256": "8bb083b451acdeab6092ac930767d25d0fdfc143b533a45fa35d8019ea6cc60b"
+    },
+    {
+      "path": "docs/take-muscle-manifest.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
+      "bytes": 295553,
+      "sha256": "db638a3e7e6e78ef8c8989274545d3f5162b76cb2d599cdd512df6ec1162603d"
+    },
+    {
+      "path": "docs/take-rig-credits.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.txt",
+      "bytes": 39011,
+      "sha256": "d4ad60f7d1f23f0e9ed16fd43f9e4e26854eeb94fda951b1fecc4f4396827a0a"
+    },
+    {
+      "path": "docs/take-three-licence.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.txt",
+      "bytes": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+    },
+    {
+      "path": "docs/take-three.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "bytes": 1314681,
+      "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
     },
     {
       "path": "docs/target-reach-offline.zip",
@@ -8337,6 +8452,11 @@
       "sha256": "3c7f44eb8d23551cfcde186b64c1cf36fa02115d89105b3757638f9ee9da995f"
     },
     {
+      "path": "docs/view-controls.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "bytes": 16046,
+      "sha256": "411e6822fb04872bf00886b8ffd7cb4ae161a27cf6c9fbe5ec1fad7f8df8046c"
+    },
+    {
       "path": "docs/visual-balance-controls/index.html",
       "bytes": 819728,
       "sha256": "6fd97c0ed3bfee02a0e273b3f8338607c6ce29c83d627fc61bacd0b40dfb23fa"
@@ -8412,7 +8532,7 @@
       "sha256": "4279e18dc169925dc1b98702c6d2055b76dfc8a7d3a912c62cd4ef301b1a6eb5"
     },
     {
-      "path": "docs/vocabulary.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
+      "path": "docs/vocabulary.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "bytes": 16853,
       "sha256": "536396e7b0ee37b5846d84e2ad7e3a329a29c2711b80b08b0887973acf6e090a"
     },
@@ -21498,7 +21618,7 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "a537c8852c09fff473eb40845e3afd520257e9e1",
+  "previous_public_commit": "c0e33f3ef475166dff19018c62e95269ca6c1899",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
@@ -21675,72 +21795,95 @@
     "preserved_other_rows": true,
     "latest_change_paths": [
       "EXPERIMENTAL-PREVIEWS.json",
-      "demo/README.md",
+      "demo/build.mjs",
       "demo/docs/movement-take-simple.md",
       "demo/docs/movement-take-technical.md",
       "demo/src/app.mjs",
-      "demo/src/core.mjs",
       "demo/src/index.html",
       "demo/src/style.css",
-      "demo/tests/neurosurge-recording.test.mjs",
+      "demo/src/take-leg-renderer.mjs",
+      "demo/src/take-leg.mjs",
+      "demo/tests/build-versioning.test.mjs",
       "docs/agent-resources.json",
-      "docs/app.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/app.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/app.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
       "docs/build-manifest.json",
-      "docs/calibration-summary.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.json",
+      "docs/calibration-summary.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
       "docs/calibration-summary.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.json",
-      "docs/calibration-view.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/calibration-view.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/calibration-view.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/compat-policy.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/compat-policy.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/compat-policy.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/core.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/core.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/core.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/datasets.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.json",
+      "docs/datasets.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
       "docs/datasets.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.json",
-      "docs/hand-pose.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/hand-pose.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/hand-pose.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/hand.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/hand.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/hand.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/hash.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/hash.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/hash.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
       "docs/index.html",
-      "docs/limb-pose.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/limb-pose.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/limb-pose.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/limb-take.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/limb-take.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/limb-take.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/neurosurge-recording.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/neurosurge-recording.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/neurosurge-recording.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/packet-policy-bridge.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/ns-body-arm-bridge.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "docs/ns-body-shape.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "docs/ns-body.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "docs/ns-bodymap.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "docs/ns-math.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "docs/ns-pack.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "docs/ns-regional-layers.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "docs/ns-rig.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "docs/packet-policy-bridge.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/packet-policy-bridge.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/palm-model.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.json",
-      "docs/palm-model.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/palm-model.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
+      "docs/palm-model.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/palm-model.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.json",
       "docs/palm-model.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/plot.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/plot.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/plot.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/policy-report-view.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/policy-report-view.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/policy-report-view.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/r2-calibration-state.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.json",
+      "docs/r2-calibration-state.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
       "docs/r2-calibration-state.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.json",
-      "docs/r2-replay.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/r2-replay.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/r2-replay.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/r2-source.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.json",
+      "docs/r2-source.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
       "docs/r2-source.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.json",
-      "docs/r2-trial-index.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.json",
+      "docs/r2-trial-index.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
       "docs/r2-trial-index.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.json",
-      "docs/reasons.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/reasons.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/reasons.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/replay-view.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/replay-view.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/replay-view.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/report-export.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/report-export.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/report-export.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/style.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.css",
+      "docs/style.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.css",
       "docs/style.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.css",
-      "docs/take-file.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/take-anatomy-credits.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.txt",
+      "docs/take-anatomy.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
+      "docs/take-arm-manifest.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
+      "docs/take-body-rig.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
+      "docs/take-body.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.nspack",
+      "docs/take-face-manifest.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
+      "docs/take-file.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/take-file.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/take-handoff.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/take-handoff.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/take-handoff.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs",
-      "docs/vocabulary.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs",
+      "docs/take-head-manifest.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
+      "docs/take-leg-renderer.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "docs/take-leg.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "docs/take-muscle-manifest.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json",
+      "docs/take-rig-credits.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.txt",
+      "docs/take-three-licence.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.txt",
+      "docs/take-three.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "docs/view-controls.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
+      "docs/vocabulary.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs",
       "docs/vocabulary.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs"
     ]
   },
@@ -23956,6 +24099,7 @@
     "preview": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html",
     "inspector": "https://eliminatenoise.github.io/NeuroTranslation/",
     "offline": "Open a downloaded take with Import recordings.",
-    "viewer_build": "daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5"
+    "viewer_build": "a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20",
+    "leg_view": "The same time control moves the graphs and the reference skeleton through the saved leg angles."
   }
 }

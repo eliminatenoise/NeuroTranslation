@@ -5,14 +5,34 @@ import {basename, dirname, extname, isAbsolute, join, relative, resolve} from 'n
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 export const GAME_SOURCES = Object.freeze({
-  'take-file.mjs': 'camera/take-file.mjs',
-  'take-handoff.mjs': 'camera/take-handoff.mjs',
-  'limb-take.mjs': 'camera/limb-take.mjs',
-  'limb-pose.mjs': 'camera/limb-pose.mjs',
-  'hand-pose.mjs': 'camera/hand-pose.mjs',
-  'hand.mjs': 'joint/fingers/hand.mjs'
+  'take-file.mjs': 'scene/src/camera/take-file.mjs',
+  'take-handoff.mjs': 'scene/src/camera/take-handoff.mjs',
+  'limb-take.mjs': 'scene/src/camera/limb-take.mjs',
+  'limb-pose.mjs': 'scene/src/camera/limb-pose.mjs',
+  'hand-pose.mjs': 'scene/src/camera/hand-pose.mjs',
+  'hand.mjs': 'scene/src/joint/fingers/hand.mjs',
+  'view-controls.mjs': 'scene/src/activity/view-controls.mjs',
+  'ns-body.mjs': 'scene/src/ns-body.mjs',
+  'ns-bodymap.mjs': 'scene/src/ns-bodymap.mjs',
+  'ns-body-arm-bridge.mjs': 'scene/src/ns-body-arm-bridge.mjs',
+  'ns-regional-layers.mjs': 'scene/src/ns-regional-layers.mjs',
+  'ns-rig.mjs': 'scene/src/ns-rig.mjs',
+  'ns-body-shape.mjs': 'scene/src/ns-body-shape.mjs',
+  'ns-math.mjs': 'scene/src/ns-math.mjs',
+  'ns-pack.mjs': 'scene/src/ns-pack.mjs',
+  'take-three.mjs': 'vendor/three.module.js',
+  'take-three-licence.txt': 'vendor/LICENSE',
+  'take-body-rig.json': 'lite/mobile-packs/BODY-RIG.json',
+  'take-body.nspack': 'lite/mobile-packs/fullbody.nspack',
+  'take-anatomy.json': 'inputs/FULLBODY-MESH-MANIFEST.json',
+  'take-arm-manifest.json': 'inputs/MESH-MANIFEST.json',
+  'take-head-manifest.json': 'packets/bodyparts3d-head-r1/HEAD-MESH-MANIFEST.json',
+  'take-face-manifest.json': 'packets/face-muscles-r1/FACE-MESH-MANIFEST.json',
+  'take-muscle-manifest.json': 'packets/missing-muscles-r1/MISSING-MUSCLES-MESH-MANIFEST.json',
+  'take-rig-credits.txt': 'CREDITS-AND-LICENCES.md',
+  'take-anatomy-credits.txt': 'packets/bodyparts3d-fullbody-r1/ATTRIBUTION-AND-LICENCES.txt'
 });
-const gameSources = fileURLToPath(new URL('../docs/previews/neurosurge/scene/src', import.meta.url));
+const gameSources = fileURLToPath(new URL('../docs/previews/neurosurge', import.meta.url));
 
 // Copy the game's take reader and its local pose dependencies. The viewer can
 // then validate historical takes offline through the same code as the game.
@@ -23,7 +43,7 @@ export const SOURCE_FILES = Object.freeze([
   'palm-model.json', 'palm-model.mjs', 'replay-view.mjs',
   'calibration-summary.json', 'calibration-view.mjs',
   'r2-replay.mjs', 'r2-calibration-state.json', 'r2-source.json', 'r2-trial-index.json',
-  'neurosurge-recording.mjs', ...Object.keys(GAME_SOURCES)
+  'neurosurge-recording.mjs', 'take-leg.mjs', 'take-leg-renderer.mjs', ...Object.keys(GAME_SOURCES)
 ]);
 const SELECTION = 'data-companion-personal-trial-replay-v1';
 const sha256 = value => createHash('sha256').update(value).digest('hex');

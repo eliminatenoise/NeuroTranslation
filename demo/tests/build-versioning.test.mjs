@@ -18,9 +18,16 @@ const expectedSources = [
   'palm-model.json', 'palm-model.mjs', 'replay-view.mjs',
   'calibration-summary.json', 'calibration-view.mjs',
   'r2-replay.mjs', 'r2-calibration-state.json', 'r2-source.json', 'r2-trial-index.json',
-  'neurosurge-recording.mjs', 'take-file.mjs', 'take-handoff.mjs', 'limb-take.mjs', 'limb-pose.mjs', 'hand-pose.mjs', 'hand.mjs'
+  'neurosurge-recording.mjs', 'take-leg.mjs', 'take-leg-renderer.mjs',
+  'take-file.mjs', 'take-handoff.mjs', 'limb-take.mjs', 'limb-pose.mjs', 'hand-pose.mjs', 'hand.mjs',
+  'view-controls.mjs', 'ns-body.mjs', 'ns-bodymap.mjs', 'ns-body-arm-bridge.mjs', 'ns-regional-layers.mjs',
+  'ns-rig.mjs', 'ns-body-shape.mjs', 'ns-math.mjs', 'ns-pack.mjs', 'take-three.mjs', 'take-three-licence.txt', 'take-body-rig.json',
+  'take-body.nspack', 'take-anatomy.json', 'take-arm-manifest.json', 'take-head-manifest.json',
+  'take-face-manifest.json', 'take-muscle-manifest.json', 'take-rig-credits.txt', 'take-anatomy-credits.txt'
 ];
 const fixtures = {
+  'take-leg.mjs': "export const openLegs = () => import('./take-leg-renderer.mjs');\n",
+  'take-leg-renderer.mjs': "import './take-three.mjs';\n export const pack = new URL('./take-body.nspack', import.meta.url);\n",
   'neurosurge-recording.mjs': "import './take-file.mjs';\n",
   'take-file.mjs': "import './limb-take.mjs'; import './limb-pose.mjs'; import './hand-pose.mjs';\n",
   'take-handoff.mjs': "import './take-file.mjs';\n",
@@ -61,7 +68,7 @@ async function fixture(label) {
   for (const file of SOURCE_FILES) {
     const path = GAME_SOURCES[file] ? join(gameSourceDir, GAME_SOURCES[file]) : join(sourceDir, file);
     await mkdir(dirname(path), {recursive:true});
-    await writeFile(path, fixtures[file]);
+    await writeFile(path, fixtures[file] ?? 'Fixture data\n');
   }
   return {root, sourceDir, gameSourceDir, outputDir};
 }
@@ -110,6 +117,9 @@ async function checkFixtureReferences(paths, manifest) {
   const gameReader = await readFile(join(paths.outputDir, outputFor(manifest, 'hand-pose.mjs')), 'utf8');
   assert.ok(reader.includes(`./${outputFor(manifest, 'take-file.mjs')}`));
   assert.ok(gameReader.includes(`./${outputFor(manifest, 'hand.mjs')}`));
+  const legs = await readFile(join(paths.outputDir,outputFor(manifest,'take-leg-renderer.mjs')),'utf8');
+  assert.ok(legs.includes(outputFor(manifest,'take-body.nspack')));
+  assert.ok(legs.includes(outputFor(manifest,'take-three.mjs')));
   const replay = await readFile(join(paths.outputDir, outputFor(manifest, 'replay-view.mjs')), 'utf8');
   assert.ok(replay.includes(outputFor(manifest, 'palm-model.mjs')));
   assert.ok(replay.includes(outputFor(manifest, 'palm-model.json')));
@@ -250,11 +260,12 @@ test('each selected input, including stable HTML, changes the whole-source ident
   const baseline = await build(paths);
   for (const source of SOURCE_FILES) {
     const path = GAME_SOURCES[source] ? join(paths.gameSourceDir, GAME_SOURCES[source]) : join(paths.sourceDir, source);
-    await writeFile(path, fixtures[source] + '\n');
+    const original = await readFile(path);
+    await writeFile(path, Buffer.concat([original,Buffer.from('\n')]));
     const changed = await build(paths);
     assert.notEqual(changed.buildId, baseline.buildId, `${source} participates in identity`);
     for (const dependency of SOURCE_FILES.filter(file => file !== 'index.html')) assert.notEqual(outputFor(changed, dependency), outputFor(baseline, dependency));
-    await writeFile(path, fixtures[source]);
+    await writeFile(path, original);
   }
 });
 

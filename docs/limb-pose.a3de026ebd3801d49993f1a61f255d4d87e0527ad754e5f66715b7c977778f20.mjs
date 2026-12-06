@@ -1,4 +1,4 @@
-import {handSelections} from './hand-pose.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs';
+import {handSelections} from './hand-pose.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
 
 // Coordinates come from the raw video bitmap. Only the on-screen preview is mirrored.
 // A frontal person's anatomical right lies to the left of the image.

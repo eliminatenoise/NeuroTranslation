@@ -386,6 +386,19 @@
           </div>
           <button id="export" class="button small secondary" disabled>Export aligned data</button>
         </div>
+        <details id="take-leg-view" class="take-leg-view" hidden>
+          <summary>View the legs in 3D</summary>
+          <p>Drag Take time to move the skeleton and the graphs to the same saved frame.</p>
+          <div class="take-leg-model"></div>
+          <p class="take-leg-status" data-leg-status></p>
+          <p class="quiet">The anatomy atlas supplies the bones. The take supplies the joint angles. Grey marks the fixed pelvis and parts with missing angles.</p>
+          <details>
+            <summary>Anatomy credits</summary>
+            <p>BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>.</p>
+            <p>The view uses simplified NeuroSurge Lite meshes packaged for the browser. It shapes the bones for the game’s reference body and positions them using the angles in the take.</p>
+            <p>The shared body rig includes data derived from Z-Anatomy under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC Attribution-ShareAlike 4.0 International</a>. <a href="./take-rig-credits.txt">NeuroSurge rig and anatomy credits</a> · <a href="./take-anatomy-credits.txt">Original BodyParts3D notice</a></p>
+          </details>
+        </details>
         <div id="report-export" hidden>
           <p id="report-status" class="message" role="status" aria-live="polite"></p>
           <button id="report-cancel" type="button" class="button small secondary" hidden>Cancel export</button>

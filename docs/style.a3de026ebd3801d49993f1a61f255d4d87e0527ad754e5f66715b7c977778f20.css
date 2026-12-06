@@ -36,6 +36,13 @@
 .playback[data-clock="take"] .playbutton { flex-basis: 44px; height: 44px; font-size: 15px; }
 .playback[data-clock="take"] .sample-timeline { flex: 1 1 0; }
 .playback[data-clock="take"] #cursor { height: 32px; }
+.take-leg-view { margin: 0 0 16px; padding: 12px 14px; border: 1px solid #d8dfdf; border-radius: 8px; }
+.take-leg-view summary { cursor: pointer; font-weight: 650; }
+.take-leg-view p { margin: .65rem 0; }
+.take-leg-model canvas { display: block; width: 100%; height: clamp(15rem, 49vw, 26rem); border-radius: 5px; background: #172627; }
+.take-leg-model canvas:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.take-leg-model button { padding: .35rem .55rem; }
+.take-leg-view a { text-underline-offset: .18em; }
 @media (min-height: 540px) {
   .take-workspace { overflow: clip; }
   .playback[data-clock="take"] { position: sticky; top: 8px; z-index: 2; }

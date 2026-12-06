@@ -6,6 +6,7 @@ import {renderMetadataReport} from './policy-report-view.mjs';
 import {createPalmReplay} from './replay-view.mjs';
 import {showCalibrationStudy} from './calibration-view.mjs';
 import {discardTemporaryReport,prepareAlignedReport} from './report-export.mjs';
+import {bindTakeLegs} from './take-leg.mjs';
 
 const $=id=>document.getElementById(id);
 const colors={neural:'#7757d8',muscle:'#cd6446',displacement:'#287dba',mechanics:'#278476'};
@@ -34,6 +35,7 @@ function message(text,error=false){$('message').textContent=text;$('message').cl
 function downloadFile(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 function download(name,value,space=2){downloadFile(name,new Blob([stringifyRecording(value,space)],{type:'application/json'}));}
 const setReplayPackets = createPalmReplay({openImport, download});
+const setTakeLegs = bindTakeLegs($('take-leg-view'));
 const exactNumber = value => Object.is(value, -0) ? '-0' : String(value);
 const timeline = () => state.aligned?.t ?? state.takeClock;
 const playbackLabel = playing => `${playing ? 'Pause' : 'Play'} ${state.takeClock ? 'movement take' : 'aligned signals'}`;
@@ -134,6 +136,7 @@ function render(){
   const all=streams();$('packet-count').textContent=`${state.packets.length} loaded`;
   const takeOnly=state.packets.length===1&&isMovementTake(state.packets[0]);
   state.takeClock=state.aligned?null:movementTakeClock(state.packets);
+  if(!state.takeClock)setTakeLegs(null);
   $('example-notice').hidden=!isExample();
   for(const kind of Object.keys(colors)){
     const ss=all.filter(s=>s.modality===kind);$(`count-${kind}`).textContent=`${ss.length} stream${ss.length===1?'':'s'}`;
@@ -329,6 +332,7 @@ function renderCursor(){
   $('cursor-time').textContent=`${displayTime} s`;
   $('cursor-time').title=`${selectedTime} s`;
   $('cursor-step').textContent=`${index+1} of ${grid.length}`;
+  if(state.takeClock)setTakeLegs(state.packets[0],index);
   for(const {marker,value,source,stream,updateInspector} of state.traces){
     const sample=stream.values[index];
     marker.style.setProperty('--sample-position',`${position}%`);
