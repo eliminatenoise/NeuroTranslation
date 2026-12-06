@@ -1,0 +1,21 @@
+# Grip through lift-off
+
+## Simple
+
+Press Play to run both grippers at once. You can stop at any time and drag the slider to examine part of the lift. Try the Recorded lift-off button. It jumps to the moment when the original object left its support. The line chart below the grippers shows how far each virtual block moved down.
+
+The left gripper starts with the block held between its jaws. The right gripper starts with a tray under the block. The tray can move away at the time recorded in the experiment. It can also move when the latest load reading reaches one newton, written as 1 N. A newton measures force. In the second setting, the latest reading is already a tenth of a second old when the decision is made.
+
+The trial menu changes the recorded lift in both views. The Gripper and friction menu changes the jaw design and how easily the pads slide on the block. The two friction settings are 0.25 and 0.85. At the lower setting the block slips more easily. Drag either gripper to rotate both views together. Press Pan to slide the view across the screen. Use the zoom buttons or pinch when using touch. Arrow keys move the view when it has focus. Reset view returns both grippers to the opening angle.
+
+The recording comes from one person who was already part of the project’s experiments. There are 18 parts of lifts here, with 768 grip commands. Each command lasts a tenth of a second. The original study measured forces on the object and recorded when the person's fingers touched it and when the object rose off its support. NeuroTranslate 0.1 used recorded scalp signals to forecast the strength of the grip. Both grippers follow the same forecast. The simulator takes the size of the load measured on the object and applies it downwards to each virtual block.
+
+Each virtual block weighs 330 grams. At the start, each jaw is already pressing on it with two newtons of force. The gripper stays mounted in one place as the jaws and block move. The block travel and the forces on the jaw pads and tray come from a physics simulation called MuJoCo. Jaw contact shows the average of the two pad forces. Grip forecast shows the saved command that drives the jaws. The physics engine advances in steps of two thousandths of a second, or 2 milliseconds. The page saves a view every 20 milliseconds and at the important events.
+
+When you pause between saved frames, the view shows the latest frame at or before the time on the slider. The motion in each gripper stops when the block has gone 30 millimetres down, or when that part of the recording ends. Its last position and simulated forces stay visible while the other view finishes. The recorded load and grip forecast still follow the slider.
+
+Without the tray, the block moved at least two millimetres before the recorded lift-off in 9 to 17 of the 18 trials. The count depended on the gripper. When the tray stayed under the block until lift-off, that early slip disappeared. When the delayed force reading controlled the tray, it moved away too soon in 15 trials and too late in three. The middle value across all 18 trials put its withdrawal 229 milliseconds before lift-off. The force can rise while the real object still rests on its support. Watching both grippers shows why the time at which support ends matters to a grip test.
+
+Save offline replay downloads the whole page with these recordings and controls included. Open the saved file in a browser to use it offline. Download replay data gives a file with the frames and their units. Anyone reading the file with a program can use the field list to tell measured force from virtual motion. This comparison uses earlier recordings in a virtual setup. A live device or a different person would need a separate test.
+
+The measured loads and event times come from WAY-EEG-GAL by Matthew David Luciw, Ewa Jarocka and Benoni Edin. This recording is shared under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The saved forecasts and simulated results are from NeuroTranslate. [Source recording](https://doi.org/10.6084/m9.figshare.988376_D255) · [Dataset paper](https://doi.org/10.1038/sdata.2014.47) · [MuJoCo contact](https://mujoco.readthedocs.io/en/stable/XMLreference.html#sensor-contact)

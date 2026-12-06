@@ -186,6 +186,32 @@
     },
     {
       "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#grip-support-replay",
+      "identifier": "grip-support-replay",
+      "name": "Compare support during lift-off",
+      "description": "Replay 18 recorded lift segments through two simulated grippers. Compare support removal at recorded lift-off or at a delayed 1 N reading.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/grip-force-timing/support/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#grip-support-results",
+      "identifier": "grip-support-results",
+      "name": "Read support replay data",
+      "description": "Recorded force and event times, EEG-derived forecasts and simulated positions and contact forces, with units and reuse terms.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/grip-force-timing/support/results.json",
+        "contentType": "application/json"
+      }
+    },
+    {
+      "@type": "ReadAction",
       "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#simulated-arm",
       "identifier": "simulated-arm",
       "name": "Read the simulated arm results",
