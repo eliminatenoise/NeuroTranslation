@@ -1,3 +1,4 @@
+import {createPoseChannel} from './camera/pose-channel.mjs';
 import {createPointView} from './camera/point-view.mjs';
 import {bindPersonalHand} from './joint/untimed-hand/camera-session.mjs';
 // Opt-in control. No camera, worker, or model asset is opened during construction.
@@ -774,7 +775,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       await video.play();
       if (current !== session) return;
       clearTimeout(session.workerDeadline);
-      const worker = new Worker(new URL('./camera/pose-worker.js', import.meta.url));
+      const worker = createPoseChannel();
       session.worker = worker;
       const trackerFailed = () => failed(session, 'Camera off. The local tracker could not run. Check browser WebGL support and the preview files.');
       worker.onerror = trackerFailed;
@@ -816,7 +817,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
           preview.draw(data.limbPaths, result, ...session.frameSize, paths);
           feedback.show(choices[limb].parts, observed, tracked, false, limb === 'bodyPose' ? session.knees : null);
           take.observe(tracked, capturedAt, false, data.wrists, data.armGeometry);
-          show(handTrackingMessages[data.handStatus] ?? trackingMessage(result), true);
+          const message = handTrackingMessages[data.handStatus] ?? trackingMessage(result);
+          if (status.textContent !== message) status.textContent = message;
           watchFrame(session, capturedAt);
           waitForFrame(session);
         }

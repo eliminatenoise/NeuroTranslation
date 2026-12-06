@@ -1,3 +1,4 @@
+import {createPoseChannel} from '../camera/pose-channel.mjs';
 // One local tracker and one transferred bitmap per active source.
 import {cameraImageClock} from './live-clock.mjs';
 
@@ -139,7 +140,7 @@ export function captureSource({kind,video,clip,stills,capturePresentation,follow
     if(closed) return;
     if(kind!=='stills' && !video.requestVideoFrameCallback) throw Error('This browser cannot read decoded video timestamps. Choose timestamped stills.');
     onStatus('Opening the pose tracker on this device…');
-    worker=new Worker(new URL('../camera/pose-worker.js',import.meta.url));
+    worker=createPoseChannel();
     await callWorker({type:'init'});
     if (closed) return;
     if(kind==='stills') {
