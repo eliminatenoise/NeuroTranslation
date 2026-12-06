@@ -5,7 +5,7 @@
   <title>NeuroTranslator</title>
   <meta name="description" content="Inspect and align neural, muscle, movement and mechanics recordings. Keep their clocks, units and provenance in view.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b5bff'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial,sans-serif' font-size='46' font-weight='700' fill='white'%3EN%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.css">
+  <link rel="stylesheet" href="style.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.css">
 <link rel="describedby" type="application/json" title="Machine-readable resources (JSON)" href="https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json">
 </head>
 <body>
@@ -381,7 +381,7 @@
         <div class="playback" id="playback" hidden>
           <button id="play" class="playbutton" disabled aria-label="Play aligned signals">▶</button>
           <div class="sample-timeline">
-            <div class="sample-time"><label for="cursor">Aligned time</label><span id="cursor-time"></span><span id="cursor-step"></span></div>
+            <div class="sample-time"><label for="cursor" id="cursor-label">Aligned time</label><span id="cursor-time"></span><span id="cursor-step"></span></div>
             <input type="range" id="cursor" min="0" max="0" step="1" value="0" disabled>
           </div>
           <button id="export" class="button small secondary" disabled>Export aligned data</button>
@@ -547,6 +547,6 @@
     document.getElementById("study-choice-label").hidden = false;
     showStudy();
   </script>
-  <script type="module" src="app.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs"></script>
+  <script type="module" src="app.daa9488ca54364beeae8d29f1bcee70cc923fea8a27f3c49b5809d1b885fb0b5.mjs"></script>
 </body>
 </html>

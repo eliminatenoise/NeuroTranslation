@@ -160,6 +160,27 @@ export function isMovementTake(recording) {
     dataset.recordingId === dataset.id && dataset.timebase === `${dataset.id}-elapsed`;
 }
 
+/** A take can share a cursor only when every channel has the same saved times. */
+export function movementTakeClock(packets) {
+  if (packets.length !== 1 || !isMovementTake(packets[0])) return null;
+  const [reference, ...others] = packets[0].streams;
+  const clock = reference?.t;
+  return clock?.length && others.every(stream =>
+    stream.t.length === clock.length && stream.t.every((time, index) => time === clock[index]))
+    ? clock : null;
+}
+
+/** Select the last saved frame at or before an elapsed time. */
+export function elapsedFrame(clock, elapsed) {
+  let lower = 0, upper = clock.length;
+  while (lower < upper) {
+    const middle = Math.floor((lower + upper) / 2);
+    if (clock[middle] <= elapsed) lower = middle + 1;
+    else upper = middle;
+  }
+  return Math.max(0, lower - 1);
+}
+
 /** Save originals and enough information to rebuild the view. The saved file
  * does not include computed samples and never needs permission to run a model. */
 export function makeSession(sourcePackets, alignment, cursor) {
@@ -167,7 +188,10 @@ export function makeSession(sourcePackets, alignment, cursor) {
     stepSeconds: alignment.stepSeconds, maxGapSeconds: alignment.maxGapSeconds,
     method: alignment.method, cursor,
   } : null;
-  return { schemaVersion: 1, kind: SESSION_KIND, sourcePackets, view };
+  const clock = !alignment && movementTakeClock(sourcePackets);
+  const takePosition = clock && Number.isSafeInteger(cursor) && cursor > 0 && cursor < clock.length
+    ? { takeCursor: cursor } : {};
+  return { schemaVersion: 1, kind: SESSION_KIND, sourcePackets, view, ...takePosition };
 }
 
 /** Accept a source packet or reopen a saved session from its source samples.
@@ -189,7 +213,12 @@ export function parseRecordingFile(text, {recognizeMovementTake = false} = {}) {
   if (packets.reduce((count, packet) => count + packet.streams.length, 0) > LIMITS.maxStreams) {
     fail(`This browser preview supports ${LIMITS.maxStreams} selected streams. Import a session with fewer streams.`);
   }
-  if (file.view === null) return { session: { packets, aligned: null, cursor: 0 } };
+  if (file.view === null) {
+    const clock = movementTakeClock(packets);
+    const cursor = clock && Number.isSafeInteger(file.takeCursor) && file.takeCursor > 0 && file.takeCursor < clock.length
+      ? file.takeCursor : 0;
+    return { session: { packets, aligned: null, cursor } };
+  }
   if (!isObject(file.view) || !Number.isSafeInteger(file.view.cursor) || file.view.cursor < 0) {
     fail('The saved session needs a valid position on the aligned timeline.');
   }

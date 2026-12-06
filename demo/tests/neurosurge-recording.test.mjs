@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import test, {after} from 'node:test';
 import {build} from '../build.mjs';
-import {assessCompatibility, examplePacket, isMovementTake, makeSession, parseRecordingFile, stringifyRecording} from '../src/core.mjs';
+import {assessCompatibility, elapsedFrame, examplePacket, isMovementTake, makeSession, movementTakeClock, parseRecordingFile, stringifyRecording} from '../src/core.mjs';
 import {encodeNamedTake} from '../../docs/previews/neurosurge/scene/src/camera/take-file.mjs';
 
 const work = await mkdtemp(join(tmpdir(), 'neurotranslator-take-'));
@@ -44,6 +44,30 @@ test('a legacy take retains its original clock, missing samples and signed angle
   assert.notEqual(movementTakePacket(raw.replace('Turn and stand','Turn and sit')).dataset.id,packet.dataset.id);
   const saved = stringifyRecording(makeSession([packet],null,0));
   assert.deepEqual(parseRecordingFile(saved).session.packets,[packet]);
+});
+
+test('take playback uses the saved times and restores an original frame in a session', () => {
+  const packet = movementTakePacket(kneeTake());
+  const clock = movementTakeClock([packet]);
+  assert.equal(clock, packet.streams[0].t);
+  assert.deepEqual([0,.109,.11,.22,.311125,.40].map(time => elapsedFrame(clock,time)),[0,0,1,1,2,2]);
+  const last = parseRecordingFile(stringifyRecording(makeSession([packet],null,2))).session;
+  assert.equal(last.cursor,2);
+  assert.equal(last.aligned,null);
+  assert.deepEqual(last.packets,[packet]);
+  const old = makeSession([packet],null,0);
+  assert.ok(!Object.hasOwn(old,'takeCursor'));
+  assert.equal(parseRecordingFile(stringifyRecording(old)).session.cursor,0);
+  assert.equal(parseRecordingFile(stringifyRecording({...old,takeCursor:200})).session.cursor,0);
+});
+
+test('time axes that disagree keep independent inspection', () => {
+  const packet = movementTakePacket(kneeTake());
+  const split = structuredClone(packet);
+  split.streams.push({...split.streams[0],id:'other-knee',t:[.0255,.12,.311125]});
+  assert.equal(movementTakeClock([split]),null);
+  assert.equal(movementTakeClock([packet,examplePacket()]),null);
+  assert.equal(parseRecordingFile(stringifyRecording({...makeSession([split],null,0),takeCursor:2})).session.cursor,0);
 });
 
 test('version 2 stores independent finger channels without filling a missing side or finger', () => {

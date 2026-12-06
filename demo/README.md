@@ -34,7 +34,9 @@ The app checks that a file is well formed. It cannot check that what the file sa
 
 ## Look at the samples as they were stored
 
-Open **Inspect original samples** under a trace. The slider steps through one stream at a time, at the timestamps the file holds, so uneven gaps look uneven. A gap in the source reads **Missing in source**. If the recordings are lined up, choose **Show original samples** first.
+When a NeuroSurge take shows **Take time**, move that slider or any trace’s **Inspect original samples** slider. Both select the same saved instant across the graphs. [Simple guide](docs/movement-take-simple.md) · [Technical guide](docs/movement-take-technical.md)
+
+For recordings with independent clocks, open **Inspect original samples** under a trace. Its slider steps through that stream at the times saved in the file. A gap reads **Missing in source**. If the recordings are lined up, choose **Show original samples** first.
 
 ## Line recordings up
 
