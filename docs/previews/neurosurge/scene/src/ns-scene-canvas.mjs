@@ -1,5 +1,5 @@
 import { mobileDisplay, nativePixelRatio } from './ns-mobile-display.mjs';
-import { fillMobileTriangle } from './ns-mobile-raster.mjs';
+import { allocateSpanRaster, fillMobileTriangle, prepareSpanRaster } from './ns-mobile-raster.mjs';
 import { BRAIN_FLESH_LOOK } from './ns-brain-ink.mjs';
 import { brainGapCut } from './ns-brain-gap.mjs';
 import { ACTIVATION_WAVE_SECONDS, activationWaveGain, activationWaveMask, activationWaveRadius } from './ns-activation-wave.mjs';
@@ -116,6 +116,7 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
   const ctx = screen.getContext('2d', { alpha: false });
   if (!ctx) throw Error('Canvas 2D is unavailable.');
   const mobile = mobileDisplay(doc.defaultView);
+  let prepareSpans = mobile, pendingSpanBuffers = false;
   let packedPixels = null;
   const capabilities = {
     isWebGL2: false,
@@ -212,10 +213,18 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
       let nextImage, nextPackedPixels, nextDepth, nextMotorMask;
       // Keep the current image and surface usable if the new buffers cannot be allocated.
       try {
-        nextImage = ctx.createImageData(nextWidth, nextHeight);
-        nextPackedPixels = new Uint32Array(nextImage.data.buffer, nextImage.data.byteOffset, pixelCount);
-        nextDepth = new Float32Array(pixelCount);
-        nextMotorMask = new Uint8Array(pixelCount);
+        const native = mobile && allocateSpanRaster(nextWidth, nextHeight, doc.defaultView.ImageData);
+        if (native) {
+          nextImage = native.image;
+          nextPackedPixels = native.colour;
+          nextDepth = native.depth;
+          nextMotorMask = native.mask;
+        } else {
+          nextImage = ctx.createImageData(nextWidth, nextHeight);
+          nextPackedPixels = new Uint32Array(nextImage.data.buffer, nextImage.data.byteOffset, pixelCount);
+          nextDepth = new Float32Array(pixelCount);
+          nextMotorMask = new Uint8Array(pixelCount);
+        }
       } catch {
         return false;
       }
@@ -1024,6 +1033,20 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     if (!camera.parent && camera.matrixWorldAutoUpdate) camera.updateMatrixWorld();
     pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     frustum.setFromProjectionMatrix(pv);
+    if (pendingSpanBuffers) {
+      pendingSpanBuffers = false;
+      const accelerated = allocateSpanRaster(w, h, doc.defaultView.ImageData);
+      if (accelerated) {
+        accelerated.colour.set(packedPixels);
+        accelerated.depth.set(zbuf);
+        accelerated.mask.set(motorMask);
+        image = accelerated.image;
+        rgba = image.data;
+        packedPixels = accelerated.colour;
+        zbuf = accelerated.depth;
+        motorMask = accelerated.mask;
+      }
+    }
     area();
     if (api.autoClear) {
       const paintedRoom = paintExam(scene,camera);
@@ -1066,6 +1089,13 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     }
     jobCamera = null;
     ctx.putImageData(image, 0, 0);
+    if (prepareSpans) {
+      prepareSpans = false;
+      const view = doc.defaultView;
+      view.requestAnimationFrame(() => view.setTimeout(() => {
+        prepareSpanRaster(doc)?.then(ready => { pendingSpanBuffers = ready; });
+      }, 0));
+    }
   }
   const api = {
     isCanvasSceneRenderer: true,
