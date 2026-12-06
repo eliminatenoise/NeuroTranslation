@@ -17,6 +17,19 @@
   "potentialAction": [
     {
       "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#movement-take",
+      "identifier": "movement-take",
+      "name": "Inspect a saved NeuroSurge movement take",
+      "description": "In NeuroTranslator choose Import recordings and open a JSON file downloaded from Named takes in NeuroSurge. The viewer reads versions 1 to 3 on this device. The traces show estimated game poses and missing values on the take's elapsed clock.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
       "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#models",
       "identifier": "models",
       "name": "Browse the public model directory",

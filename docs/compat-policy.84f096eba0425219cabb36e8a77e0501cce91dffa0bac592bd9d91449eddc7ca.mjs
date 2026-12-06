@@ -18,18 +18,18 @@
  * Every external value is copied once into a plain snapshot (no getter is ever invoked);
  * all later logic reads only the snapshot.
  */
-import { canonicalJson, sha256Hex } from './hash.1125feee2e16edc9b284782ea6e5332d3155b33ee9e22ec8904543b9bf6595ae.mjs';
+import { canonicalJson, sha256Hex } from './hash.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
 import {
   MODALITIES, ORIGINS, NEURAL_DIVISIONS, NEURAL_DIRECTIONS, FRAME_KINDS, SPLITS, NEGATIVE_CONTROL_KINDS,
   RIGHTS_STATUSES, REDISTRIBUTION, MISSING_ENCODINGS, PURPOSES, RESAMPLE_METHODS, NON_CAUSAL_METHODS,
   ADMISSIBLE_EVIDENCE, INADMISSIBLE_EVIDENCE, REGISTRY_CLAIMS, MEASUREMENTS, UNITS, DIMENSIONS,
   AMBIGUOUS_UNITS, TIME_UNIT_DIVISORS, UNKNOWN_WORDS, PAIRING_FIELD_NAMES, ADJACENT_KINDS,
   SIMULATION_ACTUATIONS, JOINT_LEVEL_ACTUATIONS, namesSoftwareLicence, isLicencePlaceholder, SIDES, TRANSFORM_TYPES, HANDEDNESS_CHANGING_TRANSFORMS,
-} from './vocabulary.1125feee2e16edc9b284782ea6e5332d3155b33ee9e22ec8904543b9bf6595ae.mjs';
-import { REASONS, SEVERITY_RANK, DECISION_BY_RANK } from './reasons.1125feee2e16edc9b284782ea6e5332d3155b33ee9e22ec8904543b9bf6595ae.mjs';
+} from './vocabulary.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
+import { REASONS, SEVERITY_RANK, DECISION_BY_RANK } from './reasons.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
 
-export { REASONS, OWNERS } from './reasons.1125feee2e16edc9b284782ea6e5332d3155b33ee9e22ec8904543b9bf6595ae.mjs';
-export * as vocabulary from './vocabulary.1125feee2e16edc9b284782ea6e5332d3155b33ee9e22ec8904543b9bf6595ae.mjs';
+export { REASONS, OWNERS } from './reasons.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
+export * as vocabulary from './vocabulary.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
 
 export const POLICY = Object.freeze({ id: 'neurotranslate-0.0-compatibility-policy', release: 'r1', version: '1.3.0', descriptorVersion: 1 });
 export const DECISIONS = Object.freeze(['compatible', 'unverified', 'unsupported', 'rejected']);

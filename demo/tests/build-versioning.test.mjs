@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, symlink, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
-import {basename, join} from 'node:path';
+import {basename, dirname, join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {build, SOURCE_FILES} from '../build.mjs';
+import {build, GAME_SOURCES, SOURCE_FILES} from '../build.mjs';
 
 const ownedScratch = await mkdtemp(join(tmpdir(), 'neurotranslate-build-versioning-'));
 after(() => rm(ownedScratch, {recursive: true, force: true}));
@@ -17,9 +17,16 @@ const expectedSources = [
   'hash.mjs', 'reasons.mjs', 'vocabulary.mjs',
   'palm-model.json', 'palm-model.mjs', 'replay-view.mjs',
   'calibration-summary.json', 'calibration-view.mjs',
-  'r2-replay.mjs', 'r2-calibration-state.json', 'r2-source.json', 'r2-trial-index.json'
+  'r2-replay.mjs', 'r2-calibration-state.json', 'r2-source.json', 'r2-trial-index.json',
+  'neurosurge-recording.mjs', 'take-file.mjs', 'limb-take.mjs', 'limb-pose.mjs', 'hand-pose.mjs', 'hand.mjs'
 ];
 const fixtures = {
+  'neurosurge-recording.mjs': "import './take-file.mjs';\n",
+  'take-file.mjs': "import './limb-take.mjs'; import './limb-pose.mjs'; import './hand-pose.mjs';\n",
+  'limb-take.mjs': "import './limb-pose.mjs';\n",
+  'limb-pose.mjs': "import './hand-pose.mjs';\n",
+  'hand-pose.mjs': "import '../joint/fingers/hand.mjs';\n",
+  'hand.mjs': "export const hand = 'ready';\n",
   'report-export.mjs': 'export const prepareAlignedReport = async () => null;\n',
   'r2-replay.mjs': "import './palm-model.mjs'; export const scoreR2Replay = () => null;\n",
   'r2-calibration-state.json': '{"kind":"build-test-state"}\n',
@@ -47,10 +54,15 @@ const fixtures = {
 async function fixture(label) {
   const root = await mkdtemp(join(scratch, `${label}-`));
   const sourceDir = join(root, 'src');
+  const gameSourceDir = join(root, 'game');
   const outputDir = join(root, 'dist');
   await mkdir(sourceDir);
-  for (const file of SOURCE_FILES) await writeFile(join(sourceDir, file), fixtures[file]);
-  return {root, sourceDir, outputDir};
+  for (const file of SOURCE_FILES) {
+    const path = GAME_SOURCES[file] ? join(gameSourceDir, GAME_SOURCES[file]) : join(sourceDir, file);
+    await mkdir(dirname(path), {recursive:true});
+    await writeFile(path, fixtures[file]);
+  }
+  return {root, sourceDir, gameSourceDir, outputDir};
 }
 
 function outputFor(manifest, source) {
@@ -67,13 +79,14 @@ async function checkManifest(paths, manifest) {
   assert.deepEqual((await readdir(paths.outputDir)).sort(), [...manifest.files.map(file => file.output), 'build-manifest.json'].sort());
   const saved = await readFile(join(paths.outputDir, 'build-manifest.json'), 'utf8');
   assert.deepEqual(JSON.parse(saved), manifest);
-  assert.ok(saved.length < 7000 + 4 * 360, 'manifest is compact');
+  assert.ok(saved.length < 256 + expectedSources.length * 380, 'manifest is compact');
   assert.ok(!saved.includes(scratch) && !saved.includes(paths.root) && !saved.includes('/home/'), 'no local absolute paths');
   for (const file of manifest.files) {
     assert.equal(file.source, basename(file.source));
     assert.equal(file.output, basename(file.output));
     assert.ok((await lstat(join(paths.outputDir, file.output))).isFile());
-    const source = await readFile(join(paths.sourceDir, file.source));
+    const source = await readFile(GAME_SOURCES[file.source]
+      ? join(paths.gameSourceDir, GAME_SOURCES[file.source]) : join(paths.sourceDir, file.source));
     const output = await readFile(join(paths.outputDir, file.output));
     assert.equal(hash(source), file.sourceSha256);
     assert.equal(source.length, file.sourceBytes);
@@ -81,13 +94,21 @@ async function checkManifest(paths, manifest) {
     assert.equal(output.length, file.outputBytes);
     if (file.source !== 'index.html') assert.ok(file.output.includes(`.${manifest.buildId}.`));
     let restored = output.toString('utf8');
-    for (const dependency of manifest.files) restored = restored.replaceAll(dependency.output, dependency.source);
+    for (const dependency of manifest.files) {
+      if (file.source === 'hand-pose.mjs' && dependency.source === 'hand.mjs') {
+        restored = restored.replaceAll(`./${dependency.output}`, '../joint/fingers/hand.mjs');
+      } else restored = restored.replaceAll(dependency.output, dependency.source);
+    }
     assert.equal(restored, source.toString('utf8'), 'only selected reference substitutions alter source bytes');
   }
   assert.ok(!(await readdir(paths.root)).some(name => name.startsWith('.dist-')), 'no staged/backup siblings remain');
 }
 
 async function checkFixtureReferences(paths, manifest) {
+  const reader = await readFile(join(paths.outputDir, outputFor(manifest, 'neurosurge-recording.mjs')), 'utf8');
+  const gameReader = await readFile(join(paths.outputDir, outputFor(manifest, 'hand-pose.mjs')), 'utf8');
+  assert.ok(reader.includes(`./${outputFor(manifest, 'take-file.mjs')}`));
+  assert.ok(gameReader.includes(`./${outputFor(manifest, 'hand.mjs')}`));
   const replay = await readFile(join(paths.outputDir, outputFor(manifest, 'replay-view.mjs')), 'utf8');
   assert.ok(replay.includes(outputFor(manifest, 'palm-model.mjs')));
   assert.ok(replay.includes(outputFor(manifest, 'palm-model.json')));
@@ -227,11 +248,12 @@ test('each selected input, including stable HTML, changes the whole-source ident
   const paths = await fixture('each-input');
   const baseline = await build(paths);
   for (const source of SOURCE_FILES) {
-    await writeFile(join(paths.sourceDir, source), fixtures[source] + '\n');
+    const path = GAME_SOURCES[source] ? join(paths.gameSourceDir, GAME_SOURCES[source]) : join(paths.sourceDir, source);
+    await writeFile(path, fixtures[source] + '\n');
     const changed = await build(paths);
     assert.notEqual(changed.buildId, baseline.buildId, `${source} participates in identity`);
     for (const dependency of SOURCE_FILES.filter(file => file !== 'index.html')) assert.notEqual(outputFor(changed, dependency), outputFor(baseline, dependency));
-    await writeFile(join(paths.sourceDir, source), fixtures[source]);
+    await writeFile(path, fixtures[source]);
   }
 });
 

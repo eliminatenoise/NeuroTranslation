@@ -5,7 +5,7 @@
   <title>NeuroTranslator</title>
   <meta name="description" content="Inspect and align neural, muscle, movement and mechanics recordings. Keep their clocks, units and provenance in view.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b5bff'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial,sans-serif' font-size='46' font-weight='700' fill='white'%3EN%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.1125feee2e16edc9b284782ea6e5332d3155b33ee9e22ec8904543b9bf6595ae.css">
+  <link rel="stylesheet" href="style.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.css">
 <link rel="describedby" type="application/json" title="Machine-readable resources (JSON)" href="https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json">
 </head>
 <body>
@@ -489,6 +489,7 @@
   <dialog id="import-dialog" aria-labelledby="import-dialog-title">
     <form id="import-form"><div class="dialog-heading"><div><p class="eyebrow">LOCAL FILE IMPORT</p><h2 id="import-dialog-title">Add a recording</h2></div><button type="button" id="import-close" class="closebutton" aria-label="Close import">×</button></div>
       <p class="quiet">Choose a recording or a file from <strong>Save session</strong>. A session restores its source samples and the selected position on an aligned timeline. For CSV, fill in the fields below. Leave unknown identity fields blank.</p>
+      <p class="study-import-hint">For a NeuroSurge movement take, choose the JSON you downloaded from <strong>Named takes</strong>. Each trace shows the game’s estimates and any gaps in tracking.</p>
       <p class="study-import-hint">For an original CEMHSEY two-finger pinch <code>.mat</code> file, <a href="./cemhsey-arrays/index.html" data-pages-href="./cemhsey-arrays/index.html">open the pinch reader</a>.</p>
       <label class="filedrop">Choose JSON or CSV<input id="file" type="file" accept=".json,.csv,application/json,text/csv" required></label>
       <div id="csv-fields" class="form-grid" hidden>
@@ -546,6 +547,6 @@
     document.getElementById("study-choice-label").hidden = false;
     showStudy();
   </script>
-  <script type="module" src="app.1125feee2e16edc9b284782ea6e5332d3155b33ee9e22ec8904543b9bf6595ae.mjs"></script>
+  <script type="module" src="app.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs"></script>
 </body>
 </html>

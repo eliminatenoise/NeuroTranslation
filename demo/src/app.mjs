@@ -1,4 +1,4 @@
-import {LIMITS,SESSION_FILE_LIMIT,parseRecordingFile,makeSession,parseCsv,validatePacket,combinePackets,summarizePackets,alignPackets,examplePacket,stringifyRecording} from './core.mjs';
+import {LIMITS,SESSION_FILE_LIMIT,parseRecordingFile,makeSession,parseCsv,validatePacket,combinePackets,summarizePackets,alignPackets,examplePacket,stringifyRecording,isMovementTake} from './core.mjs';
 import {normalizeFinite,buildPlotSegments} from './plot.mjs';
 import {toPolicyEnvelope} from './packet-policy-bridge.mjs';
 import {evaluate as evaluateMetadata} from './compat-policy.mjs';
@@ -129,6 +129,7 @@ function renderMetadata(){
 }
 function render(){
   const all=streams();$('packet-count').textContent=`${state.packets.length} loaded`;
+  const takeOnly=state.packets.length===1&&isMovementTake(state.packets[0]);
   $('example-notice').hidden=!isExample();
   for(const kind of Object.keys(colors)){
     const ss=all.filter(s=>s.modality===kind);$(`count-${kind}`).textContent=`${ss.length} stream${ss.length===1?'':'s'}`;
@@ -138,8 +139,13 @@ function render(){
   for(const p of state.packets){
     const card=element('article','recording-card'),top=element('div','recording-top');top.append(element('h3','',p.dataset.name));
     const remove=element('button','remove-recording','×');remove.setAttribute('aria-label',`Remove ${p.dataset.name}`);remove.addEventListener('click',()=>{state.packets=state.packets.filter(x=>x!==p);clearAlignment();render();message('Recording removed.');});top.append(remove);card.append(top);
-    card.append(element('p','',p.dataset.origin==='constructed_example'?'Constructed software example':`${p.dataset.organism||'Unknown organism'} · subject: ${p.dataset.subjectId||'unknown'}`));
-    card.append(element('p','',`Clock: ${p.dataset.timebase||'unknown'}`));
+    if(isMovementTake(p)){
+      card.append(element('p','','NeuroSurge movement take · game pose estimates'));
+      card.append(element('p','','Clock starts when the take begins'));
+    }else{
+      card.append(element('p','',p.dataset.origin==='constructed_example'?'Constructed software example':`${p.dataset.organism||'Unknown organism'} · subject: ${p.dataset.subjectId||'unknown'}`));
+      card.append(element('p','',`Clock: ${p.dataset.timebase||'unknown'}`));
+    }
     const dots=element('div','type-dots');for(const modality of [...new Set(p.streams.map(s=>s.modality))]){const dot=element('span');dot.style.background=colors[modality];dot.title=modality;dots.append(dot);}card.append(dots);
     card.append(element('p','',`${p.streams.length} ${p.streams.length===1?'stream':'streams'} · ${p.streams.reduce((n,s)=>n+s.t.length,0).toLocaleString()} samples`));
     card.append(element('p','',`Partition: ${p.dataset.split||'unspecified'} · ${p.dataset.license||'permission unspecified'}`));
@@ -155,10 +161,13 @@ function render(){
   if(unspecified){const row=element('div','regionrow');row.append(element('span','','Region undeclared'),element('span','',`${unspecified} streams`));$('neural-coverage').append(row);}
   $('alignment-warnings').replaceChildren();
   const warnings=state.packets.length?summarizePackets(state.packets).warnings:[];
-  $('alignment-warnings').hidden=!warnings.length;
-  if(warnings.length){$('alignment-warnings').append(element('strong','','Check the recording metadata'));const list=element('ul');for(const warning of warnings)list.append(element('li','',warning));$('alignment-warnings').append(list);}
+  $('alignment-warnings').hidden=takeOnly||!warnings.length;
+  if(!takeOnly&&warnings.length){$('alignment-warnings').append(element('strong','','Check the recording metadata'));const list=element('ul');for(const warning of warnings)list.append(element('li','',warning));$('alignment-warnings').append(list);}
   const aligned=Boolean(state.aligned);$('mode-badge').textContent=aligned?'Aligned samples':'Original samples';
-  $('alignment-caption').textContent=aligned?`${isExample()?'Example clock':'Declared common clock'} · ${state.aligned.t.length.toLocaleString()} points · ${$('method').selectedOptions[0].textContent}`:'Each trace uses its own declared clock. Cross-dataset synchronization has not been established.';
+  let caption='Each trace uses its own declared clock. Cross-dataset synchronization has not been established.';
+  if(aligned)caption=`${isExample()?'Example clock':'Declared common clock'} · ${state.aligned.t.length.toLocaleString()} points · ${$('method').selectedOptions[0].textContent}`;
+  else if(takeOnly)caption='Times are seconds from the start of the take. Breaks mark missing estimates.';
+  $('alignment-caption').textContent=caption;
   const sampleCount=state.aligned?.t.length??0;
   $('playback').hidden=!aligned;
   $('show-originals').hidden=!aligned;
@@ -167,7 +176,9 @@ function render(){
   $('cursor').max=Math.max(0,sampleCount-1);
   renderReportControls();
   $('save-session').disabled=!all.length;
-  $('align').disabled=!all.length;
+  for(const id of ['method','step','max-gap'])$(id).parentElement.hidden=takeOnly;
+  $('align').hidden=takeOnly;
+  $('align').disabled=takeOnly||!all.length;
   renderMetadata();renderTraces();setReplayPackets(state.packets);
 }
 function appendOriginalInspector(trace, plot, stream, name) {
@@ -257,7 +268,8 @@ function renderTraces(){
       head.append(reading);
     }
     trace.append(plot);
-    const time=state.aligned?state.aligned.t:s.t;const clock=s.dataset?.timebase||'declared packet clock';
+    const time=state.aligned?state.aligned.t:s.t;
+    const clock=isMovementTake(s)?'Elapsed time in this take':s.dataset?.timebase||'declared packet clock';
     const sourceName = state.packets.length > 1 ? recordingName + ' · ' : '';
     trace.append(element('p','trace-clock',`${sourceName}${time[0].toFixed(3)}–${time.at(-1).toFixed(3)} s · ${clock}${s.frame?` · frame: ${s.frame}`:''}`));
     if(!state.aligned) appendOriginalInspector(trace,plot,s,name);
@@ -377,16 +389,21 @@ $('import-form').addEventListener('submit',async event=>{
       const f=fields;
       packet=parseCsv(text,{dataset:{id:f.datasetId,name:f.name,sourceUrl:f.sourceUrl,license:f.license,organism:f.organism,subjectId:f.subjectId,recordingId:f.recordingId,task:f.task,timebase:f.timebase,split:f.split},stream:{id:`${f.datasetId}-${f.modality}`,modality:f.modality,region:f.modality==='neural'?(f.region||undefined):undefined,label:f.label,unit:f.unit,frame:f.frame||undefined,origin:f.origin}});
     }else{
-      const result=parseRecordingFile(text);
+      const result=parseRecordingFile(text,{recognizeMovementTake:true});
       if(result.session){reopenSession(result.session);return;}
-      packet=result.packet;
+      if(result.movementTake){
+        const {movementTakePacket}=await import('./neurosurge-recording.mjs');
+        if(revision!==importRevision||!$('import-dialog').open)return;
+        packet=movementTakePacket(text);
+      }else packet=result.packet;
     }
     const kept=isBuiltInExample()?[]:state.packets;
     if(kept.some(p=>p.dataset.id===packet.dataset.id))throw new Error('That dataset ID is already loaded. Remove it first or use a distinct ID.');
     const prospective=[...kept,packet];
     if(prospective.reduce((n,p)=>n+p.streams.length,0)>LIMITS.maxStreams)throw new Error('This browser preview supports 64 selected streams. Import a smaller channel selection.');
     combinePackets(prospective); // Enforce aggregate byte/row/identity bounds before mutating UI state.
-    state.packets=prospective;clearAlignment();finishImport();message('Recording imported. Inspect its metadata, then align compatible recordings.');
+    state.packets=prospective;clearAlignment();finishImport();
+    message(isMovementTake(packet)?'Movement take imported. Choose Inspect original samples to read the saved estimates.':'Recording imported. Inspect its metadata, then align compatible recordings.');
   }catch(error){if(revision===importRevision&&$('import-dialog').open)$('import-error').textContent=error.message||String(error);}
 });
 $('align').addEventListener('click',align);

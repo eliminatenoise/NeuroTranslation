@@ -1,6 +1,6 @@
 /** Apply fixed R1 parameters to archived, source-qualified R2 packets. */
-import { sha256Hex } from './hash.1125feee2e16edc9b284782ea6e5332d3155b33ee9e22ec8904543b9bf6595ae.mjs';
-import { eegReplaySupport, validateEegReplayModel } from './palm-model.1125feee2e16edc9b284782ea6e5332d3155b33ee9e22ec8904543b9bf6595ae.mjs';
+import { sha256Hex } from './hash.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
+import { eegReplaySupport, validateEegReplayModel } from './palm-model.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
 
 const {
   OFFSETS, STEP_MS, TOLERANCE_MS, NOMINAL_LEAD_MS, FRAME, ReplayInputError, requireInput,

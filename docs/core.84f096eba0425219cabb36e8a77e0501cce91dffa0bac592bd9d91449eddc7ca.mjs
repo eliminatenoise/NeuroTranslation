@@ -11,6 +11,7 @@ export const LIMITS = Object.freeze({ maxBytes: 5 * 1024 * 1024, maxRows: 50000,
 // Keep the existing packet and grid limits after parsing the outer file.
 export const SESSION_FILE_LIMIT = 2 * LIMITS.maxBytes + 1024;
 const SESSION_KIND = 'neurotranslator-session';
+export const MOVEMENT_TAKE_PROVENANCE = 'neurosurge-game-pose-v1';
 export const MODALITIES = Object.freeze(['neural', 'muscle', 'displacement', 'mechanics']);
 export const NEURAL_REGIONS = Object.freeze(['brain', 'spinal', 'peripheral', 'autonomic', 'visceral']);
 export const ORIGINS = Object.freeze(['measured', 'derived', 'inferred', 'simulated']);
@@ -151,6 +152,14 @@ function importedPacket(packet, byteLength) {
   return { ...packet, importInfo: { format: 'json', byteLength, ...countsFor(packet.streams) } };
 }
 
+/** Identify the estimates produced by the take converter when a session is reopened. */
+export function isMovementTake(recording) {
+  const dataset = recording?.dataset;
+  return dataset?.movementTake?.format === MOVEMENT_TAKE_PROVENANCE &&
+    dataset.origin === 'inferred' && /^neurosurge-[a-f0-9]{64}$/u.test(dataset.id) &&
+    dataset.recordingId === dataset.id && dataset.timebase === `${dataset.id}-elapsed`;
+}
+
 /** Save originals and enough information to rebuild the view. The saved file
  * does not include computed samples and never needs permission to run a model. */
 export function makeSession(sourcePackets, alignment, cursor) {
@@ -161,14 +170,16 @@ export function makeSession(sourcePackets, alignment, cursor) {
   return { schemaVersion: 1, kind: SESSION_KIND, sourcePackets, view };
 }
 
-/** Accept a single source packet or a session created by this app. Rebuild an
- * aligned session from validated sources instead of trusting saved results. */
-export function parseRecordingFile(text) {
+/** Accept a source packet or reopen a saved session from its source samples.
+ * The browser can opt into routing movement takes to the game's separate reader. */
+export function parseRecordingFile(text, {recognizeMovementTake = false} = {}) {
   if (typeof text !== 'string' || encoder.encode(text).byteLength > SESSION_FILE_LIMIT) {
     fail('The file exceeds the browser limit for a saved session.');
   }
   let file;
   try { file = JSON.parse(text); } catch { fail('The JSON could not be read. Check commas, quotes and brackets.'); }
+  if (recognizeMovementTake && file?.format === 'neurosurge.take' &&
+      file?.kind !== SESSION_KIND && file?.schemaVersion !== 1) return {movementTake: true};
   if (file?.kind !== SESSION_KIND) {
     const byteLength = assertTextSize(text, 'The JSON file');
     return { packet: importedPacket(file, byteLength) };

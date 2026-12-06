@@ -489,6 +489,7 @@
   <dialog id="import-dialog" aria-labelledby="import-dialog-title">
     <form id="import-form"><div class="dialog-heading"><div><p class="eyebrow">LOCAL FILE IMPORT</p><h2 id="import-dialog-title">Add a recording</h2></div><button type="button" id="import-close" class="closebutton" aria-label="Close import">×</button></div>
       <p class="quiet">Choose a recording or a file from <strong>Save session</strong>. A session restores its source samples and the selected position on an aligned timeline. For CSV, fill in the fields below. Leave unknown identity fields blank.</p>
+      <p class="study-import-hint">For a NeuroSurge movement take, choose the JSON you downloaded from <strong>Named takes</strong>. Each trace shows the game’s estimates and any gaps in tracking.</p>
       <p class="study-import-hint">For an original CEMHSEY two-finger pinch <code>.mat</code> file, <a href="https://eliminatenoise.github.io/NeuroTranslation/cemhsey-arrays/" data-pages-href="./cemhsey-arrays/index.html">open the pinch reader</a>.</p>
       <label class="filedrop">Choose JSON or CSV<input id="file" type="file" accept=".json,.csv,application/json,text/csv" required></label>
       <div id="csv-fields" class="form-grid" hidden>

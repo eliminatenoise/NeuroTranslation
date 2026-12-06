@@ -2,17 +2,27 @@ import {constants} from 'node:fs';
 import {lstat, mkdtemp, open, realpath, rename, rm, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {basename, dirname, extname, isAbsolute, join, relative, resolve} from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 
-// This is the reviewed selection for the existing data companion, not the game.
-// New production inputs require an explicitly reviewed extension of this list.
+export const GAME_SOURCES = Object.freeze({
+  'take-file.mjs': 'camera/take-file.mjs',
+  'limb-take.mjs': 'camera/limb-take.mjs',
+  'limb-pose.mjs': 'camera/limb-pose.mjs',
+  'hand-pose.mjs': 'camera/hand-pose.mjs',
+  'hand.mjs': 'joint/fingers/hand.mjs'
+});
+const gameSources = fileURLToPath(new URL('../docs/previews/neurosurge/scene/src', import.meta.url));
+
+// Copy the game's take reader and its local pose dependencies. The viewer can
+// then validate historical takes offline through the same code as the game.
 export const SOURCE_FILES = Object.freeze([
   'app.mjs', 'core.mjs', 'datasets.json', 'index.html', 'plot.mjs', 'style.css', 'report-export.mjs',
   'packet-policy-bridge.mjs', 'policy-report-view.mjs', 'compat-policy.mjs',
   'hash.mjs', 'reasons.mjs', 'vocabulary.mjs',
   'palm-model.json', 'palm-model.mjs', 'replay-view.mjs',
   'calibration-summary.json', 'calibration-view.mjs',
-  'r2-replay.mjs', 'r2-calibration-state.json', 'r2-source.json', 'r2-trial-index.json'
+  'r2-replay.mjs', 'r2-calibration-state.json', 'r2-source.json', 'r2-trial-index.json',
+  'neurosurge-recording.mjs', ...Object.keys(GAME_SOURCES)
 ]);
 const SELECTION = 'data-companion-personal-trial-replay-v1';
 const sha256 = value => createHash('sha256').update(value).digest('hex');
@@ -40,12 +50,15 @@ async function outputExists(path) {
   }
 }
 
-async function readSources(sourceDir) {
+async function readSources(sourceDir, gameSourceDir) {
   const files = [];
   for (const source of SOURCE_FILES) {
-    const path = join(sourceDir, source);
+    const gamePath = GAME_SOURCES[source];
+    const path = gamePath ? join(gameSourceDir, gamePath) : join(sourceDir, source);
     const info = await lstat(path);
-    if (!info.isFile() || info.isSymbolicLink()) throw new Error(`Selected source must be a regular file: ${source}`);
+    if (!info.isFile() || info.isSymbolicLink() || (gamePath && await realpath(path) !== path)) {
+      throw new Error(`Selected source must be a regular file: ${source}`);
+    }
     const handle = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW);
     try {
       if (!(await handle.stat()).isFile()) throw new Error(`Selected source is not a regular file: ${source}`);
@@ -79,7 +92,7 @@ function quotedEnd(text, start) {
 
 // Literal import/export specifiers and fetch/new URL arguments only. A small
 // lexer keeps comments, unrelated strings, regexes and template text intact.
-function rewriteModule(text, mapping) {
+function rewriteModule(text, mapping, aliases = new Map()) {
   const edits = [];
   function scan(start, interpolation = false) {
     const previous = [];
@@ -99,7 +112,7 @@ function rewriteModule(text, mapping) {
         const localCall = (call === 'import' || call === 'fetch') && callOwner !== '.' && callOwner !== '?.';
         const urlCall = call === 'URL' && callOwner === 'new';
         if (directImport || localCall || urlCall) {
-          const replacement = rewriteURL(value, mapping, call === 'fetch' || urlCall);
+          const replacement = aliases.get(value) ?? rewriteURL(value, mapping, call === 'fetch' || urlCall);
           if (replacement !== value) edits.push({start: at + 1, end: end - 1, replacement});
         }
         previous.push('literal'); at = end; continue;
@@ -168,13 +181,15 @@ function rewriteHTML(text, mapping, pages) {
 }
 
 /** Replace one owned output directory. Enable pages links when publishing alongside the wrist previews. */
-export async function build({sourceDir = 'src', outputDir = 'dist', pages = false} = {}) {
-  sourceDir = resolve(sourceDir); outputDir = resolve(outputDir);
-  if (containsPath(sourceDir, outputDir) || containsPath(outputDir, sourceDir)) throw new Error('Source and output directories must not overlap.');
+export async function build({sourceDir = 'src', gameSourceDir = gameSources, outputDir = 'dist', pages = false} = {}) {
+  sourceDir = resolve(sourceDir); gameSourceDir = resolve(gameSourceDir); outputDir = resolve(outputDir);
+  if ([sourceDir, gameSourceDir].some(path => containsPath(path, outputDir) || containsPath(outputDir, path))) {
+    throw new Error('Source and output directories must not overlap.');
+  }
   await plainDirectory(sourceDir);
   await plainDirectory(dirname(outputDir));
   await outputExists(outputDir);
-  const files = await readSources(sourceDir);
+  const files = await readSources(sourceDir, gameSourceDir);
   const selection = pages ? `${SELECTION}-pages` : SELECTION;
   const buildId = identity(files, selection);
   const mapping = new Map(files.map(({source}) => [source, extname(source) === '.html' ? source : `${basename(source, extname(source))}.${buildId}${extname(source)}`]));
@@ -183,7 +198,9 @@ export async function build({sourceDir = 'src', outputDir = 'dist', pages = fals
     if (/\.(html|mjs)$/.test(file.source)) {
       const text = bytes.toString('utf8');
       if (!Buffer.from(text).equals(bytes)) throw new Error(`Selected text must be valid UTF-8: ${file.source}`);
-      bytes = Buffer.from(extname(file.source) === '.html' ? rewriteHTML(text, mapping, pages) : rewriteModule(text, mapping));
+      const aliases = file.source === 'hand-pose.mjs'
+        ? new Map([['../joint/fingers/hand.mjs', `./${mapping.get('hand.mjs')}`]]) : undefined;
+      bytes = Buffer.from(extname(file.source) === '.html' ? rewriteHTML(text, mapping, pages) : rewriteModule(text, mapping, aliases));
     }
     return {...file, output: mapping.get(file.source), outputBytes: bytes};
   });
@@ -194,7 +211,7 @@ export async function build({sourceDir = 'src', outputDir = 'dist', pages = fals
   try {
     for (const file of outputs) await writeFile(join(stage, file.output), file.outputBytes, {flag: 'wx'});
     await writeFile(join(stage, 'build-manifest.json'), `${JSON.stringify(manifest)}\n`, {flag: 'wx'});
-    if (identity(await readSources(sourceDir), selection) !== buildId) throw new Error('Selected source changed during build; output was not replaced.');
+    if (identity(await readSources(sourceDir, gameSourceDir), selection) !== buildId) throw new Error('Selected source changed during build; output was not replaced.');
     if (await outputExists(outputDir)) {
       backup = `${stage}-previous`;
       await rename(outputDir, backup);
