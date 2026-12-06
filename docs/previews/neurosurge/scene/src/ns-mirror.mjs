@@ -347,7 +347,8 @@ export function mirrorReflectionPlacement({ body, eye, foremostM = null, clearan
   if (view !== null && view !== undefined) {
     k = Number.isFinite(view.magnifyBy) && view.magnifyBy > 0 ? view.magnifyBy : 1;
     const dropM = Number.isFinite(view.dropM) ? view.dropM : 0, nearerM = Number.isFinite(view.nearerM) ? view.nearerM : 0;
-    centre = [centre[0] - n[0] * nearerM, centre[1] - dropM, centre[2] - n[2] * nearerM];
+    centre = view.centreM ? vec3(view.centreM, 'view.centreM')
+      : [centre[0] - n[0] * nearerM, centre[1] - dropM, centre[2] - n[2] * nearerM];
     matrix = multiply(translation(centre), multiply(uniformScale(k), multiply(reflectionMatrix(n), translation(scale(c0, -1)))));
   }
   const toward = scale(n, -1).map(v => v + 0);

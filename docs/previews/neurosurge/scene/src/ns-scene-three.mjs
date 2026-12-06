@@ -192,7 +192,7 @@ import * as NsColors from './ns-colors.mjs';
 // R5-scene: the 3D compass arrows (R5-arrows) and the mirror body's placement, transform and orbit (R5-mirror).
 import * as NsArrows from './ns-arrows3d.mjs';
 import * as NsMirror from './ns-mirror.mjs';
-import { eyeDolly, followReach } from './ns-camera.mjs'; // 18 November 2026, late (package FLAT): the arrows' reference view is the eye view's camera; 20 November (hunt 6): the outside camera's reach
+import { eyeDolly, followReach, playerViewHalfHeight } from './ns-camera.mjs';
 import * as RayBvh from './ns-raybvh.mjs';
 import * as NsCollide from './ns-collide.mjs';
 import { readAppliedArmPose } from './ns-body-arm-bridge.mjs';
@@ -5538,7 +5538,22 @@ export function createScene({
   // the brain as the room sees it: the middle and the half sizes of its sample points (source mm, kept per set of
   // samples), and from them each frame its place in the world and the matrix from the world into its own measure
   const roomBrain = { src: null, c: [0, 0, 0], h: [1, 1, 1], at: [0, 0, 0, 0], shape: new Float32Array(9) }, roomMirror = [0, 0, 0, 0];
-  const camera = new THREE.PerspectiveCamera(fovYDeg, 1, near, far);
+  // The engineering view retains its perspective camera. Ordinary play uses the same
+  // world coordinates and render pipeline with a constant-scale projection.
+  const camera = new class extends THREE.PerspectiveCamera {
+    setFixedScale(on) {
+      if (Boolean(this.isOrthographicCamera) === on) return;
+      this.isOrthographicCamera = on;
+      this.isPerspectiveCamera = !on;
+      this.updateProjectionMatrix();
+    }
+    updateProjectionMatrix() {
+      if (!this.isOrthographicCamera) return super.updateProjectionMatrix();
+      const h = playerViewHalfHeight(this.aspect), w = h * this.aspect;
+      this.projectionMatrix.makeOrthographic(-w, w, h, -h, this.near, this.far, this.coordinateSystem);
+      this.projectionMatrixInverse.copy(this.projectionMatrix).invert();
+    }
+  }(fovYDeg, 1, near, far);
   let eyeFovY = fovYDeg; // the eye view's own angle (the view from outside may use another: setCameraPose)
   camera.rotation.set(0, 0, 0, 'YXZ');
   scene.add(camera); // the camera must be in the scene graph for its children (the arm) to render
@@ -9236,11 +9251,15 @@ export function createScene({
       ? cameraProjectionPlan.brainMatrix : brainGroup.matrixWorld.elements;
     // R5-scene (D18 / D19): distances from the RENDER camera (the eye in first person) to the brain and the mirror body.
     const cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
+    const observer = camera.matrixWorld.elements;
     let dMax = 0, dMin = Infinity;
     for (let i = 0; i < P.length; i += 3) {
       const x = e[0] * P[i] + e[4] * P[i + 1] + e[8] * P[i + 2] + e[12], y = e[1] * P[i] + e[5] * P[i + 1] + e[9] * P[i + 2] + e[13], z = e[2] * P[i] + e[6] * P[i + 1] + e[10] * P[i + 2] + e[14];
       const d = Math.hypot(x - cx, y - cy, z - cz);
-      if (d > dMax) dMax = d; if (d < dMin) dMin = d;
+      const depth = camera.isOrthographicCamera
+        ? -((x - cx) * observer[8] + (y - cy) * observer[9] + (z - cz) * observer[10]) : d;
+      if (d > dMax) dMax = d;
+      if (depth < dMin) dMin = depth;
     }
     cameraRange.brainFarM = dMax; cameraRange.brainNearM = dMin;
     let fFar = dMax;
@@ -9432,6 +9451,7 @@ export function createScene({
       camMul.nearM = Number.isFinite(pose.nearM) && pose.nearM > 0 ? pose.nearM : null;
     }
 
+    camera.setFixedScale(pose?.orthographic === true);
     const viewAwayM = camPose && !pose.fixedObserver ? outsideMirrorAwayM(camPose.position) : 0;
     const viewOutside = camPose && !pose.fixedObserver ? camPose.blend : 0;
     if (Math.abs(viewAwayM - mirror.viewAwayM) > 1e-4 || Math.abs(viewOutside - (mirror.viewOutside || 0)) > 1e-4) { mirror.viewAwayM = viewAwayM; mirror.viewOutside = viewOutside; if (mirror.transform) applyMirror(); }
@@ -10462,30 +10482,7 @@ export function createScene({
     return raycaster.intersectObjects(rayTargets || glass, false).length > 0;
   }
 
-  /** Project named world points to viewport fractions: { name: { x: 0..1 left->right, y: 0..1 top->bottom, visible,
-   * front } }. front (A2-render R1) is false for points behind the camera, whose x/y are not meaningful. */
-  let limbOffsetY = 0;
-  // Shift the sensor window vertically without changing camera position, orientation, focal length or resolution.
-  // Three's projection and inverse projection are shared by WebGL, the software renderer and mouse picking.
-  function frameLimbAtHeight(point, top = 0.25) {
-    if (typeof camera.setViewOffset !== 'function' || typeof camera.clearViewOffset !== 'function') return 0;
-    if (!point) {
-      if (limbOffsetY !== 0) camera.clearViewOffset();
-      limbOffsetY = 0;
-      return 0;
-    }
-    camera.updateMatrixWorld(true);
-    scratch.set(...point).applyMatrix4(camera.matrixWorldInverse);
-    if (!Number.isFinite(scratch.z) || scratch.z >= -Math.max(camera.near, 0.03)) return limbOffsetY;
-    scratch.applyMatrix4(camera.projectionMatrix);
-    if (!Number.isFinite(scratch.y) || !Number.isFinite(scratch.x)) return limbOffsetY;
-    const correction = (1 - scratch.y) / 2 - top;
-    if (Math.abs(correction) > 1e-7) {
-      limbOffsetY += correction;
-      camera.setViewOffset(camera.aspect, 1, 0, limbOffsetY, camera.aspect, 1);
-    }
-    return limbOffsetY;
-  }
+  /** Project named world points to viewport fractions. */
   function projectWorld(points) {
     const out = {};
     for (const [name, p] of Object.entries(points || {})) {
@@ -14674,7 +14671,8 @@ export function createScene({
       // the hands), not only of the start pose, so no reachable pose ever meets its own reflection.
       const drawnF = Number.isFinite(ex.foremostM) ? ex.foremostM : null, reachF = Number.isFinite(mirror.reachForemostM) ? mirror.reachForemostM : null;
       const foremostM = drawnF === null ? reachF : reachF === null ? drawnF : Math.max(drawnF, reachF);
-      mirror.placement = NsMirror.mirrorReflectionPlacement({ body: mirror.body, eye, foremostM, reach: mirror.reachSphere, view: NsMirror.MIRROR_NEAR }); // 18 November 2026, late: the near view
+      const view = camera.isOrthographicCamera ? { magnifyBy: .50, centreM: [.65, -1.035, -1.93] } : NsMirror.MIRROR_NEAR;
+      mirror.placement = NsMirror.mirrorReflectionPlacement({ body: mirror.body, eye, foremostM, reach: mirror.reachSphere, view });
       mirror.measured = { ms: Math.round((nowMs() - t0) * 10) / 10, foremostPointM: ex.foremostPoint, drawnForemostM: drawnF, reachForemostM: reachF, meshesRead: ex.meshesRead, vertices: ex.vertices, bodyPoseSerial, armPoseSerial };
       mirror.state = mirror.state ? NsMirror.placeMirror(mirror.state, mirror.placement) : NsMirror.createMirrorState(mirror.placement);
       mirror.planeSerial++;
@@ -14942,10 +14940,7 @@ export function createScene({
     if (!mirrorRoot.visible || !(cssW > 0 && cssH > 0)) return null;
     camera.updateMatrixWorld(true);
     mirrorRoot.updateMatrixWorld(true);
-    pv.set((x / cssW) * 2 - 1, 1 - (y / cssH) * 2, 0.5).unproject(camera);
-    rayDir.copy(pv).sub(camera.position).normalize();
-    rayOrigin.copy(camera.position);
-    raycaster.set(rayOrigin, rayDir);
+    setScreenRay(x, y);
     const hits = raycaster.intersectObjects([...mirrorBodyGroup.children, ...mirrorArmGroup.children], false);
     if (!hits.length) return null;
     const o = hits[0].object, u = o.userData || {}, arm = mirrorArmGroup.children.includes(o);
@@ -15027,15 +15022,16 @@ export function createScene({
   /** 24 November 2026 (ns-app FREE_AIM, section 206): the ray from the camera through CSS point (x, y), world metres:
    * { origin: [x, y, z], dir: [x, y, z] (unit) } or null. The same ray controlLayersAt picks along, so that with a free
    * pointer the look's own classifier can be asked about what is drawn under the pointer. */
-  const aimRayPoint = new THREE.Vector3(), aimRayDir = new THREE.Vector3();
+  const pointerNdc = new THREE.Vector2();
+  function setScreenRay(x, y) {
+    raycaster.setFromCamera(pointerNdc.set(x * 2 / cssW - 1, 1 - y * 2 / cssH), camera);
+    return raycaster.ray;
+  }
   function rayAt(x, y) {
     if (!(cssW > 0 && cssH > 0 && Number.isFinite(x) && Number.isFinite(y))) return null;
     camera.updateMatrixWorld(true);
-    aimRayPoint.set((x / cssW) * 2 - 1, 1 - (y / cssH) * 2, 0.5).unproject(camera);
-    aimRayDir.copy(aimRayPoint).sub(camera.position);
-    if (!(aimRayDir.lengthSq() > 0)) return null;
-    aimRayDir.normalize();
-    return { origin: [camera.position.x, camera.position.y, camera.position.z], dir: [aimRayDir.x, aimRayDir.y, aimRayDir.z] };
+    const ray = setScreenRay(x, y);
+    return { origin: ray.origin.toArray(), dir: ray.direction.toArray() };
   }
   function controlLayersAt(x, y) {
     if (!(cssW > 0 && cssH > 0 && Number.isFinite(x) && Number.isFinite(y))) return null;
@@ -15043,8 +15039,7 @@ export function createScene({
     // The world matrices as the renderer will use them (it updates the same way); the brain and the mirror body forced, as
     // their picks always were (their matrices are set directly), then the camera's own.
     scene.updateMatrixWorld(); brainGroup.updateMatrixWorld(true); mirrorRoot.updateMatrixWorld(true); camera.updateMatrixWorld(true);
-    pv.set((x / cssW) * 2 - 1, 1 - (y / cssH) * 2, 0.5).unproject(camera);
-    rayDir.copy(pv).sub(camera.position).normalize(); rayOrigin.copy(camera.position); raycaster.set(rayOrigin, rayDir);
+    const { origin: rayOrigin, direction: rayDir } = setScreenRay(x, y);
     // The left arm is skinned on the CPU: its bounding spheres are brought up to date first, so a moved muscle is found.
     for (const m of muscles) { try { if (!armSkinSphere(m)) computeSphereExact(m.mesh.geometry); } catch { /* keep the old sphere */ } } // R558 (P2): Three's sphere, exact (18 November: a widened sparse one when skinned on the graphics card)
     const shown = o => { for (let p = o; p; p = p.parent) if (p.visible === false) return false; return true; };
@@ -17193,7 +17188,7 @@ export function createScene({
     cachedArrowsState,
     setGlowLinks, setTissueMotion,
     glowLinkState,
-    setCameraPose, frameLimbAtHeight, releaseCameraProjectionPlan, abandonCameraProjectionPlan, muscleAt,
+    setCameraPose, releaseCameraProjectionPlan, abandonCameraProjectionPlan, muscleAt,
     cameraState,
     setMirrorView,
     /** R5-mirror's name for it (development check 4.1: scene.setMirror(NM.mirrorTransform(state))). */
@@ -17779,6 +17774,10 @@ export function createHud(hudRoot) {
           if (key === 'orientationLabels') orientText[k].long = v[k]; else orientText[k].short = v[k];
           showOrientText(k, orientText[k].shortWanted);
         }
+      } else if (key === 'crosshairPosition') {
+        const x = v ? `${v[0] * 100}%` : '', y = v ? `${v[1] * 100}%` : '';
+        if (cross.style.left !== x) cross.style.left = x;
+        if (cross.style.top !== y) cross.style.top = y;
       } else if (key === 'crosshairActive' || key === 'crosshairHold' || key === 'crosshairAway') {
 
         // (white on nothing, the accent colour while something is held).

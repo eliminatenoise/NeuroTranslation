@@ -538,6 +538,8 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     const support=room.uniforms.uRoom.value.w;
     const clip=room.uniforms.uExamClip?.value.elements||pv.elements;
     const eye=room.uniforms.uRoomEye?.value||camera.position;
+    const parallel = camera.isOrthographicCamera && !room.uniforms.uExamClip;
+    const cameraBack = camera.matrixWorld.elements;
     if(examCache&&examCache.scene===scene&&examCache.w===w&&examCache.h===h&&
         examCache.support===support&&examCache.clip.every((v,i)=>v===clip[i])) {
       packedPixels.set(examCache.pixels);return true;
@@ -547,11 +549,14 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     const project=([x,y,z])=>{
       y+=support;
       return [clip[0]*x+clip[4]*y+clip[8]*z+clip[12],clip[1]*x+clip[5]*y+clip[9]*z+clip[13],
-              clip[3]*x+clip[7]*y+clip[11]*z+clip[15]];
+              parallel ? cameraBack[8]*(eye.x-x)+cameraBack[9]*(eye.y-y)+cameraBack[10]*(eye.z-z)
+                : clip[3]*x+clip[7]*y+clip[11]*z+clip[15]];
     };
     for(const f of room.faces) {
       const n=f.normal,a=f.points[0];
-      if(n[0]*(eye.x-a[0])+n[1]*(eye.y-support-a[1])+n[2]*(eye.z-a[2])<=0)continue;
+      const facing = parallel ? n[0]*cameraBack[8]+n[1]*cameraBack[9]+n[2]*cameraBack[10]
+        : n[0]*(eye.x-a[0])+n[1]*(eye.y-support-a[1])+n[2]*(eye.z-a[2]);
+      if(facing<=0)continue;
       const points=f.points.map(project), near=Math.max(.001,camera.near);
       const clipped=[];
       for(let i=0;i<points.length;i++){
@@ -563,7 +568,7 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
         }
       }
       if(clipped.length<3)continue;
-      const xy=p=>[(p[0]/p[2]+1)*w*.5,(1-p[1]/p[2])*h*.5];
+      const xy=p=>{ const k=parallel?1:p[2]; return [(p[0]/k+1)*w*.5,(1-p[1]/k)*h*.5]; };
       const ramp=roomRamp(f);
       let y0=0,y1=0;
       if(ramp.length>1) {
@@ -978,7 +983,7 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     if (!g.boundingSphere) g.computeBoundingSphere();
     sphere.copy(g.boundingSphere).applyMatrix4(matrix);
     if (o.frustumCulled && !frustum.intersectsSphere(sphere)) return;
-    const dist = Math.max(camera.near, sphere.center.distanceTo(camera.position));
+    const dist = camera.isOrthographicCamera ? 1 : Math.max(camera.near, sphere.center.distanceTo(camera.position));
     const projectedSize = ((mobile ? cssH : h) * sphere.radius * Math.abs(camera.projectionMatrix.elements[5])) / dist;
     const start = Math.max(sub ? subStart ?? 0 : 0, g.drawRange.start, 0),
       end = Math.min(

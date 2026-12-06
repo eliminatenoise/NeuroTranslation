@@ -646,33 +646,38 @@ export function createCameraState({ view = 'first' } = {}) {
 const checkState = s => { if (!s || s.kind !== 'ns-camera-state') fail('camera_state', 'state must come from createCameraState / toggleView / syncView / stepCamera'); return s; };
 
 /** Sample the starting eye once. The playing camera never follows the animated anatomy. */
+// Fit the reachable limbs in the smallest viewport. A single scale then serves both views.
+export function playerViewHalfHeight(aspect) {
+  return Math.max(1.06, 1.12 / Math.max(0.01, aspect));
+}
+
 export function createPlayerCamera(eye, initialLook) {
   const startingEye = vec3(eye, 'starting eye position');
-  const stand = eyeDolly(initialLook);
-  // Set the opening eye position once. Keep the same lens and camera location during manual look.
+  const start = lookOf(initialLook, 'starting look');
+  function preset(yaw, pitch, aim, clearance) {
+    const direction = Object.freeze(gazeDirection(yaw, pitch));
+    const position = Object.freeze(aim.map((value, i) => value - clearance * direction[i]));
+    return Object.freeze({ position, yaw, pitch, direction });
+  }
   return Object.freeze({
-    first: Object.freeze(startingEye.map((value, i) => value + stand.offset[i])),
-    centre: Object.freeze(followCentre(startingEye, LEVEL_AHEAD)),
-    distanceM: THIRD_PERSON.distanceM
+    first: preset(start.yaw, -35 * DEG, [startingEye[0], startingEye[1] - .39, startingEye[2] - .29], 2.30),
+    third: preset(start.yaw - 7 * DEG, -41 * DEG, [startingEye[0] - .11, startingEye[1] - .38, startingEye[2] - .35], 2.55)
   });
 }
 
-/** Direct look from a fixed eye-view position, or a constant-distance orbit requested by the player. */
+/** Play uses two fixed viewpoints. The controller's aim is separate from the lens. */
 export function playerCameraPose(state, camera, look, bodyLook = look) {
   const s = checkState(state);
-  const { yaw, pitch } = lookOf(look, 'player look');
   const thirdPerson = s.view === 'third';
-  const direction = gazeDirection(yaw, pitch);
-  const position = thirdPerson ? camera.centre.map((value, i) => value - camera.distanceM * direction[i]) : camera.first;
+  const { position, yaw, pitch, direction } = camera[s.view];
   const progress = thirdPerson ? 1 : 0;
   return {
     view: s.view, progress, blend: progress, moving: false, firstPerson: !thirdPerson, thirdPerson,
     position, yaw, pitch, direction, bodyLook, gazeLook: { yaw, pitch }, gazeRay: { origin: position, dir: direction },
-    silentGaze: s.arrived === true, fixedObserver: true, headInPlace: progress, faceGhost: 1 - progress,
+    silentGaze: s.arrived === true, fixedObserver: true, orthographic: true,
+    headInPlace: progress, faceGhost: 1 - progress,
     overBrainSeeThrough: 1 - progress, nearM: FIRST_PERSON.nearM, fovScale: 1,
-    farExtraM: thirdPerson ? camera.distanceM : 0,
-    ...(thirdPerson ? { orbitCentre: camera.centre, boom: { distance: camera.distanceM, pushed: false, blocked: false },
-      viewFovYDeg: THIRD_PERSON.followFovYDeg } : {})
+    farExtraM: 0
   };
 }
 

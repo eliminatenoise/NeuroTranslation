@@ -234,26 +234,23 @@ const part = (text, need = null) => ({ text, need });
 const STEP_TABLE = [
   // 20 November 2026: a look turns the head and neck and then the eyes; it no longer turns the chest or bends the trunk
   // (ns-app LOOK_BENDS_TRUNK false since 19 November, headPoseForLook).
-  { head: 'Look around.', parts: [part('You see through the eyes of a body that lies back in one place, as on a sofa. It has no skin, just ' +
-    'bones and muscles. Move the pointer to look around. On touch, drag on empty space. As you look, the head and neck turn, and past their reach the eyes turn further.')],
-  intro: [part('Move the pointer to look around. On touch, drag on empty space. Your body shows its bones and muscles.')] },
-  // 19 November 2026 (the view holds the chosen limb, ns-app LIMB_KEYS.view; in the eye view only: holdCarries)
-  { head: 'Your limbs.', parts: [part('One limb is always the chosen one: your left arm at the start. Press 1, 2, 3 or 4 to choose ' +
-    'your left arm, left leg, right leg or right arm. In the eye view the chosen limb goes with your view, and W, A, S and D ' +
-    'move its hand or foot. Your view turns only when the hand or foot would leave the picture.')],
-  intro: [part('Keys 1 to 4 choose a limb; in the eye view it goes with your view, and W, A, S and D move its hand or foot. Tap Space twice: all four limbs turn once. Hold the second press for half-speed turns. Release to stop.')] },
+  { head: 'Aim a limb', parts: [part('Move the pointer or drag empty space on a touchscreen to aim the selected limb. Press E to switch between two fixed views.')],
+    intro: [part('Move the pointer to aim. Press E to switch views.')] },
+  { head: 'Move your limbs', parts: [part('Press 1, 2, 3 or 4 to choose the left arm, left leg, right leg or right arm. ' +
+    'W reaches along the limb and S draws it back. A and D swing it sideways.')],
+    intro: [part('Keys 1 to 4 choose a limb. W/S reach out and draw in. A/D swing sideways. Tap Space twice to turn all four limbs.')] },
 
   // and that each half mainly moves the other side (HONESTY.crown and HONESTY.leftArmRightHalf say both in full).
   { head: 'The brain.', parts: [
-    part('A giant brain floats in front of you. Its coloured band is the motor strip: a simplified map of the areas that ' +
+    part('The brain sits beside the player’s body. Its coloured band is the motor strip: a simplified map of the areas that ' +
       'send movement signals to muscles. You see it from above, turned to face you: its front is at the bottom, so the ' +
       'brain’s right half is on your left. Each half mainly moves the other side of your body. When an area switches on, ' +
       'it and the muscles it moves glow in its colour, on your body and on the mirror body.'),
-    part('A cone of light in that colour joins them (a picture, not a nerve).', 'glow')],
+    part('A single strand of light shows the connection.', 'glow')],
   intro: [part('The coloured band across the brain is the motor strip (a simplified map). The brain faces you (its eyeballs ' +
     'are at the bottom), so its right half is on your left. Each half of the brain mainly moves the opposite side of your ' +
     'body: the areas on your left move your left side. Each motor area has its own colour: switched on, it and its muscles glow in that colour.'),
-    part('A cone of light in that colour joins them (a picture, not a nerve).', 'glow')] },
+    part('A single strand of light shows the connection.', 'glow')] },
 
   { head: 'A map of the body.', parts: [
     part('Along the strip, from the top middle of the brain down each side: leg (toes to hip), trunk, arm (shoulder to ' +
@@ -266,15 +263,15 @@ const STEP_TABLE = [
 
 
   // 24 November 2026 (ns-app FREE_AIM, section 206): the pointer is free at the start and is the aim: "point at", not
-  // "rest your look on" (with the mouse captured the mark at the middle of the picture does the pointing).
+  // "rest your look on" (with the mouse captured the aiming mark does the pointing).
   { head: 'Switch areas on.', parts: [part('Point at a motor area to move its body part. Click to repeat the movement. ' +
     'The part contracts, then goes back to where it was, unlit: a rule of this game, not something measured. Click a ' +
-    'muscle on either body to switch on its motor area. With the mouse captured, the mark at the middle of the picture does the pointing.')],
+    'muscle on either body to switch on its motor area. With the mouse captured, the aiming mark does the pointing.')],
   intro: [part('Point at a motor area and its movement happens at once: the part contracts, then returns to where it was. Click to do it again. The left and right arrow keys step to the next area.')] },
 
   // limb chooses it; ns-app LIMB_PUSH and LIMB_BLOCK (sections 174, 185, 194, 195): the moved limb pushes the others and
   // stops against one that cannot give way (hunt H3); ns-reference-graph CARRY_THROUGH: a carried thing goes through anything.
-  { head: 'Hold and carry.', parts: [part('Space takes hold of the brain or the mirror body; turn your view to carry it. ' +
+  { head: 'Hold and carry.', parts: [part('Space takes hold of the brain or the mirror body; move the pointer to carry it. ' +
     'A carried thing goes through you and through anything. Space on one of your own limbs only chooses that limb. ' +
     'Press on a limb and drag to turn or bend it. The limb you move pushes your other limbs aside and stops against ' +
     'one that cannot give way; it can sink in a few centimetres first.')],
@@ -283,16 +280,16 @@ const STEP_TABLE = [
   { head: 'Turn the brain.', parts: [part('Drag the brain sideways to turn it. Drag up or down to tilt it.')],
   intro: [part('Drag the brain to see it from another side.')] },
   { head: 'See your body.', parts: [
-    part('Look down to see your trunk, your legs and your feet. Your face and back are on the mirror body: it copies yours.'),
+    part('Your limbs and torso are in front of you. The mirror body copies their movement.'),
 
     part('The outer muscles are lifted out a little, like in a Body Worlds exhibit, so you can see the deeper ones.', 'bodyWorlds'),
     part('The “What is happening” card explains each area you look at or click.')],
-  intro: [part('Your right arm reaches forward at the lower right. Look down for your legs and feet. Your face and back are on the mirror body.'),
+  intro: [part('Your body is in the middle. The mirror body copies its movement.'),
     part('The outer muscles are lifted a little to show the deeper ones.', 'bodyWorlds')] },
 
-  { head: 'See your back.', need: 'thirdPerson', parts: [part('Press E to see your body from behind (third person). ' +
+  { head: 'Outside view', need: 'thirdPerson', parts: [part('Press E to see your body from behind (third person). ' +
     'Press E again to go back to your own eyes.')],
-  intro: [part('Press E to see your back (third person). Press E again to go back.')] },
+  intro: [part('Press E for the outside view (third person). Press E again to go back.')] },
 
   { head: 'The mirror body.', need: 'mirror', parts: [part('In front of you sits a mirror image of your body, as in a ' +
     'real mirror. It copies everything your body does. Click its muscles, hold Space on it to carry it, or drag it to turn or tilt it.')],
@@ -305,22 +302,22 @@ const STEP_TABLE = [
 
 // R (toggleInfoDetail: read, more, off), M (EMAP, section 192) and Esc (pausedNote: Esc again keeps the pointer free).
 const CONTROL_TABLE = [
-  ['Mouse / trackpad', 'move the pointer to look around. Your head and neck turn, and past their reach your eyes turn further. As you look up or down in the eye view, the chosen limb goes with your view'],
+  ['Mouse / trackpad', 'move the pointer to aim the selected limb'],
   ['1 to 4', 'choose a limb: 1 left arm, 2 left leg, 3 right leg, 4 right arm. The chosen limb lights up.'],
   ['Double click', 'off the motor areas: choose the next limb; keep the second click held to keep stepping'],
   ['W / S', 'W reaches the chosen limb\'s hand or foot straight out from its shoulder or hip; S draws it straight back in'],
   ['A / D', 'swing the chosen limb to your left or right without changing its bend'],
-  ['Point / Click', 'point at a motor area: its part contracts, then returns. Click to do it again. A click never closes a hand. With the mouse captured, the mark at the middle of the picture does the pointing.'],
+  ['Point / Click', 'point at a motor area: its part contracts, then returns. Click to do it again. A click never closes a hand. With the mouse captured, the aiming mark does the pointing.'],
   ['Click a muscle', 'on your body or the mirror body: switches on the brain area that moves it'],
   ['Left / Right', 'step your look to the next motor area on that side (hold the key to keep stepping)'],
   // 25 November 2026 (ns-controls LOOK_KEY; hunt of update 78, finding 3: no key turned the look)
-  ['Up / Down', 'look a little up or down (hold to keep going); in the eye view the chosen limb follows'],
+  ['Up / Down', 'raise or lower the selected limb at the shoulder or hip'],
   ['Press and drag', 'on the brain or the mirror body: turn it. On a limb: sideways turns it, up bends and down straightens it (on your right hand it bends the wrist). That limb becomes the chosen one.'],
-  ['Hold Space', 'on the brain or the mirror body: take hold. Turn your view to carry it; W and S move it farther or nearer, A and D sideways. Let go to leave it there. On one of your limbs Space only chooses it. While Space is down, both hands close and the toes curl.'],
+  ['Hold Space', 'on the brain or the mirror body: take hold. Move the pointer to carry it. W and S move it farther or nearer, A and D sideways. Let go to leave it there. On one of your limbs Space only chooses it. While Space is down, both hands close and the toes curl.'],
   ['Tap Space', 'keep a grip. Press and release once more to let go'],
   ['Double-tap Space', 'all four limbs turn once: the arms turn over (palms up or down) and the legs turn the feet outward or inward. Hold the second press for half-speed turns. Release to stop.'],
   ['Shift + press', 'hold Shift as you click, press Space or drag to reach the other thing on the same line of sight (the body part in front of an area, or what is behind)'],
-  ['E', 'see your body from behind (third person); E again: back to your own eyes. E lets go of what Space holds.', 'thirdPerson'],
+  ['E', 'switch between the first-person and outside views', 'thirdPerson'],
   ['R', 'read information: the full cards and the colour key, then nothing, then the short card again'],
   // 21 November 2026 (EMAP, section 192): the map key (ns-controls EMAP_CODE).
   ['Esc', 'pause: this page, Reset body, Reset brain view and settings. Esc again plays on with a free mouse pointer.']
@@ -328,7 +325,7 @@ const CONTROL_TABLE = [
 
 
 const INTRO_CONTROL_WORDS = {
-  'Mouse / trackpad': 'move the pointer to look around',
+  'Mouse / trackpad': 'move the pointer to aim the selected limb',
   '1 to 4': 'choose the limb W A S D move',
   'Double click': 'the next limb; hold to keep stepping',
   'W / S': 'W reaches out, S draws in; combine with A/D',
@@ -337,13 +334,13 @@ const INTRO_CONTROL_WORDS = {
   'Point / Click': 'point at an area: the part moves. Click: again.',
   'Click a muscle': 'switch on its brain area',
   'Left / Right': 'arrow keys: step your look to the next motor area',
-  'Up / Down': 'arrow keys: look up or down; the chosen limb follows',
+  'Up / Down': 'arrow keys raise or lower the selected limb',
   'Press and drag': 'turn the brain or mirror body; turn or bend a limb',
-  'Hold Space': 'hands and feet grip; hold the brain or mirror body, look to carry it',
+  'Hold Space': 'hands and feet grip; hold the brain or mirror body, aim to carry it',
   'Tap Space': 'keep a grip; press and release again to let go',
   'Double-tap Space': 'all four limbs turn once',
   'Shift + press': 'with a click, Space or a drag: reach the other thing in line',
-  E: 'see your back (third person)',
+  E: 'switch to the outside view',
   R: 'read information: more detail, hide, show',
   Esc: 'pause, help, Reset body, settings'
 };
@@ -397,7 +394,7 @@ export const SHELL = deepFreeze({
   // R4-integrator (R4-load W8): while the rest of the body still streams in, the 2 s timer has not started yet.
   introNoteLoading: 'This page closes by itself 2 seconds after your body has loaded. Click to start now. Press Esc to ' +
     'see it again.',
-  pausedNote: 'Resume keeps the pointer free. Move it to turn the view. Press Esc to pause.',
+  pausedNote: 'Resume keeps the pointer free for aiming. Press Esc to pause.',
   play: 'Start now',
   resume: 'Resume (Esc)',
   resetBody: 'Reset body',
@@ -451,9 +448,9 @@ export const SHELL = deepFreeze({
   // plays on with the pointer free, SHELL.pausedNote). Added: "Drag, arrow tips" here, the limb drag in the Move
   // group's note (its repeat of the W S and A D rows is gone), Esc twice in Views and reading; the held-drag row is gone.
   menu: [
-    { id: 'look', title: 'Look and press', picture: 'pad', rows: [['Point', 'a motor area: its part moves'], ['Click', 'move it again'], ['Move pointer', 'look around'], // (24 November 2026, FREE_AIM: the pointer is the aim)
+    { id: 'look', title: 'Look and press', picture: 'pad', rows: [['Point', 'a motor area: its part moves'], ['Click', 'move it again'], ['Move pointer', 'aim the selected limb'], // (24 November 2026, FREE_AIM: the pointer is the aim)
       // (25 November 2026, ns-controls LOOK_KEY: the four arrow keys share one row; a group keeps five rows at most)
-      ['Arrow keys', 'next area / look up or down'], ['Drag a model', 'turn the brain or mirror body']] }, // (second pass: one row)
+      ['Arrow keys', 'next area / raise or lower the limb'], ['Drag a model', 'turn the brain or mirror body']] }, // (second pass: one row)
     { id: 'move', title: 'Move', picture: 'wasd', rows: [
       ['1 / 2', 'choose left arm / left leg'],
       ['3 / 4', 'choose right leg / right arm'],
@@ -463,8 +460,7 @@ export const SHELL = deepFreeze({
       // 19 November 2026 (ns-app LIMB_KEYS.view: the view holds the chosen limb). 20 November 2026: "In the eye view"
       // is back (it went with the withdrawn turn to a chosen limb, Body update 50); from behind, E, the look carries no
       // limb (ns-app holdCarries).
-      note: 'Double click steps to the next limb. In the eye view the chosen limb goes with your view: look up to raise ' +
-        'it, down to lower it. Press on a limb and drag to turn or bend it.' },
+      note: 'Move the pointer up or down to raise or lower the chosen limb. Drag a limb to turn or bend it.' },
 
     { id: 'hold', title: 'Hold and carry', picture: 'space', rows: [['Space', 'hands and feet grip; tap toggles'],
       ['W A S D', 'carry the held item'],
@@ -472,9 +468,9 @@ export const SHELL = deepFreeze({
     // (21 November 2026, EMAP: M, the electrical map)
     { id: 'view', title: 'Views and reading', picture: 'keys', keys: ['E', 'R', 'Esc'], rows: [['E', 'switch eye and outside views'],
       ['R', 'information: short, more, off'], ['Esc', 'pause for controls and settings'],
-      ['Capture mouse', 'look with each mouse movement']] }
+      ['Capture mouse', 'aim with relative mouse movement']] }
   ],
-  sensitivity: 'Look speed',
+  sensitivity: 'Aim speed',
   invertY: 'Flip up and down (invert Y)',
 
   crosshairCaption: 'Also show the name next to the crosshair (the “Looking at” card always shows it)',
@@ -493,11 +489,11 @@ export const SHELL = deepFreeze({
     spaceWords: 'Tap to keep a grip. Hold and release to drop. Tap twice to turn. Hold the second press for half-speed turns.',
 
     // row do; the full words are in the Controls list.
-    lineMove: 'W, A, S, D move the hand or foot of the limb you chose (1 to 4), or the thing Space holds. The chosen limb goes with your view. Hold Shift as you click, press Space or drag to reach the other thing in line with the crosshair.',
+    lineMove: 'W, A, S, D move the hand or foot of the limb you chose (1 to 4), or the thing Space holds. Hold Shift as you click, press Space or drag to reach the other thing in line with the crosshair.',
     // (21 November 2026, late: Space on one of your limbs chooses it, ns-app LIMB_KEYS.view.hold; the line said it takes hold of a limb)
     lineSpace: 'Space takes hold of the brain or the mirror body: hold it, or tap once (tap again to let go). On one of your limbs it chooses that limb. While Space is down, or keeps a hold after a tap, both hands close and the toes curl. Tap twice: all four limbs turn once. Hold the second press for half-speed turns. Release to stop.',
     padTitle: 'Trackpad or mouse',
-    padMove: 'Move the pointer to look. On touch, drag on empty space.',
+    padMove: 'Move the pointer to aim the limb. On touch, drag empty space.',
     padClick: 'Click a motor area: its body part moves. Click a muscle: its motor area switches on.',
     padDrag: 'Press and drag: turn the brain, the mirror body or a limb.'
   },
@@ -518,10 +514,10 @@ export const SHELL = deepFreeze({
   // The information key (R) works in captured play, so the toast names it.
   // 17 November 2026 (far less text): three short parts; the Esc page has the rest.
   // (21 November 2026, EMAP: the map key is named beside Esc)
-  touchLookHint: 'Drag Look to look around. Tap Pause for controls.',
+  touchLookHint: 'Drag Aim to steer the limb. Tap Pause for controls.',
   touchControlsHint: 'Tap Pause for controls.',
-  freeLookHint: 'Move the pointer to look · Esc: controls',
-  lockRefused: 'Mouse capture unavailable. Use the free pointer to look · Esc: controls',
+  freeLookHint: 'Aim with the pointer · Esc for controls',
+  lockRefused: 'Use the free pointer to aim. Press Esc for controls.',
   lookOff: 'Use W/A/S/D, Space and clicks · Esc: controls',
   contextLost: 'The graphics stopped (WebGL context lost). The game waits until the browser brings them back.',
   contextLostLong: 'The graphics have not come back. Reloading the page usually fixes this.'
@@ -595,7 +591,7 @@ export const HUD = deepFreeze({
     'Carried objects can pass through the virtual body and other objects. Space on a limb selects it. Tap Space twice to turn all four limbs once. ' +
     'Hold the second tap to keep them turning. Press Shift to reach the item behind the first one. Looking at a motor area moves its body part. Click to repeat the movement. ' +
     'Move the pointer to look. Press Esc to pause or change controls.',
-  hintShell: 'Look to aim. 1 to 4 choose a limb; it goes with your view. W/S reach its hand or foot straight out or draw it in, A/D swing it left or right. Tap Space twice: all four limbs turn ' +
+  hintShell: 'Choose a limb with 1 to 4. Use the pointer to aim. W/S reach its hand or foot straight out or draw it in, A/D swing it left or right. Tap Space twice: all four limbs turn ' +
     'once; tap twice and hold: they keep turning slowly. Look at a motor area to see its movement; click to do it again. Hold Space on ' +
     'the brain or the mirror body. Move the pointer or press W/A/S/D to carry it. Let go to leave it there (or tap Space to take hold, and tap again to let go). Shift + a press reaches the other thing in line. Esc: controls and reset.',
   markers: 'Dots are rough control spots, not exact points in the brain. The coloured areas overlap.',
@@ -612,11 +608,11 @@ export const HUD = deepFreeze({
   gazeBetweenPrefix: 'Looking at (moves nothing): ',
   pulseNone: '',
   pulseResidual: 'Arm relaxing back to rest',
-  grabbing: 'Turn your view to carry it. W moves it farther, S nearer, and A/D sideways. Let go of Space.',
+  grabbing: 'Move the pointer to carry it. W moves it farther, S nearer, and A/D sideways. Let go of Space.',
 
 
   holdingItem: (what, kept = false) => `Holding ${what === 'mirror' ? 'the mirror body' : 'the brain'}. ` +
-    'Turn your view to carry it. W moves it farther, S nearer, and A/D sideways. ' +
+    'Move the pointer to carry it. W moves it farther, S nearer, and A/D sideways. ' +
     (kept ? 'Tap Space to let go.' : 'Let go of Space to leave it there.'),
 
   holdingLimb: (limb, kept = false) => `Holding your ${({ rightArm: 'right hand', leftArm: 'left hand (W/A/S/D and your look move it, as always)', rightLeg: 'right foot', leftLeg: 'left foot' })[limb] || 'limb'}` +
@@ -692,7 +688,7 @@ export const HUD = deepFreeze({
   /** R5-text (D18): the status line while the view from behind is on (VIEW has the other E texts). */
   thirdPerson: 'Third-person view: you see your own back. Press E to go back.',
   /** R5-text (D18): a short notice after E brings you back to your own eyes. */
-  firstPerson: 'Back in your own eyes. Press E to see your back again.',
+  firstPerson: 'Back in your own eyes. Press E for the outside view again.',
   /** R5-text (D19): crosshair / gaze line on the mirror body (gazeLine('mirror', part)). */
   gazeMirrorPrefix: 'Looking at (mirror body): ',
   gazeMirror: 'Looking at: the mirror body (it copies your body)',
@@ -1680,7 +1676,7 @@ export const GUIDE = deepFreeze({
     glow: 'Look at a blue area. See its muscles glow in the same blue?',
     // The brain can be carried with the pointer or with W/A/S/D while Space holds it. (20 November 2026, evening,
 
-    dragBrain: 'Hold Space on the brain: both hands and feet grip. Turn your view to carry it, then let go.',
+    dragBrain: 'Hold Space on the brain: both hands and feet grip. Move the pointer to carry it, then let go.',
     // R4-fix (review RP4): with the mouse captured the crosshair must look far from the brain to reach an arrow; a free
 
     orbit: 'Drag the brain to turn it.',
@@ -1720,7 +1716,7 @@ export const GUIDE = deepFreeze({
     finished: 'Tutorial complete. Tap Pause to review the controls.',
     skip: 'Skip step',
     help: 'Open View tutorial to review the touch controls or skip a step.',
-    technical: 'The shoulder or hip lesson checks whether the wrist or ankle moves at least 2.5 cm relative to its joint within 0.35 seconds after you change the view. The movement lesson requires movement both along the limb and across it. Drag a limb through at least 12 degrees. Carry the brain through a turn of at least 0.12 radians, or move it at least 0.2 game metres, then release Grip. Progress is saved on this device when local storage is available. The guide marks a target without activating it.',
+    technical: 'The shoulder or hip lesson checks whether the wrist or ankle moves at least 2.5 cm relative to its joint within 0.35 seconds after you move the aim up or down. The movement lesson requires movement both along the limb and across it. Drag a limb through at least 12 degrees. Carry the brain through a turn of at least 0.12 radians, or move it at least 0.2 game metres, then release Grip. Progress is saved on this device when local storage is available. The guide marks a target without activating it.',
     progress: 'Tap Skip step on the card to pass the current lesson. You can also skip it here. Resume keeps your progress. Restart returns to step one.'
   },
   tutorialGoals: {
@@ -1751,7 +1747,7 @@ export const GUIDE = deepFreeze({
     // R558: shown while the watchBody goal is current, after a number moved a part with the look still on the brain.
     watchBodyLookDown: 'It moved! Now look down at the body and press another number. The card keeps the list.',
     // R5-text: shown while the thirdPerson goal is current and the view from behind is on.
-    thirdPersonBack: 'This is your back! Move the mouse to look around. Press E to go back.',
+    thirdPersonBack: 'Outside view. Press E for first person.',
     // R5-text: shown while the mirror goal is current, after the brain caught a look or click at the mirror body.
 
     mirrorBlocked: 'The brain is in the way. Press and drag the mirror body to turn it (hold Shift as you press when a brain area is in front of it).',
@@ -1769,7 +1765,7 @@ export const GUIDE = deepFreeze({
     otherPart: 'Look at another colour and click it',
     watchBody: 'Look at a leg area, then down, and press 1',
     glow: 'Look at a blue area again: its muscles glow',
-    dragBrain: 'Hold Space on the brain. Look around. Let go',
+    dragBrain: 'Hold Space on the brain. Move the pointer. Let go',
     orbit: 'Press and drag the brain to turn it',
     thirdPerson: 'Press E: the view from outside',
     mirror: 'Drag the mirror body to turn it',
@@ -1798,7 +1794,7 @@ export const GUIDE = deepFreeze({
       'Click a different motor area to move a body part.': 'Nothing moved: aim at another colour',
       'Nothing moves there. Aim at a coloured area that moves a part, then click it.': 'Nothing moves there: aim at a colour',
       'It moved! Now look down at the body and press another number. The card keeps the list.': 'Now look down and press a number',
-      'This is your back! Move the mouse to look around. Press E to go back.': 'Press E to go back',
+      'Outside view. Press E for first person.': 'Press E to go back',
       'The brain is in the way. Press and drag the mirror body to turn it (hold Shift as you press when a brain area is in front of it).': 'Hold Shift to reach past the brain',
       'Drag the mirror body to turn it around.': 'Now drag the mirror body to turn it'
     }
@@ -1810,20 +1806,20 @@ export const GUIDE = deepFreeze({
     simpleHeading: "Simple instructions",
     technicalHeading: "Technical notes",
     progress: "Follow the current instruction as you play. Enter skips that step. Resume keeps your progress, and Restart takes you to step one.",
-    technical: "The shoulder or hip step checks that the wrist or ankle moves at least 2.5 cm relative to the joint. It measures from just before you look up or down, and checks for up to 0.35 seconds of game time after the look. The keyboard movement step needs input on both axes. A limb drag must reach 12 degrees. A brain carry counts on release after a turn of at least 0.12 radians or a key-driven carry of at least 0.2 game metres. The game saves completed steps on this device when local storage is available. The visual cues do not activate the areas they mark.",
+    technical: "The shoulder or hip step checks that the wrist or ankle moves at least 2.5 cm relative to the joint. It measures from just before you look up or down, and checks for up to 0.35 seconds of game time after moving the aim. The keyboard movement step needs input on both axes. A limb drag must reach 12 degrees. A brain carry counts on release after a turn of at least 0.12 radians or a key-driven carry of at least 0.2 game metres. The game saves completed steps on this device when local storage is available. The visual cues do not activate the areas they mark.",
     motor: "Motor area",
     limb: "Body part",
     shoulder: "Shoulder aim",
     hip: "Hip aim",
 
     // while the tutorial's two limb-key steps show, the mark says what it is for. Afterwards it keeps its short name.
-    shoulderTeach: "Look up or down: the arm follows",
-    hipTeach: "Look up or down: the leg follows",
+    shoulderTeach: "Aim up or down to raise or lower the arm",
+    hipTeach: "Aim up or down to raise or lower the leg",
     guide: "View tutorial",
     resume: "Resume tutorial",
     restart: "Restart tutorial",
     limits: "The colours link motor areas to movements in this game. On the simplified map, a ring marks a motor area and a small square marks its related body part when both are visible.",
-    jointHelp: "The shoulder or hip guide marks a fixed height one quarter of the way down the view. It is a screen reference for the wrist or ankle: when you look up or down, the chosen arm or leg rises or falls at its shoulder or hip.",
+    jointHelp: "Move the pointer up or down to aim the limb at its shoulder or hip. The screen marker shows where to practise.",
     directions: "F opens the movement directions.",
     camera: "C opens the camera controls.",
   },

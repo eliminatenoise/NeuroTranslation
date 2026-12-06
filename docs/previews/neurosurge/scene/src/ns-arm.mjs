@@ -805,15 +805,15 @@ function wristReachPhi(base, F) {
 /** Per-pose constants: the hand relative to the ulna (pronation turn + wrist) and the rigid elbow -> hand-centre link
  * G (rest mm). Only the wrist and pronation angles matter (the hand centre is on the rigid hand), so digit joints never
  * change the arm solution. */
-function poseContext(rig, joints) {
+function poseContext(rig, joints, targetWrist = false) {
   const base = rigBase(rig);
   const J = normalizeJoints(joints);
-  const key = `${J.wrist_flex}|${J.forearm_pronation}|${J.wrist_dev}`; // (21 November 2026, H8: the wrist's sideways bend moves the hand too)
+  const key = `${J.wrist_flex}|${J.forearm_pronation}|${J.wrist_dev}|${targetWrist}`;
   let core = base.ctxCache.get(key);
   if (!core) {
     const Rw = forearmHandMatrix(rig, J);
-    const G = sub(transformPoint(Rw, rig.handCentre), base.E0);
     const F = sub(transformPoint(Rw, base.W0), base.E0);
+    const G = targetWrist ? F : sub(transformPoint(Rw, rig.handCentre), base.E0);
     const phiLimF = wristReachPhi(base, F);
     const cG = chainCoeffs(base.U, G, base.a);
     const phiLo = Math.max(0, phiLimF, cG.phi0);
@@ -823,7 +823,7 @@ function poseContext(rig, joints) {
     if (base.ctxCache.size > 4096) base.ctxCache.clear();
     base.ctxCache.set(key, core);
   }
-  return { base, J, ...core };
+  return { base, J, targetWrist, ...core };
 }
 
 /** The camera ray direction (not unit) through NDC (xNdc, yNdc): r = (x tan aspect, y tan, -1). */
@@ -898,7 +898,7 @@ function coupledPose(ctx, c, u, Dm) {
   const psiDeg = u * humeralShareDeg(c, phiRef);
   const T = ctx.J.forearm_pronation;
   const fore = clamp(Math.round((T + c.forearmCompensation * psiDeg) / COUPLED_FOREARM_STEP_DEG) * COUPLED_FOREARM_STEP_DEG, PRONATION_RANGE_DEG[0], PRONATION_RANGE_DEG[1]);
-  const shown = fore === T ? ctx : poseContext(ctx.base.rig, { ...ctx.J, forearm_pronation: fore });
+  const shown = fore === T ? ctx : poseContext(ctx.base.rig, { ...ctx.J, forearm_pronation: fore }, ctx.targetWrist);
   return { ctx: shown, psiDeg, phiRef, forearmDeg: fore };
 }
 
@@ -2196,7 +2196,8 @@ export function freeHandPole(handBodyM, o = FREE_HAND) {
  * pose), elbow ({ baseRad, targetRad } when elbowDeltaDeg was given) and elbowSideBodyM.
  */
 export function fitHandAt(rig, boxes, request, viewport, options = {}) {
-  const { handBodyM, joints = {}, rotation, elbowDeltaDeg = 0, elbowFlexDeg, elbowSideBodyM = null, stayBodyM = null } = request || {};
+  const { handBodyM, joints = {}, rotation, elbowDeltaDeg = 0, elbowFlexDeg, elbowSideBodyM = null, stayBodyM = null,
+    targetWrist = false } = request || {};
   const hb = vec3(handBodyM, 'request.handBodyM');
   const o0 = mergeOptions(swivelOptions({ ...(options || {}), reachGirdle: false }, rotation));
   const { aspect, fovYDeg = o0.fovYDeg } = viewport || {};
@@ -2211,7 +2212,7 @@ export function fitHandAt(rig, boxes, request, viewport, options = {}) {
   // The hand centre is off the radioulnar axis and must travel with the radius.
   const isolated = Number.isFinite(request.reachRotationValue);
   const reachJoints = isolated ? jointsWithRotation(joints, { value: request.reachRotationValue }) : J0;
-  const ctx0 = poseContext(rig, reachJoints);
+  const ctx0 = poseContext(rig, reachJoints, targetWrist);
   const reachM = ctx0.empty ? 0 : ctx0.dMaxM;
   const G = GIRDLE_ELEVATION, dMin0 = ctx0.empty ? 0 : ctx0.dMinM;
   /** A place inside the shoulder's range, with the shoulder girdle it asks for: raised with the arm's own elevation,
@@ -2290,7 +2291,8 @@ export function fitHandAt(rig, boxes, request, viewport, options = {}) {
     shoulder: shoulderReport(solution, B),
     clearance: eyeClearance(solution),
     reachState: null,
-    handBodyM: toBody(sub(handCentreCam, restCam)), askedBodyM: rel, reachM, elbow, elbowSideBodyM: side
+    handBodyM: toBody(sub(handCentreCam, restCam)), wristBodyM: toBody(sub(solution.wristCam, restCam)),
+    askedBodyM: rel, reachM, elbow, elbowSideBodyM: side
   };
 }
 

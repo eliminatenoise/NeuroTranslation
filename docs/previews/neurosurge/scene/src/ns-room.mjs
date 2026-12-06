@@ -20,21 +20,98 @@ const EXAM_FACES = (() => {
     faces.push({points,normal,colors,name});
   };
   const flat=(x0,x1,z0,z1,y,tone,far,name)=>face([[x0,y,z1],[x1,y,z1],[x1,y,z0],[x0,y,z0]],[0,1,0],tone,far,name);
-  const floor=EXAM_ROOM.floor, x=3.25,z=4.7, ceiling=2.6;
-  // A charcoal painted room with a single continuous floor-wall junction.
+  const floor=EXAM_ROOM.floor, x=3.25,z=2.55, ceiling=2.18;
+  const panel=(x0,x1,y0,y1,depth,tone,shade=tone,name='wall')=>
+    face([[x0,y0,depth],[x1,y0,depth],[x1,y1,depth],[x0,y1,depth]],[0,0,1],tone,shade,name);
+  const sidePanel=(depth,z0,z1,y0,y1,tone,shade,name)=>
+    face([[depth,y0,z0],[depth,y0,z1],[depth,y1,z1],[depth,y1,z0]],[-Math.sign(depth),0,0],tone,shade,name);
   for (const side of [-1,1]) {
     const fixed=x*side, front=z*side;
-    face([[fixed,floor,-z],[fixed,floor,z],[fixed,ceiling,z],[fixed,ceiling,-z]],[-side,0,0],side<0?'#23302f':'#1d2828',side<0?'#172326':'#131c20');
-    face([[-x,floor,front],[x,floor,front],[x,ceiling,front],[-x,ceiling,front]],[0,0,-side],'#293333','#162127');
+    sidePanel(fixed,-z,z,floor,ceiling,'#1c2d2e','#262f31','plaster');
+    face([[-x,floor,front],[x,floor,front],[x,ceiling,front],[-x,ceiling,front]],[0,0,-side],'#242d2c','#273132','plaster');
   }
-  flat(-x,x,-z,z,floor,'#232e2f','#192527','floor');
-  // A low recessed skirting gives the floor a continuous contact edge along the wall.
+  flat(-x,x,-z,z,floor,'#243032','#181f24','linoleum');
+  for(const seam of [-2.12,-1.06,0,1.06,2.12]){
+    flat(seam,seam+.009,-z,z,floor+.001,'#1b2628','#141d21','floor seam');
+  }
+  face([[-x,ceiling,-z],[x,ceiling,-z],[x,ceiling,z],[-x,ceiling,z]],[0,-1,0],'#151e25','#222b31','ceiling');
+
+  // Glazed tiles, recessed grout, and a continuous bumper rail below the plaster.
+  const back=-z+.006, tileTop=.48, tiles=['#33443e','#354840','#2e403c','#394944','#30423d'];
+  panel(-x,x,floor,tileTop,back,'#1e2c29','#23302f','grout');
+  for(let row=0;row<5;row++){
+    const y0=floor+.095+row*.235, y1=y0+.229, offset=row%2*.205;
+    for(let col=-8;col<8;col++){
+      const left=Math.max(-x,col*.41+offset), right=Math.min(x,(col+1)*.41+offset-.006);
+      if(right>left)panel(left,right,y0,y1,back+.001,tiles[(col+8+row*2)%tiles.length],tiles[(col+10+row*2)%tiles.length],'glazed tile');
+    }
+    for(const side of [-1,1]){
+      const wallX=side*(x-.006);
+      for(let col=-8;col<8;col++){
+        const front=Math.max(-z,col*.435+offset), rear=Math.min(z,(col+1)*.435+offset-.008);
+        if(rear>front)sidePanel(wallX,front,rear,y0,y1,tiles[(col+8+row)%tiles.length],'#293b38','glazed tile');
+      }
+    }
+  }
+  panel(-x,x,floor,floor+.09,back+.004,'#101b1c','#202c2b','skirting');
+  panel(-x,x,tileTop-.055,tileTop+.015,back+.008,'#252e2c','#53615a','bumper rail');
   for(const side of [-1,1]){
-    const wallX=(x-.004)*side,wallZ=(z-.004)*side;
-    face([[wallX,floor,-z],[wallX,floor,z],[wallX,floor+.14,z],[wallX,floor+.14,-z]],[-side,0,0],'#152023','#212c2c','skirting');
-    face([[-x,floor,wallZ],[x,floor,wallZ],[x,floor+.14,wallZ],[-x,floor+.14,wallZ]],[0,0,-side],'#162124','#252f2e','skirting');
+    const wallX=side*(x-.014);
+    sidePanel(wallX,-z,z,floor,floor+.09,'#101b1c','#172326','skirting');
+    sidePanel(wallX,-z,z,tileTop-.055,tileTop+.015,'#232f2e','#485850','bumper rail');
   }
-  face([[-x,ceiling,-z],[x,ceiling,-z],[x,ceiling,z],[-x,ceiling,z]],[0,-1,0],'#121c20','#172226','ceiling');
+
+  // Patient-transfer doors with wired observation glass, kick plates, and a low lamp.
+  const doorway=-.22, frame=back+.05;
+  panel(doorway-.86,doorway+.86,floor,1.38,frame,'#10191b','#283334','door frame');
+  for(const side of [-1,1]){
+    const centre=doorway+side*.41;
+    panel(centre-.397,centre+.397,floor+.02,1.30,frame+.007,'#293534','#3c4745','door');
+    panel(centre-.30,centre+.30,-.17,.82,frame+.017,'#141f25','#1c2d30','window gasket');
+    panel(centre-.268,centre+.268,-.138,.792,frame+.023,'#293f40','#51605f','wired glass');
+    for(let line=-3;line<=3;line++){
+      const bar=centre+line*.065;
+      panel(bar,bar+.003,-.132,.786,frame+.024,'#405454','#495a58','window wire');
+    }
+    panel(centre-.381,centre+.381,floor+.045,floor+.255,frame+.021,'#363c3d','#262f32','kick plate');
+    const handle=doorway+side*.12;
+    panel(handle-.037,handle+.037,.18,.47,frame+.022,'#172022','#465455','door handle');
+    panel(handle-.015,handle+.015,.235,.417,frame+.025,'#657170','#3a4949','door handle');
+  }
+  panel(doorway-.22,doorway+.22,1.46,1.61,frame+.013,'#192321','#40453e','door lamp housing');
+  panel(doorway-.18,doorway+.18,1.495,1.567,frame+.017,'#73503c','#ab6948','door lamp');
+  panel(doorway-.11,doorway+.11,1.525,1.54,frame+.02,'#d79e71','#99694e','door lamp');
+
+  // A privacy curtain on one side and a steel trolley with a dim bedside monitor on the other.
+  const curtain=-1.28, screenZ=-2.26;
+  panel(curtain-.70,curtain+.17,1.57,1.62,screenZ,'#425257','#293638','curtain track');
+  for(let pleat=0;pleat<15;pleat++){
+    const left=curtain-.68+pleat*.055, fold=screenZ+.027*(pleat%2);
+    panel(left,left+.055,-.60,1.563,fold,pleat%2?'#263c3e':'#1c3035',pleat%2?'#425a58':'#324748','privacy curtain');
+  }
+  const trolley=1.13, cartZ=-1.83;
+  for(const leg of [trolley-.265,trolley+.265]){
+    panel(leg-.018,leg+.018,floor+.08,.145,cartZ,'#546361','#304244','trolley leg');
+    panel(leg-.046,leg+.046,floor+.013,floor+.095,cartZ+.03,'#101b20','#253436','trolley wheel');
+  }
+  for(const y of [floor+.22,-.105,.145]){
+    flat(trolley-.306,trolley+.306,cartZ-.39,cartZ+.036,y,'#435451','#303f41','trolley tray');
+    panel(trolley-.306,trolley+.306,y-.033,y,cartZ+.037,'#182629','#485552','tray lip');
+  }
+  panel(trolley-.255,trolley+.255,.152,.565,cartZ-.015,'#111f25','#36484d','monitor case');
+  panel(trolley-.213,trolley+.213,.219,.517,cartZ,'#182a2b','#203b3a','monitor glass');
+  panel(trolley-.179,trolley+.172,.347,.352,cartZ+.004,'#4b7567','#4b7567','monitor trace');
+  face([[trolley-.031,.346,cartZ+.005],[trolley-.020,.346,cartZ+.005],[trolley+.015,.438,cartZ+.005],[trolley+.006,.438,cartZ+.005]],[0,0,1],'#6a9c88','#476b60','monitor trace');
+  face([[trolley+.019,.307,cartZ+.005],[trolley+.033,.307,cartZ+.005],[trolley+.015,.438,cartZ+.005],[trolley+.006,.438,cartZ+.005]],[0,0,1],'#639482','#6a9c88','monitor trace');
+  panel(trolley+.159,trolley+.177,.178,.19,cartZ+.005,'#a47146','#a47146','monitor indicator');
+
+  for(const lampZ of [-2.12,.60]){
+    const underside=ceiling-.11;
+    face([[-.70,underside,lampZ-.13],[.70,underside,lampZ-.13],[.70,underside,lampZ+.13],[-.70,underside,lampZ+.13]],
+      [0,-1,0],'#28363b','#414a4b','fluorescent housing');
+    face([[-.57,underside-.005,lampZ-.072],[.57,underside-.005,lampZ-.072],[.57,underside-.005,lampZ+.072],[-.57,underside-.005,lampZ+.072]],
+      [0,-1,0],'#778780','#374d50','fluorescent diffuser');
+  }
   const X=EXAM_ROOM.halfWidth, L=EXAM_ROOM.halfLength, Z=EXAM_ROOM.centreZ;
   const corners=(w,l,cut,y)=>[[-w+cut,y,Z-l],[w-cut,y,Z-l],[w,y,Z-l+cut],[w,y,Z+l-cut],[w-cut,y,Z+l],[-w+cut,y,Z+l],[-w,y,Z+l-cut],[-w,y,Z-l+cut]];
   const ring=(lo,hi,colours,label)=>{

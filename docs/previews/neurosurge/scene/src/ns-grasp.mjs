@@ -169,7 +169,8 @@ export function limbPoint(rig, segments, limb, which) {
   const P = k => (rig.pivots[k] && rig.pivots[k].point) || null;
   if (which === 'root') return apply(segments[c.rootSeg], P(c.root));
   if (which === 'bend') return apply(segments[c.rootSeg], P(c.bendPivot));
-  const p = c.endPivot ? P(c.endPivot) : rig.segments[c.endCentreOf] && rig.segments[c.endCentreOf].restCentroid;
+  const endPivot = which === 'frame' ? c.framePivot || c.endPivot : c.endPivot;
+  const p = endPivot ? P(endPivot) : rig.segments[c.endCentreOf] && rig.segments[c.endCentreOf].restCentroid;
   if (!p) throw new Error(`ns:grasp: the rig has no end point for ${limb}`);
   return apply(segments[c.endSeg], p);
 }
@@ -243,7 +244,7 @@ export function lookAwayDeg(a, b) {
  * together; with the arm straight forward and the end lifted it folded the elbow a little every frame until the hand
  * was at the face, so the bend is now left to the distance alone.) Returns { joints: { id: deg } (the limb's three joints), endMm (where the end now is), bendMm (where the elbow or knee now is), errorMm, iterations }.
  */
-export function solveLimb({ rig, segmentsFor, targets, limb, targetMm, limits, opts = LIMB_GRASP, project = null, memo = null, startSegments = null, spin = false }) {
+export function solveLimb({ rig, segmentsFor, targets, limb, targetMm, limits, opts = LIMB_GRASP, project = null, memo = null, startSegments = null, spin = false, endPoint = 'end' }) {
   const c0 = LIMB_CHAIN[limb];
   if (!c0) throw new Error(`ns:grasp: unknown solved limb ${JSON.stringify(limb)}`);
   if (!targetMm || targetMm.length !== 3 || !targetMm.every(Number.isFinite)) throw new Error('ns:grasp: targetMm must be finite mm');
@@ -273,7 +274,7 @@ export function solveLimb({ rig, segmentsFor, targets, limb, targetMm, limits, o
   let folded = false;
   // The bend, from the distance root -> target.
   {
-    const root = limbPoint(rig, seg, limb, 'root'), bend = limbPoint(rig, seg, limb, 'bend'), end = limbPoint(rig, seg, limb, 'end');
+    const root = limbPoint(rig, seg, limb, 'root'), bend = limbPoint(rig, seg, limb, 'bend'), end = limbPoint(rig, seg, limb, endPoint);
     const L1 = len(sub(bend, root)), L2 = len(sub(end, bend)), D = clamp(len(sub(targetMm, root)), Math.abs(L1 - L2) + 1e-6, L1 + L2 - 1e-6);
     const angleAt = d => Math.acos(clamp((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1)) * 180 / Math.PI;
     // The end point (the hand's centre, the ankle) is not exactly on the line of the lower segment, so a straight limb
@@ -289,7 +290,7 @@ export function solveLimb({ rig, segmentsFor, targets, limb, targetMm, limits, o
   // Then the two root joints point the limb at the target (the bend stays as the distance asks: pulling the end in bends
   // the elbow / knee, moving it up or sideways swings the whole limb at the shoulder / hip, as a person would).
   const rootJoints = c.joints.filter(id => id !== c.bend);
-  let end = limbPoint(rig, seg, limb, 'end'), it = 0;
+  let end = limbPoint(rig, seg, limb, endPoint), it = 0;
   let lastErr = Infinity;
   const lambda = Number.isFinite(opts.lambdaShare) ? Math.max(Number.isFinite(opts.lambdaMinMm) ? opts.lambdaMinMm : 0.5, opts.lambdaShare * len(sub(end, limbPoint(rig, seg, limb, 'root')))) : opts.lambdaMm;
   for (; it < opts.solveIters; it++) {
@@ -300,7 +301,7 @@ export function solveLimb({ rig, segmentsFor, targets, limb, targetMm, limits, o
     // memo (19 November 2026; a caller that solves the same limb frame after frame): the two columns found last are used
     // again while the limb's joints are within opts.reuseDeg of where they were found and the last step made with them
     // still closed in on the target. Each column costs one pose of the whole body, so this halves a tracking solve.
-    const reuse = memo && memo.limb === limb && memo.J && !memo.stale && Number.isFinite(opts.reuseDeg) && memo.J.length === rootJoints.length
+    const reuse = memo && memo.limb === limb && memo.endPoint === endPoint && memo.J && !memo.stale && Number.isFinite(opts.reuseDeg) && memo.J.length === rootJoints.length
       && c.joints.every(id => Number.isFinite(memo.at[id]) && Math.abs(q[id] - memo.at[id]) <= opts.reuseDeg);
     const J = reuse ? memo.J : rootJoints.map(id => {
 
@@ -314,16 +315,16 @@ export function solveLimb({ rig, segmentsFor, targets, limb, targetMm, limits, o
         if (q[id] + hh < lim(id)[0] || q[id] + hh > lim(id)[1]) return null;
         const qq = { ...q, [id]: q[id] + hh };
         if (typeof project === 'function') { const pp = project(qq); if (pp && Number.isFinite(pp[id]) && Math.abs(pp[id] - qq[id]) > 1e-6) return null; }
-        const pk = limbPoint(rig, segmentsFor(qq), limb, 'end');
+        const pk = limbPoint(rig, segmentsFor(qq), limb, endPoint);
         return len(sub(pk, end)) >= 1e-4 ? pk : null;
       };
       const h0 = q[id] + opts.probeDeg <= lim(id)[1] ? opts.probeDeg : -opts.probeDeg;
       let h = h0, p = at(h0);
       if (!p) for (const k of [-1, -4, 4, -8, 8]) { const pk = at(h0 * k); if (pk) { h = h0 * k; p = pk; break; } }
-      if (!p) { h = h0; p = limbPoint(rig, segmentsFor({ ...q, [id]: q[id] + h0 }), limb, 'end'); }
+      if (!p) { h = h0; p = limbPoint(rig, segmentsFor({ ...q, [id]: q[id] + h0 }), limb, endPoint); }
       return sub(p, end).map(v => v / h);
     });
-    if (memo && !reuse) { memo.limb = limb; memo.J = J; memo.at = {}; for (const id of c.joints) memo.at[id] = q[id]; memo.stale = false; memo.made = (memo.made || 0) + 1; }
+    if (memo && !reuse) { memo.limb = limb; memo.endPoint = endPoint; memo.J = J; memo.at = {}; for (const id of c.joints) memo.at[id] = q[id]; memo.stale = false; memo.made = (memo.made || 0) + 1; }
     // (spin: the upper arm's turn costs 1 / weight^2 of the others: its column is scaled down and its step with it; and a
     // shoulder joint the step pushes past what its range or the combined-range rule gives is left out of a second step,
     // so the turn takes over where the raise and the sideways swing are at their end)
@@ -372,7 +373,7 @@ export function solveLimb({ rig, segmentsFor, targets, limb, targetMm, limits, o
     rootJoints.forEach((id, i) => { if (q[id] !== before[i]) moved = true; });
     if (!moved) break;
     seg = segmentsFor(q);
-    end = limbPoint(rig, seg, limb, 'end');
+    end = limbPoint(rig, seg, limb, endPoint);
     // (columns used again that no longer close in: found afresh at the next step)
     if (memo && reuse && opts.keepColumns !== true && len(sub(targetMm, end)) > 0.7 * err) memo.stale = true;
   }

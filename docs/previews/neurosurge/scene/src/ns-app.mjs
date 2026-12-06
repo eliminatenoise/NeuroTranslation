@@ -798,8 +798,8 @@ export function viewFrameOf(pose, point, fovYDeg, aspect) {
   const sy = Math.sin(pose.yaw), cy = Math.cos(pose.yaw), sp = Math.sin(pose.pitch), cp = Math.cos(pose.pitch);
   const vx = point[0] - pose.position[0], vy = point[1] - pose.position[1], vz = point[2] - pose.position[2];
   const depth = -sy * cp * vx + sp * vy - cy * cp * vz, rx = cy * vx - sy * vz, up = sy * sp * vx + cp * vy + cy * sp * vz;
-  const t = Math.tan((fovYDeg * DEG) / 2);
-  return { x: depth > 1e-9 ? rx / (depth * t * aspect) : NaN, y: depth > 1e-9 ? up / (depth * t) : NaN, depth, dist: Math.hypot(vx, vy, vz) };
+  const height = pose.orthographic ? NC.playerViewHalfHeight(aspect) : depth * Math.tan((fovYDeg * DEG) / 2);
+  return { x: depth > 1e-9 ? rx / (height * aspect) : NaN, y: depth > 1e-9 ? up / height : NaN, depth, dist: Math.hypot(vx, vy, vz) };
 }
 /** The world point that stands at picture place (x, y) at `dist` metres from the camera (viewFrameOf's inverse). Pure. */
 export function viewFramePoint(pose, place, fovYDeg, aspect) {
@@ -3956,6 +3956,13 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
           const lower = Math.min(brainStartCeilNdc({ fovYDeg: fov, floorNdc: floor, stripHeightNdc: fitted.y1 - fitted.y0, rule: startRule }), top);
           if (lower < fo.motorCeilNdc - 1e-4) { fo.motorCeilNdc = lower; brainFrame = NsBrain.frameBrain(segmentation, fo); }
         }
+        if (playerCameraUsed({ referenceGraph, wholeArmOption })) {
+          // The model has a fixed display size and position in the room. Its picking
+          // and electrical connections use this same transform as the drawn model.
+          const pivotWorld = Object.freeze([-.63, -.84, -2.07]);
+          brainFrame = Object.freeze({ ...brainFrame, k: .0044, pivotWorld,
+            distanceM: Math.hypot(...pivotWorld), perspectiveK: 1 });
+        }
       }
       reframed = true;
     }
@@ -4169,6 +4176,7 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
     // the hand fit). Without these optional inputs everything is exactly the round-4 path.
     let camRay = inputs && inputs.gazeRay && Array.isArray(inputs.gazeRay.origin) && Array.isArray(inputs.gazeRay.dir) ? inputs.gazeRay : null;
     const gl = camRay && inputs.gazeLook && Number.isFinite(inputs.gazeLook.yaw) && Number.isFinite(inputs.gazeLook.pitch) ? inputs.gazeLook : { yaw, pitch };
+    const carryLook = inputs?.carryLook ?? gl;
     let camKey = camRay ? `|cam${camRay.origin.join(',')}` : '';
     if (!(Number.isFinite(aspect) && aspect > 0)) fail('app_input', 'aspect must be a positive finite number');
     if (!Array.isArray(events)) fail('app_input', 'events must be an array');
@@ -4226,7 +4234,7 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
     // Brain view used to PICK this frame (orbit, grab, persistent offset): the previous frame's activity carry, or the
     // fallback grab (Space down while the previous frame's crosshair, what the player saw, was on the brain).
     const view = nextBrainView(state.view, {
-      yaw: gl.yaw, pitch: gl.pitch, onBrain: gazeOnBrain(state.gaze), graspEvents: evs, orbitDirs: owns.orbit ? [] : orbitDirs, act: actIn
+      yaw: carryLook.yaw, pitch: carryLook.pitch, onBrain: gazeOnBrain(state.gaze), graspEvents: evs, orbitDirs: owns.orbit ? [] : orbitDirs, act: actIn
     });
     const brainRaw = brainTransformFor(view, regionMode ? brainFrame : null, NsBrain, brainRollDeg);
     const previousReference = referenceGraph ? state.referenceBrain : state.objectBrainReference || null;
@@ -4241,7 +4249,7 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
     const aimIn = inputs && inputs.aimRay && Array.isArray(inputs.aimRay.origin) && Array.isArray(inputs.aimRay.dir) && inputs.aimRay.origin.length === 3 && inputs.aimRay.dir.length === 3
       && inputs.aimLook && Number.isFinite(inputs.aimLook.yaw) && Number.isFinite(inputs.aimLook.pitch) ? { ray: inputs.aimRay, look: inputs.aimLook } : null;
     const cl = aimIn ? aimIn.look : gl;
-    const viewKey = `${view.orbit.yaw}|${view.orbit.pitch}|${view.offset.yaw}|${view.offset.pitch}|roll:${brainRollDeg}${camKey}${aimIn ? '|aim' : ''}${pickReferenceBrain ? '|worldPivot:' + pickReferenceBrain.pivotWorld.join(',') : ''}`;
+    const viewKey = `${view.orbit.yaw}|${view.orbit.pitch}|${view.offset.yaw}|${view.offset.pitch}|roll:${brainRollDeg}${camKey}${aimIn ? '|aim' + aimIn.ray.origin.join(',') : ''}${pickReferenceBrain ? '|worldPivot:' + pickReferenceBrain.pivotWorld.join(',') : ''}`;
 
     // Gaze: pure focus-strip / region test in source mm (camera at the world origin; the arm never occludes the ray).
     // Legacy mode only knows the arm band: a scene raycast hit on the brain (inputs.glassHit, ns-scene-three
@@ -4305,7 +4313,8 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
     // Look given to the activity: ABSOLUTE when it owns the grab (it computes the carry from it and records the gaze
     // silently while dragging); RELATIVE to the fallback offset otherwise (constant while the grabbed brain follows the
     // look, so a drag restarts nothing).
-    const relYaw = owns.grab ? gl.yaw : gl.yaw - view.offset.yaw, relPitch = owns.grab ? gl.pitch : gl.pitch - view.offset.pitch;
+    const relYaw = owns.grab ? carryLook.yaw : carryLook.yaw - view.offset.yaw;
+    const relPitch = owns.grab ? carryLook.pitch : carryLook.pitch - view.offset.pitch;
 
     // Activity on wall time: gaze at its look time, control events at their own times, display-only reach linkage.
     // kind (ns-actions GAZE_KINDS), regionId and arrow are shared-interface fields; older models ignore them.
@@ -4390,14 +4399,14 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
     const rotation = typeof a.rotationState === 'string' ? state.rotation : stepRotationFallback(state.rotation, evs, state.t);
     // Brain view to DRAW (and keep): after the step, so an activity-owned carry follows this frame's look (a tight
     // drag); in fallback mode it equals the picking view.
-    const viewOut = owns.grab || owns.orbit ? nextBrainView(view, { yaw: gl.yaw, pitch: gl.pitch, act: a }) : view;
+    const viewOut = owns.grab || owns.orbit ? nextBrainView(view, { yaw: carryLook.yaw, pitch: carryLook.pitch, act: a }) : view;
     const brainRawOut = viewOut === view ? brainRaw : brainTransformFor(viewOut, regionMode ? brainFrame : null, NsBrain, brainRollDeg);
     const carryOrigin = inputs?.torsoPivotWorld ?? (camRay ? camRay.origin : [0, 0, 0]);
     let nextReferenceBrain = referenceGraph ? ReferenceGraph.advanceBrainState(state.referenceBrain, viewOut, carryOrigin, brainRawOut.transform)
       : objectPick && brainRawOut.transform ? ReferenceGraph.advanceBrainState(state.objectBrainReference || ReferenceGraph.initialBrainState([0, 0, 0]), viewOut, carryOrigin, brainRawOut.transform) : null;
     let brainOut = nextReferenceBrain ? ReferenceGraph.translateBrainRecord(brainRawOut, nextReferenceBrain, initialBrainOrigin || [0, 0, 0]) : (viewOut === view ? brain : brainRawOut);
     const carried = nextReferenceBrain && objectPick ? ReferenceGraph.stepObjectCarry(state.objectCarry, { pick: objectPick, events: evs, gazeAt: Math.min(gazeAt, wall), axes: keyAxes, wallDt: wall, poseDt: h,
-      origin: camRay ? camRay.origin : [0,0,0], orbitCentre:carryOrigin, look: gl, brainView: viewOut, brainTransform: brainRawOut.transform, brainCentre: brainOut.transform.pivotWorld, brainTranslation: nextReferenceBrain.translation, brainFrame, referenceOrigin: initialBrainOrigin || [0, 0, 0], viewport: { aspect, fovYDeg: fov, nearM: CAMERA.near },
+      origin: camRay ? camRay.origin : [0,0,0], orbitCentre:carryOrigin, look: carryLook, brainView: viewOut, brainTransform: brainRawOut.transform, brainCentre: brainOut.transform.pivotWorld, brainTranslation: nextReferenceBrain.translation, brainFrame, referenceOrigin: initialBrainOrigin || [0, 0, 0], viewport: { aspect, fovYDeg: fov, nearM: CAMERA.near },
 
       // point outside reach + clearance (2 m) of the eye, so the brain could never be brought up to your body. It is
       // replaced by the stop-at-contact rule applied after this step (the app's guardBrain: the brain never comes within
@@ -4509,7 +4518,8 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
       const prevSide = hand0.side ? across(hand0.side) : null;
       const wantSide = (freeIn.cameraArm && across(freeIn.cameraArm.upper)) || across(freeHandPole(handAsk)) || prevSide || across([0, -1, 0]) || across([-1, 0, 0]);
       const side = prevSide ? turnToward(prevSide, wantSide, FREE_HAND.swivelDegPerS * DEG * h) : wantSide;
-      fit = fitHandAt(rig, boxes, { handBodyM: handAsk, joints: pose.joints, rotation: rotationReq, reachRotationValue: a.rotation?.axialAnchor, elbowDeltaDeg: pose.elbowDeltaDeg, elbowFlexDeg: freeIn.cameraArm?.elbowDeg, elbowSideBodyM: side, stayBodyM: swing ? swing.turn(hand0.rel) : hand0.rel }, viewport, armOpts);
+      const targetWrist = freeIn.targetWrist === true && !freeIn.cameraArm;
+      fit = fitHandAt(rig, boxes, { handBodyM: handAsk, targetWrist, joints: pose.joints, rotation: rotationReq, reachRotationValue: a.rotation?.axialAnchor, elbowDeltaDeg: pose.elbowDeltaDeg, elbowFlexDeg: freeIn.cameraArm?.elbowDeg, elbowSideBodyM: side, stayBodyM: targetWrist ? hand0.wristRel : swing ? swing.turn(hand0.rel) : hand0.rel }, viewport, armOpts);
       if (fit.elbow) {
         const baseRad = fit.elbow.baseRad, wanted = freeIn.cameraArm ? freeIn.cameraArm.elbowDeg * DEG : baseRad + pose.elbowDeltaDeg * DEG, actualRad = fit.solution.elbowFlexRad;
         elbow = { commandDeg: (wanted - baseRad) / DEG, baseDeg: baseRad / DEG, targetDeg: fit.elbow.targetRad / DEG, actualDeg: actualRad / DEG, achievedDeg: (actualRad - baseRad) / DEG,
@@ -4519,9 +4529,9 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
       // other way then answers at once. (Not while a motor area holds the elbow elsewhere along the line.)
       // (20 November 2026, night, R3 / a shoulder movement never moves the kept place: freeHandKeptPlace)
       // (TRUNK_RIDE: while the hand is drawn behind its place the kept place is the place asked, not where it is drawn)
-      const rel = ride && ride.lagging ? (handWant.every((v, i) => v === hand0.rel[i]) ? hand0.rel : freeHandInRange(handWant, fit.reachM).handBodyM) : freeHandKeptPlace(fit, hand0.rel, handWant, swing);
+      const rel = targetWrist ? fit.handBodyM : ride && ride.lagging ? (handWant.every((v, i) => v === hand0.rel[i]) ? hand0.rel : freeHandInRange(handWant, fit.reachM).handBodyM) : freeHandKeptPlace(fit, hand0.rel, handWant, swing);
       handMoved = rel.map((v, i) => v - hand0.rel[i]);
-      handNext = { rel, side, ...(ride ? { ride: ride.state } : {}) };
+      handNext = { rel, side, wristRel: fit.wristBodyM, ...(ride ? { ride: ride.state } : {}) };
     } else {
     fit = fitHand(rig, boxes, request(base.depth), viewport, armOpts);
     if (pose.elbowDeltaDeg !== 0) {
@@ -5561,7 +5571,7 @@ export function instructionsState(s) {
 export function shellToastText(s, { dragLook = true, touch = false, cursorLook = false } = {}) {
   if (!s || s.mode !== 'playing' || s.locked) return '';
   if (touch) return dragLook ? SHELL_TEXT.touchLookHint : SHELL_TEXT.touchControlsHint;
-  if (cursorLook && !touch) return 'Move the cursor to look. Click a brain area to activate it.';
+  if (cursorLook && !touch) return 'Aim the limb with the pointer. Click a brain area to activate it.';
   if (s.lockFailed) return SHELL_TEXT.lockRefused;
   return dragLook ? SHELL_TEXT.freeLookHint : SHELL_TEXT.lookOff;
 }
@@ -6380,7 +6390,7 @@ export function createShell({ doc, root, text = SHELL_TEXT, settings = SETTINGS_
   const cursorRow = el('label', 'ns-shell-setting ns-shell-check', grpLook);
   const cursorLook = el('input', '', cursorRow);
   cursorLook.type = 'checkbox';
-  el('span', 'ns-shell-setting-label', cursorRow, 'Turn the view by moving the cursor');
+  el('span', 'ns-shell-setting-label', cursorRow, 'Aim the selected limb by moving the cursor');
   const grpView = el('div', 'ns-shell-setgroup', form);
   // the "Face view" choice is gone with the floating own face it controlled.
   // R4-integrator (D8): Picture quality: Auto / High / Low (ns-scene-three setQuality). Meaning never changes with it.
@@ -7402,8 +7412,6 @@ export function start(params = {}) {
   let limbLatch = null, latchKeys = null, latchLook = null;
   // 19 November 2026 (LIMB_KEYS): the chosen limb (1 to 4), the way a double click steps (+1 / -1), the limb to light
   // and until when, and the double click's own records (the last click's time, the press under way).
-  const initialLimbFrame = () => ({limb:'leftArm', pending:true, lookMs:null, offset:0});
-  let limbFraming = initialLimbFrame();
   let limbChoice = 1, limbChoiceDir = 1, limbFlash = null, limbFlashFromMs = NaN, limbFlashPending = false;
   let limbView = null; // LIMB_KEYS.view: the turn of the view to a newly chosen limb ({ limb, fromMs, last: the look it set })
   // (main's joint aim with the player camera, updateJointAim: the chosen limb's first joint, or the left hand, aimed by the
@@ -7670,6 +7678,13 @@ export function start(params = {}) {
   const EYE_CLEAR_EASE_S = 0.08, EYE_CLEAR_NONE = Object.freeze([0, 0, 0]);
   let eyeClearOff = EYE_CLEAR_NONE, camPoseBase = null;
   let referenceGraph = null, graphControls = graphControlOptions, referenceEye = null;
+  function playAim(state, size) {
+    const home = referenceGraph.initialLook;
+    return {
+      x: (.5 - clamp(NC.wrapAngle(state.yaw - home.yaw) / 1.4, -.47, .47)) * size.width,
+      y: (.5 - clamp((state.pitch - home.pitch) / 1.1, -.47, .47)) * size.height
+    };
+  }
   // R5-integrate-core (D16): the 3D compass-arrow interaction (ns-controls stepArrowInput) and the hover last shown.
   let arrowInput = initialArrowInput(), arrowHoverKey = null, arrowEvents = [];
   // R558 (hunt 2): after a change of view (E) the tip under the crosshair when the camera settles stays inert until the
@@ -8228,7 +8243,6 @@ export function start(params = {}) {
     neckBowNow = 0;
     limbPush.pen.clear(); limbPush.handMove = null; limbPush.endPrev = null; limbPush.rodsPrev = null; limbPush.back.clear(); limbPush.first.clear(); limbPush.block = null;
     // Reset returns W/A/S/D to the left arm, so the choice display and double-click order start there too.
-    limbFraming = initialLimbFrame(); callScene('frameLimbAtHeight', null);
     limbChoice = 1; limbChoiceDir = 1;
     limbFlash = null; limbFlashFromMs = NaN; limbFlashPending = false; limbView = null;
     try { callScene('setLimbFlash', null); } catch { /* a mark only */ }
@@ -8256,7 +8270,6 @@ export function start(params = {}) {
   function resetBrainView() {
     if (!sim || !simState) return false;
     cancelPendingGameplay('reset-brain');
-    limbFraming = initialLimbFrame(); callScene('frameLimbAtHeight', null);
     simState = sim.resetBrainView(simState);
     // 25 November 2026 (LOOK_LOST, section 209): with none of the brain in the picture the reset also turns the view back to
     // the start look (the brain went back to its first place, which the player could not see; a command of the player's
@@ -8998,7 +9011,11 @@ export function start(params = {}) {
       const latchOpts = {};
       const postureForLatch = bodyBaked || (mods.body && mods.body.DEFAULT_BODY_POSTURE) || null;
       if (postureForLatch && mods.body && typeof mods.body.bodyPostureAngles === 'function') latchOpts.bodyRest = mods.body.bodyPostureAngles(postureForLatch);
-      if (postureForLatch && mods.body && typeof mods.body.bodyPostureLimits === 'function') latchOpts.bodyJointLimits = mods.body.bodyPostureLimits(postureForLatch);
+      if (postureForLatch && mods.body && typeof mods.body.bodyPostureLimits === 'function') {
+        latchOpts.bodyJointLimits = mods.body.bodyPostureLimits(postureForLatch, {
+          atRest: !playerCameraUsed({ referenceGraph, wholeArmOption })
+        });
+      }
       if (reducedAtStart && NsActions.JOINT_LATCH) {
         latchOpts.jointSpring = NsActions.JOINT_LATCH.reducedMotion;
         latchOpts.armPoseTau = NsActions.JOINT_LATCH.reducedArmPoseTau;
@@ -9030,7 +9047,7 @@ export function start(params = {}) {
         callScene('setEyePosition', initialFrame.position);
         callScene('setReferenceOrigin', sim.initialBrainOrigin, referenceGraph.initialBrainPlacement, referenceGraph.initialLook);
         // (24 November 2026, CAM70: the arrows are planned in the view the player gets, the player camera's eye view)
-        if (playerCamera && sceneFn('setPlanEye')) callScene('setPlanEye', playerCamera.first);
+        if (playerCamera && sceneFn('setPlanEye')) callScene('setPlanEye', playerCamera.first.position);
       }
       if (sim.regionMode) hud.render({ regionNote: REGION_MODE_NOTE });
       const base = graphControls || createControls(controlsOptions);
@@ -9047,8 +9064,8 @@ export function start(params = {}) {
 
         keyDown: (s, code, t, o) => {
           if (!shellIsPlaying(shellState)) return s;
+          const byDevice = o?.directGrip === true;
           if (code === 'Space') {
-            const byDevice = o?.directGrip === true;
             // A blur, pause or other safety release also starts a new grip epoch.
             if (!s.keys.Space) {
               gripSources.clear();
@@ -9065,7 +9082,7 @@ export function start(params = {}) {
           // (25 November 2026: at the AIM, pressPoint, section 206. The free pointer the press carries, event.aim, won
           // also after an arrow key had made the mark the aim: with the mouse left resting on the picture, Space took
           // nothing while the mark and its tip were on the mirror body. pressPoint gives that same pointer while it aims.)
-          const aim = pressPoint();
+          const aim = byDevice && playerCamera && s.pointer ? s.pointer : pressPoint();
           const picked = itemAt(aim.x, aim.y, event.behind === true);
           const brainAnchor = picked?.target === 'brain' ? brainPointLocal(picked.pick.pointWorldM) : null;
           return { ...next, events: [...next.events.slice(0, -1), { ...event, graspPick: { picked, brainAnchor } }] };
@@ -9080,7 +9097,7 @@ export function start(params = {}) {
         // A press behind an overlay is not recorded either (an arrow consumer must not see it after the resume).
         buttonDown: (s, t, o) => {
           if (!shellIsPlaying(shellState)) return s;
-          const center = appliedSize && {x:appliedSize.width/2,y:appliedSize.height/2};
+          const center = appliedSize && (playerCamera ? playAim(s, appliedSize) : {x:appliedSize.width/2,y:appliedSize.height/2});
           const point = !lockedNow() && Number.isFinite(o?.x) && Number.isFinite(o?.y) ? o : center;
           contactAtPress = point && readPointerPick ? {at:t, ...readPointerPick(point.x,point.y)} : null;
           return base.buttonDown(s,t,o);
@@ -9096,7 +9113,9 @@ export function start(params = {}) {
           if (next.events.length === s.events.length || !readPointerPick || !appliedSize) return next;
           // Controller activation has no DOM contact. Its reticle is resolved at its actual press.
           const deviceActivation = o?.deviceActivation === true || o?.touchControl === true;
-          const point = deviceActivation || !s.pointer || lockedNow() ? {x:appliedSize.width/2,y:appliedSize.height/2} : s.pointer;
+          const noPointer = !s.pointer || lockedNow();
+          const point = playerCamera ? (noPointer ? playAim(s, appliedSize) : s.pointer)
+            : deviceActivation || noPointer ? {x:appliedSize.width/2,y:appliedSize.height/2} : s.pointer;
           const release = readPointerPick(point.x,point.y);
           const down = (!deviceActivation && contactAtPress) || {at:t,...release};
           if (!deviceActivation) contactAtPress = null;
@@ -9159,7 +9178,8 @@ export function start(params = {}) {
           // button drag spins that same held object about its own centre.
           if (carried === 'brain' || carried === 'mirror') return carried;
           if (spaceHolds || carriedLimb() || carried) return null;
-          const px = x === null ? appliedSize.width / 2 : x, py = y === null ? appliedSize.height / 2 : y;
+          const centre = playerCamera ? playAim(cs, appliedSize) : {x:appliedSize.width / 2,y:appliedSize.height / 2};
+          const px = x === null ? centre.x : x, py = y === null ? centre.y : y;
           const it = itemAt(px, py, behind === true);
           return it?.target === 'limb' ? it : it?.target || null;
         } };
@@ -9211,11 +9231,11 @@ export function start(params = {}) {
             if (action === 'up' || action === 'down') cs = gated.lookKey(base.pointerLeave(cs), action === 'up' ? 1 : -1, at);
             if (action === 'previous' || action === 'next') cs = gated.areaKey(base.pointerLeave(cs), action === 'next' ? 1 : -1, at);
             if (action === 'activate') {
-              cs = gated.click(base.tap(base.pointerLeave(cs), at), at, {...value,deviceActivation:true});
+              cs = gated.click(base.tap(playerCamera ? cs : base.pointerLeave(cs), at), at, {...value,deviceActivation:true});
             }
             if (action === 'grip') {
               if (value) {
-                const input = cs.keys.Space ? cs : base.pointerLeave(cs);
+                const input = cs.keys.Space || playerCamera ? cs : base.pointerLeave(cs);
                 cs = gated.keyDown(input, 'Space', at, {directGrip: true});
               } else {
                 cs = gated.keyUp(cs, 'Space', at, {releaseGrip: true});
@@ -9823,7 +9843,8 @@ export function start(params = {}) {
       }
       const pressXY = () => {
         const locked = lockedNow() || !cs.pointer;
-        return locked ? { x: appliedSize.width / 2, y: appliedSize.height / 2 } : { x: cs.pointer.x, y: cs.pointer.y };
+        return locked ? playerCamera ? playAim(cs, appliedSize) : { x: appliedSize.width / 2, y: appliedSize.height / 2 }
+          : { x: cs.pointer.x, y: cs.pointer.y };
       };
       /** What Space carries now: 'own' (one of your limbs), 'brain' | 'mirror', or null. */
       const carriedItemNow = () => (carriedLimb() ? 'own' : simState && simState.objectCarry && simState.objectCarry.held && simState.objectCarry.target ? simState.objectCarry.target
@@ -10032,6 +10053,13 @@ export function start(params = {}) {
       // (25 November 2026: and a look of the player's since the last frame, an up or down arrow key's step, makes the mark
       // the aim at once, unless the pointer moved after it)
       const pressPoint = () => {
+        if (playerCamera) {
+          // Free mouse movement updates the pointer and relative aim together.
+          // A press uses the pointer in that case, or the displayed reticle after keyboard or controller aim.
+          const pointer = cs.pointer;
+          const pointerIsCurrent = pointer && (!Number.isFinite(cs.lookMs) || pointer.timeMs >= cs.lookMs);
+          return !lockedNow() && pointerIsCurrent ? pointer : playAim(cs, appliedSize);
+        }
         const lookSince = FREE_AIM.on && Boolean(aimSeen && cs) && Number.isFinite(cs.lookMs) && cs.lookMs !== aimSeen.lookMs && !(cs.pointer && cs.pointer.timeMs > cs.lookMs);
         const locked = lockedNow() || !cs || !cs.pointer || lookSince || (FREE_AIM.on && Number.isFinite(aimNow.x) && aimNow.pointer !== true);
         return locked ? { x: appliedSize.width / 2, y: appliedSize.height / 2 } : { x: cs.pointer.x, y: cs.pointer.y };
@@ -10041,7 +10069,10 @@ export function start(params = {}) {
       let limbLimitsCache = null, limbLimitsFor = null;
       const limbLimits = () => {
         if (!(bodyBaked && mods.body && typeof mods.body.bodyPostureLimits === 'function')) return (mods.body && mods.body.BODY_JOINT_LIMITS) || {};
-        if (limbLimitsFor !== bodyBaked) { limbLimitsCache = mods.body.bodyPostureLimits(bodyBaked); limbLimitsFor = bodyBaked; }
+        if (limbLimitsFor !== bodyBaked) {
+          limbLimitsCache = mods.body.bodyPostureLimits(bodyBaked, { atRest: !playerCamera });
+          limbLimitsFor = bodyBaked;
+        }
         return limbLimitsCache;
       };
       /** The posed segments for full joint targets, with the drawn pose's options (anchor, bake, and the head look's chest
@@ -10197,7 +10228,6 @@ export function start(params = {}) {
         limbControlPicked = true;
         const previous = limbChoice;
         limbChoice = n;
-        limbFraming = {limb:LIMB_KEYS.order[n-1], pending:true, lookMs:cs.lookMs, offset:limbFraming?.offset || 0};
         const limb = LIMB_KEYS.order[n - 1];
         motionCamera?.choose(limb);
         setLimbLatch(limb === 'leftArm' ? null : limb);
@@ -10357,6 +10387,13 @@ export function start(params = {}) {
       const firstPersonNow = () => Boolean(cam && cam.view === 'first' && cam.progress === 0);
       /** The camera the chosen limb's hold works from: the frame's camera before NC.EYE_CLEAR moved it off your limbs. */
       const holdCamPose = () => camPoseBase || camPose;
+      const holdPoint = playerCamera ? 'frame' : 'end';
+      const limbStep = (dt, ax, az) => HOLD.speedMps * Math.max(0, Math.min(dt,
+        playerCamera && az && !ax ? .042 : MAX_FRAME_DT));
+      function heldEnds(limb, out, segments) {
+        const points = limbEnds(limb, out, segments);
+        return points && playerCamera ? { ...points, end: points.frame } : points;
+      }
       /** LIMB_KEYS.view keepBox: the points the view's follow keeps in the picture (world m): the brain's middle (its view
        * pivot) and the mirror body's. [] where neither is known. */
       function keepItemPoints() {
@@ -10516,7 +10553,7 @@ export function start(params = {}) {
 
       function updateJointAim(axes) {
         const limb = chosenLimb();
-        if (!playerCamera || !firstPersonNow() || holdBusy() || cameraControlsLimb(limb)) {
+        if (!playerCamera || holdBusy() || cameraControlsLimb(limb)) {
           jointAim = null;
           return;
         }
@@ -10528,7 +10565,7 @@ export function start(params = {}) {
           const joint = chain?.joints[0];
           const neutral = joint && simState.activity?.bodyGoal?.[joint];
           const limits = joint ? limbLimits()[joint] : null;
-          const handPose = joint ? null : current.out?.fit?.handBodyM;
+          const handPose = joint ? null : current.out?.fit?.wristBodyM;
           if (!handPose && !(limits && Number.isFinite(neutral))) { jointAim = null; return; }
           const lateral = chain?.joints[1];
           jointAim = {limb, joint, neutral, limits, handPose, lookMs, pitch:cs.pitch, yaw:cs.yaw,
@@ -10556,7 +10593,7 @@ export function start(params = {}) {
           if (!root || !attachment?.bodyToCamera) return;
           const [x, y, z] = jointAim.handPose;
           const sagittal = Math.atan2(-z, -y) / DEG;
-          const short = Math.min(0, sagittal), high = Math.max(155, sagittal);
+          const short = Math.min(-35, sagittal), high = Math.max(175, sagittal);
           const target = aimJointDegrees(sagittal, short, high, change) * DEG;
           const reach = Math.hypot(y, z);
           const z0 = -reach * Math.sin(target), sine = Math.sin(yawDelta), cosine = Math.cos(yawDelta);
@@ -10662,8 +10699,7 @@ export function start(params = {}) {
       // (update 65, HOLD_BODY: not while the place was left outside the eye view, until it is taken again there)
       /** HOLD_BODY: whether the trunk is at rest (its start posture; true while the head look is off). */
       const holdTrunkAtRest = () => !holdHeadNow || holdBodySame(holdHeadNow, HOLD_REST);
-      const holdCarries = () => Boolean(limbHold && limbHold.ok && HOLD.lookCarries && firstPersonNow() && !limbView && !holdBusy()
-        && (!playerCamera || cs.pitch === limbHold.lookPitch && cs.yaw !== limbHold.lookYaw)
+      const holdCarries = () => Boolean(!playerCamera && limbHold && limbHold.ok && HOLD.lookCarries && firstPersonNow() && !limbView && !holdBusy()
         && (cs.lookMs === undefined ? null : cs.lookMs) !== limbHold.lookMs && !(HOLD_BODY.on && limbHold.stale));
       /** The place asked of the chosen limb's end this frame (world m), from the hold: carried by the look when the
        * pointer turned it, then moved level by the keys (axes; W away along the view's heading, A / D across it).
@@ -10694,12 +10730,13 @@ export function start(params = {}) {
         if (arm) T = handKeepOut(T); // (carried by the look into the trunk: it slides over the surface)
         const ax = axes ? Number(axes.x) || 0 : 0, az = axes ? Number(axes.z) || 0 : 0;
         if ((ax !== 0 || az !== 0) && !holdBusy()) {
-          const yaw = pose.gazeLook && Number.isFinite(pose.gazeLook.yaw) ? pose.gazeLook.yaw : pose.yaw, sp = HOLD.speedMps * (dt > 0 ? Math.min(dt, MAX_FRAME_DT) : 0);
+          const yaw = pose.gazeLook && Number.isFinite(pose.gazeLook.yaw) ? pose.gazeLook.yaw : pose.yaw;
+          const sp = limbStep(dt, ax, az);
           const sy = Math.sin(yaw), cy = Math.cos(yaw);
           // (keys 'limb': along the limb's own line and round its root; otherwise level, by the view's heading)
           let K = null, from = T, endNow = null, carriedNow = false;
-          if (!playerCamera && HOLD.keys === 'limb' && camBodyToWorld) {
-            const pe = (axes && axes.pts) || limbEnds(h.limb), o0 = worldOf(camBodyToWorld, [0, 0, 0]), o1 = worldOf(camBodyToWorld, [-1000, 0, 0]); // (the body's +x is its left; LIMBS5 pass 3: axes.pts, keyCarry's)
+          if (HOLD.keys === 'limb' && camBodyToWorld) {
+            const pe = (axes && axes.pts) || heldEnds(h.limb), o0 = worldOf(camBodyToWorld, [0, 0, 0]), o1 = worldOf(camBodyToWorld, [-1000, 0, 0]); // (the body's +x is its left; LIMBS5 pass 3: axes.pts, keyCarry's)
             const rt = [o1[0] - o0[0], o1[1] - o0[1], o1[2] - o0[2]], rn = Math.hypot(rt[0], rt[1], rt[2]);
             // While the keys are held the place is kept as a direction from the root and a length along it (h.keyU,
             // h.keyLen: stepLimbHold), so W and S stay on ONE line however the limb's end lags or misses it. (Taken
@@ -10708,8 +10745,12 @@ export function start(params = {}) {
             // (20 Nov review: the first keyed frame starts from where the limb's end IS, not from a place the look carried
             // out of its reach, so W reaches out along the limb's own line instead of folding it toward that place)
             carriedNow = holdCarries(); endNow = pe ? pe.end : null;
-            from = h.keyU && !carriedNow ? [pe ? pe.root[0] + h.keyU[0] * h.keyLen : T[0], pe ? pe.root[1] + h.keyU[1] * h.keyLen : T[1], pe ? pe.root[2] + h.keyU[2] * h.keyLen : T[2]]
-              : !h.keyU && !carriedNow && pe ? pe.end.slice() : T;
+            const previousRay = playerCamera && !ax && h.radialAt === cs.lookMs ? h.radial : null;
+            if (pe && !carriedNow && (h.keyU || previousRay)) {
+              const u = previousRay ?? h.keyU;
+              const reach = h.keyU ? h.keyLen : u.reduce((sum, v, i) => sum + v * (pe.end[i] - pe.root[i]), 0);
+              from = pe.root.map((v, i) => v + u[i] * reach);
+            } else if (pe && !carriedNow) from = pe.end.slice();
             // (second pass: on a folded limb, A or D alone swing it judged by its upper segment, ns-limb-pace limbSwingMove)
             const sw = pe && rn > 1e-6 && axes.swing ? NsPace.limbSwingMove(axes.swing, from, [rt[0] / rn, rt[1] / rn, rt[2] / rn], ax, sp, axes.pace) : null;
             if (sw) K = sw;
@@ -10732,7 +10773,7 @@ export function start(params = {}) {
           // line starts from where the hand is.
           if (!arm || keepOutDepth(K) <= keepOutDepth(from) + 5e-4) T = K;
           else {
-            const Ks = keepOutSlide(from, K, handKeepOut(K), HOLD.keyOffDeg);
+            const Ks = playerCamera && !ax ? null : keepOutSlide(from, K, handKeepOut(K), HOLD.keyOffDeg);
             if (Ks) { T = Ks; holdDbg.slid = (holdDbg.slid || 0) + 1; }
             else {
               holdDbg.refused = (holdDbg.refused || 0) + 1;
@@ -10848,7 +10889,7 @@ export function start(params = {}) {
         const trunkStale = holdTrunkStale(bodyPosed, trunkDrawn);
         let segsTrunk = null;
         if (trunkStale) { try { segsTrunk = segmentsFor({ ...bodyPosed, ...trunkDrawn }); } catch { segsTrunk = null; } }
-        const pts = limbEnds(limb, out, segsTrunk);
+        const pts = heldEnds(limb, out, segsTrunk);
         if (!pts) { limbHold = null; return; }
         const busy = holdBusy(), c = NsGrasp.LIMB_CHAIN[limb] || null;
         const ax = !busy && axes ? Number(axes.x) || 0 : 0, az = !busy && axes ? Number(axes.z) || 0 : 0, keyed = ax !== 0 || az !== 0;
@@ -10856,7 +10897,7 @@ export function start(params = {}) {
         // A forearm turn carries the palm along an arc without choosing a new shoulder or elbow position.
         if (!keyed && limb === 'rightArm' && simState.activity.isolatedRightForearm &&
             simState.activity.bodyJerk?.r_pronation) return;
-        if (c && jointAim?.active && jointAim.limb === limb && !keyed && !busy) {
+        if (c && limbHold && jointAim?.active && jointAim.limb === limb && !keyed && !busy) {
           limbHold.world = pts.end.slice();
           holdReframe(holdCamPose(), pts.root);
           return;
@@ -10981,11 +11022,11 @@ export function start(params = {}) {
             const projectC = typeof mods.body.clampBodyJointTargets === 'function' ? t => mods.body.clampBodyJointTargets(t).applied : null;
             const Bc = NsCollide.affineInverse(camBodyToWorld);
             let rc = null;
-            try { rc = NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawnC, targets: startC, limb, targetMm: NsCollide.apply(Bc, h.endLast[0], h.endLast[1], h.endLast[2]), limits: NsGrasp.holdLimits(limbLimits(), limb, bodyPosed), opts: NsGrasp.LIMB_HOLD_TRACK, project: projectC, memo: null }); } catch { rc = null; }
+            try { rc = NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawnC, targets: startC, limb, endPoint: holdPoint, targetMm: NsCollide.apply(Bc, h.endLast[0], h.endLast[1], h.endLast[2]), limits: NsGrasp.holdLimits(limbLimits(), limb, bodyPosed), opts: NsGrasp.LIMB_HOLD_TRACK, project: projectC, memo: null }); } catch { rc = null; }
             if (rc && rc.joints && applyLimbJoints(rc.joints, out, false)) {
               J = out.bodyJointTargets; comp = true;
               let sg = null; try { sg = asDrawnC({ ...startC, ...rc.joints }); } catch { sg = null; }
-              const pc = sg ? limbEnds(limb, out, sg) : null;
+              const pc = sg ? heldEnds(limb, out, sg) : null;
               if (pc) { segsTrunk = sg; Object.assign(pts, pc); }
             }
             // (the keys' place kept where it stands in the room, not carried on with the shoulder)
@@ -11050,7 +11091,11 @@ export function start(params = {}) {
             const spun = swingPts ? spinAcross(limb, c, pts, start, ax, HOLD.speedMps * (dt > 0 ? Math.min(dt, MAX_FRAME_DT) : 0), asDrawn, project, h) : null;
             // (LIMBS5 pass 4, HOLD_BODY memoTrunk: no columns found with the trunk of another frame)
             if (!spun && trunkCarries) holdMemoForget(holdMemo, { trunkCarries });
-            let r = spun ? spun.r : NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawn, targets: start, limb, targetMm: wantMm, limits: NsGrasp.holdLimits(limbLimits(), limb, bodyPosed), opts: trunkCarries && trunkStale && !(wasPinned && HOLD_BODY.pinFollow) ? NsGrasp.LIMB_HOLD_TRACK : close || (trunkCarries && wasPinned && HOLD_BODY.pinFollow) ? NsGrasp.LIMB_HOLD_FOLLOW : !keyed && !h.chase && ((h.waitFrames || 0) > 2 || h.lastErrMm > 40) ? NsGrasp.LIMB_HOLD_WAIT : NsGrasp.LIMB_HOLD_TRACK, // (LIMBS5 pass 2: two steps while the trunk moves the root)
+            const radialOffset = T.map((value, i) => value - pts.root[i]);
+            const radialLength = Math.hypot(...radialOffset);
+            const radial = playerCamera && az && !ax && radialLength > 1e-5
+              ? (h.radialAt === cs.lookMs && h.radial || radialOffset.map(value => value / radialLength)) : null;
+            let r = spun ? spun.r : NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawn, targets: start, limb, endPoint: holdPoint, targetMm: wantMm, limits: NsGrasp.holdLimits(limbLimits(), limb, bodyPosed), opts: radial ? NsGrasp.LIMB_HOLD_REACH : trunkCarries && trunkStale && !(wasPinned && HOLD_BODY.pinFollow) ? NsGrasp.LIMB_HOLD_TRACK : close || (trunkCarries && wasPinned && HOLD_BODY.pinFollow) ? NsGrasp.LIMB_HOLD_FOLLOW : !keyed && !h.chase && ((h.waitFrames || 0) > 2 || h.lastErrMm > 40) ? NsGrasp.LIMB_HOLD_WAIT : NsGrasp.LIMB_HOLD_TRACK, // (LIMBS5 pass 2: two steps while the trunk moves the root)
               project, memo: holdMemo, startSegments: armDrawn && !spin ? (trunkStale ? segsTrunk : segsNow()) : null, spin: Boolean(spin) });
             // (23 November 2026, round r32, LIMBS5 pass 3, HOLD_BODY trunkCatchMm: a trunk step too large for the frame's two
             // solve steps (20 frames a second, the first frame of a turn: the hand left 82 mm off its place, then put back in
@@ -11058,14 +11103,14 @@ export function start(params = {}) {
             if (!spun && !keyed && trunkCarries && HOLD_BODY.trunkCatchMm > 0 && r && Number.isFinite(r.errorMm) && r.errorMm > HOLD_BODY.trunkCatchMm
               && r.errorMm > (Number.isFinite(h.lastErrMm) ? h.lastErrMm : 0) + HOLD_BODY.trunkCatchMm) {
               let r2 = null;
-              try { r2 = NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawn, targets: { ...start, ...r.joints }, limb, targetMm: wantMm, limits: NsGrasp.holdLimits(limbLimits(), limb, bodyPosed), opts: NsGrasp.LIMB_HOLD_REACH, project, memo: null }); } catch { r2 = null; }
+              try { r2 = NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawn, targets: { ...start, ...r.joints }, limb, endPoint: holdPoint, targetMm: wantMm, limits: NsGrasp.holdLimits(limbLimits(), limb, bodyPosed), opts: NsGrasp.LIMB_HOLD_REACH, project, memo: null }); } catch { r2 = null; }
               if (r2 && Number.isFinite(r2.errorMm) && r2.errorMm < r.errorMm) { r = r2; holdDbg.catches = (holdDbg.catches || 0) + 1; }
             }
             // (20 Nov, afternoon: LIMB_KEYS.view keyMost / keyOffDeg) on a frame of the keys alone the solve's answer is taken
             // only as far as the keys' own way goes, and not at all when it would take the end off that way
             let offWay = false;
             if (keyed && !carried && HOLD.keys === 'limb' && !spun) {
-              const sp = HOLD.speedMps * (dt > 0 ? Math.min(dt, MAX_FRAME_DT) : 0), rt = bodyRightWorld();
+              const sp = limbStep(dt, ax, az), rt = bodyRightWorld();
               /** The keys' cut of a solve's answer `rs` for the keys' own way `way` this frame (world m) and its place
                * `want` (body mm): { r, offWay }. */
               // (22 November 2026, LIMBS2, ns-limb-pace LIMB_PACE: the elbow or knee too goes at most at the keys' pace, and
@@ -11093,7 +11138,7 @@ export function start(params = {}) {
                     const qp = project ? project(q) : q;
                     joints = {}; for (const id of ids) joints[id] = qp[id];
                     const sg = asDrawn({ ...start, ...joints });
-                    endMm = NsGrasp.limbPoint(bodyRig, sg, limb, 'end');
+                    endMm = NsGrasp.limbPoint(bodyRig, sg, limb, holdPoint);
                     const ew = worldOf(camBodyToWorld, endMm), kEnd = keyMoveCut([ew[0] - pts.end[0], ew[1] - pts.end[1], ew[2] - pts.end[2]], way);
                     if (!(kEnd > 0)) { off = true; break; } // (cut back, the move left the keys' way altogether)
                     const k = Math.min(kEnd, paceOf(endMm, NsGrasp.limbPoint(bodyRig, sg, limb, 'bend')));
@@ -11121,11 +11166,11 @@ export function start(params = {}) {
                 // your trunk or the head's column is asked again for the place it reached, taken out to the surface: the hand
                 // slides over it while what is left still goes the keys' way. Finding 7 of the hunt of update 74: the first
                 // W on the folded right arm stopped beside the neck after 8 cm for as long as the key was held)
-                if (offWay && (holdDbg.atBody || 0) > atBody0 && !swEnd) {
+                if (offWay && (!playerCamera || ax) && (holdDbg.atBody || 0) > atBody0 && !swEnd) {
                   const eW = worldOf(camBodyToWorld, r.endMm), T1 = NsPace.keyBodySlide(pts.end, eW, handKeepOut(eW), way, keyMoveCut);
                   if (T1) {
                     const want1 = NsCollide.apply(Bi, T1[0], T1[1], T1[2]);
-                    const r1 = NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawn, targets: start, limb, targetMm: want1, limits: NsGrasp.holdLimits(limbLimits(), limb, bodyPosed), opts: NsGrasp.LIMB_HOLD_TRACK,
+                    const r1 = NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawn, targets: start, limb, endPoint: holdPoint, targetMm: want1, limits: NsGrasp.holdLimits(limbLimits(), limb, bodyPosed), opts: NsGrasp.LIMB_HOLD_TRACK,
                       project, memo: null, startSegments: drawnStart && !spin ? segsNow() : null, spin: Boolean(spin) });
                     const k1 = keyTake(r1, way, want1);
                     if (!k1.offWay) { r = k1.r; offWay = false; holdDbg.atBody = atBody0; holdDbg.bodySlide = (holdDbg.bodySlide || 0) + 1; }
@@ -11142,7 +11187,7 @@ export function start(params = {}) {
                     const wl = Math.hypot(w1[0], w1[1], w1[2]);
                     if (wl > 1e-6) {
                       const k = HOLD.leadM / wl, T1 = [pts.end[0] + w1[0] * k, pts.end[1] + w1[1] * k, pts.end[2] + w1[2] * k], want1 = NsCollide.apply(Bi, T1[0], T1[1], T1[2]);
-                      const r1 = NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawn, targets: start, limb, targetMm: want1, limits: NsGrasp.holdLimits(limbLimits(), limb, bodyPosed), opts: NsGrasp.LIMB_HOLD_TRACK,
+                      const r1 = NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawn, targets: start, limb, endPoint: holdPoint, targetMm: want1, limits: NsGrasp.holdLimits(limbLimits(), limb, bodyPosed), opts: NsGrasp.LIMB_HOLD_TRACK,
                         project, memo: null, startSegments: drawnStart && !spin ? segsNow() : null, spin: Boolean(spin) });
                       const k1 = keyTake(r1, w1, want1);
                       if (!k1.offWay) { r = k1.r; offWay = false; holdDbg.swingBack = (holdDbg.swingBack || 0) + 1; }
@@ -11162,7 +11207,7 @@ export function start(params = {}) {
                     if (!(wl > 1e-6)) continue;
                     const k = HOLD.leadM / wl, T1 = [pts.end[0] + w1[0] * k, pts.end[1] + w1[1] * k, pts.end[2] + w1[2] * k];
                     const want1 = NsCollide.apply(Bi, T1[0], T1[1], T1[2]);
-                    const r1 = NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawn, targets: start, limb, targetMm: want1, limits: NsGrasp.holdLimits(limbLimits(), limb, bodyPosed), opts: NsGrasp.LIMB_HOLD_TRACK,
+                    const r1 = NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawn, targets: start, limb, endPoint: holdPoint, targetMm: want1, limits: NsGrasp.holdLimits(limbLimits(), limb, bodyPosed), opts: NsGrasp.LIMB_HOLD_TRACK,
                       project, memo: null, startSegments: drawnStart && !spin ? segsNow() : null, spin: Boolean(spin) });
                     const k1 = keyTake(r1, w1, want1);
                     if (!k1.offWay) { r = k1.r; offWay = false; holdDbg.pairPart = bz ? 'reach' : 'swing'; break; }
@@ -11199,7 +11244,7 @@ export function start(params = {}) {
                   // (at most one such solve every rejoinEveryMs: a look that drifts slowly beyond the limb's reach does not pay
                   // for one every frame)
                   h.probed = T.slice(); h.probeMs = clockMs(); h.probedHead = holdHeadNow; // (LIMBS5 pass 2: and the trunk it was tried with)
-                  const pr = NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawn, targets: start, limb, targetMm: wantMm, limits: NsGrasp.holdLimits(limbLimits(), limb, bodyPosed), opts: NsGrasp.LIMB_HOLD_REACH, project, memo: null });
+                  const pr = NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawn, targets: start, limb, endPoint: holdPoint, targetMm: wantMm, limits: NsGrasp.holdLimits(limbLimits(), limb, bodyPosed), opts: NsGrasp.LIMB_HOLD_REACH, project, memo: null });
                   holdDbg.probeErr = Math.round(pr.errorMm); holdDbg.probes = (holdDbg.probes || 0) + 1; holdDbg.probeIn = { want: wantMm.map(Math.round), from: c.joints.map(id => Math.round(start[id])), to: c.joints.map(id => Math.round(pr.joints[id])), it: pr.iterations, end: pr.endMm.map(Math.round) };
                   if (pr.errorMm < HOLD.waitMm) { h.chase = true; beyond = !(progress > 1); }
                 } else h.chase = false;
@@ -11215,7 +11260,7 @@ export function start(params = {}) {
                 for (const id of c.joints) q[id] = start[id] + (r.joints[id] - start[id]) * k;
                 const qp = project ? project(q) : q, joints = {};
                 for (const id of c.joints) joints[id] = qp[id];
-                const endMm = NsGrasp.limbPoint(bodyRig, asDrawn({ ...start, ...joints }), limb, 'end');
+                const endMm = NsGrasp.limbPoint(bodyRig, asDrawn({ ...start, ...joints }), limb, holdPoint);
                 r = { ...r, joints, endMm, errorMm: Math.hypot(wantMm[0] - endMm[0], wantMm[1] - endMm[1], wantMm[2] - endMm[2]) };
                 rejoinCut = true;
               }
@@ -11242,6 +11287,16 @@ export function start(params = {}) {
             }
             // (22 November 2026, LIMBS2, ns-limb-pace HOLD_LIGHT: a change under minDeg is no move, and the light names a
             // joint's direction only once it has gone flipDeg that way: no flicker at a range end; the hunt's H2)
+            // A pose cut back for pace or contact must still stay on the reach line.
+            if (radial && !offWay && !inner && !beyond) {
+              const miss = point => {
+                const v = point.map((value, i) => value - pts.root[i]);
+                const along = v.reduce((sum, value, i) => sum + value * radial[i], 0);
+                return Math.hypot(...v.map((value, i) => value - along * radial[i]));
+              };
+              const error = miss(worldOf(camBodyToWorld, r.endMm));
+              if (error > .010 && error >= miss(pts.end)) offWay = true;
+            }
             let changed = false;
             if (!(inner || beyond || offWay)) {
               const dj = {}; for (const id of Object.keys(r.joints)) dj[id] = r.joints[id] - (J && Number.isFinite(J[id]) ? J[id] : r.joints[id]);
@@ -11300,7 +11355,9 @@ export function start(params = {}) {
           const r = pts.root, v = [T[0] - r[0], T[1] - r[1], T[2] - r[2]], len0 = Math.hypot(v[0], v[1], v[2]);
           if (len0 > 1e-4) {
             // (20 Nov review: while the look carries the place, W / S go along the carried place's own direction)
-            let u = ax === 0 && h.keyU && !carried ? h.keyU : [v[0] / len0, v[1] / len0, v[2] / len0], len = len0;
+            const ray = playerCamera && !ax && h.radialAt === cs.lookMs ? h.radial : null;
+            let u = !ax && !carried && (ray || h.keyU) ? ray ?? h.keyU : v.map(value => value / len0);
+            let len = len0;
             const e = [pts.end[0] - r[0], pts.end[1] - r[1], pts.end[2] - r[2]], en = Math.hypot(e[0], e[1], e[2]);
             if (en > 1e-4) {
               const eh = [e[0] / en, e[1] / en, e[2] / en], dot = Math.max(-1, Math.min(1, u[0] * eh[0] + u[1] * eh[1] + u[2] * eh[2]));
@@ -11315,6 +11372,8 @@ export function start(params = {}) {
             }
             T = [r[0] + u[0] * len, r[1] + u[1] * len, r[2] + u[2] * len];
             h.keyU = u; h.keyLen = len;
+            h.radial = playerCamera && !ax ? u : null;
+            h.radialAt = cs.lookMs;
           }
         } else if (keyed) {
           const ox = T[0] - pts.end[0], oz = T[2] - pts.end[2], n = Math.hypot(ox, oz), oy = T[1] - pts.end[1];
@@ -11404,7 +11463,7 @@ export function start(params = {}) {
         if (share === 1) return null;
         if (!(share > 0)) return { share: 0, joints: null, endMm: null };
         const js = poseAt(share);
-        return { share, joints: js, endMm: NsGrasp.limbPoint(bodyRig, asDrawn({ ...start, ...js }), limb, 'end') };
+        return { share, joints: js, endMm: NsGrasp.limbPoint(bodyRig, asDrawn({ ...start, ...js }), limb, holdPoint) };
       }
       /* ---- 22 November 2026, round r31 (LIMBS4): the shadow of a limb, the same input played with the trunk at rest ----
        * (ns-limb-pace KEY_SHADOW). Three shadows: a pushed limb chosen during a trunk movement (on its PUSH_BACK record,
@@ -11421,7 +11480,10 @@ export function start(params = {}) {
         const project = typeof mods.body.clampBodyJointTargets === 'function' ? t => mods.body.clampBodyJointTargets(t).applied : null;
         // (an arm's hand kept out of the trunk: TRUNK_KEEP_OUT on the shadow's own pose, body metres)
         const keepOut = limb === 'rightArm' ? (t, p) => { const sg = asDrawn(t); let d = 0; for (const b of TRUNK_KEEP_OUT) { const M = sg[b.seg]; if (!M) continue; const w = NsCollide.apply(M, b.at[0], b.at[1], b.at[2]); d = Math.max(d, b.r - Math.hypot(p[0] - w[0] / 1000, p[1] - w[1] / 1000, p[2] - w[2] / 1000)); } return d; } : null;
-        return { rig: bodyRig, chain: c, base, asDrawn, limbPoint: NsGrasp.limbPoint, solveLimb: NsGrasp.solveLimb, limits: NsGrasp.holdLimits(limbLimits(), limb, q ? { ...base, ...q } : base), project,
+        return { rig: bodyRig, chain: c, base, asDrawn,
+          limbPoint: (rig, segments, limb, point) => NsGrasp.limbPoint(rig, segments, limb, point === 'end' ? holdPoint : point),
+          solveLimb: options => NsGrasp.solveLimb({ ...options, endPoint: holdPoint }),
+          limits: NsGrasp.holdLimits(limbLimits(), limb, q ? { ...base, ...q } : base), project,
           opts: { follow: NsGrasp.LIMB_HOLD_FOLLOW, track: NsGrasp.LIMB_HOLD_TRACK, reach: NsGrasp.LIMB_HOLD_REACH }, keyMove: limbKeyMove, keyFollow: limbKeyFollow, keyCut: keyMoveCut,
           speedMps: HOLD.speedMps, leadM: HOLD.leadM, maxDt: MAX_FRAME_DT, keepOut };
       }
@@ -11553,18 +11615,18 @@ export function start(params = {}) {
         for (let i = 0; i < 3; i++) way[i] -= pts.end[i];
         // (r31: the turn; 23 November 2026, round r32, LIMBS5, LIMB_ACROSS open: at the turn's end the elbow opens, and D
         // closes it back before it turns the upper arm back: ns-limb-pace acrossStep)
-        const st = NsPace.acrossStep({ q: start, chain: c, across, way, wayLevel: [rt[0] * ax * sp, rt[1] * ax * sp, rt[2] * ax * sp], endAt: q => worldOf(camBodyToWorld, NsGrasp.limbPoint(bodyRig, asDrawn({ ...start, ...q }), limb, 'end')),
+        const st = NsPace.acrossStep({ q: start, chain: c, across, way, wayLevel: [rt[0] * ax * sp, rt[1] * ax * sp, rt[2] * ax * sp], endAt: q => worldOf(camBodyToWorld, NsGrasp.limbPoint(bodyRig, asDrawn({ ...start, ...q }), limb, holdPoint)),
           limits, spinRec: h.spinA || null, openRec: h.openA || null });
         if (!st) return null;
         // (A's own turn and opening at their end: no move this frame, and none of the other ways)
-        if (st.phase === 'end') { const e0 = NsGrasp.limbPoint(bodyRig, asDrawn(start), limb, 'end'), joints = {}; for (const j of [...c.joints, sid]) joints[j] = start[j];
+        if (st.phase === 'end') { const e0 = NsGrasp.limbPoint(bodyRig, asDrawn(start), limb, holdPoint), joints = {}; for (const j of [...c.joints, sid]) joints[j] = start[j];
           return { r: { joints, endMm: e0, bendMm: NsGrasp.limbPoint(bodyRig, asDrawn(start), limb, 'bend'), errorMm: 0, iterations: 0, folded: false, spun: true }, id: sid, from: st.from, back: false, phase: 'end' }; }
         const id = st.id, rot = start[id], d = st.d;
         const take = s => {
           const q0 = { ...start, [id]: rot + d * s }, q = project ? project(q0) : q0, joints = {};
           for (const j of [...c.joints, sid]) joints[j] = q[j];
           const sg = asDrawn({ ...start, ...joints });
-          return { joints, endMm: NsGrasp.limbPoint(bodyRig, sg, limb, 'end'), bendMm: NsGrasp.limbPoint(bodyRig, sg, limb, 'bend') };
+          return { joints, endMm: NsGrasp.limbPoint(bodyRig, sg, limb, holdPoint), bendMm: NsGrasp.limbPoint(bodyRig, sg, limb, 'bend') };
         };
         let t = take(1);
         if (!(Math.abs(t.joints[id] - rot) > 1e-3)) return null; // (the combined ranges took the turn away)
@@ -11586,6 +11648,7 @@ export function start(params = {}) {
         if (!NsPace.LEFT_ARM_BLOCK.on || !NsPace.LIMB_BLOCK.on || !T || !(keyed || holdCarries()) || !holdTrunkAtRest()) return T;
         const A0 = limbRods('leftArm', current.out);
         if (!A0) return T;
+        if (playerCamera) A0.end = heldEnds('leftArm')?.end ?? A0.end;
         const from = A0.end, dm = Math.hypot(T[0] - from[0], T[1] - from[1], T[2] - from[2]);
         if (!(dm > 1e-4)) return T;
         const rodsAt = p => {
@@ -13034,6 +13097,9 @@ export function start(params = {}) {
           const directActivation = timing.events.some(event => event?.type === 'click' &&
             (event.touch === true || (event.pressHit?.item === 'brain' && event.pressHit.kind === 'area')));
           aimNow = directActivation ? { ...a, silent: true, arrivedFrom: undefined } : a;
+          if (playerCamera && !a.pointer) {
+            aimNow = { ...aimNow, ...playAim(cs, size), relative: true, silent: true };
+          }
           aimRay = null;
           // (section 208: what the aiming pointer is on is what this frame's click presses: the look's event is placed at the
           // start of the frame, as for a reach-behind click, so a click that comes in the same frame as the press that gave
@@ -13328,7 +13394,7 @@ export function start(params = {}) {
             // The crosshair ray this frame's camera would cast for a controls look (as attemptFrame builds it).
             const rayForCtl = c => {
               try {
-                if (playerCamera) return NC.playerCameraPose(cam, playerCamera, c).gazeRay;
+                if (playerCamera) return { origin: playerCamera[cam.view].position, dir: NC.gazeDirection(c.yaw, c.pitch) };
                 const head = headLookOn ? headPoseForLook(c, headOffs ? headOffs.now : null, headLimits) : null;
                 if (!keepOutRead) {
                   keepOutRead = true;
@@ -13452,7 +13518,7 @@ export function start(params = {}) {
         // R558 (HEAD_LOOK): the controls' look turns and bends the head, neck and trunk; the camera takes the head's own
         // direction. A frozen frame keeps the last head pose (its stored look is already the head's).
         const ctlLook = live || !simState.gaze ? { yaw: cs.yaw, pitch: cs.pitch } : null;
-        const bodyInput = playerCamera && ctlLook ? { ...ctlLook, yaw: NC.wrapAngle(ctlLook.yaw) } : ctlLook;
+        const bodyInput = playerCamera ? referenceGraph.initialLook : ctlLook;
         const head = headLookOn ? (bodyInput ? headPoseForLook(bodyInput, headOffs ? headOffs.now : null, headLimits) : lastHeadPose) : null;
         const lookIn = head ? head.look : ctlLook || { yaw: simState.gaze.yaw, pitch: simState.gaze.pitch };
         let keepOut = null;
@@ -13489,6 +13555,10 @@ export function start(params = {}) {
           } };
         camPose = playerCamera ? NC.playerCameraPose(cam, playerCamera, { yaw: cs.yaw, pitch: cs.pitch }, lookIn)
           : wholeArmOption ? captureWholeArm(cameraPoseForFrame) : cameraPoseForFrame();
+        if (playerCamera && (togglesThisFrame || !camSceneKey)) {
+          const physicalEye = current.out?.referenceFrame?.position ?? sim.referenceFrameForLook(referenceGraph.initialLook).position;
+          callScene('setCameraPose', { ...camPose, armParentPosition: physicalEye });
+        }
         // 20 November 2026, afternoon (NC.EYE_CLEAR): the eye view's camera keeps clear of your own limbs
         // (the chosen limb's hold works from the camera as the look puts it, before this move: holdCamPose. Taken from the
         // moved camera, a hand kept in its place in the picture went with the camera, and the camera then had to move on)
@@ -13658,7 +13728,7 @@ export function start(params = {}) {
         ctlFrame = ctl;
         // 24 November 2026 (FREE_AIM): the ray through the aiming pointer, as the scene's camera of this frame casts it,
         // and its look angles (stepFrame's gazeRay and gazeLook below); without a scene ray the crosshair stays the aim
-        if (aimNow.pointer || (limbFraming?.offset && firstPersonNow())) {
+        if (aimNow.pointer || aimNow.relative) {
           let r = null; try { r = sceneFn('rayAt') ? callScene('rayAt', aimNow.x, aimNow.y) : null; } catch { r = null; }
           const okRay = r && Array.isArray(r.origin) && Array.isArray(r.dir) && r.origin.length === 3 && r.dir.length === 3 && r.origin.every(Number.isFinite) && r.dir.every(Number.isFinite);
           if (okRay) { const l = NC.lookOfDirection(r.dir); aimRay = { ray: Object.freeze({ origin: r.origin.slice(), dir: r.dir.slice() }), look: Object.freeze({ yaw: l.yaw, pitch: l.pitch }) }; }
@@ -13719,7 +13789,7 @@ export function start(params = {}) {
         if (live && HOLD_BODY.on && LIMB_KEYS.on && HOLD.hold && holdBusy() && (leftHeld || leftKept)) leftRejoin = true;
         let holdHand = !(live && LIMB_KEYS.on && HOLD.hold) || holdBusy() ? null : leftHeld && (holdAxes.x || holdAxes.z) ? holdTarget(holdCamPose(), timing.dt, holdAxes) : jointAim?.hand || (leftHeld ? holdTarget(holdCamPose(), timing.dt, holdAxes) : leftKept ? leftKept.world.slice() : null);
         if (holdHand && leftRejoin) {
-          const le = limbEnds('leftArm'), rj = le ? holdRejoinStep(le.end, holdHand, timing.dt) : null;
+          const le = heldEnds('leftArm'), rj = le ? holdRejoinStep(le.end, holdHand, timing.dt) : null;
           if (rj && !rj.done) { if (leftHeld) holdLeftGoal = holdHand; holdHand = rj.at; } else leftRejoin = false;
         }
         // (22 November 2026, round r31, LIMBS4, ns-limb-pace LEFT_ARM_BLOCK: your left arm too is stopped by your other
@@ -13750,8 +13820,10 @@ export function start(params = {}) {
           const roots = LIMB_KEYS.order.map(limb => limbEnds(limb)?.root);
           if (roots.every(Boolean)) torsoPivotWorld = [0,1,2].map(k => roots.reduce((v,r)=>v+r[k],0)/4);
         }
+        const keyboardLook = playerCamera && keyboardAimId ? { yaw: cs.yaw, pitch: cs.pitch } : null;
         const stepInputs = {
           torsoPivotWorld, objectPick, yaw: look.yaw, pitch: look.pitch, axes: wholeArmOption ? wholeArmCommandAxes : frameAxes, events: timing.events, aspect,
+          ...(playerCamera ? { carryLook: ctlLook } : {}),
           // R558: while something is held with Space (the brain, the mirror body or an own limb other than the left arm, which
           // IS the reach), W/A/S/D move it and not the left hand.
           ...((limbGrasp && limbGrasp.limb !== 'leftArm') || limbLatch || (LIMB_KEYS.on && HOLD.hold && cs.drag && cs.drag.target) || (simState.objectCarry && simState.objectCarry.held && simState.objectCarry.target)
@@ -13779,10 +13851,13 @@ export function start(params = {}) {
           ...(head ? { head } : {}),
           brainCentreNdc: brainCentreForPanel(size), viewportPx: { width: size.width, height: size.height },
           ...(wholeArmOption ? { wholeArmDisplayPlan, wholeArmActiveCamera: camPose } : {}),
-          ...(!referenceGraph && camPose.firstPerson ? {} : { gazeRay: camPose.gazeRay, gazeLook: camPose.gazeLook }),
+          ...(!referenceGraph && camPose.firstPerson ? {} : {
+            gazeRay: keyboardLook ? { origin: camPose.position, dir: NC.gazeDirection(keyboardLook.yaw, keyboardLook.pitch) } : camPose.gazeRay,
+            gazeLook: keyboardLook ?? camPose.gazeLook
+          }),
           // (24 November 2026, FREE_AIM: with the pointer as the aim the look's CLASSIFIER is asked along the pointer's ray;
           // the look itself, which carries a held brain or mirror body, stays the camera's)
-          ...(aimRay && (aimNow.pointer || (limbFraming?.offset && firstPersonNow())) ? { aimRay: aimRay.ray, aimLook: aimRay.look } : {}),
+          ...(aimRay && (aimNow.pointer || aimNow.relative && !keyboardLook) ? { aimRay: aimRay.ray, aimLook: aimRay.look } : {}),
           ...(areaFreshPending ? { gazeFresh: true } : {}),
           ...(keyboardAimId ? { keyboardAimId } : {}),
           ...(danceRange ? { danceRange } : {}), // R558 (Space dance): the touch-free hip range of the current leg posture
@@ -13791,7 +13866,7 @@ export function start(params = {}) {
           // the chosen limb the hold gives its place (carried by the look, moved by the keys)
           // (23 November 2026, round r32, LIMBS5, ns-limb-pace TRUNK_RIDE: a left hand the view does not hold follows the
           // place the trunk carries it to: ride)
-          ...(LIMB_KEYS.on && HOLD.hold && !wholeArmOption ? { hand: { free: true, cameraArm, cameraHand, ...(holdHand ? { targetWorld: holdHand } : limbPush.handMove ? { moveWorld: limbPush.handMove } : {}),
+          ...(LIMB_KEYS.on && HOLD.hold && !wholeArmOption ? { hand: { free: true, cameraArm, cameraHand, ...(holdHand ? { targetWorld: holdHand, targetWrist: Boolean(playerCamera) } : limbPush.handMove ? { moveWorld: limbPush.handMove } : {}),
             // (LIMBS5 pass 2: also on a frame drawn while paused, which has no time: the hand stays where it was drawn)
             ...(NsPace.TRUNK_RIDE.on && !cameraArm && !holdHand && !holdBusy() && !(cs.drag && cs.drag.binding && cs.drag.binding.limb === 'leftArm') ? { ride: { carry: trunkRideCarry } } : {}) } } : {}),
           // 19 November 2026: the left hand's fingers close as the look goes down and open as it goes up (GRIP_FEET.look,
@@ -14570,40 +14645,6 @@ export function start(params = {}) {
             callScene('updateBody', null, drives);
           }
         }
-        // The camera lens keeps its focal length and aspect ratio. A deliberate limb selection or
-        // new manual input moves the projection vertically. Autonomous pose changes leave it alone.
-        if (limbFraming && live && sceneFn('frameLimbAtHeight')) {
-          const f = limbFraming, keys = controlsApi.axes(cs);
-          const enabled = settings.cursorLook && playerCamera && firstPersonNow();
-          if (!enabled) {
-            if (f.offset !== 0) callScene('frameLimbAtHeight', null);
-            f.offset = 0;
-            f.pending = true;
-            f.lookMs = cs.lookMs;
-          } else if (holdBusy() || cs.drag?.target || motionCamera?.active || jointView?.active || actionSequence) {
-            // Keep the picked point under the pointer throughout a drag or grasp.
-            f.lookMs = cs.lookMs;
-            f.pending = false;
-          } else {
-            const issued = f.pending || f.lookMs !== cs.lookMs || keys.x || keys.z;
-            const moveSeq = simState.activity?.moveSeq;
-            if (issued) { f.until = now + 1500; f.seq = moveSeq; f.restFrames = 0; }
-            const settling = f.until > now && f.seq === moveSeq && f.restFrames < 4;
-            if (issued || settling) {
-              const point = limbEnds(f.limb, out)?.frame;
-              if (point) {
-                const stable = f.point && point.every((v,i) => Math.abs(v-f.point[i]) < 1e-6);
-                f.restFrames = !issued && stable ? f.restFrames + 1 : 0;
-                f.point = point.slice();
-                const shift = callScene('frameLimbAtHeight', point, 0.25);
-                if (shift !== f.offset) pickHold.ctl = null;
-                f.offset = shift;
-                f.pending = false;
-              }
-            }
-            f.lookMs = cs.lookMs;
-          }
-        }
         // 17 November 2026: the scene skins at most a budget of vertices per frame; muscles that waited are finished on
         // the following frames, also when the pose itself has stopped changing.
         if (handSkinReady && !skinPosedThisFrame && skinSegmentsLast && sceneFn('bodySkinPending')) {
@@ -14843,6 +14884,7 @@ export function start(params = {}) {
         // it is drawn faint and does not light up for what the pointer is on (it still shows where the look points, where
         // an arrow key aims and where the chosen limb goes with the view).
         model.crosshairAway = aimNow.pointer === true || aimNow.away === true;
+        model.crosshairPosition = aimNow.relative ? [aimNow.x / size.width, aimNow.y / size.height] : null;
         if (aimNow.pointer) model.crosshairActive = false;
         if (now < contact.untilMs && NT.HUD.contactStop) model.note = [NT.HUD.contactStop(contact.last), model.note].filter(Boolean).join(' \u00b7 ');
         // what the last tapped muscle switched on, in plain words, for a few seconds.
@@ -15489,6 +15531,11 @@ export function start(params = {}) {
       const info = objects.renderer && objects.renderer.info ? objects.renderer.info : null;
       sceneInfo = {
         contextLost: scene.contextLost === true,
+        ...(objects.camera ? { camera: {
+          projection: Array.from(objects.camera.projectionMatrix.elements),
+          world: Array.from(objects.camera.matrixWorld.elements),
+          orthographic: objects.camera.isOrthographicCamera === true
+        } } : {}),
         ...(Array.isArray(options.gripMuscleIds)?{gripMuscleColours:
           [...(objects.muscles??[]),...(objects.body??[])].filter(r=>options.gripMuscleIds.includes(r.id)&&(r.mat||r.kind==='muscle'))
             .map(r=>({id:r.id,own:(r.mat??r.material).color.toArray(),

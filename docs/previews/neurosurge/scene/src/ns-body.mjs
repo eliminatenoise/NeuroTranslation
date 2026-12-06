@@ -3916,7 +3916,7 @@ export const BODY_POSTURE_LIMITS = deepFreezeRig({
   // two thirds of trunk_flex bend the low back too, so from this posture the trunk's own forward bend stops at 30:
   // the low back then folds about 75 degrees in all, the most a low back is drawn to do here. The look's own trunk
   // bend takes the same stop, ns-app headLookLimits.)
-  open: { hip_flex_L: [-30, 110], hip_flex_R: [-30, 110], trunk_flex: [-25, 30] },
+  open: { trunk_flex: [-25, 30] },
   seated: { hip_flex_L: [-30, 110], hip_flex_R: [-30, 110], r_elbow_flex: [0, 120] }
 });
 /** The posture the game uses (R558 decisions 21 and 22: limbs straight forward, sitting on an invisible flat ground;
@@ -3955,7 +3955,7 @@ export function bodyPostureAngles(posture = DEFAULT_BODY_POSTURE) {
  * (a BODY_POSTURES name or a bakeBodyPosture() result of a named posture; an angles object gets no caps).
  * @returns { every BODY_JOINT_ID: [minDeg, maxDeg] }
  */
-export function bodyPostureLimits(posture = DEFAULT_BODY_POSTURE) {
+export function bodyPostureLimits(posture = DEFAULT_BODY_POSTURE, { atRest = true } = {}) {
   const name = typeof posture === 'string' ? posture : posture && posture.kind === 'ns-body-baked-posture' ? posture.posture : null;
   const caps = name && Object.prototype.hasOwnProperty.call(BODY_POSTURE_LIMITS, name) ? BODY_POSTURE_LIMITS[name] : {};
   const out = {};
@@ -3967,7 +3967,7 @@ export function bodyPostureLimits(posture = DEFAULT_BODY_POSTURE) {
   // so a single movement's goal is the end that is drawn: from a posture with the hips straight "Bend knee" goes to
   // 120, and with the trunk bent forward "Lift thigh" goes as far as the trunk leaves room. (Before, the goal ran on
   // to the single-joint limit while the drawn joint stopped, and the movement showed nothing over its last part.)
-  if (name) {
+  if (name && atRest) {
     const A = clampBodyJointTargets(BODY_POSTURES[name]).applied;
     for (const r of COMBINED_RANGE.rows) {
       const [lo, hi] = combinedRange(r.id, A), o = out[r.id];
