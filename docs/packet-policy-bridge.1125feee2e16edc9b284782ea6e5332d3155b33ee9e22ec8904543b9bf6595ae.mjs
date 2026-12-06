@@ -1,7 +1,7 @@
 /** Packet v1 -> policy descriptor v1. No pairing, conversion or model execution. */
-import { summarizeObservations, toPlainSnapshot, validateDescriptor } from './compat-policy.d18a0f1dae45afeffcdb3f40e1bd9f1ab2d4471402c5da95f4f2a2d79846b1c9.mjs';
-import { canonicalJson, fingerprint } from './hash.d18a0f1dae45afeffcdb3f40e1bd9f1ab2d4471402c5da95f4f2a2d79846b1c9.mjs';
-import { MEASUREMENTS } from './vocabulary.d18a0f1dae45afeffcdb3f40e1bd9f1ab2d4471402c5da95f4f2a2d79846b1c9.mjs';
+import { summarizeObservations, toPlainSnapshot, validateDescriptor } from './compat-policy.1125feee2e16edc9b284782ea6e5332d3155b33ee9e22ec8904543b9bf6595ae.mjs';
+import { canonicalJson, fingerprint } from './hash.1125feee2e16edc9b284782ea6e5332d3155b33ee9e22ec8904543b9bf6595ae.mjs';
+import { MEASUREMENTS } from './vocabulary.1125feee2e16edc9b284782ea6e5332d3155b33ee9e22ec8904543b9bf6595ae.mjs';
 
 export const BRIDGE = Object.freeze({ version: '0.1.0-candidate', packetVersion: 1, descriptorVersion: 1 });
 export const LIMITS = Object.freeze({ maxIdentityChars: 2000, maxStreams: 64, maxSamples: 50000 });

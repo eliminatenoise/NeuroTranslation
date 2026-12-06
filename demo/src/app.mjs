@@ -20,11 +20,13 @@ const sampleLabels={
 const state={packets:[],aligned:null,cursor:0,animationFrame:null,traces:[],metadata:null,metadataPackets:null};
 const temporaryReportKey='neurotranslator-prepared-report';
 let importRevision=0;
+let builtInExamplePacket;
 let activeExport=null;
 let preparedReport=null;
 let exportFeedback='';
 const originalSelections = new WeakMap();
 const isExample=()=>state.packets.length>0&&state.packets.every(p=>p.dataset.origin==='constructed_example');
+const isBuiltInExample=()=>state.packets.length===1&&state.packets[0]===builtInExamplePacket;
 const streams=()=>state.packets.flatMap(p=>p.streams.map(s=>({...s,dataset:p.dataset,originalStream:s})));
 function element(tag,className,text){const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=text;return e;}
 function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error);}
@@ -315,7 +317,7 @@ function align(){
     message(`${isExample()?'Constructed example aligned':'Aligned using your declared subject, recording and clock'}. ${missing.toLocaleString()} missing values retained. No samples extrapolated.`);
   }catch(error){clearAlignment();render();message(error.message||String(error),true);}
 }
-function loadExample(){state.packets=[validatePacket(examplePacket())];clearAlignment();render();align();}
+function loadExample(){builtInExamplePacket=validatePacket(examplePacket());state.packets=[builtInExamplePacket];clearAlignment();render();align();}
 function openImport(){importRevision++;$('import-error').textContent='';$('import-dialog').showModal();}
 function showExplorer(){
   const heading = $('signal-explorer');
@@ -332,8 +334,11 @@ function finishImport(){
   $('import-form').reset();
   setCsvMode(false);
 }
+function canReplaceRecordings(){
+  return !state.packets.length || isBuiltInExample() || window.confirm('Replace the recordings currently open?');
+}
 function reopenSession(session){
-  if(state.packets.length && !isExample() && !window.confirm('Replace the recordings currently open?'))return;
+  if(!canReplaceRecordings())return;
   stop();
   state.packets=session.packets;
   state.aligned=session.aligned;
@@ -349,6 +354,7 @@ function reopenSession(session){
 }
 setCsvMode(false);
 $('load-example').addEventListener('click', () => {
+  if(!canReplaceRecordings())return;
   loadExample();
   showExplorer();
 });
@@ -375,7 +381,7 @@ $('import-form').addEventListener('submit',async event=>{
       if(result.session){reopenSession(result.session);return;}
       packet=result.packet;
     }
-    const kept=isExample()&&packet.dataset.origin!=='constructed_example'?[]:state.packets;
+    const kept=isBuiltInExample()?[]:state.packets;
     if(kept.some(p=>p.dataset.id===packet.dataset.id))throw new Error('That dataset ID is already loaded. Remove it first or use a distinct ID.');
     const prospective=[...kept,packet];
     if(prospective.reduce((n,p)=>n+p.streams.length,0)>LIMITS.maxStreams)throw new Error('This browser preview supports 64 selected streams. Import a smaller channel selection.');
