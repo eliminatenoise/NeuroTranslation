@@ -292,7 +292,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
 
   function open() {
     if (dialog.open || !canOpen()) return;
-    pause();
+    const keptTake = pause();
     named.reset();
     if (movementPicker) {
       movementPicker.open = false;
@@ -303,6 +303,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     field.value = '';
     message.textContent = '';
     voice.open();
+    if (keptTake) message.textContent = "Camera take kept in this tab. Enter “replay my take” to see it on the avatar.";
     field.focus();
   }
 

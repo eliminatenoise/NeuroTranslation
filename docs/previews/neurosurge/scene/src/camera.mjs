@@ -1047,6 +1047,9 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       cuePractice.begin();refreshCameras();startButton.focus({preventScroll:true});return true;
     },
     close,
+    keepCameraTakeForCommand() {
+      return current?.kind === 'camera' && Boolean(take?.keepRecording());
+    },
     toggle() { return current ? stop() : startSelected(); },
     stop, choose, get active() { return !!current || !!take?.playing; },
     get visible() { return panel?.hidden === false; },

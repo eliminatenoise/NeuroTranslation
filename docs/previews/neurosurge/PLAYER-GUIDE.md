@@ -20,6 +20,8 @@ Open Full or Lite. At rest, pale muscle fibres and tendons stand out against a d
 
 Open **C · Follow movement** or press **C** in Full or Lite. In **Full body (live)**, choose a camera if there is a list, then select **Start camera**. Allow video when the browser asks. If you see **Camera unavailable**, reconnect the selected camera or choose another camera from the list. Then select **Start camera**. Face the lens with your shoulders, wrists, hips and feet in view. Turn slightly sideways and hold each knee bent until the camera sees a bend of at least 45° (half a right angle) in two pictures in a row. Keep each shin, heel and front of the foot in view so Full body (live) can follow that ankle’s up-and-down tilt.
 
+While recording, press F to switch off the camera and open the Command box. If the game saw enough of your movement to keep a take, it will say so. Type “replay my take” and press Enter to see it on the avatar.
+
 The game uses faster drawing code when your browser supports it. Lite drew a typical camera-play frame in about 0.14 seconds in a desktop WebKit test, down from about 0.19 seconds. The picture kept the same pixel density. A phone may perform differently.
 
 Press C to open the motion recorder. For live movement, choose Start camera and allow video when your browser asks. You can also choose Recorded video or Timed pictures to follow movement from files you already have. Some browsers need the game page to read the movement itself. The same tracker reads your pictures on this device, and choosing a file leaves the camera off. Tracking can update more slowly on this route. Stop the camera to end live capture. Press F and enter replay my take to play back a saved movement with the camera off.
@@ -178,7 +180,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-triangle-renderer-20261206/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-triangle-renderer-20261206/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-command-take-preview-20261206/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-command-take-preview-20261206/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 

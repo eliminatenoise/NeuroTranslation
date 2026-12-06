@@ -8496,6 +8496,11 @@ export function start(params = {}) {
   };
   const disposeChat = chatDialog && chatOpen ? bindActionChat({
     ...dialogControls, dialog: chatDialog, trigger: chatOpen,
+    pause() {
+      const kept = motionCamera?.keepCameraTakeForCommand();
+      dialogControls.pause();
+      return kept;
+    },
     askTouch: mirrorBackend === 'local-model' ? words => movementMirror().askTouch(words) : null,
     runJointGoal: mirrorBackend ? (intent, words) => movementMirror().run(intent, words) : null,
     openMovementForecast,
