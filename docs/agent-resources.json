@@ -274,6 +274,32 @@
         "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/hyser-index/feedback-results.json",
         "contentType": "application/json"
       }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#force-sensor-recovery",
+      "identifier": "force-sensor-recovery",
+      "name": "Recover a missing force reading",
+      "description": "Inspect load-cell estimates and measurements on a pneumatic actuator. Switch the fixture, pressure, trial or available sensors. A standalone HTML download is on the page.",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/force-sensor-recovery/",
+        "httpMethod": "GET",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#force-sensor-recovery-data",
+      "identifier": "force-sensor-recovery-data",
+      "name": "Read the force recovery study",
+      "description": "Get native-time measurement samples, fitted model coefficients and held-pressure results. Includes data attribution, units and reuse terms.",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/force-sensor-recovery/results.json",
+        "httpMethod": "GET",
+        "contentType": "application/json"
+      }
     }
   ]
 }

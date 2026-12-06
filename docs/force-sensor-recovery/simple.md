@@ -1,0 +1,17 @@
+# Simple
+
+Choose a hidden reading, a pressure setting and a trial, then press Play. The replay runs at 30 times recorded speed. To stop on a particular reading, drag the time slider or click the graph. Chart window shows the full trace or a 60-second or 10-second interval around the selected reading. The solid line shows the force that the hidden sensor actually measured. The dashed line shows what the selected method estimates at the same instant. The readouts give both values in newtons (N) and show the air pressure measured inside the actuator.
+
+A soft actuator is a flexible part that moves when it fills with air. In these experiments, the researchers clamped it in a frame and measured the force it applied to the supports. The tip test holds the two ends. The other test also holds the centre. Drag the illustrated fixture to turn it. Choose Pan to move the view, use the plus and minus buttons to change the scale, or press Reset view. With the model focused, the arrow keys move the view. Hold Shift with an arrow key to pan. The illustration shows the supports in a representative bent pose. Each force value comes from a particular recorded instant.
+
+Sensor fit uses the readings from the other supports, the air pressure and the recording clock. Balance uses the other supports’ loads directly. For instance, if one support pushes a body to the left and there is nothing else pushing horizontally, another support has to push back. Blend combines those two estimates using a weight learned from earlier trials. Turn off Use neighboring sensors and the page falls back to an estimate from pressure and the clock. The hidden measurement stays available in the solid line so you can see how close each estimate came.
+
+The page uses 18 test recordings at pressure settings of 75, 125 and 195 kPa. The models learned from recordings at six other settings, 0, 25, 50, 100, 150 and 175 kPa. The numbers in the selector are the settings. The pressure inside the actuator varied during each trial.
+
+Each trial score is a root-mean-square error. The calculation squares each difference, averages those squares and takes the square root. This puts the score back in newtons and gives larger errors more influence. The scores use 276,552 eligible force readings across four hidden channels. One recorded instant can supply a reading for more than one channel. The traces show 34,695 selected readings at their original times. They start at ten seconds or later and end by 1,000 seconds. The test kept readings where pressure was close enough to the chosen setting and the sensors supplied usable values.
+
+For vertical tip force at the highest pressure setting, the calibrated blend reduced the average trial error from 0.771 N to 0.686 N. Across the two intermediate settings, it raised the error from 0.556 N to 0.668 N. The test used one lab’s bending actuator. Each estimate uses other readings already available at the instant the hidden sensor measured.
+
+On the web page, select Save offline to download one HTML file. Open it in a browser on Windows, macOS or Linux. The measurements, fixture and controls are stored in that file. Select Data to save the displayed measurements, fitted coefficients and full trial scores.
+
+The recordings are by Sagar Joshi and Jamie Paik and are available under Creative Commons Attribution 4.0. [Measurements](https://doi.org/10.5281/zenodo.3627901) · [Experiment](https://doi.org/10.1109/LRA.2019.2927936) · [Data licence](https://creativecommons.org/licenses/by/4.0/)
