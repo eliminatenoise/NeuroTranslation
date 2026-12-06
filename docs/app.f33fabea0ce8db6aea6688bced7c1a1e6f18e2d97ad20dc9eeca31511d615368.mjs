@@ -1,12 +1,12 @@
-import {LIMITS,SESSION_FILE_LIMIT,parseRecordingFile,makeSession,parseCsv,validatePacket,combinePackets,summarizePackets,alignPackets,examplePacket,stringifyRecording,isMovementTake,movementTakeClock,elapsedFrame} from './core.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
-import {normalizeFinite,buildPlotSegments} from './plot.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
-import {toPolicyEnvelope} from './packet-policy-bridge.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
-import {evaluate as evaluateMetadata} from './compat-policy.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
-import {renderMetadataReport} from './policy-report-view.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
-import {createPalmReplay} from './replay-view.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
-import {showCalibrationStudy} from './calibration-view.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
-import {discardTemporaryReport,prepareAlignedReport} from './report-export.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
-import {bindTakeLegs} from './take-leg.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
+import {LIMITS,SESSION_FILE_LIMIT,parseRecordingFile,makeSession,parseCsv,validatePacket,combinePackets,summarizePackets,alignPackets,examplePacket,stringifyRecording,isMovementTake,movementTakeClock,elapsedFrame} from './core.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import {normalizeFinite,buildPlotSegments} from './plot.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import {toPolicyEnvelope} from './packet-policy-bridge.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import {evaluate as evaluateMetadata} from './compat-policy.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import {renderMetadataReport} from './policy-report-view.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import {createPalmReplay} from './replay-view.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import {showCalibrationStudy} from './calibration-view.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import {discardTemporaryReport,prepareAlignedReport} from './report-export.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import {bindTakePose} from './take-pose.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
 
 const $=id=>document.getElementById(id);
 const colors={neural:'#7757d8',muscle:'#cd6446',displacement:'#287dba',mechanics:'#278476'};
@@ -35,7 +35,7 @@ function message(text,error=false){$('message').textContent=text;$('message').cl
 function downloadFile(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 function download(name,value,space=2){downloadFile(name,new Blob([stringifyRecording(value,space)],{type:'application/json'}));}
 const setReplayPackets = createPalmReplay({openImport, download});
-const setTakeLegs = bindTakeLegs($('take-leg-view'));
+const setTakePose = bindTakePose($('take-leg-view'));
 const exactNumber = value => Object.is(value, -0) ? '-0' : String(value);
 const timeline = () => state.aligned?.t ?? state.takeClock;
 const playbackLabel = playing => `${playing ? 'Pause' : 'Play'} ${state.takeClock ? 'movement take' : 'aligned signals'}`;
@@ -136,7 +136,7 @@ function render(){
   const all=streams();$('packet-count').textContent=`${state.packets.length} loaded`;
   const takeOnly=state.packets.length===1&&isMovementTake(state.packets[0]);
   state.takeClock=state.aligned?null:movementTakeClock(state.packets);
-  if(!state.takeClock)setTakeLegs(null);
+  if(!state.takeClock)setTakePose(null);
   $('example-notice').hidden=!isExample();
   for(const kind of Object.keys(colors)){
     const ss=all.filter(s=>s.modality===kind);$(`count-${kind}`).textContent=`${ss.length} stream${ss.length===1?'':'s'}`;
@@ -332,7 +332,7 @@ function renderCursor(){
   $('cursor-time').textContent=`${displayTime} s`;
   $('cursor-time').title=`${selectedTime} s`;
   $('cursor-step').textContent=`${index+1} of ${grid.length}`;
-  if(state.takeClock)setTakeLegs(state.packets[0],index);
+  if(state.takeClock)setTakePose(state.packets[0],index);
   for(const {marker,value,source,stream,updateInspector} of state.traces){
     const sample=stream.values[index];
     marker.style.setProperty('--sample-position',`${position}%`);
@@ -400,7 +400,7 @@ async function openNeuroSurgeTake(){
   const help='Download the take in NeuroSurge, then choose Import recordings here.';
   const opening='Opening your NeuroSurge take…';
   try{
-    const {inspectionToken,clearInspectionAddress,receiveTake}=await import('./take-handoff.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs');
+    const {inspectionToken,clearInspectionAddress,receiveTake}=await import('./take-handoff.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs');
     if(!waiting())return;
     const token=inspectionToken(fragment);
     clearInspectionAddress(window);
@@ -408,7 +408,7 @@ async function openNeuroSurgeTake(){
     if(!token){message(help,true);return;}
     message(opening);
     const opened=await receiveTake(window,token,async (text,current)=>{
-      const {movementTakePacket}=await import('./neurosurge-recording.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs');
+      const {movementTakePacket}=await import('./neurosurge-recording.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs');
       if(!current()||!waiting())return false;
       if(!addPacket(movementTakePacket(text),()=>current()&&waiting()))return false;
       render();
@@ -466,7 +466,7 @@ $('import-form').addEventListener('submit',async event=>{
       const result=parseRecordingFile(text,{recognizeMovementTake:true});
       if(result.session){reopenSession(result.session);return;}
       if(result.movementTake){
-        const {movementTakePacket}=await import('./neurosurge-recording.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs');
+        const {movementTakePacket}=await import('./neurosurge-recording.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs');
         if(revision!==importRevision||!$('import-dialog').open)return;
         packet=movementTakePacket(text);
       }else packet=result.packet;
@@ -540,7 +540,7 @@ $('export-metadata').addEventListener('click',()=>{if(state.metadata)download('n
 $('download-template').addEventListener('click',()=>download('neurotranslator-example.json',examplePacket()));
 window.addEventListener('resize',drawTraces);
 async function catalogue(){
-  try{const response=await fetch('datasets.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.json');if(!response.ok)return;const data=await response.json();for(const d of data.datasets||data){const card=element('article','dataset-card');card.append(element('h3','',d.name),element('p','',d.modalities?.join(' · ')||d.modality||''),element('p','',d.description||d.coverage||''),element('p','catalogue-limit',d.limit||d.pairingLimit||''));card.append(element('p','',`Reference metadata · ${(d.license||[]).join(', ')} · recordings not included`));if(d.url&&/^https:\/\//i.test(d.url)){const link=element('a','',`Source ↗`);link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';card.append(link);}$('catalogue-list').append(card);}$('catalogue-section').hidden=!$('catalogue-list').children.length;}catch{/* Optional catalogue is independent of data import and alignment. */}
+  try{const response=await fetch('datasets.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.json');if(!response.ok)return;const data=await response.json();for(const d of data.datasets||data){const card=element('article','dataset-card');card.append(element('h3','',d.name),element('p','',d.modalities?.join(' · ')||d.modality||''),element('p','',d.description||d.coverage||''),element('p','catalogue-limit',d.limit||d.pairingLimit||''));card.append(element('p','',`Reference metadata · ${(d.license||[]).join(', ')} · recordings not included`));if(d.url&&/^https:\/\//i.test(d.url)){const link=element('a','',`Source ↗`);link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';card.append(link);}$('catalogue-list').append(card);}$('catalogue-section').hidden=!$('catalogue-list').children.length;}catch{/* Optional catalogue is independent of data import and alignment. */}
 }
 recoverTemporaryReport();loadExample();catalogue();showCalibrationStudy();
 openNeuroSurgeTake();

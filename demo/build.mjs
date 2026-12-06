@@ -19,12 +19,19 @@ export const GAME_SOURCES = Object.freeze({
   'ns-rig.mjs': 'scene/src/ns-rig.mjs',
   'ns-body-shape.mjs': 'scene/src/ns-body-shape.mjs',
   'ns-math.mjs': 'scene/src/ns-math.mjs',
+  'ns-arm.mjs': 'scene/src/ns-arm.mjs',
+  'ns-assets.mjs': 'scene/src/ns-assets.mjs',
+  'ns-colors.mjs': 'scene/src/ns-colors.mjs',
+  'ns-activation-wave.mjs': 'scene/src/ns-activation-wave.mjs',
+  'ns-dance.mjs': 'scene/src/ns-dance.mjs',
+  'ns-obj.mjs': 'scene/src/ns-obj.mjs',
   'ns-pack.mjs': 'scene/src/ns-pack.mjs',
   'take-three.mjs': 'vendor/three.module.js',
   'take-three-licence.txt': 'vendor/LICENSE',
   'take-body-rig.json': 'lite/mobile-packs/BODY-RIG.json',
   'take-body.nspack': 'lite/mobile-packs/fullbody.nspack',
   'take-anatomy.json': 'inputs/FULLBODY-MESH-MANIFEST.json',
+  'take-arm.nspack': 'lite/mobile-packs/arm-brain.nspack',
   'take-arm-manifest.json': 'inputs/MESH-MANIFEST.json',
   'take-head-manifest.json': 'packets/bodyparts3d-head-r1/HEAD-MESH-MANIFEST.json',
   'take-face-manifest.json': 'packets/face-muscles-r1/FACE-MESH-MANIFEST.json',
@@ -43,7 +50,8 @@ export const SOURCE_FILES = Object.freeze([
   'palm-model.json', 'palm-model.mjs', 'replay-view.mjs',
   'calibration-summary.json', 'calibration-view.mjs',
   'r2-replay.mjs', 'r2-calibration-state.json', 'r2-source.json', 'r2-trial-index.json',
-  'neurosurge-recording.mjs', 'take-leg.mjs', 'take-leg-renderer.mjs', ...Object.keys(GAME_SOURCES)
+  'neurosurge-recording.mjs', 'take-pose.mjs', 'take-pose-renderer.mjs',
+  'take-pose-assets.mjs', 'take-left-arm.mjs', ...Object.keys(GAME_SOURCES)
 ]);
 const SELECTION = 'data-companion-personal-trial-replay-v1';
 const sha256 = value => createHash('sha256').update(value).digest('hex');

@@ -1,8 +1,8 @@
 // Each take lives in this page's memory. The camera passes only its selected
 // rig pose, frame time and projected arm points after side and tracking checks.
 import {ankleJoints, bodyTrackingChoice, hipAbductionJoints, hipJoints, sideArmParts, sideLegs,
-  supportsPartialTake, trackingChoices} from './limb-pose.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
-import {leftHandTargets, rightHandTargets} from './hand-pose.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
+  supportsPartialTake, trackingChoices} from './limb-pose.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import {leftHandTargets, rightHandTargets} from './hand-pose.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
 
 export const TAKE_LIMIT_MS = 8000;
 

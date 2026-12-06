@@ -18,16 +18,18 @@ const expectedSources = [
   'palm-model.json', 'palm-model.mjs', 'replay-view.mjs',
   'calibration-summary.json', 'calibration-view.mjs',
   'r2-replay.mjs', 'r2-calibration-state.json', 'r2-source.json', 'r2-trial-index.json',
-  'neurosurge-recording.mjs', 'take-leg.mjs', 'take-leg-renderer.mjs',
+  'neurosurge-recording.mjs', 'take-pose.mjs', 'take-pose-renderer.mjs', 'take-pose-assets.mjs', 'take-left-arm.mjs',
   'take-file.mjs', 'take-handoff.mjs', 'limb-take.mjs', 'limb-pose.mjs', 'hand-pose.mjs', 'hand.mjs',
   'view-controls.mjs', 'ns-body.mjs', 'ns-bodymap.mjs', 'ns-body-arm-bridge.mjs', 'ns-regional-layers.mjs',
-  'ns-rig.mjs', 'ns-body-shape.mjs', 'ns-math.mjs', 'ns-pack.mjs', 'take-three.mjs', 'take-three-licence.txt', 'take-body-rig.json',
-  'take-body.nspack', 'take-anatomy.json', 'take-arm-manifest.json', 'take-head-manifest.json',
+  'ns-rig.mjs', 'ns-body-shape.mjs', 'ns-math.mjs', 'ns-arm.mjs', 'ns-assets.mjs', 'ns-colors.mjs',
+  'ns-activation-wave.mjs', 'ns-dance.mjs', 'ns-obj.mjs', 'ns-pack.mjs', 'take-three.mjs', 'take-three-licence.txt', 'take-body-rig.json',
+  'take-body.nspack', 'take-anatomy.json', 'take-arm.nspack', 'take-arm-manifest.json', 'take-head-manifest.json',
   'take-face-manifest.json', 'take-muscle-manifest.json', 'take-rig-credits.txt', 'take-anatomy-credits.txt'
 ];
 const fixtures = {
-  'take-leg.mjs': "export const openLegs = () => import('./take-leg-renderer.mjs');\n",
-  'take-leg-renderer.mjs': "import './take-three.mjs';\n export const pack = new URL('./take-body.nspack', import.meta.url);\n",
+  'take-pose.mjs': "export const openLegs = () => import('./take-leg-renderer.mjs');\n",
+  'take-pose-renderer.mjs': "import './take-three.mjs';\n export const pack = new URL('./take-body.nspack', import.meta.url);\n export const arm = () => import('./take-left-arm.mjs');\n",
+  'take-left-arm.mjs': "export const pack = new URL('./take-arm.nspack', import.meta.url);\n",
   'neurosurge-recording.mjs': "import './take-file.mjs';\n",
   'take-file.mjs': "import './limb-take.mjs'; import './limb-pose.mjs'; import './hand-pose.mjs';\n",
   'take-handoff.mjs': "import './take-file.mjs';\n",
@@ -117,9 +119,12 @@ async function checkFixtureReferences(paths, manifest) {
   const gameReader = await readFile(join(paths.outputDir, outputFor(manifest, 'hand-pose.mjs')), 'utf8');
   assert.ok(reader.includes(`./${outputFor(manifest, 'take-file.mjs')}`));
   assert.ok(gameReader.includes(`./${outputFor(manifest, 'hand.mjs')}`));
-  const legs = await readFile(join(paths.outputDir,outputFor(manifest,'take-leg-renderer.mjs')),'utf8');
+  const legs = await readFile(join(paths.outputDir,outputFor(manifest,'take-pose-renderer.mjs')),'utf8');
   assert.ok(legs.includes(outputFor(manifest,'take-body.nspack')));
   assert.ok(legs.includes(outputFor(manifest,'take-three.mjs')));
+  assert.ok(legs.includes(outputFor(manifest,'take-left-arm.mjs')));
+  const left = await readFile(join(paths.outputDir,outputFor(manifest,'take-left-arm.mjs')),'utf8');
+  assert.ok(left.includes(outputFor(manifest,'take-arm.nspack')));
   const replay = await readFile(join(paths.outputDir, outputFor(manifest, 'replay-view.mjs')), 'utf8');
   assert.ok(replay.includes(outputFor(manifest, 'palm-model.mjs')));
   assert.ok(replay.includes(outputFor(manifest, 'palm-model.json')));

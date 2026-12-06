@@ -63,15 +63,15 @@
 // it slides over joints rather than deforming like real muscle. Muscle drives are simulated, unitless display values:
 // not EMG, not force and not nerve activity.
 
-import { BODY_MOTOR_MAP, muscleNameMatches } from './ns-bodymap.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
-import { BODY_ARM_SOURCE_DOMAIN, BODY_KEEP_FRAME_KIND } from './ns-body-arm-bridge.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
+import { BODY_MOTOR_MAP, muscleNameMatches } from './ns-bodymap.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import { BODY_ARM_SOURCE_DOMAIN, BODY_KEEP_FRAME_KIND } from './ns-body-arm-bridge.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Constants of the agreed interface
 
-import { REGIONAL_LAYER_PROVENANCE, regionalLayerQualification } from './ns-regional-layers.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
-import { SEGMENTS as RIG_SEGMENTS, FOREARM_TWIST_CHAIN, FOREARM_TWIST_LEVELS, TWIST_SKIN, TWIST_TABLE_STEPS } from './ns-rig.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
-import { BODY_SHAPE, limbLengthField, trunkShapeField } from './ns-body-shape.a3de026ebd3801d49993f1a61f255d4d87e0527ad754e5f66715b7c977778f20.mjs';
+import { REGIONAL_LAYER_PROVENANCE, regionalLayerQualification } from './ns-regional-layers.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import { SEGMENTS as RIG_SEGMENTS, FOREARM_TWIST_CHAIN, FOREARM_TWIST_LEVELS, TWIST_SKIN, TWIST_TABLE_STEPS } from './ns-rig.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import { BODY_SHAPE, limbLengthField, trunkShapeField } from './ns-body-shape.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
 export { BODY_SHAPE };
 
 

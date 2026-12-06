@@ -386,16 +386,23 @@
           </div>
           <button id="export" class="button small secondary" disabled>Export aligned data</button>
         </div>
-        <details id="take-leg-view" class="take-leg-view" hidden>
-          <summary>View the legs in 3D</summary>
+        <details id="take-leg-view" class="take-pose-view" hidden>
+          <summary>View the saved pose in 3D</summary>
           <p>Drag Take time to move the skeleton and the graphs to the same saved frame.</p>
-          <div class="take-leg-model"></div>
-          <p class="take-leg-status" data-leg-status></p>
-          <p class="quiet">The anatomy atlas supplies the bones. The take supplies the joint angles. Grey marks the fixed pelvis and parts with missing angles.</p>
+          <label class="take-pose-area">Body area
+            <select>
+              <option value="legs">Pelvis and legs</option>
+              <option value="left">Left arm and hand</option>
+              <option value="right">Right arm and hand</option>
+            </select>
+          </label>
+          <div class="take-pose-model"></div>
+          <p data-pose-status role="status"></p>
+          <p class="quiet">The anatomy atlas supplies the bones. The take supplies estimates of movement. Grey marks bones that use a fixed position or reference angles. The wrists use a reference orientation.</p>
           <details>
             <summary>Anatomy credits</summary>
             <p>BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>.</p>
-            <p>The view uses simplified NeuroSurge Lite meshes packaged for the browser. It shapes the bones for the game’s reference body and positions them using the angles in the take.</p>
+            <p>The view uses simplified NeuroSurge Lite meshes packaged for the browser. The view reshapes the bones for the game’s reference body. It moves them using the take’s saved directions and angles.</p>
             <p>The shared body rig includes data derived from Z-Anatomy under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC Attribution-ShareAlike 4.0 International</a>. <a href="./take-rig-credits.txt">NeuroSurge rig and anatomy credits</a> · <a href="./take-anatomy-credits.txt">Original BodyParts3D notice</a></p>
           </details>
         </details>

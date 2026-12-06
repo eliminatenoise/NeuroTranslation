@@ -36,13 +36,15 @@
 .playback[data-clock="take"] .playbutton { flex-basis: 44px; height: 44px; font-size: 15px; }
 .playback[data-clock="take"] .sample-timeline { flex: 1 1 0; }
 .playback[data-clock="take"] #cursor { height: 32px; }
-.take-leg-view { margin: 0 0 16px; padding: 12px 14px; border: 1px solid #d8dfdf; border-radius: 8px; }
-.take-leg-view summary { cursor: pointer; font-weight: 650; }
-.take-leg-view p { margin: .65rem 0; }
-.take-leg-model canvas { display: block; width: 100%; height: clamp(15rem, 49vw, 26rem); border-radius: 5px; background: #172627; }
-.take-leg-model canvas:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-.take-leg-model button { padding: .35rem .55rem; }
-.take-leg-view a { text-underline-offset: .18em; }
+.take-pose-view { margin: 0 0 16px; padding: 12px 14px; border: 1px solid #d8dfdf; border-radius: 8px; }
+.take-pose-view summary { cursor: pointer; font-weight: 650; }
+.take-pose-view p { margin: .65rem 0; }
+.take-pose-model canvas { display: block; width: 100%; height: clamp(15rem, 49vw, 26rem); border-radius: 5px; background: #172627; }
+.take-pose-model canvas:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.take-pose-model button { padding: .35rem .55rem; }
+.take-pose-area { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .8rem; margin: 0 0 .65rem; }
+.take-pose-area select { max-width: 100%; }
+.take-pose-view a { text-underline-offset: .18em; }
 @media (min-height: 540px) {
   .take-workspace { overflow: clip; }
   .playback[data-clock="take"] { position: sticky; top: 8px; z-index: 2; }
