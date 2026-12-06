@@ -1,11 +1,11 @@
-import {LIMITS,SESSION_FILE_LIMIT,parseRecordingFile,makeSession,parseCsv,validatePacket,combinePackets,summarizePackets,alignPackets,examplePacket,stringifyRecording,isMovementTake} from './core.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
-import {normalizeFinite,buildPlotSegments} from './plot.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
-import {toPolicyEnvelope} from './packet-policy-bridge.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
-import {evaluate as evaluateMetadata} from './compat-policy.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
-import {renderMetadataReport} from './policy-report-view.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
-import {createPalmReplay} from './replay-view.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
-import {showCalibrationStudy} from './calibration-view.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
-import {discardTemporaryReport,prepareAlignedReport} from './report-export.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs';
+import {LIMITS,SESSION_FILE_LIMIT,parseRecordingFile,makeSession,parseCsv,validatePacket,combinePackets,summarizePackets,alignPackets,examplePacket,stringifyRecording,isMovementTake} from './core.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs';
+import {normalizeFinite,buildPlotSegments} from './plot.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs';
+import {toPolicyEnvelope} from './packet-policy-bridge.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs';
+import {evaluate as evaluateMetadata} from './compat-policy.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs';
+import {renderMetadataReport} from './policy-report-view.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs';
+import {createPalmReplay} from './replay-view.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs';
+import {showCalibrationStudy} from './calibration-view.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs';
+import {discardTemporaryReport,prepareAlignedReport} from './report-export.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs';
 
 const $=id=>document.getElementById(id);
 const colors={neural:'#7757d8',muscle:'#cd6446',displacement:'#287dba',mechanics:'#278476'};
@@ -20,6 +20,7 @@ const sampleLabels={
 const state={packets:[],aligned:null,cursor:0,animationFrame:null,traces:[],metadata:null,metadataPackets:null};
 const temporaryReportKey='neurotranslator-prepared-report';
 let importRevision=0;
+let viewRevision=0;
 let builtInExamplePacket;
 let activeExport=null;
 let preparedReport=null;
@@ -40,7 +41,7 @@ function stop(){
   $('play').textContent='▶';
   $('play').setAttribute('aria-label','Play aligned signals');
 }
-function clearAlignment(){stop();state.aligned=null;state.cursor=0;}
+function clearAlignment(){viewRevision++;stop();state.aligned=null;state.cursor=0;}
 function getAlignedStreams(){return state.aligned?.streams||[];}
 function rememberTemporaryReport(name){
   if(name)sessionStorage.setItem(temporaryReportKey,name);
@@ -317,10 +318,12 @@ function renderCursor(){
 }
 function selectSample(index){
   if(index===state.cursor)return;
+  viewRevision++;
   state.cursor=index;
   renderCursor();
 }
 function align(){
+  viewRevision++;
   try{
     stop();
     state.aligned=alignPackets(state.packets,{stepSeconds:Number($('step').value),maxGapSeconds:Number($('max-gap').value),method:$('method').value});
@@ -346,6 +349,49 @@ function finishImport(){
   $('import-form').reset();
   setCsvMode(false);
 }
+function addPacket(packet, stillCurrent){
+  const kept=isBuiltInExample()?[]:state.packets;
+  if(kept.some(p=>p.dataset.id===packet.dataset.id))throw new Error('That dataset ID is already loaded. Remove it first or use a distinct ID.');
+  const prospective=[...kept,packet];
+  if(prospective.reduce((n,p)=>n+p.streams.length,0)>LIMITS.maxStreams)throw new Error('This browser preview supports 64 selected streams. Import a smaller channel selection.');
+  combinePackets(prospective);
+  if(stillCurrent&&!stillCurrent())return false;
+  state.packets=prospective;
+  clearAlignment();
+  return true;
+}
+
+async function openNeuroSurgeTake(){
+  const fragment=location.hash;
+  if(!fragment.startsWith('#take-inspection='))return;
+  let address=location.href;
+  const original=state.packets;
+  const importing=importRevision;
+  const viewing=viewRevision;
+  const waiting=()=>state.packets===original&&importRevision===importing&&viewRevision===viewing&&location.href===address;
+  const help='Download the take in NeuroSurge, then choose Import recordings here.';
+  const opening='Opening your NeuroSurge take…';
+  try{
+    const {inspectionToken,clearInspectionAddress,receiveTake}=await import('./take-handoff.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs');
+    if(!waiting())return;
+    const token=inspectionToken(fragment);
+    clearInspectionAddress(window);
+    address=location.href;
+    if(!token){message(help,true);return;}
+    message(opening);
+    const opened=await receiveTake(window,token,async (text,current)=>{
+      const {movementTakePacket}=await import('./neurosurge-recording.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs');
+      if(!current()||!waiting())return false;
+      if(!addPacket(movementTakePacket(text),()=>current()&&waiting()))return false;
+      render();
+      showExplorer();
+      message('Take opened. Choose Inspect original samples under a trace to read the saved estimates.');
+      return true;
+    });
+    if(!opened&&(waiting()||$('message').textContent===opening))message(help,true);
+  }catch{if(waiting())message(help,true);}
+}
+
 function canReplaceRecordings(){
   return !state.packets.length || isBuiltInExample() || window.confirm('Replace the recordings currently open?');
 }
@@ -392,17 +438,13 @@ $('import-form').addEventListener('submit',async event=>{
       const result=parseRecordingFile(text,{recognizeMovementTake:true});
       if(result.session){reopenSession(result.session);return;}
       if(result.movementTake){
-        const {movementTakePacket}=await import('./neurosurge-recording.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.mjs');
+        const {movementTakePacket}=await import('./neurosurge-recording.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.mjs');
         if(revision!==importRevision||!$('import-dialog').open)return;
         packet=movementTakePacket(text);
       }else packet=result.packet;
     }
-    const kept=isBuiltInExample()?[]:state.packets;
-    if(kept.some(p=>p.dataset.id===packet.dataset.id))throw new Error('That dataset ID is already loaded. Remove it first or use a distinct ID.');
-    const prospective=[...kept,packet];
-    if(prospective.reduce((n,p)=>n+p.streams.length,0)>LIMITS.maxStreams)throw new Error('This browser preview supports 64 selected streams. Import a smaller channel selection.');
-    combinePackets(prospective); // Enforce aggregate byte/row/identity bounds before mutating UI state.
-    state.packets=prospective;clearAlignment();finishImport();
+    addPacket(packet);
+    finishImport();
     message(isMovementTake(packet)?'Movement take imported. Choose Inspect original samples to read the saved estimates.':'Recording imported. Inspect its metadata, then align compatible recordings.');
   }catch(error){if(revision===importRevision&&$('import-dialog').open)$('import-error').textContent=error.message||String(error);}
 });
@@ -415,6 +457,7 @@ $('show-originals').addEventListener('click',()=>{
 for(const id of ['step','max-gap','method'])$(id).addEventListener('change',()=>{clearAlignment();render();message('Settings changed. Align again to apply them.');});
 $('cursor').addEventListener('input',()=>{stop();selectSample($('cursor').valueAsNumber);});
 $('play').addEventListener('click',()=>{
+  viewRevision++;
   if(state.animationFrame!==null){stop();return;}
   const startedAt=performance.now();
   const startIndex=state.cursor;
@@ -457,9 +500,10 @@ $('export-metadata').addEventListener('click',()=>{if(state.metadata)download('n
 $('download-template').addEventListener('click',()=>download('neurotranslator-example.json',examplePacket()));
 window.addEventListener('resize',drawTraces);
 async function catalogue(){
-  try{const response=await fetch('datasets.84f096eba0425219cabb36e8a77e0501cce91dffa0bac592bd9d91449eddc7ca.json');if(!response.ok)return;const data=await response.json();for(const d of data.datasets||data){const card=element('article','dataset-card');card.append(element('h3','',d.name),element('p','',d.modalities?.join(' · ')||d.modality||''),element('p','',d.description||d.coverage||''),element('p','catalogue-limit',d.limit||d.pairingLimit||''));card.append(element('p','',`Reference metadata · ${(d.license||[]).join(', ')} · recordings not included`));if(d.url&&/^https:\/\//i.test(d.url)){const link=element('a','',`Source ↗`);link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';card.append(link);}$('catalogue-list').append(card);}$('catalogue-section').hidden=!$('catalogue-list').children.length;}catch{/* Optional catalogue is independent of data import and alignment. */}
+  try{const response=await fetch('datasets.d0346e7587ad3e042f9d0428eb3f24101faba8ea3091e014a9936bbbc3ea8a22.json');if(!response.ok)return;const data=await response.json();for(const d of data.datasets||data){const card=element('article','dataset-card');card.append(element('h3','',d.name),element('p','',d.modalities?.join(' · ')||d.modality||''),element('p','',d.description||d.coverage||''),element('p','catalogue-limit',d.limit||d.pairingLimit||''));card.append(element('p','',`Reference metadata · ${(d.license||[]).join(', ')} · recordings not included`));if(d.url&&/^https:\/\//i.test(d.url)){const link=element('a','',`Source ↗`);link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';card.append(link);}$('catalogue-list').append(card);}$('catalogue-section').hidden=!$('catalogue-list').children.length;}catch{/* Optional catalogue is independent of data import and alignment. */}
 }
 recoverTemporaryReport();loadExample();catalogue();showCalibrationStudy();
+openNeuroSurgeTake();
 
 // An inspection light for the launcher chrome. It never changes values inside a plot.
 (() => {

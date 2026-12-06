@@ -6,6 +6,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 export const GAME_SOURCES = Object.freeze({
   'take-file.mjs': 'camera/take-file.mjs',
+  'take-handoff.mjs': 'camera/take-handoff.mjs',
   'limb-take.mjs': 'camera/limb-take.mjs',
   'limb-pose.mjs': 'camera/limb-pose.mjs',
   'hand-pose.mjs': 'camera/hand-pose.mjs',

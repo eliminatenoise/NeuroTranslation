@@ -18,11 +18,12 @@ const expectedSources = [
   'palm-model.json', 'palm-model.mjs', 'replay-view.mjs',
   'calibration-summary.json', 'calibration-view.mjs',
   'r2-replay.mjs', 'r2-calibration-state.json', 'r2-source.json', 'r2-trial-index.json',
-  'neurosurge-recording.mjs', 'take-file.mjs', 'limb-take.mjs', 'limb-pose.mjs', 'hand-pose.mjs', 'hand.mjs'
+  'neurosurge-recording.mjs', 'take-file.mjs', 'take-handoff.mjs', 'limb-take.mjs', 'limb-pose.mjs', 'hand-pose.mjs', 'hand.mjs'
 ];
 const fixtures = {
   'neurosurge-recording.mjs': "import './take-file.mjs';\n",
   'take-file.mjs': "import './limb-take.mjs'; import './limb-pose.mjs'; import './hand-pose.mjs';\n",
+  'take-handoff.mjs': "import './take-file.mjs';\n",
   'limb-take.mjs': "import './limb-pose.mjs';\n",
   'limb-pose.mjs': "import './hand-pose.mjs';\n",
   'hand-pose.mjs': "import '../joint/fingers/hand.mjs';\n",

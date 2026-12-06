@@ -1,4 +1,5 @@
 import {bindTakeComparison} from './take-comparison.mjs';
+import {inspectionTarget, openTakeInspector} from './take-handoff.mjs';
 import {tidyTakeName as tidy, validTakeName, MAX_TAKE_FILE_BYTES, encodeNamedTake, decodeNamedTake} from './take-file.mjs';
 
 export function namedReplayRequest(text) {
@@ -95,11 +96,14 @@ export function bindNamedTakes(details, getLatestTake) {
   const filePicker = details.querySelector('[data-open-take-file]');
   const confirm = details.querySelector('[data-confirm]');
   const cancel = details.querySelector('[data-cancel]');
-  const controller = new details.ownerDocument.defaultView.AbortController();
+  const win = details.ownerDocument.defaultView;
+  const canInspect = Boolean(inspectionTarget(win));
+  const controller = new win.AbortController();
   const options = {signal: controller.signal};
   const comparison = bindTakeComparison(details, entries, lookup, options);
   let pending;
   let revision = 0;
+  let cancelInspection;
 
   function resetConfirmation() {
     revision++;
@@ -124,6 +128,14 @@ export function bindNamedTakes(details, getLatestTake) {
       download.dataset.downloadTake = entry.name;
       download.setAttribute('aria-label', 'Download ' + entry.name);
       li.append(download);
+      if (canInspect) {
+        const inspect = details.ownerDocument.createElement('button');
+        inspect.type = 'button';
+        inspect.textContent = 'Open in NeuroTranslator';
+        inspect.dataset.inspectTake = entry.name;
+        inspect.setAttribute('aria-label', 'Open “' + entry.name + '” in NeuroTranslator');
+        li.append(' ', inspect);
+      }
       list.append(li);
     }
   }
@@ -178,9 +190,26 @@ export function bindNamedTakes(details, getLatestTake) {
     cancel.focus();
   }
   list.addEventListener('click', event => {
-    const button = event.target.closest('button[data-download-take]');
-    const entry = button && lookup(button.dataset.downloadTake);
+    const button = event.target.closest('button[data-download-take], button[data-inspect-take]');
+    const entry = button && lookup(button.dataset.inspectTake ?? button.dataset.downloadTake);
     if (!entry) return;
+    if (button.hasAttribute('data-inspect-take')) {
+      resetConfirmation();
+      cancelInspection?.();
+      const openedAt = revision;
+      status.textContent = 'Opening a copy in NeuroTranslator…';
+      const help = 'Use Download here, then Import recordings in NeuroTranslator.';
+      try {
+        cancelInspection = openTakeInspector(win, encodeNamedTake(entry.name, entry.take), success => {
+          if (revision === openedAt && !controller.signal.aborted) {
+            status.textContent = success ? 'Take opened in NeuroTranslator.' : help;
+          }
+        });
+      } catch {
+        status.textContent = help;
+      }
+      return;
+    }
     try {
       const text = encodeNamedTake(entry.name, entry.take);
       const url = URL.createObjectURL(new Blob([text], {type: 'application/json'}));
@@ -265,7 +294,7 @@ export function bindNamedTakes(details, getLatestTake) {
   return {
     lookup, reset, compare: comparison.command,
     get size() { return entries.size; },
-    clear() { entries.clear(); reset(); },
-    dispose() { controller.abort(); }
+    clear() { cancelInspection?.(); entries.clear(); reset(); },
+    dispose() { cancelInspection?.(); controller.abort(); }
   };
 }
