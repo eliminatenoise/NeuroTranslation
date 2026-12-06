@@ -147,6 +147,32 @@
     },
     {
       "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#grip-force-timing",
+      "identifier": "grip-force-timing",
+      "name": "Replay grip timing in simulation",
+      "description": "Compare recorded grip force, forecasts and simulated contact in sliding and hinged grippers. Change sensor age and motor timing independently.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/grip-force-timing/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#grip-force-timing-data",
+      "identifier": "grip-force-timing-data",
+      "name": "Read grip timing results and traces",
+      "description": "Trial averages of recorded force, issued forecasts, simulated contact and simulated jaw position, with per-condition force error scores.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/grip-force-timing/results.json",
+        "contentType": "application/json"
+      }
+    },
+    {
+      "@type": "ReadAction",
       "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#simulated-arm",
       "identifier": "simulated-arm",
       "name": "Read the simulated arm results",
