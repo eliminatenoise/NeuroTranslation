@@ -72,6 +72,7 @@ import { BODY_ARM_SOURCE_DOMAIN, BODY_KEEP_FRAME_KIND } from './ns-body-arm-brid
 import { REGIONAL_LAYER_PROVENANCE, regionalLayerQualification } from './ns-regional-layers.mjs';
 import { SEGMENTS as RIG_SEGMENTS, FOREARM_TWIST_CHAIN, FOREARM_TWIST_LEVELS, TWIST_SKIN, TWIST_TABLE_STEPS } from './ns-rig.mjs';
 import { BODY_SHAPE, limbLengthField, trunkShapeField } from './ns-body-shape.mjs';
+import { ELBOW_MAX_DEG } from './ns-arm.mjs';
 export { BODY_SHAPE };
 
 
@@ -135,12 +136,12 @@ const lim = (lo, hi) => Object.freeze([lo, hi]);
 export const BODY_JOINT_LIMITS = Object.freeze({
   hip_flex_L: lim(-30, 120), hip_flex_R: lim(-30, 120),
   hip_abd_L: lim(-30, 45), hip_abd_R: lim(-30, 45),
-  knee_ext_L: lim(-135, 0), knee_ext_R: lim(-135, 0),
+  knee_ext_L: lim(-140, 0), knee_ext_R: lim(-140, 0),
   ankle_dorsi_L: lim(-50, 20), ankle_dorsi_R: lim(-50, 20),
   toe_flex_L: lim(-40, 40), toe_flex_R: lim(-40, 40),
   trunk_flex: lim(-25, 90), pelvic_tilt: lim(0, 60), neck_flex: lim(-60, 50), neck_rot: lim(-80, 80), jaw_open: lim(0, 30),
   brow_raise: lim(-20, 20), eye_close: lim(-20, 20), lip_purse: lim(-20, 20), smile: lim(-20, 20),
-  r_shoulder_flex: lim(-60, 180), r_shoulder_abd: lim(-45, 180), r_elbow_flex: lim(0, 145),
+  r_shoulder_flex: lim(-60, 180), r_shoulder_abd: lim(-45, 180), r_elbow_flex: lim(0, ELBOW_MAX_DEG),
   r_wrist_flex: lim(0, 80), r_wrist_ext: lim(0, 70), r_grasp: lim(0, 90), r_open: lim(0, 30), r_pronation: lim(0, 160),
   ankle_inv_L: lim(-15, 35), ankle_inv_R: lim(-15, 35), hallux_flex_L: lim(-70, 45), hallux_flex_R: lim(-70, 45),
   trunk_side: lim(-35, 35), trunk_rot: lim(-45, 45), neck_side: lim(-45, 45), jaw_side: lim(-10, 10),
@@ -1813,6 +1814,15 @@ function twoNearestResult(a, da, b, db) {
 const BODY_RIG_VERSION = 'ns-body-r1 (U3b-body, 2026-11-08)';
 export const BODY_RIG_FILE_FORMAT = 'ns-body-rig-file-1';
 
+const CURRENT_RIG_LIMITS = JSON.stringify(BODY_JOINT_LIMITS);
+const PREVIOUS_RIG_LIMITS = JSON.stringify({
+  ...BODY_JOINT_LIMITS, knee_ext_L: [-135, 0], knee_ext_R: [-135, 0], r_elbow_flex: [0, 145],
+});
+function knownRigLimits(limits) {
+  const stored = JSON.stringify(limits);
+  return stored === CURRENT_RIG_LIMITS || stored === PREVIOUS_RIG_LIMITS;
+}
+
 /** A rig as it is written to a file (19 November 2026, package LOAD): { format, rig (its data as JSON),
  * negativeZeros (the paths of its numbers that are negative zero: JSON has none) }. Pure. */
 export function bodyRigToFile(rig) {
@@ -1831,14 +1841,14 @@ export function bodyRigToFile(rig) {
  * and some forty muscles on another bone. So tools/build-mesh-packs.mjs builds the rig from the SOURCE meshes, exactly
  * as the page prepares them, and writes it to packs/BODY-RIG.json; the game builds its rig from the meshes it has with
  * that rig's pivots and muscle rows (buildBodyRig), and checks the result against the file (bodyRigMatchesFile).
- * Refused (throws ns:body_rig) unless the file is of this code's rig version, holds this code's joint limits and
- * segment table, and was made for exactly the meshes of `entries` (genital anatomy excluded as buildBodyRig does).
+ * The file must have the rig's version, a known joint limit table, the segment table and exactly the meshes of
+ * `entries` (genital anatomy excluded as buildBodyRig does). Earlier files provide the same pivots and weights.
  */
 export function bodyRigFromFile(file, entries) {
   if (!file || file.format !== BODY_RIG_FILE_FORMAT || !file.rig || file.rig.kind !== 'ns-body-rig' || !file.rig.pivots || !file.rig.meshSegment) throw new Error('ns:body_rig: not a rig file');
   const r = file.rig;
   if (r.version !== BODY_RIG_VERSION) throw new Error('ns:body_rig: the rig file is of another rig version');
-  if (JSON.stringify(r.limits) !== JSON.stringify(BODY_JOINT_LIMITS) || JSON.stringify(r.segmentOrder) !== JSON.stringify(BODY_SEGMENTS)) throw new Error('ns:body_rig: the rig file was made with other joint limits or segments (run tools/build-mesh-packs.mjs)');
+  if (!knownRigLimits(r.limits) || JSON.stringify(r.segmentOrder) !== JSON.stringify(BODY_SEGMENTS)) throw new Error('ns:body_rig: the rig file was made with other joint limits or segments (run tools/build-mesh-packs.mjs)');
   const want = new Set();
   for (const e of entryList(entries)) if (!e.denyTerms.length) want.add(e.id);
   const have = Object.keys(r.meshSegment);
@@ -1850,13 +1860,16 @@ export function bodyRigFromFile(file, entries) {
     for (let i = 0; i + 1 < keys.length && o; i++) o = o[keys[i]];
     if (o && o[keys[keys.length - 1]] === 0) o[keys[keys.length - 1]] = -0;
   }
-  return rig;
+  return { ...rig, limits: BODY_JOINT_LIMITS };
 }
 
 /** Is `rig` (built with { prebuilt }) the rig of the file, datum for datum? (Its sample clouds, which are not in the
  * file, come from the meshes it was built with.) */
 export function bodyRigMatchesFile(rig, file) {
-  try { return JSON.stringify(rig) === JSON.stringify(file.rig); } catch { return false; }
+  try {
+    return knownRigLimits(file.rig.limits) &&
+      JSON.stringify(rig) === JSON.stringify({ ...file.rig, limits: BODY_JOINT_LIMITS });
+  } catch { return false; }
 }
 
 /** JSON has no negative zero: copy the sign of the zeros of `from` onto the same places of `to`. */

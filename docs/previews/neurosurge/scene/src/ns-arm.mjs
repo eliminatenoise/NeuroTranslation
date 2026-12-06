@@ -219,7 +219,9 @@ const X_SEARCH_STEPS = 20;
  * reaches as far as it can toward where it was asked and may leave the picture. */
 export const LAST_RESORT_SEARCH = false;
 
-export const ELBOW_MAX_DEG = 145;
+// The deeply bent game pose follows the upper end of adult measurements:
+// https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index_1704899060.html
+export const ELBOW_MAX_DEG = 150;
 /** The shoulder-to-wrist distance never exceeds this fraction of upper arm + forearm length (no locked elbow). */
 export const WRIST_REACH_FRACTION = 0.99;
 /** stepReach keeps its un-fitted state within [-1, 1] x [minDepth, this] to avoid integrator wind-up. */
@@ -1103,7 +1105,7 @@ export function chestMatrix(bodyToCamera, shoulderCam, shoulderRestMm) {
  *   rotationCoupling (R5-pronation, default true) }.
  * @returns {{shoulderMatrix, elbowFlexRad, matrices, handCentreCam, wristCam, elbowCam, shoulderCam, reachable,
  *   iterations, targetCam, coupling}} iterations is 1: the solve is closed form. Unreachable targets return reachable:
- *   false with a best effort (elbow angle clamped to 0..145 deg, hand on the shoulder-to-target line). R5-pronation:
+ *   false with a best effort (elbow within its configured range, hand on the shoulder-to-target line). R5-pronation:
  *   joints.forearm_pronation is the commanded palm turn; with the rotation coupling the matrices show the coupled arm
  *   (couplingReport) and shoulderCam is the shoulder joint centre actually used. With a bodyToCamera the matrices
  *   also carry 'chest' (chestMatrix), which the shoulder skin reads; it is not a segment and no bone follows it.
@@ -2300,7 +2302,7 @@ export function fitHandAt(rig, boxes, request, viewport, options = {}) {
  * Explicit signed elbow target (browser-findings repair R2, item 5): the depth along the camera ray through
  * (xNdc, yNdc) at which the closed-form arm solution has elbow flexion `elbowFlexRad`. Closed form: elbow angle ->
  * shoulder-to-hand-centre distance (monotonic on the solved branch) -> ray depth. The angle is first clamped to the
- * angles the chain can take for this pose (0..145 deg, wrist reach limit); `clamped` reports that. The caller still
+ * angles the chain can take for this pose (elbow and wrist reach limits); `clamped` reports that. The caller still
  * fits the whole hand (fitHand), which may limit the movement further; it must report the achieved angle, not the
  * target. options as fitHand (attachment or shoulderCam).
  * @returns {{ depth: number, elbowFlexRad: number, clamped: boolean, reachable: boolean }}

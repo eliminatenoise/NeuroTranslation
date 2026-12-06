@@ -186,7 +186,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-hospital-fixed-controls-20261207/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-hospital-fixed-controls-20261207/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-wide-motion-20261207/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-wide-motion-20261207/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
@@ -208,6 +208,8 @@ Click a coloured motor area to start its movement. When the tutorial marks a lim
 During play, press **1** for the left arm, **2** for the left leg, **3** for the right leg or **4** for the right arm. Imagine a line from the shoulder to the wrist, or from the hip to the ankle. **W** reaches out along that line. **S** folds the elbow or knee to draw the wrist or ankle back in. **A** and **D** swing the limb sideways and can be combined with either key.
 
 Move the pointer up or down to raise or lower the selected limb at its shoulder or hip. Keep moving to reach the end of its available range. The elbow or knee can bend deeply where the other joints leave it room. Both camera views stay fixed and the limb keeps the same scale as it moves.
+
+Hold S to bring your hand or foot in for a deep bend. The elbows can bend up to 150° and the knees up to 140° from straight. If your knee stops sooner, raise that thigh slightly and try again.
 
 Step 4 checks this movement. Press **Up Arrow** or **Down Arrow**, or drag up or down on empty space on a touchscreen. The tutorial advances when the wrist or ankle moves at least 2.5 cm relative to its shoulder or hip within 0.35 seconds of game time.
 

@@ -170,7 +170,7 @@ The dark hospital room contains glazed walls, wired observation glass, a transfe
 
 Press **E** to switch between the two fixed viewpoints. Both retain the same scale for a given viewport. The information cards and limb buttons use the space available on the screen.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-hospital-fixed-controls-20261207/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-hospital-fixed-controls-20261207/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-wide-motion-20261207/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-wide-motion-20261207/NeuroSurge-Full.zip)
 
 ## Input and movement
 
@@ -197,6 +197,8 @@ The second touch activation can use the first motor area or a different motor ar
 Hold Grip, carry the brain at least 0.2 game metres with the arrows or turn the held brain through at least 0.12 radians, then release. Drag the brain to turn it in the next lesson. Switch View for at least one second of game time and switch back. Info cycles the information display. To pass the current lesson, tap Skip step on the card, or open Pause, choose View tutorial, then tap Skip step.
 
 Vertical aim raises or lowers the selected limb at the shoulder or hip, within its available joint range. Press E to switch between the two fixed viewpoints. A click on your own named muscle selects its limb and issues one mapped action. A click on a motor area or a mirror muscle issues the action while preserving the selected limb. The linked sites show the simulated movement.
+
+Manual elbow flexion is limited to 150° and knee flexion to 140° in both editions. Angles are measured from straight. The available bend depends on the pose, including the hip angle. Camera tracking uses its own limits. [CDC joint range of motion study](https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index_1704899060.html)
 
 Space starts the grasp on key-down. A short first tap keeps the hold until the next single press is released. Holding the first press ends the grasp on release. A double tap turns each limb once from its current side. Holding the second press for 250 ms starts continuous turns at half speed. Release freezes the current angles. Touch uses separate Grip and Turn buttons. Grip works while held. Turn starts one turn on press and switches to the same half-speed motion after 250 ms.
 
