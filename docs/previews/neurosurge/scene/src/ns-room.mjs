@@ -296,10 +296,21 @@ const EXAM_FACES = (() => {
   const linenLeft=trayLeft+.035, linenRight=trayLeft+.145;
   casework(linenLeft,linenRight,trayY+.004,trayY+.024,trayBack+.024,trayFront-.018,
     ['#93957e','#555b49','#a9a58a'],'folded cloth');
-  for(const z of [trayBack+.10,trayBack+.145,trayBack+.195]){
-    const left=trayLeft+.235, right=trayRight-.065;
-    flat(left,right,z,z+.007,trayY+.035,'#99a491','#b2b49f','tool metal');
-    flat(right-.032,right,z-.005,z+.011,trayY+.037,'#444c43','#7c826f','tool grip');
+  const instrumentY=trayY+.044;
+  const instrument = (outline,tone,edge) =>
+    face(outline.map(([dx,dz])=>[trayLeft+dx,instrumentY,trayBack+dz]),[0,1,0],tone,edge,'tool metal');
+  instrument([[.195,.125],[.322,.133],[.336,.146],[.197,.146]],'#b1b8aa','#61766b');
+  instrument([[.320,.133],[.376,.138],[.357,.151],[.332,.151]],'#d4d6bc','#8d9d90');
+  // Ring-handled forceps rest open beside the scalpel.
+  for(const side of [-1,1]) {
+    const ringX=.251+side*.026, ringZ=.230;
+    const ringPoint = (step,radius) => [ringX+radius*Math.cos(step*Math.PI/6),ringZ+radius*Math.sin(step*Math.PI/6)];
+    for(let i=0;i<12;i++) {
+      instrument([ringPoint(i,.023),ringPoint(i+1,.023),ringPoint(i+1,.015),ringPoint(i,.015)],
+        i<6?'#c0cbbd':'#87978d','#647970');
+    }
+    instrument([[ringX-.005,.217],[ringX+.006,.218],[.306-side*.017,.287],[.297-side*.014,.286]],
+      '#b2bcaf','#788f81');
   }
   // A shallow enamel basin and rolled towels are visible on the lower shelf.
   const bowlX=trayLeft+.16, bowlZ=trayFront-.085, shelf=trayY-.38;
@@ -319,7 +330,7 @@ const EXAM_FACES = (() => {
     ['#ada78b','#656856','#979580'],'folded cloth');
 
   // The jointed examination light has deep glass, a brushed rim and separate reflectors.
-  const lamp = [-1.04,.65,-1.44];
+  const lamp = [-1.04,.73,-1.44];
   const disk=(radius, depth, tone, shade, detail, cx=lamp[0], cy=lamp[1])=>{
     const points=[];
     for(let i=0;i<24;i++){
@@ -328,9 +339,38 @@ const EXAM_FACES = (() => {
     }
     face(points,[0,.63,.78],tone,shade,detail);
   };
-  face([[-1.075,.61,-1.59],[-1.004,.66,-1.59],[-1.153,1.56,-1.53],[-1.22,1.53,-1.53]],[0,0,1],
-    '#5a5b4b','#383a32','lamp suspension');
-  panel(-1.22,-.967,1.58,1.663,-1.53,'#4a504a','#273337','lamp joint');
+  // The head hangs from a counterbalanced arm. Keep its links and section joints
+  // visible against the dark curtain so it reads as part of the room.
+  function lampRod(a,b,radius,tones) {
+    const direction=b.map((value,i)=>value-a[i]);
+    const length=Math.hypot(...direction);
+    const edge=Math.hypot(direction[0],direction[1]);
+    const u=edge>1e-6 ? [-direction[1]/edge,direction[0]/edge,0] : [1,0,0];
+    const v=[-direction[2]*u[1]/length,direction[2]*u[0]/length,edge/length];
+    const radial=step=>{
+      const angle=step*Math.PI/5;
+      return u.map((value,i)=>value*Math.cos(angle)+v[i]*Math.sin(angle));
+    };
+    for(let step=0;step<10;step++){
+      const n0=radial(step),n1=radial(step+1),normal=radial(step+.5);
+      const point=(origin,n)=>origin.map((value,i)=>value+radius*n[i]);
+      face([point(a,n0),point(a,n1),point(b,n1),point(b,n0)],normal,tones[0],tones[1],'lamp support metal');
+    }
+  }
+  const ceilingMount=[-1.82,ceiling-.015,-1.75];
+  const wallPivot=[-1.60,1.14,-1.75];
+  const elbowPivot=[-.81,1.01,-1.60];
+  const headPivot=[-1.065,.83,-1.58];
+  lampRod(ceilingMount,wallPivot,.042,['#a1a299','#414944']);
+  lampRod(wallPivot,elbowPivot,.041,['#aca89c','#58635a']);
+  lampRod(wallPivot.map((value,i)=>i===1?value-.092:value),
+    elbowPivot.map((value,i)=>i===1?value-.076:value),.020,['#827e6d','#4b534c']);
+  lampRod(elbowPivot,headPivot,.036,['#9b9b8d','#474541']);
+  for(const [px,py,pz] of [wallPivot,elbowPivot]) {
+    const metal=['#7e8275','#363f38'];
+    lampRod([px,py,pz-.045],[px,py,pz+.049],.061,metal);
+    panel(px-.044,px+.044,py-.023,py+.023,pz+.050,'#686d62','#929381','lamp joint');
+  }
   const rim=(radius,depth,i)=>{
     const a=2*Math.PI*i/24, s=Math.sin(a);
     return [lamp[0]+radius*Math.cos(a),lamp[1]+radius*.67*s,depth-radius*.54*s];
@@ -340,7 +380,7 @@ const EXAM_FACES = (() => {
     face([rim(.256,lamp[2]-.095,i),rim(.256,lamp[2]-.095,i+1),
           rim(.273,lamp[2]-.026,i+1),rim(.273,lamp[2]-.026,i)],
       [Math.cos(theta),.78*Math.sin(theta),-.63*Math.sin(theta)],
-      '#4e5147','#827662','surgical light rim');
+      '#444f49','#8b8373','surgical light rim');
   }
   disk(.273,lamp[2]-.026,'#2a2a25','#6b6757','surgical light case');
   disk(.267,lamp[2]-.009,'#c9cabb','#596053','surgical light rim');
@@ -352,8 +392,8 @@ const EXAM_FACES = (() => {
     const dx=.143*Math.cos(a),dy=.093*sy, depth=lamp[2]-.076*sy;
     disk(.056,depth+.034,'#a18759','#604c33','lamp reflector',lamp[0]+dx,lamp[1]+dy);
     disk(.044,depth+.043,'#5d492d','#d3ac72','lamp reflector',lamp[0]+dx,lamp[1]+dy);
-    disk(.035,depth+.05,'#ffca82','#e2a463','lamp emitter',lamp[0]+dx,lamp[1]+dy);
-    disk(.024,depth+.054,'#ffeacd','#f2c58c','lamp emitter',lamp[0]+dx-.007,lamp[1]+dy+.004);
+    disk(.035,depth+.05,'#f0c792','#cbb697','lamp emitter',lamp[0]+dx,lamp[1]+dy);
+    disk(.024,depth+.054,'#fff4da','#e2d1ae','lamp emitter',lamp[0]+dx-.007,lamp[1]+dy+.004);
   }
   disk(.038,lamp[2]+.061,'#363833','#c3af83','lamp grip');
   disk(.022,lamp[2]+.089,'#797867','#b3b4a0','lamp grip');
@@ -531,14 +571,14 @@ void main(){
     float damp=smoothstep(.43,.78,mottled(surface*vec3(17.,1.7,1.)));
     float worn=smoothstep(.53,.74,mottled(surface*12.5)+.20*damp);
     float lower=1.-smoothstep(.09,1.42,roomPoint.y);
-    float paint=.38*wear+.30*grain*detail-.68*damp*lower-.37*worn;
+    float paint=.45*wear+.30*grain*detail-.82*damp*lower-.50*worn;
     materialGrain=roomFinish.z<6.5 ? paint : .42*paint-.54*damp;
   }
   float dirty=clamp(1.+roomFinish.x*materialGrain,.42,1.28);
   float discharge=0.;
   if(uExamPlayer.w>0.) discharge+=spill(uExamPlayer);
   if(uExamMirror.w>0.) discharge+=spill(uExamMirror);
-  vec3 lamp=vec3(-1.04,.68,-1.47)-roomPoint;
+  vec3 lamp=vec3(-1.04,.76,-1.47)-roomPoint;
   float distance2=dot(lamp,lamp);
   vec3 direction=normalize(lamp);
   float cone=smoothstep(.72,.97,dot(direction,normalize(vec3(-.77,.65,-.64))));
@@ -561,12 +601,12 @@ void main(){
   vec3 ambient=examColour*dirty*mix(1.,.61 + .26*lowWall + .13*alcove,roomFinish.x)*(1.-.64*floorShadow);
   // Dark grout and corners let the aged porcelain and steel carry the light.
   float nearFloor=1.-smoothstep(.0,.32,roomPoint.y+.83);
-  float wallEdge=smoothstep(1.20,2.90,abs(roomPoint.x))*.40+nearFloor*.20;
+  float wallEdge=smoothstep(1.20,2.90,abs(roomPoint.x))*.48+nearFloor*.25;
   ambient*=1.-wallEdge;
   vec2 floorPool=(roomPoint.xz-vec2(-.58,-.47))*vec2(1.44,.75);
   float warmPool=exp(-dot(floorPool,floorPool))*max(0.,roomNormal.y);
   float floorGloss=(.32+.68*pow(max(dot(roomNormal,halfVector),0.),6.))*smoothstep(.18,.91,roomFinish.y);
-  vec3 lampPool=warmPool*floorGloss*vec3(.129,.075,.027);
+  vec3 lampPool=warmPool*floorGloss*vec3(.142,.085,.038);
   // Uneven glaze carries a sliver of the surgical light across the tile and steel.
   float glazedWear=1.-smoothstep(.55,.90,mottled(surface*vec3(10.,37.,1.)));
   reflection*=.74+.26*glazedWear;
