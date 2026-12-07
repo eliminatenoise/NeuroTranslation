@@ -1,7 +1,7 @@
 /** Procedural display geometry for a simulated activation. Units are metres and seconds. */
 export const STRAND = Object.freeze({
   segments: 38, burstSegments: 10, across: Object.freeze([-1, -0.3, -0.075, 0, 0.075, 0.3, 1]),
-  profile: Object.freeze([0, 0.09, 0.54, 1, 0.54, 0.09, 0]),
+  profile: Object.freeze([0, 0.14, 0.62, 1, 0.62, 0.14, 0]),
   white: Object.freeze([0, 0, 0.45, 1, 0.45, 0, 0])
 });
 
@@ -68,10 +68,10 @@ export function strandPath(out, a, b, seed, seconds, maximumOffset = 0.055) {
   const side = Math.hypot(sx, sy, sz);
   sx /= side; sy /= side; sz /= side;
   const ux = dy * sz - dz * sy, uy = dz * sx - dx * sz, uz = dx * sy - dy * sx;
-  const fi = Math.max(0, seconds) * 4, frame = Math.floor(fi);
+  const fi = Math.max(0, seconds) * 6, frame = Math.floor(fi);
   const f = fi - frame, mix = f * f * (3 - 2 * f);
   const frameSeed = seed + Math.imul(frame, 1103515245), nextSeed = frameSeed + 1103515245;
-  const arc = Math.min(maximumOffset, len * 0.24);
+  const arc = Math.min(maximumOffset, len * 0.32);
   out.set(a, 0); out.set(b, 3 * n);
   for (let i = 1; i < n; i++) {
     const s = (i + 0.24 * noise(seed, i + 59)) / n;
@@ -80,7 +80,7 @@ export function strandPath(out, a, b, seed, seconds, maximumOffset = 0.055) {
       const backbone = channelOffset(seed + index, s, 4);
       const turns = channelOffset(seed + index + 97, s, 11);
       const initial = noise(frameSeed, i + index), next = noise(nextSeed, i + index);
-      return 0.74 * backbone + 0.37 * turns + 0.16 * (initial + (next - initial) * mix);
+      return 0.77 * backbone + 0.46 * turns + 0.23 * (initial + (next - initial) * mix);
     };
     const u = envelope * bend(0), v = envelope * bend(271);
     out[3*i] = a[0] + x*s + sx*u + ux*v;
@@ -92,8 +92,8 @@ export function strandPath(out, a, b, seed, seconds, maximumOffset = 0.055) {
 
 // Several short discharges leave the charged surface during the outward sweep.
 export function burstPhase(age, index) {
-  const start = .025 + index * .034;
-  const t = (age - start) / (.44 - index * .019);
+  const start = .018 + index * .024;
+  const t = (age - start) / (.47 - index * .019);
   if (!(t > 0 && t < 1)) return null;
   return { reach: 0.28 + 0.72 * (1 - (1 - t) ** 3), opacity: Math.min(1, t * 8) * (1 - t) ** 0.65 };
 }

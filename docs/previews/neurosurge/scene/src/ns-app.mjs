@@ -9143,9 +9143,16 @@ export function start(params = {}) {
         lookKey: (s, d, t) => (shellIsPlaying(shellState) && typeof base.lookKey === 'function' ? base.lookKey(s, d, t) : s),
         pointerMove: (s, dx, dy, t) => {
           if (!shellIsPlaying(shellState)) return s;
-          if (lookNative) return base.pointerMove(s, dx, dy, t);
-          const k = lookScale(settings);
-          return base.pointerMove(s, dx * k.x, dy * k.y, t);
+          let moved;
+          if (lookNative) moved = base.pointerMove(s, dx, dy, t);
+          else {
+            const k = lookScale(settings);
+            moved = base.pointerMove(s, dx * k.x, dy * k.y, t);
+          }
+          if (!playerCamera) return moved;
+          // Discard excess horizontal input at the stop so the next reverse gesture takes effect immediately.
+          const yaw = NC.limitPlayerYaw(playerCamera, moved.yaw);
+          return yaw === moved.yaw ? moved : base.setLook(moved, { yaw, pitch: moved.pitch });
         }
       });
       applyLookSettings();

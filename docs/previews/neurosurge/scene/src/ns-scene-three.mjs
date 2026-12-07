@@ -15602,7 +15602,7 @@ export function createScene({
         - ((a[1]+b[1])*0.5-cam.y)*cw[9] - ((a[2]+b[2])*0.5-cam.z)*cw[10]);
     const constantPixel = camera.isOrthographicCamera ? 2 * playerViewHalfHeight(camera.aspect) / Math.max(1, cssH) : null;
     const worldPixel = constantPixel ?? midDepth * pixel;
-    const excursion = burst ? 0.104 : Math.min(0.22, Math.max(0.091, 36 * worldPixel));
+    const excursion = burst ? 0.15 : Math.min(0.28, Math.max(0.105, 51 * worldPixel));
     if (!strandPath(P, a, b, seed, age, excursion)) return false;
     if (struck) {
       // Ease the two routes away from each other while keeping both contacts exact.
@@ -15615,7 +15615,7 @@ export function createScene({
     }
     reserveStrand(buf);
     const start = buf.n * buf.verts;
-    const peak = struck && !reducedMotion ? Math.max(0, 1-Math.abs(age-.21)/.19) : 0;
+    const peak = struck && !reducedMotion ? Math.max(0, 1-Math.abs(age-.19)/.18) : 0;
     for (let i = 0; i <= n; i++) {
       const k = i*3, prev = Math.max(0,i-1)*3, next = Math.min(n,i+1)*3;
       const x = P[k], y = P[k+1], z = P[k+2], vx = x-cam.x, vy = y-cam.y, vz = z-cam.z;
@@ -15630,9 +15630,9 @@ export function createScene({
       const depth = -(vx*cw[8]+vy*cw[9]+vz*cw[10]);
       const s = i/n, mask = burst ? (1 - 0.8*s*s) : activationWaveMask(s, wave);
       const contact = (1 - s)**8 + .62*s**8;
-      const width = burst ? 7.6 - 5.3*s : struck ? 6.0 + 5.7*contact + 5.4*peak : 5.7;
+      const width = burst ? 8.6 - 6.0*s : struck ? 7.1 + 6.1*contact + 6.3*peak : 5.7;
       const hw = (constantPixel ?? Math.max(camera.near, depth)*pixel) * width;
-      const strength = burst ? 4.0 : struck ? 2.35 + 2.25*contact + 1.80*peak : 1.2;
+      const strength = burst ? 4.3 : struck ? 2.65 + 2.40*contact + 2.20*peak : 1.2;
       const gain = depth > camera.near ? strength * level * mask : 0;
       for (let j = 0; j < nA; j++) {
         const v = start + i*nA + j, r = across[j]*hw, light = gain*STRAND.profile[j];
@@ -15670,7 +15670,7 @@ export function createScene({
       const halfHeight = camera.isOrthographicCamera ? playerViewHalfHeight(camera.aspect)
         : Math.tan(camera.fov*DEG/2)*Math.max(camera.near,depth);
       const pixel = 2*halfHeight/Math.max(1,cssH);
-      const reach = Math.min(.46, Math.max(.15, r*2.8, 68*pixel)) * phase.reach;
+      const reach = Math.min(.58, Math.max(.19, r*3.2, 82*pixel)) * phase.reach;
       const angle = i * 2.399963 + (seed % 360) * DEG;
       const a = 0.77 * Math.cos(angle), b = 0.77 * Math.sin(angle);
       electricTip[0] = electricRoot[0] + reach*(.49*dx/r + a*cw[0] + b*cw[4]);
@@ -15689,6 +15689,23 @@ export function createScene({
           sweep * (-b * cw[axis] + a * cw[4 + axis]);
       }
       emitStrand(buf, forkRoot, forkTip, seed+index+413, age, charge*.63, 2, hue, true);
+    }
+  }
+  // Branches split away from the advancing channel. Their ends stay in free space.
+  function channelForks(channel, bursts, seed, age, wave, level, hue) {
+    if (reducedMotion || age < .04 || age >= .43) return;
+    const matrix = camera.matrixWorld.elements;
+    for (let i = 0; i < 2; i++) {
+      const fraction = .28 + i*.26;
+      const charge = activationWaveMask(fraction,wave) * (1-age/.43) * level;
+      if (charge <= .08) continue;
+      const joint = Math.round(channel.segments*fraction);
+      pointAt(channel.path,joint,forkRoot);
+      const side = ((seed >>> (i + 5)) & 1 ? 1 : -1) * (.14+i*.085);
+      for (let axis = 0; axis < 3; axis++) {
+        forkTip[axis] = forkRoot[axis] + side*matrix[axis] + (.052+i*.032)*matrix[4+axis];
+      }
+      emitStrand(bursts,forkRoot,forkTip,seed+127*i,age,charge,2,hue,true);
     }
   }
   const targetPoint = [0,0,0];
@@ -15765,13 +15782,14 @@ export function createScene({
           if (!keySeen || connected.size) return;
           pointAt(beamMusW, surfaceContact(beamMusW, n, beamB, camera.position, routeSeed), targetPoint);
           const alpha = mirrorSide ? GLOW_LINK.mirrorAlpha : LIGHT_BEAM.ownAlpha;
-          if (emitStrand(mirrorSide ? beamMirror : beamOwn, keyRoot, targetPoint, routeSeed, animateAt,
-              level*alpha*share, wave, hue, false, active)) {
+          const channel = mirrorSide ? beamMirror : beamOwn;
+          if (emitStrand(channel,keyRoot,targetPoint,routeSeed,animateAt,level*alpha*share,wave,hue,false,active)) {
             connected.add(target);
             if (active) {
+              channelForks(channel,mirrorSide ? burstMirror : burstOwn,routeSeed,age,wave,level,hue);
               const material = mirrorSide ? shadeMatOf(target.mirror) : m ? m.mat : b.face ? shadeMatOf(b.inPlace) : b.material;
               mappedLight.connect(regionId,link.actionId,id,mirrorSide?'mirror':'player',e.rec.material,material,hue,level);
-              const spill = Math.min(1, 14*Math.max(0,age)) * Math.max(0, 1-age/.47) * Math.min(1,level);
+              const spill = Math.min(1,19*Math.max(0,age)) * Math.max(0,1-age/.52) * Math.min(1,level);
               room.lightDischarge?.(targetPoint, mirrorSide, spill);
             }
             glowState.beamLast = { lengthM: Math.hypot(...targetPoint.map((v,i) => v-keyRoot[i])),

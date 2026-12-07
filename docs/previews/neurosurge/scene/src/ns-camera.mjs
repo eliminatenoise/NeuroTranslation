@@ -651,6 +651,15 @@ export function playerViewHalfHeight(aspect) {
   return Math.max(1.06, 1.12 / Math.max(0.01, aspect));
 }
 
+const PLAYER_YAW_GAIN = .33;
+const PLAYER_YAW_LIMIT = 12 * DEG;
+
+export function limitPlayerYaw(camera, yaw) {
+  const centre = camera.initialLook.yaw;
+  const travel = PLAYER_YAW_LIMIT / PLAYER_YAW_GAIN;
+  return clamp(yaw, centre - travel, centre + travel);
+}
+
 export function createPlayerCamera(eye, initialLook) {
   const startingEye = vec3(eye, 'starting eye position');
   const start = lookOf(initialLook, 'starting look');
@@ -674,7 +683,7 @@ export function playerCameraPose(state, camera, look, bodyLook = look) {
   const thirdPerson = s.view === 'third';
   const preset = camera[s.view];
   const lookIn = lookOf(look, 'player look');
-  const yaw = preset.yaw + clamp(wrapAngle(lookIn.yaw - camera.initialLook.yaw) * .33, -12 * DEG, 12 * DEG);
+  const yaw = preset.yaw + (limitPlayerYaw(camera, lookIn.yaw) - camera.initialLook.yaw) * PLAYER_YAW_GAIN;
   const pitch = preset.pitch + clamp((lookIn.pitch - camera.initialLook.pitch) * .32, -9 * DEG, 10 * DEG);
   const direction = gazeDirection(yaw, pitch), position = preset.position;
   const progress = thirdPerson ? 1 : 0;
