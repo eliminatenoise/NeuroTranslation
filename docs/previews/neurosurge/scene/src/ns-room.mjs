@@ -53,7 +53,7 @@ const EXAM_FACES = (() => {
   face([[-x,ceiling,-z],[x,ceiling,-z],[x,ceiling,z],[-x,ceiling,z]],[0,-1,0],'#151e25','#222b31','ceiling');
 
   // Glazed tiles, recessed grout, and a continuous bumper rail below the plaster.
-  const back=-z+.006, tileTop=.48, tiles=['#61705c','#616d5b','#59644e','#626955','#5b6d5b'];
+  const back=-z+.006, tileTop=.48, tiles=['#798576','#738174','#697a6d','#7d8777','#708577'];
   panel(-x,x,floor,tileTop,back,'#1e2c29','#23302f','grout');
   for(let row=0;row<5;row++){
     const y0=floor+.095+row*.235, y1=y0+.229, offset=row%2*.205;
@@ -134,7 +134,14 @@ const EXAM_FACES = (() => {
     panel(trolley-.306,trolley+.306,y-.033,y,cartZ+.037,'#182629','#485552','tray lip');
     panel(trolley-.294,trolley+.294,y-.009,y-.002,cartZ+.038,'#7d8c81','#4e635e','tray edge');
   }
-  panel(trolley-.255,trolley+.255,.152,.565,cartZ-.015,'#111f25','#36484d','monitor case');
+  // The monitor has a recessed glass face and a deep painted-steel shell.
+  for (const sign of [-1,1]) {
+    const x=trolley+sign*.255, rear=cartZ-.237, front=cartZ-.016;
+    face([[x,.152,rear],[x,.152,front],[x,.565,front],[x,.565,rear]],
+      [sign,0,0],'#273331','#51645a','monitor case');
+  }
+  panel(trolley-.255,trolley+.255,.152,.565,cartZ-.015,'#172625','#445852','monitor case');
+  panel(trolley-.222,trolley+.222,.210,.524,cartZ-.007,'#52635a','#182725','monitor bezel');
   flat(trolley-.255,trolley+.255,cartZ-.237,cartZ-.015,.565,'#3c4845','#4b5b54','monitor case');
   panel(trolley-.213,trolley+.213,.219,.517,cartZ,'#182a2b','#203b3a','monitor glass');
   face([[trolley-.155,.492,cartZ+.005],[trolley+.197,.492,cartZ+.005],[trolley+.197,.443,cartZ+.005],
@@ -165,6 +172,17 @@ const EXAM_FACES = (() => {
   face([[-1.075,.61,-1.59],[-1.004,.66,-1.59],[-1.153,1.56,-1.53],[-1.22,1.53,-1.53]],[0,0,1],
     '#5a5b4b','#383a32','lamp suspension');
   panel(-1.22,-.967,1.58,1.663,-1.53,'#4a504a','#273337','lamp joint');
+  const rim=(radius,depth,i)=>{
+    const a=2*Math.PI*i/24, s=Math.sin(a);
+    return [lamp[0]+radius*Math.cos(a),lamp[1]+radius*.67*s,depth-radius*.54*s];
+  };
+  for (let i=0;i<24;i++) {
+    const theta=2*Math.PI*(i+.5)/24;
+    face([rim(.256,lamp[2]-.095,i),rim(.256,lamp[2]-.095,i+1),
+          rim(.273,lamp[2]-.026,i+1),rim(.273,lamp[2]-.026,i)],
+      [Math.cos(theta),.78*Math.sin(theta),-.63*Math.sin(theta)],
+      '#4e5147','#827662','surgical light rim');
+  }
   disk(.273,lamp[2]-.026,'#2a2a25','#6b6757','surgical light case');
   disk(.267,lamp[2]-.009,'#968666','#3c382b','surgical light rim');
   disk(.251,lamp[2]+.002,'#a99d79','#585646','surgical light rim');
@@ -249,26 +267,35 @@ function examSample(eye,dir,supportY) {
 }
 
 function examBackdrop(THREE,uniforms,fixed) {
-  const pos=[],col=[],surface=[];
+  const pos=[],col=[],surface=[],normal=[],polish=[];
   for(const f of EXAM_FACES)for(let i=1;i<f.points.length-1;i++)for(const k of [0,i,i+1]){
-    pos.push(...f.points[k]);col.push(...examLinear(f.colors[k]));
-    surface.push(/emitter|trace|standby/.test(f.name)?0:/grout|rail|window wire/.test(f.name)?.14:.78);
+    pos.push(...f.points[k]);col.push(...examLinear(f.colors[k]));normal.push(...f.normal);
+    const luminous=/emitter|trace|standby/.test(f.name);
+    const glazed=/glazed tile|glass/.test(f.name);
+    const steel=/rail|bezel|metal|tray edge|kick plate|light rim/.test(f.name);
+    surface.push(luminous?0:glazed?.35:steel?.21:/grout|window wire/.test(f.name)?.14:.68);
+    polish.push(luminous?0:glazed?.92:steel?.76:f.name==='terrazzo'?.40:.08);
   }
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   geometry.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
   geometry.setAttribute('wear',new THREE.Float32BufferAttribute(surface,1));
+  geometry.setAttribute('normal',new THREE.Float32BufferAttribute(normal,3));
+  geometry.setAttribute('polish',new THREE.Float32BufferAttribute(polish,1));
   const fixedCamera=fixed?new THREE.PerspectiveCamera():null;
   if(fixed)uniforms.uExamClip={value:new THREE.Matrix4()};
   uniforms.uExamPlayer={value:new THREE.Vector4()};
   uniforms.uExamMirror={value:new THREE.Vector4()};
   const material=new THREE.ShaderMaterial({name:'Examination room (display only)',uniforms,
-    vertexColors:true,depthWrite:false,depthTest:true,toneMapped:false,fog:false,
-    vertexShader:`uniform vec4 uRoom; attribute float wear; varying vec3 examColour; varying vec3 roomPoint; varying float roomWear; ${fixed?'uniform mat4 uExamClip;':''}
+    vertexColors:true,depthWrite:!fixed,depthTest:true,toneMapped:false,fog:false,
+    vertexShader:`uniform vec4 uRoom; attribute float wear; attribute float polish;
+varying vec3 examColour, roomPoint, roomNormal; varying vec2 roomFinish;
+${fixed?'uniform mat4 uExamClip;':''}
 void main(){ vec4 p=vec4(position+vec3(0.,uRoom.w,0.),1.);
   gl_Position=${fixed?'uExamClip':'projectionMatrix*viewMatrix'}*p;
-  gl_Position.z=gl_Position.w; examColour=color; roomPoint=position; roomWear=wear; }`,
-    fragmentShader:`varying vec3 examColour; varying vec3 roomPoint; varying float roomWear;
+  ${fixed?'gl_Position.z=gl_Position.w;':''}
+  examColour=color; roomPoint=position; roomNormal=normal; roomFinish=vec2(wear,polish); }`,
+    fragmentShader:`varying vec3 examColour, roomPoint, roomNormal; varying vec2 roomFinish;
 uniform vec4 uRoom, uExamPlayer, uExamMirror;
 float fleck(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
 float mottled(vec3 p){
@@ -289,13 +316,24 @@ void main(){
   float streak=mottled(surface*vec3(77.,3.8,1.))-.5;
   float filterWidth=max(length(dFdx(roomPoint)),length(dFdy(roomPoint)));
   float detail=1.-smoothstep(.004,.018,filterWidth);
-  float dirty=clamp(1.+roomWear*(.38*grain*detail+.72*wear+.42*streak),.48,1.38);
+  float dirty=clamp(1.+roomFinish.x*(.23*grain*detail+.51*wear+.23*streak),.60,1.28);
   vec2 lampFalloff=(roomPoint.xz-vec2(-.77,-.57))*vec2(1.35,.72);
   float lampBounce=exp(-3.*dot(lampFalloff,lampFalloff))*(1.-smoothstep(.09,.65,abs(roomPoint.y+.02)));
   float discharge=0.;
   if(uExamPlayer.w>0.) discharge+=spill(uExamPlayer);
   if(uExamMirror.w>0.) discharge+=spill(uExamMirror);
-  gl_FragColor=vec4(examColour*dirty+roomWear*(lampBounce*vec3(.033,.021,.009)+discharge*vec3(.035,.090,.17)),1.);
+  vec3 lamp=vec3(-1.04,.68,-1.47)-roomPoint;
+  float distance2=dot(lamp,lamp);
+  vec3 eye=cameraPosition-vec3(0.,uRoom.w,0.)-roomPoint;
+  vec3 halfVector=normalize(normalize(lamp)+normalize(eye));
+  float gloss=pow(max(dot(roomNormal,halfVector),0.),18.)*roomFinish.y;
+  float litSide=max(0.,dot(roomNormal,normalize(lamp)));
+  vec3 reflection=gloss*litSide*vec3(.22,.156,.074)/(1.+3.*distance2);
+  float contactShadow=exp(-dot((roomPoint.xz-vec2(0.,-.72))*vec2(3.2,1.08),
+                               (roomPoint.xz-vec2(0.,-.72))*vec2(3.2,1.08)));
+  float floorShadow=(1.-smoothstep(.035,.16,abs(roomPoint.y+.83)))*contactShadow;
+  gl_FragColor=vec4(examColour*dirty*(1.-.5*floorShadow)+reflection+
+    roomFinish.x*(lampBounce*vec3(.035,.022,.010)+discharge*vec3(.055,.119,.24)),1.);
 #include <colorspace_fragment>
 }`});
   material.depthFunc=THREE.LessEqualDepth;

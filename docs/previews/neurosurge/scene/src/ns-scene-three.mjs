@@ -5529,6 +5529,28 @@ export function createScene({
   // The dark surround provides a spatial reference.
   const room = createRoom({ THREE, reducedMotion });
   scene.add(room.group);
+  const roomScene = new THREE.Scene();
+  function renderWorld() {
+    if (renderer.isCanvasSceneRenderer) {
+      if (room.group.parent !== scene) scene.add(room.group);
+      renderer.render(scene, camera);
+      return;
+    }
+    // Let room props occlude one another. The separately drawn room never masks the anatomy.
+    if (room.group.parent !== roomScene) roomScene.add(room.group);
+    const background = scene.background, autoClear = renderer.autoClear;
+    roomScene.background = background;
+    try {
+      renderer.render(roomScene, camera);
+      renderer.clearDepth();
+      renderer.autoClear = false;
+      scene.background = null;
+      renderer.render(scene, camera);
+    } finally {
+      renderer.autoClear = autoClear;
+      scene.background = background;
+    }
+  }
   disposables.push(room);
   // 18 November 2026 (package CONTACT): the mark where a contact happens (ns-contact-fx; ns-app contactFlash)
   const contactFx = createContactFx({ THREE, reducedMotion });
@@ -15648,13 +15670,13 @@ export function createScene({
       const halfHeight = camera.isOrthographicCamera ? playerViewHalfHeight(camera.aspect)
         : Math.tan(camera.fov*DEG/2)*Math.max(camera.near,depth);
       const pixel = 2*halfHeight/Math.max(1,cssH);
-      const reach = Math.min(.41, Math.max(.14, r*2.4, 51*pixel)) * phase.reach;
+      const reach = Math.min(.46, Math.max(.15, r*2.8, 68*pixel)) * phase.reach;
       const angle = i * 2.399963 + (seed % 360) * DEG;
       const a = 0.77 * Math.cos(angle), b = 0.77 * Math.sin(angle);
       electricTip[0] = electricRoot[0] + reach*(.49*dx/r + a*cw[0] + b*cw[4]);
       electricTip[1] = electricRoot[1] + reach*(.49*dy/r + a*cw[1] + b*cw[5]);
       electricTip[2] = electricRoot[2] + reach*(.49*dz/r + a*cw[2] + b*cw[6]);
-      const charge = 1.44*level*phase.opacity;
+      const charge = 1.64*level*phase.opacity;
       if (!emitStrand(buf, electricRoot, electricTip, seed+index, age, charge, 2, hue, true)) continue;
       // A side fork grows from the already visible channel and ends in free space.
       // Only the main strand joins the motor area to each body.
@@ -16949,8 +16971,7 @@ export function createScene({
       hdrOn = !renderer.isCanvasSceneRenderer && hdr.begin();
       stripCut.on = !renderer.isCanvasSceneRenderer && stripCut.supported && (hdrOn || stripCut.canvasStencil); // 17 November: the strip cuts the brain surface (STRIP_CUT)
       glassClearUniform.value = stripCut.on ? 0 : GLASS_CLEAR.clear;
-      if (globalThis.__nsCensus === true) drawCensusFrame(); else
-      renderer.render(scene, camera);
+      if (globalThis.__nsCensus === true) drawCensusFrame(); else renderWorld();
     } finally { if (autoWorld) scene.matrixWorldAutoUpdate = true; }
     if (renderer.info && renderer.info.render) { mainPassInfo.calls = renderer.info.render.calls; mainPassInfo.triangles = renderer.info.render.triangles; }
     renderFaceLayer();
@@ -17028,7 +17049,7 @@ export function createScene({
       e.draws++; e.triangles += Math.max(0, Math.min(cnt - dr.start, dr.count)) / 3 * (object.isInstancedMesh ? object.count : 1); e.materials.add(material); mats.add(material);
       return orig.apply(this, arguments);
     };
-    try { renderer.render(scene, camera); } finally { renderer.renderBufferDirect = orig; }
+    try { renderWorld(); } finally { renderer.renderBufferDirect = orig; }
     lastCensus = { materials: mats.size, by: Object.fromEntries(Object.entries(by).map(([k, e]) => [k, { draws: e.draws, triangles: Math.round(e.triangles), materials: e.materials.size }])) };
   }
 
