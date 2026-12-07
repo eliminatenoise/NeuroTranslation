@@ -8252,7 +8252,11 @@ export function createScene({
       const geo = indexedGeometry(data.positions, data.indices);
       geo.setAttribute('normal', new THREE.BufferAttribute(data.normals, 3));
       geo.setAttribute('color', new THREE.BufferAttribute(data.colors, 3));
-      const mat = keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness, metalness: 0 }));
+      const eyeball = part === 'eyeball';
+      const mat = keep(new THREE.MeshStandardMaterial({
+        color: eyeball ? 0xb6b9ae : 0xffffff, vertexColors: true,
+        roughness: eyeball ? 0.47 : roughness, metalness: 0
+      }));
       rigidPatch(mat);
       composePatch(mat, 'ns-live-r18', shader => { liveCompile(shader); });
       rawPatch(mat, part === 'nerve' ? 'nerve' : 'eye');
@@ -15611,7 +15615,7 @@ export function createScene({
   const connectedOwn = new Map(), connectedMirror = new Map(), dischargedOwn = new Set(), dischargedMirror = new Set();
   const activeStrikes = new Map();
   const areaStrikeStart = id => powerUpSettled.has(id) ? -Infinity : powerUp.byArea.get(id)?.strikeAt ?? -Infinity;
-  const electricBlue = [0.19, 0.61, 1.0];
+  const electricBlue = [0.11, 0.54, 1.0];
   const strikeTravelSeconds = 0.075;
   const channelSide = channel => channel === beamMirror ? 1 : -1;
 
@@ -15626,13 +15630,13 @@ export function createScene({
     const constantPixel = camera.isOrthographicCamera ? 2 * playerViewHalfHeight(camera.aspect) / Math.max(1, cssH) : null;
     const worldPixel = constantPixel ?? midDepth * pixel;
     const surge = struck && !reducedMotion;
-    const excursion = burst ? 0.20 : Math.min(surge ? 0.415 : 0.28,
-      Math.max(0.11, (surge ? 121 : 51) * worldPixel));
+    const excursion = burst ? 0.23 : Math.min(surge ? 0.45 : 0.28,
+      Math.max(0.11, (surge ? 142 : 51) * worldPixel));
     if (!strandPath(P, a, b, seed, age, excursion)) return false;
     if (struck) {
       // Leave space between the two arcs until they turn in towards the contacts.
       const side = channelSide(buf);
-      const spread = surge ? Math.min(.49, worldPixel * Math.min(cssW * .20, 163))
+      const spread = surge ? Math.min(.42, worldPixel * Math.min(cssW * .17, 144))
         : Math.min(.20, midDepth * .06, worldPixel * 55);
       for (let i = 1; i < n; i++) {
         const s = i / n;
@@ -15647,8 +15651,8 @@ export function createScene({
     }
     reserveStrand(buf);
     const start = buf.n * buf.verts;
-    const peak = surge ? Math.min(1, age/.038) * Math.max(0, 1-age/.51)**.60 : 0;
-    const returnTime = (age - strikeTravelSeconds) / .138;
+    const peak = surge ? Math.min(1, age/.031) * Math.max(0, 1-age/.58)**.76 : 0;
+    const returnTime = (age - strikeTravelSeconds) / .165;
     const returning = surge && returnTime >= 0 && returnTime < 1;
     const impactTime = age - strikeTravelSeconds;
     const impact = surge && impactTime >= 0 ? Math.max(0, 1 - impactTime / .19)**1.7 : 0;
@@ -15668,22 +15672,23 @@ export function createScene({
       const contact = (1 - s)**12 + .72*s**18;
       const hit = s**13 * impact;
       const pinch = .97 + .08*Math.cos((s*11 + (seed%17)) * Math.PI);
-      const width = burst ? (8.2 - 7.3*s)*pinch : surge ? (10.6 + 3.2*peak + 11.1*hit)*pinch : struck ? 7.1 + 6.1*contact : 5.7;
+      const width = burst ? (10.2 - 9.3*s)*pinch : surge ? (11.6 + 4.8*peak + 11.2*hit)*pinch : struck ? 7.1 + 6.1*contact : 5.7;
       const hw = (constantPixel ?? Math.max(camera.near, depth)*pixel) * width;
       // A bright front travels along the same channel after it makes contact.
       // It boosts the impact locally without flashing the whole scene.
       const returnFront = returning ? Math.max(0, 1 - Math.abs(s - (1 - returnTime)) * 6.8) * (1 - .6*returnTime) : 0;
-      const strength = burst ? 7.6 - 7.0*s :
-        surge ? 3.05 + 1.38*contact + 5.0*peak + 17.2*hit + 13.7*returnFront :
+      const strength = burst ? 9.3 - 8.7*s :
+        surge ? 3.3 + 1.50*contact + 6.5*peak + 22.0*hit + 17.0*returnFront :
         struck ? 1.90 + 1.84*contact : 1.2;
       const gain = depth > camera.near ? strength * level * mask : 0;
       for (let j = 0; j < nA; j++) {
         const v = start + i*nA + j, r = across[j]*hw;
-        const light = gain*STRAND.profile[j];
+        const profile = STRAND.profile[j];
+        const light = surge || burst ? profile * gain / (1 + gain * .68 * (1-profile)**2) : gain * profile;
         buf.pos[3*v] = x+sx*r; buf.pos[3*v+1] = y+sy*r; buf.pos[3*v+2] = z+sz*r;
         const white = STRAND.white[j];
         for (let axis = 0; axis < 3; axis++) {
-          const tint = 0.69*electricBlue[axis] + 0.31*hue[axis];
+          const tint = 0.81*electricBlue[axis] + 0.19*hue[axis];
           buf.col[4*v+axis] = light*(tint + white*(1-tint));
         }
         buf.col[4*v+3] = Math.min(1, .82 * light);
@@ -15715,7 +15720,7 @@ export function createScene({
       const halfHeight = camera.isOrthographicCamera ? playerViewHalfHeight(camera.aspect)
         : Math.tan(camera.fov*DEG/2)*Math.max(camera.near,depth);
       const pixel = 2*halfHeight/Math.max(1,cssH);
-      const reach = Math.min(outside ? .41 : .29, Math.max(.17, r*2.2, 85*pixel)) * phase.reach;
+      const reach = Math.min(outside ? .44 : .29, Math.max(.17, r*2.2, 101*pixel)) * phase.reach;
       const angle = i * 2.399963 + (seed % 360) * DEG;
       const across = Math.cos(angle);
       const a = outside ? outside*(.25+.54*Math.abs(across)) : .77*across;
@@ -15723,7 +15728,7 @@ export function createScene({
       electricTip[0] = electricRoot[0] + reach*(.49*dx/r + a*cw[0] + b*cw[4]);
       electricTip[1] = electricRoot[1] + reach*(.49*dy/r + a*cw[1] + b*cw[5]);
       electricTip[2] = electricRoot[2] + reach*(.49*dz/r + a*cw[2] + b*cw[6]);
-      const charge = (outside ? 3.02 : 2.13)*level*phase.opacity;
+      const charge = (outside ? 3.63 : 2.13)*level*phase.opacity;
       if (!emitStrand(buf, electricRoot, electricTip, seed+index, age, charge, 2, hue, true)) continue;
       // A side fork grows from the already visible channel and ends in free space.
       // Only the main strand joins the motor area to each body.
@@ -15747,7 +15752,7 @@ export function createScene({
       const fraction = .19 + i*.23;
       const ageAtFork = age - (.032 + i*.016);
       const spread = Math.min(1, Math.max(0, ageAtFork) / .075);
-      const charge = 1.48 * activationWaveMask(fraction,wave) * spread * (1-age/.37) * level;
+      const charge = 1.80 * activationWaveMask(fraction,wave) * spread * (1-age/.37) * level;
       if (charge <= .08) continue;
       const joint = Math.round(channel.segments*fraction);
       pointAt(channel.path,joint,forkRoot);
@@ -15852,8 +15857,8 @@ export function createScene({
               const material = mirrorSide ? shadeMatOf(target.mirror) : m ? m.mat : b.face ? shadeMatOf(b.inPlace) : b.material;
               mappedLight.connect(regionId,link.actionId,id,mirrorSide?'mirror':'player',e.rec.material,material,hue,level);
               const arrival = Math.max(0,age-strikeTravelSeconds);
-              const impact = 2.35 * Math.max(0,1-arrival/.16)**1.30;
-              const afterglow = .48 * Math.max(0,1-arrival/.40)**1.7;
+              const impact = (reducedMotion ? .72 : 3.15) * Math.max(0,1-arrival/.16)**1.30;
+              const afterglow = .56 * Math.max(0,1-arrival/.40)**1.7;
               const spill = Math.min(1,58*arrival) * (impact+afterglow) * Math.min(1,level);
               room.lightDischarge?.(targetPoint, mirrorSide, spill);
             }
