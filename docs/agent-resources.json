@@ -160,6 +160,36 @@
     },
     {
       "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#reach-disturbance",
+      "identifier": "reach-disturbance",
+      "name": "Replay a disturbed reach",
+      "description": "Choose a task and time to compare the recorded hand position with forecasts using position alone, position and command, or position and command plus timely or delayed measured force.",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isBasedOn": "https://doi.org/10.6084/m9.figshare.24282418.v1",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/reach-disturbance/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#reach-disturbance-data",
+      "identifier": "reach-disturbance-data",
+      "name": "Read the disturbed-reach group data",
+      "description": "Read 80 grouped replay frames, archived mean traces, sample counts and held forecast errors for the early response.",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isBasedOn": "https://doi.org/10.6084/m9.figshare.24282418.v1",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/reach-disturbance/results.json",
+        "contentType": "application/json"
+      }
+    },
+    {
+      "@type": "ReadAction",
       "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#grip-force-timing",
       "identifier": "grip-force-timing",
       "name": "Replay grip timing in simulation",
