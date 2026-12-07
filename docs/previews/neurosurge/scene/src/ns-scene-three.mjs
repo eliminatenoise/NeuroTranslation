@@ -14718,7 +14718,7 @@ export function createScene({
       // the hands), not only of the start pose, so no reachable pose ever meets its own reflection.
       const drawnF = Number.isFinite(ex.foremostM) ? ex.foremostM : null, reachF = Number.isFinite(mirror.reachForemostM) ? mirror.reachForemostM : null;
       const foremostM = drawnF === null ? reachF : reachF === null ? drawnF : Math.max(drawnF, reachF);
-      const view = camera.isOrthographicCamera ? { magnifyBy: .56, centreM: [eye[0], -.965, -2.48] } : NsMirror.MIRROR_NEAR;
+      const view = camera.isOrthographicCamera ? { worldFixed: true, magnifyBy: .56, centreM: [eye[0], -.995, -2.48] } : NsMirror.MIRROR_NEAR;
       mirror.placement = NsMirror.mirrorReflectionPlacement({ body: mirror.body, eye, foremostM, reach: mirror.reachSphere, view });
       mirror.measured = { ms: Math.round((nowMs() - t0) * 10) / 10, foremostPointM: ex.foremostPoint, drawnForemostM: drawnF, reachForemostM: reachF, meshesRead: ex.meshesRead, vertices: ex.vertices, bodyPoseSerial, armPoseSerial };
       mirror.state = mirror.state ? NsMirror.placeMirror(mirror.state, mirror.placement) : NsMirror.createMirrorState(mirror.placement);
@@ -15646,12 +15646,17 @@ export function createScene({
         const clearing = Math.min(1,s/.23,(1-s)/.14);
         const outside = surge ? clearing*clearing*(3-2*clearing) : Math.sin(Math.PI*s)**.89;
         const shift = side*spread*outside - (surge ? .40*sideways : 0);
-        P[k] += shift*cw[0]; P[k+1] += shift*cw[1]; P[k+2] += shift*cw[2];
+        // The free-air channel peels forward before the last few bends dive
+        // into its measured surface point. The two endpoints never move.
+        const lift = surge ? Math.min(.29, 94*worldPixel) * outside : 0;
+        P[k] += shift*cw[0] + lift*cw[8];
+        P[k+1] += shift*cw[1] + lift*cw[9];
+        P[k+2] += shift*cw[2] + lift*cw[10];
       }
     }
     reserveStrand(buf);
     const start = buf.n * buf.verts;
-    const peak = surge ? Math.min(1, age/.031) * Math.max(0, 1-age/.58)**.76 : 0;
+    const peak = surge ? Math.min(1, age/.024) * Math.max(0, 1-age/.56)**.72 : 0;
     const returnTime = (age - strikeTravelSeconds) / .165;
     const returning = surge && returnTime >= 0 && returnTime < 1;
     const impactTime = age - strikeTravelSeconds;
@@ -15672,13 +15677,13 @@ export function createScene({
       const contact = (1 - s)**12 + .72*s**18;
       const hit = s**13 * impact;
       const pinch = .97 + .08*Math.cos((s*11 + (seed%17)) * Math.PI);
-      const width = burst ? (10.2 - 9.3*s)*pinch : surge ? (11.6 + 4.8*peak + 11.2*hit)*pinch : struck ? 7.1 + 6.1*contact : 5.7;
+      const width = burst ? (12.8 - 11.8*s)*pinch : surge ? (13.1 + 6.2*peak + 15.6*hit)*pinch : struck ? 7.1 + 6.1*contact : 5.7;
       const hw = (constantPixel ?? Math.max(camera.near, depth)*pixel) * width;
       // A bright front travels along the same channel after it makes contact.
       // It boosts the impact locally without flashing the whole scene.
-      const returnFront = returning ? Math.max(0, 1 - Math.abs(s - (1 - returnTime)) * 6.8) * (1 - .6*returnTime) : 0;
+      const returnFront = returning ? Math.max(0, 1 - Math.abs(s - (1 - returnTime)) * 7.5) * (1 - .52*returnTime) : 0;
       const strength = burst ? 9.3 - 8.7*s :
-        surge ? 3.3 + 1.50*contact + 6.5*peak + 22.0*hit + 17.0*returnFront :
+        surge ? 3.3 + 1.50*contact + 7.9*peak + 27.0*hit + 23.0*returnFront :
         struck ? 1.90 + 1.84*contact : 1.2;
       const gain = depth > camera.near ? strength * level * mask : 0;
       for (let j = 0; j < nA; j++) {
@@ -15756,7 +15761,7 @@ export function createScene({
       if (charge <= .08) continue;
       const joint = Math.round(channel.segments*fraction);
       pointAt(channel.path,joint,forkRoot);
-      const side = outside * (.33 - .051*i) * spread;
+      const side = outside * (.41 - .063*i) * spread;
       for (let axis = 0; axis < 3; axis++) {
         const advance = channel.path[3*(joint+3)+axis] - forkRoot[axis];
         forkTip[axis] = forkRoot[axis] + advance * (1.1+spread*.4) + side*matrix[axis] +

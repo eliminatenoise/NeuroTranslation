@@ -3960,8 +3960,8 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
         if (playerCameraUsed({ referenceGraph, wholeArmOption })) {
           // The model has a fixed display size and position in the room. Its picking
           // and electrical connections use this same transform as the drawn model.
-          const pivotWorld = Object.freeze([initialBrainOrigin[0], .25, -2.30]);
-          brainFrame = Object.freeze({ ...brainFrame, k: .00265, pivotWorld,
+          const pivotWorld = Object.freeze([initialBrainOrigin[0], .31, -2.30]);
+          brainFrame = Object.freeze({ ...brainFrame, k: .00227, pivotWorld,
             distanceM: Math.hypot(...pivotWorld), perspectiveK: 1 });
         }
       }

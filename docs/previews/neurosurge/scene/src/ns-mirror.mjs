@@ -583,7 +583,10 @@ export function mirrorTransform(state) {
   }
   const F = rotY(p.facingYawDeg * DEG);
   // Outside view (MIRROR_OUTSIDE magnifyBy / dropM; state.viewOutside 0 to 1, the camera's own blend): larger and lower.
-  const vo = clamp(Number.isFinite(state.viewOutside) ? state.viewOutside : 0, 0, 1);
+  // The playing room is stationary. Changing the viewer cannot enlarge or
+  // displace the specimen in its mirror. The engineering view retains its fit.
+  const worldFixed = p.view?.worldFixed === true;
+  const vo = worldFixed ? 0 : clamp(Number.isFinite(state.viewOutside) ? state.viewOutside : 0, 0, 1);
   const viewScale = 1 + ((Number.isFinite(MIRROR_OUTSIDE.magnifyBy) ? MIRROR_OUTSIDE.magnifyBy : 1) - 1) * vo, viewDropM = p.worldCentre ? 0 : (Number.isFinite(MIRROR_OUTSIDE.dropM) ? MIRROR_OUTSIDE.dropM : 0) * vo; // (a carried body stays where it was put)
   const lin0 = multiply(B, multiply(O, multiply(transpose3(B), multiply(F, multiply(uniformScale(p.scale * viewScale), reflectionMatrix(p.reflectAxis))))));
   const lin = rollM ? multiply(rollM, lin0) : lin0;
@@ -596,7 +599,8 @@ export function mirrorTransform(state) {
   away = Math.hypot(away[0], away[2]) > 1e-6 ? normalize(away) : scale(p.toward, -1);
   away[1] = 0;
   // Outside view (MIRROR_OUTSIDE): the same slide, as far as the camera has backed away from your body.
-  const viewAwayM = Number.isFinite(state.viewAwayM) && state.viewAwayM > 0 ? Math.min(state.viewAwayM, MIRROR_OUTSIDE.maxM) : 0;
+  const viewAwayM = !worldFixed && Number.isFinite(state.viewAwayM) && state.viewAwayM > 0
+    ? Math.min(state.viewAwayM, MIRROR_OUTSIDE.maxM) : 0;
   // A tilted body stands back by the extra reach of its box toward you (0 while it is upright).
   // (with a start tilt, both stand-back rules count from the start: 0 at rest, so the rest matrix is the placement's)
   const tiltAwayM = MIRROR_ORBIT.tiltClear && pitch !== tilt0 ? Math.max(0, mirrorTiltAwayM(p, state.orbit.yaw, pitch) - (tilt0 !== 0 ? mirrorTiltAwayM(p, 0, tilt0) : 0)) : 0;
