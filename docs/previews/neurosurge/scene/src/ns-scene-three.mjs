@@ -15602,7 +15602,9 @@ export function createScene({
         - ((a[1]+b[1])*0.5-cam.y)*cw[9] - ((a[2]+b[2])*0.5-cam.z)*cw[10]);
     const constantPixel = camera.isOrthographicCamera ? 2 * playerViewHalfHeight(camera.aspect) / Math.max(1, cssH) : null;
     const worldPixel = constantPixel ?? midDepth * pixel;
-    const excursion = burst ? 0.15 : Math.min(0.28, Math.max(0.105, 51 * worldPixel));
+    const surge = struck && !reducedMotion;
+    const excursion = burst ? 0.18 : Math.min(surge ? 0.34 : 0.28,
+      Math.max(0.105, (surge ? 64 : 51) * worldPixel));
     if (!strandPath(P, a, b, seed, age, excursion)) return false;
     if (struck) {
       // Ease the two routes away from each other while keeping both contacts exact.
@@ -15615,7 +15617,7 @@ export function createScene({
     }
     reserveStrand(buf);
     const start = buf.n * buf.verts;
-    const peak = struck && !reducedMotion ? Math.max(0, 1-Math.abs(age-.19)/.18) : 0;
+    const peak = surge ? Math.max(0, 1-Math.abs(age-.19)/.18) : 0;
     for (let i = 0; i <= n; i++) {
       const k = i*3, prev = Math.max(0,i-1)*3, next = Math.min(n,i+1)*3;
       const x = P[k], y = P[k+1], z = P[k+2], vx = x-cam.x, vy = y-cam.y, vz = z-cam.z;
@@ -15630,9 +15632,9 @@ export function createScene({
       const depth = -(vx*cw[8]+vy*cw[9]+vz*cw[10]);
       const s = i/n, mask = burst ? (1 - 0.8*s*s) : activationWaveMask(s, wave);
       const contact = (1 - s)**8 + .62*s**8;
-      const width = burst ? 8.6 - 6.0*s : struck ? 7.1 + 6.1*contact + 6.3*peak : 5.7;
+      const width = burst ? 9.2 - 6.8*s : struck ? 7.1 + 6.1*contact + 6.0*peak : 5.7;
       const hw = (constantPixel ?? Math.max(camera.near, depth)*pixel) * width;
-      const strength = burst ? 4.3 : struck ? 2.65 + 2.40*contact + 2.20*peak : 1.2;
+      const strength = burst ? 5.0 : struck ? 2.65 + 2.40*contact + 2.65*peak : 1.2;
       const gain = depth > camera.near ? strength * level * mask : 0;
       for (let j = 0; j < nA; j++) {
         const v = start + i*nA + j, r = across[j]*hw, light = gain*STRAND.profile[j];
@@ -15670,7 +15672,7 @@ export function createScene({
       const halfHeight = camera.isOrthographicCamera ? playerViewHalfHeight(camera.aspect)
         : Math.tan(camera.fov*DEG/2)*Math.max(camera.near,depth);
       const pixel = 2*halfHeight/Math.max(1,cssH);
-      const reach = Math.min(.58, Math.max(.19, r*3.2, 82*pixel)) * phase.reach;
+      const reach = Math.min(.65, Math.max(.2, r*3.45, 96*pixel)) * phase.reach;
       const angle = i * 2.399963 + (seed % 360) * DEG;
       const a = 0.77 * Math.cos(angle), b = 0.77 * Math.sin(angle);
       electricTip[0] = electricRoot[0] + reach*(.49*dx/r + a*cw[0] + b*cw[4]);
@@ -15701,7 +15703,7 @@ export function createScene({
       if (charge <= .08) continue;
       const joint = Math.round(channel.segments*fraction);
       pointAt(channel.path,joint,forkRoot);
-      const side = ((seed >>> (i + 5)) & 1 ? 1 : -1) * (.14+i*.085);
+      const side = ((seed >>> (i + 5)) & 1 ? 1 : -1) * (.17+i*.10);
       for (let axis = 0; axis < 3; axis++) {
         forkTip[axis] = forkRoot[axis] + side*matrix[axis] + (.052+i*.032)*matrix[4+axis];
       }

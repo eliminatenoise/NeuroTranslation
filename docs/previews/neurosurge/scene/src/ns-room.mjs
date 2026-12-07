@@ -18,10 +18,10 @@ const EXAM_FACES = (() => {
     const shade = (colour, from) => {
       const p = points[from], q = points[from+1];
       const x = (p[0]+q[0])*.5, y = (p[1]+q[1])*.5, z = (p[2]+q[2])*.5;
-      const pool = Math.exp(-((x+.87)**2 * .83 + (z+.70)**2 * 1.15));
+      const pool = Math.exp(-((x+.52)**2 * 1.07 + (z+.83)**2 * 1.22));
       const cool = Math.exp(-((x-1.04)**2 + (z+2.07)**2) / 1.54);
       const luminous = name === 'lamp emitter' || name === 'standby light';
-      const light = luminous ? 1 : .24 + .53 * pool + .30 * cool + Math.max(-.06, Math.min(.08, y*.05));
+      const light = luminous ? 1 : .20 + .55 * pool + .36 * cool + Math.max(-.05, Math.min(.06, y*.045));
       const rgb = parseInt(colour.slice(1),16);
       return '#'+[rgb>>16,(rgb>>8)&255,rgb&255].map((part,i)=>Math.max(0,Math.min(255,Math.round(part*(light + (i===0?.25*pool:i===2?.12*cool:0))))).toString(16).padStart(2,'0')).join('');
     };
@@ -48,7 +48,7 @@ const EXAM_FACES = (() => {
     face([[-x,floor,front],[x,floor,front],[x,ceiling,front],[-x,ceiling,front]],[0,0,-side],'#242d2c','#273132','plaster');
   }
   flat(-x,x,-z,z,floor,'#24292c','#141d22','floor grout');
-  const terrazzo = ['#525348','#4a4f46','#4d5148','#4e5145','#494c41'];
+  const terrazzo = ['#4b4c3c','#454b40','#4a4c3f','#494d41','#44483b'];
   // Narrow recessed joints catch the surgical lamp across the floor.
   for(let row=-5;row<5;row++)for(let col=-6;col<6;col++) {
     const width=.57, depth=.61, x0=Math.max(-x,col*width+.004), x1=Math.min(x,(col+1)*width-.004);
@@ -59,8 +59,8 @@ const EXAM_FACES = (() => {
   face([[-x,ceiling,-z],[x,ceiling,-z],[x,ceiling,z],[-x,ceiling,z]],[0,-1,0],'#151e25','#222b31','ceiling');
 
   // Glazed tiles, recessed grout, and a continuous bumper rail below the plaster.
-  const back=-z+.006, tileTop=.48, tiles=['#8a9580','#838d7b','#7d8b7d','#909a85','#7f907d'];
-  panel(-x,x,floor,tileTop,back,'#1e2c29','#23302f','grout');
+  const back=-z+.006, tileTop=.48, tiles=['#8f9a82','#828f7c','#778779','#8a9480','#829181'];
+  panel(-x,x,floor,tileTop,back,'#36403a','#303c37','grout');
   for(let row=0;row<5;row++){
     const y0=floor+.095+row*.235, y1=y0+.229, offset=row%2*.205;
     for(let col=-9;col<9;col++){
@@ -89,7 +89,7 @@ const EXAM_FACES = (() => {
   for(const side of [-1,1]){
     const centre=doorway+side*.41;
     const doorLeft=centre-.397, doorRight=centre+.397;
-    panel(doorLeft,doorRight,floor+.02,1.30,frame+.007,'#495d54','#596755','door');
+    panel(doorLeft,doorRight,floor+.02,1.30,frame+.007,'#3f5148','#535f49','door');
     panel(doorLeft+.012,doorLeft+.025,floor+.043,1.278,frame+.009,'#7c8a72','#394b48','door edge');
     panel(doorRight-.022,doorRight-.009,floor+.043,1.278,frame+.009,'#21332f','#415b50','door edge');
     const windowX=centre+side*.07, windowY=.29;
@@ -100,13 +100,13 @@ const EXAM_FACES = (() => {
       });
       face(points,[0,0,1],tone,shade,name);
     };
-    windowDisc(.228,frame+.017,'#171e1c','#181e1c','window gasket');
-    windowDisc(.210,frame+.021,'#54635a','#a4a899','window bezel');
-    windowDisc(.186,frame+.025,'#597875','#283b37','wired glass');
+    windowDisc(.219,frame+.017,'#111919','#171c1a','window gasket');
+    windowDisc(.204,frame+.021,'#52685d','#b0ad91','window bezel');
+    windowDisc(.181,frame+.025,'#4e716e','#253a35','wired glass');
     const corridorY=windowY+.058, stripZ=frame+.0257;
     panel(windowX-.119,windowX+.090,corridorY,corridorY+.006,stripZ,'#7f9d8c','#405b56','glass reflection');
     for(let line=-4;line<=4;line++){
-      const dx=line*.034, span=Math.sqrt(.185**2-dx**2), bar=windowX+dx;
+      const dx=line*.033, span=Math.sqrt(.180**2-dx**2), bar=windowX+dx;
       panel(bar,bar+.002,windowY-span,windowY+span,frame+.026,'#334c44','#7c8575','window wire');
       panel(windowX-span,windowX+span,windowY+dx,windowY+dx+.002,frame+.027,'#334c44','#607b6f','window wire');
     }
@@ -145,9 +145,9 @@ const EXAM_FACES = (() => {
   for(let pleat=0;pleat<15;pleat++){
     const left=curtain-.68+pleat*.055, ridge=left+.023, deep=screenZ-.025, crest=screenZ+.026;
     face([[left,-.60,deep],[ridge,-.602,crest],[ridge,1.563,crest],[left,1.563,deep]],
-      [-.88,0,.47],'#3a4a3f','#626650','privacy curtain');
+      [-.88,0,.47],'#5a634d','#817c59','privacy curtain');
     face([[ridge,-.602,crest],[left+.055,-.60,deep],[left+.055,1.563,deep],[ridge,1.563,crest]],
-      [.85,0,.53],'#2e3b34','#434e41','privacy curtain');
+      [.85,0,.53],'#323d33','#4a5643','privacy curtain');
   }
   const trolley=1.13, cartZ=-1.83;
   for(const leg of [trolley-.265,trolley+.265]){
@@ -157,17 +157,17 @@ const EXAM_FACES = (() => {
   // The saline stand sits behind the monitor. Dark steel separates the bag from the tiled wall.
   const stand = .94, standZ = -2.20;
   casework(stand-.013,stand+.013,floor+.037,1.12,standZ-.013,standZ,
-    ['#58675e','#394945','#67756a'],'stand metal');
+    ['#829991','#4b635c','#7b9687'],'stand metal');
   casework(stand-.133,stand+.106,1.105,1.128,standZ-.014,standZ+.005,
-    ['#58675e','#384a45','#66715e'],'stand metal');
+    ['#7d9084','#384a45','#829688'],'stand metal');
   casework(stand-.131,stand-.044,.829,1.061,standZ-.039,standZ+.014,
-    ['#6b7f70','#465f57','#576f65'],'saline bag');
-  panel(stand-.12,stand-.055,.906,.942,standZ+.016,'#8e9982','#687d72','saline label');
+    ['#7a9489','#506e62','#6a8276'],'saline bag');
+  panel(stand-.12,stand-.055,.906,.942,standZ+.016,'#a8af96','#749288','saline label');
   panel(stand-.091,stand-.087,.667,.83,standZ+.015,'#738573','#4a5c55','saline line');
   for(const y of [floor+.22,-.105,.145]){
-    flat(trolley-.306,trolley+.306,cartZ-.39,cartZ+.036,y,'#435451','#303f41','trolley tray');
+    flat(trolley-.306,trolley+.306,cartZ-.39,cartZ+.036,y,'#526457','#344746','trolley tray');
     panel(trolley-.306,trolley+.306,y-.033,y,cartZ+.037,'#182629','#485552','tray lip');
-    panel(trolley-.294,trolley+.294,y-.009,y-.002,cartZ+.038,'#7d8c81','#4e635e','tray edge');
+    panel(trolley-.294,trolley+.294,y-.009,y-.002,cartZ+.038,'#a7ab8c','#647b6e','tray edge');
   }
   // The monitor has a recessed glass face and a deep painted-steel shell.
   for (const sign of [-1,1]) {
@@ -175,10 +175,10 @@ const EXAM_FACES = (() => {
     face([[x,.152,rear],[x,.152,front],[x,.565,front],[x,.565,rear]],
       [sign,0,0],'#273331','#51645a','monitor case');
   }
-  panel(trolley-.255,trolley+.255,.152,.565,cartZ-.015,'#172625','#445852','monitor case');
-  panel(trolley-.222,trolley+.222,.210,.524,cartZ-.007,'#52635a','#182725','monitor bezel');
+  panel(trolley-.255,trolley+.255,.152,.565,cartZ-.015,'#213333','#526762','monitor case');
+  panel(trolley-.222,trolley+.222,.210,.524,cartZ-.007,'#75877a','#223331','monitor bezel');
   flat(trolley-.255,trolley+.255,cartZ-.237,cartZ-.015,.565,'#3c4845','#4b5b54','monitor case');
-  panel(trolley-.213,trolley+.213,.219,.517,cartZ,'#182a2b','#203b3a','monitor glass');
+  panel(trolley-.213,trolley+.213,.219,.517,cartZ,'#183131','#294844','monitor glass');
   face([[trolley-.155,.492,cartZ+.005],[trolley+.197,.492,cartZ+.005],[trolley+.197,.443,cartZ+.005],
     [trolley-.167,.472,cartZ+.005]],[0,0,1],'#263633','#354740','monitor glass');
   for (let i=-3; i<=3; i++) {
@@ -219,8 +219,8 @@ const EXAM_FACES = (() => {
       '#4e5147','#827662','surgical light rim');
   }
   disk(.273,lamp[2]-.026,'#2a2a25','#6b6757','surgical light case');
-  disk(.267,lamp[2]-.009,'#968666','#3c382b','surgical light rim');
-  disk(.251,lamp[2]+.002,'#a99d79','#585646','surgical light rim');
+  disk(.267,lamp[2]-.009,'#b6a47c','#423d30','surgical light rim');
+  disk(.251,lamp[2]+.002,'#b3a47f','#575542','surgical light rim');
   disk(.241,lamp[2]+.008,'#514637','#756650','surgical light rim');
   disk(.229,lamp[2]+.012,'#392c20','#665843','surgical light glass');
   for(let i=0;i<6;i++){
@@ -255,15 +255,18 @@ const EXAM_FACES = (() => {
   const post=corners(.15,.41,.032,floor+.086),neck=corners(.15,.41,.032,-.065);
   ring(post,neck,['#2c3535','#313a38','#232c2b'],'pedestal');
   const lower=corners(X-.015,L-.015,.073,-.067),lip=corners(X,L,.08,-.014),top=corners(X,L,.08,0);
-  ring(lower,lip,['#35403e','#3e4844','#2b3635'],'apron');
-  ring(lip,top,['#52605b','#5d6861','#48534f'],'rim');
+  ring(lower,lip,['#485951','#4e5a50','#35433f'],'apron');
+  ring(lip,top,['#819085','#939780','#62776b'],'rim');
   face([...lower],[0,-1,0],'#232d2c','#232d2c','underside');
-  face([...top],[0,1,0],'#56635e','#495853','rim');
-  // A single matte, desaturated green pad. The fine rim remains visible beyond its bevel.
-  face(corners(X-.021,L-.021,.070,.002),[0,1,0],'#3e574a','#304239','pad');
+  face([...top],[0,1,0],'#849184','#607465','rim');
+  // The green vinyl rests inside a steel rim. Its bevel meets the raised seam.
+  const padBase=corners(X-.022,L-.022,.070,.002);
+  const padTop=corners(X-.039,L-.039,.065,.008);
+  ring(padBase,padTop,['#5d7460','#6c7b63','#43594b'],'pad bevel');
+  face(padTop,[0,1,0],'#405c4a','#31453b','pad');
   for (const side of [-1,1]) {
     const seam=side*(X-.047);
-    flat(seam-.002,seam+.002,Z-L+.077,Z+L-.077,.0025,'#586650','#45594a','pad seam');
+    flat(seam-.002,seam+.002,Z-L+.077,Z+L-.077,.0085,'#7c8063','#4f6754','pad seam');
   }
   // Two short accessory rails sit beside the pad on solid brackets; they stay below the hands.
   for(const side of [-1,1]){
@@ -313,7 +316,8 @@ function examBackdrop(THREE,uniforms,fixed) {
     const glazed=/glazed tile|glass|enamel/.test(f.name);
     const steel=/rail|bezel|metal|tray edge|kick plate|light rim|cabinet handle/.test(f.name);
     surface.push(luminous?0:glazed?.35:steel?.21:/grout|window wire/.test(f.name)?.14:.68);
-    polish.push(luminous?0:glazed?.92:steel?.76:f.name==='terrazzo'?.40:.08);
+    const vinyl = f.name === 'pad' || f.name === 'pad bevel';
+    polish.push(luminous?0:glazed?.92:steel?.82:vinyl?.43:f.name==='terrazzo'?.52:.08);
   }
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
@@ -349,7 +353,7 @@ float mottled(vec3 p){
 float spill(vec4 strike){
   vec3 d=roomPoint+vec3(0.,uRoom.w,0.)-strike.xyz;
   float r=dot(d*vec3(1.1,.65,1.),d*vec3(1.1,.65,1.));
-  return strike.w/(1.+16.*r+42.*r*r);
+  return strike.w/(1.+14.*r+55.*r*r);
 }
 void main(){
   float grain=fleck(floor(roomPoint*210.0))-.5;
@@ -359,7 +363,7 @@ void main(){
   float filterWidth=max(length(dFdx(roomPoint)),length(dFdy(roomPoint)));
   float detail=1.-smoothstep(.004,.018,filterWidth);
   float broadWear=mottled(surface*3.4);
-  float dirty=clamp(1.+roomFinish.x*(.23*grain*detail+.42*wear+.19*streak-.22*broadWear),.60,1.25);
+  float dirty=clamp(1.+roomFinish.x*(.22*grain*detail+.58*wear+.29*streak-.31*broadWear),.49,1.26);
   float discharge=0.;
   if(uExamPlayer.w>0.) discharge+=spill(uExamPlayer);
   if(uExamMirror.w>0.) discharge+=spill(uExamMirror);
@@ -374,8 +378,8 @@ void main(){
   float pilotBounce=1./(.36+19.*dot(pilot,pilot));
   vec3 eye=cameraPosition-vec3(0.,uRoom.w,0.)-roomPoint;
   vec3 halfVector=normalize(direction+normalize(eye));
-  float gloss=pow(max(dot(roomNormal,halfVector),0.),24.)*roomFinish.y;
-  vec3 reflection=gloss*max(0.,dot(roomNormal,direction))*vec3(.28,.183,.080)/(1.+3.*distance2);
+  float gloss=pow(max(dot(roomNormal,halfVector),0.),18.)*roomFinish.y;
+  vec3 reflection=gloss*max(0.,dot(roomNormal,direction))*vec3(.40,.258,.106)/(1.+3.*distance2);
   float contactShadow=exp(-dot((roomPoint.xz-vec2(0.,-.72))*vec2(3.2,1.08),
                                (roomPoint.xz-vec2(0.,-.72))*vec2(3.2,1.08)));
   float floorShadow=(1.-smoothstep(.035,.16,abs(roomPoint.y+.83)))*contactShadow;
@@ -383,8 +387,8 @@ void main(){
   float alcove=exp(-dot(roomPoint.xz*vec2(.65,.42),roomPoint.xz*vec2(.65,.42)));
   vec3 ambient=examColour*dirty*mix(1.,.76 + .24*lowWall + .12*alcove,roomFinish.x)*(1.-.56*floorShadow);
   vec3 reflected=(roomFinish.x+.45*roomFinish.y)*
-    (lampBounce*vec3(.097,.059,.020)+hallBounce*vec3(.009,.024,.033)+
-    pilotBounce*vec3(.014,.0024,.0012)+discharge*vec3(.075,.17,.37));
+    (lampBounce*vec3(.142,.079,.025)+hallBounce*vec3(.008,.027,.042)+
+    pilotBounce*vec3(.022,.0033,.0012)+discharge*vec3(.097,.23,.45));
   gl_FragColor=vec4(ambient+reflection+reflected,1.);
 #include <colorspace_fragment>
 }`});
