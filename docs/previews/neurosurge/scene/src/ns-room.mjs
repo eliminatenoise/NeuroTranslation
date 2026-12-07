@@ -100,56 +100,50 @@ const EXAM_FACES = (() => {
 
   // The room's opaque envelope ends here. Every fitting below is inside it.
   enclosure = false;
-  // Patient-transfer doors with round observation windows and scuffed kick plates.
-  const doorway=0, frame=back+.05;
-  casework(doorway-.91,doorway+.91,floor,1.407,back+.02,frame,
-    ['#111e1d','#455c55','#22332f'],'door frame');
-  panel(doorway-.873,doorway+.873,floor,1.366,frame+.005,'#172625','#182120','door gasket');
-  for(const side of [-1,1]){
-    const centre=doorway+side*.41;
-    const doorLeft=centre-.397, doorRight=centre+.397;
-    panel(doorLeft,doorRight,floor+.02,1.30,frame+.007,'#7f9681','#506c61','door enamel');
-    panel(doorLeft+.04,doorRight-.04,floor+.33,1.27,frame+.008,'#6c8976','#587364','door enamel');
-    panel(doorLeft+.012,doorLeft+.025,floor+.043,1.278,frame+.009,'#80978a','#394b48','door edge');
-    panel(doorRight-.022,doorRight-.009,floor+.043,1.278,frame+.009,'#21332f','#415b50','door edge');
-    const windowX=centre+side*.07, windowY=.29;
-    const windowDisc=(radius, depth, tone, shade, name)=>{
-      const points=Array.from({length:36},(_,i)=>{
-        const angle=2*Math.PI*i/36;
-        return [windowX+radius*Math.cos(angle),windowY+radius*Math.sin(angle),depth];
-      });
-      face(points,[0,0,1],tone,shade,name);
-    };
-    windowDisc(.197,frame+.017,'#111919','#171c1a','window gasket');
-    windowDisc(.185,frame+.021,'#adb69e','#536d64','window bezel');
-    windowDisc(.170,frame+.023,'#132024','#313b38','window recess');
-    windowDisc(.161,frame+.025,side === 1 ? '#446667' : '#3b4334','#172923','wired glass');
-    const corridorY=windowY+.05, stripZ=frame+.0257;
-    panel(windowX-.087,windowX+.089,windowY+.101,windowY+.111,stripZ,'#9ea597','#607e75','corridor light tube');
-    panel(windowX-.131,windowX+.096,corridorY,corridorY+.007,stripZ,'#668f90','#839d96','glass reflection');
-    face([[windowX-.117,windowY-.076,stripZ],[windowX+.053,windowY+.141,stripZ],
-          [windowX+.091,windowY+.122,stripZ],[windowX-.093,windowY-.108,stripZ]],
-      [0,0,1],'#395d5d','#4c7676','glass reflection');
-    for(let line=-4;line<=4;line++){
-      const dx=line*.031, span=Math.sqrt(.159**2-dx**2), bar=windowX+dx;
-      panel(bar,bar+.002,windowY-span,windowY+span,frame+.026,'#334c44','#7c8575','window wire');
-      panel(windowX-span,windowX+span,windowY+dx,windowY+dx+.002,frame+.027,'#334c44','#607b6f','window wire');
-    }
-    panel(centre-.381,centre+.381,floor+.045,floor+.255,frame+.021,'#424847','#262f32','kick plate');
-    panel(centre-.380,centre+.380,floor+.25,floor+.256,frame+.023,'#7e8679','#2b423b','kick plate');
-    const handle=doorway+side*.12;
-    panel(handle-.037,handle+.037,.18,.47,frame+.022,'#172022','#465455','door handle');
-    casework(handle-.011,handle+.011,.235,.417,frame+.026,frame+.07,
-      ['#8b9f95','#566a64','#a5ae98'],'door handle');
+  // A single plane across the bed's centreline frames the reflected anatomy.
+  // Recess the glass behind the enamel casing and keep the seam out of the figure.
+  const frame = back + .107, glass = back + .039;
+  const paneBottom = floor + .039, paneTop = 1.12, paneWidth = .86;
+  panel(-.98,.98,paneBottom-.006,paneTop+.159,back+.026,'#182020','#283230','observation recess');
+  panel(-paneWidth,paneWidth,paneBottom,paneTop,glass,'#233538','#102327','observation glass');
+  panel(-paneWidth+.025,paneWidth-.025,.657,.929,glass+.002,'#354e51','#152f36','observation glass');
+  // Long reflections from the ward lamps and the instruments stay on the glass.
+  for (const side of [-1,1]) {
+    const along = (lo,hi) => [Math.min(side*lo,side*hi),Math.max(side*lo,side*hi)];
+    const [left,right] = along(.46,.815);
+    panel(left,right,paneBottom+.06,.56,glass+.003,'#294449','#1a3036','observation glass');
+    const [a,b] = along(.55,.801);
+    panel(a,b,.346,.36,glass+.004,'#5a787d','#354e54','glass reflection');
+    const [c,d] = along(.713,.793);
+    panel(c,d,.38,.916,glass+.004,'#446469','#263b40','glass reflection');
+    const [lipL,lipR] = along(paneWidth-.008,.944);
+    casework(lipL,lipR,paneBottom-.021,paneTop+.063,glass,frame,
+      ['#788e81','#273933','#8a9887'],'observation frame enamel');
+    const [edgeL,edgeR] = along(paneWidth+.004,paneWidth+.015);
+    panel(edgeL,edgeR,paneBottom,paneTop,frame+.003,'#bac2b1','#627e72','enamel trim');
+    const [railL,railR] = along(.948,1.036);
+    casework(railL,railR,floor+.02,paneTop+.107,back+.025,frame-.021,
+      ['#3b514c','#202f2d','#708377'],'frame support');
   }
-  panel(doorway-.22,doorway+.22,1.46,1.61,frame+.013,'#192321','#40453e','door lamp housing');
-  panel(doorway-.18,doorway+.18,1.495,1.567,frame+.017,'#73503c','#ab6948','door lamp');
-  panel(doorway-.11,doorway+.11,1.525,1.54,frame+.02,'#ce7157','#a84532','standby light');
-  // The panel beside the doorway has a permanent standby jewel.
-  panel(.92,1.045,.04,.205,frame+.008,'#242c28','#394b42','call plate');
-  panel(.934,1.032,.053,.195,frame+.012,'#665c43','#4a4935','call plate');
-  panel(.963,1.002,.112,.151,frame+.016,'#261513','#3a1f1c','call plate');
-  panel(.973,.99,.122,.143,frame+.018,'#b84934','#612419','standby light');
+  // Rivet heads and the inward bevel catch a narrow highlight on the enamel.
+  for (const side of [-1,1]) for (const y of [paneBottom+.09,.034,.452,.871]) {
+    const x = side*.901, depth = frame+.004;
+    const screw = [[x-.006,y-.005,depth],[x+.004,y-.007,depth],[x+.007,y+.003,depth],[x-.004,y+.007,depth]];
+    face(screw,[0,0,1],'#4a5549','#a1a890','frame rivet metal');
+  }
+  casework(-.942,.942,paneTop-.013,paneTop+.074,glass,frame,
+    ['#8ea091','#384741','#69786a'],'observation frame enamel');
+  casework(-.942,.942,paneBottom-.022,paneBottom+.051,glass,frame+.056,
+    ['#74867e','#283834','#8c9c8e'],'observation sill metal');
+  panel(-.905,.905,paneBottom+.040,paneBottom+.049,frame+.057,'#aeb6a1','#687e72','sill metal');
+  // A dim cold source and a standby lamp give the room its own light at rest.
+  casework(-.59,.59,.965,1.018,glass,glass+.016,
+    ['#2b4446','#18292b','#537778'],'ward light housing');
+  panel(-.517,.517,.983,.994,glass+.018,'#6d9898','#456867','ward light tube');
+  panel(.943,1.073,.058,.24,frame+.001,'#303a37','#4c5951','call plate');
+  panel(.958,1.056,.069,.226,frame+.004,'#746853','#48493c','call plate');
+  panel(.985,1.033,.121,.165,frame+.009,'#261513','#3a1f1c','call plate');
+  panel(.997,1.021,.132,.154,frame+.013,'#ad4830','#68291d','standby light');
 
   // Two opal viewers and their steel frame distinguish the reading station from the doors.
   const viewerZ = back + .085;
@@ -210,9 +204,9 @@ const EXAM_FACES = (() => {
   for(let pleat=0;pleat<15;pleat++){
     const left=curtain-.68+pleat*.055, ridge=left+.017, deep=screenZ-.026, crest=screenZ+.034;
     face([[left,-.60,deep],[ridge,-.602,crest],[ridge,1.563,crest],[left,1.563,deep]],
-      [-.88,0,.47],'#968c68','#4d513d','privacy curtain');
+      [-.88,0,.47],'#92917b','#4f554c','privacy curtain');
     face([[ridge,-.602,crest],[left+.055,-.60,deep],[left+.055,1.563,deep],[ridge,1.563,crest]],
-      [.85,0,.53],'#514f3d','#66634c','privacy curtain');
+      [.85,0,.53],'#4e544c','#6d705e','privacy curtain');
   }
   const trolley=1.13, cartZ=-1.83;
   for(const leg of [trolley-.265,trolley+.265]){
@@ -494,7 +488,7 @@ function examBackdrop(THREE,uniforms,fixed) {
   const pos=[],col=[],surface=[],normal=[],polish=[],finish=[];
   for(const f of EXAM_FACES)for(let i=1;i<f.points.length-1;i++)for(const k of [0,i,i+1]){
     pos.push(...f.points[k]);col.push(...examLinear(f.colors[k]));normal.push(...f.normal);
-    const luminous=/emitter|trace|standby/.test(f.name);
+    const luminous=/emitter|trace|standby|light tube/.test(f.name);
     const glazed=/tile|glass|enamel/.test(f.name);
     const steel=/rail|bezel|metal|tray edge|kick plate|light rim|cabinet handle|instrument pan/.test(f.name);
     surface.push(luminous?0:glazed?.35:steel?.21:/grout|window wire/.test(f.name)?.14:.68);
@@ -503,7 +497,7 @@ function examBackdrop(THREE,uniforms,fixed) {
     polish.push(luminous?0:glazed?.92:steel?.82:vinyl?.43:f.name==='terrazzo'?.52:.08);
     const enamel = /enamel|glazed tile/.test(f.name);
     finish.push(luminous ? 0 : vinyl ? 1 : steel ? 2 : f.name === 'terrazzo' ? 3 :
-      enamel ? 6 : glazed ? 4 : cloth ? 5 : f.name === 'plaster' ? 7 : 0);
+      enamel ? 6 : f.name === 'observation glass' ? 8 : glazed ? 4 : cloth ? 5 : f.name === 'plaster' ? 7 : 0);
   }
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
@@ -566,6 +560,9 @@ void main(){
   } else if(roomFinish.z>4.5 && roomFinish.z<5.5) {
     float weave=mottled(surface*vec3(180.,36.,1.))-.5;
     materialGrain=.32*wear+.42*detail*weave-.30*broadWear;
+  } else if(roomFinish.z>7.5) {
+    float smudges=mottled(surface*vec3(23.,5.5,1.));
+    materialGrain=.36*wear-.38*smudges-.21*broadWear;
   } else if(roomFinish.z>5.5) {
     // Damp runs break up the old paint without moving with the player's view.
     float damp=smoothstep(.43,.78,mottled(surface*vec3(17.,1.7,1.)));
@@ -583,7 +580,7 @@ void main(){
   vec3 direction=normalize(lamp);
   float cone=smoothstep(.72,.97,dot(direction,normalize(vec3(-.77,.65,-.64))));
   float lampBounce=max(0.,dot(roomNormal,direction))*cone/(.33+distance2);
-  vec3 hall=vec3(.59,.31,-2.68)-roomPoint;
+  vec3 hall=vec3(.40,.97,-2.64)-roomPoint;
   float hallBounce=max(0.,dot(roomNormal,normalize(hall)))/(.48+2.4*dot(hall,hall));
   vec3 pilot=vec3(1.02,.134,-2.63)-roomPoint;
   float pilotBounce=1./(.36+19.*dot(pilot,pilot));
@@ -610,6 +607,21 @@ void main(){
   // Uneven glaze carries a sliver of the surgical light across the tile and steel.
   float glazedWear=1.-smoothstep(.55,.90,mottled(surface*vec3(10.,37.,1.)));
   reflection*=.74+.26*glazedWear;
+  if(roomFinish.z>7.5) {
+    // Grazing light on the glass gives the mirror frame depth without increasing
+    // the general exposure or changing the anatomy render.
+    float ridge=roomPoint.x*.51+roomPoint.y-.11;
+    float reflectedTube=exp(-abs(ridge+.063)*25.)+.42*exp(-abs(ridge-.198)*22.);
+    float reflectionFalloff=smoothstep(.19,.82,abs(roomPoint.x));
+    vec2 wires=mat2(.707,.707,-.707,.707)*roomPoint.xy*19.;
+    vec2 gap=abs(fract(wires)-.5);
+    vec2 aa=clamp(fwidth(wires),vec2(.024),vec2(.43));
+    vec2 lengths=1.-smoothstep(vec2(.025),vec2(.025)+aa,gap);
+    float wire=max(lengths.x,lengths.y)*reflectionFalloff*(1.-max(aa.x,aa.y));
+    reflection+=reflectionFalloff*reflectedTube*vec3(.014,.042,.051)*(.64+.36*glazedWear);
+    reflection+=wire*reflectedTube*vec3(.003,.007,.008);
+    ambient*=1.-.072*wire;
+  }
   float polished=roomFinish.y*roomFinish.y;
   float backStrip=exp(-dot((roomPoint.xy-vec2(.64,.56))*vec2(.81,4.9),
                             (roomPoint.xy-vec2(.64,.56))*vec2(.81,4.9)));
@@ -617,7 +629,7 @@ void main(){
     smoothstep(.51,1.0,dot(roomNormal,normalize(eye)));
   vec3 reflected=(roomFinish.x+.45*roomFinish.y)*
     (lampBounce*vec3(.219,.127,.052)+hallBounce*vec3(.012,.050,.053)+
-    pilotBounce*vec3(.052,.009,.0016)+discharge*vec3(.19,.46,.84));
+    pilotBounce*vec3(.052,.009,.0016)+discharge*vec3(.16,.40,.79));
   reflected+=porcelain*vec3(.019,.041,.042);
   vec2 wallFalloff=max(vec2(0.),vec2(.75,.61)-abs(roomPoint.xy-vec2(-1.13,.35)));
   float warmWall=min(1.,4.*wallFalloff.x*wallFalloff.y);
