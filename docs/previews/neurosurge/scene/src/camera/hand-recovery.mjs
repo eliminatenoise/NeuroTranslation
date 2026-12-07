@@ -12,11 +12,11 @@ function visiblePoint(point, width, height) {
   return [point.x * width, point.y * height];
 }
 
-function cropAtWrist(frame, points, part) {
+export function cropAtWrist(frame, points, part) {
   const {wrist, elbow, other} = anchors[part];
   const {width, height} = frame;
-  const hand = visiblePoint(points[wrist], width, height);
-  const forearm = visiblePoint(points[elbow], width, height);
+  const hand = visiblePoint(points?.[wrist], width, height);
+  const forearm = visiblePoint(points?.[elbow], width, height);
   if (!hand || !forearm) return null;
   const dx = hand[0] - forearm[0];
   const dy = hand[1] - forearm[1];

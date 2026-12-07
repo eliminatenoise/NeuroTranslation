@@ -20,6 +20,8 @@ Open Full or Lite. A surgical lamp lights the muscles in a dim operating theatre
 
 Open **C · Follow movement** or press **C** in Full or Lite. In **Full body (live)**, choose a camera if there is a list, then select **Start camera**. Allow video when the browser asks. If you see **Camera unavailable**, reconnect the selected camera or choose another camera from the list. Then select **Start camera**. Face the lens with your shoulders, wrists, hips and feet in view. Turn slightly sideways and hold each knee bent until the camera sees a bend of at least 45° (half a right angle) in two pictures in a row. Keep each shin, heel and front of the foot in view so Full body (live) can follow that ankle’s up-and-down tilt.
 
+To follow both hands as well as your body, choose Body and fingers (live). Keep the hands and body in view, then select Record take. Finish take stops the camera and saves the movement. Press F to replay or download the take. In NeuroTranslate, use Import recordings and open View the saved pose in 3D to inspect the angles.
+
 While recording, press F to switch off the camera and open the Command box. If the game saw enough of your movement to keep a take, it will say so. Type “replay my take” and press Enter to see it on the avatar.
 
 The game uses faster drawing code when your browser supports it. Lite drew a typical camera-play frame in about 0.14 seconds in a desktop WebKit test, down from about 0.19 seconds. The picture kept the same pixel density. A phone may perform differently.
@@ -186,7 +188,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-operating-theatre-20261207/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-operating-theatre-20261207/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-body-and-fingers-20261207/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-body-and-fingers-20261207/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 

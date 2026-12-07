@@ -1,7 +1,12 @@
+const routes = typeof __NS_CAMERA_ROUTES__ === 'object' ? __NS_CAMERA_ROUTES__ : {
+  worker: './pose-worker.js',
+  frame: './pose-frame.html'
+};
+
 // Pose messages stay on this device. Prefer the worker whenever it has WebGL.
 export function createPoseChannel() {
   const client = { onmessage: null, onerror: null, onmessageerror: null, postMessage, terminate };
-  let worker = new Worker(new URL('./pose-worker.js', import.meta.url));
+  let worker = new Worker(new URL(routes.worker, import.meta.url));
   let frame, port, initial, closed = false;
 
   function reportError() {
@@ -20,7 +25,7 @@ export function createPoseChannel() {
     frame.title = 'Local pose processing';
     frame.referrerPolicy = 'no-referrer';
     frame.allow = "camera 'none'; microphone 'none'";
-    frame.src = new URL('./pose-frame.html', import.meta.url).href;
+    frame.src = new URL(routes.frame, import.meta.url).href;
     frame.addEventListener('error', reportError, {once: true});
     frame.addEventListener('load', () => {
       if (closed) return;

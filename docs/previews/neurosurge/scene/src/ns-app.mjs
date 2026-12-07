@@ -70,6 +70,7 @@ import {bindJointView} from './joint/view.mjs';
 import {movementMirrorBackend} from './joint/route.mjs';
 import { createCameraCapture } from './camera.mjs';
 import { rightHandTargets } from './camera/hand-pose.mjs';
+import { isBodySelection } from './camera/limb-pose.mjs';
 import { createControls, bindDom, CONTROL_CODES, MOVE_CODES, moveKeyNumber, AREA_CODES, areaKeyDir, LOOK_CODES, VIEW_CODE, DETAIL_CODE, isPanelShortcut } from './ns-controls.mjs';
 import { bindTouchTurn } from './ns-touch-turn.mjs';
 import { bindDeviceControls } from './ns-device-controls.mjs';
@@ -8414,7 +8415,7 @@ export function start(params = {}) {
     // Replace a stale sample, including on tracking loss. Keep the last
     // visible pose until another camera sample or game movement changes it.
     pendingCameraPose = gameReady() && shellIsPlaying(shellState) ? pose : null;
-    if (pendingCameraPose && selection === 'bodyPose' && Number.isFinite(capturedAt)) {
+    if (pendingCameraPose && isBodySelection(selection) && Number.isFinite(capturedAt)) {
       const from = liveBodyBlend?.drawn;
       const drawn = blendTrackedBody(from, pendingCameraPose, 0);
       liveBodyBlend = { from, to: pendingCameraPose, drawn, startedAt: clockMs() };

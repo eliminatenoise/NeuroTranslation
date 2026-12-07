@@ -22,7 +22,7 @@ import {
   add, sub, scale, dot, cross, length, normalize, reject, lerp, frame, identity, multiply, clamp,
   rotationAboutPivot, rotationAxisAngle, transformDirection, signedAngleAbout, fitSphere, fibonacciDirections, pruneExtremes,
   smoothstep, pointSegmentDistance, DEG
-} from './ns-math.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+} from './ns-math.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
 
 const fail = (code, message) => { throw new Error(`ns:${code}: ${message}`); };
 

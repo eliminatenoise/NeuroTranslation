@@ -35,10 +35,10 @@
  * brain, arm, own body, mirror body (no files: it reuses the own body's geometry), face; loadAssets order 'brain-first'.
  * Tests: tests/unit/R5-load-packets.test.mjs (exact geometry on real OBJ files, every refusal).
  */
-import { parseObj, OBJ_LIMITS, MAX_COMMENTS } from './ns-obj.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
-import { sub, dot, length, scale, reject } from './ns-math.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
-import { CAP_FRACTION, SHOULDER_CAP_MM, ELBOW_CAP_MM } from './ns-rig.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
-import { isPackedMesh } from './ns-pack.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import { parseObj, OBJ_LIMITS, MAX_COMMENTS } from './ns-obj.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+import { sub, dot, length, scale, reject } from './ns-math.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+import { CAP_FRACTION, SHOULDER_CAP_MM, ELBOW_CAP_MM } from './ns-rig.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+import { isPackedMesh } from './ns-pack.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
 
 const fail = (code, message) => { throw new Error(`ns:${code}: ${message}`); };
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);

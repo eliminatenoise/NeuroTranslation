@@ -1,9 +1,12 @@
+import {cameraAsset, openCameraVision} from './pose-assets.mjs';
+
 // The worker and document use the same model, landmarks and observation rules.
 export function createPoseProcessor(send, documentCanvas) {
   let closed = false;
   const emit = data => { if (!closed) send(data); };
   let detector;
-  let bodyPose, poseForSelection, observedWrists, observedArmGeometry, observedLimbPaths, limbVisible;
+  let bodyPose, isBodySelection, poseForSelection, observedWrists, observedArmGeometry, observedLimbPaths, limbVisible;
+  let bodyHands, loadHandWeights, openHandHelper, handHelper;
   let handDetector, loadHandDetector, followHands, handSelections;
   let startingHandDetector, handUnavailable = false;
   let handRecovery, handHistory, loadHandAnchors, startingHandAnchors, handAnchors;
@@ -25,16 +28,14 @@ export function createPoseProcessor(send, documentCanvas) {
     }
     try {
       if (data.type === 'init') {
-        const { FilesetResolver, PoseLandmarker, HandLandmarker } = await import('./vendor/vision_bundle.mjs');
-        ({ poseForSelection, observedWrists, observedArmGeometry, observedLimbPaths } = await import('./limb-pose.mjs'));
+        const { fileset, PoseLandmarker, HandLandmarker } = await openCameraVision();
+        ({ isBodySelection, poseForSelection, observedWrists, observedArmGeometry, observedLimbPaths } = await import('./limb-pose.mjs'));
         ({ followHands, handSelections } = await import('./hand-pose.mjs'));
         const {createHandRecovery} = await import('./hand-recovery.mjs');
         const {createHandHistory} = await import('./hand-history.mjs');
         const {createHandSearch} = await import('./hand-search.mjs');
         const {createLimbEvidence} = await import('./limb-evidence.mjs');
         limbVisible = createLimbEvidence();
-        const asset = path => new URL(path, import.meta.url).href;
-        const fileset = await FilesetResolver.forVisionTasks(asset('vendor/wasm'));
         const handOptions = delegate => ({
           baseOptions: {delegate},
           runningMode: 'IMAGE', numHands: 2,
@@ -42,7 +43,7 @@ export function createPoseProcessor(send, documentCanvas) {
         });
         let handBytes;
         async function readHandWeights() {
-          const url = asset('vendor/hand_landmarker.task');
+          const url = cameraAsset('vendor/hand_landmarker.task');
           for (let attempt = 0; attempt < 2; attempt++) {
             let response;
             try {
@@ -61,7 +62,7 @@ export function createPoseProcessor(send, documentCanvas) {
           }
           throw new Error('Hand model could not be opened.');
         }
-        const loadHandWeights = () => handBytes ??= readHandWeights();
+        loadHandWeights = () => handBytes ??= readHandWeights();
         const loadHand = async (delegate, canvas) => {
           const options = handOptions(delegate);
           options.baseOptions.modelAssetBuffer = (await loadHandWeights()).slice();
@@ -74,7 +75,7 @@ export function createPoseProcessor(send, documentCanvas) {
         handHistory = createHandHistory(loadOptionalHandDetector);
         handSearch = createHandSearch();
         const loadPose = (mode, delegate = 'CPU', canvas) => PoseLandmarker.createFromOptions(fileset, {
-          baseOptions: { modelAssetPath: asset('vendor/pose_landmarker_lite.task'), delegate }, canvas,
+          baseOptions: { modelAssetPath: cameraAsset('vendor/pose_landmarker_lite.task'), delegate }, canvas,
           runningMode: mode, numPoses: 1, outputSegmentationMasks: false,
           minPoseDetectionConfidence: 0.6, minPosePresenceConfidence: 0.6, minTrackingConfidence: 0.6
         });
@@ -101,24 +102,25 @@ export function createPoseProcessor(send, documentCanvas) {
         try {
           let hands, handStatus, missingHands = false;
           const wantsHands = Object.hasOwn(handSelections, limb);
-        if (!wantsHands || !data.searchHands) handSearch.reset();
+          const combined = limb === 'bodyAndHands';
+          if (!wantsHands || !data.searchHands) handSearch.reset();
           const wait = data.waitForHand === true;
-          if (wantsHands) {
+          if (wantsHands || combined) {
             // The optional model must not delay a later arm or leg selection.
             startingHandDetector ??= Promise.resolve().then(loadHandDetector).then(
               ready => { if (closed) ready.close(); else handDetector = ready; }, () => { handUnavailable = true; }
             );
             // A finite picture sequence needs its tracker before the first sample.
             if (wait) await startingHandDetector;
-            if (handDetector && !handUnavailable) {
+            if (wantsHands && handDetector && !handUnavailable) {
               try {
                 hands = followHands(handDetector.detect(frame), limb, data.fingerAngles === true);
               }
               catch { handUnavailable = true; }
             }
             handStatus = handUnavailable ? 'unavailable' : !handDetector ? 'loading' : undefined;
-            missingHands = hands && handRecovery.available && handSelections[limb].some(part => !hands.paths?.[part]);
-            if (!data.jointPoints) {
+            missingHands = wantsHands && hands && handRecovery.available && handSelections[limb].some(part => !hands.paths?.[part]);
+            if (wantsHands && !data.jointPoints) {
               if (missingHands && !anchorsUnavailable) {
                 // Keep this image-only tracker separate from the arm and leg video history.
                 startingHandAnchors ??= Promise.resolve().then(loadHandAnchors).then(ready => {
@@ -150,7 +152,7 @@ export function createPoseProcessor(send, documentCanvas) {
           }
           // An occluded knee can inherit the other shin's position from VIDEO
           // tracking across frames. Identify the two knees anew in each image.
-          const checkBothFeet = limb === 'bothKnees' || limb === 'armsAndKnees' || limb === 'bodyPose';
+          const checkBothFeet = limb === 'bothKnees' || limb === 'armsAndKnees' || isBodySelection(limb);
           const mode = checkBothFeet || data.independent ? 'IMAGE' : 'VIDEO';
           if (runningMode !== mode) {
             await detector.setOptions({runningMode: mode});
@@ -168,19 +170,46 @@ export function createPoseProcessor(send, documentCanvas) {
           }
           if (wantsHands && hands) {
             hands = handHistory.keep(hands, frame, limb, selection, timestamp, data.fingerAngles === true);
-          if (data.searchHands) hands = handSearch.search(hands,frame,limb,selection,timestamp,handDetector,data.fingerAngles === true);
+            if (data.searchHands) hands = handSearch.search(hands,frame,limb,selection,timestamp,handDetector,data.fingerAngles === true);
           }
           let body;
-          if (limb === 'bodyPose') {
+          if (isBodySelection(limb)) {
             bodyPose ??= (await import('./body-pose.mjs')).bodyPose;
             body = bodyPose(points, pose.worldLandmarks?.[0], frame.width, frame.height, hasDetail);
           }
-          const result = body ? body.result : wantsHands ? hands?.pose ?? null : selectedPose(limb);
+          if (combined && body?.result && handDetector && !handUnavailable) {
+            try {
+              bodyHands ??= (await import('./body-hands.mjs')).createBodyHands(documentCanvas);
+              if (!documentCanvas && typeof Worker === 'function') {
+                openHandHelper ??= import('./hand-crop-channel.mjs').then(({createHandCropChannel}) => {
+                  if (!closed) handHelper = createHandCropChannel(loadHandWeights());
+                }).catch(() => undefined);
+                if (wait) {
+                  await openHandHelper;
+                  await handHelper?.started;
+                }
+              }
+              hands = await bodyHands(frame, points, handDetector, data.fingerAngles === true, handHelper);
+            } catch {
+              handUnavailable = true;
+              handStatus = 'unavailable';
+            }
+          }
+          let result = body ? body.result : wantsHands ? hands?.pose ?? null : selectedPose(limb);
+          if (combined && hands?.pose) {
+            const joints = {...result?.joints, ...hands.pose.joints};
+            result = {...result, ...hands.pose, ...(Object.keys(joints).length && {joints})};
+          }
           const message = {type: 'pose', result, selection, timestamp};
           if (body) message.bodyConfidence = body.confidence;
+          if (data.traceHandDispatch === true) message.parallelHands = Boolean(hands?.usedHelper);
           if (hands?.fingerAngles) { message.fingerAngles = hands.fingerAngles; message.fingerSources = hands.fingerSources; }
           if (handStatus) message.handStatus = handStatus;
-          if (data.limbPaths === true && result) message.limbPaths = hands ? hands.paths : observedLimbPaths(points, result);
+          if (data.limbPaths === true && result) {
+            message.limbPaths = combined
+              ? {...observedLimbPaths(points, body?.result), ...hands?.paths}
+              : hands ? hands.paths : observedLimbPaths(points, result);
+          }
           if (data.jointPoints === true) {
             const xy = Array(33).fill(null);
             for (let i = 0; i < xy.length; i++) {
@@ -223,6 +252,7 @@ export function createPoseProcessor(send, documentCanvas) {
   function close() {
     closed = true;
     detector?.close();
+    handHelper?.close();
     handDetector?.close();
     disableHandAnchors();
   }

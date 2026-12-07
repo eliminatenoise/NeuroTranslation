@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {buildCamera} from './camera-build.mjs';
 
 await init;
 const here=path.dirname(fileURLToPath(import.meta.url));
@@ -56,7 +57,8 @@ async function compile(entry,define={}){
 }
 const worker=await compile(path.join(root,'scene/src/ns-pack-worker.mjs'));
 const workerFile='./mesh-reader-'+hex(Buffer.from(worker.code))+'.mjs';
-const sharedDefines={__NS_PACK_WORKER__:JSON.stringify(workerFile)};
+const camera=await buildCamera(root);
+const sharedDefines={__NS_PACK_WORKER__:JSON.stringify(workerFile),__NS_CAMERA_ROUTES__:JSON.stringify(camera.routes)};
 const core=await compile(path.join(page,'eye-view-r558.mjs'),sharedDefines);
 const code=Buffer.from(core.code);
 const file='./play-'+hex(code)+'.mjs';
@@ -74,11 +76,11 @@ if(!scriptSources.test(html))throw Error('Page script policy is missing');
 const policy="script-src 'self' 'sha256-"+sha(Buffer.from(inline)).toString('base64')+"' 'sha256-"+sha(code).toString('base64')+"'";
 html=html.replace(scriptSources,()=>policy);
 const sourceFiles={};
-for(const source of [...new Set([...boot.files,...core.files,...worker.files,path.join(here,'build.mjs'),path.join(here,'package.json'),path.join(here,'package-lock.json')])].sort()){
+for(const source of [...new Set([...boot.files,...core.files,...worker.files,...camera.sources,path.join(here,'build.mjs'),path.join(here,'package.json'),path.join(here,'package-lock.json')])].sort()){
   sourceFiles[path.relative(root,source).split(path.sep).join('/')]=hex(await bytes(source));
 }
-const manifest=JSON.stringify({router:match[1],core:file,meshReader:workerFile,bytes:code.length,coreSha256:hex(code),inlineSha256:hex(Buffer.from(inline)),sources:sourceFiles},null,2)+'\n';
-const outputs=[[path.resolve(page,workerFile),Buffer.from(worker.code)],[path.resolve(page,file),code],[htmlPath,Buffer.from(html)],[path.join(here,'sources.json'),Buffer.from(manifest)]];
+const manifest=JSON.stringify({router:match[1],core:file,meshReader:workerFile,bytes:code.length,coreSha256:hex(code),inlineSha256:hex(Buffer.from(inline)),camera:{routes:camera.routes,files:camera.files,assetVersion:camera.assetVersion,assetDigests:camera.assetDigests},sources:sourceFiles},null,2)+'\n';
+const outputs=[[path.resolve(page,workerFile),Buffer.from(worker.code)],[path.resolve(page,file),code],[htmlPath,Buffer.from(html)],[path.join(here,'sources.json'),Buffer.from(manifest)],...camera.outputs];
 if(process.argv.includes('--check')){
   for(const [f,data] of outputs)if(!(await bytes(f)).equals(data))throw Error('Rebuild '+path.relative(root,f));
 }else{

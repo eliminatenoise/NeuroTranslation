@@ -54,14 +54,14 @@ import {
   rotationAxisAngle, rotationAboutPivot, basis, rotationTranspose, transformPoint, transformDirection,
   projectToNdc, pointOnNdcRay, fibonacciDirections, pruneExtremes, lookRotation, rotationY, bpToWorldAxes,
   bodyToWorldMatrix, rigidInverse, pointSegmentDistance, smoothstep, DEG
-} from './ns-math.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+} from './ns-math.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
 import {
   forwardKinematics, handLocalMatrices, wristMatrix, forearmHandMatrix, normalizeJoints, jointMatrix, HAND_SEGMENTS,
   FIST_POSE_DEG, REST_HAND_POSE_DEG, DIGITS, PRONATION_RANGE_DEG, PRONATION_STATES
-} from './ns-rig.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
-import { activityColor, activityShade, hexToLinear } from './ns-colors.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
-import { BODY_SHAPE } from './ns-body-shape.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs'; // 20 November 2026: the longer arm (FREE_HAND.startBodyM)
-import { shoulderTurnRange } from './ns-dance.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+} from './ns-rig.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+import { activityColor, activityShade, hexToLinear } from './ns-colors.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+import { BODY_SHAPE } from './ns-body-shape.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs'; // 20 November 2026: the longer arm (FREE_HAND.startBodyM)
+import { shoulderTurnRange } from './ns-dance.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
 
 const fail = (code, message) => { throw new Error(`ns:${code}: ${message}`); };
 
@@ -219,7 +219,9 @@ const X_SEARCH_STEPS = 20;
  * reaches as far as it can toward where it was asked and may leave the picture. */
 export const LAST_RESORT_SEARCH = false;
 
-export const ELBOW_MAX_DEG = 145;
+// The deeply bent game pose follows the upper end of adult measurements:
+// https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index_1704899060.html
+export const ELBOW_MAX_DEG = 150;
 /** The shoulder-to-wrist distance never exceeds this fraction of upper arm + forearm length (no locked elbow). */
 export const WRIST_REACH_FRACTION = 0.99;
 /** stepReach keeps its un-fitted state within [-1, 1] x [minDepth, this] to avoid integrator wind-up. */
@@ -805,15 +807,15 @@ function wristReachPhi(base, F) {
 /** Per-pose constants: the hand relative to the ulna (pronation turn + wrist) and the rigid elbow -> hand-centre link
  * G (rest mm). Only the wrist and pronation angles matter (the hand centre is on the rigid hand), so digit joints never
  * change the arm solution. */
-function poseContext(rig, joints) {
+function poseContext(rig, joints, targetWrist = false) {
   const base = rigBase(rig);
   const J = normalizeJoints(joints);
-  const key = `${J.wrist_flex}|${J.forearm_pronation}|${J.wrist_dev}`; // (21 November 2026, H8: the wrist's sideways bend moves the hand too)
+  const key = `${J.wrist_flex}|${J.forearm_pronation}|${J.wrist_dev}|${targetWrist}`;
   let core = base.ctxCache.get(key);
   if (!core) {
     const Rw = forearmHandMatrix(rig, J);
-    const G = sub(transformPoint(Rw, rig.handCentre), base.E0);
     const F = sub(transformPoint(Rw, base.W0), base.E0);
+    const G = targetWrist ? F : sub(transformPoint(Rw, rig.handCentre), base.E0);
     const phiLimF = wristReachPhi(base, F);
     const cG = chainCoeffs(base.U, G, base.a);
     const phiLo = Math.max(0, phiLimF, cG.phi0);
@@ -823,7 +825,7 @@ function poseContext(rig, joints) {
     if (base.ctxCache.size > 4096) base.ctxCache.clear();
     base.ctxCache.set(key, core);
   }
-  return { base, J, ...core };
+  return { base, J, targetWrist, ...core };
 }
 
 /** The camera ray direction (not unit) through NDC (xNdc, yNdc): r = (x tan aspect, y tan, -1). */
@@ -898,7 +900,7 @@ function coupledPose(ctx, c, u, Dm) {
   const psiDeg = u * humeralShareDeg(c, phiRef);
   const T = ctx.J.forearm_pronation;
   const fore = clamp(Math.round((T + c.forearmCompensation * psiDeg) / COUPLED_FOREARM_STEP_DEG) * COUPLED_FOREARM_STEP_DEG, PRONATION_RANGE_DEG[0], PRONATION_RANGE_DEG[1]);
-  const shown = fore === T ? ctx : poseContext(ctx.base.rig, { ...ctx.J, forearm_pronation: fore });
+  const shown = fore === T ? ctx : poseContext(ctx.base.rig, { ...ctx.J, forearm_pronation: fore }, ctx.targetWrist);
   return { ctx: shown, psiDeg, phiRef, forearmDeg: fore };
 }
 
@@ -1103,7 +1105,7 @@ export function chestMatrix(bodyToCamera, shoulderCam, shoulderRestMm) {
  *   rotationCoupling (R5-pronation, default true) }.
  * @returns {{shoulderMatrix, elbowFlexRad, matrices, handCentreCam, wristCam, elbowCam, shoulderCam, reachable,
  *   iterations, targetCam, coupling}} iterations is 1: the solve is closed form. Unreachable targets return reachable:
- *   false with a best effort (elbow angle clamped to 0..145 deg, hand on the shoulder-to-target line). R5-pronation:
+ *   false with a best effort (elbow within its configured range, hand on the shoulder-to-target line). R5-pronation:
  *   joints.forearm_pronation is the commanded palm turn; with the rotation coupling the matrices show the coupled arm
  *   (couplingReport) and shoulderCam is the shoulder joint centre actually used. With a bodyToCamera the matrices
  *   also carry 'chest' (chestMatrix), which the shoulder skin reads; it is not a segment and no bone follows it.
@@ -2196,7 +2198,8 @@ export function freeHandPole(handBodyM, o = FREE_HAND) {
  * pose), elbow ({ baseRad, targetRad } when elbowDeltaDeg was given) and elbowSideBodyM.
  */
 export function fitHandAt(rig, boxes, request, viewport, options = {}) {
-  const { handBodyM, joints = {}, rotation, elbowDeltaDeg = 0, elbowFlexDeg, elbowSideBodyM = null, stayBodyM = null } = request || {};
+  const { handBodyM, joints = {}, rotation, elbowDeltaDeg = 0, elbowFlexDeg, elbowSideBodyM = null, stayBodyM = null,
+    targetWrist = false } = request || {};
   const hb = vec3(handBodyM, 'request.handBodyM');
   const o0 = mergeOptions(swivelOptions({ ...(options || {}), reachGirdle: false }, rotation));
   const { aspect, fovYDeg = o0.fovYDeg } = viewport || {};
@@ -2211,7 +2214,7 @@ export function fitHandAt(rig, boxes, request, viewport, options = {}) {
   // The hand centre is off the radioulnar axis and must travel with the radius.
   const isolated = Number.isFinite(request.reachRotationValue);
   const reachJoints = isolated ? jointsWithRotation(joints, { value: request.reachRotationValue }) : J0;
-  const ctx0 = poseContext(rig, reachJoints);
+  const ctx0 = poseContext(rig, reachJoints, targetWrist);
   const reachM = ctx0.empty ? 0 : ctx0.dMaxM;
   const G = GIRDLE_ELEVATION, dMin0 = ctx0.empty ? 0 : ctx0.dMinM;
   /** A place inside the shoulder's range, with the shoulder girdle it asks for: raised with the arm's own elevation,
@@ -2290,7 +2293,8 @@ export function fitHandAt(rig, boxes, request, viewport, options = {}) {
     shoulder: shoulderReport(solution, B),
     clearance: eyeClearance(solution),
     reachState: null,
-    handBodyM: toBody(sub(handCentreCam, restCam)), askedBodyM: rel, reachM, elbow, elbowSideBodyM: side
+    handBodyM: toBody(sub(handCentreCam, restCam)), wristBodyM: toBody(sub(solution.wristCam, restCam)),
+    askedBodyM: rel, reachM, elbow, elbowSideBodyM: side
   };
 }
 
@@ -2298,7 +2302,7 @@ export function fitHandAt(rig, boxes, request, viewport, options = {}) {
  * Explicit signed elbow target (browser-findings repair R2, item 5): the depth along the camera ray through
  * (xNdc, yNdc) at which the closed-form arm solution has elbow flexion `elbowFlexRad`. Closed form: elbow angle ->
  * shoulder-to-hand-centre distance (monotonic on the solved branch) -> ray depth. The angle is first clamped to the
- * angles the chain can take for this pose (0..145 deg, wrist reach limit); `clamped` reports that. The caller still
+ * angles the chain can take for this pose (elbow and wrist reach limits); `clamped` reports that. The caller still
  * fits the whole hand (fitHand), which may limit the movement further; it must report the achieved angle, not the
  * target. options as fitHand (attachment or shoulderCam).
  * @returns {{ depth: number, elbowFlexRad: number, clamped: boolean, reachable: boolean }}

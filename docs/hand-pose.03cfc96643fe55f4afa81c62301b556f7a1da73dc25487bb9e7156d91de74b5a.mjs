@@ -1,4 +1,4 @@
-import {visibleFingerBends} from './hand.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import {visibleFingerBends} from './hand.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
 
 const digits = [['index', 5], ['middle', 9], ['ring', 13], ['little', 17]];
 const palmChains = [[0, 1, 2, 3, 4], ...digits.map(([, start]) => [0, start, start + 1, start + 2, start + 3])];
@@ -89,6 +89,17 @@ function visiblePaths(image, usable) {
   return paths;
 }
 
+export function readHand(image, points, part, measureFingers = false) {
+  if (!Array.isArray(image) || image.length !== 21 || !Array.isArray(points) || points.length !== 21) return null;
+  const usable = Array.from({length:21}, (_, i) => isPoint(image[i]) && isPoint(points[i]) &&
+    image[i].x >= 0 && image[i].x <= 1 && image[i].y >= 0 && image[i].y <= 1);
+  if (!usable[0]) return null;
+  const pose = handJoints(points, usable, part);
+  if (!pose) return null;
+  return {pose, path:visiblePaths(image, usable),
+    ...(measureFingers && {angles:visibleFingerBends(points, usable)})};
+}
+
 export function addCroppedHand(current, found, part, path, source) {
   const result = {...current, pose: {...current.pose, ...found.pose}, paths: {...current.paths, [part]: path}};
   if (current.fingerAngles || found.fingerAngles) {
@@ -111,21 +122,14 @@ export function followHands(result, selection, measureFingers = false) {
     const matching = candidates.filter(row => row.part === part);
     if (matching.length !== 1 || !(matching[0].confidence >= .85)) continue;
     const index = matching[0].index;
-    const image = result.landmarks?.[index];
-    const points = result.worldLandmarks?.[index];
-    if (!Array.isArray(image) || image.length !== 21 || !Array.isArray(points) || points.length !== 21) continue;
-    const usable = Array.from({length: 21}, (_, i) => isPoint(image[i]) && isPoint(points[i])
-      && image[i].x >= 0 && image[i].x <= 1 && image[i].y >= 0 && image[i].y <= 1);
-    if (!usable[0]) continue;
-    const joints = handJoints(points, usable, part);
-    if (!joints) continue;
-    Object.assign(pose, joints);
+    const hand = readHand(result.landmarks?.[index], result.worldLandmarks?.[index], part, measureFingers);
+    if (!hand) continue;
+    Object.assign(pose, hand.pose);
     if (measureFingers) {
       fingerSources[part] = 'fullFrame';
-      const angles = visibleFingerBends(points, usable);
-      if (angles) fingerAngles[part] = angles;
+      if (hand.angles) fingerAngles[part] = hand.angles;
     }
-    paths[part] = visiblePaths(image, usable);
+    paths[part] = hand.path;
   }
   if (!Object.keys(paths).length) return {pose: null, paths: null};
   return measureFingers ? {pose, paths, fingerAngles, fingerSources} : {pose, paths};

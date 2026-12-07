@@ -439,4 +439,8 @@ NeuroSurge Lite may load Brotli.js and base64-js to open compressed mesh packs. 
 
 The game image in the README and on the launch page shows BodyParts3D and Z-Anatomy geometry drawn in NeuroSurge. The image is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), with the anatomy credits above.
 
+## Pressure under a bare hand
+
+The recorded photographs, pressure readings and camera calibration come from PressureVision. See the [study sources](scene/src/joint/pressure-pad/credits.html) and the [original copyright and MIT licence](scene/src/joint/pressure-pad/PressureVision-LICENSE.txt).
+
 The lightweight mesh loader uses Pako 1.0.11 by Vitaly Puzrin, Andrei Tuputcyn and the zlib contributors when the browser lacks gzip decompression. Its MIT and zlib notices are in lite/PAKO-THIRD-PARTY.txt.

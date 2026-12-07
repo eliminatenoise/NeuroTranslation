@@ -1,10 +1,53 @@
 {
   "router": "./graphics-route.js",
-  "core": "./play-d89f4a4d961e8178f11adb0b635039c4ba02978b9cf8cbfb779a88fcdf90a9da.mjs",
+  "core": "./play-ff296bc7b8f272ad9d33d6038c29bb7d3c815c6e0ad97a2790b160af0fe6fc77.mjs",
   "meshReader": "./mesh-reader-e912f020cbe06a5e00e9c6b7a97483cc7cf9b3efe9f3fa8a59bbd950ba8f6e17.mjs",
-  "bytes": 3829413,
-  "coreSha256": "d89f4a4d961e8178f11adb0b635039c4ba02978b9cf8cbfb779a88fcdf90a9da",
-  "inlineSha256": "0e6106389585e6810adca00e92dbc877bcdf79c4fd60aff3896586a3c370ce6e",
+  "bytes": 3831189,
+  "coreSha256": "ff296bc7b8f272ad9d33d6038c29bb7d3c815c6e0ad97a2790b160af0fe6fc77",
+  "inlineSha256": "bee5a4bc9f433f3a32cffd13fc3f39843e6d7630b0b17be77185133a9346de6a",
+  "camera": {
+    "routes": {
+      "worker": "./pose-worker-dfbb44db574f1c5336fb6f597e21b33a70ad941d62fe361245c90724f28ebc14.js",
+      "frame": "./pose-frame-5a415875246f10c501d614e8d2f50bcce530738b06fe14c5ed4f9a5357ee693b.html"
+    },
+    "files": {
+      "hand-crop-worker.js": {
+        "file": "./hand-crop-worker-de0aa38e7dc807e5ab428b5f1651979003fca75748a93b36ad35ba773dbe9cbd.js",
+        "sha256": "de0aa38e7dc807e5ab428b5f1651979003fca75748a93b36ad35ba773dbe9cbd",
+        "bytes": 1467
+      },
+      "pose-processor.mjs": {
+        "file": "./pose-processor-90209f30edf670687737163015c69e3a86ac736de48c3fe27fe943ddbe42690c.mjs",
+        "sha256": "90209f30edf670687737163015c69e3a86ac736de48c3fe27fe943ddbe42690c",
+        "bytes": 39940
+      },
+      "pose-worker.js": {
+        "file": "./pose-worker-dfbb44db574f1c5336fb6f597e21b33a70ad941d62fe361245c90724f28ebc14.js",
+        "sha256": "dfbb44db574f1c5336fb6f597e21b33a70ad941d62fe361245c90724f28ebc14",
+        "bytes": 1110
+      },
+      "pose-frame.mjs": {
+        "file": "./pose-frame-0b9e3a08cbb5cba9538d1c23b7689472df2f85e0d227842f8c3a9a7b490e6d01.mjs",
+        "sha256": "0b9e3a08cbb5cba9538d1c23b7689472df2f85e0d227842f8c3a9a7b490e6d01",
+        "bytes": 1399
+      },
+      "pose-frame.html": {
+        "file": "./pose-frame-5a415875246f10c501d614e8d2f50bcce530738b06fe14c5ed4f9a5357ee693b.html",
+        "sha256": "5a415875246f10c501d614e8d2f50bcce530738b06fe14c5ed4f9a5357ee693b",
+        "bytes": 408
+      }
+    },
+    "assetVersion": "99cc77f7352dbe36e734606c99c963140ad876da805d435cd1d89fc9f5a127e6",
+    "assetDigests": {
+      "vendor/vision_bundle.mjs": "40f4123dfcd75cfa58add046919cc6f52fde66f009ff582997c09ba54c6ba27c",
+      "vendor/hand_landmarker.task": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "vendor/pose_landmarker_lite.task": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "vendor/wasm/vision_wasm_internal.js": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb",
+      "vendor/wasm/vision_wasm_internal.wasm": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7",
+      "vendor/wasm/vision_wasm_nosimd_internal.js": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f",
+      "vendor/wasm/vision_wasm_nosimd_internal.wasm": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
+    }
+  },
   "sources": {
     "lite/mobile-pack-pin.mjs": "4578765f985451eb24ac596e0646accfcfc9aebf2b6713416bd39a16a93b3e9a",
     "scene/example/early-load.mjs": "44b183ee20aa56b049564954263631765c63ee9d1ab3c1374c144b42cc0ab84e",
@@ -14,19 +57,39 @@
     "scene/example/ns-hud-ink.mjs": "a6421e83b3fba0fcf625b1e62cce7aa290b6e8522e5c97908032282b9994bd03",
     "scene/src/activity/map.mjs": "bb3f414c0b89256e19646f27bd2bc61100784fdf68143369debc3bdd14632706",
     "scene/src/activity/view-controls.mjs": "411e6822fb04872bf00886b8ffd7cb4ae161a27cf6c9fbe5ec1fad7f8df8046c",
-    "scene/src/camera.mjs": "1fa90b03e0471d8d663d4c86897c897603fc57c9da5fff1c4a3aaa96bc9a63f0",
-    "scene/src/camera/hand-pose.mjs": "03f31c6c07f7e51cc30db26eb8013a54d88dd128d5e93eb91d078de0dee8d25c",
-    "scene/src/camera/limb-pose.mjs": "04c2f755824aac00d02b5b72dd68ade7237ac5ba68a20a84199b2ee192f54053",
-    "scene/src/camera/limb-take.mjs": "5f2aa142bf8b31f2980aeabb4b0b6c8d6225edfb9d11a9bafd2c3959f9f781e4",
+    "scene/src/camera.mjs": "39656bf098c332079052fbf7bc8d19dee4d75d8ed4b6dfa976f7fe7896ea71a7",
+    "scene/src/camera/body-hands.mjs": "ffe2af709fc79b5bd15ecd46110b7bdb2033d9ca5709f30abd39c12b3340f22e",
+    "scene/src/camera/body-pose.mjs": "494339c7db4283f8d0d60fefc6c9237f3ff55f8447af9c91c7c1340679c134a7",
+    "scene/src/camera/hand-crop-channel.mjs": "5e132e9032506e6a34d7eafff3a2b495a2f2747c14ae74a99e8d21ff3175586c",
+    "scene/src/camera/hand-crop-worker.js": "70d4e174e580be7ee2f4da3e3943dd922376dce697b524f5ad85e3d96c585d6a",
+    "scene/src/camera/hand-history.mjs": "5a6b1290f47acd496c00db8b1b1739945f604b0205a5d39a705370cb7bf90f68",
+    "scene/src/camera/hand-pose.mjs": "9e209775dceb01b1729b9f04d5785ca39206680f9b0d2d9091b995008e67677d",
+    "scene/src/camera/hand-recovery.mjs": "5465b48700e417019f6d3b49ce8a49f6cca6ec420176cf5dd8669c4c3e9f80e5",
+    "scene/src/camera/hand-search.mjs": "b3ade562eb597b8448d435c9e01f9e9c0683aba601b9116502e9ccab36c3d6ec",
+    "scene/src/camera/limb-evidence.mjs": "97323a10e7fbfd71331514d5a7c7e054e9d17882a8de2f52b93a86d61c3e6a07",
+    "scene/src/camera/limb-pose.mjs": "7c42d29bd52dd4941bdf746fcc8a80c799d8c8b5e906c534b7a03e720b877e22",
+    "scene/src/camera/limb-take.mjs": "15fb128e699fdd4a2b3b19a53a116a4573e34033eba31ba80da1be9fe1e357c0",
     "scene/src/camera/named-takes.mjs": "9d9a8ced082f313148af27961af23eaf5b0bfaa182a35325b920ca247e180348",
     "scene/src/camera/point-track.mjs": "553b2d27071af10d21f48909fc4373669fb5226a01c43174cb1ee9b2544864e9",
     "scene/src/camera/point-view.mjs": "e34274d85598aed73f6f6d02fbb139d89e1660c78d182694702e43dab3141ad1",
-    "scene/src/camera/pose-channel.mjs": "1d374c642637d1149df42d7d5ac8c5e70a8813c940c5840587732dac7680aa79",
+    "scene/src/camera/pose-assets.mjs": "33396ffb0f28be3276dab2cc126989d9f93afd7626a7336b25c75a1952a9d5d1",
+    "scene/src/camera/pose-channel.mjs": "59dacd3e751a90320578d1faaeab53ee4ba45aabd5405bbabefc34adc056177d",
+    "scene/src/camera/pose-frame.html": "6aacfd725cc11c0cbf19603a30e76c57e3bacea6df0a98e4e2110b05dbe15678",
+    "scene/src/camera/pose-frame.mjs": "b89604eb0ccf601688556e10d354fb9912cb4cfea9d0aa2fdb6a573484d6a805",
+    "scene/src/camera/pose-processor.mjs": "38d5c328a558adaf430a6a0d7e74a9daeea0a33212c46c182005294fb3a26b42",
+    "scene/src/camera/pose-worker.js": "d102885795fb3e4f5aeabc97127b71d0f22eaa4a83e7739e0d3094c97c68d41f",
     "scene/src/camera/preview.mjs": "d77b4b3636eca4ce0974bdc28e73b725556b13b2ab6b29e0e58e0e6e24bdd094",
     "scene/src/camera/take-comparison.mjs": "39ddab34df6a09a845113c5d076dd52c7b3170429d92a1584ebf8338a6c46b2b",
-    "scene/src/camera/take-file.mjs": "9067b3394300ffa2cb20807bde14ce90debfd18e45dcfb4dc69d5e2946bc8d57",
+    "scene/src/camera/take-file.mjs": "fb443bc2227a23646e28f252fe96039dad65525af4800dc65e0b58e972444aad",
     "scene/src/camera/take-handoff.mjs": "b6601b4b258b7c90ec0289e616694e6204436ff03e383bf83f6c5400e28b6905",
     "scene/src/camera/target.mjs": "d7c6345ad60ee7c81204e262210d443dfe4050d29a6107a5340fbfe3ec754a98",
+    "scene/src/camera/vendor/hand_landmarker.task": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+    "scene/src/camera/vendor/pose_landmarker_lite.task": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+    "scene/src/camera/vendor/vision_bundle.mjs": "40f4123dfcd75cfa58add046919cc6f52fde66f009ff582997c09ba54c6ba27c",
+    "scene/src/camera/vendor/wasm/vision_wasm_internal.js": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb",
+    "scene/src/camera/vendor/wasm/vision_wasm_internal.wasm": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7",
+    "scene/src/camera/vendor/wasm/vision_wasm_nosimd_internal.js": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f",
+    "scene/src/camera/vendor/wasm/vision_wasm_nosimd_internal.wasm": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4",
     "scene/src/grip-preview/forecast.mjs": "6eed2ecb918caf0f6558c57197f06cec576e44d7c0358a0bfa6152f41e853dbe",
     "scene/src/grip-preview/panel.mjs": "0e5d5c2e42c723542f839bff2e1e1dfefe993fcb5ab285a7c302371187fefa06",
     "scene/src/joint/adaptive-motion.mjs": "735cfab069974a5aedc53aa268c79aacbf0d173251fc4388b954b44956eeb2c5",
@@ -64,7 +127,7 @@
     "scene/src/ns-action-chat.mjs": "a73ac5726e6bd2a57ad75107185f0c06c946170c96ba5370d584d13c2d56b94a",
     "scene/src/ns-actions.mjs": "2be40ed86240d276e57816a69b08d1a3eaa3722735651054b0e3b3f937d35f86",
     "scene/src/ns-activation-wave.mjs": "2e8833b17c11deaaec65e6eb02d54e740e0e5c6b01b72f25d8c8a4765ffcdfd3",
-    "scene/src/ns-app.mjs": "f87ada9864d575b8d5140bcbe92fc45561f6ea356e38256d7d9a1b127429e8b4",
+    "scene/src/ns-app.mjs": "0c08e8c505cc8f26bcdf5c327b78fd4d8b8ddc9e8590d967d736a323eb9d37a4",
     "scene/src/ns-area-halo.mjs": "3eb5ab6bf3e7b8a6542a898e5b02edc062aab083f4121e1a6bcf06136f3de1e8",
     "scene/src/ns-arm.mjs": "81afda94830d2f59a27f02f5e5d75d2f7912e2124584f9e5ea6245f33e3f8d89",
     "scene/src/ns-arrows3d.mjs": "130d463f3309db2ee62609240e9a2602d4da3838ddeaf4fe364d1af3336e47fa",
@@ -147,7 +210,8 @@
     "scene/src/word-motion/player.mjs": "1343efe53f624050e00914d198cdf2f1897194cee5e78510b394a8344312f97b",
     "scene/src/word-motion/scene.mjs": "4ced0a1d32066c6223717cd48d483842ae841be97755ed6304a9abcb1f7b8d5a",
     "tools/browser-startup/boot.mjs": "11e48494fd35cf08f5d0671ec3623bfc9ca1d5b8d219340f59a5e5a4a2c89a85",
-    "tools/browser-startup/build.mjs": "fb2eecf38a3cfe7483bb632fa68aedd51e0ad6654bd5b3147c641e73ee1cee5b",
+    "tools/browser-startup/build.mjs": "da2503c6c1cb37a597291245804c040454f9eb98ea49583b762620641adae6db",
+    "tools/browser-startup/camera-build.mjs": "ca2498e5acec75468bf9f421a0d446327777e1abb60f62d74c702921f9f2f758",
     "tools/browser-startup/package-lock.json": "7e2db7e2afb0421e3cc8f50ab7c980b4f4f11c8f2dbca8d0427bcfc42afcc1ac",
     "tools/browser-startup/package.json": "094446f0af89e7fa5fcec71325bf27c01c450e7870d4c6c0c0be56953c93eece",
     "tools/browser-startup/read-program.mjs": "2ef7c0077acbd2f8932828335666cc296c1940a647b96798c047711fb01a690b",

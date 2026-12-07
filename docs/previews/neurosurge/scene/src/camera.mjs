@@ -8,7 +8,7 @@ import {bindCuePractice} from './joint/cues/practice.mjs';
 import {bindMovementPaths} from './joint/paths/live.mjs';
 import {createLimbTake, createTakeTimeline, createVideoTakeWindow, pictureOffsetMs, TAKE_LIMIT_MS} from './camera/limb-take.mjs';
 import {createCameraPreview} from './camera/preview.mjs';
-import {ankleNames, bodyTrackingChoice, calibratedPose, hipJoints, kneeJoints, sideLegs, trackedLimbs, trackingChoices} from './camera/limb-pose.mjs';
+import {ankleNames, bodyAndHandsChoice, bodyTrackingChoice, calibratedPose, hipJoints, isBodySelection, kneeJoints, sideLegs, trackedLimbs, trackingChoices} from './camera/limb-pose.mjs';
 import {captureSource, readKeyframes, MAX_LOCAL_VIDEO_BYTES} from './joint/media.mjs';
 import {handSelections, handTrackingMessages} from './camera/hand-pose.mjs';
 const MAX_FRAME_AGE_MS = 1200;
@@ -19,7 +19,7 @@ const WAITING_FOR_VIDEO = 'Camera on. Waiting for video.';
 const SELECTED_CAMERA_UNAVAILABLE = 'Camera off. The selected camera is unavailable. Choose another camera.';
 const WAITING_FOR_PERMISSION = 'Allow video to move the avatar. Video stays on this device.';
 const WAITING_FOR_CLIP_FRAME = 'Waiting for a current video frame.';
-const choices = {bodyPose: bodyTrackingChoice, ...trackingChoices};
+const choices = {bodyPose: bodyTrackingChoice, bodyAndHands: bodyAndHandsChoice, ...trackingChoices};
 const partName = limb => ankleNames[limb] ?? choices[limb].name;
 function createTrackingFeedback(document) {
   const list = document.createElement('ul');
@@ -81,7 +81,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   let cameraWrap, cameraSelect, cameraListRequest = 0, unavailableCameraId = '';
   let sourceMode = 'camera', sourceSelect, fileWrap, fileInput, videoSave, videoSaveStatus, videoTake;
   let pictureWrap, pictureFiles, pictureTimes, pictureNames, pictureSave, pictureTake;
-  let limb = 'rightArm', lastLimbChoice = limb, bodyOption, selection = 0;
+  let limb = 'rightArm', lastLimbChoice = limb, bodyOptions, selection = 0;
   let take, liveBends, fingerFeedback, movementPaths, cuePractice, glovePractice, personalHand, pointView;
   let gloveModule, gloveLoadAttempts = 0, gloveLoadNotice;
   function cancelGloveLoad() {
@@ -171,7 +171,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   function beforeStart() {
     if (sourceMode === 'stills') return 'Choose two or more pictures and set their times, then select Track pictures.';
     if (sourceMode === 'clip') return 'Choose a video file, then select Play video. The file stays on this device.';
-    if (limb === 'bodyPose') return framing() + ' Start camera asks for video only. Video stays on this device. ' +
+    if (isBodySelection(limb)) return framing() + ' Start camera asks for video only. Video stays on this device. ' +
       'Choose Hide camera setup to use touch controls while following.';
     return framing() + ' Select Start camera when ready. Video stays on this device.';
   }
@@ -218,10 +218,12 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   }
   function trackingMessage(result) {
     if (!result) return framing();
-    if (limb === 'bodyPose') {
+    if (isBodySelection(limb)) {
       const count = trackedLimbs(result).length;
-      return count === choices.bodyPose.parts.length ? 'Following both arms, hips, knees and ankles.' :
-        'Following ' + count + ' of ' + choices.bodyPose.parts.length + ' regions. Check the limbs listed below.';
+      if (count !== choices[limb].parts.length) {
+        return 'Following ' + count + ' of ' + choices[limb].parts.length + ' regions. Check the limbs listed below.';
+      }
+      return limb === 'bodyAndHands' ? 'Following your body and fingers.' : 'Following both arms, hips, knees and ankles.';
     }
     if (limb === 'armsAndKnees' || limb === 'bothHands' || Object.hasOwn(sideLegs, limb)) {
       const visible = trackedLimbs(result).map(side => partName(side).toLowerCase());
@@ -259,14 +261,14 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   }
   function choose(value, fromChooser = false) {
     if (!Object.hasOwn(choices, value) || value === limb) return;
-    if (value === 'bodyPose' && sourceMode !== 'camera') return;
+    if (isBodySelection(value) && sourceMode !== 'camera') return;
     // Selecting a limb in the game gives it manual control without changing the camera's field of view.
-    if (limb === 'bodyPose' && !fromChooser) return;
+    if (isBodySelection(limb) && !fromChooser) return;
     take?.interrupt('Take cancelled on limb change.');
     if (!current && !fromChooser) return;
     cancelGloveLoad();
     limb = value;
-    if (limb !== 'bodyPose') lastLimbChoice = limb;
+    if (!isBodySelection(limb)) lastLimbChoice = limb;
     movementPaths?.source(sourceMode, limb);
     cuePractice?.source(sourceMode, limb);glovePractice?.source(sourceMode, limb);personalHand?.source(sourceMode, limb);
     updateHandSearch();
@@ -390,7 +392,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         clearVideoTake();
         clearPictureTake();
         sourceMode = sourceSelect.value;
-        if (limb === 'bodyPose' && sourceMode !== 'camera') choose(lastLimbChoice, true);
+        if (isBodySelection(limb) && sourceMode !== 'camera') choose(lastLimbChoice, true);
         else show(beforeStart(), false);
         refreshCameras();
       });
@@ -474,7 +476,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       label.style.display = 'block';
       label.append('Follow ');
       select = document.createElement('select');
-      bodyOption = new Option(choices.bodyPose.name + ' (live)', 'bodyPose');
+      bodyOptions = ['bodyPose', 'bodyAndHands'].map(value => new Option(choices[value].name + ' (live)', value));
       for (const [value, choice] of Object.entries(trackingChoices)) select.add(new Option(choice.name, value));
       select.value = limb;
       let pointerChoice = false;
@@ -547,8 +549,10 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       panel.append(setupToggle, ' ', compactStop, setup, preview.element, controls);
       host.appendChild(panel);
     }
-    if (sourceMode === 'camera' && !bodyOption.parentNode) select.add(bodyOption, 0);
-    if (sourceMode !== 'camera' && bodyOption.parentNode) bodyOption.remove();
+    for (const [index, option] of bodyOptions.entries()) {
+      if (sourceMode === 'camera' && !option.parentNode) select.add(option, index);
+      if (sourceMode !== 'camera' && option.parentNode) option.remove();
+    }
     if (select.value !== limb) select.value = limb;
     updateHandSearch();
     panel.hidden = false;
@@ -570,7 +574,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     // Preserve the keyboard path across a live start or stop, including device loss.
     const focusStop = sourceMode === 'camera' && active && document.activeElement === startButton;
     const focusStart = sourceMode === 'camera' && !active && startButton.hidden && document.activeElement === button;
-    const canHideSetup = active && current?.kind === 'camera' && Boolean(current.stream) && limb === 'bodyPose';
+    const canHideSetup = active && current?.kind === 'camera' && Boolean(current.stream) && isBodySelection(limb);
     const focusAfterCameraLoss = !active && (document.activeElement === setupToggle || document.activeElement === compactStop);
     updateSetup(canHideSetup);
     startButton.textContent = pictures ? 'Track pictures' : recorded ? 'Play video' : 'Start camera';
@@ -693,7 +697,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       const frameTime = performance.now(), frameLimb = limb, frameSelection = selection;
       const searchThisFrame = searchHands.checked && Object.hasOwn(handSelections, frameLimb);
       const captureWrists = take?.recording && (frameLimb === 'rightArm' || frameLimb === 'leftArm' ||
-        frameLimb === 'bothArms' || frameLimb === 'armsAndKnees');
+        frameLimb === 'bothArms' || frameLimb === 'armsAndKnees' || frameLimb === 'bodyAndHands');
       session.lastFrameAt = frameTime;
       session.workerDeadline = setTimeout(() => failed(session, 'Camera off. The video frame could not be read in time.'), FRAME_TIMEOUT_MS);
       const frame = await createImageBitmap(video, {
@@ -815,9 +819,13 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
           emit(result, limb, capturedAt);
           const paths = movementPaths?.observe(capturedAt, data.limbPaths, ...session.frameSize);
           preview.draw(data.limbPaths, result, ...session.frameSize, paths);
-          feedback.show(choices[limb].parts, observed, tracked, false, limb === 'bodyPose' ? session.knees : null);
+          feedback.show(choices[limb].parts, observed, tracked, false, isBodySelection(limb) ? session.knees : null);
           take.observe(tracked, capturedAt, false, data.wrists, data.armGeometry);
-          const message = handTrackingMessages[data.handStatus] ?? trackingMessage(result);
+          const message = limb === 'bodyAndHands' && data.handStatus === 'unavailable'
+            ? trackingMessage(result) + ' Finger tracking is unavailable.'
+            : limb === 'bodyAndHands' && data.handStatus === 'loading'
+              ? trackingMessage(result) + ' Loading finger tracking.'
+              : handTrackingMessages[data.handStatus] ?? trackingMessage(result);
           if (status.textContent !== message) status.textContent = message;
           watchFrame(session, capturedAt);
           waitForFrame(session);
@@ -1007,7 +1015,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       if (disposed) return;
       if (current) return;
       show(beforeStart(), false);
-      if (limb === 'bodyPose') choose(lastLimbChoice, true);
+      if (isBodySelection(limb)) choose(lastLimbChoice, true);
       refreshCameras();
       select.focus({ preventScroll: true });
     },

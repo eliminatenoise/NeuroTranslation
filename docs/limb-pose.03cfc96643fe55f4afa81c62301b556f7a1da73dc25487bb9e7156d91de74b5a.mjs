@@ -1,4 +1,4 @@
-import {handSelections} from './hand-pose.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import {handSelections, rightHandTargets} from './hand-pose.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
 
 // Coordinates come from the raw video bitmap. Only the on-screen preview is mirrored.
 // A frontal person's anatomical right lies to the left of the image.
@@ -40,6 +40,12 @@ export const bodyTrackingChoice = Object.freeze({
   frame: 'Face the camera with your shoulders, wrists, hips, heels and toes in view. Bend each knee to begin tracking it.',
   parts: Object.freeze(['leftArm', 'rightArm', 'leftHip', 'rightHip', 'leftLeg', 'rightLeg', ...Object.keys(ankleNames)])
 });
+export const bodyAndHandsChoice = Object.freeze({
+  name: 'Body and fingers',
+  frame: 'Face the camera with your hands and feet in view. Keep your hands apart and bend each knee to start tracking it.',
+  parts: Object.freeze([...bodyTrackingChoice.parts, ...handSelections.bothHands])
+});
+export const isBodySelection = choice => choice === 'bodyPose' || choice === 'bodyAndHands';
 
 export function sideArmAngle(forward, down) {
   const degrees = Math.atan2(forward, down) * 180 / Math.PI;
@@ -91,11 +97,12 @@ const BRIEF_KNEE_GAP_MS = 600;
 export const kneeJoints = {
   leftLeg: ['knee_ext_L'], rightLeg: ['knee_ext_R'], leftLegSide: ['knee_ext_L'], rightLegSide: ['knee_ext_R'],
   leftArmLegSide: ['knee_ext_L'], rightArmLegSide: ['knee_ext_R'],
-  bothKnees: ['knee_ext_L', 'knee_ext_R'], armsAndKnees: ['knee_ext_L', 'knee_ext_R'], bodyPose: ['knee_ext_L', 'knee_ext_R']
+  bothKnees: ['knee_ext_L', 'knee_ext_R'], armsAndKnees: ['knee_ext_L', 'knee_ext_R'],
+  bodyPose: ['knee_ext_L', 'knee_ext_R'], bodyAndHands: ['knee_ext_L', 'knee_ext_R']
 };
 
 export function supportsPartialTake(selection) {
-  return selection === 'bodyPose' || selection === 'armsAndKnees' || selection === 'bothHands' ||
+  return isBodySelection(selection) || selection === 'armsAndKnees' || selection === 'bothHands' ||
     Object.hasOwn(sideLegs, selection);
 }
 
@@ -107,7 +114,8 @@ export function calibratedPose(stored, selection, result, now) {
   if (!keys) return result;
   // A visible arm can move while the knee waits for its second clear bend.
   const pose = {}, joints = {};
-  const frontArms = selection === 'armsAndKnees' || selection === 'bodyPose';
+  const full = isBodySelection(selection);
+  const frontArms = selection === 'armsAndKnees' || full;
   const sideArm = sideArmParts[selection];
   if ((frontArms || sideArm === 'leftArm') && result?.leftArm) pose.leftArm = result.leftArm;
   if (frontArms || sideArm === 'rightArm') {
@@ -122,9 +130,18 @@ export function calibratedPose(stored, selection, result, now) {
       if (Number.isFinite(result?.joints?.[key])) joints[key] = result.joints[key];
     }
   }
-  if (selection === 'bodyPose') {
+  if (full) {
     for (const key of [...Object.values(hipJoints), ...Object.values(hipAbductionJoints), ...Object.values(ankleJoints)]) {
       if (Number.isFinite(result?.joints?.[key])) joints[key] = result.joints[key];
+    }
+  }
+  if (selection === 'bodyAndHands') {
+    if (result?.leftHand) pose.leftHand = result.leftHand;
+    if (result?.rightHand) {
+      pose.rightHand = result.rightHand;
+      for (const key of Object.keys(rightHandTargets)) {
+        if (Number.isFinite(result.joints?.[key])) joints[key] = result.joints[key];
+      }
     }
   }
   for (const key of keys) {
@@ -138,15 +155,15 @@ export function calibratedPose(stored, selection, result, now) {
     }
     state.missingSince = null;
     if (!state.ready) {
-      const usable = -angle >= 45 || (selection === 'bodyPose' && state.calibrated);
+      const usable = -angle >= 45 || (full && state.calibrated);
       state.confirmations = usable ? state.confirmations + 1 : 0;
       state.ready = state.confirmations >= 2;
-      if (state.ready && selection === 'bodyPose') state.calibrated = true;
+      if (state.ready && full) state.calibrated = true;
     }
     if (state.ready) joints[key] = angle;
   }
   if (Object.keys(joints).length) pose.joints = joints;
-  return pose.leftArm || pose.joints ? pose : null;
+  return pose.leftArm || pose.leftHand || pose.rightHand || pose.joints ? pose : null;
 }
 
 // The preview draws only the three points used for an accepted limb.

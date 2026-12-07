@@ -1,7 +1,7 @@
-import {ankleJoints, ankleLimits, bodyTrackingChoice, hipAbductionJoints, hipAbductionLimits, hipJoints, hipLimits,
-  sideArmParts, sideArmFlexLimits, supportsPartialTake, trackingChoices} from './limb-pose.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
-import {TAKE_LIMIT_MS} from './limb-take.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
-import {leftHandTargets, rightHandTargets} from './hand-pose.f33fabea0ce8db6aea6688bced7c1a1e6f18e2d97ad20dc9eeca31511d615368.mjs';
+import {ankleJoints, ankleLimits, bodyAndHandsChoice, bodyTrackingChoice, hipAbductionJoints, hipAbductionLimits, hipJoints, hipLimits,
+  sideArmParts, sideArmFlexLimits, supportsPartialTake, trackingChoices} from './limb-pose.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+import {TAKE_LIMIT_MS} from './limb-take.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+import {leftHandTargets, rightHandTargets} from './hand-pose.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
 
 export const MAX_TAKE_FILE_BYTES = 2 * 1024 * 1024;
 
@@ -9,6 +9,7 @@ const format = 'neurosurge.take';
 const legacyVersion = 1;
 const partialHandVersion = 2;
 const fullBodyVersion = 3;
+const bodyAndHandsVersion = 4;
 const sources = ['camera', 'video', 'pictures'];
 const armSides = ['leftArm', 'rightArm'];
 const jointRanges = {
@@ -156,14 +157,16 @@ function readGeometry(value, wrists) {
 function readTake(value, version) {
   fields(value, ['limb', 'frames', 'count', 'counts', 'duration', 'name'], ['source']);
   const {limb, duration, name} = value;
-  const fullBody = version === fullBodyVersion;
-  requireValue(fullBody ? limb === 'bodyPose' : typeof limb === 'string' && Object.hasOwn(trackingChoices, limb), 'limb selection');
-  const choice = fullBody ? bodyTrackingChoice : trackingChoices[limb];
+  const combined = version === bodyAndHandsVersion;
+  const fullBody = version === fullBodyVersion || combined;
+  requireValue(fullBody ? limb === (combined ? 'bodyAndHands' : 'bodyPose')
+    : typeof limb === 'string' && Object.hasOwn(trackingChoices, limb), 'limb selection');
+  const choice = combined ? bodyAndHandsChoice : fullBody ? bodyTrackingChoice : trackingChoices[limb];
   const fromSide = Object.hasOwn(sideArmParts, limb);
   const poseFormat = {
     rangesByPart: fullBody ? bodyJointRanges : fromSide ? sideJointRanges : jointRanges,
     planeAxis: fullBody ? null : fromSide ? 0 : 2,
-    partialHands: version === partialHandVersion
+    partialHands: version === partialHandVersion || combined
   };
   requireValue(name === choice.name, 'limb name');
   requireValue(inRange(duration, 0, TAKE_LIMIT_MS) && duration > 0, 'duration');
@@ -175,7 +178,7 @@ function readTake(value, version) {
   const frames = [];
   let count = 0;
   for (const frame of value.frames) {
-    fields(frame, ['time', 'pose'], fullBody ? ['expiry'] : ['expiry', 'wrists', 'armGeometry'], 'frame');
+    fields(frame, ['time', 'pose'], version === fullBodyVersion ? ['expiry'] : ['expiry', 'wrists', 'armGeometry'], 'frame');
     const {time} = frame;
     const previous = frames.at(-1);
     requireValue(inRange(time, 0, duration) && time > (previous?.time ?? -1) &&
@@ -219,12 +222,13 @@ function checkedText(text) {
 }
 
 export function encodeNamedTake(name, take) {
-  const version = take?.limb === 'bodyPose' ? fullBodyVersion : partialHandVersion;
+  const version = take?.limb === 'bodyAndHands' ? bodyAndHandsVersion
+    : take?.limb === 'bodyPose' ? fullBodyVersion : partialHandVersion;
   const canonical = readTake(take, version);
   const partial = canonical.frames.some(({pose}) => ['leftHand', 'rightHand'].some(side => pose?.[side] && (
     Object.keys(pose[side]).length < Object.keys(leftHandTargets).length ||
     (side === 'rightHand' && Object.keys(rightHandTargets).some(key => !Object.hasOwn(pose.joints ?? {}, key))))));
-  const payload = {format, version: fullBodyVersion === version || partial ? version : legacyVersion,
+  const payload = {format, version: version !== partialHandVersion || partial ? version : legacyVersion,
     name: readName(name), take: canonical};
   // Preserve signed zero in arm directions. Its sign can change a half-turn
   // interpolation. The validated labels and schema cannot contain this marker.
@@ -242,6 +246,6 @@ export function decodeNamedTake(text) {
     throw new TypeError('Invalid take file JSON.');
   }
   fields(payload, ['format', 'version', 'name', 'take']);
-  requireValue(payload.format === format && [legacyVersion, partialHandVersion, fullBodyVersion].includes(payload.version), 'format or version');
+  requireValue(payload.format === format && [legacyVersion, partialHandVersion, fullBodyVersion, bodyAndHandsVersion].includes(payload.version), 'format or version');
   return {name: readName(payload.name), take: readTake(payload.take, payload.version)};
 }
