@@ -15625,8 +15625,8 @@ export function createScene({
     const constantPixel = camera.isOrthographicCamera ? 2 * playerViewHalfHeight(camera.aspect) / Math.max(1, cssH) : null;
     const worldPixel = constantPixel ?? midDepth * pixel;
     const surge = struck && !reducedMotion;
-    const excursion = burst ? 0.25 : Math.min(surge ? 0.43 : 0.28,
-      Math.max(0.11, (surge ? 112 : 51) * worldPixel));
+    const excursion = burst ? 0.25 : Math.min(surge ? 0.49 : 0.28,
+      Math.max(0.11, (surge ? 125 : 51) * worldPixel));
     if (!strandPath(P, a, b, seed, age, excursion)) return false;
     if (struck) {
       // Ease the two routes away from each other while keeping both contacts exact.
@@ -15660,13 +15660,13 @@ export function createScene({
       const s = i/n, mask = burst ? (1 - 0.8*s*s) : activationWaveMask(s, wave);
       const contact = (1 - s)**12 + .72*s**18;
       const hit = s**13 * impact;
-      const width = burst ? 14.6 - 12.4*s : surge ? 11.8 + 3.2*peak + 12.8*hit : struck ? 7.1 + 6.1*contact : 5.7;
+      const width = burst ? 12.8 - 10.6*s : surge ? 9.9 + 2.6*peak + 9.5*hit : struck ? 7.1 + 6.1*contact : 5.7;
       const hw = (constantPixel ?? Math.max(camera.near, depth)*pixel) * width;
       // A bright front travels along the same channel after it makes contact.
       // It boosts the impact locally without flashing the whole scene.
       const returnFront = returning ? Math.max(0, 1 - Math.abs(s - (1 - returnTime)) * 6.8) * (1 - .6*returnTime) : 0;
-      const strength = burst ? 5.5 - 4.5*s :
-        surge ? 1.78 + .85*contact + 1.7*peak + 8.0*hit + 5.7*returnFront :
+      const strength = burst ? 6.6 - 5.6*s :
+        surge ? 1.89 + .85*contact + 2.4*peak + 10.1*hit + 7.1*returnFront :
         struck ? 1.90 + 1.84*contact : 1.2;
       const gain = depth > camera.near ? strength * level * mask : 0;
       for (let j = 0; j < nA; j++) {
@@ -15712,7 +15712,7 @@ export function createScene({
       electricTip[0] = electricRoot[0] + reach*(.49*dx/r + a*cw[0] + b*cw[4]);
       electricTip[1] = electricRoot[1] + reach*(.49*dy/r + a*cw[1] + b*cw[5]);
       electricTip[2] = electricRoot[2] + reach*(.49*dz/r + a*cw[2] + b*cw[6]);
-      const charge = 1.92*level*phase.opacity;
+      const charge = 2.16*level*phase.opacity;
       if (!emitStrand(buf, electricRoot, electricTip, seed+index, age, charge, 2, hue, true)) continue;
       // A side fork grows from the already visible channel and ends in free space.
       // Only the main strand joins the motor area to each body.
@@ -15829,7 +15829,9 @@ export function createScene({
               const material = mirrorSide ? shadeMatOf(target.mirror) : m ? m.mat : b.face ? shadeMatOf(b.inPlace) : b.material;
               mappedLight.connect(regionId,link.actionId,id,mirrorSide?'mirror':'player',e.rec.material,material,hue,level);
               const arrival = Math.max(0,age-strikeTravelSeconds);
-              const spill = Math.min(1,30*arrival) * Math.max(0,1-arrival/.44)**1.7 * Math.min(1,level);
+              const impact = 1.36 * Math.max(0,1-arrival/.17)**1.25;
+              const afterglow = .48 * Math.max(0,1-arrival/.40)**1.7;
+              const spill = Math.min(1,58*arrival) * (impact+afterglow) * Math.min(1,level);
               room.lightDischarge?.(targetPoint, mirrorSide, spill);
             }
             glowState.beamLast = { lengthM: Math.hypot(...targetPoint.map((v,i) => v-keyRoot[i])),

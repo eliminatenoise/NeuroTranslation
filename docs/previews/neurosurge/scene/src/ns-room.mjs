@@ -220,18 +220,28 @@ const EXAM_FACES = (() => {
     panel(leg-.046,leg+.046,floor+.013,floor+.095,cartZ+.03,'#101b20','#253436','trolley wheel');
   }
   // Keep the hanging saline bag in view alongside the monitor.
-  const stand = .69, standZ = -2.11;
-  casework(stand-.013,stand+.013,floor+.037,1.12,standZ-.013,standZ,
+  const stand = 1.55, standZ = -1.96;
+  casework(stand-.010,stand+.010,floor+.060,.714,standZ-.013,standZ,
     ['#829991','#4b635c','#7b9687'],'stand metal');
-  casework(stand-.133,stand+.106,1.105,1.128,standZ-.014,standZ+.005,
+  casework(stand-.154,stand+.085,.706,.728,standZ-.014,standZ+.005,
     ['#7d9084','#384a45','#829688'],'stand metal');
-  casework(stand-.131,stand-.044,.829,1.061,standZ-.039,standZ+.014,
-    ['#7a9489','#506e62','#6a8276'],'saline bag');
-  panel(stand-.12,stand-.055,.906,.942,standZ+.016,'#a8af96','#749288','saline label');
-  panel(stand-.091,stand-.087,.608,.83,standZ+.015,'#9ba98e','#586d60','saline line');
-  face([[stand-.091,.609,standZ+.016],[stand-.087,.609,standZ+.016],
-         [stand-.045,.477,standZ+.017],[stand-.049,.477,standZ+.017]],
+  casework(stand+.038,stand+.121,.456,.664,standZ-.039,standZ+.014,
+    ['#7e9687','#506e62','#9ca897'],'saline bag');
+  panel(stand+.077,stand+.083,.659,.715,standZ+.015,'#a4b2a4','#6b8175','stand metal');
+  panel(stand+.044,stand+.115,.466,.529,standZ+.016,'#628b83','#8da795','wired glass');
+  panel(stand+.049,stand+.111,.526,.558,standZ+.017,'#d4d8bd','#9caba0','saline label');
+  panel(stand+.044,stand+.115,.643,.650,standZ+.016,'#c4c7a9','#859e8f','enamel trim');
+  panel(stand+.077,stand+.083,.249,.458,standZ+.015,'#9ba98e','#586d60','saline line');
+  face([[stand+.077,.250,standZ+.016],[stand+.083,.250,standZ+.016],
+         [stand+.130,.127,standZ+.017],[stand+.124,.127,standZ+.017]],
     [0,0,1],'#9ba98e','#586d60','saline line');
+  casework(stand-.14,stand+.14,floor+.039,floor+.060,standZ-.015,standZ+.018,
+    ['#546461','#36463e','#65736b'],'stand metal');
+  casework(stand-.015,stand+.015,floor+.039,floor+.064,standZ-.121,standZ+.123,
+    ['#546461','#36463e','#65736b'],'stand metal');
+  for (const [x,z] of [[stand-.118,standZ],[stand+.118,standZ],[stand,standZ+.105]])
+    casework(x-.018,x+.018,floor+.006,floor+.041,z-.012,z+.015,
+      ['#232a28','#1e2826','#374845'],'stand caster');
   for(const y of [floor+.22,-.105,.145]){
     flat(trolley-.306,trolley+.306,cartZ-.39,cartZ+.036,y,'#526457','#344746','trolley tray');
     panel(trolley-.306,trolley+.306,y-.033,y,cartZ+.037,'#182629','#485552','tray lip');
@@ -280,7 +290,7 @@ const EXAM_FACES = (() => {
   }
   casework(trayLeft+.095,trayRight-.123,trayY+.003,trayY+.032,trayBack+.047,trayFront-.068,
     ['#617d70','#4b6b5c','#b6c4a9'],'instrument pan');
-  flat(trayLeft+.128,trayRight-.151,trayBack+.062,trayFront-.085,trayY+.033,'#42594f','#8a9b8c','pan inset');
+  flat(trayLeft+.128,trayRight-.151,trayBack+.062,trayFront-.085,trayY+.033,'#596e5f','#9ba89a','pan inset');
 
   // The folded linen and small tools cast their own edges across the top shelf.
   const linenLeft=trayLeft+.035, linenRight=trayLeft+.145;
@@ -291,6 +301,22 @@ const EXAM_FACES = (() => {
     flat(left,right,z,z+.007,trayY+.035,'#99a491','#b2b49f','tool metal');
     flat(right-.032,right,z-.005,z+.011,trayY+.037,'#444c43','#7c826f','tool grip');
   }
+  // A shallow enamel basin and rolled towels are visible on the lower shelf.
+  const bowlX=trayLeft+.16, bowlZ=trayFront-.085, shelf=trayY-.38;
+  const basin=(width,length,y)=>Array.from({length:20},(_,i)=>{
+    const a=i*Math.PI/10;
+    return [bowlX+width*Math.cos(a),y,bowlZ+length*Math.sin(a)];
+  });
+  const bowlFoot=basin(.083,.049,shelf+.006), bowlRim=basin(.105,.067,shelf+.054);
+  for(let i=0;i<bowlRim.length;i++){
+    const j=(i+1)%bowlRim.length, a=(i+.5)*Math.PI/10;
+    face([bowlFoot[i],bowlFoot[j],bowlRim[j],bowlRim[i]], [Math.cos(a),.13,Math.sin(a)],
+      '#b4baac','#757c71','basin enamel');
+  }
+  face([...bowlRim],[0,1,0],'#c7cbbc','#89948b','basin enamel');
+  face(basin(.094,.056,shelf+.055),[0,1,0],'#687a70','#919d91','basin enamel');
+  casework(trayRight-.21,trayRight-.042,shelf+.008,shelf+.053,trayBack+.04,trayFront-.043,
+    ['#ada78b','#656856','#979580'],'folded cloth');
 
   // The jointed examination light has deep glass, a brushed rim and separate reflectors.
   const lamp = [-1.04,.65,-1.44];
@@ -435,7 +461,9 @@ function examBackdrop(THREE,uniforms,fixed) {
     const vinyl = f.name === 'pad' || f.name === 'pad bevel';
     const cloth = f.name === 'privacy curtain' || f.name === 'folded cloth';
     polish.push(luminous?0:glazed?.92:steel?.82:vinyl?.43:f.name==='terrazzo'?.52:.08);
-    finish.push(luminous ? 0 : vinyl ? 1 : steel ? 2 : f.name === 'terrazzo' ? 3 : glazed ? 4 : cloth ? 5 : 0);
+    const enamel = /enamel|glazed tile/.test(f.name);
+    finish.push(luminous ? 0 : vinyl ? 1 : steel ? 2 : f.name === 'terrazzo' ? 3 :
+      enamel ? 6 : glazed ? 4 : cloth ? 5 : f.name === 'plaster' ? 7 : 0);
   }
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
@@ -471,8 +499,9 @@ float mottled(vec3 p){
 }
 float spill(vec4 strike){
   vec3 d=roomPoint+vec3(0.,uRoom.w,0.)-strike.xyz;
-  float r=dot(d*vec3(1.1,.65,1.),d*vec3(1.1,.65,1.));
-  return strike.w/(1.+14.*r+55.*r*r);
+  float r=dot(d,d);
+  float facing=.24+.76*max(0.,dot(roomNormal,-d)*inversesqrt(max(r,.0001)));
+  return strike.w*facing/(1.+8.*r+42.*r*r);
 }
 void main(){
   float grain=fleck(floor(roomPoint*210.0))-.5;
@@ -494,9 +523,16 @@ void main(){
   } else if(roomFinish.z>2.5 && roomFinish.z<3.5) {
     float chip=step(.83,fleck(vec3(floor(plane*67.),0.)));
     materialGrain=.74*wear+.53*detail*(chip-.17)-.40*broadWear;
-  } else if(roomFinish.z>4.5) {
+  } else if(roomFinish.z>4.5 && roomFinish.z<5.5) {
     float weave=mottled(surface*vec3(180.,36.,1.))-.5;
     materialGrain=.32*wear+.42*detail*weave-.30*broadWear;
+  } else if(roomFinish.z>5.5) {
+    // Damp runs break up the old paint without moving with the player's view.
+    float damp=smoothstep(.43,.78,mottled(surface*vec3(17.,1.7,1.)));
+    float worn=smoothstep(.53,.74,mottled(surface*12.5)+.20*damp);
+    float lower=1.-smoothstep(.09,1.42,roomPoint.y);
+    float paint=.38*wear+.30*grain*detail-.68*damp*lower-.37*worn;
+    materialGrain=roomFinish.z<6.5 ? paint : .42*paint-.54*damp;
   }
   float dirty=clamp(1.+roomFinish.x*materialGrain,.42,1.28);
   float discharge=0.;
@@ -525,12 +561,12 @@ void main(){
   vec3 ambient=examColour*dirty*mix(1.,.61 + .26*lowWall + .13*alcove,roomFinish.x)*(1.-.64*floorShadow);
   // Dark grout and corners let the aged porcelain and steel carry the light.
   float nearFloor=1.-smoothstep(.0,.32,roomPoint.y+.83);
-  float wallEdge=smoothstep(1.20,2.90,abs(roomPoint.x))*.29+nearFloor*.17;
+  float wallEdge=smoothstep(1.20,2.90,abs(roomPoint.x))*.40+nearFloor*.20;
   ambient*=1.-wallEdge;
   vec2 floorPool=(roomPoint.xz-vec2(-.58,-.47))*vec2(1.44,.75);
   float warmPool=exp(-dot(floorPool,floorPool))*max(0.,roomNormal.y);
   float floorGloss=(.32+.68*pow(max(dot(roomNormal,halfVector),0.),6.))*smoothstep(.18,.91,roomFinish.y);
-  vec3 lampPool=warmPool*floorGloss*vec3(.115,.067,.026);
+  vec3 lampPool=warmPool*floorGloss*vec3(.129,.075,.027);
   // Uneven glaze carries a sliver of the surgical light across the tile and steel.
   float glazedWear=1.-smoothstep(.55,.90,mottled(surface*vec3(10.,37.,1.)));
   reflection*=.74+.26*glazedWear;
@@ -540,10 +576,13 @@ void main(){
   float porcelain=polished*backStrip*max(0.,roomNormal.z)*
     smoothstep(.51,1.0,dot(roomNormal,normalize(eye)));
   vec3 reflected=(roomFinish.x+.45*roomFinish.y)*
-    (lampBounce*vec3(.208,.125,.057)+hallBounce*vec3(.014,.038,.050)+
-    pilotBounce*vec3(.034,.005,.0012)+discharge*vec3(.19,.46,.84));
+    (lampBounce*vec3(.219,.127,.052)+hallBounce*vec3(.012,.050,.053)+
+    pilotBounce*vec3(.052,.009,.0016)+discharge*vec3(.19,.46,.84));
   reflected+=porcelain*vec3(.019,.041,.042);
-  gl_FragColor=vec4(ambient+reflection+reflected+lampPool,1.);
+  vec2 wallFalloff=max(vec2(0.),vec2(.75,.61)-abs(roomPoint.xy-vec2(-1.13,.35)));
+  float warmWall=min(1.,4.*wallFalloff.x*wallFalloff.y);
+  vec3 wallLight=warmWall*max(0.,roomNormal.z)*max(0.,roomFinish.x-.20)*vec3(.031,.016,.004);
+  gl_FragColor=vec4(ambient+reflection+reflected+lampPool+wallLight,1.);
 #include <colorspace_fragment>
 }`});
   material.depthFunc=THREE.LessEqualDepth;
