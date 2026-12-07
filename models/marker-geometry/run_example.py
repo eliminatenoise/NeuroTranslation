@@ -16,7 +16,10 @@ def main():
     input_path, output_path = results / "example.npz", results / "forecast.npz"
     subprocess.run([sys.executable, str(HERE / "make_example.py"), str(input_path)], check=True)
     subprocess.run([sys.executable, str(HERE / "marker_forecast.py"), str(input_path), str(output_path)], check=True)
-    print(f"Saved the four example forecasts to {results}.")
+    history_path, correction_path = results / "eight.npz", results / "eight-forecast.npz"
+    subprocess.run([sys.executable, str(HERE / "make_example.py"), str(history_path), "--observations", "8"], check=True)
+    subprocess.run([sys.executable, str(HERE / "marker_correction.py"), str(history_path), str(correction_path)], check=True)
+    print(f"Saved both example recordings and their forecasts to {results}.")
 
 
 if __name__ == "__main__":
