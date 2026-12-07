@@ -15564,6 +15564,7 @@ export function createScene({
     return k;
   }
   const electricTip = [0,0,0], electricRoot = [0,0,0], keyRoot = [0,0,0];
+  const forkRoot = [0,0,0], forkTip = [0,0,0];
   const connectedOwn = new Map(), connectedMirror = new Map(), dischargedOwn = new Set(), dischargedMirror = new Set();
   const activeStrikes = new Map();
   const areaStrikeStart = id => powerUpSettled.has(id) ? -Infinity : powerUp.byArea.get(id)?.strikeAt ?? -Infinity;
@@ -15579,12 +15580,12 @@ export function createScene({
         - ((a[1]+b[1])*0.5-cam.y)*cw[9] - ((a[2]+b[2])*0.5-cam.z)*cw[10]);
     const constantPixel = camera.isOrthographicCamera ? 2 * playerViewHalfHeight(camera.aspect) / Math.max(1, cssH) : null;
     const worldPixel = constantPixel ?? midDepth * pixel;
-    const excursion = burst ? 0.093 : Math.min(0.19, Math.max(0.078, 32 * worldPixel));
+    const excursion = burst ? 0.104 : Math.min(0.22, Math.max(0.091, 36 * worldPixel));
     if (!strandPath(P, a, b, seed, age, excursion)) return false;
     if (struck) {
       // Ease the two routes away from each other while keeping both contacts exact.
       const mirrorSide = buf === beamMirror;
-      const bow = Math.min(0.17, midDepth * 0.05, worldPixel * 48) * (mirrorSide ? 1 : -1);
+      const bow = Math.min(0.20, midDepth * 0.06, worldPixel * 55) * (mirrorSide ? 1 : -1);
       for (let i = 1; i < n; i++) {
         const s = i / n, shift = bow * Math.sin(Math.PI * s);
         P[3*i] += shift*cw[0]; P[3*i+1] += shift*cw[1]; P[3*i+2] += shift*cw[2];
@@ -15592,6 +15593,7 @@ export function createScene({
     }
     reserveStrand(buf);
     const start = buf.n * buf.verts;
+    const peak = struck && !reducedMotion ? Math.max(0, 1-Math.abs(age-.21)/.19) : 0;
     for (let i = 0; i <= n; i++) {
       const k = i*3, prev = Math.max(0,i-1)*3, next = Math.min(n,i+1)*3;
       const x = P[k], y = P[k+1], z = P[k+2], vx = x-cam.x, vy = y-cam.y, vz = z-cam.z;
@@ -15606,9 +15608,9 @@ export function createScene({
       const depth = -(vx*cw[8]+vy*cw[9]+vz*cw[10]);
       const s = i/n, mask = burst ? (1 - 0.8*s*s) : activationWaveMask(s, wave);
       const contact = (1 - s)**8 + .62*s**8;
-      const width = burst ? 8.5 - 5.7*s : struck ? 5.8 + 8.7*contact : 7.4;
+      const width = burst ? 7.6 - 5.3*s : struck ? 6.0 + 5.7*contact + 5.4*peak : 5.7;
       const hw = (constantPixel ?? Math.max(camera.near, depth)*pixel) * width;
-      const strength = burst ? 3.6 : struck ? 2.65 + 2.0*contact : 1.2;
+      const strength = burst ? 4.0 : struck ? 2.35 + 2.25*contact + 1.80*peak : 1.2;
       const gain = depth > camera.near ? strength * level * mask : 0;
       for (let j = 0; j < nA; j++) {
         const v = start + i*nA + j, r = across[j]*hw, light = gain*STRAND.profile[j];
@@ -15646,13 +15648,25 @@ export function createScene({
       const halfHeight = camera.isOrthographicCamera ? playerViewHalfHeight(camera.aspect)
         : Math.tan(camera.fov*DEG/2)*Math.max(camera.near,depth);
       const pixel = 2*halfHeight/Math.max(1,cssH);
-      const reach = Math.min(.35, Math.max(.125, r*2.2, 43*pixel)) * phase.reach;
+      const reach = Math.min(.41, Math.max(.14, r*2.4, 51*pixel)) * phase.reach;
       const angle = i * 2.399963 + (seed % 360) * DEG;
       const a = 0.77 * Math.cos(angle), b = 0.77 * Math.sin(angle);
       electricTip[0] = electricRoot[0] + reach*(.49*dx/r + a*cw[0] + b*cw[4]);
       electricTip[1] = electricRoot[1] + reach*(.49*dy/r + a*cw[1] + b*cw[5]);
       electricTip[2] = electricRoot[2] + reach*(.49*dz/r + a*cw[2] + b*cw[6]);
-      emitStrand(buf, electricRoot, electricTip, seed+index, age, 1.44*level*phase.opacity, 2, hue, true);
+      const charge = 1.44*level*phase.opacity;
+      if (!emitStrand(buf, electricRoot, electricTip, seed+index, age, charge, 2, hue, true)) continue;
+      // A side fork grows from the already visible channel and ends in free space.
+      // Only the main strand joins the motor area to each body.
+      if (i >= 3 || phase.reach < .52) continue;
+      const joint = Math.floor(buf.segments * (.43 + .09 * i));
+      pointAt(buf.path, joint, forkRoot);
+      const sweep = reach * (i % 2 ? -.53 : .53);
+      for (let axis = 0; axis < 3; axis++) {
+        forkTip[axis] = forkRoot[axis] + (electricTip[axis] - forkRoot[axis]) * .58 +
+          sweep * (-b * cw[axis] + a * cw[4 + axis]);
+      }
+      emitStrand(buf, forkRoot, forkTip, seed+index+413, age, charge*.63, 2, hue, true);
     }
   }
   const targetPoint = [0,0,0];
@@ -15735,6 +15749,8 @@ export function createScene({
             if (active) {
               const material = mirrorSide ? shadeMatOf(target.mirror) : m ? m.mat : b.face ? shadeMatOf(b.inPlace) : b.material;
               mappedLight.connect(regionId,link.actionId,id,mirrorSide?'mirror':'player',e.rec.material,material,hue,level);
+              const spill = Math.min(1, 14*Math.max(0,age)) * Math.max(0, 1-age/.47) * Math.min(1,level);
+              room.lightDischarge?.(targetPoint, mirrorSide, spill);
             }
             glowState.beamLast = { lengthM: Math.hypot(...targetPoint.map((v,i) => v-keyRoot[i])),
               keyPoints: nk, musclePoints: n, segments: STRAND.segments };
@@ -15879,6 +15895,7 @@ export function createScene({
     // live play and QA step frames). A link that leaves the list is gone at once (it is below GLOW_LINK.minLevel then).
     glowState.eased.clear();
     mappedLight.begin();
+    room.beginDischarge?.();
     glowOwn.n = 0; glowMirror.n = 0; beamOwn.n = 0; beamMirror.n = 0;
     const nowS = powerUpNow();
     const eyeAge = nowS - eyeStart;
@@ -16032,6 +16049,7 @@ export function createScene({
   }
   function resetElectricity() {
     eyeStart = grasp.start = -Infinity; eyeCharge.value.set(0, 0);
+    room.beginDischarge?.();
     grasp.capture = false; grasp.held = false; grasp.seq = -1; grasp.flying.length = 0;
     for (const c of powerUp.byArea.values()) {
       c.t0 = c.offAt = -1e4; c.strikeAt = -Infinity; c.on = false;
