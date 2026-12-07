@@ -506,8 +506,25 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     }
     examRamps.set(face,ramp);return ramp;
   }
-  // Rasterize a convex projected face by filling contiguous native-pixel spans.
-  function roomFaceSpans(points,ramp,y0,y1,target) {
+  // Screen-space depth is affine across the projected face. Test room surfaces
+  // against each other before the anatomy gets its own depth pass.
+  function roomFaceSpans(points,ramp,y0,y1,target,depthTest) {
+    const [originX, originY, originDepth] = points[0];
+    let depthX, depthY;
+    if (depthTest) {
+      for (let i = 1; i < points.length - 1; i++) {
+        const a = points[i], b = points[i + 1];
+        const ax = a[0] - originX, ay = a[1] - originY;
+        const bx = b[0] - originX, by = b[1] - originY;
+        const determinant = ax * by - ay * bx;
+        if (Math.abs(determinant) < 1e-7) continue;
+        const az = a[2] - originDepth, bz = b[2] - originDepth;
+        depthX = (az * by - ay * bz) / determinant;
+        depthY = (ax * bz - az * bx) / determinant;
+        break;
+      }
+      if (depthX === undefined) return;
+    }
     const edges=[];
     let bottom=h,top=0;
     for(let i=0;i<points.length;i++){
@@ -523,10 +540,23 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
       let left=w,right=0;
       for(const e of edges)if(y>=e.lo&&y<e.hi){left=Math.min(left,e.x);right=Math.max(right,e.x);e.x+=e.step;}
       const start=Math.max(0,Math.ceil(left-.5)),end=Math.min(w,Math.ceil(right-.5));
-      if(start<end)target.fill(ramp[Math.max(0,Math.min(ramp.length-1,Math.round((y+.5-y0)*shade)))],y*w+start,y*w+end);
+      if (start >= end) continue;
+      const colour = ramp[Math.max(0, Math.min(ramp.length - 1, Math.round((y + .5 - y0) * shade)))];
+      const row = y * w;
+      if (!depthTest) {
+        target.fill(colour, row + start, row + end);
+        continue;
+      }
+      let depth = originDepth + depthX * (start + .5 - originX) + depthY * (y + .5 - originY);
+      for (let pixel = row + start; pixel < row + end; pixel++, depth += depthX) {
+        if (depth >= zbuf[pixel]) continue;
+        target[pixel] = colour;
+        zbuf[pixel] = depth;
+      }
     }
   }
   let examCache = null;
+  const examProjection = new THREE.Matrix4();
   const examFallback=roomRamp({colors:['#10191c']})[0];
   function paintExam(scene,camera) {
     let room=examScenes.get(scene);
@@ -536,7 +566,8 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     }
     if(!room)return false;
     const support=room.uniforms.uRoom.value.w;
-    const clip=room.uniforms.uExamClip?.value.elements||pv.elements;
+    const clip=room.uniforms.uExamClip?.value.elements ||
+      examProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).elements;
     const eye=room.uniforms.uRoomEye?.value||camera.position;
     const parallel = camera.isOrthographicCamera && !room.uniforms.uExamClip;
     const cameraBack = camera.matrixWorld.elements;
@@ -546,41 +577,44 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     }
     const pixels=examCache?.pixels.length===w*h?examCache.pixels:new Uint32Array(w*h);
     pixels.fill(examFallback);
+    zbuf.fill(Infinity);
     const project=([x,y,z])=>{
       y+=support;
       return [clip[0]*x+clip[4]*y+clip[8]*z+clip[12],clip[1]*x+clip[5]*y+clip[9]*z+clip[13],
-              parallel ? cameraBack[8]*(eye.x-x)+cameraBack[9]*(eye.y-y)+cameraBack[10]*(eye.z-z)
-                : clip[3]*x+clip[7]*y+clip[11]*z+clip[15]];
+              clip[2]*x+clip[6]*y+clip[10]*z+clip[14],clip[3]*x+clip[7]*y+clip[11]*z+clip[15]];
     };
     for(const f of room.faces) {
       const n=f.normal,a=f.points[0];
       const facing = parallel ? n[0]*cameraBack[8]+n[1]*cameraBack[9]+n[2]*cameraBack[10]
         : n[0]*(eye.x-a[0])+n[1]*(eye.y-support-a[1])+n[2]*(eye.z-a[2]);
       if(facing<=0)continue;
-      const points=f.points.map(project), near=Math.max(.001,camera.near);
+      const points=f.points.map(project);
       const clipped=[];
       for(let i=0;i<points.length;i++){
         const a=points[i], b=points[(i+1)%points.length];
-        if(a[2]>=near)clipped.push(a);
-        if((a[2]>=near)!==(b[2]>=near)){
-          const t=(near-a[2])/(b[2]-a[2]);
-          clipped.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),near]);
+        const az = a[2] + a[3], bz = b[2] + b[3];
+        if(az>=0)clipped.push(a);
+        if((az>=0)!==(bz>=0)){
+          const t=az/(az-bz);
+          clipped.push(a.map((value, axis) => value + t * (b[axis] - value)));
         }
       }
       if(clipped.length<3)continue;
-      const xy=p=>{ const k=parallel?1:p[2]; return [(p[0]/k+1)*w*.5,(1-p[1]/k)*h*.5]; };
+      const xy=p=>[(p[0]/p[3]+1)*w*.5,(1-p[1]/p[3])*h*.5,p[2]/p[3]];
       const ramp=roomRamp(f);
       let y0=0,y1=0;
       if(ramp.length>1) {
         let n0=0,n1=0;
         for(let i=0;i<points.length;i++){
-          if(points[i][2]<near)continue;
+          if(points[i][2]+points[i][3]<0)continue;
           const y=xy(points[i])[1];
           if(f.colors[i]===f.colors[0]){y0+=y;n0++;}else{y1+=y;n1++;}
         }
         if(n0&&n1){y0/=n0;y1/=n1;}else{y0=0;y1=0;}
       }
-      roomFaceSpans(clipped.map(xy),ramp,y0,y1,pixels);
+      // The shell of the room lies behind all the fixtures. Paint its native
+      // spans directly and spend the depth comparisons where fixtures overlap.
+      roomFaceSpans(clipped.map(xy),ramp,y0,y1,pixels,!f.enclosure);
     }
     examCache={scene,w,h,support,clip:Array.from(clip),pixels};
     packedPixels.set(pixels);return true;
@@ -1042,7 +1076,7 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
       }
     } else addJob(o, g, total, o.matrixWorld, false, 0, 0, white);
   }
-  function render(scene, camera) {
+  function render(scene, camera, backdrop = camera) {
     if (!image && !resize(canvas.clientWidth || 1, canvas.clientHeight || 1, 1)) return;
     if (scene.matrixWorldAutoUpdate) scene.updateMatrixWorld();
     if (!camera.parent && camera.matrixWorldAutoUpdate) camera.updateMatrixWorld();
@@ -1064,7 +1098,7 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     }
     area();
     if (api.autoClear) {
-      const paintedRoom = paintExam(scene,camera);
+      const paintedRoom = paintExam(scene,backdrop);
       clear(!paintedRoom, true, scene.background?.isColor ? scene.background : clearFallback);
       if(!paintedRoom)applyBackground(scene);
       diagnostics.visiblePixels = 0;

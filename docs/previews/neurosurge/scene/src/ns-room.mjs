@@ -12,6 +12,7 @@ const INSPECTION = Object.freeze({
 const EXAM_ROOM = Object.freeze({ halfWidth: 0.455, halfLength: 1.08, centreZ: -0.72, supportY: -0.60, floor: -0.83 });
 const EXAM_FACES = (() => {
   const faces = [];
+  let enclosure = true;
   const face = (points, normal, tone, far = tone, name = 'wall') => {
     const [a,b,c] = points, ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
     const order=(uy*vz-uz*vy)*normal[0]+(uz*vx-ux*vz)*normal[1]+(ux*vy-uy*vx)*normal[2];
@@ -29,7 +30,7 @@ const EXAM_FACES = (() => {
     const lit = shade(tone,0), shaded = shade(far,2);
     const colors=points.map((_,i)=>i<2?lit:shaded);
     if(order<0){points.reverse();colors.reverse();}
-    faces.push({points,normal,colors,name});
+    faces.push({points,normal,colors,name,enclosure});
   };
   const flat=(x0,x1,z0,z1,y,tone,far,name)=>face([[x0,y,z1],[x1,y,z1],[x1,y,z0],[x0,y,z0]],[0,1,0],tone,far,name);
   const floor=EXAM_ROOM.floor, x=3.25,z=2.82, ceiling=2.18;
@@ -88,6 +89,8 @@ const EXAM_FACES = (() => {
     sidePanel(wallX,-z,z,tileTop-.055,tileTop+.015,'#232f2e','#485850','bumper rail');
   }
 
+  // The room's opaque envelope ends here. Every fitting below is inside it.
+  enclosure = false;
   // Patient-transfer doors with round observation windows and scuffed kick plates.
   const doorway=0, frame=back+.05;
   casework(doorway-.91,doorway+.91,floor,1.407,back+.02,frame,
@@ -150,6 +153,33 @@ const EXAM_FACES = (() => {
   }
   panel(2.26,2.343,.788,.802,viewerZ+.015,'#304e48','#3a514a','viewer controls');
   panel(2.312,2.331,.791,.8,viewerZ+.018,'#80a483','#42635b','standby light');
+
+  // The scrub sink and its pipework are visible on a right turn.
+  const basinL=1.86, basinR=2.77, basinBack=back+.09, basinFront=back+.48, basinY=.115;
+  casework(basinL,basinR,basinY-.16,basinY-.017,basinBack,basinFront,
+    ['#64796c','#394a46','#b6bead'],'basin metal');
+  panel(basinL,basinR,basinY+.012,basinY+.108,basinBack+.009,'#8eaa95','#556d62','enamel trim');
+  for (const [lo,hi,z0,z1] of [
+    [basinL,basinR,basinBack,basinBack+.054],
+    [basinL,basinR,basinFront-.039,basinFront],
+    [basinL,basinL+.041,basinBack+.052,basinFront-.034],
+    [basinR-.041,basinR,basinBack+.052,basinFront-.034],
+  ]) flat(lo,hi,z0,z1,basinY,'#b1bdac','#788e81','basin metal');
+  flat(basinL+.06,basinR-.06,basinBack+.074,basinFront-.059,basinY-.014,
+    '#526f65','#334f47','basin metal');
+  panel(basinL+.009,basinR-.009,basinY-.025,basinY-.015,basinFront+.002,
+    '#a8b8a9','#546c63','basin metal');
+  for (const tapX of [2.12,2.48]) {
+    const spoutBack=basinBack+.063;
+    casework(tapX-.012,tapX+.012,basinY+.005,basinY+.216,spoutBack-.011,spoutBack+.011,
+      ['#a6bcaa','#677d71','#dae4cc'],'tap metal');
+    casework(tapX-.012,tapX+.012,basinY+.192,basinY+.216,spoutBack,spoutBack+.128,
+      ['#abbfaf','#52695f','#c9d4c1'],'tap metal');
+    casework(tapX-.012,tapX+.012,basinY+.16,basinY+.214,spoutBack+.109,spoutBack+.131,
+      ['#97ab9d','#597166','#c6d1bf'],'tap metal');
+  }
+  casework(2.29,2.326,floor+.38,basinY-.144,basinBack+.13,basinBack+.166,
+    ['#5f7368','#3e5750','#7d9083'],'basin pipe metal');
 
   // A wall cabinet, pleated curtain and instruments flank the central sightline.
   const cabinet=-1.42, cabinetZ=back+.19;
@@ -464,9 +494,19 @@ void main(){
   float lowWall=smoothstep(-.77,-.38,roomPoint.y);
   float alcove=exp(-dot(roomPoint.xz*vec2(.65,.42),roomPoint.xz*vec2(.65,.42)));
   vec3 ambient=examColour*dirty*mix(1.,.61 + .26*lowWall + .13*alcove,roomFinish.x)*(1.-.64*floorShadow);
+  // Dark grout and corners let the aged porcelain and steel carry the light.
+  float nearFloor=1.-smoothstep(.0,.32,roomPoint.y+.83);
+  float wallEdge=smoothstep(2.55,3.24,abs(roomPoint.x))*.15+nearFloor*.09;
+  ambient*=1.-wallEdge;
+  float polished=roomFinish.y*roomFinish.y;
+  float backStrip=exp(-dot((roomPoint.xy-vec2(.64,.56))*vec2(.81,4.9),
+                            (roomPoint.xy-vec2(.64,.56))*vec2(.81,4.9)));
+  float porcelain=polished*backStrip*max(0.,roomNormal.z)*
+    smoothstep(.51,1.0,dot(roomNormal,normalize(eye)));
   vec3 reflected=(roomFinish.x+.45*roomFinish.y)*
     (lampBounce*vec3(.179,.108,.055)+hallBounce*vec3(.012,.053,.074)+
-    pilotBounce*vec3(.034,.005,.0012)+discharge*vec3(.17,.37,.72));
+    pilotBounce*vec3(.034,.005,.0012)+discharge*vec3(.19,.46,.84));
+  reflected+=porcelain*vec3(.019,.041,.042);
   gl_FragColor=vec4(ambient+reflection+reflected,1.);
 #include <colorspace_fragment>
 }`});

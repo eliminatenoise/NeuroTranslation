@@ -5530,10 +5530,29 @@ export function createScene({
   const room = createRoom({ THREE, reducedMotion });
   scene.add(room.group);
   const roomScene = new THREE.Scene();
+  // The theatre recedes from the same viewing point as the anatomy. Match the
+  // two projections at the operating table so looking around cannot move the
+  // rig or change the screen scale used for picking and limb control.
+  const theatreCamera = new THREE.PerspectiveCamera(45, 1, 0.06, 24);
+  function theatreView() {
+    if (!camera.isOrthographicCamera) return camera;
+    const tableDistance = 2.76;
+    const fov = 2 * Math.atan(1 / (camera.projectionMatrix.elements[5] * tableDistance)) / DEG;
+    if (theatreCamera.aspect !== camera.aspect || theatreCamera.fov !== fov) {
+      theatreCamera.aspect = camera.aspect;
+      theatreCamera.fov = fov;
+      theatreCamera.updateProjectionMatrix();
+    }
+    theatreCamera.position.copy(camera.position);
+    theatreCamera.quaternion.copy(camera.quaternion);
+    theatreCamera.updateMatrixWorld();
+    return theatreCamera;
+  }
   function renderWorld() {
+    const backdrop = theatreView();
     if (renderer.isCanvasSceneRenderer) {
       if (room.group.parent !== scene) scene.add(room.group);
-      renderer.render(scene, camera);
+      renderer.render(scene, camera, backdrop);
       return;
     }
     // Let room props occlude one another. The separately drawn room never masks the anatomy.
@@ -5541,7 +5560,7 @@ export function createScene({
     const background = scene.background, autoClear = renderer.autoClear;
     roomScene.background = background;
     try {
-      renderer.render(roomScene, camera);
+      renderer.render(roomScene, backdrop);
       renderer.clearDepth();
       renderer.autoClear = false;
       scene.background = null;
@@ -15593,6 +15612,7 @@ export function createScene({
   const activeStrikes = new Map();
   const areaStrikeStart = id => powerUpSettled.has(id) ? -Infinity : powerUp.byArea.get(id)?.strikeAt ?? -Infinity;
   const electricBlue = [0.19, 0.61, 1.0];
+  const strikeTravelSeconds = 0.075;
 
   /** Write one uninterrupted soft-edged ribbon around one jagged spatial path. */
   function emitStrand(buf, a, b, seed, age, level, wave, hue, burst = false, struck = false) {
@@ -15605,8 +15625,8 @@ export function createScene({
     const constantPixel = camera.isOrthographicCamera ? 2 * playerViewHalfHeight(camera.aspect) / Math.max(1, cssH) : null;
     const worldPixel = constantPixel ?? midDepth * pixel;
     const surge = struck && !reducedMotion;
-    const excursion = burst ? 0.25 : Math.min(surge ? 0.41 : 0.28,
-      Math.max(0.11, (surge ? 100 : 51) * worldPixel));
+    const excursion = burst ? 0.25 : Math.min(surge ? 0.49 : 0.28,
+      Math.max(0.11, (surge ? 124 : 51) * worldPixel));
     if (!strandPath(P, a, b, seed, age, excursion)) return false;
     if (struck) {
       // Ease the two routes away from each other while keeping both contacts exact.
@@ -15621,6 +15641,8 @@ export function createScene({
     reserveStrand(buf);
     const start = buf.n * buf.verts;
     const peak = surge ? Math.min(1, age/.043) * Math.max(0, 1-age/.43)**.58 : 0;
+    const returnTime = (age - strikeTravelSeconds) / .185;
+    const returning = surge && returnTime >= 0 && returnTime < 1;
     for (let i = 0; i <= n; i++) {
       const k = i*3, prev = Math.max(0,i-1)*3, next = Math.min(n,i+1)*3;
       const x = P[k], y = P[k+1], z = P[k+2], vx = x-cam.x, vy = y-cam.y, vz = z-cam.z;
@@ -15634,10 +15656,13 @@ export function createScene({
       else { sx /= side; sy /= side; sz /= side; }
       const depth = -(vx*cw[8]+vy*cw[9]+vz*cw[10]);
       const s = i/n, mask = burst ? (1 - 0.8*s*s) : activationWaveMask(s, wave);
-      const contact = (1 - s)**8 + .62*s**8;
-      const width = burst ? 11.5 - 8.8*s : surge ? 13.2 + 9.2*contact + 5.8*peak : struck ? 7.1 + 6.1*contact : 5.7;
+      const contact = (1 - s)**12 + .72*s**18;
+      const width = burst ? 12.8 - 10.0*s : surge ? 13.2 + 7.5*contact + 5.8*peak : struck ? 7.1 + 6.1*contact : 5.7;
       const hw = (constantPixel ?? Math.max(camera.near, depth)*pixel) * width;
-      const strength = burst ? 3.8 - 2.5*s : struck ? 1.90 + 1.50*contact + 2.00*peak : 1.2;
+      // A bright front travels along the same channel after it makes contact.
+      // It boosts the impact locally without flashing the whole scene.
+      const returnFront = returning ? Math.max(0, 1 - Math.abs(s - (1 - returnTime)) * 6.8) * (1 - .6*returnTime) : 0;
+      const strength = burst ? 4.7 - 3.5*s : struck ? 1.90 + 1.84*contact + 2.10*peak + 3.8*returnFront : 1.2;
       const gain = depth > camera.near ? strength * level * mask : 0;
       for (let j = 0; j < nA; j++) {
         const v = start + i*nA + j, r = across[j]*hw;
@@ -15676,13 +15701,13 @@ export function createScene({
       const halfHeight = camera.isOrthographicCamera ? playerViewHalfHeight(camera.aspect)
         : Math.tan(camera.fov*DEG/2)*Math.max(camera.near,depth);
       const pixel = 2*halfHeight/Math.max(1,cssH);
-      const reach = Math.min(.74, Math.max(.24, r*3.7, 115*pixel)) * phase.reach;
+      const reach = Math.min(.86, Math.max(.27, r*3.8, 136*pixel)) * phase.reach;
       const angle = i * 2.399963 + (seed % 360) * DEG;
       const a = 0.77 * Math.cos(angle), b = 0.77 * Math.sin(angle);
       electricTip[0] = electricRoot[0] + reach*(.49*dx/r + a*cw[0] + b*cw[4]);
       electricTip[1] = electricRoot[1] + reach*(.49*dy/r + a*cw[1] + b*cw[5]);
       electricTip[2] = electricRoot[2] + reach*(.49*dz/r + a*cw[2] + b*cw[6]);
-      const charge = 1.79*level*phase.opacity;
+      const charge = 1.92*level*phase.opacity;
       if (!emitStrand(buf, electricRoot, electricTip, seed+index, age, charge, 2, hue, true)) continue;
       // A side fork grows from the already visible channel and ends in free space.
       // Only the main strand joins the motor area to each body.
@@ -15703,12 +15728,12 @@ export function createScene({
     const matrix = camera.matrixWorld.elements;
     const outside = channel === beamMirror ? 1 : -1;
     for (let i = 0; i < 5; i++) {
-      const fraction = .13 + i*.171;
+      const fraction = .11 + i*.145;
       const charge = activationWaveMask(fraction,wave) * (1-age/.47) * level;
       if (charge <= .08) continue;
       const joint = Math.round(channel.segments*fraction);
       pointAt(channel.path,joint,forkRoot);
-      const side = outside * (i % 3 === 1 ? -.17 : .40 - .052*i);
+      const side = outside * (i % 3 === 1 ? -.20 : .47 - .054*i);
       for (let axis = 0; axis < 3; axis++) {
         const advance = channel.path[3*(joint+3)+axis] - forkRoot[axis];
         forkTip[axis] = forkRoot[axis] + advance*1.48 + side*matrix[axis] + (i % 2 ? -.08 : .10)*matrix[4+axis];
@@ -15782,8 +15807,9 @@ export function createScene({
           if (!mirrorSide && b && (b.face ? !b.inPlace?.visible : !b.mesh.visible ||
               firstPersonShareAt(...beamB, b.anatomicalPart === 'legs') < FIRST_PERSON_BODY.pickFrom)) return;
           const discharged = mirrorSide ? dischargedMirror : dischargedOwn;
-          if (active && !discharged.has(target)) {
-            localDischarges(mirrorSide ? burstMirror : burstOwn, beamMusW, n, beamB, routeSeed, age, level*(mirrorSide ? 1.22 : 1), hue);
+          if (active && age >= strikeTravelSeconds && !discharged.has(target)) {
+            localDischarges(mirrorSide ? burstMirror : burstOwn, beamMusW, n, beamB, routeSeed,
+              age - strikeTravelSeconds, level*(mirrorSide ? 1.22 : 1), hue);
             discharged.add(target);
           }
           const connected = (mirrorSide ? connectedMirror : connectedOwn).get(pairId);
@@ -15997,7 +16023,7 @@ export function createScene({
       // steady.
       const puAge = powerUpNow() - powerUpArea(regionId).t0;
       const areaPhase = reducedMotion ? NaN : linkPulsePhase(puAge, { hover: e.hover, pulseS: GLOW_LINK.pulseS });
-      const wave = reducedMotion ? 2 : Math.min(1.2,0.18 + 1.02*Math.max(0,puAge)/0.075);
+      const wave = reducedMotion ? 2 : Math.min(1.2,0.18 + 1.02*Math.max(0,puAge)/strikeTravelSeconds);
       if (wave < 0) continue;
       if (!(env > 0)) continue;
       // 19 November 2026 (ns-links LIGHT_BEAM): cones of light, one from the movement's key to each muscle it drives,

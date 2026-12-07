@@ -102,7 +102,7 @@ The optical-minus-camera coverage difference was −17.8 percentage points (pair
 
 A virtual activation starts a light wave on the motor region and corresponding muscle surfaces. The lit area grows toward the edge and then shrinks toward its starting point. Each new press starts a fresh wave. The game draws the connection between the activated region and the corresponding muscle. With reduced motion enabled, the glow brightens and fades in place.
 
-Pointer motion, the touch **Aim** pad and the right stick steer the selected limb. The camera turns from a fixed point in each view. Both use parallel projection. A movement toward the camera keeps the same scale. Full and Lite use the same controls and scene layout.
+Pointer motion, the touch **Aim** pad and the right stick steer the selected limb. The camera turns from a fixed point in each view. Anatomy uses parallel projection. The room uses perspective from the same camera position, with its scale aligned to the anatomy at the operating table. A movement toward the camera keeps the same scale. Full and Lite use the same controls and scene layout.
 
 ## Replay a camera take
 
@@ -172,7 +172,7 @@ The operating theatre has tiled walls, round observation windows, a surgical lam
 
 Press **E** to switch between first person and the outside view. Both retain the same scale for a given viewport. The information cards and limb buttons use the space available on the screen.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-theatre-touch-20261208/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-theatre-touch-20261208/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-operating-room-20261208/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-operating-room-20261208/NeuroSurge-Full.zip)
 
 ## Input and movement
 
