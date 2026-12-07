@@ -120,48 +120,28 @@
 /* Spacing separates groups of controls. */
 :root { --ns-in: 6px; --ns-out: 28px; --ns-chunk-bg: rgba(6, 10, 15, 0.86); --ns-chunk-rim: rgba(200, 222, 240, 0.5); }
 
-/* The five-second controls card (ns-controls-card.mjs): four chunks. Left, as on a keyboard: the W A S D pyramid, the
-   E R pair set apart from it, Space under them. Right: the trackpad with its three actions. The root keeps the fade of
-   assembly.css (.ns-keys). */
-.ns-keys.ns-ctl { --ns-k: 54px; --ns-out: 36px; padding: 0 clamp(16px, 5vw, 110px); font-size: 17px; }
-.ns-ctl-side { display: grid; gap: var(--ns-out); align-items: start; justify-items: start; }
-.ns-ctl-side-keys { grid-template-columns: auto auto; }
-.ns-ctl-chunk {
-  display: flex; flex-direction: column; align-items: center; gap: 10px; box-sizing: border-box;
-  padding: 14px 16px 10px; border-radius: 16px;
-  background: var(--ns-chunk-bg); border: 1.5px solid var(--ns-chunk-rim); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
+/* Keep the quick controls on the edge of the room. Esc opens the full guide. */
+.ns-keys.ns-ctl {
+  inset: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) auto auto;
+  display: grid; width: max-content; max-width: min(435px, 51vw);
+  gap: 4px; padding: 9px 12px; border-radius: 8px; font-size: 13px;
+  color: #f5e9d3; background: rgba(17, 20, 18, .94); border: 1px solid #767b6e;
 }
-.ns-ctl-row { display: flex; gap: var(--ns-in); justify-content: center; }
-.ns-ctl-wasd .ns-ctl-row + .ns-ctl-row { margin-top: calc(var(--ns-in) - 10px); }
-.ns-ctl-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.ns-ctl .ns-key { width: var(--ns-k); height: var(--ns-k); background: #1b2530; border: 1.5px solid #9fb6ca; border-bottom-width: 4px; color: #fff; font-size: 22px; }
-.ns-ctl .ns-key-space { width: 100%; min-width: 0; height: calc(var(--ns-k) - 6px); font-size: 15px; letter-spacing: 0.08em; }
-.ns-ctl-space { grid-column: 1 / -1; justify-self: stretch; align-items: stretch; text-align: center; }
-.ns-ctl-word { color: #ffe9a8; font: 800 15px/1.1 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
-.ns-ctl-help { grid-column: 1 / -1; justify-self: center; margin: calc(var(--ns-in) - var(--ns-out)) 0 0; padding: 3px 8px; border-radius: 6px; background: var(--ns-chunk-bg); text-align: center; }
-.ns-ctl-pad { padding: 16px 16px 12px; gap: 12px; }
-.ns-ctl .ns-pad-plate { width: 196px; height: 122px; background: #1b2530; border: 1.5px solid #9fb6ca; }
-.ns-ctl-acts { display: grid; grid-template-columns: auto auto; gap: 4px 12px; margin: 0; align-self: stretch; justify-content: center; }
-.ns-ctl-acts dt { color: #fff; font-weight: 800; text-align: right; }
-.ns-ctl-acts dd { margin: 0; color: #ffe9a8; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; font-size: 15px; align-self: center; }
-@media (max-width: 1400px), (max-height: 760px) { .ns-keys.ns-ctl { --ns-k: 44px; --ns-out: 28px; font-size: 15px; } .ns-ctl .ns-key { font-size: 18px; } .ns-ctl .ns-pad-plate { width: 160px; height: 100px; } }
-@media (max-width: 900px), (max-aspect-ratio: 1/1) {
-  .ns-keys.ns-ctl { --ns-k: 32px; --ns-out: 18px; padding: 0 8px 100px; gap: 18px; font-size: 12px; }
-  .ns-ctl-chunk { padding: 9px 10px 7px; gap: 6px; border-radius: 12px; }
-  .ns-ctl .ns-key { font-size: 14px; } .ns-ctl-word, .ns-ctl-acts dd { font-size: 11px; }
-  .ns-ctl .ns-pad-plate { width: 104px; height: 66px; }
-  body:has(.ns-keys.ns-ctl) .ns-load { top: 8px; }
+.ns-ctl-side { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; }
+.ns-ctl-chunk, .ns-ctl-cell, .ns-ctl-row { display: inline-flex; align-items: center; gap: 3px; }
+.ns-ctl .ns-key { width: auto; height: auto; min-width: 1.45em; min-height: 1.45em; padding: 0 2px;
+  border: 1px solid #727c72; border-radius: 3px; background: #2e332c; color: #fff7e9; font-size: inherit; }
+.ns-ctl .ns-key-space { padding: 0 4px; }
+.ns-ctl-word { color: #ede0c5; margin-left: 3px; }
+.ns-ctl-help { color: #c7cec1; margin: 0; }
+.ns-ctl .ns-pad-plate { display: none; }
+.ns-ctl-acts { display: grid; grid-auto-flow: column; align-items: baseline; margin: 0; }
+.ns-ctl-acts dt { color: #ede0c5; }
+.ns-ctl-acts dd { color: #fff7e9; margin: 0 10px 0 4px; }
+.ns-ctl-acts dd:last-child { margin-right: 0; }
+@media (max-width: 700px) {
+  .ns-keys.ns-ctl { display: none; }
 }
-@media (max-width: 430px) {
-  .ns-keys.ns-ctl { --ns-k: 23px; --ns-in: 4px; --ns-out: 12px; gap: var(--ns-out); }
-  .ns-ctl-chunk { padding-inline: 6px; }
-  .ns-ctl .ns-key-space { height: var(--ns-k); }
-  .ns-ctl .ns-pad-plate { width: 64px; height: 52px; }
-  .ns-ctl .ns-pad-finger { left: 10px; top: 30px; width: 11px; height: 11px; animation-name: ns-ctl-pad-move; }
-  .ns-ctl .ns-pad-click { right: 12px; top: 14px; width: 11px; height: 11px; }
-  .ns-ctl-acts { column-gap: 6px; }
-}
-@keyframes ns-ctl-pad-move { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(31px, -12px); } }
 
 /* Let the startup card and the departing loading bar finish behind the pause menu. */
 body:has(.ns-shell[data-mode="paused"]) :is(.ns-keys.ns-ctl, .ns-load.ns-load-out) { visibility: hidden; }

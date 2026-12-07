@@ -15625,13 +15625,13 @@ export function createScene({
     const constantPixel = camera.isOrthographicCamera ? 2 * playerViewHalfHeight(camera.aspect) / Math.max(1, cssH) : null;
     const worldPixel = constantPixel ?? midDepth * pixel;
     const surge = struck && !reducedMotion;
-    const excursion = burst ? 0.25 : Math.min(surge ? 0.49 : 0.28,
-      Math.max(0.11, (surge ? 124 : 51) * worldPixel));
+    const excursion = burst ? 0.25 : Math.min(surge ? 0.43 : 0.28,
+      Math.max(0.11, (surge ? 112 : 51) * worldPixel));
     if (!strandPath(P, a, b, seed, age, excursion)) return false;
     if (struck) {
       // Ease the two routes away from each other while keeping both contacts exact.
       const mirrorSide = buf === beamMirror;
-      const spread = surge ? Math.min(.28, worldPixel * 92) : Math.min(.20, midDepth * .06, worldPixel * 55);
+      const spread = surge ? Math.min(.40, worldPixel * 122) : Math.min(.20, midDepth * .06, worldPixel * 55);
       const bow = spread * (mirrorSide ? 1 : -1);
       for (let i = 1; i < n; i++) {
         const s = i / n, shift = bow * Math.sin(Math.PI * s)**.85;
@@ -15643,6 +15643,8 @@ export function createScene({
     const peak = surge ? Math.min(1, age/.043) * Math.max(0, 1-age/.43)**.58 : 0;
     const returnTime = (age - strikeTravelSeconds) / .185;
     const returning = surge && returnTime >= 0 && returnTime < 1;
+    const impactTime = age - strikeTravelSeconds;
+    const impact = surge && impactTime >= 0 ? Math.max(0, 1 - impactTime / .19)**1.7 : 0;
     for (let i = 0; i <= n; i++) {
       const k = i*3, prev = Math.max(0,i-1)*3, next = Math.min(n,i+1)*3;
       const x = P[k], y = P[k+1], z = P[k+2], vx = x-cam.x, vy = y-cam.y, vz = z-cam.z;
@@ -15657,12 +15659,15 @@ export function createScene({
       const depth = -(vx*cw[8]+vy*cw[9]+vz*cw[10]);
       const s = i/n, mask = burst ? (1 - 0.8*s*s) : activationWaveMask(s, wave);
       const contact = (1 - s)**12 + .72*s**18;
-      const width = burst ? 12.8 - 10.0*s : surge ? 13.2 + 7.5*contact + 5.8*peak : struck ? 7.1 + 6.1*contact : 5.7;
+      const hit = s**13 * impact;
+      const width = burst ? 14.6 - 12.4*s : surge ? 11.8 + 3.2*peak + 12.8*hit : struck ? 7.1 + 6.1*contact : 5.7;
       const hw = (constantPixel ?? Math.max(camera.near, depth)*pixel) * width;
       // A bright front travels along the same channel after it makes contact.
       // It boosts the impact locally without flashing the whole scene.
       const returnFront = returning ? Math.max(0, 1 - Math.abs(s - (1 - returnTime)) * 6.8) * (1 - .6*returnTime) : 0;
-      const strength = burst ? 4.7 - 3.5*s : struck ? 1.90 + 1.84*contact + 2.10*peak + 3.8*returnFront : 1.2;
+      const strength = burst ? 5.5 - 4.5*s :
+        surge ? 1.78 + .85*contact + 1.7*peak + 8.0*hit + 5.7*returnFront :
+        struck ? 1.90 + 1.84*contact : 1.2;
       const gain = depth > camera.near ? strength * level * mask : 0;
       for (let j = 0; j < nA; j++) {
         const v = start + i*nA + j, r = across[j]*hw;
@@ -15701,7 +15706,7 @@ export function createScene({
       const halfHeight = camera.isOrthographicCamera ? playerViewHalfHeight(camera.aspect)
         : Math.tan(camera.fov*DEG/2)*Math.max(camera.near,depth);
       const pixel = 2*halfHeight/Math.max(1,cssH);
-      const reach = Math.min(.86, Math.max(.27, r*3.8, 136*pixel)) * phase.reach;
+      const reach = Math.min(.62, Math.max(.24, r*3.2, 109*pixel)) * phase.reach;
       const angle = i * 2.399963 + (seed % 360) * DEG;
       const a = 0.77 * Math.cos(angle), b = 0.77 * Math.sin(angle);
       electricTip[0] = electricRoot[0] + reach*(.49*dx/r + a*cw[0] + b*cw[4]);
@@ -15724,19 +15729,19 @@ export function createScene({
   }
   // Branches split away from the advancing channel. Their ends stay in free space.
   function channelForks(channel, bursts, seed, age, wave, level, hue) {
-    if (reducedMotion || age < .03 || age >= .47) return;
+    if (reducedMotion || age < .03 || age >= .33) return;
     const matrix = camera.matrixWorld.elements;
     const outside = channel === beamMirror ? 1 : -1;
-    for (let i = 0; i < 5; i++) {
-      const fraction = .11 + i*.145;
-      const charge = activationWaveMask(fraction,wave) * (1-age/.47) * level;
+    for (let i = 0; i < 3; i++) {
+      const fraction = .23 + i*.22;
+      const charge = activationWaveMask(fraction,wave) * (1-age/.33) * level;
       if (charge <= .08) continue;
       const joint = Math.round(channel.segments*fraction);
       pointAt(channel.path,joint,forkRoot);
-      const side = outside * (i % 3 === 1 ? -.20 : .47 - .054*i);
+      const side = outside * (.34 - .071*i);
       for (let axis = 0; axis < 3; axis++) {
         const advance = channel.path[3*(joint+3)+axis] - forkRoot[axis];
-        forkTip[axis] = forkRoot[axis] + advance*1.48 + side*matrix[axis] + (i % 2 ? -.08 : .10)*matrix[4+axis];
+        forkTip[axis] = forkRoot[axis] + advance*1.03 + side*matrix[axis] + (i % 2 ? -.06 : .07)*matrix[4+axis];
       }
       emitStrand(bursts,forkRoot,forkTip,seed+127*i,age,charge,2,hue,true);
     }
@@ -15764,7 +15769,7 @@ export function createScene({
       const animateAt = active && !reducedMotion ? age : 0;
       const level = glowStyle(link.level).intensity * env;
       if (keySeen && active && !dischargedOwn.has(key)) {
-        localDischarges(burstOwn, beamKeyW, nk, beamA, keySeed, age, level*.68, hue); dischargedOwn.add(key);
+        localDischarges(burstOwn, beamKeyW, nk, beamA, keySeed, age, level*.36, hue); dischargedOwn.add(key);
       }
       const pairId = link.targetMuscleId ? link.key+'|'+link.targetMuscleId : link.key;
       if (!connectedOwn.has(pairId)) connectedOwn.set(pairId,new Set());
@@ -15809,7 +15814,7 @@ export function createScene({
           const discharged = mirrorSide ? dischargedMirror : dischargedOwn;
           if (active && age >= strikeTravelSeconds && !discharged.has(target)) {
             localDischarges(mirrorSide ? burstMirror : burstOwn, beamMusW, n, beamB, routeSeed,
-              age - strikeTravelSeconds, level*(mirrorSide ? 1.22 : 1), hue);
+              age - strikeTravelSeconds, level*(mirrorSide ? 1.40 : 1.18), hue);
             discharged.add(target);
           }
           const connected = (mirrorSide ? connectedMirror : connectedOwn).get(pairId);
@@ -15823,7 +15828,8 @@ export function createScene({
               channelForks(channel,mirrorSide ? burstMirror : burstOwn,routeSeed,age,wave,level,hue);
               const material = mirrorSide ? shadeMatOf(target.mirror) : m ? m.mat : b.face ? shadeMatOf(b.inPlace) : b.material;
               mappedLight.connect(regionId,link.actionId,id,mirrorSide?'mirror':'player',e.rec.material,material,hue,level);
-              const spill = Math.min(1,25*Math.max(0,age)) * Math.max(0,1-age/.57)**1.35 * Math.min(1,level);
+              const arrival = Math.max(0,age-strikeTravelSeconds);
+              const spill = Math.min(1,30*arrival) * Math.max(0,1-arrival/.44)**1.7 * Math.min(1,level);
               room.lightDischarge?.(targetPoint, mirrorSide, spill);
             }
             glowState.beamLast = { lengthM: Math.hypot(...targetPoint.map((v,i) => v-keyRoot[i])),

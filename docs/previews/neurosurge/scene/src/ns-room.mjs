@@ -22,8 +22,8 @@ const EXAM_FACES = (() => {
       const pool = Math.exp(-((x+.52)**2 * 1.07 + (z+.83)**2 * 1.22));
       const cool = Math.exp(-((x-1.04)**2 + (z+2.07)**2) / 1.54);
       const luminous = /emitter|standby|light tube/.test(name);
-      const fill = name === 'plaster' || name === 'glazed tile' || name === 'door enamel' ? .29 : .22;
-      const light = luminous ? 1 : fill + .45 * pool + .39 * cool + Math.max(-.05, Math.min(.06, y*.045));
+      const fill = name === 'glazed tile' || name === 'door enamel' ? .24 : .18;
+      const light = luminous ? 1 : fill + .54 * pool + .28 * cool + Math.max(-.05, Math.min(.06, y*.045));
       const rgb = parseInt(colour.slice(1),16);
       return '#'+[rgb>>16,(rgb>>8)&255,rgb&255].map((part,i)=>Math.max(0,Math.min(255,Math.round(part*(light + (i===0?.15*pool:i===1?.08*cool:.19*cool))))).toString(16).padStart(2,'0')).join('');
     };
@@ -50,7 +50,7 @@ const EXAM_FACES = (() => {
     face([[-x,floor,front],[x,floor,front],[x,ceiling,front],[-x,ceiling,front]],[0,0,-side],'#8e8e76','#5b6b64','plaster');
   }
   flat(-x,x,-z,z,floor,'#24292c','#141d22','floor grout');
-  const terrazzo = ['#424c4b','#45514f','#535a55','#414d4f','#49544f'];
+  const terrazzo = ['#505047','#474d43','#59594e','#414949','#4b5145'];
   // Narrow recessed joints catch the surgical lamp across the floor.
   for(let row=-5;row<5;row++)for(let col=-6;col<6;col++) {
     const width=.57, depth=.61, x0=Math.max(-x,col*width+.004), x1=Math.min(x,(col+1)*width-.004);
@@ -61,7 +61,7 @@ const EXAM_FACES = (() => {
   face([[-x,ceiling,-z],[x,ceiling,-z],[x,ceiling,z],[-x,ceiling,z]],[0,-1,0],'#151e25','#222b31','ceiling');
 
   // Glazed tiles, recessed grout, and a continuous bumper rail below the plaster.
-  const back=-z+.006, tileTop=.56, tiles=['#a9b8a8','#bdc7b5','#a6b6aa','#b9c6b6','#b2bfae'];
+  const back=-z+.006, tileTop=.56, tiles=['#a8ae94','#bbbca7','#9aa98f','#b7b9a3','#a4ae9d'];
   panel(-x,x,floor,tileTop,back,'#36403a','#303c37','grout');
   for(let row=0;row<5;row++){
     const y0=floor+.095+row*.235, y1=y0+.229, offset=row%2*.205;
@@ -89,6 +89,15 @@ const EXAM_FACES = (() => {
     sidePanel(wallX,-z,z,tileTop-.055,tileTop+.015,'#232f2e','#485850','bumper rail');
   }
 
+  // A recessed drain breaks the floor pattern beside the operating table.
+  flat(1.14,1.38,-1.18,-.94,floor+.002,'#202826','#393c31','drain surround');
+  flat(1.156,1.364,-1.164,-.956,floor+.003,'#747362','#404a44','drain metal');
+  for(let slit=0;slit<6;slit++){
+    const x=1.171+slit*.030;
+    flat(x,x+.012,-1.142,-.979,floor+.004,'#161b19','#29312b','drain aperture');
+    flat(x+.012,x+.014,-1.142,-.979,floor+.0041,'#94907a','#616d5c','drain metal');
+  }
+
   // The room's opaque envelope ends here. Every fitting below is inside it.
   enclosure = false;
   // Patient-transfer doors with round observation windows and scuffed kick plates.
@@ -114,7 +123,7 @@ const EXAM_FACES = (() => {
     windowDisc(.197,frame+.017,'#111919','#171c1a','window gasket');
     windowDisc(.185,frame+.021,'#adb69e','#536d64','window bezel');
     windowDisc(.170,frame+.023,'#132024','#313b38','window recess');
-    windowDisc(.161,frame+.025,side === 1 ? '#4c797a' : '#434f48','#203732','wired glass');
+    windowDisc(.161,frame+.025,side === 1 ? '#446667' : '#3b4334','#172923','wired glass');
     const corridorY=windowY+.05, stripZ=frame+.0257;
     panel(windowX-.087,windowX+.089,windowY+.101,windowY+.111,stripZ,'#9ea597','#607e75','corridor light tube');
     panel(windowX-.131,windowX+.096,corridorY,corridorY+.007,stripZ,'#668f90','#839d96','glass reflection');
@@ -196,14 +205,14 @@ const EXAM_FACES = (() => {
   }
   panel(cabinet-.012,cabinet+.012,.553,1.168,cabinetZ+.013,'#738473','#3b5148','cabinet divider');
   panel(cabinet+.024,cabinet+.043,.827,.94,cabinetZ+.018,'#86987d','#6a7b6c','cabinet handle');
-  const curtain=-1.28, screenZ=-2.26;
+  const curtain=-1.29, screenZ=-2.18;
   panel(curtain-.70,curtain+.17,1.57,1.62,screenZ,'#425257','#293638','curtain track');
   for(let pleat=0;pleat<15;pleat++){
-    const left=curtain-.68+pleat*.055, ridge=left+.023, deep=screenZ-.025, crest=screenZ+.026;
+    const left=curtain-.68+pleat*.055, ridge=left+.017, deep=screenZ-.026, crest=screenZ+.034;
     face([[left,-.60,deep],[ridge,-.602,crest],[ridge,1.563,crest],[left,1.563,deep]],
-      [-.88,0,.47],'#5a634d','#817c59','privacy curtain');
+      [-.88,0,.47],'#968c68','#4d513d','privacy curtain');
     face([[ridge,-.602,crest],[left+.055,-.60,deep],[left+.055,1.563,deep],[ridge,1.563,crest]],
-      [.85,0,.53],'#323d33','#4a5643','privacy curtain');
+      [.85,0,.53],'#514f3d','#66634c','privacy curtain');
   }
   const trolley=1.13, cartZ=-1.83;
   for(const leg of [trolley-.265,trolley+.265]){
@@ -273,6 +282,16 @@ const EXAM_FACES = (() => {
     ['#617d70','#4b6b5c','#b6c4a9'],'instrument pan');
   flat(trayLeft+.128,trayRight-.151,trayBack+.062,trayFront-.085,trayY+.033,'#42594f','#8a9b8c','pan inset');
 
+  // The folded linen and small tools cast their own edges across the top shelf.
+  const linenLeft=trayLeft+.035, linenRight=trayLeft+.145;
+  casework(linenLeft,linenRight,trayY+.004,trayY+.024,trayBack+.024,trayFront-.018,
+    ['#93957e','#555b49','#a9a58a'],'folded cloth');
+  for(const z of [trayBack+.10,trayBack+.145,trayBack+.195]){
+    const left=trayLeft+.235, right=trayRight-.065;
+    flat(left,right,z,z+.007,trayY+.035,'#99a491','#b2b49f','tool metal');
+    flat(right-.032,right,z-.005,z+.011,trayY+.037,'#444c43','#7c826f','tool grip');
+  }
+
   // The jointed examination light has deep glass, a brushed rim and separate reflectors.
   const lamp = [-1.04,.65,-1.44];
   const disk=(radius, depth, tone, shade, detail, cx=lamp[0], cy=lamp[1])=>{
@@ -298,8 +317,8 @@ const EXAM_FACES = (() => {
       '#4e5147','#827662','surgical light rim');
   }
   disk(.273,lamp[2]-.026,'#2a2a25','#6b6757','surgical light case');
-  disk(.267,lamp[2]-.009,'#b6a47c','#423d30','surgical light rim');
-  disk(.251,lamp[2]+.002,'#b3a47f','#575542','surgical light rim');
+  disk(.267,lamp[2]-.009,'#c9cabb','#596053','surgical light rim');
+  disk(.251,lamp[2]+.002,'#a4ab9b','#5d5a48','surgical light rim');
   disk(.241,lamp[2]+.008,'#514637','#756650','surgical light rim');
   disk(.229,lamp[2]+.012,'#392c20','#665843','surgical light glass');
   for(let i=0;i<6;i++){
@@ -311,6 +330,12 @@ const EXAM_FACES = (() => {
     disk(.024,depth+.054,'#ffeacd','#f2c58c','lamp emitter',lamp[0]+dx-.007,lamp[1]+dy+.004);
   }
   disk(.038,lamp[2]+.061,'#363833','#c3af83','lamp grip');
+  disk(.022,lamp[2]+.089,'#797867','#b3b4a0','lamp grip');
+  for(const offset of [-.218,.218]){
+    const bolt=lamp[0]+offset;
+    disk(.013,lamp[2]+.028,'#1d2524','#454b42','lamp screw',bolt,lamp[1]+.044);
+    disk(.008,lamp[2]+.031,'#aab0a0','#767964','lamp screw',bolt,lamp[1]+.044);
+  }
   for(const lampZ of [-2.28,.60]){
     const underside=ceiling-.11;
     face([[-.70,underside,lampZ-.13],[.70,underside,lampZ-.13],[.70,underside,lampZ+.13],[-.70,underside,lampZ+.13]],
@@ -408,8 +433,9 @@ function examBackdrop(THREE,uniforms,fixed) {
     const steel=/rail|bezel|metal|tray edge|kick plate|light rim|cabinet handle|instrument pan/.test(f.name);
     surface.push(luminous?0:glazed?.35:steel?.21:/grout|window wire/.test(f.name)?.14:.68);
     const vinyl = f.name === 'pad' || f.name === 'pad bevel';
+    const cloth = f.name === 'privacy curtain' || f.name === 'folded cloth';
     polish.push(luminous?0:glazed?.92:steel?.82:vinyl?.43:f.name==='terrazzo'?.52:.08);
-    finish.push(luminous ? 0 : vinyl ? 1 : steel ? 2 : f.name === 'terrazzo' ? 3 : glazed ? 4 : 0);
+    finish.push(luminous ? 0 : vinyl ? 1 : steel ? 2 : f.name === 'terrazzo' ? 3 : glazed ? 4 : cloth ? 5 : 0);
   }
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
@@ -467,7 +493,10 @@ void main(){
     materialGrain=.42*streak*detail+.37*wear-.27*broadWear;
   } else if(roomFinish.z>2.5 && roomFinish.z<3.5) {
     float chip=step(.83,fleck(vec3(floor(plane*67.),0.)));
-    materialGrain=.72*wear+.44*detail*(chip-.17)-.25*broadWear;
+    materialGrain=.74*wear+.53*detail*(chip-.17)-.40*broadWear;
+  } else if(roomFinish.z>4.5) {
+    float weave=mottled(surface*vec3(180.,36.,1.))-.5;
+    materialGrain=.32*wear+.42*detail*weave-.30*broadWear;
   }
   float dirty=clamp(1.+roomFinish.x*materialGrain,.42,1.28);
   float discharge=0.;
@@ -476,7 +505,7 @@ void main(){
   vec3 lamp=vec3(-1.04,.68,-1.47)-roomPoint;
   float distance2=dot(lamp,lamp);
   vec3 direction=normalize(lamp);
-  float cone=smoothstep(.62,.97,dot(direction,normalize(vec3(-.78,.66,-.72))));
+  float cone=smoothstep(.72,.97,dot(direction,normalize(vec3(-.77,.65,-.64))));
   float lampBounce=max(0.,dot(roomNormal,direction))*cone/(.33+distance2);
   vec3 hall=vec3(.59,.31,-2.68)-roomPoint;
   float hallBounce=max(0.,dot(roomNormal,normalize(hall)))/(.48+2.4*dot(hall,hall));
@@ -496,18 +525,25 @@ void main(){
   vec3 ambient=examColour*dirty*mix(1.,.61 + .26*lowWall + .13*alcove,roomFinish.x)*(1.-.64*floorShadow);
   // Dark grout and corners let the aged porcelain and steel carry the light.
   float nearFloor=1.-smoothstep(.0,.32,roomPoint.y+.83);
-  float wallEdge=smoothstep(2.55,3.24,abs(roomPoint.x))*.15+nearFloor*.09;
+  float wallEdge=smoothstep(1.20,2.90,abs(roomPoint.x))*.29+nearFloor*.17;
   ambient*=1.-wallEdge;
+  vec2 floorPool=(roomPoint.xz-vec2(-.58,-.47))*vec2(1.44,.75);
+  float warmPool=exp(-dot(floorPool,floorPool))*max(0.,roomNormal.y);
+  float floorGloss=(.32+.68*pow(max(dot(roomNormal,halfVector),0.),6.))*smoothstep(.18,.91,roomFinish.y);
+  vec3 lampPool=warmPool*floorGloss*vec3(.115,.067,.026);
+  // Uneven glaze carries a sliver of the surgical light across the tile and steel.
+  float glazedWear=1.-smoothstep(.55,.90,mottled(surface*vec3(10.,37.,1.)));
+  reflection*=.74+.26*glazedWear;
   float polished=roomFinish.y*roomFinish.y;
   float backStrip=exp(-dot((roomPoint.xy-vec2(.64,.56))*vec2(.81,4.9),
                             (roomPoint.xy-vec2(.64,.56))*vec2(.81,4.9)));
   float porcelain=polished*backStrip*max(0.,roomNormal.z)*
     smoothstep(.51,1.0,dot(roomNormal,normalize(eye)));
   vec3 reflected=(roomFinish.x+.45*roomFinish.y)*
-    (lampBounce*vec3(.179,.108,.055)+hallBounce*vec3(.012,.053,.074)+
+    (lampBounce*vec3(.208,.125,.057)+hallBounce*vec3(.014,.038,.050)+
     pilotBounce*vec3(.034,.005,.0012)+discharge*vec3(.19,.46,.84));
   reflected+=porcelain*vec3(.019,.041,.042);
-  gl_FragColor=vec4(ambient+reflection+reflected,1.);
+  gl_FragColor=vec4(ambient+reflection+reflected+lampPool,1.);
 #include <colorspace_fragment>
 }`});
   material.depthFunc=THREE.LessEqualDepth;
