@@ -9121,7 +9121,11 @@ export function start(params = {}) {
           const release = readPointerPick(point.x,point.y);
           const down = (!deviceActivation && contactAtPress) || {at:t,...release};
           if (!deviceActivation) contactAtPress = null;
-          const hit = (o?.behind ? (down.arrow ? down.front : down.behind || down.front) : down.front);
+          // The touch and controller Activate buttons can follow an explicit motor-area step.
+          // That selection belongs to the strip, even when the fixed camera's reticle misses it.
+          const selected = deviceActivation && o?.selectedMotorArea;
+          const hit = selected ? {item:'brain', kind:'area', regionId:selected}
+            : o?.behind ? (down.arrow ? down.front : down.behind || down.front) : down.front;
           const record = {down, release, issuedAt:t, event:hit};
           lastClickContacts.push(record);
           if (lastClickContacts.length>12) lastClickContacts.shift();
@@ -9240,7 +9244,16 @@ export function start(params = {}) {
             if (action === 'up' || action === 'down') cs = gated.lookKey(base.pointerLeave(cs), action === 'up' ? 1 : -1, at);
             if (action === 'previous' || action === 'next') cs = gated.areaKey(base.pointerLeave(cs), action === 'next' ? 1 : -1, at);
             if (action === 'activate') {
-              cs = gated.click(base.tap(playerCamera ? cs : base.pointerLeave(cs), at), at, {...value,deviceActivation:true});
+              // A selection or view requested in the same device poll has not been drawn yet.
+              if (playerCamera && (areaRequests.length || viewRequests || viewAfterRelease ||
+                  cs.ui.some(event => event.type === 'area' || event.type === 'view'))) return;
+              const selection = playerCamera && !cs.pointer && !cs.button?.down && infoStepped &&
+                infoStepped.controlLookMs === cs.lookMs && infoStepped.buttonSeq === cs.button?.seq &&
+                infoStepped.viewToggle === cam.toggles && infoStepped.inputEpoch === inputCancellation.count
+                ? infoStepped : null;
+              const press = base.tap(playerCamera ? cs : base.pointerLeave(cs), at);
+              cs = gated.click(press, at, {...value,deviceActivation:true,selectedMotorArea:selection?.id});
+              if (selection && cs.events.length > press.events.length) selection.buttonSeq = press.button.seq;
             }
             if (action === 'grip') {
               if (value) {
@@ -13445,7 +13458,7 @@ export function start(params = {}) {
               cs = controlsApi.setLook(cs, lookNow);
               lookBlock = null; // the step is a new look, not a push against the limit learned before it
               infoStepped = { id: reached, t: actNow && Number.isFinite(actNow.t) ? actNow.t : 0, seen: false,
-                ...walkMarks, viewToggle: cam.toggles, inputEpoch: inputCancellation.count };
+                ...walkMarks, controlLookMs: cs.lookMs, viewToggle: cam.toggles, inputEpoch: inputCancellation.count };
               steppedTo = reached;
               // (24 November 2026, FREE_AIM: the key placed the look, so the crosshair is the aim from this frame on)
               if (aimNow.pointer) { aimNow = { ...aimNow, pointer: false, x: size.width / 2, y: size.height / 2, silent: false, arrivedFrom: undefined }; aimSeen = { ...aimSeen, lSeq: aimSeen.seq + 1, seq: aimSeen.seq + 1, was: false, anchor: null, moving: false }; }
