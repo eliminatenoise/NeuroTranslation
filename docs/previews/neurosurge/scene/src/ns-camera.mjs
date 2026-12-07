@@ -659,17 +659,24 @@ export function createPlayerCamera(eye, initialLook) {
     const position = Object.freeze(aim.map((value, i) => value - clearance * direction[i]));
     return Object.freeze({ position, yaw, pitch, direction });
   }
+  const firstAnchor = preset(start.yaw, -35 * DEG, [startingEye[0], startingEye[1] - .39, startingEye[2] - .29], 2.30);
+  const openingPitch = -28 * DEG;
   return Object.freeze({
-    first: preset(start.yaw, -35 * DEG, [startingEye[0], startingEye[1] - .39, startingEye[2] - .29], 2.30),
-    third: preset(start.yaw - 7 * DEG, -41 * DEG, [startingEye[0] - .11, startingEye[1] - .38, startingEye[2] - .35], 2.55)
+    initialLook: Object.freeze(start),
+    first: Object.freeze({ ...firstAnchor, pitch: openingPitch, direction: Object.freeze(gazeDirection(start.yaw, openingPitch)) }),
+    third: preset(start.yaw, -41 * DEG, [startingEye[0], startingEye[1] - .38, startingEye[2] - .35], 2.55)
   });
 }
 
-/** Play uses two fixed viewpoints. The controller's aim is separate from the lens. */
+/** Rotation follows the controls at a fixed world point and a fixed viewing scale. */
 export function playerCameraPose(state, camera, look, bodyLook = look) {
   const s = checkState(state);
   const thirdPerson = s.view === 'third';
-  const { position, yaw, pitch, direction } = camera[s.view];
+  const preset = camera[s.view];
+  const lookIn = lookOf(look, 'player look');
+  const yaw = preset.yaw + clamp(wrapAngle(lookIn.yaw - camera.initialLook.yaw) * .33, -12 * DEG, 12 * DEG);
+  const pitch = preset.pitch + clamp((lookIn.pitch - camera.initialLook.pitch) * .32, -9 * DEG, 10 * DEG);
+  const direction = gazeDirection(yaw, pitch), position = preset.position;
   const progress = thirdPerson ? 1 : 0;
   return {
     view: s.view, progress, blend: progress, moving: false, firstPerson: !thirdPerson, thirdPerson,

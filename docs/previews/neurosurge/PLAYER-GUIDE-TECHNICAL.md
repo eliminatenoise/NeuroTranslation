@@ -16,7 +16,7 @@ On phones and tablets, the drawing buffer follows the canvas size in CSS pixels 
 
 The recorded whole-body and generated walk and run panels support orbit, screen-plane pan and magnification. Drag to orbit, Shift-drag to pan, and use the wheel to zoom. With the canvas focused, use the arrow keys to orbit, Shift plus the arrow keys to pan, plus and minus to zoom, and Home to reset the view. Camera navigation preserves the selected frame and marker coordinates.
 
-Full and Lite render a bloodless specimen with a directional fibre texture, revised cortical shading and a dim room. Press **F**, enter **bend my left elbow** and press **Enter** to activate a movement. Simulated activity spreads through the active tissue in the player and mirror, with a single lightning strand per connected pair, transient surface arcs and eye illumination. A grasp triggers short fingertip and toe sparks. Animation follows game time. Reduced motion steadies the tissue light and suppresses the flying sparks.
+Full and Lite show exposed anatomy with directional muscle fibres and cortical shading under a surgical lamp in a dim operating theatre. Press **F**, enter **bend my left elbow** and press **Enter** to activate a movement. One lightning strand connects the motor area to each body’s active muscle. Short arcs branch around the two muscle surfaces as simulated activity spreads through them. The eyes light more faintly. A grasp triggers short fingertip and toe sparks. Animation follows game time. Reduced motion steadies the tissue light and suppresses the flying sparks.
 
 Open **C · Follow movement** in Full or Lite. Choose **Full body (live)**, select a listed camera if available and choose **Start camera**. Keep the shoulders, wrists, hips and feet in frame. To calibrate each knee, hold it bent until two consecutive frames show at least 45° of flexion in the camera image. The local tracker estimates shoulder, elbow and hip motion from visible landmarks and knee flexion from calibrated image angles. Those estimates move the corresponding joints on the avatar. Full body (live) estimates each ankle’s pitch from the visible shin, heel and forefoot in a torso-relative plane and applies the rig’s −50° to +20° range.
 
@@ -100,7 +100,7 @@ The optical-minus-camera coverage difference was −17.8 percentage points (pair
 
 A virtual activation starts a light wave on the motor region and corresponding muscle surfaces. The lit area grows toward the edge and then shrinks toward its starting point. Each new press starts a fresh wave. The game draws the connection between the activated region and the corresponding muscle. With reduced motion enabled, the glow brightens and fades in place.
 
-Pointer motion, the touch **Aim** pad and the right stick steer the selected limb. The first-person and outside views use a fixed camera position and direction. Both use parallel projection. A movement toward the camera keeps the same scale. Full and Lite use the same controls and scene layout.
+Pointer motion, the touch **Aim** pad and the right stick steer the selected limb. The camera turns from a fixed point in each view. Both use parallel projection. A movement toward the camera keeps the same scale. Full and Lite use the same controls and scene layout.
 
 ## Replay a camera take
 
@@ -166,11 +166,11 @@ With the game canvas focused, **Left Arrow** and **Right Arrow** select neighbou
 
 Press **Tab** until the region information card has a focus outline. While it has focus, the vertical arrows scroll the text and **R** cycles from the short card to more detail, then hidden, then back to the short card. Entering the card releases held gameplay input. Select the canvas to resume keyboard aiming. To carry the mirror body, point at its head or trunk and hold **Space**. Release it to finish the hold.
 
-The dark hospital room contains glazed walls, wired observation glass, a transfer trolley and a bedside monitor. The anatomy, regional markers and their hit tests use the same projection in each view. The viewport size determines the initial frame. A layout change such as turning a phone can refit it.
+The operating theatre has tiled walls, round observation windows, a surgical lamp and a trolley with a bedside monitor. The brain and mirror body begin on the same centreline as the player. The anatomy, regional markers and their hit tests use the same projection in each view. The viewport size determines the initial frame. A layout change such as turning a phone can refit it.
 
-Press **E** to switch between the two fixed viewpoints. Both retain the same scale for a given viewport. The information cards and limb buttons use the space available on the screen.
+Press **E** to switch between first person and the outside view. Both retain the same scale for a given viewport. The information cards and limb buttons use the space available on the screen.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-wide-motion-20261207/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-wide-motion-20261207/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-operating-theatre-20261207/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-operating-theatre-20261207/NeuroSurge-Full.zip)
 
 ## Input and movement
 
@@ -196,7 +196,7 @@ The second touch activation can use the first motor area or a different motor ar
 
 Hold Grip, carry the brain at least 0.2 game metres with the arrows or turn the held brain through at least 0.12 radians, then release. Drag the brain to turn it in the next lesson. Switch View for at least one second of game time and switch back. Info cycles the information display. To pass the current lesson, tap Skip step on the card, or open Pause, choose View tutorial, then tap Skip step.
 
-Vertical aim raises or lowers the selected limb at the shoulder or hip, within its available joint range. Press E to switch between the two fixed viewpoints. A click on your own named muscle selects its limb and issues one mapped action. A click on a motor area or a mirror muscle issues the action while preserving the selected limb. The linked sites show the simulated movement.
+Vertical aim raises or lowers the selected limb at the shoulder or hip, within its available joint range. Press E to switch between first person and the outside view. A click on your own named muscle selects its limb and issues one mapped action. A click on a motor area or a mirror muscle issues the action while preserving the selected limb. The linked sites show the simulated movement.
 
 Manual elbow flexion is limited to 150° and knee flexion to 140° in both editions. Angles are measured from straight. The available bend depends on the pose, including the hip angle. Camera tracking uses its own limits. [CDC joint range of motion study](https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index_1704899060.html)
 

@@ -15,33 +15,48 @@ const EXAM_FACES = (() => {
   const face = (points, normal, tone, far = tone, name = 'wall') => {
     const [a,b,c] = points, ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
     const order=(uy*vz-uz*vy)*normal[0]+(uz*vx-ux*vz)*normal[1]+(ux*vy-uy*vx)*normal[2];
-    const colors=points.map((_,i)=>i<2?tone:far);
+    const shade = (colour, from) => {
+      const p = points[from], q = points[from+1];
+      const x = (p[0]+q[0])*.5, y = (p[1]+q[1])*.5, z = (p[2]+q[2])*.5;
+      const pool = Math.exp(-((x+.88)**2 + (z+1.19)**2) / 1.54);
+      const cool = Math.exp(-((x-1.45)**2 + (z+1.78)**2) / 1.85);
+      const light = name === 'lamp emitter' ? 1 : .28 + .64 * pool + .22 * cool + Math.max(-.07, Math.min(.10, y*.055));
+      const rgb = parseInt(colour.slice(1),16);
+      return '#'+[rgb>>16,(rgb>>8)&255,rgb&255].map((part,i)=>Math.max(0,Math.min(255,Math.round(part*(light + (i===0?.25*pool:i===2?.12*cool:0))))).toString(16).padStart(2,'0')).join('');
+    };
+    const lit = shade(tone,0), shaded = shade(far,2);
+    const colors=points.map((_,i)=>i<2?lit:shaded);
     if(order<0){points.reverse();colors.reverse();}
     faces.push({points,normal,colors,name});
   };
   const flat=(x0,x1,z0,z1,y,tone,far,name)=>face([[x0,y,z1],[x1,y,z1],[x1,y,z0],[x0,y,z0]],[0,1,0],tone,far,name);
-  const floor=EXAM_ROOM.floor, x=3.25,z=2.55, ceiling=2.18;
+  const floor=EXAM_ROOM.floor, x=3.25,z=2.82, ceiling=2.18;
   const panel=(x0,x1,y0,y1,depth,tone,shade=tone,name='wall')=>
     face([[x0,y0,depth],[x1,y0,depth],[x1,y1,depth],[x0,y1,depth]],[0,0,1],tone,shade,name);
   const sidePanel=(depth,z0,z1,y0,y1,tone,shade,name)=>
     face([[depth,y0,z0],[depth,y0,z1],[depth,y1,z1],[depth,y1,z0]],[-Math.sign(depth),0,0],tone,shade,name);
   for (const side of [-1,1]) {
     const fixed=x*side, front=z*side;
-    sidePanel(fixed,-z,z,floor,ceiling,'#1c2d2e','#262f31','plaster');
+    sidePanel(fixed,-z,z,floor,ceiling,'#26373a','#313c3d','plaster');
     face([[-x,floor,front],[x,floor,front],[x,ceiling,front],[-x,ceiling,front]],[0,0,-side],'#242d2c','#273132','plaster');
   }
-  flat(-x,x,-z,z,floor,'#243032','#181f24','linoleum');
-  for(const seam of [-2.12,-1.06,0,1.06,2.12]){
-    flat(seam,seam+.009,-z,z,floor+.001,'#1b2628','#141d21','floor seam');
+  flat(-x,x,-z,z,floor,'#24292c','#141d22','floor grout');
+  const terrazzo = ['#494a3e','#44483f','#48473e','#41453e','#44453c'];
+  // Narrow recessed joints catch the surgical lamp across the floor.
+  for(let row=-5;row<5;row++)for(let col=-6;col<6;col++) {
+    const width=.57, depth=.61, x0=Math.max(-x,col*width+.004), x1=Math.min(x,(col+1)*width-.004);
+    const z0=Math.max(-z,row*depth+.004),z1=Math.min(z,(row+1)*depth-.004);
+    if(x1>x0&&z1>z0)flat(x0,x1,z0,z1,floor+.001,terrazzo[(col+6+3*(row+5))%terrazzo.length],
+      terrazzo[(2*(col+6)+row+5)%terrazzo.length],'terrazzo');
   }
   face([[-x,ceiling,-z],[x,ceiling,-z],[x,ceiling,z],[-x,ceiling,z]],[0,-1,0],'#151e25','#222b31','ceiling');
 
   // Glazed tiles, recessed grout, and a continuous bumper rail below the plaster.
-  const back=-z+.006, tileTop=.48, tiles=['#33443e','#354840','#2e403c','#394944','#30423d'];
+  const back=-z+.006, tileTop=.48, tiles=['#626450','#5e654f','#58614f','#656454','#5e6653'];
   panel(-x,x,floor,tileTop,back,'#1e2c29','#23302f','grout');
   for(let row=0;row<5;row++){
     const y0=floor+.095+row*.235, y1=y0+.229, offset=row%2*.205;
-    for(let col=-8;col<8;col++){
+    for(let col=-9;col<9;col++){
       const left=Math.max(-x,col*.41+offset), right=Math.min(x,(col+1)*.41+offset-.006);
       if(right>left)panel(left,right,y0,y1,back+.001,tiles[(col+8+row*2)%tiles.length],tiles[(col+10+row*2)%tiles.length],'glazed tile');
     }
@@ -61,17 +76,26 @@ const EXAM_FACES = (() => {
     sidePanel(wallX,-z,z,tileTop-.055,tileTop+.015,'#232f2e','#485850','bumper rail');
   }
 
-  // Patient-transfer doors with wired observation glass, kick plates, and a low lamp.
-  const doorway=-.22, frame=back+.05;
+  // Patient-transfer doors with round observation windows and scuffed kick plates.
+  const doorway=0, frame=back+.05;
   panel(doorway-.86,doorway+.86,floor,1.38,frame,'#10191b','#283334','door frame');
   for(const side of [-1,1]){
     const centre=doorway+side*.41;
-    panel(centre-.397,centre+.397,floor+.02,1.30,frame+.007,'#293534','#3c4745','door');
-    panel(centre-.30,centre+.30,-.17,.82,frame+.017,'#141f25','#1c2d30','window gasket');
-    panel(centre-.268,centre+.268,-.138,.792,frame+.023,'#293f40','#51605f','wired glass');
-    for(let line=-3;line<=3;line++){
-      const bar=centre+line*.065;
-      panel(bar,bar+.003,-.132,.786,frame+.024,'#405454','#495a58','window wire');
+    panel(centre-.397,centre+.397,floor+.02,1.30,frame+.007,'#464b3a','#5d604d','door');
+    const windowX=centre+side*.07, windowY=.38;
+    const windowDisc=(radius, depth, tone, shade, name)=>{
+      const points=Array.from({length:24},(_,i)=>{
+        const angle=2*Math.PI*i/24;
+        return [windowX+radius*Math.cos(angle),windowY+radius*Math.sin(angle),depth];
+      });
+      face(points,[0,0,1],tone,shade,name);
+    };
+    windowDisc(.228,frame+.017,'#171e1c','#181e1c','window gasket');
+    windowDisc(.210,frame+.021,'#54635a','#a4a899','window bezel');
+    windowDisc(.186,frame+.025,'#203837','#51635a','wired glass');
+    for(let line=-4;line<=4;line++){
+      const dx=line*.034, span=Math.sqrt(.185**2-dx**2), bar=windowX+dx;
+      panel(bar,bar+.002,windowY-span,windowY+span,frame+.026,'#334c44','#7c8575','window wire');
     }
     panel(centre-.381,centre+.381,floor+.045,floor+.255,frame+.021,'#363c3d','#262f32','kick plate');
     const handle=doorway+side*.12;
@@ -87,7 +111,7 @@ const EXAM_FACES = (() => {
   panel(curtain-.70,curtain+.17,1.57,1.62,screenZ,'#425257','#293638','curtain track');
   for(let pleat=0;pleat<15;pleat++){
     const left=curtain-.68+pleat*.055, fold=screenZ+.027*(pleat%2);
-    panel(left,left+.055,-.60,1.563,fold,pleat%2?'#263c3e':'#1c3035',pleat%2?'#425a58':'#324748','privacy curtain');
+    panel(left,left+.055,-.60,1.563,fold,pleat%2?'#303c33':'#202b23',pleat%2?'#65604c':'#4a503f','privacy curtain');
   }
   const trolley=1.13, cartZ=-1.83;
   for(const leg of [trolley-.265,trolley+.265]){
@@ -105,7 +129,30 @@ const EXAM_FACES = (() => {
   face([[trolley+.019,.307,cartZ+.005],[trolley+.033,.307,cartZ+.005],[trolley+.015,.438,cartZ+.005],[trolley+.006,.438,cartZ+.005]],[0,0,1],'#639482','#6a9c88','monitor trace');
   panel(trolley+.159,trolley+.177,.178,.19,cartZ+.005,'#a47146','#a47146','monitor indicator');
 
-  for(const lampZ of [-2.12,.60]){
+  // The jointed examination light has deep glass, a brushed rim and separate reflectors.
+  const lamp = [-1.04,.65,-1.44];
+  const disk=(radius, depth, tone, shade, detail, cx=lamp[0], cy=lamp[1])=>{
+    const points=[];
+    for(let i=0;i<24;i++){
+      const a=2*Math.PI*i/24;
+      points.push([cx+radius*Math.cos(a),cy+radius*.67*Math.sin(a),depth-radius*.54*Math.sin(a)]);
+    }
+    face(points,[0,.63,.78],tone,shade,detail);
+  };
+  face([[-1.075,.61,-1.59],[-1.004,.66,-1.59],[-1.153,1.56,-1.53],[-1.22,1.53,-1.53]],[0,0,1],
+    '#5a5b4b','#383a32','lamp suspension');
+  panel(-1.22,-.967,1.58,1.663,-1.53,'#4a504a','#273337','lamp joint');
+  disk(.273,lamp[2]-.026,'#2a2a25','#6b6757','surgical light case');
+  disk(.251,lamp[2]+.002,'#a99d79','#585646','surgical light rim');
+  disk(.229,lamp[2]+.012,'#392c20','#665843','surgical light glass');
+  for(let i=0;i<6;i++){
+    const a=i*Math.PI/3, sy=Math.sin(a);
+    const dx=.143*Math.cos(a),dy=.093*sy, depth=lamp[2]-.076*sy;
+    disk(.056,depth+.034,'#a18759','#604c33','lamp reflector',lamp[0]+dx,lamp[1]+dy);
+    disk(.038,depth+.05,'#ffe3ad','#c69456','lamp emitter',lamp[0]+dx,lamp[1]+dy);
+  }
+  disk(.038,lamp[2]+.061,'#363833','#c3af83','lamp grip');
+  for(const lampZ of [-2.28,.60]){
     const underside=ceiling-.11;
     face([[-.70,underside,lampZ-.13],[.70,underside,lampZ-.13],[.70,underside,lampZ+.13],[-.70,underside,lampZ+.13]],
       [0,-1,0],'#28363b','#414a4b','fluorescent housing');
@@ -175,23 +222,40 @@ function examSample(eye,dir,supportY) {
 }
 
 function examBackdrop(THREE,uniforms,fixed) {
-  const pos=[],col=[];
+  const pos=[],col=[],surface=[];
   for(const f of EXAM_FACES)for(let i=1;i<f.points.length-1;i++)for(const k of [0,i,i+1]){
     pos.push(...f.points[k]);col.push(...examLinear(f.colors[k]));
+    surface.push(/emitter|trace/.test(f.name)?0:/grout|rail|window wire/.test(f.name)?.14:.78);
   }
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   geometry.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  geometry.setAttribute('wear',new THREE.Float32BufferAttribute(surface,1));
   const fixedCamera=fixed?new THREE.PerspectiveCamera():null;
   if(fixed)uniforms.uExamClip={value:new THREE.Matrix4()};
   const material=new THREE.ShaderMaterial({name:'Examination room (display only)',uniforms,
     vertexColors:true,depthWrite:false,depthTest:true,toneMapped:false,fog:false,
-    vertexShader:`uniform vec4 uRoom; varying vec3 examColour; ${fixed?'uniform mat4 uExamClip;':''}
+    vertexShader:`uniform vec4 uRoom; attribute float wear; varying vec3 examColour; varying vec3 roomPoint; varying float roomWear; ${fixed?'uniform mat4 uExamClip;':''}
 void main(){ vec4 p=vec4(position+vec3(0.,uRoom.w,0.),1.);
   gl_Position=${fixed?'uExamClip':'projectionMatrix*viewMatrix'}*p;
-  gl_Position.z=gl_Position.w; examColour=color; }`,
-    fragmentShader:`varying vec3 examColour;
-void main(){ gl_FragColor=vec4(examColour,1.);
+  gl_Position.z=gl_Position.w; examColour=color; roomPoint=position; roomWear=wear; }`,
+    fragmentShader:`varying vec3 examColour; varying vec3 roomPoint; varying float roomWear;
+float fleck(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+float mottled(vec3 p){
+  vec3 cell=floor(p), f=fract(p), w=f*f*(3.0-2.0*f);
+  float a=mix(fleck(cell),fleck(cell+vec3(1,0,0)),w.x);
+  float b=mix(fleck(cell+vec3(0,1,0)),fleck(cell+vec3(1,1,0)),w.x);
+  return mix(a,b,w.y);
+}
+void main(){
+  float grain=fleck(floor(roomPoint*210.0))-.5;
+  vec3 surface=vec3(roomPoint.x+0.73*roomPoint.z,roomPoint.y+1.39*roomPoint.z,0.);
+  float wear=mottled(surface*9.)+.35*mottled(surface*29.)-.64;
+  float streak=mottled(surface*vec3(48.,3.8,1.))-.5;
+  float filterWidth=max(length(dFdx(roomPoint)),length(dFdy(roomPoint)));
+  float detail=1.-smoothstep(.004,.018,filterWidth);
+  float dirty=clamp(1.+roomWear*(.33*grain*detail+.66*wear+.27*streak),.60,1.29);
+  gl_FragColor=vec4(examColour*dirty,1.);
 #include <colorspace_fragment>
 }`});
   material.depthFunc=THREE.LessEqualDepth;

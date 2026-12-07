@@ -1,8 +1,8 @@
 /** Procedural display geometry for a simulated activation. Units are metres and seconds. */
 export const STRAND = Object.freeze({
-  segments: 24, burstSegments: 7, across: Object.freeze([-1, -0.45, -0.18, 0, 0.18, 0.45, 1]),
-  profile: Object.freeze([0, 0.07, 0.46, 1, 0.46, 0.07, 0]),
-  white: Object.freeze([0, 0.04, 0.43, 0.93, 0.43, 0.04, 0])
+  segments: 38, burstSegments: 10, across: Object.freeze([-1, -0.32, -0.10, 0, 0.10, 0.32, 1]),
+  profile: Object.freeze([0, 0.14, 0.61, 1, 0.61, 0.14, 0]),
+  white: Object.freeze([0, 0.03, 0.72, 1, 0.72, 0.03, 0])
 });
 
 // An action can end before its visible wave reaches a muscle. Keep the established
@@ -30,7 +30,10 @@ export function strikeLinks(links, retained, startOf, now, duration) {
     row.seen = true;
     shown.push(row.link);
   }
-  for (const row of retained.values()) if (!row.seen) shown.push(row.link);
+  for (const row of retained.values()) if (!row.seen) {
+    const tail = Math.max(0, Math.min(1, (duration - now + row.start) / .20));
+    shown.push({ ...row.link, level: row.peak * tail });
+  }
   return shown;
 }
 
@@ -61,7 +64,7 @@ export function strandPath(out, a, b, seed, seconds, maximumOffset = 0.055) {
   const fi = Math.max(0, seconds) * 7, frame = Math.floor(fi);
   const f = fi - frame, mix = f * f * (3 - 2 * f);
   const frameSeed = seed + Math.imul(frame, 1103515245), nextSeed = frameSeed + 1103515245;
-  const arc = Math.min(maximumOffset, len * 0.051);
+  const arc = Math.min(maximumOffset, len * 0.112);
   out.set(a, 0); out.set(b, 3 * n);
   for (let i = 1; i < n; i++) {
     const s = (i + 0.24 * noise(seed, i + 59)) / n;
@@ -79,12 +82,12 @@ export function strandPath(out, a, b, seed, seconds, maximumOffset = 0.055) {
   return true;
 }
 
-// Two brief, spatially separated discharges on the first outward sweep. Their growing tips
-// travel a few millimetres to a few centimetres from actual sampled surface vertices.
+// Several short discharges leave the charged surface during the outward sweep.
 export function burstPhase(age, index) {
-  const t = (age - (index ? 0.275 : 0.12)) / (index ? 0.21 : 0.235);
+  const start = .025 + index * .034;
+  const t = (age - start) / (.44 - index * .019);
   if (!(t > 0 && t < 1)) return null;
-  return { reach: 0.22 + 0.78 * (1 - (1 - t) ** 2), opacity: Math.sin(t * Math.PI) ** 0.73 };
+  return { reach: 0.28 + 0.72 * (1 - (1 - t) ** 3), opacity: Math.min(1, t * 8) * (1 - t) ** 0.65 };
 }
 
 // Pick a real posed surface sample facing the camera, avoiding either remote tip of a long

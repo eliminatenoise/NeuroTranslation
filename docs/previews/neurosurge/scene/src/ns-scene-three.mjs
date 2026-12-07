@@ -181,7 +181,7 @@ import {
   // 18 November (MAP): the shudder of a switched-on area's tissue and the blink of its light (shared with the links).
   shudderGlsl, powerUpEnvelope
 } from './ns-colors.mjs';
-import { STRAND, strandSeed, strandPath, surfaceContact, burstPhase, digitPart, digitSurface, graspFlight, INFUSION_GLSL, patchElectricEye } from './ns-electricity.mjs';
+import { STRAND, strandSeed, strandPath, strikeLinks, surfaceContact, burstPhase, digitPart, digitSurface, graspFlight, INFUSION_GLSL, patchElectricEye } from './ns-electricity.mjs';
 import { ACTIVATION_WAVE_SECONDS, activationSurfaceDistances, activationWaveGain, activationWaveMask, activationWaveRadius } from './ns-activation-wave.mjs';
 // 18 November (MAP): the links between an area and its body part (looked at, switched on, named from a muscle).
 import { LINKS, linkPulsePhase, midlineCrossing, crossKnotWeight, LIGHT_BEAM, beamKeySeen } from './ns-links.mjs';
@@ -4668,8 +4668,8 @@ export function patchPowerUpShaders(vertexShader, fragmentShader, kind = 'muscle
           float nsAge = nsClock.y > 0.5 ? 0.0 : nsClock.x - nsCharge.x;
           float nsFilament = nsElectricVein(vNsChargeSurface.xyz, nsAge * 3.0);
           float nsVeil = nsPu.w * smoothstep(0.0, 0.13, length(totalEmissiveRadiance));
-          totalEmissiveRadiance = totalEmissiveRadiance * 0.66 +
-              nsVeil * (vec3(0.020, 0.13, 0.27) + nsFilament * vec3(0.54, 1.02, 1.42));
+          totalEmissiveRadiance = totalEmissiveRadiance * 0.68 +
+              nsVeil * (vec3(0.035, 0.21, 0.43) + nsFilament * vec3(0.78, 1.43, 1.94));
         }
       }\n${H.light}`;
   const head = INFUSION_GLSL + '\nuniform vec4 nsClock;\nuniform vec4 nsCharge;\nuniform vec3 nsChargeRest;\nvarying vec4 vNsChargeSurface;\n'
@@ -14671,7 +14671,7 @@ export function createScene({
       // the hands), not only of the start pose, so no reachable pose ever meets its own reflection.
       const drawnF = Number.isFinite(ex.foremostM) ? ex.foremostM : null, reachF = Number.isFinite(mirror.reachForemostM) ? mirror.reachForemostM : null;
       const foremostM = drawnF === null ? reachF : reachF === null ? drawnF : Math.max(drawnF, reachF);
-      const view = camera.isOrthographicCamera ? { magnifyBy: .50, centreM: [.65, -1.035, -1.93] } : NsMirror.MIRROR_NEAR;
+      const view = camera.isOrthographicCamera ? { magnifyBy: .56, centreM: [eye[0], -.965, -2.48] } : NsMirror.MIRROR_NEAR;
       mirror.placement = NsMirror.mirrorReflectionPlacement({ body: mirror.body, eye, foremostM, reach: mirror.reachSphere, view });
       mirror.measured = { ms: Math.round((nowMs() - t0) * 10) / 10, foremostPointM: ex.foremostPoint, drawnForemostM: drawnF, reachForemostM: reachF, meshesRead: ex.meshesRead, vertices: ex.vertices, bodyPoseSerial, armPoseSerial };
       mirror.state = mirror.state ? NsMirror.placeMirror(mirror.state, mirror.placement) : NsMirror.createMirrorState(mirror.placement);
@@ -15565,32 +15565,51 @@ export function createScene({
   }
   const electricTip = [0,0,0], electricRoot = [0,0,0], keyRoot = [0,0,0];
   const connectedOwn = new Map(), connectedMirror = new Map(), dischargedOwn = new Set(), dischargedMirror = new Set();
+  const activeStrikes = new Map();
+  const areaStrikeStart = id => powerUpSettled.has(id) ? -Infinity : powerUp.byArea.get(id)?.strikeAt ?? -Infinity;
   const electricBlue = [0.19, 0.61, 1.0];
 
   /** Write one uninterrupted soft-edged ribbon around one jagged spatial path. */
-  function emitStrand(buf, a, b, seed, age, level, wave, hue, burst = false) {
+  function emitStrand(buf, a, b, seed, age, level, wave, hue, burst = false, struck = false) {
     if (!(level > 0)) return false;
     const P = buf.path, across = STRAND.across, nA = across.length, n = buf.segments;
     const cam = camera.position, cw = camera.matrixWorld.elements;
     const pixel = 2*Math.tan(camera.fov*DEG/2)/Math.max(1, cssH);
     const midDepth = Math.max(camera.near, -((a[0]+b[0])*0.5-cam.x)*cw[8]
         - ((a[1]+b[1])*0.5-cam.y)*cw[9] - ((a[2]+b[2])*0.5-cam.z)*cw[10]);
-    const excursion = burst ? 0.004 : Math.min(0.115, Math.max(0.055, 7.0*midDepth*pixel));
+    const constantPixel = camera.isOrthographicCamera ? 2 * playerViewHalfHeight(camera.aspect) / Math.max(1, cssH) : null;
+    const worldPixel = constantPixel ?? midDepth * pixel;
+    const excursion = burst ? 0.093 : Math.min(0.19, Math.max(0.078, 32 * worldPixel));
     if (!strandPath(P, a, b, seed, age, excursion)) return false;
+    if (struck) {
+      // Ease the two routes away from each other while keeping both contacts exact.
+      const mirrorSide = buf === beamMirror;
+      const bow = Math.min(0.17, midDepth * 0.05, worldPixel * 48) * (mirrorSide ? 1 : -1);
+      for (let i = 1; i < n; i++) {
+        const s = i / n, shift = bow * Math.sin(Math.PI * s);
+        P[3*i] += shift*cw[0]; P[3*i+1] += shift*cw[1]; P[3*i+2] += shift*cw[2];
+      }
+    }
     reserveStrand(buf);
     const start = buf.n * buf.verts;
     for (let i = 0; i <= n; i++) {
       const k = i*3, prev = Math.max(0,i-1)*3, next = Math.min(n,i+1)*3;
       const x = P[k], y = P[k+1], z = P[k+2], vx = x-cam.x, vy = y-cam.y, vz = z-cam.z;
       const tx = P[next]-P[prev], ty = P[next+1]-P[prev+1], tz = P[next+2]-P[prev+2];
-      let sx = ty*vz-tz*vy, sy = tz*vx-tx*vz, sz = tx*vy-ty*vx;
+      const right = constantPixel === null ? vx : -cw[8];
+      const up = constantPixel === null ? vy : -cw[9];
+      const out = constantPixel === null ? vz : -cw[10];
+      let sx = ty*out-tz*up, sy = tz*right-tx*out, sz = tx*up-ty*right;
       const side = Math.hypot(sx,sy,sz);
       if (side < 1e-10) { sx = cw[0]; sy = cw[1]; sz = cw[2]; }
       else { sx /= side; sy /= side; sz /= side; }
       const depth = -(vx*cw[8]+vy*cw[9]+vz*cw[10]);
       const s = i/n, mask = burst ? (1 - 0.8*s*s) : activationWaveMask(s, wave);
-      const hw = Math.max(camera.near, depth)*pixel*(burst ? 3.1 - 1.35*s : 4.4);
-      const gain = depth > camera.near ? level*mask : 0;
+      const contact = (1 - s)**8 + .62*s**8;
+      const width = burst ? 8.5 - 5.7*s : struck ? 5.8 + 8.7*contact : 7.4;
+      const hw = (constantPixel ?? Math.max(camera.near, depth)*pixel) * width;
+      const strength = burst ? 3.6 : struck ? 2.65 + 2.0*contact : 1.2;
+      const gain = depth > camera.near ? strength * level * mask : 0;
       for (let j = 0; j < nA; j++) {
         const v = start + i*nA + j, r = across[j]*hw, light = gain*STRAND.profile[j];
         buf.pos[3*v] = x+sx*r; buf.pos[3*v+1] = y+sy*r; buf.pos[3*v+2] = z+sz*r;
@@ -15599,7 +15618,7 @@ export function createScene({
           const tint = 0.69*electricBlue[axis] + 0.31*hue[axis];
           buf.col[4*v+axis] = light*(tint + white*(1-tint));
         }
-        buf.col[4*v+3] = Math.min(1, 0.53*light);
+        buf.col[4*v+3] = Math.min(1, .82 * light);
       }
     }
     buf.n++;
@@ -15611,7 +15630,7 @@ export function createScene({
   function localDischarges(buf, points, count, centre, seed, age, level, hue) {
     if (reducedMotion) return;
     let previous = -1;
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < 5; i++) {
       const phase = burstPhase(age, i);
       if (!phase) continue;
       const index = surfaceContact(points, count, centre, camera.position, seed+i*7231, previous);
@@ -15624,12 +15643,16 @@ export function createScene({
       const cw = camera.matrixWorld.elements;
       const depth = (camera.position.x-electricRoot[0])*cw[8] + (camera.position.y-electricRoot[1])*cw[9]
         + (camera.position.z-electricRoot[2])*cw[10];
-      const pixel = 2*Math.tan(camera.fov*DEG/2)*Math.max(camera.near,depth)/Math.max(1,cssH);
-      const reach = Math.min(0.055, Math.max(0.006, r*0.89, 5*pixel)) * phase.reach;
-      electricTip[0] = electricRoot[0] + reach*dx/r;
-      electricTip[1] = electricRoot[1] + reach*dy/r;
-      electricTip[2] = electricRoot[2] + reach*dz/r;
-      emitStrand(buf, electricRoot, electricTip, seed+index, age, 1.3*level*phase.opacity, 2, hue, true);
+      const halfHeight = camera.isOrthographicCamera ? playerViewHalfHeight(camera.aspect)
+        : Math.tan(camera.fov*DEG/2)*Math.max(camera.near,depth);
+      const pixel = 2*halfHeight/Math.max(1,cssH);
+      const reach = Math.min(.35, Math.max(.125, r*2.2, 43*pixel)) * phase.reach;
+      const angle = i * 2.399963 + (seed % 360) * DEG;
+      const a = 0.77 * Math.cos(angle), b = 0.77 * Math.sin(angle);
+      electricTip[0] = electricRoot[0] + reach*(.49*dx/r + a*cw[0] + b*cw[4]);
+      electricTip[1] = electricRoot[1] + reach*(.49*dy/r + a*cw[1] + b*cw[5]);
+      electricTip[2] = electricRoot[2] + reach*(.49*dz/r + a*cw[2] + b*cw[6]);
+      emitStrand(buf, electricRoot, electricTip, seed+index, age, 1.44*level*phase.opacity, 2, hue, true);
     }
   }
   const targetPoint = [0,0,0];
@@ -15655,7 +15678,7 @@ export function createScene({
       const animateAt = active && !reducedMotion ? age : 0;
       const level = glowStyle(link.level).intensity * env;
       if (keySeen && active && !dischargedOwn.has(key)) {
-        localDischarges(burstOwn, beamKeyW, nk, beamA, keySeed, age, level, hue); dischargedOwn.add(key);
+        localDischarges(burstOwn, beamKeyW, nk, beamA, keySeed, age, level*.68, hue); dischargedOwn.add(key);
       }
       const pairId = link.targetMuscleId ? link.key+'|'+link.targetMuscleId : link.key;
       if (!connectedOwn.has(pairId)) connectedOwn.set(pairId,new Set());
@@ -15690,6 +15713,7 @@ export function createScene({
         if (active) mappedLight.sites(e.rec.material,m ? m.mat : b.material,shadeMatOf((m||b).mirror),hue,level);
         const target = b || m, seed = keySeed ^ strandSeed(String(id));
         const draw = (mirrorSide) => {
+          const routeSeed = mirrorSide ? seed ^ 0x6f32b78a : seed;
           if ((mirrorSide ? connectedMirror : connectedOwn).get(pairId).size) return;
           const group = mirrorSide ? mirrorBodyGroup : bodyGroup;
           const n = m ? beamArmWorld(m, mirrorSide, beamB) : beamBodyWorld(b, group, beamB);
@@ -15698,15 +15722,15 @@ export function createScene({
               firstPersonShareAt(...beamB, b.anatomicalPart === 'legs') < FIRST_PERSON_BODY.pickFrom)) return;
           const discharged = mirrorSide ? dischargedMirror : dischargedOwn;
           if (active && !discharged.has(target)) {
-            localDischarges(mirrorSide ? burstMirror : burstOwn, beamMusW, n, beamB, seed, age, level, hue);
+            localDischarges(mirrorSide ? burstMirror : burstOwn, beamMusW, n, beamB, routeSeed, age, level*(mirrorSide ? 1.22 : 1), hue);
             discharged.add(target);
           }
           const connected = (mirrorSide ? connectedMirror : connectedOwn).get(pairId);
           if (!keySeen || connected.size) return;
-          pointAt(beamMusW, surfaceContact(beamMusW, n, beamB, camera.position, seed), targetPoint);
+          pointAt(beamMusW, surfaceContact(beamMusW, n, beamB, camera.position, routeSeed), targetPoint);
           const alpha = mirrorSide ? GLOW_LINK.mirrorAlpha : LIGHT_BEAM.ownAlpha;
-          if (emitStrand(mirrorSide ? beamMirror : beamOwn, keyRoot, targetPoint, seed, animateAt,
-              level*alpha*share, wave, hue)) {
+          if (emitStrand(mirrorSide ? beamMirror : beamOwn, keyRoot, targetPoint, routeSeed, animateAt,
+              level*alpha*share, wave, hue, false, active)) {
             connected.add(target);
             if (active) {
               const material = mirrorSide ? shadeMatOf(target.mirror) : m ? m.mat : b.face ? shadeMatOf(b.inPlace) : b.material;
@@ -15869,7 +15893,9 @@ export function createScene({
     const regionIds = [], targets = [];
     // R558: one entry per lit area (its strongest link level, all its links' targets), so an area gets at most ONE line.
     const byArea = new Map();
-    const visualLinks = glowState.links;
+    const visualLinks = LIGHT_BEAM.on
+      ? strikeLinks(glowState.links, activeStrikes, areaStrikeStart, nowS, ACTIVATION_WAVE_SECONDS)
+      : glowState.links;
     for (const link of visualLinks) {
       const lv = link.level;
       // a hint (or a colour-only link) only colours its muscles (assignMuscleAreas); 18 November (MAP): a looked-at area's
@@ -16028,7 +16054,7 @@ export function createScene({
       clearSurface(b.material); clearSurface(shadeMatOf(b.mirror)); clearSurface(shadeMatOf(b.inPlace));
     }
     for (const m of muscles) { clearSurface(m.mat); clearSurface(shadeMatOf(m.mirror)); }
-    glowState.lineStart.clear(); setGlowLinks([]); glowState.strands = { player: 0, mirror: 0 };
+    activeStrikes.clear(); glowState.lineStart.clear(); setGlowLinks([]); glowState.strands = { player: 0, mirror: 0 };
     for (const batch of [beamOwn, beamMirror, burstOwn, burstMirror, graspOwn, graspMirror]) { batch.n = 0; finishRibbons(batch); }
   }
   /** QA: the glow state. { audit: true } adds the audit of the muscles that share a material (muscleShareState). */

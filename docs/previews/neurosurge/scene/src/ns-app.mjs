@@ -3959,8 +3959,8 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
         if (playerCameraUsed({ referenceGraph, wholeArmOption })) {
           // The model has a fixed display size and position in the room. Its picking
           // and electrical connections use this same transform as the drawn model.
-          const pivotWorld = Object.freeze([-.63, -.84, -2.07]);
-          brainFrame = Object.freeze({ ...brainFrame, k: .0044, pivotWorld,
+          const pivotWorld = Object.freeze([initialBrainOrigin[0], .25, -2.30]);
+          brainFrame = Object.freeze({ ...brainFrame, k: .00265, pivotWorld,
             distanceM: Math.hypot(...pivotWorld), perspectiveK: 1 });
         }
       }
@@ -7673,6 +7673,7 @@ export function start(params = {}) {
   // R5-integrate-core (D18): the camera state (ns-camera drive B), this frame's pose, the body frame it follows and the
   // pose last handed to the scene.
   let cam = NC.createCameraState(), camPose = null, camBodyToWorld = null, camSceneKey = null;
+  let playerPickView = null;
   let playerCamera = null, lastPlayerEye = null;
   // (20 November 2026, afternoon: NC.EYE_CLEAR) the eased move of the eye view's camera off your own limbs (world m)
   const EYE_CLEAR_EASE_S = 0.08, EYE_CLEAR_NONE = Object.freeze([0, 0, 0]);
@@ -13555,7 +13556,9 @@ export function start(params = {}) {
           } };
         camPose = playerCamera ? NC.playerCameraPose(cam, playerCamera, { yaw: cs.yaw, pitch: cs.pitch }, lookIn)
           : wholeArmOption ? captureWholeArm(cameraPoseForFrame) : cameraPoseForFrame();
-        if (playerCamera && (togglesThisFrame || !camSceneKey)) {
+        const pickView = playerCamera ? `${camPose.view}:${camPose.yaw}:${camPose.pitch}` : null;
+        if (playerCamera && pickView !== playerPickView) {
+          playerPickView = pickView;
           const physicalEye = current.out?.referenceFrame?.position ?? sim.referenceFrameForLook(referenceGraph.initialLook).position;
           callScene('setCameraPose', { ...camPose, armParentPosition: physicalEye });
         }
