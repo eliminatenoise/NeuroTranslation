@@ -1,0 +1,206 @@
+{
+  "name": "RoboMoCap marker forecast",
+  "version": 1,
+  "source": "https://huggingface.co/datasets/BitRobot/robomocap/tree/20adb80c474c163fe451b5c4f994b665b3234024",
+  "units": "metres",
+  "history_seconds": [
+    -0.1,
+    -0.05,
+    0
+  ],
+  "forecast_seconds": 0.1,
+  "marker_order": [
+    "HeadTop",
+    "LHeadFront",
+    "LHeadBack",
+    "RHeadFront",
+    "RHeadBack",
+    "C7",
+    "T10",
+    "CLAV",
+    "STRN",
+    "LShoulderFront",
+    "LShoulderBack",
+    "LUArmHigh",
+    "LElbow",
+    "LElbowIn",
+    "LForearm",
+    "LWristIn",
+    "LWristOut",
+    "LHandIn",
+    "LHandOut",
+    "RShoulderFront",
+    "RShoulderBack",
+    "RUArmHigh",
+    "RElbow",
+    "RElbowIn",
+    "RForearm",
+    "RWristIn",
+    "RWristOut",
+    "RHandIn",
+    "RHandOut",
+    "WaistLFront",
+    "WaistLSide",
+    "WaistLBack",
+    "WaistRFront",
+    "WaistRSide",
+    "WaistRBack",
+    "LThigh",
+    "LKnee",
+    "LKneeIn",
+    "LShin",
+    "LAnkleOut",
+    "LHeel",
+    "LMT5",
+    "LMT1",
+    "LToe",
+    "RThigh",
+    "RKnee",
+    "RKneeIn",
+    "RShin",
+    "RAnkleOut",
+    "RHeel",
+    "RMT5",
+    "RMT1",
+    "RToe"
+  ],
+  "regions": [
+    {
+      "region": "head",
+      "markers": [
+        "HeadTop",
+        "LHeadFront",
+        "LHeadBack",
+        "RHeadFront",
+        "RHeadBack"
+      ],
+      "quadratic_fraction": 0.75,
+      "shape_fraction": 1.0
+    },
+    {
+      "region": "trunk",
+      "markers": [
+        "C7",
+        "T10",
+        "CLAV",
+        "STRN"
+      ],
+      "quadratic_fraction": 0.75,
+      "shape_fraction": 0.75
+    },
+    {
+      "region": "waist",
+      "markers": [
+        "WaistLFront",
+        "WaistLSide",
+        "WaistLBack",
+        "WaistRFront",
+        "WaistRSide",
+        "WaistRBack"
+      ],
+      "quadratic_fraction": 0.75,
+      "shape_fraction": 0.75
+    },
+    {
+      "region": "left_upper_arm",
+      "markers": [
+        "LShoulderFront",
+        "LShoulderBack",
+        "LUArmHigh",
+        "LElbow",
+        "LElbowIn"
+      ],
+      "quadratic_fraction": 0.75,
+      "shape_fraction": 0.25
+    },
+    {
+      "region": "right_upper_arm",
+      "markers": [
+        "RShoulderFront",
+        "RShoulderBack",
+        "RUArmHigh",
+        "RElbow",
+        "RElbowIn"
+      ],
+      "quadratic_fraction": 0.75,
+      "shape_fraction": 0.25
+    },
+    {
+      "region": "left_forearm",
+      "markers": [
+        "LForearm",
+        "LWristIn",
+        "LWristOut"
+      ],
+      "quadratic_fraction": 1.0,
+      "shape_fraction": 1.0
+    },
+    {
+      "region": "right_forearm",
+      "markers": [
+        "RForearm",
+        "RWristIn",
+        "RWristOut"
+      ],
+      "quadratic_fraction": 0.75,
+      "shape_fraction": 1.0
+    },
+    {
+      "region": "left_thigh",
+      "markers": [
+        "LThigh",
+        "LKnee",
+        "LKneeIn"
+      ],
+      "quadratic_fraction": 0.5,
+      "shape_fraction": 0.5
+    },
+    {
+      "region": "right_thigh",
+      "markers": [
+        "RThigh",
+        "RKnee",
+        "RKneeIn"
+      ],
+      "quadratic_fraction": 0.5,
+      "shape_fraction": 0.75
+    },
+    {
+      "region": "left_foot",
+      "markers": [
+        "LHeel",
+        "LMT5",
+        "LMT1",
+        "LToe"
+      ],
+      "quadratic_fraction": 0.5,
+      "shape_fraction": 1.0
+    },
+    {
+      "region": "right_foot",
+      "markers": [
+        "RHeel",
+        "RMT5",
+        "RMT1",
+        "RToe"
+      ],
+      "quadratic_fraction": 0.5,
+      "shape_fraction": 1.0
+    },
+    {
+      "region": "remaining",
+      "markers": [
+        "LHandIn",
+        "LHandOut",
+        "RHandIn",
+        "RHandOut",
+        "LShin",
+        "LAnkleOut",
+        "RShin",
+        "RAnkleOut"
+      ],
+      "quadratic_fraction": 0.75,
+      "shape_fraction": 0
+    }
+  ]
+}

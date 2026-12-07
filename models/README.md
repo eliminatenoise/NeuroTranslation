@@ -8,6 +8,8 @@ Start with the movement you want to predict. The walking models forecast foot lo
 
 ## Current downloads
 
+The optical marker model forecasts 53 tracked body points 100 ms ahead. In a six-person assessment, its shape-based forecast averaged 7.03 mm of error. Extending recent velocity averaged 9.30 mm. [Results and instructions](marker-geometry/) · [Download the model and example](marker-geometry/Marker-Geometry.zip)
+
 [Floor Force Forecasts](https://eliminatenoise.github.io/NeuroTranslation/delayed-floor-force/) shows how recorded muscle activity changes a forecast when the latest force readings are missing. [Download the offline replay and model](https://eliminatenoise.github.io/NeuroTranslation/delayed-floor-force/NeuroTranslate-Floor-Force.zip)
  [Force-only tests across labs](https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/delayed-floor-force).
 
