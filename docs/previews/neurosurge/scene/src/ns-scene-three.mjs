@@ -7651,8 +7651,10 @@ export function createScene({
     mesh.name = name; mesh.visible = false; mesh.frustumCulled = false;
     mesh.matrixAutoUpdate = false; mesh.renderOrder = order; mesh.raycast = () => {};
     mesh.userData.nsGlow = { target, regionIds: [], muscles: [], intensity: 0, lightning: true };
-    if (segments === STRAND.segments && name.startsWith('lightning strands'))
-      mesh.userData.nsStrand = {across:STRAND.across.length,segments,indices:segments*(STRAND.across.length-1)*6};
+    mesh.userData.nsStrand = {
+      across: STRAND.across.length, segments, indices: segments * (STRAND.across.length - 1) * 6,
+      main: segments === STRAND.segments,
+    };
     scene.add(mesh);
     const across = STRAND.across.length;
     const buf = { mesh, segments, n: 0, capacity: 0, path: new Float64Array(3*(segments+1)),
@@ -15603,8 +15605,8 @@ export function createScene({
     const constantPixel = camera.isOrthographicCamera ? 2 * playerViewHalfHeight(camera.aspect) / Math.max(1, cssH) : null;
     const worldPixel = constantPixel ?? midDepth * pixel;
     const surge = struck && !reducedMotion;
-    const excursion = burst ? 0.22 : Math.min(surge ? 0.40 : 0.28,
-      Math.max(0.105, (surge ? 84 : 51) * worldPixel));
+    const excursion = burst ? 0.25 : Math.min(surge ? 0.41 : 0.28,
+      Math.max(0.11, (surge ? 100 : 51) * worldPixel));
     if (!strandPath(P, a, b, seed, age, excursion)) return false;
     if (struck) {
       // Ease the two routes away from each other while keeping both contacts exact.
@@ -15618,7 +15620,7 @@ export function createScene({
     }
     reserveStrand(buf);
     const start = buf.n * buf.verts;
-    const peak = surge ? Math.min(1, age/.075) * Math.max(0, 1-age/.46)**.48 : 0;
+    const peak = surge ? Math.min(1, age/.043) * Math.max(0, 1-age/.43)**.58 : 0;
     for (let i = 0; i <= n; i++) {
       const k = i*3, prev = Math.max(0,i-1)*3, next = Math.min(n,i+1)*3;
       const x = P[k], y = P[k+1], z = P[k+2], vx = x-cam.x, vy = y-cam.y, vz = z-cam.z;
@@ -15633,14 +15635,13 @@ export function createScene({
       const depth = -(vx*cw[8]+vy*cw[9]+vz*cw[10]);
       const s = i/n, mask = burst ? (1 - 0.8*s*s) : activationWaveMask(s, wave);
       const contact = (1 - s)**8 + .62*s**8;
-      const width = burst ? 10.6 - 9.1*s : surge ? 7.4 + 2.4*contact + 8.2*peak : struck ? 7.1 + 6.1*contact : 5.7;
+      const width = burst ? 11.5 - 8.8*s : surge ? 13.2 + 9.2*contact + 5.8*peak : struck ? 7.1 + 6.1*contact : 5.7;
       const hw = (constantPixel ?? Math.max(camera.near, depth)*pixel) * width;
-      const strength = burst ? 6.55 - 2.15*s : struck ? 2.65 + 2.40*contact + 3.80*peak : 1.2;
+      const strength = burst ? 3.8 - 2.5*s : struck ? 1.90 + 1.50*contact + 2.00*peak : 1.2;
       const gain = depth > camera.near ? strength * level * mask : 0;
       for (let j = 0; j < nA; j++) {
         const v = start + i*nA + j, r = across[j]*hw;
-        const filament = surge && Math.abs(across[j]) >= .3 ? .54 : 1;
-        const light = gain*STRAND.profile[j]*filament;
+        const light = gain*STRAND.profile[j];
         buf.pos[3*v] = x+sx*r; buf.pos[3*v+1] = y+sy*r; buf.pos[3*v+2] = z+sz*r;
         const white = STRAND.white[j];
         for (let axis = 0; axis < 3; axis++) {
@@ -15701,16 +15702,16 @@ export function createScene({
     if (reducedMotion || age < .03 || age >= .47) return;
     const matrix = camera.matrixWorld.elements;
     const outside = channel === beamMirror ? 1 : -1;
-    for (let i = 0; i < 4; i++) {
-      const fraction = .17 + i*.207;
+    for (let i = 0; i < 5; i++) {
+      const fraction = .13 + i*.171;
       const charge = activationWaveMask(fraction,wave) * (1-age/.47) * level;
       if (charge <= .08) continue;
       const joint = Math.round(channel.segments*fraction);
       pointAt(channel.path,joint,forkRoot);
-      const side = outside * (i === 1 ? -.13 : .29 - .03*i);
+      const side = outside * (i % 3 === 1 ? -.17 : .40 - .052*i);
       for (let axis = 0; axis < 3; axis++) {
         const advance = channel.path[3*(joint+3)+axis] - forkRoot[axis];
-        forkTip[axis] = forkRoot[axis] + advance*1.2 + side*matrix[axis] + .045*matrix[4+axis];
+        forkTip[axis] = forkRoot[axis] + advance*1.48 + side*matrix[axis] + (i % 2 ? -.08 : .10)*matrix[4+axis];
       }
       emitStrand(bursts,forkRoot,forkTip,seed+127*i,age,charge,2,hue,true);
     }

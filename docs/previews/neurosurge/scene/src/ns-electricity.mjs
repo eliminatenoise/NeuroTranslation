@@ -1,8 +1,8 @@
 /** Procedural display geometry for a simulated activation. Units are metres and seconds. */
 export const STRAND = Object.freeze({
-  segments: 38, burstSegments: 10, across: Object.freeze([-1, -0.3, -0.075, 0, 0.075, 0.3, 1]),
-  profile: Object.freeze([0, 0.14, 0.62, 1, 0.62, 0.14, 0]),
-  white: Object.freeze([0, 0, 0.45, 1, 0.45, 0, 0])
+  segments: 38, burstSegments: 10, across: Object.freeze([-1, -0.34, -0.10, -0.038, 0, 0.038, 0.10, 0.34, 1]),
+  profile: Object.freeze([0, 0.028, 0.15, 0.70, 1, 0.70, 0.15, 0.028, 0]),
+  white: Object.freeze([0, 0, 0.04, 0.62, 1, 0.62, 0.04, 0, 0])
 });
 
 // An action can end before its visible wave reaches a muscle. Keep the established
@@ -78,9 +78,10 @@ export function strandPath(out, a, b, seed, seconds, maximumOffset = 0.055) {
     const envelope = Math.sin(Math.PI * s) ** 0.64 * arc;
     const bend = (index) => {
       const backbone = channelOffset(seed + index, s, 4);
-      const turns = channelOffset(seed + index + 97, s, 11);
+      const turns = channelOffset(seed + index + 97, s, 13);
+      const teeth = noise(seed + index + 4867, i);
       const initial = noise(frameSeed, i + index), next = noise(nextSeed, i + index);
-      return 0.77 * backbone + 0.46 * turns + 0.23 * (initial + (next - initial) * mix);
+      return 0.68 * backbone + 0.53 * turns + 0.13 * teeth + 0.18 * (initial + (next - initial) * mix);
     };
     const u = envelope * bend(0), v = envelope * bend(271);
     out[3*i] = a[0] + x*s + sx*u + ux*v;

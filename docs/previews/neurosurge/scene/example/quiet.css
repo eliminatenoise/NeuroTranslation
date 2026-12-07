@@ -591,6 +591,22 @@ button.ns-prompt-skip:focus-visible { outline: 2px solid currentColor; border-ra
   }
 }
 
+/* The taller portrait layout keeps the elbow and wrist clear of the action grid. */
+@media (min-width: 360px) and (max-width: 640px) and (min-height: 660px) and (max-aspect-ratio: 3/4) {
+  .ns-app:has(.ns-device-touch:not([hidden])) {
+    --ns-touch-actions-width: min(236px, calc(100% - clamp(94px, 23vw, 126px) - var(--ns-touch-left) - var(--ns-touch-right) - 8px));
+  }
+  .ns-device-touch .ns-device-actions {
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+  }
+  .ns-device-touch .ns-device-actions :is([data-control="command"], [data-control="camera"]) {
+    grid-column: span 2;
+  }
+  .ns-app:has(.ns-device-touch:not([hidden])) .ns-shell-root .ns-shell-toast {
+    bottom: calc(var(--ns-touch-floor) + 3 * (var(--ns-touch-row) + var(--ns-touch-gap)));
+  }
+}
+
 /* On short portrait screens, share the space above Look when both cards are open. */
 @media (max-width: 640px) and (max-height: 540px) and (max-aspect-ratio: 999/1000) {
   .ns-app:has(.ns-device-touch:not([hidden])):has(.ns-prompt:not([hidden])):has(.ns-infopanel[data-mode="region"]:not([hidden])) {

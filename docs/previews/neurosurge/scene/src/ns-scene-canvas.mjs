@@ -721,12 +721,14 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
       }
     }
   }
-  // Compact drawing follows the same posed centre vertices as WebGL. The animated
-  // strips change shape each frame and cannot use the static surface simplifier.
+  // Animated paths keep their centre vertices on the software route. A bounded
+  // second stroke gives the main path a blue edge at the native device density.
   function drawStrandCores(mesh, geometry, start, count) {
-    const { across, segments, indices } = mesh.userData.nsStrand;
+    const { across, segments, indices, main } = mesh.userData.nsStrand;
     const tint = geometry.attributes.color;
     const first = start / indices, last = (start + count) / indices;
+    const filament = Math.max(1, Math.round(ratio * (main ? 1.45 : 0.72)));
+    const halo = Math.min(16, Math.max(filament + 2, Math.round(ratio * 5)));
     for (let strand = first; strand < last; strand++) {
       const base = strand * (segments + 1) * across + (across - 1) / 2;
       let previousVisible = false;
@@ -740,11 +742,19 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
             const intensity = Math.max(tint.getX(vertex), tint.getY(vertex), tint.getZ(vertex));
             if (intensity > 0.001) {
               // Source colours contain the envelope; separate hue and coverage for the 2D blend.
-              drawOpacity = Math.min(1, intensity);
+              const energy = Math.min(1, intensity);
+              if (main && intensity > 0.45) {
+                drawOpacity = 0.21 * energy;
+                flatRGB[0] = 74;
+                flatRGB[1] = 152;
+                flatRGB[2] = 255;
+                segment(endA, endB, halo);
+              }
+              drawOpacity = energy;
               flatRGB[0] = byte(tint.getX(vertex) / intensity);
               flatRGB[1] = byte(tint.getY(vertex) / intensity);
               flatRGB[2] = byte(tint.getZ(vertex) / intensity);
-              segment(endA, endB, mobile ? Math.max(1, Math.round(ratio)) : 1);
+              segment(endA, endB, filament);
             }
           }
           endA.set(endB);
