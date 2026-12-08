@@ -4,7 +4,7 @@ The inherited blocks were copied from the earlier NeuroTranslate wrist and ankle
 
 # Data and model sources
 
-Matthew D. Luciw, Ewa Jarocka and Benoni B. Edin released WAY-EEG-GAL. Its Figshare deposit marks the recordings CC0. The study describes wrist tracking, muscle activity, scalp electrical signals and contact forces recorded during lifts.
+Matthew D. Luciw, Ewa Jarocka and Benoni B. Edin released WAY-EEG-GAL. Its Figshare deposit marks the recordings CC0 and its published descriptor specifies CC BY 4.0 for data and scripts. The study describes wrist tracking, muscle activity, scalp electrical signals and contact forces recorded during lifts.
 
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. CMU permits redistribution and transformation subject to its terms, which prohibit direct resale of the data, including converted files. This release converts optical marker positions to millimetres and takes differences within each recording.
 
