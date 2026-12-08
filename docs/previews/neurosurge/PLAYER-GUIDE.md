@@ -116,6 +116,8 @@ When you activate a movement, light spreads from a point across the motor strip 
 
 Move the pointer to aim the selected limb. On touch, drag **Aim**. On a controller, tilt the right stick. Click a motor area or muscle to see its connection in the game. Open **Recorded activity and forecasts** to see the separate measurements and predictions.
 
+Hold S, or hold In on a touchscreen, to bring your foot closer. If your knee meets your arm, it can turn slightly to clear it. Your ankle stays close to its original line toward the hip.
+
 ## Replay a camera take
 
 Press C, choose Right arm and select Start camera. Select Record take and move the arm while the game shows it following you. Select Finish take, then press F, type ‘replay my right arm take’ and press Enter. When a tracked pose expires while waiting for the next result, the game lets go 1.2 seconds after the camera captured that pose. Replay keeps that release time even if an old result arrives later. A result that arrives while the frame is still fresh keeps the time when the camera captured it.
@@ -188,7 +190,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-document-start-20261208/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-document-start-20261208/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-knee-clearance-20261208/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-knee-clearance-20261208/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 

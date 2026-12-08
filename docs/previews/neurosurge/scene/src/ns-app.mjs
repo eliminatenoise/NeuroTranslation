@@ -11307,6 +11307,14 @@ export function start(params = {}) {
                 else { r = { ...r, joints: cut.joints, endMm: cut.endMm, errorMm: Math.hypot(wantMm[0] - cut.endMm[0], wantMm[1] - cut.endMm[1], wantMm[2] - cut.endMm[2]) }; holdDbg.aheadCut = (holdDbg.aheadCut || 0) + 1; }
               }
             }
+            if (radial && az < 0 && !inner && !beyond && (offWay || holdDbg.aheadCut)) {
+              const clearance = retractPastArm({ limb, chain: c, out, start, asDrawn, project, pts, T, radial, dt, wantMm });
+              if (clearance) {
+                r = clearance;
+                offWay = false;
+                holdDbg.kneeClearance = (holdDbg.kneeClearance || 0) + 1;
+              }
+            }
             // (22 November 2026, LIMBS2, ns-limb-pace HOLD_LIGHT: a change under minDeg is no move, and the light names a
             // joint's direction only once it has gone flipDeg that way: no flicker at a range end; the hunt's H2)
             // A pose cut back for pace or contact must still stay on the reach line.
@@ -11355,7 +11363,7 @@ export function start(params = {}) {
             // (LIMBS5 pass 3, HOLD_BODY pinSkipMm: held as near as its joints allow, more than waitMm short, while the trunk carries it)
             h.pin = !keyed && !carried && trunkCarries && !beyond && !inner && !offWay && (HOLD_BODY.pinSkipMm > 0 || HOLD_BODY.pinFollow) && r.errorMm > HOLD.waitMm ? { end: worldOf(camBodyToWorld, r.endMm), place: T.slice() } : null;
             holdInfo = { limb, errorMm: Math.round(r.errorMm * 10) / 10, it: r.iterations, joints: r.joints, inner, beyond, offWay, slowed: r.slowed || null,
-              dbg: { keyed, carried, folded: r.folded, refused: holdDbg.refused || 0, waitFrames: h.waitFrames, gapMm: Math.round(gap * 1000), tRootMm: Math.round(Math.hypot(T[0] - pts.root[0], T[1] - pts.root[1], T[2] - pts.root[2]) * 1000), endRootMm: Math.round(Math.hypot(pts.end[0] - pts.root[0], pts.end[1] - pts.root[1], pts.end[2] - pts.root[2]) * 1000), held, blocked: Boolean(contact.bodyBlocked || contact.selfBlocked), atBody: holdDbg.atBody || 0, depth: holdDbg.depth || null, chase: Boolean(h.chase), probes: holdDbg.probes || 0, probeIn: holdDbg.probeIn || null, probeErr: holdDbg.probeErr === undefined ? null : holdDbg.probeErr, pair: holdDbg.pairPart || null, slid: holdDbg.slid || 0, blockWait: holdDbg.blockWait || 0, aheadCut: holdDbg.aheadCut || 0, aheadWait: holdDbg.aheadWait || 0, swing: holdDbg.swing || 0, swingBack: holdDbg.swingBack || 0, bodySlide: holdDbg.bodySlide || 0, across: spun ? (spun.back ? 'back' : 'across') : null } };
+              dbg: { keyed, carried, folded: r.folded, refused: holdDbg.refused || 0, waitFrames: h.waitFrames, gapMm: Math.round(gap * 1000), tRootMm: Math.round(Math.hypot(T[0] - pts.root[0], T[1] - pts.root[1], T[2] - pts.root[2]) * 1000), endRootMm: Math.round(Math.hypot(pts.end[0] - pts.root[0], pts.end[1] - pts.root[1], pts.end[2] - pts.root[2]) * 1000), held, blocked: Boolean(contact.bodyBlocked || contact.selfBlocked), atBody: holdDbg.atBody || 0, depth: holdDbg.depth || null, chase: Boolean(h.chase), probes: holdDbg.probes || 0, probeIn: holdDbg.probeIn || null, probeErr: holdDbg.probeErr === undefined ? null : holdDbg.probeErr, pair: holdDbg.pairPart || null, slid: holdDbg.slid || 0, blockWait: holdDbg.blockWait || 0, aheadCut: holdDbg.aheadCut || 0, aheadWait: holdDbg.aheadWait || 0, kneeClearance: holdDbg.kneeClearance || 0, swing: holdDbg.swing || 0, swingBack: holdDbg.swingBack || 0, bodySlide: holdDbg.bodySlide || 0, across: spun ? (spun.back ? 'back' : 'across') : null } };
             holdDbg.refused = 0; holdDbg.atBody = 0; holdDbg.depth = null; holdDbg.pairPart = null; holdDbg.slid = 0; holdDbg.blockWait = 0; holdDbg.aheadCut = 0; holdDbg.aheadWait = 0; holdDbg.swing = 0; holdDbg.swingBack = 0; holdDbg.bodySlide = 0;
             if (inner || offWay) { if (keyed) T = pts.end.slice(); }
             else if (!beyond) pts.end = worldOf(camBodyToWorld, r.endMm);
@@ -11487,6 +11495,60 @@ export function start(params = {}) {
         const js = poseAt(share);
         return { share, joints: js, endMm: NsGrasp.limbPoint(bodyRig, asDrawn({ ...start, ...js }), limb, holdPoint) };
       }
+      /** Keep retraction on the ankle's reach line when the knee can pass a resting arm. */
+      function retractPastArm({ limb, chain, out, start, asDrawn, project, pts, T, radial, dt, wantMm }) {
+        const block = limbPush.block;
+        if (!block || block.mover !== limb || !limb.endsWith('Leg') || !block.other.endsWith('Arm') || !holdTrunkAtRest()) return null;
+        const twist = chain.dial.joint;
+        const { [twist]: angle } = start;
+        const limits = NsGrasp.holdLimits(limbLimits(), limb, bodyPosed);
+        if (!Number.isFinite(angle) || !limits[twist]) return null;
+        const arm = limbRods(block.other, out);
+        const current = limbRods(limb, out);
+        if (!arm || !current) return null;
+        const overlap = NsPace.limbsOverlapM(current, arm, rodsNearest);
+        const step = Math.min(dt, .042) * 120;
+        const inverse = NsCollide.affineInverse(camBodyToWorld);
+        const cap = block.pen0 + NsPace.LIMB_BLOCK.deepM;
+        const pace = NsPace.paceFor(limb);
+        const travel = limbStep(dt, 0, -1);
+        const advance = point => point.reduce((sum, value, i) => sum + (pts.end[i] - value) * radial[i], 0);
+        const initialOffset = pts.end.map((value, i) => value - pts.root[i]);
+        const sideways = offset => {
+          const along = offset.reduce((sum, value, i) => sum + value * radial[i], 0);
+          return Math.hypot(...offset.map((value, i) => value - along * radial[i]));
+        };
+        const lineAllowance = Math.max(.010, sideways(initialOffset));
+        for (const share of [.56, .26, 0]) {
+          const next = pts.end.map((value, i) => value + (T[i] - value) * share);
+          for (const sign of [1, -1]) {
+            const direction = Math.min(limits[twist][1], Math.max(limits[twist][0], angle + sign * step));
+            if (Math.abs(direction - angle) < .25) continue;
+            const seed = { ...start, [twist]: direction };
+            const twistAngle = project ? (project(seed) || seed)[twist] : direction;
+            if (Math.abs(twistAngle - angle) < .25) continue;
+            const q = { ...seed, [twist]: twistAngle };
+            const answer = NsGrasp.solveLimb({ rig: bodyRig, segmentsFor: asDrawn, targets: q, limb, endPoint: holdPoint,
+              targetMm: NsCollide.apply(inverse, ...next), limits, opts: NsGrasp.LIMB_HOLD_FOLLOW, project });
+            const joints = { ...answer.joints, [twist]: twistAngle };
+            const position = worldOf(camBodyToWorld, answer.endMm);
+            if (advance(position) < (share ? .001 : -.0015) || sideways(position.map((value, i) => value - pts.root[i])) > lineAllowance) continue;
+            const suggested = limbRods(limb, out, asDrawn({ ...start, ...joints }));
+            if (!suggested) continue;
+            const afterOverlap = NsPace.limbsOverlapM(suggested, arm, rodsNearest);
+            if (afterOverlap > overlap - .0003 || NsPace.blockRefuses(overlap, afterOverlap, NsPace.LIMB_BLOCK, cap)) continue;
+            const halfway = { ...start };
+            for (const [id, value] of Object.entries(joints)) halfway[id] = (start[id] + value) * .5;
+            const intermediate = limbRods(limb, out, asDrawn(project ? project(halfway) : halfway));
+            if (!intermediate || NsPace.blockRefuses(overlap, NsPace.limbsOverlapM(intermediate, arm, rodsNearest), NsPace.LIMB_BLOCK, cap)) continue;
+            if (NsPace.limbPaceShare(current, suggested, travel, pace) < .99 ||
+                aheadCut(limb, out, start, joints, asDrawn, project)) continue;
+            return { ...answer, joints, errorMm: Math.hypot(...wantMm.map((value, i) => value - answer.endMm[i])) };
+          }
+        }
+        return null;
+      }
+
       /* ---- 22 November 2026, round r31 (LIMBS4): the shadow of a limb, the same input played with the trunk at rest ----
        * (ns-limb-pace KEY_SHADOW). Three shadows: a pushed limb chosen during a trunk movement (on its PUSH_BACK record,
        * rec.shadow), the held right arm while the trunk carries it (armShadow), and the right arm on its way back
