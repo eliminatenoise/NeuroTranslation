@@ -335,3 +335,9 @@ Hari Teja Kalidindi and Frédéric Crevecoeur released the code and data of *Tas
 ### RoboMoCap body-marker recordings (the marker geometry model)
 
 Mayur Deshmukh, Aaron Tung, Junyi Li, Nikash Bhardwaj, Ademi Adeniji, Vincent Liu, Michael Cho and Jiafei Duan released RoboMoCap under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The model folder carries code, fitted settings and an invented example. The publisher provides the original recordings separately. [Source paper](https://arxiv.org/abs/2611.10994) · [Dataset and licence](https://huggingface.co/datasets/BitRobot/robomocap/tree/20adb80c474c163fe451b5c4f994b665b3234024) · [Model](../models/marker-geometry/)
+
+## One published model, behind the grip force timing page
+
+### Qwen4-35B-A3B (the grip force timing page)
+
+Qwen published the Qwen4-35B-A3B model under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The licence file names Alibaba Cloud as the copyright holder. The model card invites a citation: Qwen Team, *Qwen4-35B-A3B*, December 2026. The page used the model's original weights without training them and fitted two small readouts to force recordings, one on the first two layers and one on all 40. This repository holds none of the model's weights. [Model and licence](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Page](grip-force-timing/)

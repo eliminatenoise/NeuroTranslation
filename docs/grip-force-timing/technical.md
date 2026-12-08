@@ -15,3 +15,5 @@ Scores are mean absolute errors in percentage points of maximum grip. Error is a
 The page and offline HTML share the same aggregate values. The JSON includes all 108 display cases and forecast errors for the corresponding reading ages, fatigue phases and models. The comparison describes this recorded grip benchmark and its three simulated fixtures.
 
 [Pan, Li, Chen and Shull, HD-EMG Grip Force and Muscle Fatigue](https://doi.org/10.5281/zenodo.23256169) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[Qwen, Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) · original weights, not trained and not included

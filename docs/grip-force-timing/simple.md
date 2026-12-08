@@ -23,3 +23,5 @@ The replay covers 4,932 forecast times in 18 trials before fatigue and 18 after,
 Use Save offline replay to keep the full interactive page in one HTML file. Download results and traces saves the displayed aggregate values and model settings as JSON.
 
 Huiming Pan, Dongxuan Li, Chen Chen and Peter B. Shull provided the [source grip recordings](https://doi.org/10.5281/zenodo.23256169) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Qwen published the [Qwen4-35B-A3B model](https://huggingface.co/Qwen/Qwen4-35B-A3B) under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The study ran the model as published, without training it. This page holds none of its weights.
