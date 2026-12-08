@@ -6,18 +6,19 @@ const routes = typeof __NS_CAMERA_ROUTES__ === 'object' ? __NS_CAMERA_ROUTES__ :
 // Pose messages stay on this device. Prefer the worker whenever it has WebGL.
 export function createPoseChannel() {
   const client = { onmessage: null, onerror: null, onmessageerror: null, postMessage, terminate };
-  let worker = new Worker(new URL(routes.worker, import.meta.url));
-  let frame, port, initial, closed = false;
+  let worker, frame, port, pendingPort, initial, closed = false;
 
   function reportError() {
     if (!closed) client.onerror?.();
   }
 
   function openFrame() {
-    worker.terminate();
+    if (closed || frame) return;
+    worker?.terminate();
     worker = null;
     const connection = new MessageChannel();
     port = connection.port1;
+    pendingPort = connection.port2;
     port.onmessage = event => { if (!closed) client.onmessage?.(event); };
     port.onmessageerror = event => { if (!closed) client.onmessageerror?.(event); };
     frame = document.createElement('iframe');
@@ -30,10 +31,12 @@ export function createPoseChannel() {
     frame.addEventListener('load', () => {
       if (closed) return;
       try {
-        frame.contentWindow.postMessage({type: 'connect-local-pose'}, location.origin, [connection.port2]);
+        frame.contentWindow.postMessage({type: 'connect-local-pose'}, location.origin, [pendingPort]);
+        pendingPort = null;
         port.postMessage(initial);
       } catch {
-        connection.port2.close();
+        pendingPort?.close();
+        pendingPort = null;
         reportError();
       }
       initial = null;
@@ -41,21 +44,39 @@ export function createPoseChannel() {
     document.body.append(frame);
   }
 
-  worker.onmessage = event => {
-    if (closed) return;
-    if (event.data.type === 'requires-document-canvas' && initial) {
-      openFrame();
-      return;
+  function openWorker() {
+    if (typeof Worker !== 'function') return openFrame();
+    let started;
+    try {
+      started = new Worker(new URL(routes.worker, import.meta.url));
+    } catch {
+      return openFrame();
     }
-    if (event.data.type === 'ready') initial = null;
-    client.onmessage?.(event);
-  };
-  worker.onerror = reportError;
-  worker.onmessageerror = event => { if (!closed) client.onmessageerror?.(event); };
+    worker = started;
+    started.onmessage = event => {
+      if (closed || worker !== started) return;
+      if (event.data.type === 'requires-document-canvas' && initial) return openFrame();
+      if (event.data.type === 'ready') initial = null;
+      client.onmessage?.(event);
+    };
+    started.onerror = event => {
+      if (closed || worker !== started) return;
+      if (!initial) return reportError();
+      event.preventDefault();
+      openFrame();
+    };
+    started.onmessageerror = event => {
+      if (!closed && worker === started) client.onmessageerror?.(event);
+    };
+    started.postMessage(initial);
+  }
 
   function postMessage(data, transfers = []) {
     if (closed) throw new DOMException('Stopped', 'AbortError');
-    if (data.type === 'init') initial = data;
+    if (data.type === 'init') {
+      initial = data;
+      return openWorker();
+    }
     (worker ?? port).postMessage(data, transfers);
   }
 
@@ -65,8 +86,9 @@ export function createPoseChannel() {
     initial = null;
     worker?.terminate();
     port?.close();
+    pendingPort?.close();
     frame?.remove();
-    worker = port = frame = null;
+    worker = port = pendingPort = frame = null;
   }
 
   return client;

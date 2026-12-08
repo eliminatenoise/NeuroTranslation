@@ -737,8 +737,8 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       show('Camera unavailable. Open the preview on localhost or HTTPS in a browser with camera access.', false);
       return;
     }
-    if (!window.Worker || !window.OffscreenCanvas || typeof createImageBitmap !== 'function') {
-      show('Camera unavailable. This browser lacks the local pose tracker’s video or worker support.', false);
+    if (typeof createImageBitmap !== 'function') {
+      show('Camera unavailable. This browser cannot prepare video frames for tracking.', false);
       return;
     }
     const deviceId = cameraSelect.value;
