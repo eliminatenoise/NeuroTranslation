@@ -117,7 +117,7 @@ test('projected wrist offsets keep the file’s own signs and units', () => {
 
 test('the shipped game validator rejects changed times, fields and versions', () => {
   const data = JSON.parse(kneeTake());
-  assert.throws(() => movementTakePacket(JSON.stringify({...data,version:4})), /format or version/);
+  assert.throws(() => movementTakePacket(JSON.stringify({...data,version:99})), /format or version/);
   data.take.frames[2].time = 20;
   assert.throws(() => movementTakePacket(JSON.stringify(data)), /frame time/);
   data.take.frames[2].time = 120;
