@@ -976,9 +976,15 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     if (panel) panel.hidden = true;
   }
   function stopUnfocusedCamera() {
-    if (current?.kind === 'camera') stop();
+    if (current?.kind === 'camera') failed(current, 'Camera off. You switched away from the game.');
   }
-  function hide() { if (document.hidden) { clearVideoTake(); clearPictureTake(); leave(); } }
+  function hide() {
+    if (!document.hidden) return;
+    clearVideoTake();
+    clearPictureTake();
+    stopUnfocusedCamera();
+    leave();
+  }
   function forget() {
     if (fileInput) clearFiles();
     leave();
