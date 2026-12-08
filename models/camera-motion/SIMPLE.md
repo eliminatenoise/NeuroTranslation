@@ -26,7 +26,7 @@ During training we projected measured three-dimensional positions into imagined 
 
 ## What the test measured
 
-Two stationary cameras recorded 86 participants. A separate optical system tracked their movements in the same laboratory. Its measurements supplied a reference for twelve points on the body. We compared forecasts at the same times and gave each person equal weight. The study covered 1,294,480 forecasts with an optical reference shared by the compared methods.
+Two stationary cameras recorded 86 participants. The same 86 people had already been used in an earlier study of camera forecasts. A separate optical system tracked their movements in the same laboratory. Its measurements supplied a reference for twelve points on the body. We compared forecasts at the same times and gave each person equal weight. The study covered 1,294,480 forecasts with an optical reference shared by the compared methods.
 
 Later position error includes any error the camera tracker made when it first found the person’s limb. Movement error asks how far, and in which direction, the limb moved from its own starting point. A forecast can track the change well and still finish a few pixels away because its starting point was already off.
 
