@@ -1,3 +1,5 @@
+import { ACTIVATION_WAVE } from './ns-activation-wave.mjs';
+
 /** Procedural display geometry for a simulated activation. Units are metres and seconds. */
 export const STRAND = Object.freeze({
   segments: 38, burstSegments: 10, across: Object.freeze([-1, -0.34, -0.10, -0.038, 0, 0.038, 0.10, 0.34, 1]),
@@ -5,8 +7,15 @@ export const STRAND = Object.freeze({
   white: Object.freeze([0, 0, 0.04, 0.62, 1, 0.62, 0.04, 0, 0])
 });
 
-// An action can end before its visible wave reaches a muscle. Keep the established
-// connection's peak through that wave. Never synthesize a new connection from a hint.
+function fadingStrike(row, now, duration) {
+  const fraction = Math.max(0, Math.min(1, (row.start + duration - now) / ACTIVATION_WAVE.retreat));
+  if (fraction === 1) return row.link;
+  const gain = fraction * fraction * (3 - 2 * fraction);
+  return { ...row.link, level: row.peak * gain };
+}
+
+// Hold the established peak through the outward wave. As the wave retreats,
+// fade both live and retained connections on that same clock.
 export function strikeLinks(links, retained, startOf, now, duration) {
   if (!links.length && !retained.size) return links;
   const shown = [];
@@ -28,12 +37,9 @@ export function strikeLinks(links, retained, startOf, now, duration) {
     row.peak = Math.max(row.peak, link.level);
     row.link = link.level < row.peak ? { ...link, level: row.peak } : link;
     row.seen = true;
-    shown.push(row.link);
+    shown.push(fadingStrike(row, now, duration));
   }
-  for (const row of retained.values()) if (!row.seen) {
-    const tail = Math.max(0, Math.min(1, (duration - now + row.start) / .20));
-    shown.push({ ...row.link, level: row.peak * tail });
-  }
+  for (const row of retained.values()) if (!row.seen) shown.push(fadingStrike(row, now, duration));
   return shown;
 }
 

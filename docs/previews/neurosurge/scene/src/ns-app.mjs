@@ -14706,14 +14706,19 @@ export function start(params = {}) {
             const id = mark.targetMuscleId || null;
             if (!actionId && !id) continue;
             const key = route + '>' + (id ?? '');
-            litMuscles.set(key,{route, regionId:mark.regionId, actionId, id, atS:prevSim.t+mark.at});
+            litMuscles.set(key,{route, regionId:mark.regionId, actionId, id, atS:prevSim.t+mark.at, firstFrame:frames});
           }
           const pulses = [...litMuscles.values()].map(item => ({...item,ageS:Math.max(0,nowS-item.atS)}))
-            .filter(item => item.ageS < 2*halfS);
+            .filter(item => item.ageS < 2*halfS || item.firstFrame === frames);
           if (sceneFn('setTissueMotion')) callScene('setTissueMotion', pulses.filter(p => p.id).map(p => ({
             targetMuscleId:p.id, ageS:p.ageS, halfS, regionId:p.regionId, actionId:p.actionId
           })));
-          const active = pulses.filter(item=>item.ageS<halfS);
+          const active = pulses.flatMap(item => {
+            if (item.ageS < halfS) return [item];
+            // A slow frame can pass the entire contraction. Show one strike at
+            // the exact clicked site while the original motion clock proceeds.
+            return item.id && item.firstFrame === frames ? [{ ...item, ageS: halfS / 2 }] : [];
+          });
           const markedLinks = glowData.links.flatMap(link => {
             const targets = active.filter(item => item.route === link.key);
             return targets.length ? targets.map(item => item.id ? {...link, key:link.key+'>'+item.id, targetMuscleId:item.id} : link) : [link];
