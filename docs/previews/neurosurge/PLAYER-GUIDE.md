@@ -22,7 +22,9 @@ Open **C · Follow movement** or press **C** in Full or Lite. In **Full body (li
 
 If the camera or tracking stops during a recording, the game can keep the movement it already followed. If you see “Partial take kept in this tab,” choose Replay take. You can also press F, type “replay my take” and press Enter. The animation plays with the camera off. The take stays in this tab. Choose Finish take to keep a recording yourself, or Stop camera to cancel it.
 
-If the game window goes inactive or its tab is hidden, the camera turns off. A usable take stays in the same tab. When you return, choose Replay take, or press F, type `replay my take` and press Enter. Choose Start camera when you want to record again.
+Choose Start camera and allow access if your browser asks. If the game asks you to return, you have up to 15 seconds. Choose Start camera again if you switched tabs during setup or the camera turned off. Choose Stop camera to cancel setup.
+
+Once the game shows the camera feed, switching windows or hiding the tab turns it off. A usable take stays in the same tab. When you return, choose Replay take, or press F, type `replay my take` and press Enter. Choose Start camera when you want to record again.
 
 To follow both hands as well as your body, choose Body and fingers (live). Keep the hands and body in view, then select Record take. Finish take stops the camera and saves the movement. Press F to replay or download the take. In NeuroTranslate, use Import recordings and open View the saved pose in 3D to inspect the angles.
 
@@ -194,7 +196,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-tab-take-recovery-20261208/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-tab-take-recovery-20261208/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-permission-focus-20261208/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-permission-focus-20261208/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 

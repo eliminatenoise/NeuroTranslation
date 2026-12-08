@@ -36,7 +36,9 @@ Pressing F during capture uses the same sample requirements as Finish take befor
 
 If live tracking fails, the recorder applies the same sample requirements as Finish take before closing the video stream. A usable take keeps the estimated joint positions and their times in the current tab. Use Replay take, or enter “replay my take” in the Command box. Choosing Stop camera cancels the take in progress.
 
-When the game window loses focus or its tab becomes hidden, the recorder applies the same sample requirements as Finish take and stops the video track. The usable recording stays in the current tab. Select Start camera to start another session.
+The game waits for camera permission while its tab stays visible. If permission arrives while another window has focus, the game keeps the video track disabled and waits up to 15 seconds for focus to return. Hiding the tab or choosing Stop camera cancels setup. The game closes any stream that arrives after cancellation.
+
+Once the video feed is active, losing window focus or hiding the tab stops the video track. The recorder applies the same sample requirements as Finish take. The usable recording stays in the current tab. Select Start camera to start another session.
 
 **Hide camera setup** restores touch controls and keeps the live stream and a small preview active. Drag **Aim** to steer the selected limb. **Show camera setup** restores tracking feedback by limb. A full-body take stores up to eight seconds of estimated joint movement and frame times. Two accepted samples of one tracked region are enough to save a take. After **Record take**, **Finish take** stops the stream and keeps the take. **Stop camera** discards an unfinished take. When the browser reports that the camera has disconnected or its video stream has ended, the recorder keeps the poses already accepted if the take meets the same minimum sample requirement. The camera stops. Open Command with F and enter **replay my take**. Use **Named takes** to download it. In Command, enter **replay my full-body take**. Under **Named takes**, enter a name, choose **Save last take**, then choose **Download** next to it. To play that file again, choose **Open a take file** and enter **replay take named** followed by its name. Earlier camera tests used recorded colour video in Chromium on Linux at emulated phone sizes with WebGL and software drawing. Physical built-in, USB and phone cameras remain unverified.
 
@@ -178,7 +180,7 @@ The operating theatre has tiled walls, round observation windows, a surgical lam
 
 Press **E** to switch between first person and the outside view. Both retain the same scale for a given viewport. The information cards and limb buttons use the space available on the screen.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-tab-take-recovery-20261208/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-tab-take-recovery-20261208/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-permission-focus-20261208/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-permission-focus-20261208/NeuroSurge-Full.zip)
 
 ## Input and movement
 

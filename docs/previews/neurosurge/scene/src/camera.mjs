@@ -18,6 +18,8 @@ const MIN_FRAME_INTERVAL_MS = 50;
 const WAITING_FOR_VIDEO = 'Camera on. Waiting for video.';
 const SELECTED_CAMERA_UNAVAILABLE = 'Camera off. The selected camera is unavailable. Choose another camera.';
 const WAITING_FOR_PERMISSION = 'Allow video to move the avatar. Video stays on this device.';
+const WAITING_FOR_CAMERA_FOCUS = 'Return to the game to start camera tracking.';
+const CAMERA_AWAY = 'Camera off. You switched away from the game.';
 const WAITING_FOR_CLIP_FRAME = 'Waiting for a current video frame.';
 const choices = {bodyPose: bodyTrackingChoice, bodyAndHands: bodyAndHandsChoice, ...trackingChoices};
 const partName = limb => ankleNames[limb] ?? choices[limb].name;
@@ -569,12 +571,19 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     fileInput.disabled = active;
     pictureWrap.hidden = !pictures;
     pictureFiles.disabled = pictureTimes.disabled = active;
-    const shownMessage = !active && selectedCameraUnavailable() ? SELECTED_CAMERA_UNAVAILABLE : message;
+    const activeCamera = active && current?.kind === 'camera';
+    const cameraReady = activeCamera && Boolean(video.srcObject);
+    let shownMessage = message;
+    if (activeCamera && !cameraReady) {
+      shownMessage = current.stream ? WAITING_FOR_CAMERA_FOCUS : WAITING_FOR_PERMISSION;
+    } else if (!active && selectedCameraUnavailable()) {
+      shownMessage = SELECTED_CAMERA_UNAVAILABLE;
+    }
     if (status.textContent !== shownMessage) status.textContent = shownMessage;
     // Preserve the keyboard path across a live start or stop, including device loss.
     const focusStop = sourceMode === 'camera' && active && document.activeElement === startButton;
     const focusStart = sourceMode === 'camera' && !active && startButton.hidden && document.activeElement === button;
-    const canHideSetup = active && current?.kind === 'camera' && Boolean(current.stream) && isBodySelection(limb);
+    const canHideSetup = cameraReady && isBodySelection(limb);
     const focusAfterCameraLoss = !active && (document.activeElement === setupToggle || document.activeElement === compactStop);
     updateSetup(canHideSetup);
     startButton.textContent = pictures ? 'Track pictures' : recorded ? 'Play video' : 'Start camera';
@@ -589,7 +598,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     videoSaveStatus.hidden = !recorded;
     pictureSave.hidden = !pictures || !pictureTake;
     const canRecord = sourceMode === 'camera';
-    take.setCamera(active && canRecord, limb, choices[limb].name, !canRecord);
+    take.setCamera(cameraReady && canRecord, limb, choices[limb].name, !canRecord);
   }
 
   function stop(message) {
@@ -602,6 +611,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     const session = current;
     current = null;
     if (session) {
+      session.cancelFocusWait?.();
       clearTimeout(session.timer);
       if (session.frameCallback !== undefined) video.cancelVideoFrameCallback(session.frameCallback);
       clearTimeout(session.watchdog);
@@ -722,6 +732,22 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     }
   }
 
+  function waitForCameraFocus(session) {
+    return new Promise(resolve => {
+      const finish = resumed => {
+        window.removeEventListener('focus', resume);
+        clearTimeout(deadline);
+        session.cancelFocusWait = null;
+        resolve(resumed);
+      };
+      const resume = () => { if (document.hasFocus() && !document.hidden) finish(true); };
+      const deadline = setTimeout(() => failed(session, CAMERA_AWAY), FRAME_TIMEOUT_MS);
+      session.cancelFocusWait = () => finish(false);
+      window.addEventListener('focus', resume);
+      resume();
+    });
+  }
+
   async function start() {
     if (disposed || current) return;
     if (take?.playing) { stop(); return; }
@@ -752,8 +778,9 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         width: {ideal: 640}, height: {ideal: 480}, frameRate: {ideal: 15, max: 30},
         ...(deviceId ? {deviceId: {exact: deviceId}} : {facingMode: {ideal: 'user'}})
       }, audio: false});
-      if (current !== session) {
+      if (current !== session || document.hidden) {
         stream.getTracks().forEach(track => track.stop());
+        if (document.hidden) failed(session, CAMERA_AWAY);
         return;
       }
       session.stream = stream;
@@ -763,12 +790,25 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       track.addEventListener('ended', () => failed(session, 'Camera disconnected.'), {once: true});
       stream.addEventListener('inactive', () => failed(session, 'Camera stream ended.'), {once: true});
       track.addEventListener('mute', () => {
-        if (current !== session) return;
+        if (current !== session || !video.srcObject) return;
         selection++;
         resetTracking(session);
         show(WAITING_FOR_VIDEO, true);
       });
+      // Browser permission UI may still have focus when it grants the stream.
+      if (!document.hasFocus()) {
+        track.enabled = false;
+        show(WAITING_FOR_CAMERA_FOCUS, true);
+        if (!await waitForCameraFocus(session)) return;
+      }
+      if (current !== session) return;
+      if (document.hidden || !document.hasFocus()) {
+        failed(session, CAMERA_AWAY);
+        return;
+      }
+      if (track.readyState === 'ended') throw new DOMException('No camera track', 'NotFoundError');
       session.releaseDrawing = useSessionDrawing();
+      track.enabled = true;
       video.srcObject = stream;
       show('Camera on. Loading the local pose tracker…', true);
       session.workerDeadline = setTimeout(() => noVideo(session), FRAME_TIMEOUT_MS);
@@ -976,7 +1016,9 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     if (panel) panel.hidden = true;
   }
   function stopUnfocusedCamera() {
-    if (current?.kind === 'camera') failed(current, 'Camera off. You switched away from the game.');
+    if (current?.kind !== 'camera') return;
+    // A visible permission prompt may move focus without leaving the tab.
+    if (document.hidden || video.srcObject) failed(current, CAMERA_AWAY);
   }
   function hide() {
     if (!document.hidden) return;
