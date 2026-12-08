@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pinch forecast bands: one width or one per cue phase · Technical · NeuroTranslation</title>
+<link rel="stylesheet" href="study.css"><script src="results.js" defer></script><script src="study.js" defer></script></head>
+<body><main>
+<header><a class="brand" href="../START.html">NeuroTranslation</a>
+<nav aria-label="Editions"><a href="index.html">Simple</a> · <a href="technical.html" aria-current="page">Technical</a></nav>
+<h1>Pinch forecast bands: one width or one per cue phase</h1>
+<p>Technical</p>
+<p>One band keeps the same width through a pinch. The other changes width as the cue moves from rest to ramp, hold and release. Both were calibrated to cover 90% of later gauge readings. On eight recordings from two other people, the band with a width for each cue phase was narrower, covered more readings and had a lower interval score around all three point forecasts. During release, every band covered less than 90%.</p>
+<p>Around the forecast from force, cue and five EMG grids, one width covered 4,476 of 4,736 later readings (94.5%) with a mean width of 0.0221 of maximum voluntary contraction (MVC). The width by cue phase covered 4,502 (95.1%) with a mean width of 0.0216 of MVC. Of the 800 release readings, they covered 87.1% and 88.0%.</p>
+<p id="release-note"></p>
+</header>
+<section aria-labelledby="compare"><h2 id="compare">Compare the bands</h2>
+<div class="controls"><label>Point forecast<select id="model"><option value="history_phase_paired_grid">Force, cue and five EMG grids</option><option value="history_phase">Force history and cue</option><option value="persistence">Current force carried forward</option></select></label>
+<label>Measure<select id="measure"><option value="coverage">Coverage</option><option value="mean_width">Mean band width</option><option value="mean_interval_score">Mean interval score</option></select></label>
+<label>Breakdown<select id="breakdown"><option value="phase">Cue phase</option><option value="day">Recording day</option></select></label></div>
+<p id="definition"></p><div class="legend" aria-hidden="true"><span><i class="key fixed"></i>One width</span><span><i class="key phased"></i>Width by cue phase</span><span id="target-key">Dashed line · 90% target</span></div>
+<div id="chart" aria-label="Band comparison"></div><p id="decision" aria-live="polite"></p></section>
+<section aria-labelledby="counts"><h2 id="counts">Gauge readings below, inside and above each band</h2>
+<label class="slice">Recording window<select id="slice"></select></label>
+<p id="support"></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Measured coverage, width and interval score, scroll horizontally if needed"><table>
+<thead><tr><th scope="col">Band</th><th scope="col">Below (n, %)</th><th scope="col">Inside</th><th scope="col">Above (n, %)</th><th scope="col">Coverage</th><th scope="col">Mean width</th><th scope="col">Mean score</th></tr></thead><tbody id="counts-body"></tbody></table></div>
+<p class="unit">Width and score are in fractions of maximum voluntary contraction (MVC). The interval score adds 20 times the distance of a miss to the band width. Lower scores are better.</p></section>
+<section aria-labelledby="read"><h2 id="read">What one forecast is</h2>
+<p>The force recorder supplies one later reading per forecast. Each of eight evaluation trials contributes 592 cutoffs, 50 milliseconds apart. The target lies 24 force samples ahead, or 120 milliseconds on the released recording index. Adjacent forecasts overlap. The 4,736 cutoffs come from two people and do not act as 4,736 independent replications.</p>
+<p>Eight other recordings from four people set the widths. The test recordings were opened once, after the widths were fixed. Each interval refers to one later reading. A whole trial can leave its band even when most of its individual readings fall inside.</p>
+<p>The recordings are CEMHSEY GRASP, by Shutian Yang, Dongxuan Li, Chen Chen and Xiangyang Zhu, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></section>
+<footer><a href="metrics.csv" download>Download all 48 comparisons (CSV)</a><a href="../cemhsey-arrays/">Open the single-trial reader</a><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/cemhsey-intervals">Methods and aggregate data</a><a href="https://doi.org/10.1038/s41597-025-05733-y">Original recording study</a></footer>
+<noscript><p>To read the numerical results without JavaScript, open the methods and aggregate data link above.</p></noscript>
+</main></body></html>

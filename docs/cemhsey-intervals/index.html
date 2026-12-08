@@ -1,29 +1,39 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>How wide is a pinch forecast? · NeuroTranslation</title>
+<title>Pinch forecast bands: one width or one per cue phase · Simple · NeuroTranslation</title>
 <link rel="stylesheet" href="study.css"><script src="results.js" defer></script><script src="study.js" defer></script></head>
 <body><main>
 <header><a class="brand" href="../START.html">NeuroTranslation</a>
-<h1>How wide is a pinch forecast?</h1>
-<p>One band keeps the same width through a pinch. The other changes width as the cue moves from rest to ramp, hold and release. Both were calibrated to cover 90% of later gauge readings. Here’s how often they did on two other people.</p>
+<nav aria-label="Editions"><a href="index.html" aria-current="page">Simple</a> · <a href="technical.html">Technical</a></nav>
+<h1>Pinch forecast bands: one width or one per cue phase</h1>
+<p>Simple</p>
+<p>In these recordings, people pinched a force gauge while following a cue. The cue asked them to rest, build up force (the ramp), hold it steady and then let go (the release). A forecast estimated what the gauge would read a short time later. A band around the forecast gives a range in which the real reading should land. Both bands on this page were set so that 90% of later readings should fall inside. One band keeps the same width through the whole pinch. The other has its own width for each phase of the cue.</p>
+<p>The bands were tested on eight recordings from two people whose data were not used to set them. Three different forecasts were tried. For all three, the band with a width for each phase was narrower, held more of the readings and had a better (lower) interval score, a measure explained below. During the release, every band held fewer than 90% of the readings.</p>
+<p>Take the forecast that uses force, the cue and muscle signals from five electrode grids. With one width, the band held 4,476 of 4,736 later readings, or 94.5%. Its average width was 0.0221 of the person's strongest pinch that day, which is called the maximum voluntary contraction (MVC). With a width for each phase, the band held 4,502 readings (95.1%) and its average width was 0.0216 of MVC. During the release, which had 800 readings, the two bands held 87.1% and 88.0%.</p>
 <p id="release-note"></p>
 </header>
 <section aria-labelledby="compare"><h2 id="compare">Compare the bands</h2>
+<p>First choose a point forecast, the single best guess that each band surrounds. Force, cue and five EMG grids uses the recent force, the cue and the electrical activity of forearm muscles, recorded by five grids of electrodes on the skin. This muscle signal is called electromyography, or EMG. Force history and cue uses only the recent force and the cue. Current force carried forward simply repeats the latest reading.</p>
+<p>Then choose what to measure. Coverage is the share of later readings that landed inside the band. Mean band width is how wide the band was on average. Mean interval score combines the two: it adds the band's width to a penalty for every reading that lands outside, so a band cannot score well simply by being wide, or simply by being narrow. Finally, choose whether to split the results by phase of the cue or by recording day.</p>
 <div class="controls"><label>Point forecast<select id="model"><option value="history_phase_paired_grid">Force, cue and five EMG grids</option><option value="history_phase">Force history and cue</option><option value="persistence">Current force carried forward</option></select></label>
 <label>Measure<select id="measure"><option value="coverage">Coverage</option><option value="mean_width">Mean band width</option><option value="mean_interval_score">Mean interval score</option></select></label>
 <label>Breakdown<select id="breakdown"><option value="phase">Cue phase</option><option value="day">Recording day</option></select></label></div>
 <p id="definition"></p><div class="legend" aria-hidden="true"><span><i class="key fixed"></i>One width</span><span><i class="key phased"></i>Width by cue phase</span><span id="target-key">Dashed line · 90% target</span></div>
-<div id="chart" aria-label="Band comparison"></div><p id="decision" aria-live="polite"></p></section>
-<section aria-labelledby="counts"><h2 id="counts">Where did the gauge land?</h2>
+<div id="chart" aria-label="Band comparison"></div><p id="decision" aria-live="polite"></p>
+<p>Each row of the chart shows one part of the recording. The round marker is the band with one width, and the diamond is the band with a width for each phase. When you measure coverage, the dashed line marks the 90% target. The sentence under the chart says which of three outcomes happened across all forecast moments. In the best outcome, the band with a width for each phase is narrower, holds at least as many readings and has a lower interval score. Select a row to see its counts in the table below.</p></section>
+<section aria-labelledby="counts"><h2 id="counts">Gauge readings below, inside and above each band</h2>
+<p>Choose a recording window. The table then counts, for each band, how many later readings fell below the band, inside it and above it, with that count as a share of all the readings in the window in brackets. It also gives the coverage, the average width and the average interval score.</p>
 <label class="slice">Recording window<select id="slice"></select></label>
 <p id="support"></p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Measured coverage, width and interval score, scroll horizontally if needed"><table>
 <thead><tr><th scope="col">Band</th><th scope="col">Below (n, %)</th><th scope="col">Inside</th><th scope="col">Above (n, %)</th><th scope="col">Coverage</th><th scope="col">Mean width</th><th scope="col">Mean score</th></tr></thead><tbody id="counts-body"></tbody></table></div>
-<p class="unit">Width and score are in fractions of maximum voluntary contraction (MVC). The interval score adds 20 times the distance of a miss to the band width. Lower scores are better.</p></section>
-<section aria-labelledby="read"><h2 id="read">What counts as one forecast?</h2>
-<p>The force recorder supplies one later reading per forecast. Each of eight evaluation trials contributes 592 cutoffs, 50 milliseconds apart. The target lies 24 force samples ahead, or 120 milliseconds on the released recording index. Adjacent forecasts overlap. The 4,736 cutoffs come from two people and do not act as 4,736 independent replications.</p>
-<p>Eight other recordings from four people set the widths. Each interval refers to one later reading. A whole trial can leave its band even when most of its individual readings fall inside.</p></section>
+<p class="unit">Width and score are in fractions of maximum voluntary contraction (MVC). The interval score adds 20 times the distance of a miss to the band width. Lower scores are better.</p>
+<p>Widths and scores are written as fractions of each person's strongest pinch that day. A width of 0.0221 is 2.21% of that force. The interval score counts the band's width for every reading. When a reading lands outside, it adds 20 times the distance from the reading to the nearest edge of the band. For example, a band 0.02 wide that misses a reading by 0.01 scores 0.02 + 20 × 0.01 = 0.22 for that reading. A reading inside the same band scores only its width, 0.02.</p></section>
+<section aria-labelledby="read"><h2 id="read">What one forecast is</h2>
+<p>Each forecast is checked against one later reading from the force gauge. The test used eight trials. In each trial, a forecast was made every 50 milliseconds (ms), giving 592 forecast moments per trial. Each forecast looks 24 force samples ahead, which is 120 ms, or about an eighth of a second, on the recording's own time index. Forecasts made 50 ms apart look at overlapping stretches of the same movement, so they are not independent of each other. The 4,736 forecast moments come from only two people, so they do not count as 4,736 separate tests.</p>
+<p>The band widths were set beforehand, using eight other recordings from four other people. The test recordings were opened only once, after the widths were fixed. Each band describes one later reading at a time. A whole trial can drift outside its band at some point even when most of its single readings fall inside.</p>
+<p>The recordings are CEMHSEY GRASP, by Shutian Yang, Dongxuan Li, Chen Chen and Xiangyang Zhu, shared under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> licence.</p></section>
 <footer><a href="metrics.csv" download>Download all 48 comparisons (CSV)</a><a href="../cemhsey-arrays/">Open the single-trial reader</a><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/cemhsey-intervals">Methods and aggregate data</a><a href="https://doi.org/10.1038/s41597-025-05733-y">Original recording study</a></footer>
 <noscript><p>To read the numerical results without JavaScript, open the methods and aggregate data link above.</p></noscript>
 </main></body></html>
