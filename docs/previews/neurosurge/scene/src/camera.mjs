@@ -1,4 +1,5 @@
 import {createPoseChannel} from './camera/pose-channel.mjs';
+import {waitForVisibleCameraFocus} from './camera/permission-focus.mjs';
 import {createPointView} from './camera/point-view.mjs';
 import {bindPersonalHand} from './joint/untimed-hand/camera-session.mjs';
 // Opt-in control. No camera, worker, or model asset is opened during construction.
@@ -732,22 +733,6 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     }
   }
 
-  function waitForCameraFocus(session) {
-    return new Promise(resolve => {
-      const finish = resumed => {
-        window.removeEventListener('focus', resume);
-        clearTimeout(deadline);
-        session.cancelFocusWait = null;
-        resolve(resumed);
-      };
-      const resume = () => { if (document.hasFocus() && !document.hidden) finish(true); };
-      const deadline = setTimeout(() => failed(session, CAMERA_AWAY), FRAME_TIMEOUT_MS);
-      session.cancelFocusWait = () => finish(false);
-      window.addEventListener('focus', resume);
-      resume();
-    });
-  }
-
   async function start() {
     if (disposed || current) return;
     if (take?.playing) { stop(); return; }
@@ -799,7 +784,14 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       if (!document.hasFocus()) {
         track.enabled = false;
         show(WAITING_FOR_CAMERA_FOCUS, true);
-        if (!await waitForCameraFocus(session)) return;
+        const focus = waitForVisibleCameraFocus();
+        session.cancelFocusWait = focus.cancel;
+        const ready = await focus.ready;
+        session.cancelFocusWait = null;
+        if (!ready) {
+          failed(session, CAMERA_AWAY);
+          return;
+        }
       }
       if (current !== session) return;
       if (document.hidden || !document.hasFocus()) {

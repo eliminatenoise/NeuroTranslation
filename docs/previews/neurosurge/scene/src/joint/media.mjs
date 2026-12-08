@@ -1,4 +1,5 @@
 import {createPoseChannel} from '../camera/pose-channel.mjs';
+import {waitForVisibleCameraFocus} from '../camera/permission-focus.mjs';
 // One local tracker and one transferred bitmap per active source.
 import {cameraImageClock} from './live-clock.mjs';
 
@@ -22,7 +23,7 @@ export function captureSource({kind,video,clip,stills,capturePresentation,follow
   waitForFinalFrame=false,getHandSearch,getFingerAngles,getSpatialPoints,getBodyRevision,getForecastRevision,onFrame,onReset,onStatus,onError,onEnd}) {
   const limbPaths = Boolean(getLimb) && !jointPoints;
   let closed=false, epoch=0, id=0, busy=false, callback, stream, objectURL, worker, timer, silence, finish;
-  let endPending=false;
+  let endPending=false, focusWait;
   const buffer=document.createElement('canvas');
   // Request a CPU canvas for the frames passed to the pose tracker.
   const ctx=buffer.getContext('2d',{alpha:false,willReadFrequently:true});
@@ -31,6 +32,7 @@ export function captureSource({kind,video,clip,stills,capturePresentation,follow
   function stop() {
     if (closed) return;
     closed=true; epoch++;
+    focusWait?.cancel();
     clearTimeout(timer);clearTimeout(silence);
     if (callback!==undefined) video.cancelVideoFrameCallback?.(callback);
     finish?.(cancel()); worker?.terminate();
@@ -134,7 +136,21 @@ export function captureSource({kind,video,clip,stills,capturePresentation,follow
       if(!tr || tr.readyState==='ended') throw Error('No camera video track was available.');
       tr.addEventListener('ended',()=>fail(Error('Camera disconnected.')), {once:true});
       stream.addEventListener('inactive',()=>fail(Error('Camera off. The video stream ended.')), {once:true});
-      tr.addEventListener('mute',()=>{if(!closed)reset('Camera paused. Waiting for fresh observations.');});
+      tr.addEventListener('mute',()=>{if(!closed && video.srcObject===stream)reset('Camera paused. Waiting for fresh observations.');});
+      const away = 'Camera off. Select Start camera to try again.';
+      if (document.hidden) throw Error(away);
+      if (!document.hasFocus()) {
+        tr.enabled = false;
+        onStatus('Return to this window to start camera tracking.');
+        focusWait = waitForVisibleCameraFocus();
+        const ready = await focusWait.ready;
+        focusWait = null;
+        if (closed) return;
+        if (!ready) throw Error(away);
+      }
+      if (document.hidden || !document.hasFocus()) throw Error(away);
+      if (tr.readyState === 'ended') throw Error('Camera disconnected.');
+      tr.enabled = true;
       video.srcObject=stream;
     }
     if(closed) return;
@@ -168,5 +184,5 @@ export function captureSource({kind,video,clip,stills,capturePresentation,follow
     }
   }
   start().catch(fail);
-  return {stop, reset};
+  return {stop, reset, get cameraAttached() { return Boolean(stream && video.srcObject === stream); }};
 }

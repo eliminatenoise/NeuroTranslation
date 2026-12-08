@@ -22,7 +22,7 @@ Open **C · Follow movement** or press **C** in Full or Lite. In **Full body (li
 
 If the camera or tracking stops during a recording, the game can keep the movement it already followed. If you see “Partial take kept in this tab,” choose Replay take. You can also press F, type “replay my take” and press Enter. The animation plays with the camera off. The take stays in this tab. Choose Finish take to keep a recording yourself, or Stop camera to cancel it.
 
-Choose Start camera and allow access if your browser asks. If the game asks you to return, you have up to 15 seconds. Choose Start camera again if you switched tabs during setup or the camera turned off. Choose Stop camera to cancel setup.
+Choose **Start camera** and allow video access. If you’re asked to return, bring the window back into focus within 15 seconds.
 
 Once the game shows the camera feed, switching windows or hiding the tab turns it off. A usable take stays in the same tab. When you return, choose Replay take, or press F, type `replay my take` and press Enter. Choose Start camera when you want to record again.
 
@@ -196,7 +196,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-permission-focus-20261208/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-permission-focus-20261208/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-forecast-camera-focus-20261209/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-forecast-camera-focus-20261209/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
@@ -257,7 +257,7 @@ You can name a single finger or toe. Type **bend my left index finger** or **cur
 
 ## Follow a movement or save a take
 
-1. Press **C** to open the motion recorder in Full or Lite. The camera starts after you choose **Start camera** and allow access. For a point forecast, choose **Movement forecast** in the game toolbar. You can also press **F** and enter “forecast a tracked point”. The motion recorder and Movement mirror stop live camera capture when the game window loses focus. If the game loses focus while waiting for camera permission, it stops any video stream that arrives from that request. If the browser’s camera permission prompt takes focus, return to the game and select **Start camera** again. Use the same step after switching away during live capture. You can still use a recorded video or timed pictures as before.
+1. Press **C** to open the motion recorder in Full or Lite. Choose **Start camera** to request video. For a point forecast, choose **Movement forecast** in the game toolbar. You can also press **F** and enter “forecast a tracked point”. Keep the game tab visible while you allow video. If you’re asked to return, bring the window back into focus within 15 seconds. Choose **Stop** in Movement Forecast or **Stop camera** in the recorder to cancel setup. Switching tabs cancels it too. Once the feed is running, leaving the window turns it off. Return and choose **Start camera** again to restart. You can still use a recorded video or timed pictures as before.
 2. In the recorder, use **Follow** to choose an arm, a knee, a hip, a leg from the side or a group. Choose your own left or right. You can make this choice before or during capture. If you are recording, choose **Finish take** before switching limbs to keep the take. Use the arrow keys while **Follow** has focus. Press **Tab** to reach **Start camera** when you are ready.
 3. Select **Start camera** and allow video if the browser asks. Video stays on your device. The recorder shows your own image as a mirror. **Following** and a green line show which limbs the recorder can use to move the virtual body. An arm line joins the estimated shoulder, elbow and wrist. A leg line joins the estimated hip, knee and ankle. If you see **Show a bend**, turn partway sideways and bend that knee so the camera can see the angle. If you see **Bring into view**, make room for that arm or leg in the picture and check that its joints are visible.
 

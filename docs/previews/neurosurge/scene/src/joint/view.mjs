@@ -262,7 +262,7 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
     stopDictation();
     clearTake();
     resetKnees();
-    video.hidden=true;el('[data-stop]').disabled=true;
+    video.hidden=true;stopButton.disabled=true;startButton.disabled=false;
     cameraFollow.hidden=true;cameraFollow.textContent='';
     if(!keep){clearHistory();text('[data-goal]','');}
     text('[data-status]','Capture stopped.');releaseCapturePose();
@@ -478,9 +478,10 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
     try {
       const clip=el('[data-clip]').files[0],stills=kind==='stills'?readKeyframes([...el('[data-stills]').files],el('[data-times]').value):null;
       if(kind==='clip' && !clip) throw Error('Choose a video first.');
-      active=true;el('[data-stop]').disabled=false;compact(kind==='camera');video.hidden=kind!=='clip';video.controls=kind==='clip';
+      active=true;stopButton.disabled=false;compact(false);video.hidden=kind!=='clip';video.controls=kind==='clip';
       cameraFollow.hidden=!embedded;
       if (kind==='camera') {
+        startButton.disabled=true;
         const message='Waiting for camera permission.';
         text('[data-status]',message);
         cameraMessage(message);
@@ -517,7 +518,8 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
           cameraMessage('Waiting for a fresh source image.');
         },onStatus:m=>{
           text('[data-status]',m);
-          cameraMessage('Waiting for the first source image.');
+          if (kind==='camera' && media?.cameraAttached) compact(true);
+          cameraMessage(kind==='camera' ? m : 'Waiting for the first source image.');
         },
         onError:m=>{
           stop();compact(false);text('[data-status]',m);
@@ -689,7 +691,7 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
     if (!node.hidden) compact(false);
   }
   function unfocus() {
-    if (media && source.value === 'camera') {
+    if (media?.cameraAttached) {
       stop();
       compact(false);
     } else stopDictation();
