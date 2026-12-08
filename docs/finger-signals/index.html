@@ -17,7 +17,7 @@ main{padding-bottom:50px}.intro{padding:44px 0 30px}.intro p,.recorded>p{max-wid
 <div class="controls">
 <label>Finger cued on screen<select id="finger"><option>Thumb</option><option selected>Index</option><option>Middle</option><option>Ring</option><option>Little</option></select></label>
 <label>Glove readings<select id="motion"><option value="mixed">Mixed changes</option><option value="steady">Hold all five steady</option><option value="rising">All five rise</option></select></label>
-<label class="slider-label"><span>Cortical band power <output id="power-label" for="power">1.00×</output></span><input id="power" type="range" min="0" max="2" step=".25" value="1" aria-describedby="power-help"></label>
+<label class="slider-label"><span>Cortical band power <output id="power-label" for="power">1.00×</output></span><input id="power" type="range" aria-label="Cortical band power" min="0" max="2" step=".25" value="1" aria-describedby="power-help"></label>
 </div>
 <p id="power-help" class="hint">Move the slider to scale the invented electrical signal’s power. The glove readings and screen cue stay fixed.</p>
 <div class="instrument">

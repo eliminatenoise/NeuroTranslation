@@ -47,7 +47,7 @@
       <label>Foot<select id="foot"><option value="left">Left</option><option value="right">Right</option></select></label>
       <label>Sensor<select id="sensor"></select></label>
       <label>Model<select id="model"><option value="same">Same-foot recurrent</option><option value="both">Both-feet recurrent</option></select></label>
-      <label>Pressure level <output id="level-label">100%</output><input id="level" type="range" min="50" max="150" value="100" step="5"></label>
+      <label>Pressure level <output id="level-label">100%</output><input id="level" type="range" aria-label="Pressure level" min="50" max="150" value="100" step="5"></label>
     </div>
     <canvas id="chart" aria-label="Generated pressure history and predictions" role="img"></canvas>
     <div class="legend"><span style="--swatch:#166c56">Earlier readings</span><span style="--swatch:#1454a0">Model forecast</span><span style="--swatch:#947956">Last reading carried forward</span></div>

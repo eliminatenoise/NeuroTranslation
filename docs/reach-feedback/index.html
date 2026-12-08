@@ -59,9 +59,9 @@
     <div class="drawers">
       <details id="editor"><summary>Change the earlier measurements</summary>
         <p>Shift the hand along its measured X axis with a gradual bend over the final five history samples, or add spikes to one sorted unit in the last 10-ms bin. The models rerun on your edit. A hypothetical reach has no recorded outcome.</p>
-        <div class="edits"><label>Final hand shift on X <output id="shift-value" for="shift">0 mm</output><input id="shift" type="range" min="-15" max="15" step="1" value="0"></label>
+        <div class="edits"><label>Final hand shift on X <output id="shift-value" for="shift">0 mm</output><input id="shift" type="range" aria-label="Final hand shift on X" min="-15" max="15" step="1" value="0"></label>
           <label>Edited electrode · sort<select id="edit-unit"></select></label>
-          <label>Added spikes <output id="extra-value" for="extra">0</output><input id="extra" type="range" min="0" max="5" step="1" value="0"></label>
+          <label>Added spikes <output id="extra-value" for="extra">0</output><input id="extra" type="range" aria-label="Added spikes" min="0" max="5" step="1" value="0"></label>
           <button id="restore" type="button">Restore recording</button></div>
       </details>
       <details><summary>Read the numerical forecasts</summary>
