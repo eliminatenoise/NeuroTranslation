@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Handle force in a reach forecast · NeuroTranslation</title>
+  <title>Handle force in a reach forecast · Simple · NeuroTranslation</title>
   <style>
     :root { font: 100%/1.6 system-ui, sans-serif; color: #203538; background: #f5f6f2; }
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { width: min(45rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
     header { border-top: .35rem solid #1b4647; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     h1, h2 { line-height: 1.15; letter-spacing: -.03em; }
     h1 { font-size: clamp(2.3rem, 7vw, 3.8rem); margin: .35em 0; }
     a { color: #075d52; text-underline-offset: .2em; }
@@ -25,12 +26,33 @@
 <main>
   <header>
     <p><a href="../">NeuroTranslate 0.0 joint alpha</a></p>
+    <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
     <h1>Handle force in a reach forecast</h1>
-    <p>Put your hand on a handle and push. A camera picks up where your arm goes. A force sensor under the handle picks up the push. In this macaque study, electrodes also recorded spikes, the brief electrical pulses from nearby brain cells. We asked whether knowing the push helps a model forecast the next tenth of a second.</p>
+    <p>Simple</p>
+    <p>This page reports one test on one recording of a macaque monkey, made by Chowdhury, Glaser and Miller. The animal, called C in the recording, was recorded on 7 September 2017 in the first of the task’s two workspaces (areas where the targets lay). It held a handle and moved it while three kinds of measurement ran at once. A camera tracked the arm. A force sensor under the handle measured how hard the animal pushed, in newtons, in three directions. Electrodes in the cortex, the outer layer of the brain, recorded spikes, the brief electrical pulses that nearby brain cells give off, on 37 recording points called contacts. The test asks whether knowing the push helps a model forecast the next tenth of a second.</p>
   </header>
   <section>
-    <h2>Force helped the movement correction</h2>
-    <p>We gave the model the last 200 milliseconds of movement and spike counts. One version also received the force measured along three axes. Another version learned with those inputs blank. Then we took the force-trained version and put in force from an earlier reach at the same point in the task. All other readings stayed in place.</p>
+    <h2>What the forecast does</h2>
+    <p>The forecast looks back over the last 200 milliseconds (one fifth of a second) of arm movement and spike counts, sampled every 10 milliseconds. From that history it predicts two things for the next 100 milliseconds. The first is movement: how far the hand, the elbow and the handle travel, described by eight position measurements in total. The second is activity: how many spikes each of the 37 contacts will record.</p>
+    <p>The existing NeuroTranslate model makes the first prediction. A small extra network then learns to correct that prediction. The extra network is a Transformer, a kind of model that learns which of the earlier readings deserve the most weight. It corrects the movement and the spike counts together.</p>
+  </section>
+  <section>
+    <h2>Six forecasts were compared</h2>
+    <p>The question is whether the correction works better when it can see the handle force. To find out, the same task was given to six forecasts:</p>
+    <ul>
+      <li>the correction, given the force measured at that moment along all three directions;</li>
+      <li>a correction trained with the force inputs left blank, so it never learned to use force;</li>
+      <li>the force-trained correction, given the force from an earlier reach at the same point in the task, with every other reading left in place;</li>
+      <li>a simple linear correction, which multiplies each input by a fixed learned weight and adds the results, using the current force and four averages that each cover 50 milliseconds;</li>
+      <li>a forecast that keeps the arm moving at its recent speed and direction;</li>
+      <li>the existing model on its own, with no correction.</li>
+    </ul>
+    <p>The earlier-reach forecast is a check. If the correction only needed some typical force value, an earlier reach’s force would work just as well. If it needs the force that belongs to this reach, swapping in the earlier one should make the forecast worse.</p>
+    <p>Each correction was trained twice, starting from different random settings. These two training runs are called the first fit and the second fit. Training twice shows whether a result depends on the chance starting point.</p>
+  </section>
+  <section>
+    <h2>Current force helped the movement correction a little</h2>
+    <p>The table gives the movement error: the average distance, in millimetres, between each predicted position and the position the camera or handle actually recorded, averaged over the eight position measurements. A smaller number means a closer forecast.</p>
     <table>
       <caption>Movement error in millimetres. Lower is better.</caption>
       <thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead>
@@ -43,13 +65,39 @@
         <tr><th scope="row">Continue at recent velocity</th><td>4.319</td><td>4.319</td></tr>
       </tbody>
     </table>
-    <p>The current force beat the blank input and the earlier reach’s force in both fits and both trial groups. Against training without force, the improvement was 0.047 and 0.025 mm. Both uncertainty ranges include zero. The existing model had lower movement error in the second fit. It also forecast spike counts better in both fits. We’re keeping the existing model in the download.</p>
+    <p>With the current force, the correction came 0.047 mm closer in the first fit and 0.025 mm closer in the second fit than the correction trained without force. These differences were worked out from the full, unrounded results, which is why the first one is 0.047 although the rounded table numbers differ by 0.046.</p>
+    <p>A difference this small needs a measure of uncertainty. For each comparison, the trials were drawn again at random 4,000 times and the difference was recalculated each time. The middle 95% of those results gives a range of plausible differences. For the first fit the range runs from 0.038 mm worse to 0.132 mm better. For the second fit it runs from 0.035 mm worse to 0.083 mm better. Both ranges include zero, so this recording cannot rule out that force made no difference at all.</p>
+    <p>Swapping in an earlier reach’s force gave a clearer answer. The correction with the current force was 0.075 mm closer in the first fit (range 0.017 to 0.133 mm better) and 0.087 mm closer in the second (range 0.035 to 0.139 mm better). Both ranges stay above zero, so the force from this reach mattered more than a borrowed one.</p>
+    <p>The scored trials were also split into two trial groups, one of 38 trials and one of 39. The current force did better than both the blank input and the earlier reach’s force in both fits and in both trial groups.</p>
   </section>
   <section>
-    <h2>What the test measured</h2>
-    <p>The existing model supplied the first prediction. We trained a small Transformer, which learns which earlier readings to pay attention to, to correct two outputs at once. One output estimates displacement across eight hand, elbow and handle coordinates. The other estimates the number of spikes over the next 100 milliseconds on 37 recording contacts. The simpler correction used four averages of 50 milliseconds each.</p>
-    <p>The comparison used 196 windows from 77 original trials in one macaque recording. Repeated windows from the same trial counted together. Those trials had already helped choose the size of the earlier model. Recording preparation included filtering that looked forward and backward in time, filling gaps between camera samples and sorting spikes offline. This is a development result from stored recordings. A live system would need the same comparison with readings available at the instant of the forecast.</p>
-    <p>Force at the handle describes the push at one point of contact. The study leaves open how much each muscle produced and how the comparison changes in another recording.</p>
+    <h2>The existing model stays in the download</h2>
+    <p>On movement, the existing model alone was almost exactly as good as the force correction in the first fit: the correction was 0.002 mm closer, within a range of 0.070 mm worse to 0.072 mm better. In the second fit the existing model was closer, by 0.032 mm. There the plausible range runs from the existing model being 0.083 mm closer to the correction being 0.020 mm closer.</p>
+    <p>On spike counts, the existing model was better in both fits. The spike-count score below is measured in nats, a unit that shows how much probability the forecast gave to the number of spikes that was actually recorded. A forecast that expected the real count scores low; a forecast that was surprised by it scores high. The correction with current force scored 0.069 nats worse than the existing model in the first fit (range 0.051 to 0.088 worse) and 0.057 nats worse in the second (range 0.039 to 0.077 worse). Neither range reaches zero.</p>
+    <table>
+      <caption>Spike-count loss in nats per contact per 100 ms. Lower is better.</caption>
+      <thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Existing model</th><td>2.250</td><td>2.204</td></tr>
+        <tr><th scope="row">Correction with current force</th><td>2.319</td><td>2.261</td></tr>
+        <tr><th scope="row">Correction trained without force</th><td>2.328</td><td>2.266</td></tr>
+        <tr><th scope="row">Earlier reach’s force substituted</th><td>2.358</td><td>2.292</td></tr>
+        <tr><th scope="row">Simple linear correction with current force</th><td>2.457</td><td>2.402</td></tr>
+      </tbody>
+    </table>
+    <p>Because the correction did not beat the existing model on both outputs, the <a href="../">joint alpha model download</a> keeps the existing model.</p>
+  </section>
+  <section>
+    <h2>How the test was set up</h2>
+    <p>The correction was trained on 317 windows from 119 original trials, in 80 training steps with a learning rate of 0.002 (the size of each adjustment step). A window is one stretch of recording: 200 milliseconds of history followed by the 100 milliseconds to be predicted. The two training runs used the starting numbers 431 and 827. The Transformer’s attention layer, the part that weighs the earlier readings, is 24 values wide and looks at the readings in four separate ways at once.</p>
+    <p>The comparison scored 196 windows from 77 original trials. Several windows can come from the same trial, and those windows count together as one trial, both in the averages and when the trials are drawn again for the uncertainty ranges.</p>
+    <p>The results file also records a strict check of whether a forecast went in the right direction. That check is marked as passed only for the movement forecast of the Transformer correction. It is not passed by the linear correction or by either forecast of spike counts.</p>
+  </section>
+  <section>
+    <h2>What the test cannot show</h2>
+    <p>Everything here comes from one macaque and one recording block. The scored trials had already been used to choose the size of the earlier model, so they are not fresh trials. The original test trials and the trials held in reserve were not used.</p>
+    <p>The recording was prepared after it was made. Its filtering looked both forward and backward in time, gaps between camera samples were filled in, and software sorted the spikes afterwards, assigning each one to the source most likely to have produced it. A forecast running live could not use readings from the future. This is therefore a development result from stored recordings. A live system would need the same comparison with every reading available at the moment of the forecast.</p>
+    <p>The handle sensor measures the push at one point of contact. It does not show how much each muscle produced. How the comparison would turn out in another recording has not been tested.</p>
     <p><a href="results.json">Download the full comparison and uncertainty intervals</a></p>
     <p>Data from Chowdhury, Glaser and Miller. <a href="https://doi.org/10.5061/dryad.nk98sf7q7">Open recording archive</a> · <a href="https://doi.org/10.7554/eLife.48198">Original methods</a></p>
   </section>

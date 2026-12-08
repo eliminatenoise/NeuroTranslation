@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handle force in a reach forecast · Technical · NeuroTranslation</title>
+  <style>
+    :root { font: 100%/1.6 system-ui, sans-serif; color: #203538; background: #f5f6f2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(45rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
+    header { border-top: .35rem solid #1b4647; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+    h1, h2 { line-height: 1.15; letter-spacing: -.03em; }
+    h1 { font-size: clamp(2.3rem, 7vw, 3.8rem); margin: .35em 0; }
+    a { color: #075d52; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #c44c14; outline-offset: 3px; }
+    section { margin-top: 2rem; border-top: 1px solid #b9c7c4; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    caption, th, td { text-align: left; }
+    caption { font-weight: 650; margin-bottom: .35rem; }
+    th, td { padding: .36rem .4rem; border-bottom: 1px solid #bdc9c6; vertical-align: top; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p><a href="../">NeuroTranslate 0.0 joint alpha</a></p>
+    <nav aria-label="Study editions"><span aria-current="page">Technical</span><a href="./">Simple</a></nav>
+    <h1>Handle force in a reach forecast</h1>
+    <p>Technical</p>
+    <p>One macaque recording by Chowdhury, Glaser and Miller (animal C, 7 September 2017, workspace 1). A camera tracked the arm, a sensor under the handle measured force along three axes in newtons, and electrodes recorded spikes, brief electrical pulses from nearby brain cells, on 37 cortical contacts. The test asks whether the current handle force improves a learned correction to the existing model’s 100 ms forecast of arm movement and spike counts.</p>
+  </header>
+  <section>
+    <h2>Current force lowered movement error slightly; both intervals include zero</h2>
+    <p>The correction that received the current force had lower movement error than the same correction trained with the force inputs blank: 0.047 mm lower in the first fit (95% interval −0.038 to 0.132 mm) and 0.025 mm lower in the second fit (−0.035 to 0.083 mm). It also beat the force-trained correction when an earlier reach’s force was substituted: 0.075 mm (0.017 to 0.133) and 0.087 mm (0.035 to 0.139). Current force beat both controls in both fits and in both trial groups.</p>
+    <p>Against the existing model alone, the correction’s movement error was 0.002 mm lower in the first fit (95% interval from 0.070 mm higher to 0.072 mm lower) and 0.032 mm higher in the second (from 0.083 mm higher to 0.020 mm lower). For spike counts the existing model was better in both fits: the correction’s loss was higher by 0.069 nats (0.051 to 0.088) and 0.057 nats (0.039 to 0.077). The existing model stays in the <a href="../">joint alpha model download</a>.</p>
+    <table>
+      <caption>Movement error in millimetres. Lower is better.</caption>
+      <thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Existing model</th><td>4.116</td><td>4.161</td></tr>
+        <tr><th scope="row">Correction with current force</th><td>4.114</td><td>4.194</td></tr>
+        <tr><th scope="row">Correction trained without force</th><td>4.160</td><td>4.219</td></tr>
+        <tr><th scope="row">Earlier reach’s force substituted</th><td>4.189</td><td>4.281</td></tr>
+        <tr><th scope="row">Simple linear correction with current force</th><td>4.281</td><td>4.245</td></tr>
+        <tr><th scope="row">Continue at recent velocity</th><td>4.319</td><td>4.319</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <caption>Spike-count loss in nats per contact per 100 ms. Lower is better.</caption>
+      <thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Existing model</th><td>2.250</td><td>2.204</td></tr>
+        <tr><th scope="row">Correction with current force</th><td>2.319</td><td>2.261</td></tr>
+        <tr><th scope="row">Correction trained without force</th><td>2.328</td><td>2.266</td></tr>
+        <tr><th scope="row">Earlier reach’s force substituted</th><td>2.358</td><td>2.292</td></tr>
+        <tr><th scope="row">Simple linear correction with current force</th><td>2.457</td><td>2.402</td></tr>
+      </tbody>
+    </table>
+    <p>Movement error is the absolute error in millimetres averaged across the eight coordinates. Spike-count loss is the Poisson negative log likelihood: the negative natural logarithm of the probability that the forecast’s Poisson count distribution gives to the recorded count, in nats per contact per 100 ms. Differences in the text come from unrounded means, so they can differ from the rounded table by 0.001.</p>
+  </section>
+  <section>
+    <h2>Method</h2>
+    <p>Each forecast receives the last 200 ms of movement and spike counts, in 10 ms samples. The existing model makes the first prediction. A small Transformer, a network that learns which earlier readings to weight, corrects two outputs at once: the displacement of eight hand, elbow and handle coordinates over the next 100 ms, and the spike count on each of the 37 contacts over the same 100 ms. Its shared attention layer is 24 wide with four heads.</p>
+    <p>Six forecasts are compared. The correction receives the current three-axis force. A second correction is trained with the force inputs blank. The force-trained correction is also run with the force from an earlier reach at the same point in the task, with every other reading unchanged. A linear correction uses four 50 ms averages with the current force. Two references need no correction: continuing at the recent velocity, and the existing model alone.</p>
+    <p>The record’s fit entry lists 119 original trials and 317 windows, 80 training steps and a learning rate of 0.002. Each correction was trained twice, with seeds 431 and 827; these are the first and second fits.</p>
+    <p>Scoring used 196 windows from 77 original trials, split into two trial groups (development folds) of 38 and 39 trials. Windows from the same trial count together. Each interval is the middle 95% of 4,000 paired resampled means, drawn as whole trials from the same recording; a positive difference favours the named forecast. The record’s strict development-direction flag is set for the attention correction’s movement forecast only, not for the linear correction or for either spike-count forecast.</p>
+  </section>
+  <section>
+    <h2>Scope</h2>
+    <p>One macaque and one recording block. The scored trials had already helped choose the size of the earlier model; the original test and reserve trials were left untouched. Preparation included forward-and-backward filtering, filled gaps between camera samples and offline spike sorting. This is a development result from stored recordings. A live system would need the same comparison with every reading available at the instant of the forecast.</p>
+    <p>Handle force describes the push at one point of contact. It does not show how much each muscle produced. Other recordings remain untested.</p>
+    <p><a href="results.json">Download the full comparison and uncertainty intervals</a></p>
+    <p>Data from Chowdhury, Glaser and Miller. <a href="https://doi.org/10.5061/dryad.nk98sf7q7">Open recording archive</a> · <a href="https://doi.org/10.7554/eLife.48198">Original methods</a></p>
+  </section>
+</main>
+</body>
+</html>
