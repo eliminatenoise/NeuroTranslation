@@ -17,7 +17,7 @@
 <noscript><p>Enable JavaScript to run the fitted models in this reader.</p></noscript><p id="load-error" role="alert" hidden></p>
 <div class="workbench"><div class="edit"><div class="twin"><label>Recording<select id="channel"></select></label><label>Time window<select id="phase"><option value="1">After the pulse</option><option value="0">Before the pulse</option></select></label></div>
 <p id="channel-info" class="hint"></p>
-<figure class="chart"><div class="chart-head"><span id="chart-label"></span><span>µV</span></div><canvas id="signal" role="img" aria-describedby="plot-note chart-summary"></canvas><figcaption id="plot-note">Choose a dot on the chart or select its time below.</figcaption><span id="chart-summary" class="sr"></span></figure>
+<figure class="chart"><div class="chart-head"><span id="chart-label"></span><span>µV</span></div><canvas id="signal" role="img" aria-labelledby="chart-label" aria-describedby="plot-note chart-summary"></canvas><figcaption id="plot-note">Choose a dot on the chart or select its time below.</figcaption><span id="chart-summary" class="sr"></span></figure>
 <div class="twin"><label>Time relative to pulse<select id="bin"></select></label><label>Dot voltage (µV)<input id="voltage" type="number" step="any" inputmode="decimal" aria-describedby="input-status"></label></div>
 <label for="adjust" class="slider-label">Adjust this dot <small>within the illustrated range</small></label><input type="range" id="adjust" min="-3" max="3" step="0.01" aria-label="Adjust selected dot voltage">
 <p id="input-status" class="hint" aria-live="polite"></p>

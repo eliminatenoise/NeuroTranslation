@@ -50,7 +50,7 @@
             </div>
           </div>
           <div class="plot-key" aria-hidden="true"><span class="key-input">Past grip force</span><span class="key-prediction">Forecasts at +120 ms</span><span class="key-outcome" id="outcome-key" hidden>Later grip</span></div>
-          <canvas id="grip-plot" role="img" aria-describedby="grip-plot-description">Grip force history and four forecasts.</canvas>
+          <canvas id="grip-plot" role="img" aria-label="Grip force history and four forecasts." aria-describedby="grip-plot-description">Grip force history and four forecasts.</canvas>
           <p id="grip-plot-description" class="visually-hidden"></p>
           <div class="cutoff-control">
             <label for="cutoff">Cutoff after go cue <output id="cutoff-value" for="cutoff">840 ms</output></label>
@@ -101,7 +101,7 @@
       </div>
       <div class="detail-plot">
         <p id="signal-source">500 Hz · Signed lift-axis force (N)</p>
-        <canvas id="signal-plot" role="img" aria-describedby="signal-description">Past sensor samples up to the cutoff.</canvas>
+        <canvas id="signal-plot" role="img" aria-label="Past sensor samples up to the cutoff." aria-describedby="signal-description">Past sensor samples up to the cutoff.</canvas>
         <p id="signal-description" class="visually-hidden"></p>
       </div>
       <p class="input-foot">All four models use the cue, trial schedule, grip and load forces, and motion. The other inputs are scalp electrical activity (EEG) and surface muscle electrical activity (EMG).</p>
