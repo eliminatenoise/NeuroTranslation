@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Can six forecasts share a model? · NeuroTranslation</title>
+  <title>Six forecasts trained with one shared model · Simple · NeuroTranslation</title>
   <style>
     :root { font: 100%/1.62 system-ui, sans-serif; color: #203538; background: #f5f6f2; }
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { width: min(45rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
     header { border-top: .35rem solid #1b4647; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     h1, h2 { line-height: 1.15; letter-spacing: -.035em; }
     h1 { font-size: clamp(2.3rem, 7vw, 4rem); margin: .35em 0; }
     a { color: #075d52; text-underline-offset: .2em; }
@@ -28,39 +29,62 @@
 </head><body><main>
   <header>
     <p><a href="../">NeuroTranslate 0.0 joint alpha</a></p>
-    <h1>Can six forecasts share a model?</h1>
-    <p>One set of recordings follows people balancing. Another follows a macaque reaching. A third follows a macaque grasping and pulling a sliding object. Each supplies two things to predict. We asked whether fitting their six forecasts with one shared set of Transformer layers helps.</p>
+    <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+    <h1>Six forecasts trained with one shared model</h1>
+    <p>Simple</p>
+    <p>This test takes six forecasts from three different experiments and trains them in two ways. In one, all six share the middle layers of a single model. In the other, each forecast gets its own model of the same size. Comparing the two shows where sharing helps and where it does not.</p>
   </header>
   <section>
-    <h2>Sharing helped on reaching</h2>
-    <p>The compact shared model reduced arm and handle movement error by 0.034 fitted standard deviations against the compact model trained on that task alone. The wider shared model lowered the spike-count penalty by 0.201 nats against its own separate model. The compact shared model had the smaller count penalty overall.</p>
-    <p>Both shared models had higher average errors on the two human balance forecasts and both grasp forecasts than their own same-width controls. Lower values are better. Compare the two scores within a row.</p>
+    <h2>Three experiments, six forecasts</h2>
+    <p>Each experiment supplies two things to forecast:</p>
+    <ul>
+      <li>People standing and balancing (OpenNeuro ds003739, version 1.0.3). The forecasts are the signals of eight leg muscles, measured with sensors on the skin, and the movement of the pelvis. Muscle signals measured on the skin are not recordings from nerves.</li>
+      <li>A macaque monkey reaching with a handle (Dryad). The forecasts are the movement of the arm and the handle, and the number of spikes, the brief electrical pulses of brain cells, recorded in the brain.</li>
+      <li>A macaque monkey grasping and pulling an object that slides (G-Node). The forecasts are the readings of six sensors on the object, and the number of spikes recorded in the brain.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>What sharing means here</h2>
+    <p>Every forecast has its own input layer, which takes in that experiment’s readings, and its own readout, which turns the model’s result into that forecast. Between them sit the common layers. They read the recent past and pass on what the next forecast needs. These layers belong to a Transformer, a kind of model that learns which earlier readings deserve the most weight.</p>
+    <p>In the shared model, all six forecasts use the same common layers. In the comparison, each forecast is trained alone, with its own copy of those layers. The test was run at two sizes: a compact model with 36,580 adjustable numbers (parameters) across the six tasks, and a wider model with 376,740. At each size, the shared model and the six separate models started from the same values, and each was trained in 480 update steps.</p>
+  </section>
+  <section>
+    <h2>Sharing helped the reaching forecasts and nothing else</h2>
+    <p>For the monkey’s arm and handle movement, the compact shared model was closer than the compact model trained alone, by 0.034 on the scale explained below. For the spike counts during reaching, the wider shared model was better than its own separate model by 0.201 nats. Even so, for those reaching spike counts the compact shared model scored better than the wider shared model: 2.1014 against 2.3632.</p>
+    <p>For the other four forecasts, both human balance forecasts and both grasp forecasts, training alone gave the smaller average error at both sizes. In each row of the tables, compare the two numbers. The lower one is the better forecast.</p>
     <table data-width="compact"><caption>Compact model · 36,580 parameters across six tasks</caption>
 <thead><tr><th scope="col">Forecast</th><th scope="col">Trained alone</th><th scope="col">Shared training</th></tr></thead>
 <tbody><tr data-task="human_leg_emg"><th scope="row">Human balance · Leg muscle signals (fit-scaled)</th><td>0.3769</td><td>0.3829</td></tr><tr data-task="human_sacrum_path"><th scope="row">Human balance · Pelvis movement (fit-scaled)</th><td>0.4109</td><td>0.4221</td></tr><tr data-task="macaque_cortex_to_motion"><th scope="row">Macaque reaching · Arm and handle movement (fit-scaled)</th><td>0.5560</td><td>0.5217</td></tr><tr data-task="macaque_motion_to_cortex"><th scope="row">Macaque reaching · Cortical spike counts (nats)</th><td>2.1034</td><td>2.1014</td></tr><tr data-task="brochier_grasp_sensors"><th scope="row">Macaque grasp · Six sensor readings (fit-scaled)</th><td>0.3665</td><td>0.3723</td></tr><tr data-task="brochier_grasp_counts"><th scope="row">Macaque grasp · Cortical spike counts (nats)</th><td>0.6935</td><td>0.7016</td></tr></tbody></table>
     <table data-width="wider"><caption>Wider model · 376,740 parameters across six tasks</caption>
 <thead><tr><th scope="col">Forecast</th><th scope="col">Trained alone</th><th scope="col">Shared training</th></tr></thead>
 <tbody><tr data-task="human_leg_emg"><th scope="row">Human balance · Leg muscle signals (fit-scaled)</th><td>0.3770</td><td>0.3796</td></tr><tr data-task="human_sacrum_path"><th scope="row">Human balance · Pelvis movement (fit-scaled)</th><td>0.3923</td><td>0.3972</td></tr><tr data-task="macaque_cortex_to_motion"><th scope="row">Macaque reaching · Arm and handle movement (fit-scaled)</th><td>0.5474</td><td>0.5606</td></tr><tr data-task="macaque_motion_to_cortex"><th scope="row">Macaque reaching · Cortical spike counts (nats)</th><td>2.5640</td><td>2.3632</td></tr><tr data-task="brochier_grasp_sensors"><th scope="row">Macaque grasp · Six sensor readings (fit-scaled)</th><td>0.3210</td><td>0.3611</td></tr><tr data-task="brochier_grasp_counts"><th scope="row">Macaque grasp · Cortical spike counts (nats)</th><td>0.6866</td><td>0.6919</td></tr></tbody></table>
-    <p>For movement and muscle readings, the table expresses errors relative to how much the measured values varied during training. For spikes, the penalty falls when recorded counts receive higher probability. The download includes the physical units for each output and the paired uncertainty intervals.</p>
   </section>
   <section>
-    <h2>What each comparison used</h2>
-    <p>Each task has its own input layer and readout. The common layers read the past sequence and supply the information for the next forecast. At each width, the shared fit and its separate controls started from the same weights. Each fit used 480 updates. We tested one training seed.</p>
-    <p>The human comparison used 761 windows from three people. The reaching comparison used 199 windows from 78 original trials, and the grasp comparison used 733 windows from ten trials. Windows from the same person or original trial count together. These groups came from previously used archives. The external recordings remain reserved.</p>
+    <h2>How to read the numbers</h2>
+    <p>Muscle signals, positions and sensor readings come in different units, so their errors are put on a common scale. For each measured value, the average error is divided by how much that value normally varied in the data the models were trained on (its standard deviation). An error of 0.5 therefore means the forecast was off by half of the usual spread of that value. These rows are marked fit-scaled.</p>
+    <p>Spike counts are scored in nats. The score looks at how much probability the forecast gave to the number of spikes that was actually recorded. If the forecast expected that number, the score is low. If the forecast thought that number unlikely, the score is high.</p>
+    <p>In more detail, the six forecasts cover: eight leg muscles, which are the tibialis anterior, soleus, medial gastrocnemius and peroneus longus on each leg, measured as the strength of the skin signal in microvolts (its root-mean-square size, a kind of average that ignores whether the voltage is positive or negative); 12 pelvis position values in millimetres; eight hand, elbow and handle position values in millimetres; spike counts on 37 recording channels during reaching; six grasp sensors, measured in the steps of the device’s digital reading; and spike counts on 93 channels during grasping. The download gives the physical units of each value.</p>
+  </section>
+  <section>
+    <h2>How sure the results are</h2>
+    <p>The human comparison used 761 stretches of recording, called windows, from three people. The reaching comparison used 199 windows from 78 original trials, and the grasp comparison 733 windows from ten trials. Windows from the same person or the same trial were averaged together first, and then each person or trial counted equally.</p>
+    <p>To measure uncertainty, the people or trials were drawn again at random 4,000 times, keeping each shared forecast paired with its separate forecast, and the difference was worked out each time. The middle 95% of those results gives a range of plausible differences. For the compact model’s reaching movement, the range for shared minus alone runs from −0.050 to −0.019. For the wider model’s reaching spike counts it runs from −0.244 to −0.158. Both ranges lie wholly below zero: across the redrawn data, sharing kept the lower error. For the human forecasts the redrawing can only pick from three people, so those ranges rest on little data.</p>
+    <p>These groups of people and trials came from archives the project had already used. The external recordings are still held back. The main comparison used one training run, started from one random number (the seed). A repeat with a second seed is described next.</p>
     <p><a href="results.json">Download per-output errors and paired intervals</a></p>
     <p><a href="warm-start/">Compare fresh and previously trained weights</a>. The same six forecasts get equal new training from different starting points.</p>
     <p><a href="trajectory/">Compare autoregression, diffusion and linear forecasts</a>. This study tests the next 125 milliseconds of recorded human balance.</p>
     <p>Source recordings. <a href="https://openneuro.org/datasets/ds003739/versions/1.0.3">Human balance</a> · <a href="https://doi.org/10.5061/dryad.nk98sf7q7">Macaque reaching</a> · <a href="https://doi.gin.g-node.org/10.12751/g-node.f83565/">Macaque grasp</a></p>
   </section>
   <section>
-    <h2>What held up in the second fit?</h2>
-    <p>The two fits agreed on which model had the smaller error in 11 of 12 comparisons. Averaged across the two fits, the compact shared model reduced reaching movement error by 0.023 fitted standard deviations. The wider shared model reduced reaching spike-count loss by 0.174 nats. Each comparison uses a separately trained control of the same size.</p>
-    <p>Both grasp forecasts still scored better in their own models at both widths. The wider human pelvis forecast changed direction. Its paired range across people included zero. Both fits used the same previously studied groups.</p>
+    <h2>A second training run agreed on 11 of 12 comparisons</h2>
+    <p>Everything was trained again with a second seed. There are twelve comparisons in all: six forecasts at two sizes. In 11 of them, both runs agreed on whether the shared or the separate model had the smaller error. Each comparison is always against a separately trained model of the same size.</p>
+    <p>Averaged over both runs, the compact shared model was closer on reaching movement by 0.023 (range −0.035 to −0.011), and the wider shared model was better on reaching spike counts by 0.174 nats (range −0.205 to −0.142). Both grasp forecasts were still better when trained alone, at both sizes.</p>
+    <p>The one disagreement was the wider model’s pelvis forecast. In the second run, the shared model was 0.0023 better there, the opposite direction to the first run, and its range across people, −0.0095 to 0.0043, included zero. Both runs used the same previously studied groups, and the ranges come from redrawing people or trials, not training runs.</p>
     <p><a href="seed-repeat.json">Download the paired results for both fits</a></p>
   </section>
   <section>
     <h2>Try both model sizes offline</h2>
-    <p>Choose one of the six tasks and compare both models on its two invented histories. The browser shows saved results from the fitted models. The included Python code runs a new forecast when you change an input.</p>
+    <p>The six-task preview runs on your own computer. Choose one of the six tasks, then compare the compact and wider models on the two histories provided for it. The histories are invented examples, not recordings. The page in your browser shows results saved from the fitted models. The included Python code runs a new forecast when you change an input.</p>
     <p><a href="https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/models/six-task-forecasts/neurotranslate-six-task-preview.zip">Download the six-task preview</a> · <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/models/six-task-forecasts">Open the launcher instructions</a></p>
   </section>
 </main></body></html>
