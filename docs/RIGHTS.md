@@ -318,3 +318,21 @@ Justin Shin and Shantanu Jadhav recorded hippocampal spikes for *Single Day W-Tr
 ### Shin muscle recordings and ankle load in Maribor
 
 Nina Murks, Matej Kramberger, Leon Kutoš, Aleš Holobar, Matjaž Divjak, Ciaran McGeady and Dario Farina released the HybridNeuro recordings under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The benchmark uses selected muscle recordings and load-cell measurements and publishes aggregate errors. [Source recordings](https://hdl.handle.net/20.500.12556/DKUM-96398) · [Benchmark](../benchmarks/maribor-ankle-load/)
+
+## Four more sources, behind the grip, force-sensor and reaching pages and the marker model
+
+### HD-EMG Grip Force and Muscle Fatigue (the grip force timing page)
+
+Huiming Pan, Dongxuan Li, Chen Chen and Peter B. Shull released *HD-EMG Grip Force and Muscle Fatigue: Raw and Processed Data* under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their record asks users to credit the dataset authors and to cite the associated paper and the dataset. The page publishes forecast errors and replay cases derived from those recordings. [Source recordings](https://doi.org/10.5281/zenodo.23256169) · [Associated paper](https://doi.org/10.1109/TNSRE.2025.3541227) · [Page](grip-force-timing/)
+
+### Support forces of a soft bending actuator (the force sensor recovery page)
+
+Sagar Joshi and Jamie Paik released the dataset of *Multi-DoF Force Characterization of Soft Actuators* under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The page carries selected pressure and load-cell samples from 18 recordings, fitted coefficients and trial scores. [Source recordings](https://doi.org/10.5281/zenodo.3627901) · [Experiment](https://doi.org/10.1109/LRA.2019.2927936) · [Page](force-sensor-recovery/)
+
+### Handle force and hand position during disturbed reaches (the reach disturbance page)
+
+Hari Teja Kalidindi and Frédéric Crevecoeur released the code and data of *Task dependent coarticulation of motor sequences* under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The page replays forecasts made from the recorded sequences in that release, as averages over groups of trials. [Original study](https://doi.org/10.7554/eLife.96854) · [Code and data](https://doi.org/10.6084/m9.figshare.24282418.v1) · [Page](reach-disturbance/)
+
+### RoboMoCap body-marker recordings (the marker geometry model)
+
+Mayur Deshmukh, Aaron Tung, Junyi Li, Nikash Bhardwaj, Ademi Adeniji, Vincent Liu, Michael Cho and Jiafei Duan released RoboMoCap under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The model folder carries code, fitted settings and an invented example. The publisher provides the original recordings separately. [Source paper](https://arxiv.org/abs/2611.10994) · [Dataset and licence](https://huggingface.co/datasets/BitRobot/robomocap/tree/20adb80c474c163fe451b5c4f994b665b3234024) · [Model](../models/marker-geometry/)
