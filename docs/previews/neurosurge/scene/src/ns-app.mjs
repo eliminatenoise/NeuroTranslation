@@ -14713,20 +14713,31 @@ export function start(params = {}) {
           if (sceneFn('setTissueMotion')) callScene('setTissueMotion', pulses.filter(p => p.id).map(p => ({
             targetMuscleId:p.id, ageS:p.ageS, halfS, regionId:p.regionId, actionId:p.actionId
           })));
-          const active = pulses.flatMap(item => {
-            if (item.ageS < halfS) return [item];
-            // A slow frame can pass the entire contraction. Show one strike at
-            // the exact clicked site while the original motion clock proceeds.
-            return item.id && item.firstFrame === frames ? [{ ...item, ageS: halfS / 2 }] : [];
-          });
+          const active = pulses.filter(item => item.ageS < halfS || item.firstFrame === frames);
+          // The first drawn frame can arrive during the dim end of the pulse
+          // or after it. Give a confirmed press a visible electrical onset.
+          // Its contraction and passive return keep their original clock.
+          const firstStrikeLevel = item => item.firstFrame !== frames ? 0
+            : item.id && item.ageS >= halfS ? 1 : 0.35;
           const markedLinks = glowData.links.flatMap(link => {
             const targets = active.filter(item => item.route === link.key);
-            return targets.length ? targets.map(item => item.id ? {...link, key:link.key+'>'+item.id, targetMuscleId:item.id} : link) : [link];
+            return targets.length ? targets.map(item => ({ ...link,
+              level: Math.max(link.level, firstStrikeLevel(item)),
+              ...(item.id ? { key: `${link.key}>${item.id}`, targetMuscleId: item.id } : {}),
+            })) : [link];
           });
           for (const item of active) {
-            if (!item.id || markedLinks.some(link=>link.regionId===item.regionId && link.targetMuscleId===item.id)) continue;
-            markedLinks.push({key:item.route+'>'+item.id, regionId:item.regionId, actionId:item.actionId,
-              targetMuscleId:item.id, source:'click', level:Math.sin(Math.PI*item.ageS/halfS), muscles:[], catalog:[], meshNames:[]});
+            const floor = firstStrikeLevel(item);
+            const key = item.id ? `${item.route}>${item.id}` : item.route;
+            if (markedLinks.some(link => link.key === key)) continue;
+            if (item.id) {
+              const envelope = item.ageS < halfS ? Math.sin(Math.PI * item.ageS / halfS) : 0;
+              markedLinks.push({ key, regionId: item.regionId, actionId: item.actionId, targetMuscleId: item.id,
+                source: 'click', level: Math.max(envelope, floor), muscles: [], catalog: [], meshNames: [] });
+            } else if (floor) {
+              const link = sim.activity.clickGlowLink(item.regionId, item.actionId, floor, inputs.binding);
+              if (link) markedLinks.push(link);
+            }
           }
           let links = glowLinksForScene(markedLinks, { bodyDrives: link => actionBodyDrives(link.actionId) });
           // 19 November 2026 (the light beams): while Space carries the brain or the mirror body, the grip's own area

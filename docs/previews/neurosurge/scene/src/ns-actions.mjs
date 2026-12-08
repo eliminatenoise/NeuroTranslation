@@ -3605,6 +3605,27 @@ export function createActivity({
     return out;
   }
 
+  function glowTargets(region, action, movement) {
+    const arm = region.isLeftArm ? action.armActionId : null;
+    const turn = ROTATION_ACTION_IDS.includes(arm);
+    const catalog = !turn && arm && movement?.actions.has(arm)
+      ? [...movement.actions.get(arm).roles.primary_drive_increase] : [];
+    const meshNames = turn ? [...ROTATION_MUSCLES[arm].agonists] : [];
+    return { muscles: [...action.agonists], catalog, meshNames };
+  }
+
+  // Resolve a confirmed press by its exact action even if its drive has already faded.
+  function clickGlowLink(regionId, actionId, level, movement) {
+    if (!actionId) return null;
+    const region = binding.regions.get(regionId);
+    const action = region?.actions.find(a => a.id === actionId || a.armActionId === actionId);
+    if (!action) return null;
+    const targets = glowTargets(region, action, movement);
+    if (!(targets.muscles.length || targets.catalog.length || targets.meshNames.length)) return null;
+    return { key: `${regionId}>${action.id}`, regionId, actionId: action.id, isLeftArm: region.isLeftArm,
+      level, source: 'click', ...targets };
+  }
+
   /**
    * R5-input (D17): the glow-link data. For every brain area lit right now (regionActivity > minLevel), which
    * muscle groups it drives right now and how strongly, read from the SAME values that colour the muscles (no new
@@ -3644,7 +3665,7 @@ export function createActivity({
       const r = binding.regions.get(rid);
       let count = 0, mapped = false;
       for (const a of r.actions) {
-        let groupLevel = 0, source = 'look', catalog = [], meshNames = [];
+        let groupLevel = 0, source = 'look';
         if (!r.isLeftArm) {
           const key = bodyActionKey(rid, a.id);
           groupLevel = state.bodyDisplay[key];
@@ -3653,16 +3674,14 @@ export function createActivity({
           const c = a.armActionId;
           groupLevel = state.rotationDisplay[c];
           source = state.rotationKeyDisplay[c] > 0 && state.rotationKeyDisplay[c] >= state.regionDisplay[rid] ? 'turn' : pulseSource(rid);
-          meshNames = [...ROTATION_MUSCLES[c].agonists];
         } else if (a.armActionId !== null) {
           const x = a.armActionId;
           groupLevel = muscleLevels[x];
           const keyPart = REACH_IDS.includes(x) ? Math.max(wasdMuscle[x], state.reachDisplay[x]) : 0;
           source = keyPart > 0 && keyPart >= state.display[x] ? 'keys'
             : KEY_DISPLAY_IDS.includes(x) && state.keyDisplay[x] > 0 && state.keyDisplay[x] >= state.regionDisplay[rid] ? 'space' : pulseSource(rid);
-          if (movement && movement.actions.has(x)) catalog = [...movement.actions.get(x).roles.primary_drive_increase];
         }
-        const muscles = [...a.agonists];
+        const { muscles, catalog, meshNames } = glowTargets(r, a, movement);
         if (muscles.length || catalog.length || meshNames.length) mapped = true;
         if (!(groupLevel > minLevel) || !(muscles.length || catalog.length || meshNames.length)) continue;
         count += 1;
@@ -3833,7 +3852,7 @@ export function createActivity({
     resetBody, orbitStep: orbitStepModel, regionActivity, activatedRegions, bodyJointTargets, activeBodyActions,
     bodyMuscleDisplay, rotationOutputs, brainView, wasdChannels, instructionsView, snapshot,
     // R5-input
-    glowLinks,
+    glowLinks, clickGlowLink,
 
     motionView,
     // R558 Space dance
