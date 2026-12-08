@@ -19,7 +19,7 @@ The paper proposes checking how well forecast probabilities match measured slip 
 
 ## Every study of the numbered table has its place in the NeuroTranslation paper
 
-Appendix B of each NeuroTranslation edition is a table of every study: what was recorded, who was fitted and who was tested, and the link to its folder. It starts on page 61 in Technical and page 69 in Simple. Each link below opens the PDF at that study's row (the macaque study at appendix A, where it is told in full). Study numbers are those of [the studies page](../benchmarks/README.md); rows 27 and 29 are not tests, and the paper says so.
+Appendix B of each NeuroTranslation edition is a table of every study: what was recorded, who was fitted and who was tested, and the link to its folder. It starts on page 64 in Technical and page 73 in Simple. Each link below opens the PDF at that study's row (the macaque study at appendix A, where it is told in full). Study numbers are those of [the studies page](../benchmarks/README.md); rows 27 and 29 are not tests, and the paper says so.
 
 | Study | NeuroTranslation, Technical | NeuroTranslation, Simple |
 | --- | ---: | ---: |
@@ -139,7 +139,7 @@ Most studies keep their result file in their own folder under [`benchmarks/`](..
 
 ## Source, checksums and licence
 
-- **Source.** [One ZIP](https://raw.githubusercontent.com/eliminatenoise/Papers-and-Publications/main/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip) holds everything that builds the four PDFs: the TeX of both papers, the bibliography, the figure, the seven font files and the tools (100 files in all), the build script, and the results every printed number is taken from. Its README names what it cannot include, the TeX engine and the package files the engine needs, and gives the command. Built from it with the same engine and the same 415 package files (the ZIP lists each by checksum), the four PDFs come out byte for byte the same as the ones here.
+- **Source.** [One ZIP](https://raw.githubusercontent.com/eliminatenoise/Papers-and-Publications/main/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip) holds everything that builds the four PDFs: the TeX of both papers, the bibliography, the figure, the seven font files and the tools (101 files in all), the build script, and the results every printed number is taken from. Its README names what it cannot include, the TeX engine and the package files the engine needs, and gives the command. Built from it with the same engine and the same 415 package files (the ZIP lists each by checksum), the four PDFs come out byte for byte the same as the ones here.
 - **Checksums.** [`current.json`](current.json) names the edition and gives the checksum of each ZIP ([papers](downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256), [source](downloads/NeuroTranslation-Brain2Body-Papers-Source.zip.sha256)). [`current/manifest.json`](current/manifest.json) gives the checksum and page count of each PDF, and the page of each study.
 - **Licence.** The project's own text is dedicated to the public domain under CC0 1.0. The datasets, simulators and fonts the papers rely on keep their own terms, and [`current/NOTICE.md`](current/NOTICE.md) lists each with its credit. All dataset credits of the repository: [docs/RIGHTS.md](../docs/RIGHTS.md).
 

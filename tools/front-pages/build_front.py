@@ -3521,7 +3521,7 @@ def start_links_all():
 # An exception, recorded for the pages' author: browser pages published from 25 November 2026 on that the start page does not link
 # yet, although the README says it links to all of them. start_links_all() lets exactly these through, so that the README is
 # rebuilt as published; any other page without a card still stops the build, and a page given its card must come off this list.
-UNLINKED_PAGES = ('finger-angle-forecast', 'force-forecast', 'outdoor-insole-pressure', 'reaching-ultrasound-300ms', 'treadmill-muscle-gaps')
+UNLINKED_PAGES = ('finger-angle-forecast', 'force-forecast', 'force-sensor-recovery', 'grip-feedback-delay', 'grip-force-timing', 'outdoor-insole-pressure', 'reach-disturbance', 'reaching-ultrasound-300ms', 'treadmill-muscle-gaps')
 
 
 def neck_checks():

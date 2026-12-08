@@ -534,7 +534,7 @@ After its first five fits, all in the table, the general model learned two datas
 
 - **[Forecasting ankle load from surface EMG](maribor-ankle-load/)** (`maribor-ankle-load/`). Published after this page was last written: its own page has the result, and it is in none of the counts above.
 
-- **[Forecasting muscle signals from brain activity · Simple](cortical-muscle-comparison/)** (`cortical-muscle-comparison/`). Published after this page was last written: its own page has the result, and it is in none of the counts above.
+- **[Forecasting muscle signals from brain activity](cortical-muscle-comparison/)** (`cortical-muscle-comparison/`). Published after this page was last written: its own page has the result, and it is in none of the counts above.
 
 ## Whose recordings these are
 
