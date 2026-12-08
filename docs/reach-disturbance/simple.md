@@ -18,4 +18,4 @@ The plot shows the average recorded and forecast positions for the task, push an
 
 Ten people from the task that continued through the target supplied recordings for fitting. Two more supplied recordings for choosing model settings. The final assessment covered 152,640 forecast times from 16 other people. Two continued through the target and 14 slowed. The task change involved different people using the same equipment. The downloadable file contains group averages, including the separate task scores. The viewer replays saved forecasts and recordings from the laboratory study.
 
-[Original study](https://doi.org/10.7554/eLife.96854) · [Recorded data](https://doi.org/10.6084/m9.figshare.24282418.v1) · [Data licence, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+The recorded data are by Hari Teja Kalidindi and Frédéric Crevecoeur. [Original study](https://doi.org/10.7554/eLife.96854) · [Recorded data](https://doi.org/10.6084/m9.figshare.24282418.v1) · [Data licence, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
