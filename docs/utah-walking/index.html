@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Forecasting the next 100 ms of a step · NeuroTranslation</title>
+  <title>Forecasting the next 100 ms of a step · Simple · NeuroTranslation</title>
   <meta name="description" content="Compare forecasts of heel movement, vertical force impulse and the start of loading in eight walkers with an above-knee prosthesis.">
   <link rel="stylesheet" href="style.css">
   <script defer src="results.js"></script>
@@ -11,17 +11,18 @@
 </head>
 <body>
   <a class="skip" href="#compare">Skip to the comparison</a>
-  <header><div class="wrap top"><a href="../index.html">← NeuroTranslation</a><span>Utah walking study</span></div></header>
+  <header><div class="wrap top"><a href="../index.html">← NeuroTranslation</a><nav aria-label="Editions"><a href="index.html" aria-current="page">Simple</a> · <a href="technical.html">Technical</a></nav><span>Utah walking study</span></div></header>
   <main class="wrap">
     <h1>Forecasting the next <span class="unit">100 ms</span> of a step</h1>
-    <p class="lead">Eight people walked on a treadmill at <strong>1.0 m/s</strong> using above-knee prostheses. Each forecast used 200 ms of recorded heel movement and floor force to predict the next 100 ms. The forecasts covered heel displacement, vertical force added up over that interval, and the start of loading.</p>
+    <p class="sub">Simple</p>
+    <p class="lead">Eight people who use an artificial leg fitted above the knee, called an above-knee prosthesis, walked on a treadmill at <strong>1.0 metre per second</strong>. Each forecast looked at the last 200 milliseconds (ms) of recorded heel movement and floor force and predicted the next 100 ms, a tenth of a second. It predicted three things: how far the heel would move, how much vertical force the foot would press into the floor over that time, and whether the foot would start to take weight.</p>
     <section aria-labelledby="findings">
       <h2 id="findings">Results for both feet</h2>
-      <p class="sub">The research blend combined a trained model with a reference based on recent heel velocity and force. These results use the original calibrated force recording.</p>
+      <p class="sub">These results compare the research blend with a simple physical reference. The reference assumes the heel keeps moving as it just did and the force stays as it is. The research blend mixes that reference with the forecast of a trained model. These results use the original calibrated force recording.</p>
       <div class="findings">
-        <section><h3>Heel movement</h3><strong class="number">0.33 <small>mm</small></strong><p>The blend cut mean heel error from 54.27 to 53.94 mm. Seven of eight walkers had lower error.</p></section>
-        <section><h3>Vertical impulse</h3><strong class="number">−0.081 <small>N·s</small></strong><p>Mean impulse error fell by 0.081 N·s. The paired 95% interval of −0.226 to +0.054 N·s allows for either lower or higher error.</p></section>
-        <section><h3>New load on a foot</h3><strong class="number">0.09960</strong><p>Squared probability error fell from 0.10840 for the reference to 0.09960 for both the research model and its blend. Seven walkers contributed 925 scored foot forecasts, including 104 distinct starts (63 prosthetic and 41 intact).</p></section>
+        <section><h3>Heel movement</h3><strong class="number">0.33 <small>mm</small></strong><p>This is how much smaller the blend's average heel error was. The heel forecast missed by 54.27 mm on average with the reference and by 53.94 mm with the blend. A millimetre (mm) is a thousandth of a metre. Seven of the eight walkers had a lower error with the blend.</p></section>
+        <section><h3>Vertical impulse</h3><strong class="number">−0.081 <small>N·s</small></strong><p>This is the change in the average error of the impulse, the vertical force added up over the 100 ms. The minus sign means the blend's error was 0.081 newton-seconds (N·s) smaller. The paired 95% interval runs from −0.226 to +0.054 N·s. Because it includes zero, the blend's impulse error may be lower or higher than the reference's.</p></section>
+        <section><h3>New load on a foot</h3><strong class="number">0.09960</strong><p>This is the score itself, not a change. It is the average squared gap between the forecast probability that a foot would start taking weight and what happened, counted as 1 if it did and 0 if it did not. Zero would be perfect, and lower is better. The score fell from 0.10840 for the reference to 0.09960 for both the research model and its blend. Seven walkers supplied 925 scored foot forecasts. These included 104 separate moments when a foot started to take weight: 63 on the prosthetic side and 41 on the intact side.</p></section>
       </div>
     </section>
     <section id="compare" tabindex="-1" aria-labelledby="compare-title">
@@ -47,25 +48,27 @@
         </table>
         <p id="table-guide" class="sub">Lower error is better. Each difference subtracts the physical reference error from the model error. The vertical mark on each line is zero.</p>
       </div>
+      <h3>How to read the comparison</h3>
+      <p>The force record can be the original calibrated force or a software export of the same force plates, the sensors that measured the force of each step. The side can be both feet, the prosthetic side or the intact side. The outcome can be the heel's movement, the force impulse or the chance that a foot starts to take weight. The table lists five forecasts: the physical reference, a compact model, the compact blend, a research model and the research blend. For each one it gives the average error and its difference from the reference. A negative difference means the forecast missed by less than the reference. The 95% interval shows how much the average difference could plausibly vary, judged by resampling the walkers, as explained under the methods. The bar draws that interval, and the small vertical mark is zero: if the bar crosses it, the forecast may be better or worse than the reference. Under each difference, the table says how many walkers had a lower error than with the reference.</p>
     </section>
     <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="announcement"></p>
     <section class="methods" aria-labelledby="method">
-      <h2 id="method">Methods</h2>
-      <h3>Walkers and trials</h3>
-      <p>Of 17 walkers reserved for this external test, eight had a recording at the specified speed. Each contributed one treadmill trial. For the other nine walkers, the archive had no matching 1.0 m/s trial available. A separate walker used to prepare the analysis was excluded from the test. The models and their blend weights were fixed before the outcomes were scored.</p>
-      <h3>Forecast inputs and blends</h3>
-      <p>The physical reference continued the heel marker’s recent velocity, held the latest force steady and used a fixed probability for a new load. The compact and research models each made their own forecast. Each blend moved the reference toward its model by a weight fixed for that outcome.</p>
-      <p><a href="../walking-blends/">Calculate a walking blend from matching forecast inputs</a>.</p>
-      <h3>Timing and measured outcomes</h3>
-      <p>Heel displacement starts at the last camera reading. The force forecast starts 10 ms later. Force impulse adds up signed vertical force over the next 100 ms. Force scoring required separate foot placements and a measured force outcome throughout that interval. Load-start scoring also required a confirmed outcome. The timing comes from archived samples. Live sensor delays would need their own measurements.</p>
-      <h3>Scoring and uncertainty</h3>
-      <p>The models issued forecasts at 756 time points. Each foot can supply an outcome at a time point. For each outcome, we averaged errors within each walker, then gave each walker equal weight. The 95% intervals come from 20,000 resamples of the walkers’ paired differences. They cover one comparison at a time and are unadjusted for multiple comparisons. The results describe this cohort at this speed.</p>
-      <p><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/models/neurotranslate-0.0/compact-walking#comparison-on-recorded-walks">Results from separate walking trials at 0.6 m/s</a></p>
+      <h2 id="method">How the study was done</h2>
+      <h3>Which walkers took part</h3>
+      <p>Seventeen walkers were reserved for this external test. Eight of them had a recording at the required speed of 1.0 metre per second, and each gave one treadmill trial. For the other nine, the archive had no trial at 1.0 metre per second. One more walker was used to prepare the analysis and was left out of the test. The models and the weights of the blends were fixed before any test outcome was scored.</p>
+      <h3>What each forecast does</h3>
+      <p>The physical reference is a simple rule. It continues the recent speed and direction of a marker on the heel, keeps the latest force unchanged and gives the start of a new load the same fixed probability every time. The compact model and the research model are two trained models, and each makes its own forecast. Each blend moves the reference forecast part of the way towards its model's forecast. How far it moves is set by a weight, fixed in advance for each outcome. <a href="../walking-blends/">Calculate a walking blend from matching forecast inputs</a>.</p>
+      <h3>When each forecast starts and what was scored</h3>
+      <p>The heel forecast starts at the last camera reading. The force forecast starts 10 ms later. The impulse adds up the vertical force, keeping track of its direction, over the next 100 ms. Force was scored only when the two feet had separate placements and force was measured throughout the 100 ms. The start of loading was scored only when the outcome was confirmed. All timing comes from the stored samples. A live system would have its own sensor delays, and those would need measuring separately.</p>
+      <h3>How the errors were averaged</h3>
+      <p>The models made forecasts at 756 moments. At each moment, each foot could supply an outcome. For each outcome, the errors were first averaged within each walker, and then each walker counted equally. For the intervals, each walker's difference between a model's error and the reference's error was worked out. These paired differences were then resampled at random 20,000 times, drawing whole walkers, to see how much the average difference could vary. Each 95% interval covers one comparison on its own, with no correction for the number of comparisons made. The results describe these eight walkers at this one speed.</p>
+      <h3>Results at another speed</h3>
+      <p>Separate walking trials at 0.6 metres per second have their own results. <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/models/neurotranslate-0.0/compact-walking#comparison-on-recorded-walks">Results from separate walking trials at 0.6 m/s</a></p>
     </section>
     <section class="sources" aria-labelledby="credits">
       <h2 id="credits">Study, data and reuse</h2>
       <p>Sarah Hood, Marshall K. Ishmael, Andrew Gunnell, K. B. Foreman and Tommaso Lenzi documented treadmill walking with above-knee prostheses. <a href="https://doi.org/10.1038/s41597-020-0494-7">Read the original study</a>.</p>
-      <p>Sarah Hood and Tommaso Lenzi published the Utah kinetic and kinematic data. NeuroTranslation selected the 1.0 m/s recordings and computed the aggregate forecast errors, uncertainty intervals and event counts shown here. The source data and these derived aggregate scores are credited under CC BY 4.0. <a href="https://doi.org/10.6084/m9.figshare.c.4962305.v1">Version 1 data collection</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 licence</a>.</p>
+      <p>Sarah Hood and Tommaso Lenzi published the Utah kinetic and kinematic data, meaning records of forces and of movement. NeuroTranslation chose the recordings at 1.0 metre per second and calculated the average forecast errors, the intervals and the counts of events shown here. The source data and these averaged scores are shared with credit under the CC BY 4.0 licence. <a href="https://doi.org/10.6084/m9.figshare.c.4962305.v1">Version 1 data collection</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 licence</a>.</p>
     </section>
   </main>
 </body>
