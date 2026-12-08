@@ -15,10 +15,8 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
   const win = dialog.ownerDocument.defaultView;
   const Native = [win.SpeechRecognition, win.webkitSpeechRecognition].find(candidate =>
     typeof candidate === 'function' && candidate.prototype && 'processLocally' in candidate.prototype);
-  const offline = Native ? null : createOfflineSpeech(win);
-  const Recognition = Native ?? offline?.Recognition;
-  const canCheck = typeof Recognition?.available === 'function';
-  const canInstall = typeof Recognition?.install === 'function';
+  const offline = createOfflineSpeech(win);
+  let Recognition = Native ?? offline?.Recognition;
   const options = {langs:[LANGUAGE], processLocally:true};
   const unavailable = 'Voice is unavailable on this device. Type your movement.';
   const stopped = 'Dictation stopped. Type your movement or try again.';
@@ -47,13 +45,20 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
     show('installing', 'Setting up English voice. You can type a command while you wait.');
   }
 
+  function offerOfflineVoice() {
+    if (!offline || Recognition !== Native) return false;
+    Recognition = offline.Recognition;
+    void checkVoice();
+    return true;
+  }
+
   async function checkVoice(readyMessage = '') {
     if (!dialog.open || disposed || pageSuspended) return;
     if (installation) {
       showInstalling();
       return;
     }
-    if (!canCheck) {
+    if (typeof Recognition.available !== 'function') {
       show('ready', readyMessage);
       return;
     }
@@ -64,17 +69,17 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
       if (disposed || !dialog.open || version !== checkVersion) return;
       if (state === 'available') {
         show('ready', readyMessage);
-      } else if (state === 'downloadable' && canInstall) {
-        show('setup', offline
+      } else if (state === 'downloadable' && typeof Recognition.install === 'function') {
+        show('setup', Recognition === offline?.Recognition
           ? 'Set up about 44 MB of local English voice files. You can type a command at any time.'
           : 'Your browser may download English speech files. You can type a command at any time.');
       } else if (state === 'downloading') {
         show('retry', 'The browser is preparing voice files. Choose Check voice again when it finishes.');
-      } else {
+      } else if (!offerOfflineVoice()) {
         show('unavailable', unavailable);
       }
     } catch {
-      if (!disposed && dialog.open && version === checkVersion) {
+      if (!disposed && dialog.open && version === checkVersion && !offerOfflineVoice()) {
         show('retry', 'The browser could not check English voice. Check again or type your movement.');
       }
     }
@@ -97,7 +102,7 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
     if (disposed || pageSuspended || !dialog.open) return;
     if (ready) {
       void checkVoice('English voice is ready. Choose Use voice to dictate.');
-    } else {
+    } else if (!offerOfflineVoice()) {
       show('setup', 'Voice setup did not finish. Try again or type your movement.');
     }
   }
@@ -158,8 +163,13 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
           'no-speech': 'No words heard. Type or try again.',
         };
         stop();
+        const serviceUnavailable = event.error === 'language-not-supported' || event.error === 'service-not-allowed';
+        if (serviceUnavailable && offerOfflineVoice()) {
+          status.textContent = stopped;
+          return;
+        }
         status.textContent = reasons[event.error] || stopped;
-        if (canCheck && (event.error === 'language-not-supported' || event.error === 'service-not-allowed')) {
+        if (serviceUnavailable && typeof Recognition.available === 'function') {
           void checkVoice();
         }
       };
@@ -174,10 +184,15 @@ export function bindLocalVoice({dialog, field, button, help, status, onListen, o
       status.textContent = 'Listening…';
       field.focus({preventScroll:true});
       active.start();
-    } catch {
+    } catch (error) {
       stop();
+      const permissionDenied = error?.name === 'NotAllowedError' || error?.name === 'SecurityError';
+      if (!permissionDenied && offerOfflineVoice()) {
+        status.textContent = stopped;
+        return;
+      }
       status.textContent = unavailable;
-      if (canCheck) void checkVoice();
+      if (typeof Recognition.available === 'function') void checkVoice();
     }
   }
 
