@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What does a wrist’s muscle signal add? · NeuroTranslation</title>
+  <title>What a forearm muscle signal adds to a wrist forecast · Simple · NeuroTranslation</title>
   <link rel="stylesheet" href="wrist.css">
   <script defer src="model.js"></script>
   <script defer src="app.js"></script>
@@ -12,14 +12,17 @@
   <main>
     <header>
       <p class="context">NeuroTranslation · WristMotion v3 experimental preview</p>
-      <h1>What does a wrist’s muscle signal add?</h1>
-      <p class="intro">The wrist has already moved by the time we make a forecast. The encoder tells us where it has been. What changes when we give the forecast electrical activity from the forearm as well?</p>
+      <nav aria-label="Editions"><a href="index.html" aria-current="page">Simple</a> · <a href="technical.html">Technical</a></nav>
+      <h1>What a forearm muscle signal adds to a wrist forecast</h1>
+      <p>Simple</p>
+      <p class="intro">A wrist forecast estimates where the wrist will point a quarter of a second after the newest wrist reading it receives. By the time the forecast is made, the wrist has already started to move, and a sensor on the wrist has recorded where it has been. This page shows how much the forecast changes when it also receives the electrical activity of the forearm muscles, picked up by electrodes on the skin.</p>
     </header>
 
     <section class="panel demo" aria-labelledby="demo-title">
       <h2 id="demo-title">Try the three fitted models</h2>
-      <p>Change an invented forearm or scalp feature and see which forecasts move. The examples use made-up feature values for a voluntary right-wrist pointing task.</p>
-      <p id="model-status" role="status">The forecast controls require JavaScript and model verification. You can read the archived scores below.</p>
+      <p>The muscle signal is called surface electromyography, or EMG. It records the electrical activity of muscles under the skin. It is a recording of muscle, not of nerves. The study fitted three forecasting models. The first uses only the wrist's recent movement and the time since the start signal, called the cue. The second also uses surface EMG. The third adds scalp EEG (electroencephalography), the electrical activity of the brain picked up by electrodes on the scalp.</p>
+      <p>Here you can change the inputs and watch how each model's forecast moves. The input values are invented for a task in which a person chooses to point the right wrist at a target. They come from no real person.</p>
+      <p id="model-status" role="status">The controls need JavaScript and a check of the model files. The recorded results further down can be read without either.</p>
       <div id="model-controls" hidden>
         <div class="controls">
           <div>
@@ -53,26 +56,33 @@
         </table>
         <p class="small">Positive angles point toward extension and toward the thumb (radial deviation). Negative angles point toward flexion and toward the little finger (ulnar deviation).</p>
       </div>
+      <h3>How to read the controls</h3>
+      <p>Choose one of three invented examples. Starting wrist history is the base case. Higher M1 and M4 RMS makes two of the four forearm muscle signals stronger. RMS stands for root mean square, a measure of how large a signal is. Higher EMG + changed EEG strengthens the muscle signals and also changes the scalp signals. Keep the slider at zero to see the effect of only the changes named in each example.</p>
+      <p>The slider adds between 0 and 30 microvolts to the strength of the M1 muscle signal. A microvolt (µV) is a millionth of a volt, and the values use the units as labelled in the dataset. The model reads the signal in 16 short time slices, and the slider adds the same amount to each slice. M1 is the pair of electrodes over a forearm muscle called extensor carpi radialis longus.</p>
+      <p>The line above the table gives the target time after the cue, the last wrist angles the model knew, and the range of the M1 signal. The table shows each model's forecast of two wrist angles, in degrees. Flexion–extension describes bending the hand down (flexion, negative numbers) or back (extension, positive numbers). Radial–ulnar deviation describes tilting the hand sideways towards the thumb (radial, positive numbers) or towards the little finger (ulnar, negative numbers).</p>
       <p id="model-recovery"><span id="hosted-recovery"><a href="https://eliminatenoise.github.io/NeuroTranslation/wrist-pointing/">Open the hosted browser companion</a> · </span><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/wrist-pointing-muscle/">Download the study and Python demo</a></p>
       <details>
-        <summary>What goes into a forecast?</summary>
+        <summary>Inputs to a forecast</summary>
         <dl>
-          <dt>Stored clock</dt>
-          <dd>Each case has a target time after the cue and a last-known angle on each axis. The last-known angles are 128 stored ticks (nominally 250 ms at 512 Hz) before the target. The 256 stored samples through that last-known instant form 16 bins of 31.25 ms each. The wrist encoders refreshed at a reported nominal 100 Hz. Physical delays remain unmeasured here.</dd>
-          <dt>Feature values before normalization</dt>
-          <dd>Each bin has two mean wrist angles relative to the last-known angles, in degrees. The four forearm values are root-mean-square (RMS) amplitudes of software differences between two surface electromyography (EMG) channels per pair, in nominal archive µV. The eight scalp electroencephalography (EEG) means follow C3, C1, Cz, C2, C4, CP3, CPz and CP4 in archive scaling. Surface EMG can include neighboring muscle activity and effects of electrode contact or motion.</dd>
-          <dt>Values the fitted models use</dt>
-          <dd>Each model subtracts the training mean and divides by the training standard deviation for each bin feature and each last-known angle. These standardized inputs are unitless. One of six timing indicators is set to 1 for the target cue offset. The models predict a standardized change on each axis, then undo the target scaling and add the last-known angles to get absolute degrees.</dd>
+          <dt>The recording clock</dt>
+          <dd>The stored recording has a clock that nominally runs at 512 ticks per second. Each case asks for the wrist angles at a target time after the cue. The newest information the model gets is the wrist angle on each axis 128 ticks earlier, which is 250 ms, a quarter of a second, before the target. These times assume that the clock ran at exactly that rate. The model also reads the 256 ticks, half a second, up to that last known moment, split into 16 slices of 31.25 ms each. The wrist sensors, called encoders, were reported to update about 100 times a second. The real delays in the sensors and wiring were not measured.</dd>
+          <dt>What the model reads in each slice</dt>
+          <dd>For each slice the model gets three kinds of value. First, the average wrist angle on each of the two axes, measured from the last known angle, in degrees. Second, the strength of four forearm muscle signals. Each comes from a pair of skin electrodes: software subtracts one electrode's signal from the other's and takes the root mean square, in microvolts as labelled in the dataset. Third, eight scalp EEG averages, from the electrode positions named C3, C1, Cz, C2, C4, CP3, CPz and CP4, in the dataset's own scaling. Electrodes on the skin over one muscle also pick up nearby muscles, and their signal changes with electrode contact and movement.</dd>
+          <dt>How the model uses these values</dt>
+          <dd>Before use, every value is rescaled. The model subtracts the average seen in the training recordings and divides by the typical spread there, the standard deviation, so every input becomes a plain number without units. The time from the cue to the target is given as one of six on–off switches, with the matching switch turned on. The model predicts a rescaled change in angle on each axis. It converts that change back to degrees and adds the last known angle to give the forecast angle.</dd>
         </dl>
-        <p>The browser uses the <a href="MODEL-STATE.json">released ridge weights and training scales</a> and the <a href="SYNTHETIC-CASES.json">invented feature cases</a>. It accepts only those cases and the M1 adjustment.</p>
+        <p>Your browser loads the <a href="MODEL-STATE.json">released ridge weights and training scales</a> and the <a href="SYNTHETIC-CASES.json">invented feature cases</a>. It accepts only those cases and the M1 slider.</p>
       </details>
     </section>
 
     <section class="panel" aria-labelledby="results-title">
-      <h2 id="results-title">What happened on recorded trials?</h2>
+      <h2 id="results-title">Results on recorded trials</h2>
       <p class="finding">6.530° → 6.174°</p>
-      <p>Adding surface EMG lowered the two-axis forecast error by 0.355° using the full-precision scores. Giving that same model EMG from the next eligible trial raised the error to 6.941°. That swap kept the participant, recording block and cue offset fixed. Adding scalp EEG after EMG lowered the overall error by a further 0.048° and raised the radial–ulnar error by 0.011°. Every forecast in this table is a straight-line formula: a weighted sum of its inputs. On the same three people and trials, a small learned network given scalp EEG did worse, not better (4.053° without EEG, 4.523° with it): see <a href="https://eliminatenoise.github.io/NeuroTranslation/wrist-replay/">the wrist replay</a>.</p>
-      <p>Six participants supplied the fits. Three different participants supplied 960 development trials. The six reserved test participants remain sealed. Changing an invented example above leaves these archived scores fixed.</p>
+      <p>These numbers are typical forecast errors in degrees, measured on recorded trials from real people. Lower is better. With only the wrist's history and the cue time, the model missed by 6.530°. With surface EMG added, it missed by 6.174°. That is an improvement of 0.355°, worked out from the unrounded scores, which is why it differs slightly from 6.530 minus 6.174. To check that the improvement did not depend on one person, it was worked out three more times, each time leaving out one of the three people. It stayed between 0.232° and 0.469°.</p>
+      <p>As a check, the same model was given EMG from the next suitable trial of the same person, in the same recording block and at the same time after the cue. That muscle signal belongs to a different movement. The error rose to 6.941°, worse than using no EMG at all. Adding scalp EEG on top of EMG lowered the overall error by a further 0.048°, but raised the error for the sideways (radial–ulnar) tilt by 0.011°.</p>
+      <p>All three models are straight-line formulas: each forecast is a weighted sum of its inputs, the kind of model known as ridge regression, which adds a penalty that keeps the weights small. On the same three people and trials, a different kind of model, a small learned network, did worse when it was given scalp EEG. Its error was 4.053° without EEG and 4.523° with it. Both of its errors are lower than those of the three straight-line models. That difference comes from the different kind of model, which is described in <a href="https://eliminatenoise.github.io/NeuroTranslation/wrist-replay/">the wrist replay</a>.</p>
+      <p>Six people supplied the recordings used to fit the models. Three different people supplied the 960 development trials scored here. Six more people were set aside as a final test group, and their recordings remain sealed. Changing the invented examples above does not change any of these recorded scores.</p>
+      <p>TRAIN mean at each cue offset uses the average angle in the training recordings at each time after the cue. Repeat last angle assumes the wrist stays where it was last seen. Extrapolate recent angle change assumes it keeps moving the way it just moved. The next three rows are the three fitted models. The last two rows repeat the wrong-trial check, with the muscle signal or the scalp signal taken from the next trial.</p>
       <table id="archive-scores">
         <caption>Archived development root-mean-square error (RMSE) in degrees</caption>
         <thead><tr>
@@ -91,8 +101,8 @@
           <tr><th scope="row">Use the next trial’s EEG</th><td>6.379</td><td>8.065</td><td>4.041</td></tr>
         </tbody>
       </table>
-      <p class="small">First average the squared errors within each participant, then average those values equally across people and take the square root. For the two-axis score, the first average includes both axes. These offline estimates concern these recordings and this task. Physiological timing, real-time performance and generalization remain untested here.</p>
-      <p class="small">Jorge German Perez Blanco and Javier Mauricio Anteliz Ortiz deposited the EEG-EMG-WristMotion Dataset, version 3, under CC BY 4.0. NeuroTranslation used the archive to fit and evaluate these wrist forecasts.</p>
+      <p class="small">How the error is calculated: for each person, the squared forecast errors are averaged. These averages are then averaged across people, with each person counting equally, and the square root is taken. Squaring gives large misses more weight. For the both-axes score, the errors on both axes go into the first average together. These are estimates made afterwards on stored recordings of one task. The study did not test the body's real timing, live use, or whether the results hold for other people or tasks.</p>
+      <p class="small">Jorge German Perez Blanco and Javier Mauricio Anteliz Ortiz deposited the EEG-EMG-WristMotion Dataset, version 3, under the CC BY 4.0 licence. NeuroTranslation used their recordings to fit these wrist forecasts and to measure their errors.</p>
       <ul class="links">
         <li><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/wrist-pointing-muscle/">Surface EMG benchmark</a></li>
         <li><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/wrist-pointing-temporal/">Companion temporal benchmark</a></li>
