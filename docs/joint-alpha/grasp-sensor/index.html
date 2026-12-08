@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Twenty milliseconds of a grasp · NeuroTranslation</title>
+  <title>Twenty milliseconds of a grasp · Simple · NeuroTranslation</title>
   <style>
     :root { font: 100%/1.62 system-ui, sans-serif; color: #203538; background: #f5f6f2; }
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { width: min(45rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
     header { border-top: .35rem solid #1b4647; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     h1, h2 { line-height: 1.15; letter-spacing: -.035em; }
     h1 { font-size: clamp(2.3rem, 7vw, 4rem); margin: .35em 0; }
     a { color: #075d52; text-underline-offset: .2em; }
@@ -32,12 +33,33 @@
 <main>
   <header>
     <p><a href="../">NeuroTranslate 0.0 joint alpha</a></p>
+    <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
     <h1>Twenty milliseconds of a grasp</h1>
-    <p>Picture a handle that slides as you pull it. One sensor follows the handle's travel. Five others respond to contact and load. In one macaque recording, electrodes also picked up short electrical pulses called spikes. Could those pulses tell the model what the sensors would read 20 milliseconds later?</p>
+    <p>Simple</p>
+    <p>This page reports a test on one recording of a macaque monkey, made by Thomas Brochier and colleagues at INT and INM-6. The monkey grasped a handle and pulled it, and the handle slid along a short path. Six sensors measured the handle while electrodes in the brain recorded spikes, the short electrical pulses that brain cells give off. The test asks whether the spikes help predict what the sensors will read 20 milliseconds later, one fiftieth of a second ahead.</p>
   </header>
   <section>
-    <h2>The moving object's sensor</h2>
-    <p>Adding spikes grouped across units reduced the error by 3.68 counts in the first comparison against sensors, time and task cues. It increased error by 0.16 counts in the second. A model without spikes had the lowest error in both fits. Swapping in an earlier trial’s spikes made both grouped-spike forecasts worse.</p>
+    <h2>The six sensors</h2>
+    <p>One sensor follows how far the object has travelled along its path. The results file calls it a Hall sensor, a sensor that responds to a magnetic field. The other five respond to contact and load: four grip sensors on the top, left, bottom and right of the handle, where the fingers press, and one pull sensor.</p>
+    <p>Each sensor reports a whole number that rises and falls in steps called counts. A count is one step of the recording device’s digital reading. The archive gives no checked way to turn these counts into millimetres of travel or into newtons of force, so every error on this page is given in counts.</p>
+  </section>
+  <section>
+    <h2>The models and the checks</h2>
+    <p>Every forecast is given the same 100 milliseconds of recording just before the moment of the forecast. From that, it predicts how much each sensor’s reading will change over the next 20 milliseconds.</p>
+    <p>The attention models start from the layers of the existing NeuroTranslate Transformer, a kind of model that learns which earlier readings deserve the most weight. New input and output layers are added so that it can read this recording. The models differ in what they are given:</p>
+    <ul>
+      <li>the sensor readings only;</li>
+      <li>the sensors, plus the time since the go signal and the two task cues, which told the monkey which grip to use and how much resistance to expect when pulling;</li>
+      <li>all of that plus spike counts from each unit kept separate, where a unit is one source of spikes that the sorting software picked out on an electrode;</li>
+      <li>all of that plus the spike counts grouped together across units.</li>
+    </ul>
+    <p>Each spike model is then given a check. Its spike counts are replaced with the counts from an earlier trial that had the same cues and timing, while the sensors and cues stay as they were. If a model really uses the spikes of its own trial, borrowed spikes should make it worse.</p>
+    <p>Three simple forecasts set a baseline: one assumes the reading will not change, one continues the reading at its recent rate of change, and one is a linear model, which adds up weighted sensor readings.</p>
+    <p>Each attention model was trained twice, starting from different random settings. These two training runs are the first fit and the second fit. The simple forecasts do not depend on a training run, which is why their two numbers are the same.</p>
+  </section>
+  <section>
+    <h2>Object travel: the best forecast did not use spikes</h2>
+    <p>The table shows the average error for the object-travel sensor: how far, in counts, each forecast was from the change that was actually recorded. A smaller number means a closer forecast.</p>
     <table data-channel="5"><caption>Object travel forecast error in sensor counts</caption>
 <thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead><tbody>
 <tr data-method="persist"><th scope="row">No change</th><td>158.74</td><td>158.74</td></tr>
@@ -50,11 +72,18 @@
 <tr data-method="pooled"><th scope="row">Also add spikes grouped across units</th><td>109.78</td><td>109.37</td></tr>
 <tr data-method="pooled_substituted"><th scope="row">Replace the grouped spikes with an earlier trial&#x27;s</th><td>116.34</td><td>115.94</td></tr>
 </tbody></table>
-    <p>Each error is in counts. A count is one step in the recording device's digital reading. The archive does not establish how to convert this sensor's counts to millimetres of travel.</p>
+    <p>Adding spikes grouped across units made the forecast 3.68 counts closer than the model with sensors, time and task cues in the first fit. In the second fit it made the forecast 0.16 counts worse. In each fit, the closest forecast came from a model without spikes: the sensor-only model in the first fit (109.04) and the model with sensors, time and task cues in the second (109.21).</p>
+    <p>To judge how firm these differences are, the trials were drawn again at random 4,000 times and each difference was worked out again each time. The middle 95% of those results gives a range of plausible differences. For the first fit, the grouped-spike gain of 3.68 counts has a range of 1.35 to 6.19 counts. For the second fit, the range runs from 4.42 counts better to 3.93 counts worse, so it includes no difference at all.</p>
+    <p>Borrowed spikes made both grouped-spike forecasts worse: by 6.56 counts in the first fit (range 3.23 to 10.03) and 6.57 counts in the second (range 2.61 to 11.06). So these forecasts did use something in the spikes of their own trial, even though they did not beat the best model without spikes. Keeping each unit separate worked worse still. Those forecasts were 16.67 counts (range 10.04 to 22.19) and 18.33 counts (range 11.47 to 23.82) further off than the model with sensors, time and task cues.</p>
   </section>
   <section>
-    <h2>Compare all six sensors</h2>
-    <p>Open any sensor to see its two fits. Lower error is better. The readings from the contact and pull sensors use their recorded scales, with no verified conversion to newtons.</p>
+    <h2>The main rule was not met</h2>
+    <p>The results file states the main rule for this test. On object travel, a spike model had to be closer than five other forecasts: the model with sensors, time and task cues, its own version with borrowed spikes, the linear model, the no-change forecast and the recent-rate forecast. Against the first two, the lower end of its uncertainty range also had to stay above zero. All of this had to hold in both fits.</p>
+    <p>Grouped spikes met the rule in the first fit but not in the second, where they lost to the model with sensors, time and task cues. Spikes kept separate by unit failed in both fits: they lost to the model with sensors, time and task cues, to the linear model and to the recent-rate forecast. Neither spike model passed.</p>
+  </section>
+  <section>
+    <h2>All six sensors</h2>
+    <p>Open any sensor to see the same nine forecasts for both fits. Lower error is better. The grip and pull readings, like object travel, stay on their recorded scales, with no checked conversion to newtons.</p>
     <details><summary>Top grip sensor</summary><table data-channel="0"><caption>Top grip forecast error in sensor counts</caption>
 <thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead><tbody>
 <tr data-method="persist"><th scope="row">No change</th><td>39.06</td><td>39.06</td></tr>
@@ -129,10 +158,14 @@
 </tbody></table></details>
   </section>
   <section>
-    <h2>How the comparison worked</h2>
-    <p>The input stops before the forecast. We gave each model the preceding 100 milliseconds and used the same time window for every comparison. The attention models share the existing NeuroTranslate Transformer weights. New input and output layers learn how to read this recording. One fit sees the sensor history. A second sees the same sensors, the time since the go signal and the two task cues that told the animal how to grip and how much resistance to expect.</p>
-    <p>In two more fits, we added spike counts. One version keeps the identified units separate. The other looks at the spike counts as a group. We then replaced those counts with the record from an earlier trial with the same cues and timing. That leaves the sensors and cues as they were.</p>
-    <p>The comparison scored 2,937 windows across 40 original trials. Each original trial carries the same weight. Both fits were checked on the same later trials in the same recording. The authors identified spike units offline, which leaves live decoding untested. A second animal was reserved from this experiment.</p>
+    <h2>How the forecasts were scored</h2>
+    <p>The comparison scored 2,937 forecasts from 40 original trials, and every forecast that was issued was scored. Errors were first averaged within each trial and then across trials, so a long trial with many forecasts counts the same as a short one. Both fits were scored on the same later trials of the same recording.</p>
+    <p>The redrawing for the uncertainty ranges picks whole trials, uses the same random draws for every model, sensor and fit, and starts from the fixed number 270411 so that it can be repeated. Ranges outside the main rule only describe the results. They are not corrected for the large number of comparisons made, so a few of them could look firm by chance.</p>
+  </section>
+  <section>
+    <h2>What the test cannot show</h2>
+    <p>This is a link found in one stored recording, worked out afterwards. Drawing trials again cannot show how results would change on another day or in another animal, or how much one trial depends on the trials just before it. The test makes no claim about medical use or about what causes what in the body.</p>
+    <p>The spike units were sorted by software after the recording was made, so decoding spikes live, while the animal moves, has not been tested. A second animal was kept back from this experiment.</p>
     <p><a href="results.json">Download the errors and trial-resampling intervals</a></p>
     <p><a href="joint/">Compare training both forecasts together</a>. The next test uses earlier fit trials to compare one shared sensor-and-spike model with each task trained by itself.</p>
     <p>Recording by Thomas Brochier and colleagues, at INT and INM-6. <a href="https://doi.gin.g-node.org/10.12751/g-node.f83565/">Recording and attribution</a> · <a href="https://doi.org/10.1038/sdata.2018.55">Study methods</a></p>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twenty milliseconds of a grasp · Technical · NeuroTranslation</title>
+  <style>
+    :root { font: 100%/1.62 system-ui, sans-serif; color: #203538; background: #f5f6f2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(45rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
+    header { border-top: .35rem solid #1b4647; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+    h1, h2 { line-height: 1.15; letter-spacing: -.035em; }
+    h1 { font-size: clamp(2.3rem, 7vw, 4rem); margin: .35em 0; }
+    a { color: #075d52; text-underline-offset: .2em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #c44c14; outline-offset: 3px; }
+    section { margin-top: 2rem; border-top: 1px solid #b9c7c4; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    caption, th, td { text-align: left; }
+    caption { font-weight: 650; margin-bottom: .35rem; }
+    th, td { padding: .36rem .4rem; border-bottom: 1px solid #bdc9c6; vertical-align: top; }
+    details { border-bottom: 1px solid #bdc9c6; }
+    details table { margin-bottom: .8rem; }
+    summary { padding: .55em .2em; cursor: pointer; font-weight: 650; }
+    @media (forced-colors: active) {
+      a:focus-visible, summary:focus-visible { outline-color: Highlight; }
+      th, td, details { border-color: CanvasText; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p><a href="../">NeuroTranslate 0.0 joint alpha</a></p>
+    <nav aria-label="Study editions"><span aria-current="page">Technical</span><a href="./">Simple</a></nav>
+    <h1>Twenty milliseconds of a grasp</h1>
+    <p>Technical</p>
+    <p>One macaque recording by Thomas Brochier and colleagues (INT and INM-6). The animal grasps a handle and pulls it along a sliding path. A Hall sensor follows the object’s travel; top, left, bottom and right grip sensors and a pull sensor respond to contact and load. Electrodes record spikes. The test asks whether spike counts improve a forecast of what each sensor reads 20 ms later.</p>
+  </header>
+  <section>
+    <h2>Object travel: the lowest error came from a model without spikes</h2>
+    <p>Adding spikes grouped across units lowered object-travel error by 3.68 counts against sensors, time and task cues in the first fit (paired 95% interval 1.35 to 6.19 counts lower). In the second fit it raised the error by 0.16 counts (interval from 4.42 lower to 3.93 higher). A model without spikes had the lowest error in both fits: the sensor-only attention model in the first fit (109.04) and the model with sensors, time and task cues in the second (109.21). Replacing the grouped spikes with an earlier trial’s raised the error by 6.56 counts (3.23 to 10.03) and 6.57 counts (2.61 to 11.06), so both grouped-spike forecasts depended on the spikes of their own trial. Spikes from each unit kept separate did worse: 16.67 counts (10.04 to 22.19) and 18.33 counts (11.47 to 23.82) above sensors, time and task cues.</p>
+    <p>The record’s primary rule applies to object travel. A spike model must have lower error than sensors, time and task cues, than its own earlier-trial substitution, than the linear model, than no change and than recent velocity. Its lower 95% paired bound must also exceed zero against sensors, time and task cues and against its own substitution. Every condition must hold in both fits. Grouped spikes met the rule in the first fit and failed it in the second, against sensors, time and task cues. Unit-level spikes failed in both fits, against sensors, time and task cues, the linear model and recent velocity. Neither spike model passed.</p>
+    <table data-channel="5"><caption>Object travel forecast error in sensor counts</caption>
+<thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead><tbody>
+<tr data-method="persist"><th scope="row">No change</th><td>158.74</td><td>158.74</td></tr>
+<tr data-method="velocity"><th scope="row">Continue at recent velocity</th><td>113.60</td><td>113.60</td></tr>
+<tr data-method="linear"><th scope="row">Linear model, sensor readings</th><td>120.32</td><td>120.32</td></tr>
+<tr data-method="sensor"><th scope="row">Attention model, sensor readings</th><td>109.04</td><td>112.41</td></tr>
+<tr data-method="clock"><th scope="row">Sensors, time and task cues</th><td>113.46</td><td>109.21</td></tr>
+<tr data-method="identified"><th scope="row">Also add spikes from each unit</th><td>130.14</td><td>127.54</td></tr>
+<tr data-method="identified_substituted"><th scope="row">Replace those spikes with an earlier trial&#x27;s</th><td>145.68</td><td>140.10</td></tr>
+<tr data-method="pooled"><th scope="row">Also add spikes grouped across units</th><td>109.78</td><td>109.37</td></tr>
+<tr data-method="pooled_substituted"><th scope="row">Replace the grouped spikes with an earlier trial&#x27;s</th><td>116.34</td><td>115.94</td></tr>
+</tbody></table>
+    <p>Each error is the mean absolute error of the forecast change, in sensor counts. A count is one step of the recording device’s digital reading (ADC count). The archive gives no verified conversion from this sensor’s counts to millimetres of travel.</p>
+  </section>
+  <section>
+    <h2>All six sensors</h2>
+    <p>Each section lists the nine forecasts for one sensor in both fits. Lower error is better. The contact and pull sensors are also on their recorded scales, with no verified conversion to newtons.</p>
+    <details><summary>Top grip sensor</summary><table data-channel="0"><caption>Top grip forecast error in sensor counts</caption>
+<thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead><tbody>
+<tr data-method="persist"><th scope="row">No change</th><td>39.06</td><td>39.06</td></tr>
+<tr data-method="velocity"><th scope="row">Continue at recent velocity</th><td>46.11</td><td>46.11</td></tr>
+<tr data-method="linear"><th scope="row">Linear model, sensor readings</th><td>49.83</td><td>49.83</td></tr>
+<tr data-method="sensor"><th scope="row">Attention model, sensor readings</th><td>44.14</td><td>42.23</td></tr>
+<tr data-method="clock"><th scope="row">Sensors, time and task cues</th><td>43.55</td><td>43.02</td></tr>
+<tr data-method="identified"><th scope="row">Also add spikes from each unit</th><td>45.00</td><td>44.16</td></tr>
+<tr data-method="identified_substituted"><th scope="row">Replace those spikes with an earlier trial&#x27;s</th><td>50.05</td><td>49.19</td></tr>
+<tr data-method="pooled"><th scope="row">Also add spikes grouped across units</th><td>43.20</td><td>41.53</td></tr>
+<tr data-method="pooled_substituted"><th scope="row">Replace the grouped spikes with an earlier trial&#x27;s</th><td>43.66</td><td>42.74</td></tr>
+</tbody></table></details>
+<details><summary>Left grip sensor</summary><table data-channel="1"><caption>Left grip forecast error in sensor counts</caption>
+<thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead><tbody>
+<tr data-method="persist"><th scope="row">No change</th><td>19.33</td><td>19.33</td></tr>
+<tr data-method="velocity"><th scope="row">Continue at recent velocity</th><td>28.95</td><td>28.95</td></tr>
+<tr data-method="linear"><th scope="row">Linear model, sensor readings</th><td>24.47</td><td>24.47</td></tr>
+<tr data-method="sensor"><th scope="row">Attention model, sensor readings</th><td>20.90</td><td>19.75</td></tr>
+<tr data-method="clock"><th scope="row">Sensors, time and task cues</th><td>20.42</td><td>19.60</td></tr>
+<tr data-method="identified"><th scope="row">Also add spikes from each unit</th><td>19.48</td><td>19.29</td></tr>
+<tr data-method="identified_substituted"><th scope="row">Replace those spikes with an earlier trial&#x27;s</th><td>21.55</td><td>21.14</td></tr>
+<tr data-method="pooled"><th scope="row">Also add spikes grouped across units</th><td>20.04</td><td>19.56</td></tr>
+<tr data-method="pooled_substituted"><th scope="row">Replace the grouped spikes with an earlier trial&#x27;s</th><td>20.55</td><td>20.00</td></tr>
+</tbody></table></details>
+<details><summary>Bottom grip sensor</summary><table data-channel="2"><caption>Bottom grip forecast error in sensor counts</caption>
+<thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead><tbody>
+<tr data-method="persist"><th scope="row">No change</th><td>28.02</td><td>28.02</td></tr>
+<tr data-method="velocity"><th scope="row">Continue at recent velocity</th><td>34.80</td><td>34.80</td></tr>
+<tr data-method="linear"><th scope="row">Linear model, sensor readings</th><td>32.61</td><td>32.61</td></tr>
+<tr data-method="sensor"><th scope="row">Attention model, sensor readings</th><td>27.08</td><td>27.83</td></tr>
+<tr data-method="clock"><th scope="row">Sensors, time and task cues</th><td>27.46</td><td>28.97</td></tr>
+<tr data-method="identified"><th scope="row">Also add spikes from each unit</th><td>28.42</td><td>28.48</td></tr>
+<tr data-method="identified_substituted"><th scope="row">Replace those spikes with an earlier trial&#x27;s</th><td>30.51</td><td>30.39</td></tr>
+<tr data-method="pooled"><th scope="row">Also add spikes grouped across units</th><td>26.99</td><td>28.96</td></tr>
+<tr data-method="pooled_substituted"><th scope="row">Replace the grouped spikes with an earlier trial&#x27;s</th><td>27.08</td><td>29.35</td></tr>
+</tbody></table></details>
+<details><summary>Right grip sensor</summary><table data-channel="3"><caption>Right grip forecast error in sensor counts</caption>
+<thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead><tbody>
+<tr data-method="persist"><th scope="row">No change</th><td>23.86</td><td>23.86</td></tr>
+<tr data-method="velocity"><th scope="row">Continue at recent velocity</th><td>25.40</td><td>25.40</td></tr>
+<tr data-method="linear"><th scope="row">Linear model, sensor readings</th><td>28.30</td><td>28.30</td></tr>
+<tr data-method="sensor"><th scope="row">Attention model, sensor readings</th><td>28.12</td><td>26.19</td></tr>
+<tr data-method="clock"><th scope="row">Sensors, time and task cues</th><td>26.88</td><td>25.06</td></tr>
+<tr data-method="identified"><th scope="row">Also add spikes from each unit</th><td>28.46</td><td>27.38</td></tr>
+<tr data-method="identified_substituted"><th scope="row">Replace those spikes with an earlier trial&#x27;s</th><td>33.91</td><td>31.82</td></tr>
+<tr data-method="pooled"><th scope="row">Also add spikes grouped across units</th><td>27.63</td><td>26.21</td></tr>
+<tr data-method="pooled_substituted"><th scope="row">Replace the grouped spikes with an earlier trial&#x27;s</th><td>28.16</td><td>26.72</td></tr>
+</tbody></table></details>
+<details><summary>Pull sensor</summary><table data-channel="4"><caption>Pull forecast error in sensor counts</caption>
+<thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead><tbody>
+<tr data-method="persist"><th scope="row">No change</th><td>28.89</td><td>28.89</td></tr>
+<tr data-method="velocity"><th scope="row">Continue at recent velocity</th><td>45.71</td><td>45.71</td></tr>
+<tr data-method="linear"><th scope="row">Linear model, sensor readings</th><td>33.69</td><td>33.69</td></tr>
+<tr data-method="sensor"><th scope="row">Attention model, sensor readings</th><td>32.44</td><td>33.01</td></tr>
+<tr data-method="clock"><th scope="row">Sensors, time and task cues</th><td>30.56</td><td>31.57</td></tr>
+<tr data-method="identified"><th scope="row">Also add spikes from each unit</th><td>31.64</td><td>32.56</td></tr>
+<tr data-method="identified_substituted"><th scope="row">Replace those spikes with an earlier trial&#x27;s</th><td>33.81</td><td>34.19</td></tr>
+<tr data-method="pooled"><th scope="row">Also add spikes grouped across units</th><td>30.76</td><td>30.98</td></tr>
+<tr data-method="pooled_substituted"><th scope="row">Replace the grouped spikes with an earlier trial&#x27;s</th><td>31.08</td><td>31.38</td></tr>
+</tbody></table></details>
+<details><summary>Object travel sensor</summary><table data-channel="5"><caption>Object travel forecast error in sensor counts</caption>
+<thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead><tbody>
+<tr data-method="persist"><th scope="row">No change</th><td>158.74</td><td>158.74</td></tr>
+<tr data-method="velocity"><th scope="row">Continue at recent velocity</th><td>113.60</td><td>113.60</td></tr>
+<tr data-method="linear"><th scope="row">Linear model, sensor readings</th><td>120.32</td><td>120.32</td></tr>
+<tr data-method="sensor"><th scope="row">Attention model, sensor readings</th><td>109.04</td><td>112.41</td></tr>
+<tr data-method="clock"><th scope="row">Sensors, time and task cues</th><td>113.46</td><td>109.21</td></tr>
+<tr data-method="identified"><th scope="row">Also add spikes from each unit</th><td>130.14</td><td>127.54</td></tr>
+<tr data-method="identified_substituted"><th scope="row">Replace those spikes with an earlier trial&#x27;s</th><td>145.68</td><td>140.10</td></tr>
+<tr data-method="pooled"><th scope="row">Also add spikes grouped across units</th><td>109.78</td><td>109.37</td></tr>
+<tr data-method="pooled_substituted"><th scope="row">Replace the grouped spikes with an earlier trial&#x27;s</th><td>116.34</td><td>115.94</td></tr>
+</tbody></table></details>
+  </section>
+  <section>
+    <h2>Method</h2>
+    <p>Every forecast receives the preceding 100 ms, the same window for every comparison, and predicts the change in all six sensors 20 ms later. The attention models share the existing NeuroTranslate Transformer weights; new input and output layers learn to read this recording. One fit sees the sensor history. A second also sees the time since the go signal and the two task cues, which told the animal which grip to use and how much resistance to expect.</p>
+    <p>Two further fits add spike counts: one keeps each identified unit separate (a unit is the set of spikes that offline sorting attributes to one source on an electrode), the other groups the counts across units. Each spike fit is then run again with its counts replaced by those of an earlier trial with the same cues and timing; the sensors and cues stay as they were. Three references need no spike input: no change, continuing at recent velocity, and a linear model of the sensor readings. Each attention model was trained twice, with seeds 431 and 827; these are the first and second fits.</p>
+    <p>Scoring covered 2,937 windows across 40 original trials; every issued window was scored. Errors are averaged within each trial and then across trials, so each original trial carries the same weight. Both fits were scored on the same later trials of the same recording. The intervals come from 4,000 resamples of the original validation trials (paired percentile, 2.5% and 97.5%, seed 270411), with the same draws for every method, sensor and fit. Intervals beyond the primary rule are descriptive and not adjusted for multiple comparisons.</p>
+  </section>
+  <section>
+    <h2>Scope</h2>
+    <p>The result is an offline association within one recording. Resampling trials does not measure uncertainty between days or animals, or dependence between successive trials, and the comparison makes no claim about clinical use or biological cause. The spike units were identified offline, which leaves live decoding untested. A second animal was reserved from this experiment.</p>
+    <p><a href="results.json">Download the errors and trial-resampling intervals</a></p>
+    <p><a href="joint/">Compare training both forecasts together</a>. The next test uses earlier fit trials to compare one shared sensor-and-spike model with each task trained by itself.</p>
+    <p>Recording by Thomas Brochier and colleagues, at INT and INM-6. <a href="https://doi.gin.g-node.org/10.12751/g-node.f83565/">Recording and attribution</a> · <a href="https://doi.org/10.1038/sdata.2018.55">Study methods</a></p>
+  </section>
+</main>
+</body>
+</html>
