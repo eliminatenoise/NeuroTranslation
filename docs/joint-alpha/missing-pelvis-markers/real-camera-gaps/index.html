@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="An optical-marker study comparing four ways to predict pelvis movement through real missing readings.">
-<title>When camera markers disappear · NeuroTranslation</title>
+<title>When camera markers disappear · Simple · NeuroTranslation</title>
 <style>
 :root { color-scheme: light; font-family: system-ui,sans-serif; line-height: 1.55; background:#f3f6f1; color:#173429; }
 * {box-sizing:border-box} body {margin:0} main {max-width:940px;margin:0 auto;padding:34px 24px 50px}
@@ -22,17 +22,28 @@ summary:focus-visible,a:focus-visible {outline:3px solid var(--accent);outline-o
 footer {font-size:.9rem;color:var(--muted);margin:20px 0 0}
 @media(max-width:480px) {main {padding:24px 12px 38px} section {padding:13px} th,td {padding:6px 4px} table {font-size:.85rem} tfoot td {font-size:.77rem}}
 @media(forced-colors:active) {.lowest {outline:1px solid CanvasText;outline-offset:-1px} section,th,td {border-color:CanvasText}}
+nav[aria-label="Study editions"] {display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 </style>
 </head>
 <body><main>
-<nav><a href="../">Pelvis marker study</a> · <a href="../run/">Run the attention model</a></nav>
+<nav aria-label="Pelvis marker study pages"><a href="../">Pelvis marker study</a> · <a href="../run/">Run the attention model</a></nav>
 <header>
+<nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
 <h1>When camera markers disappear</h1>
-<p class="lead">Four small markers tell an optical camera system how the pelvis moves. During a deep squat, some go missing. We forecast how far the pelvis will rise or fall in the next 100 milliseconds using only the readings available at the time.</p>
+<p>Simple</p>
+<p class="lead">Motion-capture cameras follow small reflective markers stuck on the skin. Four markers on the pelvis, two at the front and two at the back, tell the camera system how the pelvis moves. During a deep squat, readings from some of these markers go missing. Four ways were compared for forecasting how far the pelvis will rise or fall in the next 100 milliseconds (a tenth of a second). Each forecast could use only the readings the cameras had at that moment. All the gaps scored here are real ones that happened during recording.</p>
 </header>
 <section aria-labelledby="real-gaps">
-<h2 id="real-gaps">The simple forecasts had lower error</h2>
-<p>Teaching the attention model with hidden readings reduced its error on real gaps. Continuing the recent speed gave the lowest average error for both targets across all the scored gaps. A linear fit also had lower error than either attention model.</p>
+<h2 id="real-gaps">Speed and linear forecasts had lower error than attention</h2>
+<p>Four forecasts were compared:</p>
+<ul>
+<li><strong>Attention trained on complete readings.</strong> An attention model is a learning model that decides how much to draw from each earlier reading. This version learned only from recordings with nothing missing.</li>
+<li><strong>Attention trained with missing readings.</strong> The same kind of model, but during training some readings were hidden on purpose, so that it had practised working with gaps. Those training gaps were made artificially; the gaps on this page are real.</li>
+<li><strong>Linear fit trained with varying gaps.</strong> A more basic model that adds up the available readings, each multiplied by a learned weight. It also learned with gaps of different kinds.</li>
+<li><strong>Continue the recent speed.</strong> No learning at all: it takes how fast each visible marker was moving over the last 50 milliseconds and assumes the movement carries on.</li>
+</ul>
+<p>Practising with hidden readings helped the attention model on real gaps. Its average error fell by 6.70 mm for the four-marker centre and by 4.76 mm for the back-marker centre, compared with the attention model trained on complete readings. It did better for 10 of the 11 people in both cases. The study also estimated how much these drops depend on which people were tested. It recalculated them many times, each time from a random selection drawn from the 11 people, and from these recalculations gave a 95% interval: −9.44 to −3.80 mm for the four-marker centre and −6.35 to −3.12 mm for the back-marker centre. Both ranges lie entirely below zero, so every value in them is a drop in error.</p>
+<p>Even so, the two plainer methods did better than both attention models. Continuing the recent speed had the lowest average error for both targets across all the scored gaps. The linear fit also had lower error than either attention model. For the back-marker centre, the speed forecast and the linear fit are only 0.07 mm apart (13.54 against 13.61 mm), and the summary data give no comparison of those two, so neither is ranked above the other there.</p>
 <table data-table="natural_gap">
 <caption>Real gaps during deep squats. Mean absolute error in millimetres. Lower is better.</caption>
 <thead><tr><th scope="col">Forecast</th><th scope="col">Four-marker centre</th><th scope="col">Back-marker centre</th></tr></thead>
@@ -42,13 +53,21 @@ footer {font-size:.9rem;color:var(--muted);margin:20px 0 0}
 <tr><th scope="row">Continue the recent speed</th><td class="lowest">5.31</td><td class="lowest">13.54</td></tr></tbody>
 <tfoot><tr><th scope="row">Same windows for each method</th><td>125 windows, 11 people</td><td>719 windows, 11 people</td></tr></tfoot>
 </table>
-<p class="note">The four-marker centre averages the height of two marks at the front of the pelvis and two at the back. The back-marker centre uses only the two at the back. A score requires the target’s own markers at forecast time and 100 milliseconds later.</p>
+<p class="note">The numbers are mean absolute errors: for each forecast, the size of the miss in millimetres, ignoring whether it was too high or too low, then averaged. Lower is better. The highlighted cells are the lowest in each column. The four-marker centre averages the height of the two marks at the front of the pelvis and the two at the back. The back-marker centre uses only the two at the back. A forecast can only be scored if the target’s own markers are visible both at forecast time and 100 milliseconds later, because otherwise there is no measured answer to compare with.</p>
 </section>
 <section aria-labelledby="coverage">
 <h2 id="coverage">A missed reading can also hide the answer</h2>
-<p>There were 777 scheduled windows with a gap in the five earlier camera frames. In 57, fewer than two markers remained at forecast time, so the models abstained. In 590 of the remaining 720, at least one of the four marks was missing at forecast time. Five more lost a required mark at the later frame. The two back marks gave an answer in 719 windows. Each scored target had data from 11 of the 12 test participants.</p>
+<p>A forecast window is one moment at which a forecast is made, together with the five earlier frames it uses and the 100 milliseconds that follow. The recordings were divided into 2,640 scheduled windows. Of those, 777 had a gap somewhere in the five camera frames up to and including forecast time. These 777 windows are the ones this comparison looks at.</p>
+<p>Gaps cut the number of windows that could be scored, step by step:</p>
+<ul>
+<li>In 57 windows fewer than two markers were left at forecast time. The models abstained, which means they gave no forecast at all.</li>
+<li>That left 720. In 590 of them, at least one of the four marks was missing at forecast time, so the four-marker centre had no measured starting height.</li>
+<li>In 5 more, a mark needed for the answer was missing 100 milliseconds later.</li>
+<li>That left 125 windows for the four-marker centre.</li>
+</ul>
+<p>The two back marks were missing far less often, so the back-marker centre could be scored in 719 windows. Each target had scored windows from 11 of the 12 people tested. The three expandable sections show the same comparison for narrower sets of windows.</p>
 <details><summary>When the back markers were already moving</summary>
-<p>This comparison keeps windows where the average height of the two back marks changed by at least 5 mm over the preceding 150 milliseconds. In that subset, the linear fit had the lowest back-marker error. The speed forecast still led for the four-marker centre.</p>
+<p>This set keeps only windows in which the average height of the two back marks had changed by at least 5 mm over the previous 150 milliseconds, so the pelvis was already moving. Here the linear fit had the lowest error for the back-marker centre. The speed forecast still had the lowest error for the four-marker centre.</p>
 <table data-table="moving_natural_gap">
 <caption>Real gaps while already moving. Mean absolute error in millimetres. Lower is better.</caption>
 <thead><tr><th scope="col">Forecast</th><th scope="col">Four-marker centre</th><th scope="col">Back-marker centre</th></tr></thead>
@@ -60,6 +79,7 @@ footer {font-size:.9rem;color:var(--muted);margin:20px 0 0}
 </table>
 </details>
 <details><summary>When all four marks stayed visible</summary>
+<p>For comparison, these windows had no gaps at all in the earlier frames. With complete readings, the average errors of all four methods lay between 6.07 and 8.37 mm, and continuing the recent speed was still lowest for both targets.</p>
 <table data-table="complete_input">
 <caption>Fully observed histories. Mean absolute error in millimetres. Lower is better.</caption>
 <thead><tr><th scope="col">Forecast</th><th scope="col">Four-marker centre</th><th scope="col">Back-marker centre</th></tr></thead>
@@ -71,7 +91,7 @@ footer {font-size:.9rem;color:var(--muted);margin:20px 0 0}
 </table>
 </details>
 <details><summary>When a gap matched an earlier test pattern exactly</summary>
-<p>The older study built a separate linear fit for each of five predetermined ways markers could go missing. Of the new windows with a measurable back-marker outcome, 380 had one of those exact earlier patterns. The linear fit for the exact pattern had the lowest error on those windows. There were no such windows with a measurable four-marker outcome.</p>
+<p>An older study built a separate linear fit for each of five fixed ways in which markers could go missing. Among the new windows with a measurable back-marker answer, 380 had exactly one of those five patterns. On those windows the older linear fit made for that exact pattern had the lowest error. None of these windows had a measurable four-marker answer, so that column is empty.</p>
 <table data-table="legacy_exact_natural_gap">
 <caption>Real gaps that match an earlier pattern. Mean absolute error in millimetres. Lower is better.</caption>
 <thead><tr><th scope="col">Forecast</th><th scope="col">Four-marker centre</th><th scope="col">Back-marker centre</th></tr></thead>
@@ -86,12 +106,22 @@ footer {font-size:.9rem;color:var(--muted);margin:20px 0 0}
 </section>
 <section aria-labelledby="methods">
 <h2 id="methods">How the comparison works</h2>
-<p>We used the original, unfilled optical trajectories from the Kuopio Full-Body Dataset. The camera system recorded 100 frames per second. Each forecast used five frames, 50 milliseconds apart, ending at forecast time. We kept the original missing readings and used the C3D quality fields to omit finite values whose measurement residual was zero. The files supply a residual for each reconstructed point. They carry no per-camera contribution flags.</p>
-<p>All forecasts used the same available heights in millimetres. Both attention versions kept their original weights. The new linear fit was trained and selected using the earlier datasets before opening the 12 deep-squat recordings. The speed reference projects each measured marker’s most recent 50 milliseconds of movement forward. This comparison used camera heights alone, without a minimum force cutoff.</p>
-<p>We saved the forecasts before calculating the later heights. Each reported error is the average of the participants’ mean absolute errors. A separate reader and version of the attention code reproduced the main results. The recordings came from the same people as a different wrist study. Their deep-squat trials and all Kuopio data were outside pelvis model fitting.</p>
+<p>The recordings come from the Kuopio Full-Body Dataset. The study used the original camera tracks, with no gaps filled in. The cameras recorded 100 frames per second. Each forecast looked at five frames, 50 milliseconds apart, with the last one at forecast time.</p>
+<p>Missing readings were left missing. The files also give every reconstructed point a quality value called a residual, stored in what the C3D file format calls its quality fields. Any value with a residual of zero was treated as missing too, even though it had numbers in it. The files give the residual for each point, but they do not say which cameras saw it.</p>
+<p>The rules below gave every method the same information and kept the answers hidden until the forecasts were saved:</p>
+<ul>
+<li>Every method received the same available heights, in millimetres.</li>
+<li>Both attention models were used exactly as they had been trained before. Their weights were not changed for this test.</li>
+<li>The new linear fit was trained and chosen using earlier recordings, before the 12 deep-squat recordings were opened.</li>
+<li>The speed forecast takes each measured marker’s movement over its most recent 50 milliseconds and continues it forward.</li>
+<li>Only camera heights were used: there was no minimum force cutoff.</li>
+<li>The forecasts were saved before the later, true heights were calculated.</li>
+</ul>
+<p>Each reported error is an average over people: first each person’s mean absolute error, then the average of those, so every person counts equally however many windows they had. A separate reader and a separate version of the attention code reproduced the main results. Recordings of the same people were also used in a different wrist study. Their deep-squat trials, and all other Kuopio recordings, were kept out of the fitting of the pelvis models.</p>
 </section>
 <footer>
-<p>These results concern recorded reflective markers during deep squats. Live webcam performance remains unmeasured.</p>
+<p>These results concern recorded reflective markers during deep squats. How well the forecasts would work with a live webcam has not been measured.</p>
+<p>Recordings by Alexander K. Beattie, Matti J. Kortelainen, Paavo Vartiainen and Pasi A. Karjalainen. The Kuopio Full-Body Dataset is released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This page gives aggregate scores calculated from it.</p>
 <p><a href="results.json" download>Download aggregate results</a> · <a href="https://doi.org/10.1038/s41597-026-08550-z">Recording methods</a> · <a href="https://doi.org/10.5281/zenodo.24194741">Kuopio Full-Body Dataset, CC BY 4.0</a> · <a href="https://www.c3d.org/HTML/Documents/notesforprogrammersfloatingpoint3ddata1.htm">C3D quality fields</a></p>
 </footer>
 </main></body></html>
