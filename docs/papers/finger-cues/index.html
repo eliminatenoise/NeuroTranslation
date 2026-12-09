@@ -3,17 +3,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Does a cortical recording tell us how much a finger moves after the screen has named it? Three experiments with Stanford FingerFlex.">
 <title>What a finger cue can predict</title>
-<style>
+<style>h2:where(.as-h3){font-size:1.17em;margin-block:1em}
 :root{color-scheme:light;--ink:#192839;--accent:#254d76;--line:#bccbd7;--muted:#485c6f}
 *{box-sizing:border-box}
 body{background:#edf1f4;color:var(--ink);margin:0;font:17px/1.48 "Liberation Sans",Arial,sans-serif}
 main{max-width:850px;margin:24px auto}
 .sheet{padding:44px 56px;background:white;margin:0 0 18px}
-h1,h2,h3,p,figure,figcaption,table{margin:0}
-h1,h2{line-height:1.09;letter-spacing:-.03em;margin:8px 0 14px}
+h1,h2:not(:where(.as-h3)),h3,h2:where(.as-h3),p,figure,figcaption,table{margin:0}
+h1,h2:not(:where(.as-h3)){line-height:1.09;letter-spacing:-.03em;margin:8px 0 14px}
 h1{font-size:clamp(2.4rem,6vw,3.25rem)}
-h2{font-size:clamp(1.9rem,4.6vw,2.4rem)}
-h3{font-size:1.16rem;margin:18px 0 5px;line-height:1.2}
+h2:not(:where(.as-h3)){font-size:clamp(1.9rem,4.6vw,2.4rem)}
+h3,
+h2:where(.as-h3){font-size:1.16rem;margin:18px 0 5px;line-height:1.2}
 p+p{margin-top:8px}
 .mast,.foot,.sources{color:var(--muted)}
 .mast{color:var(--accent);font-size:.81rem;letter-spacing:.065em;text-transform:uppercase;font-weight:700}
@@ -37,16 +38,16 @@ a:focus-visible{outline:3px solid var(--accent)}
 @media screen and (max-width:640px){main{margin:0}.sheet{margin:0;padding:28px 16px;border-bottom:1px solid var(--line)}table{font-size:.88em}th,td{padding:6px 3px}.download{display:block;float:none;margin:2px 0 0}}
 @media screen and (max-width:360px){.sheet{padding-left:12px;padding-right:12px}table{font-size:13.5px}th,td{padding-left:2px;padding-right:2px}}
 @page{size:A4;margin:16mm 19mm 17mm;@bottom-left{content:"NeuroTranslation  /  Brain2Body";font:9pt "Liberation Sans",Arial,sans-serif;color:#485c6f}@bottom-right{content:counter(page) " / " counter(pages);font:9pt "Liberation Sans",Arial,sans-serif;color:#485c6f}}
-@media print{body{background:white;font-size:11.3pt;line-height:1.37;print-color-adjust:exact}main{max-width:none;margin:0}.sheet{break-after:page;margin:0;padding:0}.sheet:last-child{break-after:auto}.download{display:none}.mast{font-size:9pt}.byline{font-size:9.8pt;margin-bottom:10pt}h1{font-size:34pt}h2{font-size:26pt}h3{font-size:13pt;margin:12pt 0 4pt}h1,h2{margin:5pt 0 10pt}table{font-size:.96em}th,td{padding:4.25pt 4pt}figure{margin:12pt 0 9pt}.sources{margin-top:10pt}.foot{font-size:9.8pt}}
+@media print{body{background:white;font-size:11.3pt;line-height:1.37;print-color-adjust:exact}main{max-width:none;margin:0}.sheet{break-after:page;margin:0;padding:0}.sheet:last-child{break-after:auto}.download{display:none}.mast{font-size:9pt}.byline{font-size:9.8pt;margin-bottom:10pt}h1{font-size:34pt}h2:not(:where(.as-h3)){font-size:26pt}h3,h2:where(.as-h3){font-size:13pt;margin:12pt 0 4pt}h1,h2:not(:where(.as-h3)){margin:5pt 0 10pt}table{font-size:.96em}th,td{padding:4.25pt 4pt}figure{margin:12pt 0 9pt}.sources{margin-top:10pt}.foot{font-size:9.8pt}}
 </style></head><body><main>
 <section class="sheet" aria-labelledby="title">
 <p class="mast">NeuroTranslation / Brain2Body <a class="download" href="finger-cues.pdf">Download PDF</a></p>
 <h1 id="title">What a finger cue can predict</h1>
 <p class="byline">@eliminatenoise · Research supplement · 21 November 2026</p>
 <p class="lead">The word <i>index</i> appears on a screen. You can already guess which finger will move. Can electrodes on the surface of the brain tell you how much the finger will move on this particular try?</p>
-<h3>Abstract</h3>
+<h2 class="as-h3">Abstract</h2>
 <p>A glove recorded all five fingers while participants bent and straightened the named finger at their own pace. We tested three forecasts using electrical recordings from the cortical surface. In one person, carrying the last glove reading forward gave the closest estimate of the reading three ticks ahead. When past glove readings were withheld and the target became the size of future movements, the screen cue and clock beat the model that also read the electrodes. Across five separately calibrated people, both models did better with the correct trial’s signal than with an earlier one. Yet predicting the same amount of movement on two repetitions of a cue gave smaller errors in every person.</p>
-<h3>Experiment 1 · Where will the glove reading be?</h3>
+<h2 class="as-h3">Experiment 1 · Where will the glove reading be?</h2>
 <p>One sensor on each finger measured bend in its own counts. Every 40 milliseconds the archived file supplies another glove reading. The first forecast asks for each finger’s value three ticks later, 120 ms on that clock. A linear model with a penalty on large weights (ridge regression) and a Transformer that learns which time points to weight saw four glove readings, the named finger and the elapsed display or blank-screen time. Their paired versions also saw electrical power in two frequency bands from 46 contacts.</p>
 <figure><figcaption>Table 1. Later finger readings in one person</figcaption>
 <table><thead><tr><th scope="col">Forecast of the value at +120 ms</th><th scope="col">Scaled mean error</th></tr></thead><tbody>

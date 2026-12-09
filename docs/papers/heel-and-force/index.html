@@ -1,15 +1,16 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One footstep, two forecasts</title><style>:root {font: 17px/1.49 "Liberation Sans",Arial,sans-serif; color:#23383b; background:#e8eeed; --teal:#12524c;--accent:#996036;--rule:#b7c9c6}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One footstep, two forecasts</title><style>h2:where(.as-h3){font-size:1.17em;margin-block:1em}:root {font: 17px/1.49 "Liberation Sans",Arial,sans-serif; color:#23383b; background:#e8eeed; --teal:#12524c;--accent:#996036;--rule:#b7c9c6}
 * {box-sizing:border-box}
 body {margin:0}
 main {max-width:810px;margin:1.5rem auto}
 .page {background:#fff;margin:0 0 .8rem;padding:2.4rem 3.2rem 2.8rem}
 header {border-top:3px solid var(--teal);padding:.48rem 0;color:var(--teal);font-weight:700;font-size:.78rem;display:flex;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
 header span:last-child {white-space:nowrap}
-h1,h2,h3 {color:#123d39;letter-spacing:-.035em;line-height:1.12}
+h1,h2:not(:where(.as-h3)),h3 ,h2:where(.as-h3){color:#123d39;letter-spacing:-.035em;line-height:1.12}
 h1 {font-size:2.85rem;margin:.28rem 0 .5rem}
-h2 {font-size:2rem;margin:.18rem 0 .78rem}
-h3 {font-size:1.13rem;margin:1rem 0 .25rem;letter-spacing:-.015em}
+h2:not(:where(.as-h3)) {font-size:2rem;margin:.18rem 0 .78rem}
+h3 ,
+h2:where(.as-h3){font-size:1.13rem;margin:1rem 0 .25rem;letter-spacing:-.015em}
 p {margin:.51rem 0}
 .lead {font-size:1.24rem;line-height:1.39}
 .meta,.caption,.references,nav {font-size:.85rem;line-height:1.41;color:#42595a}
@@ -33,7 +34,7 @@ figcaption {font-size:.85rem;line-height:1.41;color:#42595a;margin:.5rem 0}
 .refs p {margin:.45rem 0}
 .screen a {margin-right:.7rem}
 @media(max-width:650px){
-  main{margin:0}.page{padding:1.2rem 1.1rem 1.5rem}h1{font-size:2.15rem}h2{font-size:1.7rem}
+  main{margin:0}.page{padding:1.2rem 1.1rem 1.5rem}h1{font-size:2.15rem}h2:not(:where(.as-h3)){font-size:1.7rem}
   .scores{font-size:.8rem}.scores th,.scores td{padding:.34rem .17rem}
 }
 @media(max-width:500px){
@@ -50,9 +51,10 @@ figcaption {font-size:.85rem;line-height:1.41;color:#42595a;margin:.5rem 0}
  :root {font-size:11.4pt;line-height:1.41;background:white}
  body,main {margin:0;max-width:none}
  .page {margin:0;padding:0;break-after:page}.page:last-child{break-after:auto}
- header{margin-bottom:.88rem}h1{font-size:2.7rem}h2{font-size:2rem}
+ header{margin-bottom:.88rem}h1{font-size:2.7rem}h2:not(:where(.as-h3)){font-size:2rem}
  .scores{font-size:.88rem}.scores th,.scores td{padding:.24rem .25rem}
- h3{margin-top:.76rem}.screen{display:none}
+ h3,
+ h2:where(.as-h3){margin-top:.76rem}.screen{display:none}
  figure,table {break-inside:avoid}
  * {-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -64,12 +66,12 @@ figcaption {font-size:.85rem;line-height:1.41;color:#42595a;margin:.5rem 0}
 <p class="lead">Can learning where the heel will move help a model predict how hard the floor will push back?</p>
 <p class="meta">NeuroTranslation · Experimental research paper · 21 November 2026</p>
 <nav class="screen" aria-label="Download this paper"><a href="heel-and-force.pdf" download>Download PDF</a> <a href="heel-and-force-source.zip" download>Download source and tables</a></nav>
-<h3>Abstract</h3>
+<h2 class="as-h3">Abstract</h2>
 <p>A camera tracks a marker on a walker’s right heel. A force plate measures the upward push beneath that foot. Stop the recording during contact, then advance it by a tenth of a second. The marker and the plate answer two different questions about the same step. We asked whether a model could learn each answer more accurately by learning both together.</p>
 <p>We trained one sequence model, a Transformer, to read the preceding foot movement, the time since foot strike and surface muscle voltages. Two equally equipped specialist models learned one outcome apiece. A second experiment held an existing movement model fixed and varied how much information its two forecasts could share. We used 203 paired examples from 25 people for development, then scored both experiments on 53 examples from eight people and, separately, 31 from six of those same eight.</p>
 <p>In the original assessment the shared model missed the heel by 1.156 mm and the force by 92.36 N, against 1.183 mm and 93.73 N for the specialists. The later walks also favoured sharing on both averages. All four uncertainty intervals for those differences included zero. In the fixed-encoder experiment, compressing the correction increased heel error in both assessments. Neither experiment established an advantage for the matched muscle recordings under its prespecified test.</p>
 <div class="measure"><p><strong>What counts as an error?</strong> A heel forecast can miss by moving too far, too little or in the wrong direction. We measure the straight-line distance between its predicted and recorded endpoint in millimetres (mm). For the plate we measure the absolute difference between predicted and recorded upward force in newtons (N). Combining these numbers would hide which prediction improved.</p></div>
-<h3>Why follow the heel?</h3>
+<h2 class="as-h3">Why follow the heel?</h2>
 <p>A walker can load a planted foot while the heel marker barely moves. Position and force can therefore share timing and still carry different information. The familiar act of stepping onto a plate gives that idea a measurable test. The study concerns barefoot, slow, level walking in recordings made by Céline Schreiber and Florent Moissenet. <a href="https://doi.org/10.1038/s41597-019-0124-4">Original walking study</a></p>
 </section>
 <section class="page">

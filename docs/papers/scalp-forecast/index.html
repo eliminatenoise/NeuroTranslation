@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Does the scalp tell us where the arm will go?</title><style>:root{font:16px/1.49 "Liberation Sans",Arial,sans-serif;color:#192c33;background:#edf1f0;--blue:#164e61;--rule:#aec1c5;--quiet:#455b62}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Does the scalp tell us where the arm will go?</title><style>h2:where(.as-h3){font-size:1.17em;margin-block:1em}:root{font:16px/1.49 "Liberation Sans",Arial,sans-serif;color:#192c33;background:#edf1f0;--blue:#164e61;--rule:#aec1c5;--quiet:#455b62}
 *{box-sizing:border-box}body{margin:0}main{max-width:816px;margin:2rem auto}.page{background:white;padding:2.55rem 3.15rem;margin:0 auto 1.2rem}
 .folio{display:flex;gap:1em;justify-content:space-between;border-top:2px solid var(--blue);padding-top:.55rem;margin:0 0 1.3rem;color:var(--blue);font-weight:700;font-size:.8rem}
-h1,h2,h3{line-height:1.09;letter-spacing:-.026em;margin:0}h1{font-size:2.95rem;max-width:15em}h2{font-size:2.05rem}h3{font-size:1.12rem;letter-spacing:-.013em;margin:1rem 0 .25rem}
+h1,h2:not(:where(.as-h3)),h3,h2:where(.as-h3){line-height:1.09;letter-spacing:-.026em;margin:0}h1{font-size:2.95rem;max-width:15em}h2:not(:where(.as-h3)){font-size:2.05rem}h3,h2:where(.as-h3){font-size:1.12rem;letter-spacing:-.013em;margin:1rem 0 .25rem}
 p{margin:.61rem 0}.lead{font-size:1.16rem;line-height:1.41;margin:.8rem 0}.byline,.quiet,figcaption,.small,.links{font-size:.88rem;line-height:1.38;color:var(--quiet)}
 .byline{margin:.65rem 0 1.05rem}.links{line-height:1.52}.links a{margin-right:.55em}a{color:var(--blue);text-underline-offset:.13em}a:focus-visible{outline:2px solid var(--blue)}
 figure{margin:.7rem 0 .75rem}img{width:100%;display:block}figcaption{margin-top:.3rem}
 table{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.34}
 caption{text-align:left;color:var(--blue);font-weight:700;padding:0 0 .28rem}th,td{padding:.3em .4em;border-bottom:1px solid #d4dfe1;text-align:right}thead th{border-bottom:1px solid #81999f;color:#244650}th:first-child{text-align:left}tbody th{font-weight:400}.clock{text-align:left}.clock th,.clock td{text-align:left}.clock th{width:26%}.clock td{padding-left:.65em}.clock thead th{width:auto}
 .callout{border-left:3px solid var(--blue);padding:.18rem 0 .18rem .8rem;margin:.85rem 0;font-size:1.05rem}.num{font-variant-numeric:tabular-nums}
-@media(max-width:640px){main{margin:0}.page{padding:1.6rem 1.05rem;margin-bottom:.6rem}h1{font-size:2.25rem}h2{font-size:1.68rem}table{font-size:.85rem}th,td{padding:.32em .16em}.folio{font-size:.74rem}.full-chart{margin-left:-.35rem;margin-right:-.35rem}.clock th{width:29%}}
+@media(max-width:640px){main{margin:0}.page{padding:1.6rem 1.05rem;margin-bottom:.6rem}h1{font-size:2.25rem}h2:not(:where(.as-h3)){font-size:1.68rem}table{font-size:.85rem}th,td{padding:.32em .16em}.folio{font-size:.74rem}.full-chart{margin-left:-.35rem;margin-right:-.35rem}.clock th{width:29%}}
 @page{size:A4;margin:16mm 18mm}
 @media print{:root{font-size:11.15pt;line-height:1.42;background:white}body,main{margin:0;max-width:none}.page{padding:0;margin:0;break-after:page}.page:last-child{break-after:auto}.screen{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.folio{font-size:.8rem}h1{font-size:2.8rem}p{orphans:2;widows:2}figure,table{break-inside:avoid}.full-chart{margin-left:0;margin-right:0}}
 </style></head><body><main>
@@ -18,10 +18,10 @@ caption{text-align:left;color:var(--blue);font-weight:700;padding:0 0 .28rem}th,
 <h1 id="title">Does the scalp tell us where the arm will go?</h1>
 <p class="byline">@eliminatenoise · November 2026</p>
 <p class="lead">Tell someone to bend their elbow and you already know something about where their arm will go. Read the arm itself and you know a little more about this particular attempt. What does a recording from six scalp electrodes add?</p>
-<h3>Abstract</h3>
+<h2 class="as-h3">Abstract</h2>
 <p>We compared forecasts of changes in three instruments on a supported right arm. Both models knew the visual instruction and could see the first quarter-second after the cue. In 210 trials from five people, adding scalp recordings to a task-trained Transformer changed its mean standardized error from <b>0.508530 to 0.508563</b>. A second model made a small improvement when given the scalp, but a recording from a different repetition of the same instruction gave nearly the same result. Neither model met its prespecified test for added scalp information.</p>
 <p>In the seven fitting participants, central scalp and eye recordings resembled each other more on the same trial than on a different repetition. The resemblance was already present before the cue. A trial can have a recognizable electrical pattern even when that pattern offers little help in forecasting movement.</p>
-<h3>What the instruments saw</h3>
+<h2 class="as-h3">What the instruments saw</h2>
 <p>Ofner and colleagues asked seated participants to bend or straighten the elbow, turn the forearm in either direction, open or close the hand, or rest. Their study examined how well electrical recordings distinguished movements. Here the instruction is given to the model. The unknown is how far each instrument reading will change. A supporting exoskeleton supplied the elbow and forearm-rotation channels. A glove supplied the channel at the base of the index finger. <a href="https://doi.org/10.1371/journal.pone.0182578">Original experiment</a></p>
 <table class="clock"><caption>Table 1. A forecast on the stored recording clock</caption><thead><tr><th scope="col">Time from cue</th><th scope="col">Available measurement or prediction target</th></tr></thead><tbody>
 <tr><th scope="row">Around −0.25 to +0.25 s</th><td>Four 125 ms electrical bins. The second ends on the cue tick.</td></tr>

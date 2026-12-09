@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A four-person reanalysis of muscle electrical activity and load during seated, fixed-pedal ankle contractions.">
 <title>What can the shin tell us about the next pedal reading?</title>
-<style>:root {
+<style>h2:where(.as-h3){font-size:1.17em;margin-block:1em}:root {
   color-scheme: light;
   font: 16px/1.5 "Liberation Sans", Arial, sans-serif;
   color: #202d31;
@@ -18,10 +18,11 @@ main { max-width: 810px; margin: 1.6rem auto }
 .page { padding: 2.2rem 3.1rem 2.55rem; background: white; margin: .9rem 0 }
 .folio { border-top: 2px solid var(--ink); padding-top: .52rem; display: flex; justify-content: space-between; gap: .7rem; color: var(--ink); font-weight: 700; font-size: .8rem; margin-bottom: 1.45rem }
 .folio span:last-child { white-space: nowrap }
-h1, h2, h3 { letter-spacing: -.024em; line-height: 1.1; color: var(--ink); margin: 0 }
+h1, h2:not(:where(.as-h3)), h3 , h2:where(.as-h3){ letter-spacing: -.024em; line-height: 1.1; color: var(--ink); margin: 0 }
 h1 { font-size: 2.9rem; max-width: 16em }
-h2 { font-size: 2.14rem; margin-bottom: .65rem }
-h3 { font-size: 1.24rem; margin: 1.1rem 0 .25rem }
+h2:not(:where(.as-h3)) { font-size: 2.14rem; margin-bottom: .65rem }
+h3 ,
+h2:where(.as-h3){ font-size: 1.24rem; margin: 1.1rem 0 .25rem }
 p { margin: .58rem 0 }
 figure { margin: 1.05rem 0 }
 figcaption, .small, .byline, nav { color: var(--muted); font-size: .87rem; line-height: 1.42 }
@@ -58,7 +59,7 @@ nav { line-height: 1.8 }
   main { margin: 0 }
   .page { margin: 0 0 .5rem; padding: 1.25rem 1.05rem 1.5rem }
   h1 { font-size: 2.3rem }
-  h2 { font-size: 1.88rem }
+  h2:not(:where(.as-h3)) { font-size: 1.88rem }
   .chartrow { grid-template-columns: minmax(0,8.6rem) 1fr 3rem; gap: .32rem; font-size: .85rem }
   .folio { font-size: .75rem }
   .scores { font-size: .83rem }
@@ -80,8 +81,9 @@ nav { line-height: 1.8 }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
   .folio { margin-bottom: 1.1rem }
   h1 { font-size: 2.70rem }
-  h2 { font-size: 2rem }
-  h3 { margin-top: .85rem }
+  h2:not(:where(.as-h3)) { font-size: 2rem }
+  h3 ,
+  h2:where(.as-h3){ margin-top: .85rem }
   .scores { font-size: .88rem }
   .scores th, .scores td { padding: .31rem .29rem }
   p { orphans: 2; widows: 2 }
@@ -91,7 +93,8 @@ nav { line-height: 1.8 }
 :root { --ink: #213d4c; --muted: #455966; --line: #b6c3c7; --tint: #eaf2f2; background:#edf1f1 }
 .window { padding:.7rem 1rem; background:#eff4f4; border-left:3px solid #2d6272 }
 .window svg { display:block; width:100%; max-width:590px; margin:.7rem auto 0 }
-.window h3, figure h3 { margin:.15rem 0 .4rem }
+.window h3,
+.window h2:where(.as-h3), figure h3 , figure h2:where(.as-h3){ margin:.15rem 0 .4rem }
 .bar.repeat { background:#434e55 }
 .bar.matched { background:#2d6272 }
 .bar.swapped { background:#ac4e2d }
@@ -112,7 +115,7 @@ nav { line-height: 1.8 }
 <p class="byline">NeuroTranslation research supplement · AnkleImage Task 1 · 21 November 2026</p>
 <p class="lead">Pull upward against a fixed pedal. The pedal stays put, but its load changes. How much can an electrode over the shin tell us about that change once we know what the pedal has just done?</p>
 <p>We tested two forecasting models on recordings of seated ankle contractions. Each predicted how far the load-cell reading would rise or fall over the next 100 positions on the trial’s nominal 1 kHz series. The simplest moving forecast takes the change over the last 100 positions and predicts that it will happen again.</p>
-<figure aria-labelledby="chart-title"><h3 id="chart-title">Error for the reserved participant with all four trials</h3>
+<figure aria-labelledby="chart-title"><h2 class="as-h3" id="chart-title">Error for the reserved participant with all four trials</h2>
 <div class="chart"><div class="chartrow"><span>Repeat recent change</span><div class="track" aria-hidden="true"><div class="bar repeat" style="width:70.43586058%"></div></div><span class="value">0.0563</span></div><div class="chartrow"><span>Specialist · load + setting</span><div class="track" aria-hidden="true"><div class="bar load" style="width:78.21446810%"></div></div><span class="value">0.0626</span></div><div class="chartrow"><span>Matched muscle history</span><div class="track" aria-hidden="true"><div class="bar matched" style="width:68.15193387%"></div></div><span class="value">0.0545</span></div><div class="chartrow"><span>Other trial’s muscle history</span><div class="track" aria-hidden="true"><div class="bar swapped" style="width:78.13248582%"></div></div><span class="value">0.0625</span></div><div class="chartrow"><span>Shared · load + setting</span><div class="track" aria-hidden="true"><div class="bar load" style="width:54.23036623%"></div></div><span class="value">0.0434</span></div><div class="chartrow"><span>Matched muscle history</span><div class="track" aria-hidden="true"><div class="bar matched" style="width:54.67536054%"></div></div><span class="value">0.0437</span></div><div class="chartrow"><span>Other trial’s muscle history</span><div class="track" aria-hidden="true"><div class="bar swapped" style="width:63.10352169%"></div></div><span class="value">0.0505</span></div><div class="chartrow scale"><span>Recorded units</span><div class="ticks"><span>0</span><span>0.04</span><span>0.08</span></div><span></span></div></div>
 <figcaption>Figure 1. Mean absolute forecast error in recorded load-channel units. Shorter bars indicate closer forecasts. All four trials from the same participant enter this figure. Pages 4–5 report the other participant’s two usable sets separately. “Other trial” means the model received a different muscle history from the same person at the same pedal setting.</figcaption></figure>
 <p>For the participant in Figure 1, matching the muscle signal reduced specialist error relative to both the load-and-setting model and the other-trial control. The shared encoder gave its lowest error among those three with load and setting alone. Only this one participant supplied both complete trial pairs. One unusable neutral trial from the second participant leaves the planned two-person comparison unanswered.</p>

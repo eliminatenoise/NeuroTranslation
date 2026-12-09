@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="How a knee forecast travelled between two walking laboratories, and what leg-muscle recordings reveal about the rhythm of a walk.">
 <title>The next knee angle and the rhythm of a walk</title>
-<style>
+<style>h2:where(.as-h3){font-size:1.17em;margin-block:1em}
 :root { color-scheme: light; --ink:#172721; --muted:#4e6058; --accent:#176451; --line:#bdcfc6; --tint:#edf4ef; }
 * { box-sizing:border-box; }
 body { margin:0; color:var(--ink); background:#edf1ed; font:17px/1.52 "Liberation Sans",Arial,sans-serif; }
@@ -13,11 +13,12 @@ main { max-width:850px; margin:26px auto; }
 .sheet { background:white; padding:48px 60px; margin:0 0 20px; }
 .mast { color:var(--accent); margin:0 0 17px; font-weight:700; font-size:.78rem; letter-spacing:.075em; text-transform:uppercase; }
 .download { float:right; text-transform:none; letter-spacing:0; }
-h1,h2,h3,p,ul,figure,table { margin:0; }
-h1,h2 { max-width:25ch; margin-bottom:16px; line-height:1.07; letter-spacing:-.035em; }
+h1,h2:not(:where(.as-h3)),h3,h2:where(.as-h3),p,ul,figure,table { margin:0; }
+h1,h2:not(:where(.as-h3)) { max-width:25ch; margin-bottom:16px; line-height:1.07; letter-spacing:-.035em; }
 h1 { font-size:clamp(34px,5.0vw,49px); }
-h2 { max-width:31ch; font-size:clamp(28px,4.1vw,38px); }
-h3 { margin-top:24px; margin-bottom:5px; font-size:1.12em; line-height:1.25; }
+h2:not(:where(.as-h3)) { max-width:31ch; font-size:clamp(28px,4.1vw,38px); }
+h3 ,
+h2:where(.as-h3){ margin-top:24px; margin-bottom:5px; font-size:1.12em; line-height:1.25; }
 p+p { margin-top:10px; }
 .lead { font-size:1.09em; line-height:1.44; }
 figure { margin:20px 0 15px; }
@@ -40,7 +41,8 @@ dl>div { display:grid; grid-template-columns:9.5em 1fr; gap:16px; padding:9px 0;
 dt { font-weight:700; }
 dd { margin:0; }
 .sources { margin-top:18px; border-top:1.5px solid var(--accent); padding-top:11px; font-size:.86em; line-height:1.45; }
-.sources h3 { font-size:1.16em; margin:0 0 7px; }
+.sources h3 ,
+.sources h2:where(.as-h3){ font-size:1.16em; margin:0 0 7px; }
 .sources p+p { margin-top:6px; }
 @media screen and (max-width:640px) {
   main { margin:0; }
@@ -64,8 +66,9 @@ dd { margin:0; }
   .sheet { margin:0; padding:0; break-after:page; }
   .sheet:last-child { break-after:auto; }
   h1 { font-size:33pt; }
-  h2 { font-size:25.5pt; }
-  h3 { margin-top:14pt; }
+  h2:not(:where(.as-h3)) { font-size:25.5pt; }
+  h3 ,
+  h2:where(.as-h3){ margin-top:14pt; }
   .mast { margin-bottom:9pt; }
   .download { display:none; }
   th,td { padding:4pt 3pt; }
@@ -80,7 +83,7 @@ dd { margin:0; }
 <p class="mast">NeuroTranslation / Interoceptomics <a class="download" href="gait-clocks.pdf">Download PDF</a></p>
 <h1 id="title">The next knee angle and the rhythm of a walk</h1>
 <p class="lead">Watch a few seconds of someone walking at a steady pace and you may already have seen the next bend of their knee. In one treadmill study, replaying an earlier stride beat a model that saw only 0.4 seconds of movement. With four seconds, a model trained to correct the replay won in all 12 walkers. In a second laboratory it beat replay in six of ten. The original treadmill recordings also let us ask a different question. Can electrical signals from the legs tell us how often the knees bend?</p>
-<h3>Fifteen frames ahead</h3>
+<h2 class="as-h3">Fifteen frames ahead</h2>
 <p>Katmah and colleagues recorded healthy young adults walking on a treadmill. At one belt speed, 0.5 metres per second, body-worn inertial sensors supplied estimates of how far each joint bent. We took five snapshots of both hips, knees and ankles across 0.4 seconds. A small Transformer, a model trained to combine information across those snapshots, estimated both knee angles 15 stored frames after the last snapshot. At 60 frames per second, that is a quarter of a second in the file.</p>
 <figure>
 <figcaption>Table 1. How far did each forecast miss the recorded angles?</figcaption>
@@ -94,7 +97,7 @@ dd { margin:0; }
 </tbody></table>
 <p class="footnote">All five methods used the same 42,781 forecast points from 12 people held out of training. We averaged absolute errors over both knees and all forecasts within each person, then gave each person equal weight. Adjacent forecasts share frames.</p>
 </figure>
-<h3>What if the model can look back a whole stride?</h3>
+<h2 class="as-h3">What if the model can look back a whole stride?</h2>
 <p>A rule with four seconds of knee history searched for an earlier stride whose movement resembled the latest second. It copied the angles 15 frames beyond that earlier match. The rule needed no training. It needed more history, leaving 40,201 forecast points on which to compare the two methods directly.</p>
 <p class="result"><strong>The earlier stride won for 10 of 12 people.</strong> On those same points its mean error was 3.535°, compared with 4.465° for the Transformer. The average advantage was 0.93° (95% interval 0.36° to 1.57°, resampling whole people and preserving each person’s paired errors).</p>
 </section>
