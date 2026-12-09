@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "title": "Heel forecasts on compliant ground",
+  "model_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "data": {
+    "source": "https://doi.org/10.6084/m9.figshare.27180288.v1",
+    "paper": "https://doi.org/10.1038/s41597-025-04433-x",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "authors": [
+      "Charikleia Angelidou",
+      "Vaughn Chambers",
+      "Bradley Hobbs",
+      "Chrysostomos Karakasis",
+      "Panagiotis Artemiadis"
+    ],
+    "public_examples": "Eight selected gait cycles from one separate engineering participant."
+  },
+  "model": {
+    "kind": "Compact two-layer transformer with linear residual reference",
+    "precision": "FP32 weights",
+    "weights_sha256": "27ea1e7a2eab4529cd964218a926ae922796c32533a5b9fe430a290ff6462c98",
+    "parameters_per_run": 17958,
+    "seeds": {
+      "A": 74,
+      "B": 152
+    },
+    "forecast_horizon_ms": 100,
+    "input_times_ms": [
+      -150,
+      -100,
+      -60,
+      -30,
+      0
+    ],
+    "speed_m_s": [
+      0.8,
+      1.0
+    ]
+  },
+  "assessment": {
+    "fit_people": 8,
+    "fit_issues": 13024,
+    "development_people": 6,
+    "development_issues": 14180,
+    "excluded_fit_stiffness_kn_per_m": 80,
+    "reserved_people": 5,
+    "clock": "Processed optical data at 100 Hz",
+    "development_reused": true
+  },
+  "scores": {
+    "heel_history": {
+      "unseen_stiffness": {
+        "issues": 3556,
+        "trials": 36,
+        "people": 6,
+        "methods": {
+          "linear": {
+            "vertical_mae_mm": 7.589131197382014,
+            "3d_mean_distance_mm": 16.22749330716386,
+            "pooled_vertical_p95_mm": 20.647968762369548
+          },
+          "compact_A": {
+            "vertical_mae_mm": 6.077777131300243,
+            "3d_mean_distance_mm": 13.347823403867377,
+            "pooled_vertical_p95_mm": 18.357150624429565,
+            "paired_vertical_vs_linear": {
+              "delta_mm": -1.5113540660817713,
+              "participants_improved": 6,
+              "paired_95_mm": [
+                -2.0455681149738907,
+                -1.0453221831600044
+              ]
+            }
+          },
+          "compact_B": {
+            "vertical_mae_mm": 5.851698388014383,
+            "3d_mean_distance_mm": 13.270247096555348,
+            "pooled_vertical_p95_mm": 16.95610956861955,
+            "paired_vertical_vs_linear": {
+              "delta_mm": -1.7374328093676301,
+              "participants_improved": 6,
+              "paired_95_mm": [
+                -2.263850630538014,
+                -1.21993990146374
+              ]
+            }
+          }
+        }
+      },
+      "seen_stiffness": {
+        "issues": 10624,
+        "trials": 108,
+        "people": 6,
+        "methods": {
+          "linear": {
+            "vertical_mae_mm": 7.5257148480511535,
+            "3d_mean_distance_mm": 16.057146629577534,
+            "pooled_vertical_p95_mm": 20.364186124269757
+          },
+          "compact_A": {
+            "vertical_mae_mm": 6.178873815786188,
+            "3d_mean_distance_mm": 13.336959881613902,
+            "pooled_vertical_p95_mm": 18.139365126861293,
+            "paired_vertical_vs_linear": {
+              "delta_mm": -1.3468410322649598,
+              "participants_improved": 6,
+              "paired_95_mm": [
+                -1.6434621825862206,
+                -0.9408387050113637
+              ]
+            }
+          },
+          "compact_B": {
+            "vertical_mae_mm": 5.892456717649918,
+            "3d_mean_distance_mm": 13.068743919862126,
+            "pooled_vertical_p95_mm": 16.712989379361325,
+            "paired_vertical_vs_linear": {
+              "delta_mm": -1.6332581304012317,
+              "participants_improved": 6,
+              "paired_95_mm": [
+                -2.087115837776818,
+                -1.0966592353911613
+              ]
+            }
+          }
+        }
+      }
+    },
+    "heel_and_clearance": {
+      "unseen_stiffness": {
+        "issues": 3556,
+        "trials": 36,
+        "people": 6,
+        "methods": {
+          "linear": {
+            "vertical_mae_mm": 7.3593771762685405,
+            "3d_mean_distance_mm": 15.86940032889089,
+            "pooled_vertical_p95_mm": 19.697125841759636
+          },
+          "compact_A": {
+            "vertical_mae_mm": 5.947035141795875,
+            "3d_mean_distance_mm": 13.143398597394231,
+            "pooled_vertical_p95_mm": 17.49853609557565,
+            "paired_vertical_vs_linear": {
+              "delta_mm": -1.4123420344726678,
+              "participants_improved": 6,
+              "paired_95_mm": [
+                -2.0036232107321656,
+                -0.9448534263750004
+              ]
+            }
+          },
+          "compact_B": {
+            "vertical_mae_mm": 5.7606047292244975,
+            "3d_mean_distance_mm": 13.082351814084383,
+            "pooled_vertical_p95_mm": 16.51010533322257,
+            "paired_vertical_vs_linear": {
+              "delta_mm": -1.5987724470440432,
+              "participants_improved": 6,
+              "paired_95_mm": [
+                -2.176640900676968,
+                -1.1242606064969733
+              ]
+            }
+          }
+        }
+      },
+      "seen_stiffness": {
+        "issues": 10624,
+        "trials": 108,
+        "people": 6,
+        "methods": {
+          "linear": {
+            "vertical_mae_mm": 7.165886022918449,
+            "3d_mean_distance_mm": 15.632928359733922,
+            "pooled_vertical_p95_mm": 19.449799413060077
+          },
+          "compact_A": {
+            "vertical_mae_mm": 5.980056700658933,
+            "3d_mean_distance_mm": 13.093645242817479,
+            "pooled_vertical_p95_mm": 17.465112678944674,
+            "paired_vertical_vs_linear": {
+              "delta_mm": -1.1858293222595129,
+              "participants_improved": 6,
+              "paired_95_mm": [
+                -1.4459396925419294,
+                -0.8599735095803509
+              ]
+            }
+          },
+          "compact_B": {
+            "vertical_mae_mm": 5.723079580846367,
+            "3d_mean_distance_mm": 12.793197984817535,
+            "pooled_vertical_p95_mm": 16.413584030033626,
+            "paired_vertical_vs_linear": {
+              "delta_mm": -1.442806442072083,
+              "participants_improved": 6,
+              "paired_95_mm": [
+                -1.7684909978319172,
+                -1.0711823170512162
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

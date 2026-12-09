@@ -14,7 +14,7 @@ Choose an animal to see where a tracked body point is predicted to move next. Th
 
 ### [Try a movement forecast](https://eliminatenoise.github.io/NeuroTranslation/shared-motion/)
 
-Change an earlier reading in a worked example and see the forecast move. For a measured outcome, [compare the forecast with the recorded wrist angle](benchmarks/wrist-pointing-temporal/). [See how a late force reading changes a hand forecast](https://eliminatenoise.github.io/NeuroTranslation/reach-disturbance/).
+Change an earlier reading in a worked example and see the forecast move. For a measured outcome, [compare the forecast with the recorded wrist angle](benchmarks/wrist-pointing-temporal/). [See how a late force reading changes a hand forecast](https://eliminatenoise.github.io/NeuroTranslation/reach-disturbance/). [Compare heel forecasts on a spring-supported treadmill](https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/). Choose the stiffness, select a point in the step and reveal the measured heel height.
 
 ### [Download models](https://github.com/eliminatenoise/NeuroTranslation/tree/main/models#current-downloads)
 

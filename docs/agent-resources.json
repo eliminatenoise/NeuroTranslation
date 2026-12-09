@@ -330,6 +330,54 @@
         "httpMethod": "GET",
         "contentType": "application/json"
       }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#heel-forecast",
+      "identifier": "heel-forecast",
+      "name": "Run the recorded heel forecast",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#heel-forecast-results",
+      "identifier": "heel-forecast-results",
+      "name": "Read the compact heel forecast scores",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/results.json",
+        "contentType": "application/json"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#heel-forecast-technical",
+      "identifier": "heel-forecast-technical",
+      "name": "Read the heel forecast methods",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/technical.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#heel-forecast-weights",
+      "identifier": "heel-forecast-weights",
+      "name": "Download the compact heel forecast checkpoints",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/weights.npz",
+        "contentType": "application/octet-stream"
+      }
     }
   ]
 }

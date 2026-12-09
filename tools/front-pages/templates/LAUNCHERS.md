@@ -45,6 +45,8 @@ The folder under `models/` in each ZIP has fitted weights, Python code and an ex
 
 Type **walk** or **run** to see a short model-generated stride. For the offline version, unpack the ZIP and open `docs/word-motion/index.html`, or use the Windows, macOS or Linux launcher beside it. The fitted weights and Python and JavaScript inference code are in `models/word-motion/`. [Open the viewer](https://eliminatenoise.github.io/NeuroTranslation/word-motion/) · [Download the viewer and model](models/word-motion.zip)
 
+[Heel forecasts on compliant ground](https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/). Extract the [offline viewer and model](docs/heel-forecast-offline.zip) and open the launcher for your computer. You can also open `index.html` directly in a browser.
+
 ## Offline copies of the study readers
 
 Each ZIP holds one reader and its own launchers for Windows, macOS and Linux. Unpack the whole folder, then open the launcher for your system, or open `index.html`. A recording you open is read on your computer and goes nowhere. Each reader is named after its study, with the study's number on [the studies page](benchmarks/README.md).

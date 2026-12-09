@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compute and compare heel forecasts on a treadmill with several stiffness settings.">
+  <title>Heel forecasts on compliant ground · Simple</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="viewer.css">
+  <script defer src="runtime-data.js"></script>
+  <script defer src="forecast.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <nav aria-label="Editions">
+      <a href="technical.html" id="other">Technical</a>
+      <a href="#methods">Methods and results</a>
+      <a href="../heel-forecast-offline.zip">Offline viewer and model</a>
+    </nav>
+    <h1>Heel forecasts on compliant ground</h1>
+    <p>Choose a treadmill setting and move the slider to pick a point in a recorded step. The viewer predicts where the heel will be 100 milliseconds later, a tenth of a second. Select <strong>Reveal measured heel</strong> to see where it actually went.</p>
+  </header>
+  <section class="workspace" aria-label="Forecast one part of a recorded step">
+    <div class="options">
+      <div><label for="stiffness">Belt stiffness</label><select id="stiffness">
+        <option value="25">25 kN/m</option><option value="40">40 kN/m</option>
+        <option value="80" selected>80 kN/m</option><option value="1000">1,000 kN/m</option>
+      </select></div>
+      <div><label for="speed">Walking speed</label><select id="speed">
+        <option value="0.8" selected>0.8 m/s</option><option value="1">1.0 m/s</option>
+      </select></div>
+      <div><label for="heel">Heel</label><select id="heel">
+        <option value="0">Left</option><option value="1">Right</option>
+      </select></div>
+      <div><label for="observations">Inputs</label><select id="observations">
+        <option value="clearance">Heel and belt</option>
+        <option value="heel">Heel motion</option>
+      </select></div>
+      <div><label for="fit">Compact model</label><select id="fit">
+        <option value="A">Run A</option><option value="B">Run B</option>
+      </select></div>
+    </div>
+    <div class="time">
+      <label for="issue">Forecast starts at <output id="clock" for="issue"></output></label>
+      <input id="issue" type="range" min="15" step="1" aria-describedby="chart-note">
+      <button id="reveal" type="button" aria-pressed="false">Reveal measured heel</button>
+    </div>
+    <p id="chart-note">Each forecast looks 100 milliseconds ahead. Larger height values are farther up in the camera system.</p>
+    <canvas id="height" role="img" aria-label="Recorded and predicted heel heights"></canvas>
+    <ul class="plot-legend" aria-label="Chart lines">
+      <li class="recorded">Recorded heel</li><li class="linear">Linear forecast</li><li class="compact">Compact forecast</li>
+    </ul>
+    <table id="readings">
+      <thead><tr><th scope="col">Reading after 100 ms</th><th scope="col">Height (mm)</th><th scope="col">Vertical error (mm)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Linear forecast</th><td id="linear-value"></td><td id="linear-error"></td></tr>
+        <tr><th scope="row">Compact forecast</th><td id="compact-value"></td><td id="compact-error"></td></tr>
+        <tr><th scope="row">Recorded heel</th><td id="measurement"></td><td> — </td></tr>
+      </tbody>
+    </table>
+    <p id="stage-status" role="status"></p>
+    <noscript><p>Enable JavaScript to run a forecast. The development scores and recording sources are below.</p></noscript>
+  </section>
+  <section class="reading" id="methods" aria-labelledby="methods-title">
+    <h2 id="methods-title">Results at 80 kN/m</h2>
+    <p>These numbers are the average vertical misses in millimetres on six people. The compact model improved on the linear forecast for all six at 80 kN/m. That stiffness was left out of fitting. Adding the current distance from heel to belt gave the compact model a little more information about where the foot was relative to the surface.</p>
+    <table>
+      <thead><tr><th scope="col">Inputs</th><th scope="col">Linear</th><th scope="col">Compact A</th><th scope="col">Compact B</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Heel motion</th><td>7.589</td><td>6.078</td><td>5.852</td></tr>
+        <tr><th scope="row">Heel motion and belt distance</th><td>7.359</td><td>5.947</td><td>5.761</td></tr>
+      </tbody>
+    </table>
+    <h2>How the viewer makes a forecast</h2><p>The motion cameras recorded both heels and six points on the belts. The example uses one person outside the groups that fitted and assessed the models. Each forecast uses measurements from five times over the most recent 150 milliseconds. The linear forecast combines those earlier readings with fixed weights. The compact model uses two layers that compare readings across time and add a correction to the linear result. Runs A and B learned from the same recordings and started with different random weights.</p><p>Choose <strong>Heel motion</strong> to give both methods the same movement readings and treadmill speed. Choose <strong>Heel and belt</strong> to also give them the current distance from each heel to its belt. Both methods predict in three dimensions. The plot shows height, and the table gives the difference between the predicted and recorded heights after you reveal the measurement.</p><p>Eight people provided 13,024 fitting examples. Six other people provided 14,180 development examples, including 3,556 at the 80 kN/m setting. Both compact runs used the same six people already studied in the earlier treadmill comparison. Five reserve participants remain available for a future assessment. The measurements use the times stored in the recording. The study leaves live arrival times and use on other treadmills open.</p>
+  </section>
+  <footer>
+    <p>Recordings by Charikleia Angelidou, Vaughn Chambers, Bradley Hobbs, Chrysostomos Karakasis and Panagiotis Artemiadis. The demo uses selected heel measurements, elapsed times and average belt heights from the source files.</p>
+    <nav aria-label="Sources and files">
+      <a href="https://doi.org/10.1038/s41597-025-04433-x">Measurement study</a>
+      <a href="https://doi.org/10.6084/m9.figshare.27180288.v1">Recordings</a>
+      <a href="https://creativecommons.org/licenses/by/4.0/">Data licence</a>
+      <a href="results.json">Results JSON</a>
+      <a href="weights.npz">FP32 checkpoints</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>

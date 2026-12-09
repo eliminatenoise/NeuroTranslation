@@ -1669,5 +1669,15 @@
       "rat_next_unit"
     ],
     "domain": "Seven heads and one jointly trained temporal encoder. Earlier input and output measurements are paired only within their original recording. Eleven retrospective comparisons include five with lower primary error than the matched single-task models and six with higher error."
+  },
+  "compact_heel_forecast": {
+    "reader": "https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/",
+    "technical": "https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/technical.html",
+    "results": "https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/results.json",
+    "checkpoint": "https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/weights.npz",
+    "offline": "https://eliminatenoise.github.io/NeuroTranslation/heel-forecast-offline.zip",
+    "source": "https://doi.org/10.6084/m9.figshare.27180288.v1",
+    "weight_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "data_license": "https://creativecommons.org/licenses/by/4.0/"
   }
 }
