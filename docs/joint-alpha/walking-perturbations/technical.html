@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heel height forecasts after a treadmill belt speeds up · Technical · NeuroTranslation</title>
+<style>
+:root{color:#15352d;background:#fafaf4;font:17px/1.56 system-ui,sans-serif}
+body{margin:0} main{max-width:57rem;margin:auto;padding:2rem 1rem 4rem}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;max-width:17em;margin:.85rem 0}
+h2{font-size:1.42rem;line-height:1.22;margin-top:2rem}
+a{color:#174740;text-underline-offset:.16em} a:focus-visible,summary:focus-visible{outline:3px solid #315d53;outline-offset:3px}
+nav[aria-label="Study editions"]{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+details{margin:1rem 0;border:1px solid #b7c7bd;border-radius:.55rem;background:#fff}
+summary{font-weight:700;padding:.85rem;cursor:pointer}
+details div{padding:0 .85rem .9rem}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;line-height:1.3}
+th,td{border-bottom:1px solid #d7e1d9;padding:.53rem .36rem;text-align:left;overflow-wrap:anywhere}
+th:first-child{width:57%} td{font-size:.93rem}
+thead{background:#ecf2ea}
+@media(forced-colors:active){a:focus-visible,summary:focus-visible{outline-color:Highlight}}
+</style>
+</head>
+<body><main>
+<nav aria-label="Studies"><a href="../">NeuroTranslate 0.0 joint alpha</a></nav>
+<nav aria-label="Study editions"><span aria-current="page">Technical</span><a href="./">Simple</a></nav>
+<h1>Heel height forecasts after a treadmill belt speeds up</h1>
+<p>Technical</p>
+<p>The treadmill has a separate belt under each foot. After the right belt speeds up, the readings available at the time of each forecast are used to forecast the change in height of the right heel over the next 100 ms.</p>
+<p>At the withheld timings, the best conventional movement reference averaged 46.87 mm of error and the linear model using movement, muscle and force readings averaged 66.14 mm. Compared with that reference, error fell for 1 person and rose for 4. The planned one-sided sign test gave p = 0.96875, so the planned improvement was not found; the record’s check of whether error fell for all five people also reads false.</p>
+<h2>Two tests on people the models had never seen</h2>
+<p>Five new people supplied both tests. Speed-ups at the familiar timings also appeared during fitting; speed-ups at the later timings were withheld together with the new people. The record does not define a timing further. Each person has equal weight in the final average, after averaging within each timing and trial. Both tests met the record’s minimum-count check.</p>
+<details open><summary>New people at later, withheld timings</summary><div><p>266 measured events from 5 people, of 266 forecasts issued. 0 later readings were missing.</p><table><thead><tr><th scope='col'>Comparison</th><th scope='col'>Error (mm)</th><th scope='col'>Signed bias (mm)</th></tr></thead><tbody><tr><th scope='row'>Best conventional movement reference</th><td>46.87</td><td>-3.63</td></tr><tr><th scope='row'>Keep the heel where it is</th><td>85.83</td><td>-85.56</td></tr><tr><th scope='row'>Continue the last vertical speed</th><td>52.86</td><td>42.03</td></tr><tr><th scope='row'>Linear model with movement</th><td>92.99</td><td>85.96</td></tr><tr><th scope='row'>Linear model with movement and force</th><td>65.73</td><td>52.09</td></tr><tr><th scope='row'>Linear model with movement and muscle readings</th><td>80.33</td><td>68.21</td></tr><tr><th scope='row'>Linear model with all readings</th><td>66.14</td><td>48.57</td></tr><tr><th scope='row'>Attention model with movement</th><td>50.97</td><td>-47.15</td></tr><tr><th scope='row'>Attention model with all readings</th><td>53.05</td><td>-49.71</td></tr><tr><th scope='row'>Best movement reference considered for attention</th><td>46.87</td><td>-3.63</td></tr></tbody></table><h3>Checks using earlier signals</h3><p>Each check uses the events where its earlier signal was available.</p><table><thead><tr><th scope='col'>Comparison</th><th scope='col'>Events</th><th scope='col'>Error (mm)</th></tr></thead><tbody><tr><th scope='row'>Muscle readings from 300 ms earlier · Usual full model</th><td>266</td><td>66.14</td></tr><tr><th scope='row'>Muscle readings from 300 ms earlier · Substituted input</th><td>266</td><td>60.89</td></tr><tr><th scope='row'>Force before the belt sped up · Usual full model</th><td>266</td><td>66.14</td></tr><tr><th scope='row'>Force before the belt sped up · Substituted input</th><td>266</td><td>55.94</td></tr><tr><th scope='row'>Force before the belt sped up · Matched movement-only model</th><td>266</td><td>92.99</td></tr></tbody></table></div></details><details><summary>New people at familiar timings</summary><div><p>519 measured events from 5 people, of 519 forecasts issued. 0 later readings were missing.</p><table><thead><tr><th scope='col'>Comparison</th><th scope='col'>Error (mm)</th><th scope='col'>Signed bias (mm)</th></tr></thead><tbody><tr><th scope='row'>Best conventional movement reference</th><td>7.18</td><td>-0.92</td></tr><tr><th scope='row'>Keep the heel where it is</th><td>13.55</td><td>-13.51</td></tr><tr><th scope='row'>Continue the last vertical speed</th><td>6.02</td><td>-3.39</td></tr><tr><th scope='row'>Linear model with movement</th><td>10.47</td><td>-8.38</td></tr><tr><th scope='row'>Linear model with movement and force</th><td>7.44</td><td>-3.83</td></tr><tr><th scope='row'>Linear model with movement and muscle readings</th><td>19.23</td><td>-15.26</td></tr><tr><th scope='row'>Linear model with all readings</th><td>15.86</td><td>-13.01</td></tr><tr><th scope='row'>Attention model with movement</th><td>7.83</td><td>-7.35</td></tr><tr><th scope='row'>Attention model with all readings</th><td>6.32</td><td>-5.72</td></tr><tr><th scope='row'>Best movement reference considered for attention</th><td>7.18</td><td>-0.92</td></tr></tbody></table><h3>Checks using earlier signals</h3><p>Each check uses the events where its earlier signal was available.</p><table><thead><tr><th scope='col'>Comparison</th><th scope='col'>Events</th><th scope='col'>Error (mm)</th></tr></thead><tbody><tr><th scope='row'>Muscle readings from 300 ms earlier · Usual full model</th><td>519</td><td>15.86</td></tr><tr><th scope='row'>Muscle readings from 300 ms earlier · Substituted input</th><td>519</td><td>11.72</td></tr><tr><th scope='row'>Force before the belt sped up · Usual full model</th><td>519</td><td>15.86</td></tr><tr><th scope='row'>Force before the belt sped up · Substituted input</th><td>519</td><td>16.78</td></tr><tr><th scope='row'>Force before the belt sped up · Matched movement-only model</th><td>519</td><td>10.47</td></tr></tbody></table></div></details>
+<p>Error is the mean absolute error: the average size of the miss, in millimetres. Signed bias keeps the direction of each miss; a positive bias means the forecast was higher than the measured heel movement.</p>
+<h2>Substitution checks</h2>
+<p>Each check replaces one input of the full linear model (movement, muscle and force) with an earlier signal and uses the events where that signal was available, which here were all of them. With muscle readings from 300 ms earlier, the error was 60.89 mm instead of 66.14 mm at the withheld timings and 11.72 mm instead of 15.86 mm at the familiar timings. With force readings from before the belt sped up, it was 55.94 mm instead of 66.14 mm at the withheld timings and 16.78 mm instead of 15.86 mm at the familiar timings; the matched movement-only linear model scored 92.99 mm and 10.47 mm. These checks report errors only; they do not establish why the errors changed.</p>
+<h2>How the comparison works</h2>
+<p>Cameras followed markers on the leg. Electrodes recorded the electrical activity of muscles; these are muscle recordings, not nerve recordings. Force plates measured contact with the treadmill. The models used only readings available at forecast time, and the forecasts were saved before the later heel positions were extracted.</p>
+<p>Settings were chosen using 392 events from four fitting participants, and the strongest conventional movement-only reference was chosen on those fitting folds. The linear comparison and the attention comparison each pair one model family with different sets of readings.</p>
+<p>The results cover an offline forecast on one treadmill setup. Further recordings are needed to assess how the same models work in other settings.</p>
+<p><a href="results.json" download>Download the aggregate results</a></p>
+<h2>Source recordings</h2>
+<p>Dana L. Lorenz and Antonie J. van den Bogert made the recordings. <a href="https://doi.org/10.5281/zenodo.10557913">Dataset</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11064863/">Recording methods</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Data license</a></p>
+</main></body></html>
