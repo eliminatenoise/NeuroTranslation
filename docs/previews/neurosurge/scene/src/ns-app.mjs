@@ -13084,7 +13084,9 @@ export function start(params = {}) {
                 const event = sequenceStep.actions
                   ? {type: 'muscleGroup', movements: sequenceStep.actions}
                   : sequenceStep.action;
-                timing.events.push({...event, at: timing.dt});
+                timing.events.push({
+                  ...event, at: timing.dt, showConfirmedMovement: !sequenceStep.actions
+                });
               } else endActionSequence();
             }
           }
