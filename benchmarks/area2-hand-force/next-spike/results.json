@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "task": "First observed unit in the next 50 ms",
+  "recording_doi": "10.48324/dandi.000127/0.220113.0359",
+  "roles": {
+    "fitting_trials": 218,
+    "selection_trials": 72,
+    "development_trials": 74
+  },
+  "unit_count": 49,
+  "reconstructed_source_clock": "Integer milliseconds represented in nanoseconds.",
+  "source_terms": "CC BY 4.0",
+  "source_credit": "Felix Pei, Raeed Chowdhury, Lee E. Miller and Neural Latents Benchmark contributors.",
+  "clock_scope": "Published archive. Live sensor delivery latency and filter phase are unknown.",
+  "development": {
+    "all": {
+      "issues": 3564,
+      "trials": 74,
+      "ties": 554,
+      "silence": 0,
+      "neural_only": {
+        "equal_trial_log_loss": 3.0721859975634485,
+        "pooled_log_loss": 3.080171954160956,
+        "top1_unique": 0.1382059800664452,
+        "top5_unique": 0.42857142857142855,
+        "brier_unique_including_silence": 0.9420286097656907
+      },
+      "neural_hand_force": {
+        "equal_trial_log_loss": 3.061421220500473,
+        "pooled_log_loss": 3.0693004123231127,
+        "top1_unique": 0.13986710963455148,
+        "top5_unique": 0.43488372093023253,
+        "brier_unique_including_silence": 0.9418147858292609
+      },
+      "paired_improvement": {
+        "paired_log_loss_gain": 0.010764777062975512,
+        "lower95": 0.006472861297208975,
+        "upper95": 0.015058859671085209,
+        "trials_improved": 58,
+        "trials": 74,
+        "positive_majority_and_interval": true
+      }
+    },
+    "voluntary": {
+      "issues": 1618,
+      "trials": 38,
+      "ties": 242,
+      "silence": 0,
+      "neural_only": {
+        "equal_trial_log_loss": 3.0864572585821386,
+        "pooled_log_loss": 3.095660914423237,
+        "top1_unique": 0.1373546511627907,
+        "top5_unique": 0.4273255813953488,
+        "brier_unique_including_silence": 0.9417919130214792
+      },
+      "neural_hand_force": {
+        "equal_trial_log_loss": 3.0774298093248795,
+        "pooled_log_loss": 3.0863810030839267,
+        "top1_unique": 0.13517441860465115,
+        "top5_unique": 0.4331395348837209,
+        "brier_unique_including_silence": 0.9414918565717552
+      },
+      "paired_improvement": {
+        "paired_log_loss_gain": 0.009027449257259477,
+        "lower95": 0.003482955482997629,
+        "upper95": 0.014629406274429182,
+        "trials_improved": 30,
+        "trials": 38,
+        "positive_majority_and_interval": true
+      }
+    },
+    "bump_trial": {
+      "issues": 1946,
+      "trials": 36,
+      "ties": 312,
+      "silence": 0,
+      "neural_only": {
+        "equal_trial_log_loss": 3.0571218887103866,
+        "pooled_log_loss": 3.067293671681834,
+        "top1_unique": 0.13892288861689106,
+        "top5_unique": 0.42962056303549573,
+        "brier_unique_including_silence": 0.9422279333397635
+      },
+      "neural_hand_force": {
+        "equal_trial_log_loss": 3.0445232656302665,
+        "pooled_log_loss": 3.0550987700564134,
+        "top1_unique": 0.1438188494492044,
+        "top5_unique": 0.4363525091799266,
+        "brier_unique_including_silence": 0.9420867262566341
+      },
+      "paired_improvement": {
+        "paired_log_loss_gain": 0.012598623080120212,
+        "lower95": 0.005920739304427142,
+        "upper95": 0.019305047158562846,
+        "trials_improved": 28,
+        "trials": 36,
+        "positive_majority_and_interval": true
+      }
+    },
+    "first_250ms_after_bump": {
+      "issues": 180,
+      "trials": 36,
+      "ties": 43,
+      "silence": 0,
+      "neural_only": {
+        "equal_trial_log_loss": 3.156567592679757,
+        "pooled_log_loss": 3.1565675926797567,
+        "top1_unique": 0.12408759124087591,
+        "top5_unique": 0.38686131386861317,
+        "brier_unique_including_silence": 0.9499043128022563
+      },
+      "neural_hand_force": {
+        "equal_trial_log_loss": 3.1273459388276907,
+        "pooled_log_loss": 3.1273459388276907,
+        "top1_unique": 0.13138686131386862,
+        "top5_unique": 0.38686131386861317,
+        "brier_unique_including_silence": 0.9505821229920071
+      },
+      "paired_improvement": {
+        "paired_log_loss_gain": 0.029221653852066803,
+        "lower95": -0.006966732068747745,
+        "upper95": 0.0676632262559132,
+        "trials_improved": 22,
+        "trials": 36,
+        "positive_majority_and_interval": false
+      }
+    },
+    "last_250ms_before_bump": {
+      "issues": 180,
+      "trials": 36,
+      "ties": 26,
+      "silence": 0,
+      "neural_only": {
+        "equal_trial_log_loss": 3.047880198595214,
+        "pooled_log_loss": 3.0478801985952146,
+        "top1_unique": 0.16883116883116883,
+        "top5_unique": 0.4805194805194805,
+        "brier_unique_including_silence": 0.931881376098123
+      },
+      "neural_hand_force": {
+        "equal_trial_log_loss": 3.0439821607807134,
+        "pooled_log_loss": 3.043982160780714,
+        "top1_unique": 0.16883116883116883,
+        "top5_unique": 0.4805194805194805,
+        "brier_unique_including_silence": 0.9315703902363346
+      },
+      "paired_improvement": {
+        "paired_log_loss_gain": 0.0038980378145009936,
+        "lower95": -0.004055132584882484,
+        "upper95": 0.012069446509571697,
+        "trials_improved": 18,
+        "trials": 36,
+        "positive_majority_and_interval": false
+      }
+    }
+  }
+}

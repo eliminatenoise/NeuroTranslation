@@ -378,6 +378,30 @@
         "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/weights.npz",
         "contentType": "application/octet-stream"
       }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#area2-spike-forecast",
+      "identifier": "area2-spike-forecast",
+      "name": "Explore a cortical spike forecast with hand and force inputs",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/area2-next-spike/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#area2-spike-model",
+      "identifier": "area2-spike-model",
+      "name": "Download the fitted Area 2 spike model",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/benchmarks/area2-hand-force/next-spike/model.json",
+        "contentType": "application/json"
+      }
     }
   ]
 }

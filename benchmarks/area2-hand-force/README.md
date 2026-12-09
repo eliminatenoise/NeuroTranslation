@@ -1,5 +1,7 @@
 # Hand movement from motion, force and sensory cortex
 
+The same recording also supports a forecast in the other direction. Adding hand position and handle force helped predict which recorded unit in sensory cortex fired next in 58 of 74 later trials. [Try the next-spike forecast](https://eliminatenoise.github.io/NeuroTranslation/area2-next-spike/) · [Simple](next-spike/README.md) · [Technical](next-spike/TECHNICAL.md)
+
 The [separate-day test](separate-day/) compares fixed and adaptive blends of the motion and force forecast and the forecast that also uses Area 2.
 
 We tested how much these three measurements help forecast where the hand will move over the next tenth of a second. The forecast starts when we know the current hand position. It is scored against the position recorded a tenth of a second later.

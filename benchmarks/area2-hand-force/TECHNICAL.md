@@ -1,5 +1,7 @@
 # Area 2, handle force and 100 ms hand displacement
 
+A companion analysis forecasts the first spike among 49 observed units over 50 ms using the original 218/72/74 trial assignments. It compares neural history with neural history plus measured position and force. [Next-spike methods and fitted model](next-spike/TECHNICAL.md)
+
 The [separate-day technical report](separate-day/TECHNICAL.md) evaluates fixed and adaptive blends using a pooled Area 2 signal.
 
 We estimated the two-dimensional difference between the archived hand positions at issue and 100 ms later. The pinned Area2_Bump source is DANDI 000127 version 0.220113.0359, asset `ded26b6c-418d-43f5-8a37-dfd072c2dbd4`. The archive describes both hand position and handle measurements on a 1 kHz clock with the same recorded start time. We converted hand x and y from archival centimetres to millimetres and used the three measured force axes in newtons. The three moment columns were excluded. [Source archive](https://dandiarchive.org/dandiset/000127/0.220113.0359) · [Primary methods](https://doi.org/10.7554/eLife.48198)
