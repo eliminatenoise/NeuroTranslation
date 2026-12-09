@@ -1,4 +1,4 @@
-import {decodePack} from './ns-pack.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+import {decodePack} from './ns-pack.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
 
 export async function fetchAnatomy(url, signal) {
   const response = await fetch(url, {signal});

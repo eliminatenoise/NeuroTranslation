@@ -1,6 +1,6 @@
-import {normalizeFinite} from './plot.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import {sha256Hex} from './hash.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import {scoreEegReplay, validateEegReplayModel} from './palm-model.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+import {normalizeFinite} from './plot.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import {sha256Hex} from './hash.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import {scoreEegReplay, validateEegReplayModel} from './palm-model.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
 
 const expectedModelSha256 = 'c9c9e6a5c357274103e339f69517ae6a11f1d90c39f1d172585ad81a38ee8337';
 const byId = id => document.getElementById(id);
@@ -254,7 +254,7 @@ export function createPalmReplay({openImport, download}) {
     if (!response.ok) throw new Error('Fitted parameters unavailable');
     return new TextDecoder('utf-8', {fatal: true, ignoreBOM: true}).decode(await response.arrayBuffer());
   }
-  const baseText = fetch('./palm-model.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.json').then(assetText);
+  const baseText = fetch('./palm-model.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.json').then(assetText);
   baseText.then(text => {
     const digest = sha256Hex(text);
     if (digest !== expectedModelSha256) throw new Error('Fitted parameters differ from the released model');
@@ -264,8 +264,8 @@ export function createPalmReplay({openImport, download}) {
     if (!isRunTwo(selectedPacket())) reset();
   }).catch(() => { loadError = true; reset(); });
 
-  Promise.all([import('./r2-replay.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs'), baseText, fetch('./r2-calibration-state.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.json').then(assetText),
-    fetch('./r2-source.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.json').then(assetText), fetch('./r2-trial-index.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.json').then(assetText)])
+  Promise.all([import('./r2-replay.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs'), baseText, fetch('./r2-calibration-state.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.json').then(assetText),
+    fetch('./r2-source.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.json').then(assetText), fetch('./r2-trial-index.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.json').then(assetText)])
     .then(([replay, baseModel, calibrationState, source, trialIndex]) => {
       const state = replay.loadR2ReplayState({baseModel, calibrationState, source, trialIndex});
       runR2 = packet => replay.scoreR2Replay(state, packet);

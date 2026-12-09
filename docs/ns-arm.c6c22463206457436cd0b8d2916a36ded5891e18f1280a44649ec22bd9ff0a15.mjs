@@ -54,14 +54,14 @@ import {
   rotationAxisAngle, rotationAboutPivot, basis, rotationTranspose, transformPoint, transformDirection,
   projectToNdc, pointOnNdcRay, fibonacciDirections, pruneExtremes, lookRotation, rotationY, bpToWorldAxes,
   bodyToWorldMatrix, rigidInverse, pointSegmentDistance, smoothstep, DEG
-} from './ns-math.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+} from './ns-math.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
 import {
   forwardKinematics, handLocalMatrices, wristMatrix, forearmHandMatrix, normalizeJoints, jointMatrix, HAND_SEGMENTS,
   FIST_POSE_DEG, REST_HAND_POSE_DEG, DIGITS, PRONATION_RANGE_DEG, PRONATION_STATES
-} from './ns-rig.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import { activityColor, activityShade, hexToLinear } from './ns-colors.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import { BODY_SHAPE } from './ns-body-shape.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs'; // 20 November 2026: the longer arm (FREE_HAND.startBodyM)
-import { shoulderTurnRange } from './ns-dance.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+} from './ns-rig.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import { activityColor, activityShade, hexToLinear } from './ns-colors.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import { BODY_SHAPE } from './ns-body-shape.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs'; // 20 November 2026: the longer arm (FREE_HAND.startBodyM)
+import { shoulderTurnRange } from './ns-dance.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
 
 const fail = (code, message) => { throw new Error(`ns:${code}: ${message}`); };
 

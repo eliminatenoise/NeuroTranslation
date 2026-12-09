@@ -63,16 +63,16 @@
 // it slides over joints rather than deforming like real muscle. Muscle drives are simulated, unitless display values:
 // not EMG, not force and not nerve activity.
 
-import { BODY_MOTOR_MAP, muscleNameMatches } from './ns-bodymap.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import { BODY_ARM_SOURCE_DOMAIN, BODY_KEEP_FRAME_KIND } from './ns-body-arm-bridge.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+import { BODY_MOTOR_MAP, muscleNameMatches } from './ns-bodymap.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import { BODY_ARM_SOURCE_DOMAIN, BODY_KEEP_FRAME_KIND } from './ns-body-arm-bridge.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Constants of the agreed interface
 
-import { REGIONAL_LAYER_PROVENANCE, regionalLayerQualification } from './ns-regional-layers.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import { SEGMENTS as RIG_SEGMENTS, FOREARM_TWIST_CHAIN, FOREARM_TWIST_LEVELS, TWIST_SKIN, TWIST_TABLE_STEPS } from './ns-rig.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import { BODY_SHAPE, limbLengthField, trunkShapeField } from './ns-body-shape.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import { ELBOW_MAX_DEG } from './ns-arm.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+import { REGIONAL_LAYER_PROVENANCE, regionalLayerQualification } from './ns-regional-layers.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import { SEGMENTS as RIG_SEGMENTS, FOREARM_TWIST_CHAIN, FOREARM_TWIST_LEVELS, TWIST_SKIN, TWIST_TABLE_STEPS } from './ns-rig.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import { BODY_SHAPE, limbLengthField, trunkShapeField } from './ns-body-shape.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import { ELBOW_MAX_DEG } from './ns-arm.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
 export { BODY_SHAPE };
 
 

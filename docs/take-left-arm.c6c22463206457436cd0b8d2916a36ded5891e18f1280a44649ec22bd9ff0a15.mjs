@@ -1,17 +1,17 @@
-import * as THREE from './take-three.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import {fitHandAt, ELBOW_MAX_DEG} from './ns-arm.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import {boneInputs, compartmentDirections, SEGMENT_OF} from './ns-assets.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import {bulkArmAssets} from './ns-body.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import {bodyToWorldMatrix, identity, reject, transformPoint} from './ns-math.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import {deriveRig, forwardKinematics, segmentBoxes} from './ns-rig.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import {leftHandTargets} from './hand-pose.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import {anatomyMesh, fetchAnatomy, fetchAnatomyPack} from './take-pose-assets.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import {digitBends, DIGIT_ANGLES, leftArmDirections} from './take-pose.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+import * as THREE from './take-three.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import {fitHandAt, ELBOW_MAX_DEG} from './ns-arm.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import {boneInputs, compartmentDirections, SEGMENT_OF} from './ns-assets.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import {bulkArmAssets} from './ns-body.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import {bodyToWorldMatrix, identity, reject, transformPoint} from './ns-math.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import {deriveRig, forwardKinematics, segmentBoxes} from './ns-rig.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import {leftHandTargets} from './hand-pose.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import {anatomyMesh, fetchAnatomy, fetchAnatomyPack} from './take-pose-assets.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import {digitBends, DIGIT_ANGLES, leftArmDirections} from './take-pose.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
 
 export async function leftArmAssets(signal) {
   const [manifest,pack] = await Promise.all([
-    fetchAnatomy(new URL('./take-arm-manifest.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.json', import.meta.url), signal),
-    fetchAnatomyPack(new URL('./take-arm.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.nspack', import.meta.url), signal)
+    fetchAnatomy(new URL('./take-arm-manifest.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.json', import.meta.url), signal),
+    fetchAnatomyPack(new URL('./take-arm.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.nspack', import.meta.url), signal)
   ]);
   const entries = new Map(manifest.assets.filter(asset => Object.hasOwn(SEGMENT_OF,asset.element_id))
     .map(asset => [asset.element_id,{entry:asset,mesh:anatomyMesh(pack,asset)}]));

@@ -1,4 +1,4 @@
-import {visibleFingerBends} from './hand.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+import {visibleFingerBends} from './hand.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
 
 const digits = [['index', 5], ['middle', 9], ['ring', 13], ['little', 17]];
 const palmChains = [[0, 1, 2, 3, 4], ...digits.map(([, start]) => [0, start, start + 1, start + 2, start + 3])];

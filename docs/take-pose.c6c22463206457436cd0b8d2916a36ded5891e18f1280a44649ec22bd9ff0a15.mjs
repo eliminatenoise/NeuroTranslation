@@ -127,7 +127,7 @@ export function bindTakePose(panel) {
     active = controller;
     status.textContent = 'Loading the reference skeleton…';
     try {
-      const {createPoseRenderer} = await import('./take-pose-renderer.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs');
+      const {createPoseRenderer} = await import('./take-pose-renderer.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs');
       signal.throwIfAborted();
       const region = area.value;
       const handOnly = region !== 'legs' && !tracks[region].some(({id}) =>

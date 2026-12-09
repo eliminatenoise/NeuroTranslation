@@ -1,8 +1,8 @@
-import * as THREE from './take-three.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import {bodyRigFromFile, bulkBody, BODY_JOINT_SHARES, clampBodyJointTargets, poseBodySegments} from './ns-body.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import {bindMovementView} from './view-controls.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import {anatomyMesh, fetchAnatomy, fetchAnatomyPack} from './take-pose-assets.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
-import {digitBends, DIGIT_ANGLES} from './take-pose.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs';
+import * as THREE from './take-three.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import {bodyRigFromFile, bulkBody, BODY_JOINT_SHARES, clampBodyJointTargets, poseBodySegments} from './ns-body.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import {bindMovementView} from './view-controls.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import {anatomyMesh, fetchAnatomy, fetchAnatomyPack} from './take-pose-assets.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
+import {digitBends, DIGIT_ANGLES} from './take-pose.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs';
 
 const lowerSegments = /^(pelvis|[lr]_(thigh|patella|shank|foot|toes|hallux))$/u;
 const rightSegments = /^r_(girdle|clav|upperarm|forearm|radius|hand|(thumb|index|middle|ring|little)_(mc|pp|mp|dp))$/u;
@@ -44,13 +44,13 @@ function rightBonePosed(segment, angles, rightHand) {
 
 async function bodyAssets(region, signal) {
   const [rigFile, pack, body, arm, head, face, muscle] = await Promise.all([
-    fetchAnatomy(new URL('./take-body-rig.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.json', import.meta.url), signal),
-    fetchAnatomyPack(new URL('./take-body.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.nspack', import.meta.url), signal),
-    fetchAnatomy(new URL('./take-anatomy.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.json', import.meta.url), signal),
-    fetchAnatomy(new URL('./take-arm-manifest.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.json', import.meta.url), signal),
-    fetchAnatomy(new URL('./take-head-manifest.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.json', import.meta.url), signal),
-    fetchAnatomy(new URL('./take-face-manifest.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.json', import.meta.url), signal),
-    fetchAnatomy(new URL('./take-muscle-manifest.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.json', import.meta.url), signal)
+    fetchAnatomy(new URL('./take-body-rig.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.json', import.meta.url), signal),
+    fetchAnatomyPack(new URL('./take-body.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.nspack', import.meta.url), signal),
+    fetchAnatomy(new URL('./take-anatomy.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.json', import.meta.url), signal),
+    fetchAnatomy(new URL('./take-arm-manifest.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.json', import.meta.url), signal),
+    fetchAnatomy(new URL('./take-head-manifest.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.json', import.meta.url), signal),
+    fetchAnatomy(new URL('./take-face-manifest.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.json', import.meta.url), signal),
+    fetchAnatomy(new URL('./take-muscle-manifest.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.json', import.meta.url), signal)
   ]);
   // The stored body rig also knows about separate head, shoulder and muscle packets.
   const shoulder = arm.assets.filter(asset => Object.hasOwn(rigFile.rig.meshSegment,asset.element_id));
@@ -98,7 +98,7 @@ async function bodyAssets(region, signal) {
 }
 
 export async function createPoseRenderer(host, region, signal, onLoss, {handOnly = false} = {}) {
-  const anatomy = region === 'left' ? await (await import('./take-left-arm.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs')).leftArmAssets(signal)
+  const anatomy = region === 'left' ? await (await import('./take-left-arm.c6c22463206457436cd0b8d2916a36ded5891e18f1280a44649ec22bd9ff0a15.mjs')).leftArmAssets(signal)
     : await bodyAssets(region, signal);
   signal.throwIfAborted();
   const {bones,focus} = anatomy;
