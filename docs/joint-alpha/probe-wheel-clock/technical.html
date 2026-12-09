@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An experimental NeuroTranslation check of the clocks used to record brain activity and wheel movement in one International Brain Laboratory recording.">
+  <title>One pulse, two clocks · Technical · NeuroTranslation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.62 system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #203538;
+      background: #f5f6f2;
+      --link: #075d52;
+      --ink: #173d40;
+      --rule: #b9c7c4;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(50rem, calc(100% - 2rem)); margin: 2rem auto 3rem; }
+    a { color: var(--link); text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #a43b12; outline-offset: 3px; }
+    nav { margin-bottom: 1.1rem; }
+    header { border-top: .35rem solid #1b4647; padding: 1.1rem 0 .5rem; }
+    h1, h2 { color: var(--ink); line-height: 1.12; letter-spacing: -.035em; }
+    h1 { margin: 0 0 .65rem; font-size: clamp(2.35rem, 8vw, 4.3rem); }
+    h2 { margin: 0 0 .8rem; font-size: clamp(1.5rem, 4.5vw, 2rem); }
+    p { margin: 0 0 .9rem; max-width: 67ch; }
+    .lead { font-size: clamp(1.075rem, 2.2vw, 1.23rem); }
+    section { border-top: 1px solid var(--rule); padding-top: 1.35rem; margin-top: 1.4rem; }
+    table { border-collapse: collapse; width: 100%; font-size: clamp(.8125rem, 2vw, 1rem); }
+    caption { text-align: left; font-weight: 650; margin-bottom: .55rem; }
+    th, td { border-bottom: 1px solid var(--rule); padding: .55rem .4rem; }
+    th { text-align: left; }
+    thead { background: #e5eae4; }
+    td, thead th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+    .quantile { margin-top: .65rem; }
+    .check { margin: 1rem 0; padding: .85rem 1rem; border-left: .28rem solid #1b6960; background: #e6eee8; }
+    .download { display: inline-block; padding: .55rem .8rem; border-radius: .2rem; background: var(--ink); color: #fff; font-weight: 650; }
+    ul { padding-left: 1.1rem; margin: .7rem 0 1.2rem; }
+    li { margin: .35rem 0; }
+    @media (max-width: 25rem) {
+      th, td { padding-right: .25rem; padding-left: .25rem; }
+      main { margin-top: 1.15rem; }
+    }
+    nav[aria-label="Study editions"] { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Parent page"><a href="../">NeuroTranslate 0.0 joint alpha</a></nav>
+    <header>
+      <nav aria-label="Study editions"><span aria-current="page">Technical</span><a href="./">Simple</a></nav>
+      <h1>One pulse, two clocks</h1>
+      <p>Technical</p>
+      <p class="lead">In one International Brain Laboratory mouse recording, two recorders time-stamped the same repeating electrical pulse. One recorder samples a probe in the brain; the other records the signals that mark wheel turns. If the two clocks drifted apart, a brain signal could look earlier or later than it was relative to the wheel. Predicted from nearby pulses, withheld pulse times were off by at most 0.055552 ms.</p>
+      <p>Sampling rates: brain probe <strong>30,000</strong> samples per second; wheel recorder <strong>30,003.0003</strong> samples per second (hertz, Hz). The shared pulse measures how well one clock can tell time on the other.</p>
+    </header>
+
+    <section aria-labelledby="test">
+      <h2 id="test">Withheld pulses predicted from retained pulses</h2>
+      <p>Pulse matching used the lab’s published clock map. The start and the end of each pulse had to point to the same match, which gave <strong>3,635 matched pulses</strong>.</p>
+      <p>Blocks of five pulses were withheld in turn, and their start times were estimated from the remaining pulses with two clock fits:</p>
+      <ul>
+        <li>Between nearby pulses: a straight line through the two nearest retained pulses.</li>
+        <li>One line across the recording: a single straight line with one offset and one drift rate.</li>
+      </ul>
+      <p><strong>3,625 withheld pulses</strong> were scored (a fraction of 0.99725 of the matched pulses). The other 10 lay beyond the retained pulses in their round, with no retained pulse on one side, so both fits were scored on the same 3,625.</p>
+      <table>
+        <caption>Absolute timing error on withheld pulses (milliseconds)</caption>
+        <thead><tr><th scope="col">Clock fit</th><th scope="col">Median</th><th scope="col">95th percentile</th><th scope="col">Largest</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Between nearby pulses</th><td>0.011110</td><td>0.033331</td><td>0.055552</td></tr>
+          <tr><th scope="row">One line across the recording</th><td>0.033310</td><td>0.068080</td><td>0.096827</td></tr>
+        </tbody>
+      </table>
+      <p class="quantile">Median: half the scored pulses had a smaller error. 95th percentile: the error that about 95 of every 100 scored pulses stayed at or below.</p>
+      <p class="check">Timing check: the largest error between nearby pulses (0.055552 ms) plus one sample interval from each recorder (1/30,000 s and 1/30,003.0003 s, 0.066663 ms together) is <strong>0.122216 ms</strong>, below the <strong>0.25 ms</strong> check limit set for this recording.</p>
+    </section>
+
+    <section aria-labelledby="pairing">
+      <h2 id="pairing">Pairing and scope</h2>
+      <p>The pulse repeats once a second. Shifting the pairing by −2, −1, +1 or +2 seconds gives nearly the same small fitted errors, so the errors alone cannot identify the correct pairing. The published map decides which pulses pair, and every figure in the table depends on that pairing.</p>
+      <p>The result covers stored relative electronics timing in one recording. The raw and processed DANDI files list absolute start times an hour apart; that difference remains unresolved. Timing in the eight trial windows examined separately needs its own check, as do live delivery times. Whether brain signals can predict movement is a separate experiment.</p>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Data and methods</h2>
+      <ul>
+        <li><a href="https://doi.org/10.1038/s41586-025-09235-0">International Brain Laboratory study and methods</a></li>
+        <li><a href="https://docs.internationalbrainlab.org/_modules/ibllib/ephys/sync_probes.html#version3B">Clock alignment code</a> and <a href="https://docs.internationalbrainlab.org/_modules/ibllib/io/extractors/ephys_fpga.html#extract_wheel_sync">wheel signal code</a></li>
+        <li><a href="https://registry.opendata.aws/ibl-brain-wide-map/">Open Brain Wide Map data (CC BY 4.0)</a> and <a href="https://doi.org/10.48324/dandi.000409/0.260309.1324">DANDI archive version</a></li>
+      </ul>
+      <p><a class="download" download="probe-wheel-clock-results.json" href="results.json">Download the summary data (JSON)</a></p>
+    </section>
+  </main>
+</body>
+</html>

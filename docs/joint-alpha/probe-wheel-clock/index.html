@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An experimental NeuroTranslation check of the clocks used to record brain activity and wheel movement in one International Brain Laboratory recording.">
-  <title>One pulse, two clocks · NeuroTranslation</title>
+  <title>One pulse, two clocks · Simple · NeuroTranslation</title>
   <style>
     :root {
       color-scheme: light;
@@ -43,21 +43,30 @@
       th, td { padding-right: .25rem; padding-left: .25rem; }
       main { margin-top: 1.15rem; }
     }
+    nav[aria-label="Study editions"] { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
   </style>
 </head>
 <body>
   <main>
-    <nav aria-label="Parent page"><a href="../">Back to NeuroTranslate 0.0 joint alpha</a></nav>
+    <nav aria-label="Parent page"><a href="../">NeuroTranslate 0.0 joint alpha</a></nav>
     <header>
+      <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
       <h1>One pulse, two clocks</h1>
-      <p class="lead">Send the same electrical pulse to two recorders and each gives it a time. One recorder listens to a probe in the brain. The other records the signals that tell it when a wheel turns. If the clocks drift, a brain signal can look earlier or later than it really was.</p>
-      <p>In one International Brain Laboratory mouse recording, the probe sampled <strong>30,000</strong> times per second and the wheel recorder sampled <strong>30,003.0003</strong> times per second. Those rates are in hertz (Hz). The shared pulse lets us check how well one clock can tell time on the other.</p>
+      <p>Simple</p>
+      <p class="lead">Two recording machines in one mouse experiment were checked against each other to see whether they agree about time. One machine records a probe in the mouse’s brain. The other records the signals that tell it when a wheel turns. Both machines received the same electrical pulse, and each wrote down when it arrived. When the time of a pulse was worked out from the pulses on either side of it, the result was never more than 0.055552 milliseconds (about six hundredths of a millisecond) from the recorded time.</p>
+      <p>The recording comes from the International Brain Laboratory. Each machine measures its signal many times a second, and each measurement is called a sample. The brain probe took <strong>30,000</strong> samples per second and the wheel recorder took <strong>30,003.0003</strong> samples per second. Samples per second are measured in hertz (Hz). Each machine keeps its own time by counting its own samples. If the two clocks drifted apart, a brain signal could look as if it happened earlier or later than it really did compared with the wheel. A millisecond is one thousandth of a second. The final check on this page compares the largest error, plus a small margin, with a limit of a quarter of a millisecond (0.25 ms), the check limit set for this recording.</p>
     </header>
 
     <section aria-labelledby="test">
-      <h2 id="test">Hide a pulse and predict its time</h2>
-      <p>We used the lab’s published clock map to identify the same pulses in both recordings. Both the start and end of each pulse had to point to the same match. That gave <strong>3,635 matched pulses</strong>.</p>
-      <p>We took turns setting aside blocks of five pulses, then predicted their start times from the remaining pulses. One method draws a straight line between the two nearest retained pulses. The other fits one straight line across the recording, with one offset and one drift rate. We scored <strong>3,625 withheld pulses</strong>. Ten lay beyond the retained pulses in their round, so both methods were compared on the same 3,625.</p>
+      <h2 id="test">Testing the clocks with hidden pulses</h2>
+      <p>The pulse used for the check repeats once a second, so each recording holds thousands of copies of it. The first step was to decide which pulse in one recording is the same pulse in the other. The lab publishes a clock map that pairs them. Each pulse has a start and an end, and both had to point to the same match before a pulse was used. That gave <strong>3,635 matched pulses</strong>.</p>
+      <p>The test worked like a quiz with known answers. Five pulses at a time were hidden. Their start times were then worked out from the pulses that were still visible, and the worked-out times were compared with the real ones. The hidden block then moved along, until every block had taken its turn.</p>
+      <p>Two methods worked out the hidden times:</p>
+      <ul>
+        <li><strong>Between nearby pulses.</strong> Take the nearest visible pulse before the hidden one and the nearest visible pulse after it. Draw a straight line between them and read the hidden pulse’s time off that line. This method only looks at the local stretch of the recording.</li>
+        <li><strong>One line across the recording.</strong> Fit a single straight line to the whole recording. The line has two settings: an offset, which is how far apart the two clocks start, and a drift rate, which is how quickly they move apart. This method assumes the drift stays steady from start to finish.</li>
+      </ul>
+      <p>In total <strong>3,625 hidden pulses</strong> were scored. That is a fraction of 0.99725 of the matched pulses, or about 997 of every 1,000. The other 10 hidden pulses lay beyond the visible ones in their round: there was no visible pulse on one side of them to draw a line to. They were left out of both methods, so both methods were scored on exactly the same 3,625 pulses.</p>
       <table>
         <caption>Absolute timing error on withheld pulses (milliseconds)</caption>
         <thead><tr><th scope="col">Clock fit</th><th scope="col">Median</th><th scope="col">95th percentile</th><th scope="col">Largest</th></tr></thead>
@@ -66,14 +75,20 @@
           <tr><th scope="row">One line across the recording</th><td>0.033310</td><td>0.068080</td><td>0.096827</td></tr>
         </tbody>
       </table>
-      <p class="quantile">The 95th percentile is the error that about 95 out of 100 checked pulses stayed at or below.</p>
-      <p class="check">The largest error between nearby pulses, plus one sample interval from each recorder, came to <strong>0.122216 ms</strong>. It fell below the <strong>0.25 ms</strong> check limit for this recording.</p>
+      <p class="quantile">Each number is an error: how far the worked-out time was from the real time, in milliseconds, ignoring whether it was early or late. The median is the middle error, so half the pulses had a smaller error and half a larger one. The 95th percentile is the error that about 95 of every 100 pulses stayed at or below. The largest is the single worst pulse.</p>
+      <p>The nearby-pulse method was more accurate on all three measures. Its median error, 0.011110 ms, is about a hundredth of a millisecond. Even its worst pulse was off by only 0.055552 ms. The single straight line had larger errors on all three measures.</p>
+      <p class="check">The final check adds a margin for the samples themselves. One sample interval is the time between two samples: about 0.0333 ms on each machine here. Adding one sample interval from each machine (0.066663 ms together) to the worst nearby-pulse error (0.055552 ms) gives <strong>0.122216 ms</strong>. That is below the <strong>0.25 ms</strong> check limit set for this recording, so the check passed.</p>
     </section>
 
     <section aria-labelledby="pairing">
-      <h2 id="pairing">The right pulse still matters</h2>
-      <p>The pulse repeats once a second. Shift the pairing by one or two seconds in either direction and the fitted clocks give nearly the same small errors. The published map tells us which pulses to pair. The figures in the table depend on that pairing.</p>
-      <p>This is a check of electronics timing in one recording. The absolute start times in the raw and processed DANDI files differ by an hour and remain unresolved. Timing in eight trial windows examined separately, along with live delivery times, still needs its own check. Learning whether brain signals can predict movement is a separate experiment.</p>
+      <h2 id="pairing">The pulse pairing comes from the published map</h2>
+      <p>Because the pulse comes once a second, a wrong pairing is easy to make. If each pulse were paired with the copy one or two seconds earlier or later (shifts of −2, −1, +1 or +2 seconds), the fitted clocks would still show nearly the same small errors. The errors alone therefore cannot show which pairing is right. The lab’s published map decides which pulses belong together, and every number in the table depends on that pairing.</p>
+    </section>
+
+    <section aria-labelledby="scope">
+      <h2 id="scope">What this check does not cover</h2>
+      <p>This is a check of the electronics timing in one stored recording. It compares the two clocks with each other, which is called relative timing. It does not settle the absolute start time of the recording: the raw and the processed files on the DANDI archive list start times an hour apart, and that difference has not been resolved.</p>
+      <p>Some timing questions remain open. Eight trial windows were examined separately, and their timing needs its own check. So does timing when data are delivered live, as they are being recorded. Finally, this check says nothing about whether brain signals can predict how the mouse will move. That is a separate experiment.</p>
     </section>
 
     <section aria-labelledby="sources">
@@ -81,7 +96,7 @@
       <ul>
         <li><a href="https://doi.org/10.1038/s41586-025-09235-0">International Brain Laboratory study and methods</a></li>
         <li><a href="https://docs.internationalbrainlab.org/_modules/ibllib/ephys/sync_probes.html#version3B">Clock alignment code</a> and <a href="https://docs.internationalbrainlab.org/_modules/ibllib/io/extractors/ephys_fpga.html#extract_wheel_sync">wheel signal code</a></li>
-        <li><a href="https://registry.opendata.aws/ibl-brain-wide-map/">Open Brain Wide Map data (CC BY 4.0)</a> and <a href="https://doi.org/10.48324/dandi.000409/0.260309.1324">DANDI edition</a></li>
+        <li><a href="https://registry.opendata.aws/ibl-brain-wide-map/">Open Brain Wide Map data (CC BY 4.0)</a> and <a href="https://doi.org/10.48324/dandi.000409/0.260309.1324">DANDI archive version</a></li>
       </ul>
       <p><a class="download" download="probe-wheel-clock-results.json" href="results.json">Download the summary data (JSON)</a></p>
     </section>
