@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="viewer.css">
   <script defer src="runtime-data.js"></script>
   <script defer src="forecast.js"></script>
+  <script defer src="heel-path.js"></script>
   <script defer src="viewer.js"></script>
 </head>
 <body>
@@ -17,7 +18,7 @@
     <nav aria-label="Editions">
       <a href="index.html" id="other">Simple</a>
       <a href="#methods">Methods and results</a>
-      <a href="../heel-forecast-offline.zip">Offline viewer and model</a>
+      <a id="offline-download" href="../heel-forecast-offline.zip">Offline viewer and model</a>
     </nav>
     <h1>Heel forecasts on compliant ground</h1>
     <p>The model predicts heel position 100 ms ahead. It uses five optical samples from the preceding 150 ms. Choose the surface stiffness, walking speed and issue time, then reveal the later measurement.</p>
@@ -47,17 +48,31 @@
       <input id="issue" type="range" min="15" step="1" aria-describedby="chart-note">
       <button id="reveal" type="button" aria-pressed="false">Reveal measured heel</button>
     </div>
+    <div class="plot-controls" role="group" aria-label="Plot view">
+      <button id="view-height" type="button" aria-pressed="true">Height</button>
+      <button id="view-path" type="button" aria-pressed="false">3D path</button>
+    </div>
     <p id="chart-note">Each forecast looks 100 milliseconds ahead. Larger height values are farther up in the camera system.</p>
     <canvas id="height" role="img" aria-label="Recorded and predicted heel heights"></canvas>
+    <div id="path-view" hidden>
+      <p id="path-note">Drag to rotate the heel path. Select Pan and drag to slide the plot. With Pan off, the arrow keys turn the focused plot.</p>
+      <div class="plot-controls" role="group" aria-label="3D view controls">
+        <button id="pan-path" type="button" aria-pressed="false">Pan</button>
+        <button id="zoom-path-in" type="button">Zoom in</button>
+        <button id="zoom-path-out" type="button">Zoom out</button>
+        <button id="reset-path" type="button">Reset view</button>
+      </div>
+      <canvas id="heel-path" tabindex="0" role="img" aria-describedby="path-note" aria-label="3D heel path"></canvas>
+    </div>
     <ul class="plot-legend" aria-label="Chart lines">
       <li class="recorded">Recorded heel</li><li class="linear">Linear forecast</li><li class="compact">Compact forecast</li>
     </ul>
     <table id="readings">
-      <thead><tr><th scope="col">Reading after 100 ms</th><th scope="col">Height (mm)</th><th scope="col">Vertical error (mm)</th></tr></thead>
+      <thead><tr><th scope="col">Reading after 100 ms</th><th scope="col">Height (mm)</th><th scope="col">Vertical error (mm)</th><th scope="col" data-path-error hidden>3D error (mm)</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Linear forecast</th><td id="linear-value"></td><td id="linear-error"></td></tr>
-        <tr><th scope="row">Compact forecast</th><td id="compact-value"></td><td id="compact-error"></td></tr>
-        <tr><th scope="row">Recorded heel</th><td id="measurement"></td><td> — </td></tr>
+        <tr><th scope="row">Linear forecast</th><td id="linear-value"></td><td id="linear-error"></td><td id="linear-path-error" data-path-error hidden></td></tr>
+        <tr><th scope="row">Compact forecast</th><td id="compact-value"></td><td id="compact-error"></td><td id="compact-path-error" data-path-error hidden></td></tr>
+        <tr><th scope="row">Recorded heel</th><td id="measurement"></td><td> — </td><td data-path-error hidden></td></tr>
       </tbody>
     </table>
     <p id="stage-status" role="status"></p>

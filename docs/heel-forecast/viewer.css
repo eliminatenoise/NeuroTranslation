@@ -56,3 +56,14 @@ footer { border-top: 1px solid var(--line); padding: .6rem 0 1.7rem; font-size: 
   .workspace table { font-size: .79rem; }
   .reading table { font-size: .79rem; }
 }
+
+[hidden] { display: none !important; }
+.plot-controls { display: flex; flex-wrap: wrap; gap: .38rem; margin-top: .6rem; }
+.plot-controls button { font-size: .9rem; min-height: 2.5rem; touch-action: manipulation; }
+#path-note { font-size: .89rem; color: #3e5549; }
+#heel-path { height: clamp(17rem, 48vw, 25rem); touch-action: none; cursor: grab; }
+#heel-path:active { cursor: grabbing; }
+#heel-path.panning { cursor: move; }
+.path-legend .linear::before, .path-legend .compact::before { width: .52rem; height: .52rem; margin-left: .38rem; margin-right: .58rem; vertical-align: middle; }
+.path-legend .linear::before { background: #884908; border-radius: 50%; }
+.path-legend .compact::before { background: #0c6850; transform: rotate(45deg); }

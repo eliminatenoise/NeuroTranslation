@@ -10,6 +10,12 @@
   let showing = false;
   let queued = null;
   let current;
+  let pathMode = false;
+  const pathCanvas = byId("heel-path");
+  const drawPath = HeelPath.attach(pathCanvas, {
+    pan: byId("pan-path"), zoomIn: byId("zoom-path-in"), zoomOut: byId("zoom-path-out"), reset: byId("reset-path"),
+  });
+  if (location.protocol === "file:") byId("offline-download").hidden = true;
 
   function selectedCycle() {
     return source.cycles.find(item => item.stiffness === Number(stiffness.value) && item.speed === Number(speed.value));
@@ -20,6 +26,7 @@
       stiffness: stiffness.value, speed: speed.value, heel: heel.value, inputs: inputs.value,
       fit: fit.value, issue: issue.value, reveal: showing ? "1" : "0",
     });
+    if (pathMode) state.set("view", "path");
     const hash = "#" + state.toString();
     if (location.hash !== hash) history.replaceState(null, "", hash);
     byId("other").hash = hash;
@@ -36,6 +43,7 @@
     const wanted = params.get("issue");
     issue.value = wanted !== null && /^\d{1,3}$/.test(wanted) ? wanted : String(Math.floor(cycle.rows.length * .38));
     showing = params.get("reveal") === "1";
+    pathMode = params.get("view") === "path";
     update();
   }
 
@@ -128,7 +136,18 @@
     }
   }
 
+  function applyView() {
+    byId("view-height").setAttribute("aria-pressed", String(!pathMode));
+    byId("view-path").setAttribute("aria-pressed", String(pathMode));
+    byId("path-view").hidden = !pathMode;
+    byId("chart-note").hidden = pathMode;
+    canvas.hidden = pathMode;
+    document.querySelector(".plot-legend").classList.toggle("path-legend", pathMode);
+    for (const cell of document.querySelectorAll("[data-path-error]")) cell.hidden = !pathMode;
+  }
+
   function update() {
+    applyView();
     const cycle = selectedCycle();
     issue.max = String(cycle.rows.length - 11);
     const i = Number(issue.value), component = Number(heel.value) * 3 + 2;
@@ -158,7 +177,22 @@
       ? "Recorded heel height " + digits(measured) + " millimetres, linear forecast " + digits(linear) +
         " millimetres, compact forecast " + digits(compact) + " millimetres."
       : "Recorded heel history with linear and compact forecasts. The later measurement is hidden.");
-    chart(current);
+    const positionColumn = component - 1;
+    const position = row => row.slice(positionColumn, positionColumn + 3);
+    const measuredPosition = position(cycle.rows[i + 10]);
+    const distance = target => Math.hypot(...target.map((point, axis) => point - measuredPosition[axis]));
+    const path = {
+      past: cycle.rows.slice(i - 15, i + 1).map(position),
+      actual: showing ? cycle.rows.slice(i + 1, i + 11).map(position) : null,
+      linear: forecasts.baseline.slice(component - 2, component + 1),
+      compact: forecasts.compact.slice(component - 2, component + 1),
+    };
+    byId("linear-path-error").textContent = showing ? digits(distance(path.linear)) : "—";
+    byId("compact-path-error").textContent = showing ? digits(distance(path.compact)) : "—";
+    pathCanvas.setAttribute("aria-label", showing ? "3D path with the measured and forecast heel positions after 100 milliseconds."
+      : "3D path with both forecasts. The later measurement is hidden.");
+    if (pathMode) drawPath(path);
+    else chart(current);
     syncAddress();
     document.body.dataset.ready = "1";
   }
@@ -178,6 +212,21 @@
     showing = !showing;
     update();
   });
+  byId("path-view").addEventListener("touchend", event => {
+    const button = event.target.closest("button");
+    const touch = event.changedTouches[0];
+    if (!button || event.touches.length || !touch) return;
+    if (!button.contains(document.elementFromPoint(touch.clientX, touch.clientY))) return;
+    event.preventDefault();
+    button.click();
+  }, { passive: false });
+  for (const [id, usePath] of [["view-height", false], ["view-path", true]]) {
+    byId(id).addEventListener("click", () => {
+      if (pathMode === usePath) return;
+      pathMode = usePath;
+      update();
+    });
+  }
   const observer = new ResizeObserver(() => { if (current) chart(current); });
   observer.observe(canvas);
   window.addEventListener("hashchange", setAddress);
