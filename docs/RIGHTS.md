@@ -337,6 +337,20 @@ Hari Teja Kalidindi and Frédéric Crevecoeur released the code and data of *Tas
 
 Mayur Deshmukh, Aaron Tung, Junyi Li, Nikash Bhardwaj, Ademi Adeniji, Vincent Liu, Michael Cho and Jiafei Duan released RoboMoCap under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The model folder carries code, fitted settings and an invented example. The publisher provides the original recordings separately. [Source paper](https://arxiv.org/abs/2611.10994) · [Dataset and licence](https://huggingface.co/datasets/BitRobot/robomocap/tree/20adb80c474c163fe451b5c4f994b665b3234024) · [Model](../models/marker-geometry/)
 
+## Three more sources, behind the running pages and the auditory transfer test
+
+### Bath running recordings (the running pace, incline and stride pages)
+
+Josh Carter, Xi Chen, Dario Cazzola, Grant Trewartha and Ezio Preatoni released *Full Body Kinematics and Ground Reaction Forces of Fifty Heterogeneous Runners Completing Treadmill Running at Various Speeds and Gradients*, version 1, in the University of Bath Research Data Archive under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The archive asks users to cite the dataset as Carter, Chen, Cazzola, Trewartha and Preatoni (2024). The three pages take pelvis-marker heights from the first seconds of selected treadmill runs, forecast them 100 milliseconds ahead and publish aggregate errors. [Source recordings](https://doi.org/10.15125/BATH-01341) · [Published protocol](https://doi.org/10.7717/peerj.17896) · [Pace page](joint-alpha/missing-pelvis-markers/running-pace/) · [Incline page](joint-alpha/missing-pelvis-markers/running-incline/) · [Stride page](joint-alpha/missing-pelvis-markers/running-stride/)
+
+### Fukuchi running recordings (the running transfer, front gap and stride pages)
+
+Reginaldo Fukuchi, Claudiane Fukuchi and Marcos Duarte released *A public data set of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics* on figshare under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Version 1 names the second author Claudiane Arakaki Fukuchi. Its figshare record gives the citation Fukuchi, Fukuchi and Duarte (2017). The running transfer page scores forecasts on version 1 and the front gap page on version 5. The stride page learned its correction from version 1, and the Kuopio jogging and Melbourne walking pages apply a correction learned from these recordings. The pages publish aggregate errors. [Version 1](https://doi.org/10.6084/m9.figshare.4543435.v1) · [Version 5](https://doi.org/10.6084/m9.figshare.4543435.v5) · [Study article](https://doi.org/10.7717/peerj.3298) · [Transfer page](joint-alpha/missing-pelvis-markers/running-transfer/) · [Front gap page](joint-alpha/missing-pelvis-markers/stride-front-gap/)
+
+### Gerbil auditory nerve recordings (the touch transfer page)
+
+Amarins N. Heeringa released *Single-unit auditory nerve fibre responses of young-adult and aging gerbils* on Dryad and, converted to NWB files, on the DANDI Archive, under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The Dryad record gives the citation Heeringa (2025), and the DANDI record Heeringa (2024), version 0.241205.0959. The touch transfer page forecasts spike counts in 19 of the recorded gerbils and publishes aggregate losses. [Dryad deposit](https://doi.org/10.5061/dryad.qv9s4mwn4) · [DANDI version](https://doi.org/10.48324/dandi.001262/0.241205.0959) · [Data descriptor](https://doi.org/10.1038/s41597-024-03259-3) · [Page](touch-feedback/transfer/#auditory-transfer)
+
 ## One published model, behind the grip force timing page
 
 ### Qwen4-35B-A3B (the grip force timing page)
