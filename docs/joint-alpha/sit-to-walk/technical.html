@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelvis height forecasts as people rise from a chair · Technical · NeuroTranslation</title>
+<style>
+:root{font:17px/1.55 system-ui,sans-serif;color:#112f28;background:#f9faf4}
+body{margin:0} main{max-width:55rem;margin:auto;padding:2rem 1rem 4rem} h1{font-size:clamp(2rem,5.5vw,3.05rem);line-height:1.08;margin-block:1.1rem;max-width:15em}
+h2{font-size:1.35rem} p{max-width:70ch} a{color:inherit;text-underline-offset:.16em} details{margin-block:1rem}
+nav[aria-label="Study editions"]{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+summary{cursor:pointer;font-weight:650} a:focus-visible,summary:focus-visible{outline:3px solid #116454;outline-offset:4px}
+table{table-layout:fixed;border-collapse:collapse;margin:.8rem 0 1.25rem;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-size:.94rem;padding-bottom:.45rem}
+th,td{border-bottom:1px solid #bdcfc4;padding:.45rem .3rem;text-align:left;overflow-wrap:anywhere}
+th:first-child{width:74%} tbody th{font-weight:400}
+@media(forced-colors:active){th,td{border-color:CanvasText}}
+</style>
+</head>
+<body><main>
+<p><a href="../">NeuroTranslate 0.0 joint alpha</a></p>
+<nav aria-label="Study editions"><span aria-current="page">Technical</span><a href="./">Simple</a></nav>
+<h1>Pelvis height forecasts as people rise from a chair</h1>
+<p>Technical</p>
+<p>As each recorded person stood up from a chair, the pelvis rose, the feet pressed on the floor and the leg muscles became active. Camera tracking of four pelvis (hip) markers, floor force and muscle activity were used to forecast how far the pelvis would rise or fall in the next 100 ms. Every version was tested on the same 3,965 moments from 15 people kept out of training and model selection.</p>
+
+<h2>Floor force changed little; muscle activity raised the error</h2>
+<p>The attention model weights the parts of a short run of earlier measurements that help predict the next movement. With camera tracking alone it missed by <strong>1.93 mm</strong> on average. The record names this version as the strongest movement-only control on the validation people, and the paired comparisons below are measured against it. Each gives the mean change in error, the number of the 15 people whose error fell, and a 95% percentile interval from resampling the 15 people (bootstrap):</p>
+<ul>
+<li>Floor force: −0.002 mm, so less than 0.01 mm; lower for 10 people; −0.068 to +0.070 mm. The interval includes zero, so the value of floor force is unresolved for this forecast.</li>
+<li>Muscle activity: +0.087 mm; lower for 5 people; +0.011 to +0.160 mm. The interval excludes zero.</li>
+<li>Floor force and muscle activity: +0.044 mm; lower for 7 people; −0.037 to +0.127 mm. The interval includes zero.</li>
+</ul>
+<table><caption>Average absolute error across all matched forecasts</caption><thead><tr><th scope='col'>Forecast</th><th scope='col'>Error (mm)</th></tr></thead><tbody><tr><th scope='row'>Hold the last height</th><td>8.53</td></tr><tr><th scope='row'>Continue the recent rising or falling speed</th><td>4.57</td></tr><tr><th scope='row'>Linear fit · movement</th><td>2.18</td></tr><tr><th scope='row'>Attention model · movement</th><td>1.93</td></tr><tr><th scope='row'>Attention model · movement and floor force</th><td>1.93</td></tr><tr><th scope='row'>Attention model · movement and muscle activity</th><td>2.02</td></tr><tr><th scope='row'>Attention model · all three signals</th><td>1.98</td></tr></tbody></table>
+<p>Camera tracking alone did not give the lowest error: with floor force added the error was 0.002 mm lower, a difference the rounded table cannot show.</p>
+
+<details><summary>While the person was already rising</summary>
+<p>At 798 forecasts, the pelvis had already risen at least 5 mm over the preceding 50 milliseconds. The linear fit on camera tracking had the lowest average error in this subset. This check describes that part of the movement and the same test group. All three paired intervals include zero: floor force +0.010 mm (−0.208 to +0.244, lower for 10 people), muscle activity +0.180 mm (−0.077 to +0.453, lower for 7) and both +0.155 mm (−0.152 to +0.457, lower for 7).</p>
+<table><caption>Average absolute error during those 798 forecasts</caption><thead><tr><th scope='col'>Forecast</th><th scope='col'>Error (mm)</th></tr></thead><tbody><tr><th scope='row'>Hold the last height</th><td>27.52</td></tr><tr><th scope='row'>Continue the recent rising or falling speed</th><td>10.11</td></tr><tr><th scope='row'>Linear fit · movement</th><td>3.97</td></tr><tr><th scope='row'>Attention model · movement</th><td>4.17</td></tr><tr><th scope='row'>Attention model · movement and floor force</th><td>4.18</td></tr><tr><th scope='row'>Attention model · movement and muscle activity</th><td>4.35</td></tr><tr><th scope='row'>Attention model · all three signals</th><td>4.33</td></tr></tbody></table>
+</details>
+
+<details><summary>How the recordings and models were checked</summary>
+<p>Floor plates recorded the force against the ground. Sensors on one leg recorded electrical activity near eight muscles; these are muscle recordings, not nerve recordings, and the readings depend on muscle activation, sensor placement and how the signal was recorded. Each force window used earlier measurements. Muscle windows ended 50 ms sooner, because the separate muscle files carry sample rates and share the recorded start, without individual sample timestamps.</p>
+<p>The four attention versions each used a model with 11,553 adjustable numbers, trained from scratch in three runs; the record lists 640 training updates. Forty people supplied training examples and ten different people were used to choose how long to train. The remaining fifteen people, in 75 trials, supplied all the forecasts above. Each person counted equally, and each of their trials counted equally within their own result.</p>
+<p>The original archive includes filled-in camera tracks. A second decoder reproduced all 3,965 later position changes. On the 2,729 forecasts with positive camera-quality values (residuals) at both endpoints, muscle activity still gave a larger average error: 2.47 mm against 2.34 mm for camera tracking alone, and 2.41 mm with both added signals. On the 830 forecasts with positive residuals at every input position and both endpoints, the values were 2.64 mm against 2.47 mm. A further 75 forecasts fell past the end of their recording and had no later camera position to check.</p>
+<p>The findings describe one movement, one recording setup and healthy adults. The test compares earlier archived signals with a later marker position. It gives no estimate of live device delay or of the force produced by a single muscle.</p>
+</details>
+
+<p><a href="results.json" download>Download the aggregate results</a></p>
+<p>The recordings come from Chamalka Kenneth Perera and colleagues at Monash University Malaysia. <a href="https://doi.org/10.1038/s41597-024-03740-z">Recording methods</a> · <a href="https://doi.org/10.26180/24515092.v4">Source archive, version 4</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</main></body>
+</html>

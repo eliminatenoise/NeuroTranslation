@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What helps predict the rise from a chair? · NeuroTranslation</title>
+<title>Pelvis height forecasts as people rise from a chair · Simple · NeuroTranslation</title>
 <style>
 :root{font:17px/1.55 system-ui,sans-serif;color:#112f28;background:#f9faf4}
 body{margin:0} main{max-width:55rem;margin:auto;padding:2rem 1rem 4rem} h1{font-size:clamp(2rem,5.5vw,3.05rem);line-height:1.08;margin-block:1.1rem;max-width:15em}
 h2{font-size:1.35rem} p{max-width:70ch} a{color:inherit;text-underline-offset:.16em} details{margin-block:1rem}
+nav[aria-label="Study editions"]{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 summary{cursor:pointer;font-weight:650} a:focus-visible,summary:focus-visible{outline:3px solid #116454;outline-offset:4px}
 table{table-layout:fixed;border-collapse:collapse;margin:.8rem 0 1.25rem;width:100%;font-variant-numeric:tabular-nums}
 caption{text-align:left;font-size:.94rem;padding-bottom:.45rem}
@@ -16,25 +17,37 @@ th:first-child{width:74%} tbody th{font-weight:400}
 </style>
 </head>
 <body><main>
-<a href="../">NeuroTranslation studies</a>
-<h1>What helps predict the rise from a chair?</h1>
-<p>As you stand, your hips rise, your feet press on the floor, and your leg muscles become active. We used these three recordings to predict how far the hips would rise or fall in the next tenth of a second. Every version was tested on the same 3,965 moments from 15 people kept out of training and model selection.</p>
+<p><a href="../">NeuroTranslate 0.0 joint alpha</a></p>
+<nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+<h1>Pelvis height forecasts as people rise from a chair</h1>
+<p>Simple</p>
+<p>When the people in these recordings stood up from a chair, three things happened together: the pelvis (the bony ring at the hips) rose, the feet pressed on the floor, and the leg muscles became active. This study used recordings of all three to forecast how far the pelvis would rise or fall over the next tenth of a second (100 milliseconds). Every version of the forecast was tested on the same 3,965 moments from 15 people whose recordings were never used for training or for choosing between models.</p>
+<p>With camera tracking alone, the forecast missed by 1.93 mm on average. Adding floor force made no clear difference, and adding muscle activity made the forecast slightly worse.</p>
 
-<h2>The cameras did most of the work</h2>
-<p>The attention model used a short run of earlier measurements to weight the parts that helped predict the next movement. It missed by <strong>1.93 mm</strong> on average with camera tracking alone. Floor force changed that error by less than 0.01 mm. Adding only muscle activity increased it by 0.09 mm. Adding both increased it by 0.04 mm.</p>
+<h2>Floor force changed little; muscle activity raised the error</h2>
+<p>The forecasts came from an attention model. It looks at a short run of earlier measurements and learns which parts of that run help most to predict the next movement. Using camera tracking of four markers on the pelvis (hip) alone, it missed the real movement by <strong>1.93 mm</strong> on average. The results file names this camera-only version as the strongest movement-only option on the validation people, a separate group used for choosing models, so the other versions are compared with it.</p>
+<p>Each comparison below asks how much the average miss changed when another kind of recording was added. Each comes with three numbers: the average change, how many of the 15 people got a smaller miss, and a range. The range comes from repeating the calculation many times on groups of people drawn at random from the 15, with repeats allowed (a method called the bootstrap). The middle 95% of those repeats gives the range. If the range includes zero, the data cannot tell whether the change helped or harmed. If the whole range lies above zero, the added recording made the forecast worse in this test.</p>
+<ul>
+<li><strong>Floor force added:</strong> the average miss changed by −0.002 mm, less than one hundredth of a millimetre. 10 of the 15 people got a smaller miss. The range runs from 0.068 mm smaller to 0.070 mm larger. Zero lies inside it, so whether floor force helps this forecast is still unresolved.</li>
+<li><strong>Muscle activity added:</strong> the average miss grew by 0.087 mm. Only 5 of the 15 people got a smaller miss. The range runs from 0.011 mm to 0.160 mm larger. The whole range lies above zero, so in this test the muscle activity made the forecast slightly worse.</li>
+<li><strong>Both added:</strong> the average miss grew by 0.044 mm. 7 of the 15 people got a smaller miss. The range runs from 0.037 mm smaller to 0.127 mm larger. Zero lies inside it, so the result is unclear.</li>
+</ul>
+<p>The table gives the average miss of every version, in millimetres. Two rules that need no training come first. “Hold the last height” assumes the pelvis stays where it is. “Continue the recent rising or falling speed” assumes it keeps moving as it just was. The linear fit multiplies each camera reading by a learned weight and adds the results. The last four rows are the attention model with different recordings.</p>
 <table><caption>Average absolute error across all matched forecasts</caption><thead><tr><th scope='col'>Forecast</th><th scope='col'>Error (mm)</th></tr></thead><tbody><tr><th scope='row'>Hold the last height</th><td>8.53</td></tr><tr><th scope='row'>Continue the recent rising or falling speed</th><td>4.57</td></tr><tr><th scope='row'>Linear fit · movement</th><td>2.18</td></tr><tr><th scope='row'>Attention model · movement</th><td>1.93</td></tr><tr><th scope='row'>Attention model · movement and floor force</th><td>1.93</td></tr><tr><th scope='row'>Attention model · movement and muscle activity</th><td>2.02</td></tr><tr><th scope='row'>Attention model · all three signals</th><td>1.98</td></tr></tbody></table>
-<p>For floor force, the estimated difference ranged from 0.07 mm lower to 0.07 mm higher when the 15 people were resampled. The study leaves the value of floor force unresolved for this forecast.</p>
+<p>The table rounds to two decimals, so the camera-only version and the version with floor force both show 1.93 mm. Before rounding, the version with floor force was 0.002 mm lower, so camera tracking alone was not quite the lowest.</p>
 
 <details><summary>While the person was already rising</summary>
-<p>At 798 forecasts, the hips had already risen at least 5 mm over the preceding 50 milliseconds. The simple linear model had the lowest average error in this subset. This check describes that part of the movement and the same test group.</p>
+<p>This check looks only at the 798 forecasts made when the pelvis had already risen at least 5 mm in the previous 50 milliseconds, the part of the movement where the person is clearly on the way up. It uses the same 15 test people. In this part of the movement the simple linear fit had the lowest average miss.</p>
+<p>The same three comparisons were made here. Floor force changed the average miss by +0.010 mm (range 0.208 mm smaller to 0.244 mm larger; 10 people got a smaller miss). Muscle activity changed it by +0.180 mm (range 0.077 mm smaller to 0.453 mm larger; 7 people smaller). Both together changed it by +0.155 mm (range 0.152 mm smaller to 0.457 mm larger; 7 people smaller). All three ranges include zero, so none of these changes is clear in this part of the movement.</p>
 <table><caption>Average absolute error during those 798 forecasts</caption><thead><tr><th scope='col'>Forecast</th><th scope='col'>Error (mm)</th></tr></thead><tbody><tr><th scope='row'>Hold the last height</th><td>27.52</td></tr><tr><th scope='row'>Continue the recent rising or falling speed</th><td>10.11</td></tr><tr><th scope='row'>Linear fit · movement</th><td>3.97</td></tr><tr><th scope='row'>Attention model · movement</th><td>4.17</td></tr><tr><th scope='row'>Attention model · movement and floor force</th><td>4.18</td></tr><tr><th scope='row'>Attention model · movement and muscle activity</th><td>4.35</td></tr><tr><th scope='row'>Attention model · all three signals</th><td>4.33</td></tr></tbody></table>
 </details>
 
 <details><summary>How the recordings and models were checked</summary>
-<p>Floor plates recorded the force against the ground. Sensors on one leg recorded electrical activity near eight muscles. Their electrical readings depend on muscle activation, sensor placement and how the signal was recorded. Each force window used earlier measurements. Muscle windows ended 50 ms sooner because the separate muscle files carry sample rates and share the recorded start, without individual sample timestamps.</p>
-<p>The four attention versions each used a model with 11,553 adjustable numbers, trained from scratch in three runs. Forty people supplied training examples and ten different people were used to choose how long to train. The fifteen remaining people supplied all the forecasts above. Each person counted equally, and each of their trials counted equally within their own result.</p>
-<p>The original archive includes filled-in camera tracks. A second decoder reproduced all 3,965 later position changes. Restricting the comparison to 2,729 forecasts with positive camera-quality records at both endpoints still gave a larger average error with muscle activity. A further 75 forecasts fell past the end of their recording and had no later camera position to check.</p>
-<p>The findings describe one movement, one recording setup and healthy adults. The test concerns earlier archived signals and a later marker position. It gives no estimate of live device delay or the force produced by a single muscle.</p>
+<p><strong>The recordings.</strong> Cameras tracked four markers on the pelvis. Floor plates recorded how hard the feet pushed against the ground. Sensors on one leg recorded electrical activity near eight muscles. These are muscle recordings, not recordings from nerves, and their readings depend on how strongly the muscle is activated, where the sensor sits and how the signal was recorded.</p>
+<p><strong>Timing.</strong> Every forecast used only measurements from before the moment of the forecast. For force, each window of measurements ended at that moment. For muscle activity, each window ended 50 milliseconds sooner. The muscle readings are stored in separate files that give a sample rate and a shared starting time but no time stamp for each reading. That is why the muscle windows end 50 milliseconds sooner.</p>
+<p><strong>The models.</strong> Four versions of the attention model were built, each with 11,553 adjustable numbers. Each version was trained from the beginning three separate times; the results file lists 640 training updates. Training examples came from 40 people. Ten different people were used to decide how long to train. The remaining 15 people, recorded in 75 trials, supplied every forecast on this page. Each person counted the same in the averages, and within each person each trial counted the same.</p>
+<p><strong>Checks on the camera data.</strong> The original archive includes camera tracks where gaps were filled in. A second program for reading the files (a second decoder) reproduced all 3,965 later position changes. The archive also stores a camera-quality number, called a residual, for each marker position. Keeping only the 2,729 forecasts whose residual was positive at both the start and the end of the 100 milliseconds, muscle activity still gave a larger average miss: 2.47 mm against 2.34 mm for camera tracking alone, and 2.41 mm with both added recordings. Keeping only the 830 forecasts with positive residuals at every earlier position used and at both ends gave 2.64 mm against 2.47 mm. Another 75 forecasts fell after the end of their recording, so there was no later camera position to check them against.</p>
+<p><strong>Limits.</strong> The findings describe one movement, one recording setup and healthy adults. The test compares earlier stored signals with a later marker position. It does not estimate the delay a live device would add, or the force produced by any single muscle.</p>
 </details>
 
 <p><a href="results.json" download>Download the aggregate results</a></p>
