@@ -101,6 +101,8 @@ export function createOfflineSpeech(win) {
     stopCapture() {
       const {audio, audioNode, input, mute, stream} = this;
       this.stream = this.audio = this.audioNode = this.input = this.mute = null;
+      this.captureEvents?.abort();
+      this.captureEvents = null;
       if (audioNode) {
         audioNode.port.onmessage = null;
         audioNode.port.close();
@@ -148,6 +150,18 @@ export function createOfflineSpeech(win) {
           return;
         }
         this.stream = stream;
+        const tracks = stream.getAudioTracks();
+        if (!tracks.some(track => track.readyState === 'live')) {
+          this.fail('audio-capture');
+          return;
+        }
+        const captureEvents = this.captureEvents = new AbortController();
+        const lostCapture = () => {
+          if (this.stream === stream) this.fail('audio-capture');
+        };
+        const options = {once:true, signal:captureEvents.signal};
+        stream.addEventListener('inactive', lostCapture, options);
+        for (const track of tracks) track.addEventListener('ended', lostCapture, options);
         this.timer = win.setTimeout(() => this.finishListening(), LISTEN_TIMEOUT_MS);
         await audio.audioWorklet.addModule(asset('pcm.js'));
         if (this.finished) return;

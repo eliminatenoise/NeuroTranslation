@@ -103,7 +103,7 @@ const gloveRecording = optionalModule('./joint/glove/recording.mjs');
 
 export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume, getBodyMap, hasAvatarRig, getLatestTake, replayTake, replayTakes, canReplayArchive, runJointGoal, askTouch, openMovementForecast, openHandCue, openGlovePractice, openPersonalHand, openPointView, latestPersonalReplay, takeRecorderInstruction = 'Press C to open the recorder.' }) {
   const win = dialog.ownerDocument.defaultView;
-  const field = dialog.querySelector('input');
+  const field = dialog.querySelector('textarea, input');
   const message = dialog.querySelector('[role=status]');
   const form = dialog.querySelector('form');
   const sidePicker = form.querySelector('[data-command-sides]');
@@ -819,6 +819,11 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
   on(trigger, 'click', open);
   on(close, 'click', () => dismiss());
   on(form, 'submit', submit);
+  if (field.tagName === 'TEXTAREA') on(field, 'keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+    event.preventDefault();
+    if (!event.repeat) form.querySelector('button[type=submit]').click();
+  });
   if (sidePicker) on(sidePicker, 'click', event => {
     const button = event.target.closest('button[data-command-side]');
     if (!button || sidePicker.hidden) return;
@@ -842,6 +847,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     field.focus();
     field.setSelectionRange(0, 0);
     field.scrollLeft = 0;
+    field.scrollTop = 0;
   });
   on(field, 'input', () => {
     // A typed edit owns the draft, even if the browser still has a voice result queued.

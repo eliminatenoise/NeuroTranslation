@@ -196,7 +196,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-forecast-camera-focus-20261209/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-forecast-camera-focus-20261209/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-command-box-voice-20261210/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-command-box-voice-20261210/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
@@ -241,7 +241,7 @@ Tap **Command** to enter a movement or **Recorder** to follow your movement. Cho
 
 If you use **Tab** to reach a button at the top of the game, you can press **F** to open the Command box or **C** to open the motion recorder from there. Press **Escape** to close either panel and return to the game view.
 
-1. Press **F** while playing or tap **Command** to open the Command box. Type a movement such as **bend my right elbow**, or open **Browse movements**. Choose an area, such as **Ankle and toes**, then choose **Left** or **Right**. Select a movement to put its words in the box. You can change the words before you choose **Move** or press **Enter** to make the body move.
+1. Press **F** while playing or tap **Command** to open the Command box. Type a movement such as **bend my right elbow**, or open **Browse movements**. Choose an area, such as **Ankle and toes**, then choose **Left** or **Right**. Select a movement to put its words in the box. You can change the words before you choose **Move** or press **Enter** to make the body move. Long commands wrap onto the next line. Scroll inside the box to read more.
 2. To move both sides, enter **point both feet down**. To move different parts together, enter **raise both arms while bending both knees**. You can select either example to fill the box, then choose **Move**. Watch the player and mirror move and the matching areas of the motor strip light up.
 3. Use **then** to move in order. For example, enter **bend my left knee then bend my right knee**. You can join up to four steps. The game shows the current step. A movement key or a new command ends the remaining steps.
 4. To do the movement again from the body’s current pose, press **F**, choose **Repeat last virtual command**, then choose **Move**. This also works for a sequence. For a saved recording, use **replay my take**.

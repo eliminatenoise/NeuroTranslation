@@ -3,7 +3,8 @@
 .ns-action-chat::backdrop { background:#03080e40 }
 .ns-action-chat label { font-weight:700; font-size:1.2rem }
 .ns-action-chat p { margin:.4rem 0 .75rem }
-.ns-action-chat input { box-sizing:border-box; display:block; width:100%; font:inherit; padding:.65rem; border:1px solid #8897a6; border-radius:.3rem; background:#fff; color:#132230 }
+.ns-action-chat input, .ns-action-chat textarea#ns-chat-input { box-sizing:border-box; display:block; width:100%; font:inherit; padding:.65rem; border:1px solid #8897a6; border-radius:.3rem; background:#fff; color:#132230 }
+.ns-action-chat textarea#ns-chat-input { resize:none; overflow-wrap:anywhere }
 .ns-action-chat menu { display:flex; flex-wrap:wrap; gap:.55rem; padding:0; margin:.75rem 0 0 }
 .ns-action-chat button { font:inherit; padding:.4rem .75rem; color:inherit; background:#243746; border:1px solid #7493a8; border-radius:.35rem; cursor:pointer }
 .ns-action-chat button[type=submit] { color:#10202a; background:#b8e5ff; font-weight:650 }
