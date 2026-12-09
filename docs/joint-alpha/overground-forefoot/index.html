@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How far does the forefoot move in 100 milliseconds? · NeuroTranslation</title>
+<title>Forefoot height forecasts during overground walking · Simple · NeuroTranslation</title>
 <style>
   :root{font:17px/1.55 system-ui,sans-serif;color:#16362f;background:#f9faf4}
   body{margin:0} main{max-width:58rem;margin:auto;padding:1.75rem 1rem 4rem}
@@ -14,24 +14,39 @@
   td,th{border-bottom:1px solid #c6d5cc;text-align:left;padding:.35rem .3rem;overflow-wrap:anywhere;font-weight:400}
   th:first-child{width:77%} thead th{font-weight:700}
   a{color:inherit;text-underline-offset:.16em} a:focus-visible,summary:focus-visible{outline:3px solid #2d6a56;outline-offset:3px}
+  nav[aria-label="Study editions"]{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
   @media(forced-colors:active){td,th{border-color:CanvasText}}
 </style>
 </head><body><main>
-<small>NeuroTranslation</small>
-<h1>How far does the forefoot move in 100 milliseconds?</h1>
-<p>Use 200 milliseconds of earlier recordings to predict the change in height at the front of the right foot.
-The cameras supply the earlier and later marker positions. The floor plates measure the vertical load.
-Electrodes on the legs measure muscle voltage. The four confirmation participants were kept outside model selection.</p>
+<p><a href="../">NeuroTranslate 0.0 joint alpha</a></p>
+<nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+<h1>Forefoot height forecasts during overground walking</h1>
+<p>Simple</p>
+<p>In these recordings people walked across the floor of a laboratory at set speeds. Each forecast looks back at the last 200 milliseconds of recordings and predicts how much the front of the right foot will rise or fall over the next 100 milliseconds (one tenth of a second).
+In both speed ranges, a small model trained on these walking recordings had a smaller error than Inkling 2 Mini, a separately released model that had been trained beforehand on other data. It did so for each of the three people with complete recordings.</p>
+
+<h2>What was recorded</h2>
+<p>Three kinds of measurement ran at the same time:</p>
+<ul>
+<li>Cameras followed small markers on the body. They supply both the earlier positions the forecast starts from and the later position of the front of the right foot that the forecast is checked against.</li>
+<li>Plates in the floor measured the downward load of each step.</li>
+<li>Electrodes on the legs measured the voltage produced by the muscles. These are muscle recordings, not recordings from nerves.</li>
+</ul>
+<p>The people were split into groups. The validation participants were the group used to choose between models. The four confirmation participants were kept out of all model choices, and every result on this page comes from them.</p>
+
+<h2>The two models compared</h2>
+<p>The first model is a small attention model that learned from these walking recordings. An attention model can give more weight to some earlier moments than to others when it makes a forecast. The model chosen on the validation participants used all three kinds of recording: movement, force and muscle voltage.</p>
+<p>The second is Inkling 2 Mini, a pretrained model released separately by Thinking Machines Lab (<a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">model card</a>). Pretrained means it had already learned from other data before this study. Here its weights were kept fixed: it turned the same earlier measurements into a list of numbers, and a simple linear model, fitted to these walks, turned those numbers into the forecast.</p>
+<p>The error of a forecast is how far it missed the measured change in height, in millimetres. A smaller error means a closer forecast.</p>
 
 <section>
   <h2>Familiar speeds · 1.5 to 3.5 km/h</h2>
-  <p><strong>5.96 mm</strong> for the strongest validation-selected model and
-  <strong>11.23 mm</strong> for Inkling.
-  Both used the same 2,186 forecasts from 3 people whose motion,
-  force and muscle recordings were available.</p>
-  <p>The attention model trained with movement alone averaged 5.44 mm on those forecasts.</p>
-  <p>Inkling's error minus the selected model's error for each person was
-  +5.06 mm, +7.97 mm, +2.79 mm. Positive values mean larger errors for Inkling.</p>
+  <p>Familiar speeds are the walking speeds from 1.5 to 3.5 km/h. At these speeds the model chosen on the validation participants missed by <strong>5.96 mm</strong> on average, and Inkling 2 Mini missed by <strong>11.23 mm</strong>.
+  Both were scored on the same 2,186 forecasts from 3 people, the people for whom all three kinds of recording were available.</p>
+  <p>The same attention model given movement alone did even better on those forecasts: 5.44 mm. So on these forecasts the version with force and muscle recordings was not closer than the version with movement alone.</p>
+  <p>For each of the three people, Inkling’s error minus the chosen model’s error was
+  +5.06 mm, +7.97 mm and +2.79 mm. A positive value means Inkling missed by more, so Inkling had the larger error for every person.</p>
+  <p>The first list below gives every method scored on those 2,186 forecasts. The second widens the check to all available outcomes: the 3,017 of 3,484 forecasts that had usable marker positions at both ends, from 4 people. It gives only the two linear models that use movement, or movement and force.</p>
   <details><summary>See every comparison on those forecasts</summary><table><thead><tr><th>Forecast</th><th>Error (mm)</th></tr></thead><tbody><tr><th scope='row'>Trained attention · movement</th><td>5.44</td></tr><tr><th scope='row'>Trained attention · all three signals</th><td>5.96</td></tr><tr><th scope='row'>Random features · all three signals</th><td>7.57</td></tr><tr><th scope='row'>Linear model · movement and force</th><td>9.23</td></tr><tr><th scope='row'>Linear model · movement</th><td>9.28</td></tr><tr><th scope='row'>Linear model · all three signals</th><td>9.52</td></tr><tr><th scope='row'>Frozen Inkling 2 Mini · all three signals</th><td>11.23</td></tr><tr><th scope='row'>Continue the recent vertical speed</th><td>12.22</td></tr><tr><th scope='row'>Hold the last height</th><td>15.41</td></tr></tbody></table></details>
   <details><summary>See the movement and force forecasts on all available outcomes</summary>
   <p>3,017 of 3,484 forecasts had two usable marker endpoints
@@ -39,29 +54,35 @@ Electrodes on the legs measure muscle voltage. The four confirmation participant
 </section>
 <section>
   <h2>Reserved speeds · 1 and 4 km/h</h2>
-  <p><strong>5.36 mm</strong> for the strongest validation-selected model and
-  <strong>10.06 mm</strong> for Inkling.
-  Both used the same 843 forecasts from 3 people whose motion,
-  force and muscle recordings were available.</p>
-  <p>The attention model trained with movement alone averaged 5.32 mm on those forecasts.</p>
-  <p>Inkling's error minus the selected model's error for each person was
-  +3.49 mm, +6.09 mm, +4.54 mm. Positive values mean larger errors for Inkling.</p>
+  <p>The reserved speeds, 1 km/h and 4 km/h, are reported separately from the familiar speeds. Here the chosen model missed by <strong>5.36 mm</strong> on average and Inkling 2 Mini by <strong>10.06 mm</strong>,
+  on the same 843 forecasts from 3 people with all three kinds of recording.</p>
+  <p>Again, the attention model given movement alone was slightly closer: 5.32 mm.</p>
+  <p>Inkling’s error minus the chosen model’s error was
+  +3.49 mm, +6.09 mm and +4.54 mm for the three people, so Inkling again had the larger error for every person.</p>
+  <p>The wider check used 1,209 of the 1,405 forecasts, from 4 people.</p>
   <details><summary>See every comparison on those forecasts</summary><table><thead><tr><th>Forecast</th><th>Error (mm)</th></tr></thead><tbody><tr><th scope='row'>Trained attention · movement</th><td>5.32</td></tr><tr><th scope='row'>Trained attention · all three signals</th><td>5.36</td></tr><tr><th scope='row'>Random features · all three signals</th><td>8.87</td></tr><tr><th scope='row'>Frozen Inkling 2 Mini · all three signals</th><td>10.06</td></tr><tr><th scope='row'>Linear model · movement and force</th><td>11.04</td></tr><tr><th scope='row'>Linear model · movement</th><td>11.05</td></tr><tr><th scope='row'>Linear model · all three signals</th><td>11.08</td></tr><tr><th scope='row'>Continue the recent vertical speed</th><td>11.40</td></tr><tr><th scope='row'>Hold the last height</th><td>11.47</td></tr></tbody></table></details>
   <details><summary>See the movement and force forecasts on all available outcomes</summary>
   <p>1,209 of 1,405 forecasts had two usable marker endpoints
   from 4 people.</p><table><thead><tr><th>Forecast</th><th>Error (mm)</th></tr></thead><tbody><tr><th scope='row'>Linear model · movement and force</th><td>11.34</td></tr><tr><th scope='row'>Linear model · movement</th><td>11.35</td></tr></tbody></table></details>
 </section>
-<h2>What went into the comparison?</h2>
-<p>The small attention model learned from the walking recordings. Inkling 2 Mini converted the same set of
-earlier measurements into numeric features using fixed weights. A fitted linear model used those features
-to estimate the later height change. The model choices were fixed using validation participants, and the
-confirmation forecasts were saved before the later marker positions were checked.</p>
-<p>The recordings come from steady overground walking at prescribed speeds. Each person has equal weight,
-with equal weight for the speeds and trials they contribute. The force plates were zeroed during a checked
-unloaded interval at the start of each trial. Target marker coordinates were compared across the two
-export formats. Missing outcomes remain visible in the counts above.</p>
-<p>These are archived recordings. The source includes gap filling, and the study addresses this task,
-this set of sensors and this population. It leaves live data arrival and other movement tasks untested.</p>
+
+<h2>How to read the lists</h2>
+<ul>
+<li><strong>Trained attention</strong>: the small attention model, given movement alone or all three kinds of recording.</li>
+<li><strong>Random features · all three signals</strong>: a comparison scored on the same forecasts as the other rows. The results file gives no further detail about how it was built.</li>
+<li><strong>Linear model</strong>: a model that multiplies each reading by a learned weight and adds the results, given movement, movement and force, or all three.</li>
+<li><strong>Frozen Inkling 2 Mini</strong>: Inkling 2 Mini with its weights kept fixed, as described above.</li>
+<li><strong>Continue the recent vertical speed</strong>: assumes the front of the foot keeps rising or falling at its latest speed.</li>
+<li><strong>Hold the last height</strong>: assumes the foot does not move up or down at all.</li>
+</ul>
+
+<h2>How the comparison was kept fair</h2>
+<p>The model choices were fixed using the validation participants before the final check. The forecasts for the confirmation participants were saved before anyone looked at where their markers actually went.</p>
+<p>The recordings come from steady walking across the floor at speeds the participants were asked to keep. Each person counts the same in the averages, and so do the speeds and walking trials each person contributes.</p>
+<p>The floor plates were set to zero at the start of each trial, during a moment when nothing was standing on them, and that moment was checked. The marker coordinates the forecasts are checked against were compared between the two file formats the recordings were released in, the C3D recordings and the text exports linked below. Forecasts with missing outcomes still appear in the counts, so it stays visible how many could not be scored.</p>
+
+<h2>Limits</h2>
+<p>These are stored recordings, and the original source includes gap filling: stretches where a marker was not seen were filled in. The results apply to this walking task, these sensors and these people. Forecasting live, as new readings arrive, and other kinds of movement have not been tested.</p>
 <p><a href="results.json" download>Download the aggregate results</a></p>
 <p><small>Recordings by Luís Moreira, Joana Figueiredo, Pedro Fonseca, João P. Vilas-Boas and Cristina P. Santos.
 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8041842/">Recording methods</a> ·
