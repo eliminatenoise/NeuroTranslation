@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An experimental NeuroTranslation comparison of what brain signals add to a 100-millisecond wheel forecast.">
+  <title>Brain spikes in a 100-millisecond wheel forecast · Technical · NeuroTranslation</title>
+  <style>
+    :root { color-scheme: light; font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #203538; background: #f5f6f2; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(50rem, calc(100% - 2rem)); margin: 1.7rem auto 3rem; }
+    nav { margin-bottom: 1rem; }
+    a { color: #075d52; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #a43b12; outline-offset: 3px; }
+    header { border-top: .35rem solid #1b4647; padding-top: 1rem; }
+    h1, h2 { color: #173d40; line-height: 1.12; letter-spacing: -.032em; }
+    h1 { margin: 0 0 .6rem; font-size: clamp(2.3rem, 7vw, 4.15rem); }
+    h2 { margin: 0 0 .75rem; font-size: clamp(1.5rem, 4.5vw, 2rem); }
+    p { margin: 0 0 .8rem; max-width: 72ch; }
+    .lead { font-size: clamp(1.06rem, 2.2vw, 1.19rem); }
+    section { margin-top: 1.35rem; padding-top: 1.15rem; border-top: 1px solid #b9c7c4; }
+    .result { padding: .75rem .9rem; border-left: .27rem solid #1b6960; background: #e6eee8; }
+    table { width: 100%; border-collapse: collapse; font-size: clamp(.84rem, 2.5vw, 1rem); }
+    caption { text-align: left; font-weight: 650; margin-bottom: .35rem; }
+    th, td { border-bottom: 1px solid #b9c7c4; padding: .4rem .43rem; }
+    th { text-align: left; }
+    thead { background: #e5eae4; }
+    thead th:not(:first-child), td { text-align: right; font-variant-numeric: tabular-nums; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: .45rem .85rem; margin: .65rem 0 1rem; }
+    dt { font-weight: 650; }
+    dd { margin: 0; }
+    ul { margin: .6rem 0 1rem; padding-left: 1.1rem; }
+    li { margin: .32rem 0; }
+    .download { display: inline-block; padding: .5rem .72rem; border-radius: .2rem; background: #173d40; color: #fff; font-weight: 650; }
+    @media (max-width: 26rem) { th, td { padding-inline: .28rem; } dl { display: block; } dd { margin-bottom: .5rem; } }
+    nav[aria-label="Study editions"] { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Parent page"><a href="../">NeuroTranslate 0.0 joint alpha</a></nav>
+    <header>
+      <nav aria-label="Study editions"><span aria-current="page">Technical</span><a href="./">Simple</a></nav>
+      <h1>Brain spikes in a 100-millisecond wheel forecast</h1>
+      <p>Technical</p>
+      <p class="lead">A patterned patch appears on a screen, and the mouse turns a small wheel with its front paws to bring the patch to the centre. A probe records spikes, brief electrical signals in the brain. This exploratory comparison measures how much spikes add to a forecast of the next 100 milliseconds of wheel turning when the wheel’s recent movement is already known.</p>
+      <p class="result">On the three test mice, adding spikes from the forecast trial made both fitted models slightly less accurate on average. Both did better with the wheel and screen cue alone, or with spikes borrowed from another trial. The attention model did improve with same-trial spikes on the two validation mice.</p>
+    </header>
+
+    <section aria-labelledby="scores">
+      <h2 id="scores">Forecast errors in the validation and test groups</h2>
+      <p>Mice were split into three groups. Six mice supplied 1,395 trials to fit the models. Two separate mice, the validation group, supplied 458 trials for an earlier check used to compare models. Three more mice supplied 697 trials for the final test. Each mouse had equal weight when fitting the models and when averaging errors within its group. In the test set, the recorded wheel angle changed in 671 trials and stayed the same between the two readings in 26.</p>
+      <p>Two fitted models were compared. Ridge, a linear model, learns a weight for each input. Attention learns how much to draw from each earlier time block. Two reference guesses need no fitting: the wheel stays still, or the wheel repeats its last 100 milliseconds of change. Each miss is the absolute difference between forecast and recorded angle change, in radians (1 radian is about 57.3 degrees); the table gives the mean.</p>
+      <table>
+        <caption>Mean absolute error in wheel angle change, in radians. Lower is better.</caption>
+        <thead><tr><th scope="col">Forecast</th><th scope="col">Validation</th><th scope="col">Test</th></tr></thead>
+        <tbody>
+          <tr data-method="still_wheel"><th scope="row">Wheel stays still</th><td>0.097016</td><td>0.158556</td></tr>
+          <tr data-method="repeat_recent_change"><th scope="row">Repeat recent change</th><td>0.103303</td><td>0.100312</td></tr>
+          <tr data-method="ridge_wheel_and_cue"><th scope="row">Ridge with wheel and cue</th><td>0.068971</td><td>0.057516</td></tr>
+          <tr data-method="ridge_wheel_cue_and_aligned_spikes"><th scope="row">Ridge with same-trial spikes</th><td>0.069246</td><td>0.057817</td></tr>
+          <tr data-method="ridge_wheel_cue_and_other_trial_spikes"><th scope="row">Ridge with other-trial spikes</th><td>0.070592</td><td>0.057338</td></tr>
+          <tr data-method="attention_wheel_and_cue"><th scope="row">Attention with wheel and cue</th><td>0.086394</td><td>0.073337</td></tr>
+          <tr data-method="attention_wheel_cue_and_aligned_spikes"><th scope="row">Attention with same-trial spikes</th><td>0.080776</td><td>0.076258</td></tr>
+          <tr data-method="attention_wheel_cue_and_other_trial_spikes"><th scope="row">Attention with other-trial spikes</th><td>0.086013</td><td>0.075169</td></tr>
+        </tbody>
+      </table>
+      <p>Every fitted model had lower error than both reference guesses in both groups. On test, the three ridge rows lie within 0.000479 radians of one another (under 0.03 degrees), against ridge errors near 0.0575 radians (about 3.3 degrees). Attention with same-trial spikes is 0.002921 radians above attention with wheel and cue. The summary data give no interval or per-mouse spread, so these differences are reported as slight and nothing more.</p>
+    </section>
+
+    <section aria-labelledby="timing">
+      <h2 id="timing">What the forecasts could see</h2>
+      <p>Time zero is 250 milliseconds after the recorded go cue, the sound that cued the mouse to respond. Every fitted model saw the wheel’s recent motion, how old the last wheel readings were, and the screen cue: which side the patch appeared on and how clearly it stood out (its contrast).</p>
+      <dl>
+        <dt>−220 to −20 ms</dt><dd>Spikes, counted in 20-millisecond blocks, and the share of qualified units that fired (the qualification rules are not given in the summary data). A 20-millisecond gap on the stored clock separates the last block from the forecast start.</dd>
+        <dt>−200 to 0 ms</dt><dd>Wheel history in 20-millisecond steps up to the forecast start.</dd>
+        <dt>0 to +100 ms</dt><dd>Target: change in wheel angle. For scoring, take the last recorded angle at or before each endpoint and subtract the starting angle from the ending angle.</dd>
+      </dl>
+      <p>Timing control: the spike counts were replaced with those of another trial in the same recording that had the same screen side and contrast and a last wheel reading in the same age range. The forecast trial kept its own wheel history and cue.</p>
+    </section>
+
+    <section aria-labelledby="scope">
+      <h2 id="scope">Where the test applies</h2>
+      <p>One planned validation session recorded conflicting wheel angles at the same timestamps and was left out. The three test mice came from labs represented during training, so the test does not cover recordings from a new lab. The test used stored recordings; the 20-millisecond gap was a rule for selecting signals from them. Live delivery time, and whether spikes cause the wheel movement, are separate questions.</p>
+      <ul>
+        <li><a href="../probe-wheel-clock/">The separate check of the probe and wheel clocks</a></li>
+        <li><a href="regional/">Brain location in the wheel forecast, tested on a new group of mice</a></li>
+        <li><a href="early/">A forecast that starts 50 milliseconds after the go cue, while the wheel is quiet</a></li>
+        <li><a href="onset/">A pilot that predicts the first measurable wheel turn</a></li>
+        <li><a href="calibration/">Wheel forecasts that learn from completed trials</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Data and methods</h2>
+      <ul>
+        <li><a href="https://doi.org/10.1038/s41586-025-09235-0">International Brain Laboratory study</a> and <a href="https://registry.opendata.aws/ibl-brain-wide-map/">open Brain Wide Map data (CC BY 4.0)</a></li>
+        <li><a href="https://docs.internationalbrainlab.org/notebooks_external/docs_wheel_moves.html">Wheel recording methods</a>, <a href="https://docs.internationalbrainlab.org/_modules/ibllib/io/extractors/ephys_fpga.html">trial and wheel extraction code</a>, and <a href="https://github.com/int-brain-lab/paper-brain-wide-map/blob/main/data_loading_examples.py">IBL data-loading examples</a></li>
+      </ul>
+      <p><a class="download" download="probe-wheel-forecast-results.json" href="results.json">Download the summary data (JSON)</a></p>
+    </section>
+  </main>
+</body>
+</html>

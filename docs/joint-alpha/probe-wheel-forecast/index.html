@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An experimental NeuroTranslation comparison of what brain signals add to a 100-millisecond wheel forecast.">
-  <title>Do spikes help forecast the wheel? · NeuroTranslation</title>
+  <title>Brain spikes in a 100-millisecond wheel forecast · Simple · NeuroTranslation</title>
   <style>
     :root { color-scheme: light; font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #203538; background: #f5f6f2; }
     *, *::before, *::after { box-sizing: border-box; }
@@ -34,21 +34,36 @@
     li { margin: .32rem 0; }
     .download { display: inline-block; padding: .5rem .72rem; border-radius: .2rem; background: #173d40; color: #fff; font-weight: 650; }
     @media (max-width: 26rem) { th, td { padding-inline: .28rem; } dl { display: block; } dd { margin-bottom: .5rem; } }
+    nav[aria-label="Study editions"] { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
   </style>
 </head>
 <body>
   <main>
-    <nav aria-label="Parent page"><a href="../">Back to NeuroTranslate 0.0 joint alpha</a></nav>
+    <nav aria-label="Parent page"><a href="../">NeuroTranslate 0.0 joint alpha</a></nav>
     <header>
-      <h1>Do spikes help forecast the wheel?</h1>
-      <p class="lead">A patterned patch appears on a screen. The mouse turns a small wheel with its front paws to bring the patch to the centre. A probe records brief electrical signals in the brain, called spikes. If we already know what the wheel has just done, how much do those spikes help us predict its next turn?</p>
-      <p class="result">On the three test mice, adding spikes from the forecast trial made both models slightly less accurate on average. Both did better with the wheel and screen cue alone, or with spikes borrowed from another trial. The attention model did improve on the two validation mice.</p>
+      <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+      <h1>Brain spikes in a 100-millisecond wheel forecast</h1>
+      <p>Simple</p>
+      <p class="lead">In this task a mouse looks at a screen. A patterned patch appears on it, and the mouse turns a small wheel with its front paws to bring the patch to the centre. Meanwhile a probe in the mouse’s brain records spikes, the brief electrical signals that brain cells give off. Computer models tried to forecast how far the wheel would turn in the next 100 milliseconds (a tenth of a second). The models already knew how the wheel had just moved. The comparison measures how much the spikes added on top of that. It is exploratory: a first look, not a settled answer.</p>
+      <p class="result">On the three test mice, adding spikes from the same trial made both models slightly less accurate on average. Both did better with only the wheel and the screen cue, or with spikes borrowed from a different trial. On the two validation mice, though, the attention model did improve with spikes from the same trial.</p>
     </header>
 
     <section aria-labelledby="scores">
-      <h2 id="scores">How far off were the forecasts?</h2>
-      <p>Six mice supplied 1,395 trials to fit the models. An earlier check used 458 trials from two separate mice, the validation group. The final test used 697 trials from three more mice. Each mouse had equal weight when fitting the models and when averaging errors in its group. In the test set, the recorded wheel angle changed in 671 trials and stayed the same between the two readings in 26.</p>
-      <p>Ridge learns what weight to give each input. Attention learns how much to draw from each earlier time block. We also tried guessing that the wheel would stay still or repeat its last 100 milliseconds of change. We scored the size of each miss in radians, a unit of angle.</p>
+      <h2 id="scores">Forecast errors in the validation and test groups</h2>
+      <p>The recordings came from eleven mice, divided into three groups that never shared a mouse:</p>
+      <ul>
+        <li><strong>Training group.</strong> Six mice supplied 1,395 trials. The models learned from these.</li>
+        <li><strong>Validation group.</strong> Two separate mice supplied 458 trials. They gave an earlier check, used to compare the models before the final test. “Validation” here is only the name of this group.</li>
+        <li><strong>Test group.</strong> Three more mice supplied 697 trials for the final test. The models had not learned from these mice, so the test shows how the models do on mice they have not met.</li>
+      </ul>
+      <p>Some mice did more trials than others. So that no single mouse dominated, each mouse counted equally when the models were fitted and when the errors were averaged within its group. In the test group the recorded wheel angle changed in 671 trials. In the other 26 it was the same at both readings, the start and the end of the 100 milliseconds.</p>
+      <p>Two kinds of model made the forecasts:</p>
+      <ul>
+        <li><strong>Ridge</strong> is a linear model. It learns a weight for each input, which sets how much that input pushes the forecast up or down.</li>
+        <li><strong>Attention</strong> looks back over the earlier moments, in short time blocks, and learns how much to draw from each block.</li>
+      </ul>
+      <p>Two plain guesses need no learning and act as yardsticks. One guesses that the wheel stays still. The other guesses that the wheel repeats whatever it did in the last 100 milliseconds. A model is only useful if it beats these guesses.</p>
+      <p>The wheel’s position is an angle, measured in radians. One radian is about 57.3 degrees. For each trial the size of the miss is the difference between the forecast and the recorded change in angle, ignoring whether the forecast was too high or too low. The table gives the average miss, called the mean absolute error. Smaller numbers mean better forecasts.</p>
       <table>
         <caption>Mean absolute error in wheel angle change, in radians. Lower is better.</caption>
         <thead><tr><th scope="col">Forecast</th><th scope="col">Validation</th><th scope="col">Test</th></tr></thead>
@@ -63,27 +78,34 @@
           <tr data-method="attention_wheel_cue_and_other_trial_spikes"><th scope="row">Attention with other-trial spikes</th><td>0.086013</td><td>0.075169</td></tr>
         </tbody>
       </table>
+      <p>Every fitted model beat both plain guesses on both groups. Among the ridge models on the test mice, the three versions are almost level: they lie within 0.000479 radians of one another, which is under 0.03 degrees. For a sense of scale, the ridge errors themselves are near 0.0575 radians, about 3.3 degrees. So adding spikes, from the same trial or from another one, changed the ridge model’s average miss by only a tiny fraction of its size. For the attention model the change was larger but still small: same-trial spikes raised its test error by 0.002921 radians compared with the wheel and cue alone.</p>
+      <p>These are averages only. The summary data give no range of uncertainty and no results for each mouse separately. That is why the effect is described only as slight. It does not show that spikes never help, and it does not show a general rule.</p>
     </section>
 
     <section aria-labelledby="timing">
       <h2 id="timing">What the forecasts could see</h2>
-      <p>The forecast started 250 milliseconds after the recorded sound that cued the mouse to respond. Call that moment zero. Every fitted model saw the wheel’s recent motion and how old the last wheel readings were. It also saw the screen cue, which tells it which side the patch appeared on and how clearly it stood out.</p>
+      <p>Each trial has a go cue, a sound that tells the mouse it can respond. The recordings store when it played. Every forecast starts 250 milliseconds after that sound, and this moment is called zero. Times before it are negative and times after it are positive.</p>
+      <p>Every fitted model saw three things about the wheel and screen: how the wheel had just been moving, how old the last wheel readings were, and the screen cue. The screen cue says which side the patch appeared on and how clearly it stood out from the background (its contrast). Each kind of information comes from its own stretch of time:</p>
       <dl>
-        <dt>−220 to −20 ms</dt><dd>Count earlier spikes in 20-millisecond blocks and record the share of qualified units that fired. Leave a 20-millisecond gap on the stored clock before the forecast starts.</dd>
-        <dt>−200 to 0 ms</dt><dd>Read the wheel’s history in 20-millisecond steps up to the forecast.</dd>
-        <dt>0 to +100 ms</dt><dd>Forecast how much the wheel angle changes. For scoring, take the last recorded angle at or before each endpoint and subtract the starting angle from the ending angle.</dd>
+        <dt>−220 to −20 ms</dt><dd>Spikes from this stretch were counted in 20-millisecond blocks, together with the share of qualified units that fired. A unit is one source of spikes that the recording software picks out of the probe signal; the summary data do not list the rules that made a unit qualified. The last 20 milliseconds before zero were left empty, so there is a 20-millisecond gap on the stored clock between the latest spikes and the forecast start.</dd>
+        <dt>−200 to 0 ms</dt><dd>Wheel readings from this stretch, in 20-millisecond steps, right up to the start of the forecast.</dd>
+        <dt>0 to +100 ms</dt><dd>The thing to forecast: how much the wheel angle changes over the next 100 milliseconds. To score it, take the last recorded angle at or before the end of the window, take the last recorded angle at or before its start, and subtract the second from the first.</dd>
       </dl>
-      <p>To test whether the spikes mattered at the right time, we also tried borrowing the spike counts from another trial in the same recording. The other trial had the same screen side and contrast, and its last wheel reading fell in the same age range. The forecast trial kept its own wheel history and cue.</p>
+      <p>One extra test checks whether the timing of the spikes mattered. For each trial, the spike counts were swapped for those from another trial in the same recording. That other trial was chosen to look alike: the patch was on the same side with the same contrast, and its last wheel reading was of a similar age. Everything else stayed as it was: the forecast trial kept its own wheel history and its own screen cue. If spikes carried useful information about this particular moment, the same-trial spikes should beat the borrowed ones. On the test mice they did not.</p>
     </section>
 
     <section aria-labelledby="scope">
       <h2 id="scope">Where the test applies</h2>
-      <p>One planned validation session recorded conflicting wheel angles at the same timestamps, so it stayed out. The three test mice came from labs represented during training. The test used stored recordings and the 20-millisecond gap was a rule for selecting signals from those recordings. Live delivery time and whether spikes cause the wheel movement are separate questions.</p>
-      <p><a href="../probe-wheel-clock/">Read the separate check of the probe and wheel clocks</a></p>
-      <p><a href="regional/">Did brain location help forecast the wheel?</a> See the follow-up on a new group of mice.</p>
-      <p><a href="early/">Can brain activity help forecast a quiet wheel?</a> See what happens when the forecast starts 50 milliseconds after the beep.</p>
-      <p><a href="onset/">Will the wheel start turning?</a> See the pilot on predicting the first measurable turn.</p>
-      <p><a href="calibration/">Can a wheel forecast learn from its last guess?</a> See how completed trials change later predictions.</p>
+      <p>One planned validation session was left out because it recorded conflicting wheel angles at the same moments. The three test mice came from labs that also supplied training mice, so the test does not show how the models would do with recordings from a new lab.</p>
+      <p>All of this used recordings stored after the experiment. The 20-millisecond gap was a rule for choosing signals from those stored files. It does not show how long signals would take to arrive if the forecast ran live. Whether spikes cause the wheel movement is a separate question too: a forecast can use a signal without that signal being the cause.</p>
+      <p>Related pages go further:</p>
+      <ul>
+        <li><a href="../probe-wheel-clock/">The separate check of the probe and wheel clocks</a></li>
+        <li><a href="regional/">Brain location in the wheel forecast, tested on a new group of mice</a></li>
+        <li><a href="early/">A forecast that starts 50 milliseconds after the go cue, while the wheel is quiet</a></li>
+        <li><a href="onset/">A pilot that predicts the first measurable wheel turn</a></li>
+        <li><a href="calibration/">Wheel forecasts that learn from completed trials</a></li>
+      </ul>
     </section>
 
     <section aria-labelledby="sources">
