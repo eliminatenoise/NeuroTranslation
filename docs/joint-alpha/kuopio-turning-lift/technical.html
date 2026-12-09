@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How training on different lifts and adding muscle readings changed a 100 ms wrist forecast.">
+  <title>Wrist forecasts during a turning box lift · Technical · NeuroTranslation</title>
+  <style>
+    :root { font: 100%/1.6 system-ui, sans-serif; color: #16372f; background: #f8faf6; }
+    main { max-width: 48rem; margin: 2.5rem auto 5rem; padding: 0 1rem; }
+    header { border-top: .35rem solid #23574a; }
+    h1, h2 { letter-spacing: -.025em; line-height: 1.16; }
+    h1 { font-size: clamp(2.2rem, 7vw, 4rem); margin: .35em 0; }
+    h2 { margin-top: .9em; }
+    section { margin-top: 2rem; border-top: 1px solid #b9cbc3; }
+    nav a, a { color: #07644d; text-underline-offset: .18em; overflow-wrap: anywhere; }
+    nav[aria-label="Study editions"] { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+    :focus-visible { outline: 3px solid #9c4b14; outline-offset: .2rem; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; font-weight: 650; margin-bottom: .45rem; }
+    th, td { border-bottom: 1px solid #b9cbc3; padding: .55rem .38rem; text-align: left; vertical-align: top; }
+    th:first-child { width: 42%; }
+    td { white-space: nowrap; }
+    details { margin: .8rem 0; border: 1px solid #b9cbc3; border-radius: .3rem; }
+    details[open] { padding-bottom: .45rem; }
+    details table { width: calc(100% - 1.25rem); margin: 0 .625rem; }
+    summary { cursor: pointer; padding: .65rem; font-weight: 650; }
+    @media (max-width: 400px) {
+      table { font-size: .84rem; }
+      th, td { padding-inline: .25rem; }
+      th:first-child { width: 37%; }
+    }
+    @media (forced-colors: active) {
+      :focus-visible { outline-color: Highlight; }
+      table, th, td, details, section { border-color: CanvasText; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <nav aria-label="Studies"><p><a href="../">NeuroTranslate 0.0 joint alpha</a> · <a href="../kuopio-lift/">Straight-lift study</a></p></nav>
+    <nav aria-label="Study editions"><span aria-current="page">Technical</span><a href="./">Simple</a></nav>
+    <h1>Wrist forecasts during a turning box lift</h1>
+    <p>Technical</p>
+    <p>People lifted a 12 kg box while turning the torso, and a model forecast the right wrist’s position 100 ms ahead. Two planned changes were tested on six held-out people: training on both straight and turning lifts instead of turning lifts alone, and adding current muscle readings. Each change raised the error for all six.</p>
+  </header>
+  <section aria-labelledby="planned">
+    <h2 id="planned">Both planned changes raised the error</h2>
+    <p>Mixing both lifts in training raised the error of the wrist-only linear model. Adding current muscle readings raised the error of the turning-lift attention model that already had wrist and floor-force readings.</p>
+    <table>
+      <caption>Mean distance from the recorded wrist position, in millimetres</caption>
+      <thead><tr><th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Error added</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Use both lifts instead of turning lifts alone</th><td>12.52</td><td>12.69</td><td>+0.17</td></tr>
+<tr><th scope="row">Add muscle readings to wrists and floor forces</th><td>14.07</td><td>16.82</td><td>+2.74</td></tr>
+      </tbody>
+    </table>
+    <p>Both comparisons were fixed before the turning recordings used for checking were opened. In each, error rose for 6 people, fell for none and was unchanged for none; the median increases were 0.15 mm and 2.49 mm. The exact two-sided sign test gave <em>p</em> = 0.03125 for each comparison, with no adjustment for making two tests. Each person carries the same weight, and the changes are computed from unrounded scores.</p>
+  </section>
+  <section aria-labelledby="recorded">
+    <h2 id="recorded">Recordings, training groups and check set</h2>
+    <p>The recordings are crouch lifts of a 12 kg box, made straight and while turning the torso. Cameras sampling at 100 Hz tracked two marks on each wrist. The forecast target is the change in the midpoint of the two right-wrist marks over 100 ms, along the laboratory’s own X, Y and Z axes. Plates underfoot measured external forces. Electrodes recorded six shoulder and upper-back muscle channels; these are surface muscle recordings, not nerve recordings. Plates and muscle channels were sampled at 2,400 Hz.</p>
+    <p>Each forecast reads 25 readings of both wrists spanning 240 ms and gives the right wrist’s position 100 ms later. Every step holds 18 values and 18 flags marking which values are available; means and scales were learned on the fitting people only. The current force and muscle histories use complete recording blocks two camera frames earlier than their matching wrist positions.</p>
+    <p>Three training groups each held 1,986 examples from the same seven people: straight lifts, turning lifts, or 993 of each. Each person contributed the same number of examples to every group, so only the mix changes and the total stays fixed. Within each person and task the examples were ordered by a SHA-256 hash, and the mixed group took the first half of each ordering.</p>
+    <p>The six check people also supplied the test of the earlier straight-lift study; these are new recordings of a different movement from the same held-out people. The fits were fixed and the predictions saved before the later wrist positions were read. Of 3,278 planned windows, 469 lacked a usable input history and 1 lacked a later wrist position, so every forecast was scored on the same 2,808 windows. The error is the straight-line distance from the later wrist position, averaged over each person’s windows and then across people.</p>
+  </section>
+  <section aria-labelledby="models">
+    <h2 id="models">Two model families</h2>
+    <p>The linear model adds up weighted readings. It is one ridge regression for each sensor combination: penalty 0.1 on the squared weights, an unpenalised constant term, and targets rescaled to zero mean and unit standard deviation. The attention model can weigh moments of the history differently for each prediction. It has 9,859 parameters in one attention block of width 32 with four heads (four parallel weightings of the history) and a 64-wide feed-forward layer. It was trained for 40 passes through the data (epochs) with the AdamW training method, learning rate 0.001 (the size of each adjustment) and weight decay 0.01 (a steady pull of the parameters towards zero). Its forecast is the mean of three training runs whose random starting values were set by the seeds 17, 29 and 41.</p>
+    <p>The smallest error of all combinations, <strong>12.13 mm</strong>, came from the attention model trained on both lifts with wrist positions alone. That was a separate result from the planned wrist-only linear test. Training on turning lifts instead of straight lifts lowered the wrist-only linear error by 4.90 mm, and lowered it for all six people.</p>
+  </section>
+  <section aria-labelledby="scores">
+    <h2 id="scores">Errors of every forecast</h2>
+    <p>Each column gives the training task. Each row gives the readings the model could use while forecasting the turning lift. Values are mean distances from the later wrist position; lower is closer.</p>
+    <details><summary>Linear model errors (mm)</summary><table aria-label="Linear model (ridge) results by training task"><thead><tr><th scope="col">Forecast inputs</th><th scope="col">Straight lifts</th><th scope="col">Turning lifts</th><th scope="col">Both lifts</th></tr></thead><tbody><tr><th scope="row">Wrists</th><td data-score="lift_only/ridge/motion">17.42</td><td data-score="rotation_only/ridge/motion">12.52</td><td data-score="mixed_tasks/ridge/motion">12.69</td></tr><tr><th scope="row">Wrists and muscle readings</th><td data-score="lift_only/ridge/motion_and_emg">18.21</td><td data-score="rotation_only/ridge/motion_and_emg">15.79</td><td data-score="mixed_tasks/ridge/motion_and_emg">14.85</td></tr><tr><th scope="row">Wrists and floor forces</th><td data-score="lift_only/ridge/motion_and_ground_force">18.23</td><td data-score="rotation_only/ridge/motion_and_ground_force">13.67</td><td data-score="mixed_tasks/ridge/motion_and_ground_force">13.67</td></tr><tr><th scope="row">Wrists, floor forces and muscle readings</th><td data-score="lift_only/ridge/all_current">19.04</td><td data-score="rotation_only/ridge/all_current">15.59</td><td data-score="mixed_tasks/ridge/all_current">15.04</td></tr><tr><th scope="row">Wrists and floor forces, with muscle readings from one second earlier</th><td data-score="lift_only/ridge/earlier_emg">19.32</td><td data-score="rotation_only/ridge/earlier_emg">16.37</td><td data-score="mixed_tasks/ridge/earlier_emg">15.41</td></tr><tr><th scope="row">Wrists, with floor forces and muscle readings from one second earlier</th><td data-score="lift_only/ridge/earlier_emg_and_ground_force">19.18</td><td data-score="rotation_only/ridge/earlier_emg_and_ground_force">16.27</td><td data-score="mixed_tasks/ridge/earlier_emg_and_ground_force">15.48</td></tr></tbody></table></details>
+    <details><summary>Attention model errors (mm)</summary><table aria-label="Attention model results by training task"><thead><tr><th scope="col">Forecast inputs</th><th scope="col">Straight lifts</th><th scope="col">Turning lifts</th><th scope="col">Both lifts</th></tr></thead><tbody><tr><th scope="row">Wrists</th><td data-score="lift_only/attention/motion">21.40</td><td data-score="rotation_only/attention/motion">12.80</td><td data-score="mixed_tasks/attention/motion">12.13</td></tr><tr><th scope="row">Wrists and muscle readings</th><td data-score="lift_only/attention/motion_and_emg">23.81</td><td data-score="rotation_only/attention/motion_and_emg">15.25</td><td data-score="mixed_tasks/attention/motion_and_emg">14.47</td></tr><tr><th scope="row">Wrists and floor forces</th><td data-score="lift_only/attention/motion_and_ground_force">23.50</td><td data-score="rotation_only/attention/motion_and_ground_force">14.07</td><td data-score="mixed_tasks/attention/motion_and_ground_force">15.14</td></tr><tr><th scope="row">Wrists, floor forces and muscle readings</th><td data-score="lift_only/attention/all_current">24.16</td><td data-score="rotation_only/attention/all_current">16.82</td><td data-score="mixed_tasks/attention/all_current">16.13</td></tr><tr><th scope="row">Wrists and floor forces, with muscle readings from one second earlier</th><td data-score="lift_only/attention/earlier_emg">25.41</td><td data-score="rotation_only/attention/earlier_emg">18.96</td><td data-score="mixed_tasks/attention/earlier_emg">17.16</td></tr><tr><th scope="row">Wrists, with floor forces and muscle readings from one second earlier</th><td data-score="lift_only/attention/earlier_emg_and_ground_force">24.66</td><td data-score="rotation_only/attention/earlier_emg_and_ground_force">18.79</td><td data-score="mixed_tasks/attention/earlier_emg_and_ground_force">17.61</td></tr></tbody></table></details>
+    <table>
+      <caption>Two simple forecasts using the same wrist history</caption>
+      <thead><tr><th scope="col">Rule</th><th scope="col">Mean error (mm)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Continue the last 50 ms of motion at its measured speed and direction</th><td data-score="velocity">14.28</td></tr>
+        <tr><th scope="row">Keep the wrist at its last position</th><td data-score="persistence">50.64</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section aria-labelledby="run">
+    <h2 id="run">Run a forecast on your computer</h2>
+    <p><a href="turning-lift-forecast.zip" download>Download the fitted models and example</a>. Extract the ZIP. With Python and NumPy installed, run <code>python forecast.py</code> from that folder. It prints the predicted movement of the right wrist along each axis over 100 ms.</p>
+    <p>The included example uses generated readings. <code>python forecast.py --arm all</code> shows all 38 forecasts (the 36 table entries and the two simple rules), and <code>python forecast.py --self-check</code> compares them with the bundled reference. The guide inside the ZIP explains how to supply a history of your own.</p>
+    <p>Forecasts run offline once the dependencies are installed. The package ran on Linux in an isolated network. The included Windows and macOS launchers await testing on those systems.</p>
+  </section>
+  <section aria-labelledby="limits">
+    <h2 id="limits">What each sensor measured</h2>
+    <p>The wrist marks measure movement, the plates external force underfoot and the muscle channels electrical activity. Nothing measures grip force or the force of an individual muscle, and nothing explains why a particular wrist path occurred.</p>
+    <p>The muscle channels stay in the archive’s recorded scale, because the voltage units disagree between the source labels and the device description. The plate readings keep their local directions and stated units, and there was no independent known-load calibration. The results cover these recorded turning lifts on this instrument clock.</p>
+    <p>Timing controls: muscle readings from one second earlier gave the turning-lift attention model a mean error of 18.96 mm, and moving both the muscle and floor readings back one second gave 18.79 mm. These shifts can also change which phase of the lift a reading comes from.</p>
+    <p><a href="results.json" download>Download the full aggregate results and model settings (JSON)</a>.</p>
+  </section>
+  <section aria-labelledby="recordings">
+    <h2 id="recordings">The recordings</h2>
+    <p>Alexander K. Beattie, Matti J. Kortelainen, Paavo Vartiainen and Pasi A. Karjalainen released the Kuopio Full-Body Dataset. NeuroTranslation used its straight and turning crouch-lift recordings and calculated the forecast errors against the directly observed wrist positions. <a href="https://doi.org/10.5281/zenodo.24194741">Dataset v1.2.1</a> · <a href="https://doi.org/10.1038/s41597-026-08550-z">Recording methods</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Dataset licence</a></p>
+  </section>
+</main>
+</body>
+</html>

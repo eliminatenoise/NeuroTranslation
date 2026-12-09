@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="How training on different lifts and adding muscle readings changed a 100 ms wrist forecast.">
-  <title>Where does the wrist go in a turning lift? · NeuroTranslation</title>
+  <title>Wrist forecasts during a turning box lift · Simple · NeuroTranslation</title>
   <style>
     :root { font: 100%/1.6 system-ui, sans-serif; color: #16372f; background: #f8faf6; }
     main { max-width: 48rem; margin: 2.5rem auto 5rem; padding: 0 1rem; }
@@ -14,6 +14,7 @@
     h2 { margin-top: .9em; }
     section { margin-top: 2rem; border-top: 1px solid #b9cbc3; }
     nav a, a { color: #07644d; text-underline-offset: .18em; overflow-wrap: anywhere; }
+    nav[aria-label="Study editions"] { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     :focus-visible { outline: 3px solid #9c4b14; outline-offset: .2rem; }
     table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
     caption { text-align: left; font-weight: 650; margin-bottom: .45rem; }
@@ -38,13 +39,16 @@
 <body>
 <main>
   <header>
-    <nav aria-label="Studies"><p><a href="../">NeuroTranslation studies</a> · <a href="../kuopio-lift/">Straight-lift study</a></p></nav>
-    <h1>Where does the wrist go in a turning lift?</h1>
-    <p>Lift a box straight up. Then lift it while turning. Your right wrist has a different path to follow. We tested whether seeing some of each lift during training helped a model forecast that wrist’s next move.</p>
+    <nav aria-label="Studies"><p><a href="../">NeuroTranslate 0.0 joint alpha</a> · <a href="../kuopio-lift/">Straight-lift study</a></p></nav>
+    <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+    <h1>Wrist forecasts during a turning box lift</h1>
+    <p>Simple</p>
+    <p>This study forecasts where a person’s right wrist will be one tenth of a second (100 milliseconds) ahead while they lift a 12 kg box and turn their upper body at the same time. Two changes to the forecast were planned in advance and tested on six people. Training on a mix of straight and turning lifts made the forecast slightly worse, and so did adding readings from the muscles. Each change made the forecast worse for all six people.</p>
   </header>
   <section aria-labelledby="planned">
-    <h2 id="planned">Two changes, two higher errors</h2>
-    <p>Using both lifts raised the error of the wrist-only linear model. Adding current muscle readings raised the turning-lift attention model’s error when it already had wrist and floor-force readings. In each comparison, error rose for all six people.</p>
+    <h2 id="planned">The two planned tests</h2>
+    <p>The first test used the linear model, the simpler of the two kinds of model described below, given only the wrist positions. It was trained once on turning lifts alone and once on a mix of straight and turning lifts. With the mix, its forecasts missed the real wrist position by 12.69 mm on average instead of 12.52 mm: 0.17 mm further off.</p>
+    <p>The second test used a more flexible model, called an attention model, trained on turning lifts. It already received the wrist positions and the readings from plates in the floor. Giving it the current muscle readings as well raised its average miss from 14.07 mm to 16.82 mm: 2.74 mm further off.</p>
     <table>
       <caption>Mean distance from the recorded wrist position, in millimetres</caption>
       <thead><tr><th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Error added</th></tr></thead>
@@ -53,20 +57,54 @@
 <tr><th scope="row">Add muscle readings to wrists and floor forces</th><td>14.07</td><td>16.82</td><td>+2.74</td></tr>
       </tbody>
     </table>
-    <p>We chose both comparisons before opening the turning recordings used to check the forecasts. A sign test counts how many people’s errors rose or fell. For each comparison, the exact two-sided test gave <em>p</em> = 0.03125, with no adjustment for the two tests. Each person carried the same weight. The error changes use the unrounded scores.</p>
+    <p>Both tests were chosen before anyone opened the turning recordings used to check the forecasts, so the results could not steer the choice. In both tests the error went up for all six people and went down for nobody. The median, the middle of the six personal changes, was an increase of 0.15 mm in the first test and 2.49 mm in the second.</p>
+    <p>A sign test counts how many people got better and how many got worse. If a change made no real difference, each person would be equally likely to get better or worse, like the toss of a coin. A split as one-sided as six out of six, in either direction, would then turn up about 3 times in 100 tries: <em>p</em> = 0.03125. That value was found for each of the two tests. Running two tests gives two chances of an extreme split, and the values were not adjusted for that. Every person counts the same in the averages, and the changes were worked out from the exact scores before rounding.</p>
   </section>
   <section aria-labelledby="recorded">
-    <h2 id="recorded">The same number of examples</h2>
-    <p>Cameras tracked two marks on each wrist as people lifted a 12 kg box. Plates underfoot measured external forces. Electrodes recorded small changes in voltage from six shoulder and upper-back channels. From 25 readings of both wrists over 240 ms, each model forecast where the right wrist would be 100 ms later. The current force and muscle histories use complete recording blocks two camera frames earlier than their matching wrist positions.</p>
-    <p>All three training groups used 1,986 examples from the same seven people. One group used straight lifts, one used turning lifts and the third took half from each. Each person contributed the same number of examples to each group. That lets the comparison ask what changes when the mix changes, with the total number held fixed.</p>
-    <p>The six people used to check the forecasts had also supplied the earlier straight-lift test. These are new recordings of a different movement, from the same held-out people. We fixed the fits and saved the predictions before reading later wrist positions. Of 3,278 planned windows, 469 lacked a usable input history and one lacked a later wrist position. Every forecast was scored on the same 2,808 windows.</p>
+    <h2 id="recorded">What was recorded</h2>
+    <p>The recordings come from the Kuopio Full-Body Dataset. People lifted a 12 kg box from a crouch while turning their upper body. An earlier study on this site used the same dataset’s straight lifts, where the box goes straight up without a turn (see “Straight-lift study” at the top of this page). Three kinds of measurement ran at the same time.</p>
+    <ul>
+      <li>Cameras followed two small marks on each wrist, taking 100 position readings every second. The forecast is about the point midway between the two marks on the right wrist: how far it moves in the next 100 milliseconds, measured along the laboratory’s own three directions, called X, Y and Z.</li>
+      <li>Plates in the floor measured the forces pushing on the feet from outside the body.</li>
+      <li>Six sensors on the skin over the shoulders and upper back recorded the electrical activity of the muscles underneath. These are muscle recordings, not recordings from nerves.</li>
+    </ul>
+    <p>The floor plates and the muscle sensors were recorded 2,400 times a second.</p>
+  </section>
+  <section aria-labelledby="inputs">
+    <h2 id="inputs">What each forecast received</h2>
+    <p>Each forecast looked back at the last 25 camera readings of both wrists, which cover 240 milliseconds. From those it predicted where the right wrist would be 100 milliseconds later.</p>
+    <p>At each of the 25 steps the model received 18 numbers and 18 flags. A flag says whether its number was actually available, so the model can tell a missing reading from a real one. Before use, the numbers were rescaled with averages and spreads worked out from the training people only, so nothing about the six check people leaked in through the scaling.</p>
+    <p>The floor-plate and muscle readings arrive in short blocks. Each forecast used complete blocks from two camera frames earlier than the matching wrist position.</p>
+  </section>
+  <section aria-labelledby="groups">
+    <h2 id="groups">Three training groups of the same size</h2>
+    <p>The models learned from seven people. Their examples were sorted into three training groups, each with exactly 1,986 examples:</p>
+    <ul>
+      <li>straight lifts only;</li>
+      <li>turning lifts only;</li>
+      <li>half and half: 993 straight-lift and 993 turning-lift examples.</li>
+    </ul>
+    <p>Every person gave the same number of examples to each group. Only the mix changes from group to group, never the total, so a difference between groups comes from the mix and not from having more examples. To pick the examples, each person’s examples from each kind of lift were put in a fixed, repeatable order using a SHA-256 hash, a calculation that shuffles items the same way every time. The half-and-half group took the first half of each ordering.</p>
+  </section>
+  <section aria-labelledby="checked">
+    <h2 id="checked">How the forecasts were checked</h2>
+    <p>Six people who were not among the seven training people provided the check. The same six people were the test group of the earlier straight-lift study. Here they are seen in new recordings of a different movement, the turning lift.</p>
+    <p>The models were finished and every prediction was saved before anyone read where the wrists actually went. The six people had 3,278 planned forecast moments, called windows. In 469 windows the earlier readings the forecast needed were not usable, and in 1 window the later wrist position was missing. That left 2,808 windows, and every forecast on this page was scored on exactly those windows.</p>
+    <p>A forecast’s error is the straight-line distance, in millimetres, between the predicted and the measured wrist position. The errors were first averaged for each person and then across the six people, so each person counts the same however many windows they had.</p>
+  </section>
+  <section aria-labelledby="models">
+    <h2 id="models">The two kinds of model</h2>
+    <p>The <strong>linear model</strong> multiplies each reading by a weight it has learned and adds the results. This study fitted one linear model for each combination of sensors. A penalty of 0.1 on the size of the weights keeps any single weight from growing too large. The constant term, a fixed amount added to every forecast, is not penalised. The predicted movements were rescaled to an average of zero and a typical spread of one while the model learned.</p>
+    <p>The <strong>attention model</strong> can give more weight to some moments of the 240-millisecond history than to others, and it can choose different moments for each prediction. It has 9,859 adjustable numbers arranged in one attention block of width 32. The block has four heads, which are four separate ways of weighing the history, followed by a layer 64 numbers wide. It went through the training examples 40 times using a standard training method called AdamW, with a learning rate (the size of each adjustment) of 0.001 and a weight decay (a steady pull of the numbers towards zero) of 0.01. The model was trained three times, each run starting from different random numbers set by a seed (17, 29 and 41), and the three forecasts were averaged.</p>
+    <p>The closest forecast of every combination, <strong>12.13 mm</strong>, came from the attention model trained on both kinds of lift and given the wrist positions alone. That result was not one of the two planned tests, so it is reported separately. The results file also shows that training on turning lifts instead of straight lifts lowered the error of the wrist-only linear model by 4.90 mm, and lowered it for all six people.</p>
   </section>
   <section aria-labelledby="scores">
-    <h2 id="scores">Open all the forecasts</h2>
-    <p>A linear model adds up weighted readings. An attention model can weigh different moments in the history differently for each prediction. The smallest error across all combinations was <strong>12.13 mm</strong>, from the attention model trained on both lifts with wrist positions alone. That was a separate comparison from the planned wrist-only linear test.</p>
-    <p>Each column shows what the model trained on. Each row shows what it could see while forecasting the turning lift. Lower error is closer to the later wrist position.</p>
+    <h2 id="scores">Errors of every forecast</h2>
+    <p>The two tables below list every forecast, one table for each kind of model. Each column says which lifts the model was trained on. Each row says which readings the model could use while forecasting the turning lift. Each number is the average distance in millimetres between the forecast and the measured wrist position, so a smaller number means a closer forecast.</p>
+    <p>Two rows use muscle readings from one second earlier instead of current ones. They test whether the timing of those readings matters (see “What each sensor measured” below).</p>
     <details><summary>Linear model errors (mm)</summary><table aria-label="Linear model (ridge) results by training task"><thead><tr><th scope="col">Forecast inputs</th><th scope="col">Straight lifts</th><th scope="col">Turning lifts</th><th scope="col">Both lifts</th></tr></thead><tbody><tr><th scope="row">Wrists</th><td data-score="lift_only/ridge/motion">17.42</td><td data-score="rotation_only/ridge/motion">12.52</td><td data-score="mixed_tasks/ridge/motion">12.69</td></tr><tr><th scope="row">Wrists and muscle readings</th><td data-score="lift_only/ridge/motion_and_emg">18.21</td><td data-score="rotation_only/ridge/motion_and_emg">15.79</td><td data-score="mixed_tasks/ridge/motion_and_emg">14.85</td></tr><tr><th scope="row">Wrists and floor forces</th><td data-score="lift_only/ridge/motion_and_ground_force">18.23</td><td data-score="rotation_only/ridge/motion_and_ground_force">13.67</td><td data-score="mixed_tasks/ridge/motion_and_ground_force">13.67</td></tr><tr><th scope="row">Wrists, floor forces and muscle readings</th><td data-score="lift_only/ridge/all_current">19.04</td><td data-score="rotation_only/ridge/all_current">15.59</td><td data-score="mixed_tasks/ridge/all_current">15.04</td></tr><tr><th scope="row">Wrists and floor forces, with muscle readings from one second earlier</th><td data-score="lift_only/ridge/earlier_emg">19.32</td><td data-score="rotation_only/ridge/earlier_emg">16.37</td><td data-score="mixed_tasks/ridge/earlier_emg">15.41</td></tr><tr><th scope="row">Wrists, with floor forces and muscle readings from one second earlier</th><td data-score="lift_only/ridge/earlier_emg_and_ground_force">19.18</td><td data-score="rotation_only/ridge/earlier_emg_and_ground_force">16.27</td><td data-score="mixed_tasks/ridge/earlier_emg_and_ground_force">15.48</td></tr></tbody></table></details>
     <details><summary>Attention model errors (mm)</summary><table aria-label="Attention model results by training task"><thead><tr><th scope="col">Forecast inputs</th><th scope="col">Straight lifts</th><th scope="col">Turning lifts</th><th scope="col">Both lifts</th></tr></thead><tbody><tr><th scope="row">Wrists</th><td data-score="lift_only/attention/motion">21.40</td><td data-score="rotation_only/attention/motion">12.80</td><td data-score="mixed_tasks/attention/motion">12.13</td></tr><tr><th scope="row">Wrists and muscle readings</th><td data-score="lift_only/attention/motion_and_emg">23.81</td><td data-score="rotation_only/attention/motion_and_emg">15.25</td><td data-score="mixed_tasks/attention/motion_and_emg">14.47</td></tr><tr><th scope="row">Wrists and floor forces</th><td data-score="lift_only/attention/motion_and_ground_force">23.50</td><td data-score="rotation_only/attention/motion_and_ground_force">14.07</td><td data-score="mixed_tasks/attention/motion_and_ground_force">15.14</td></tr><tr><th scope="row">Wrists, floor forces and muscle readings</th><td data-score="lift_only/attention/all_current">24.16</td><td data-score="rotation_only/attention/all_current">16.82</td><td data-score="mixed_tasks/attention/all_current">16.13</td></tr><tr><th scope="row">Wrists and floor forces, with muscle readings from one second earlier</th><td data-score="lift_only/attention/earlier_emg">25.41</td><td data-score="rotation_only/attention/earlier_emg">18.96</td><td data-score="mixed_tasks/attention/earlier_emg">17.16</td></tr><tr><th scope="row">Wrists, with floor forces and muscle readings from one second earlier</th><td data-score="lift_only/attention/earlier_emg_and_ground_force">24.66</td><td data-score="rotation_only/attention/earlier_emg_and_ground_force">18.79</td><td data-score="mixed_tasks/attention/earlier_emg_and_ground_force">17.61</td></tr></tbody></table></details>
+    <p>Two rules that need no training give a point of comparison. The first carries on the movement of the last 50 milliseconds at the same speed and in the same direction. The second assumes the wrist stays exactly where it was.</p>
     <table>
       <caption>Two simple forecasts using the same wrist history</caption>
       <thead><tr><th scope="col">Rule</th><th scope="col">Mean error (mm)</th></tr></thead>
@@ -78,20 +116,25 @@
   </section>
   <section aria-labelledby="run">
     <h2 id="run">Run a forecast on your computer</h2>
-    <p><a href="turning-lift-forecast.zip" download>Download the fitted models and example</a>. Extract the ZIP. With Python and NumPy installed, run <code>python forecast.py</code> from that folder. It prints how far the right wrist is predicted to move in each direction over 100 ms.</p>
-    <p>The included example uses generated readings. To see all 38 forecasts, run <code>python forecast.py --arm all</code>. To check them against the bundled reference, run <code>python forecast.py --self-check</code>. The guide inside the ZIP shows how to supply a history of your own.</p>
-    <p>Forecasts run offline once the dependencies are installed. The package ran on Linux in an isolated network. Windows and macOS launchers are included and await testing on those systems.</p>
+    <p>The download holds the fitted models and an example input.</p>
+    <ol>
+      <li><a href="turning-lift-forecast.zip" download>Download the fitted models and example</a> and extract the ZIP.</li>
+      <li>Install Python and NumPy if they are not installed already.</li>
+      <li>In the extracted folder, run <code>python forecast.py</code>. It prints how far the right wrist is predicted to move in each of the three directions over the next 100 milliseconds.</li>
+    </ol>
+    <p>The included example uses generated readings: invented inputs, not a real recording. To see all 38 forecasts, the 36 in the tables plus the two simple rules, run <code>python forecast.py --arm all</code>. To check that your computer reproduces the bundled reference answers, run <code>python forecast.py --self-check</code>. The guide inside the ZIP explains how to supply a history of your own.</p>
+    <p>Once the dependencies are installed, the forecasts run without an internet connection. The package was run on Linux with no network access. Launchers for Windows and macOS are included but have not yet been tested on those systems.</p>
   </section>
   <section aria-labelledby="limits">
     <h2 id="limits">What each sensor measured</h2>
-    <p>The wrist marks measure movement. The plates measure external force underfoot. The muscle channels measure electrical activity. The setup gives no direct measure of grip force or of the force produced by an individual muscle. It also cannot tell us why a particular wrist path occurred.</p>
-    <p>The muscle channels stayed in the archive’s recorded scale because the voltage units disagree across the source labels and device description. The plate readings retain their local directions and stated units. The comparison had no independent known-load calibration. The results cover these recorded turning lifts on this instrument clock.</p>
-    <p>Using muscle readings from one second earlier gave a mean error of 18.96 mm for the turning-lift attention model. Moving both the muscle and floor readings back a second gave 18.79 mm. Those shifts can also change which phase of the lift a recording shows.</p>
+    <p>The wrist marks measure movement. The floor plates measure the force pushing on the feet from outside. The muscle sensors measure electrical activity, not the force a muscle produces. Nothing in the setup measures how hard the hands gripped the box or the force of any one muscle, and nothing in it can explain why a wrist took a particular path.</p>
+    <p>The muscle readings were kept on the scale stored in the archive, because the source labels and the device description give different voltage units. The floor-plate readings keep each plate’s own directions and stated units, and no separate check with a known weight was made. The results apply to these recorded turning lifts and use the timing of the original recording equipment.</p>
+    <p>Two timing checks gave the turning-lift attention model readings from the wrong moment. With muscle readings from one second earlier, its average error was 18.96 mm. With both the muscle and floor readings from one second earlier, it was 18.79 mm. A second earlier can fall in a different part of the lift, so these checks change which stage of the movement the readings come from as well as their timing.</p>
     <p><a href="results.json" download>Download the full aggregate results and model settings (JSON)</a>.</p>
   </section>
   <section aria-labelledby="recordings">
     <h2 id="recordings">The recordings</h2>
-    <p>Alexander K. Beattie, Matti J. Kortelainen, Paavo Vartiainen and Pasi A. Karjalainen released the Kuopio Full-Body Dataset. We used its original straight and turning crouch-lift recordings and calculated the forecast errors against the directly observed wrist positions. <a href="https://doi.org/10.5281/zenodo.24194741">Dataset v1.2.1</a> · <a href="https://doi.org/10.1038/s41597-026-08550-z">Recording methods</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Dataset licence</a></p>
+    <p>Alexander K. Beattie, Matti J. Kortelainen, Paavo Vartiainen and Pasi A. Karjalainen released the Kuopio Full-Body Dataset. NeuroTranslation used its straight and turning crouch-lift recordings and calculated the forecast errors against the directly observed wrist positions. <a href="https://doi.org/10.5281/zenodo.24194741">Dataset v1.2.1</a> · <a href="https://doi.org/10.1038/s41597-026-08550-z">Recording methods</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Dataset licence</a></p>
   </section>
 </main>
 </body>
