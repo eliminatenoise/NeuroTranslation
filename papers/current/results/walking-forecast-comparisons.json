@@ -1,0 +1,151 @@
+{
+  "shin_muscle": {
+    "dataset_doi": "10.6084/m9.figshare.28937612.v1",
+    "study_doi": "10.1038/s41597-026-08156-5",
+    "outcome": "Ultrasound-tracked tibialis anterior fascicle length 50 ms ahead.",
+    "error_units": "Recorded length units",
+    "fitting_people": 9,
+    "fitting_histories": 34839,
+    "development_people": 8,
+    "development_histories": 42490,
+    "pace_count": 11,
+    "scopes": {
+      "self_paced": {
+        "mean_absolute_error": {
+          "length_change_history": 1.0017236478026423,
+          "projection_only": 1.1680787764366147,
+          "projection_and_length_change": 1.1010416542575947,
+          "full_decoder": 1.302131051504303,
+          "full_decoder_and_length_change": 1.0307648982672166
+        },
+        "paired_error_change": 0.029041250464574134,
+        "paired_95_interval": [
+          -0.0008037420427770832,
+          0.06140878090599122
+        ],
+        "people_improved": 2,
+        "people_scored": 8,
+        "scored_issues": 9968
+      },
+      "cued": {
+        "mean_absolute_error": {
+          "length_change_history": 0.9578327840454687,
+          "projection_only": 1.194797770286774,
+          "projection_and_length_change": 1.1154633767933628,
+          "full_decoder": 1.257649344641201,
+          "full_decoder_and_length_change": 1.0240845938853902
+        },
+        "paired_error_change": 0.06625180983992149,
+        "paired_95_interval": [
+          0.011962831572994555,
+          0.14014675585156616
+        ],
+        "people_improved": 2,
+        "people_scored": 8,
+        "scored_issues": 32522
+      }
+    },
+    "usual_pace_mean_absolute_error": {
+      "length_change_history": 1.0854109893053463,
+      "projection_and_length_change": 1.0843858149202195
+    },
+    "paces_led_by_recent_length": 10,
+    "paces_recent_length_beat_both_decoder_forecasts": 11,
+    "decoder_passes": 5,
+    "decoder_update": 18,
+    "released_decoder_weights_frozen": true,
+    "development_recordings_previously_studied": true,
+    "score_details": "https://eliminatenoise.github.io/Interoceptomics/stages/shin-muscle-forecast/results.json"
+  },
+  "heel_position": {
+    "dataset_doi": "10.6084/m9.figshare.27180288.v1",
+    "study_doi": "10.1038/s41597-025-04433-x",
+    "outcome": "Position of both heels 100 ms ahead, measured by optical tracking.",
+    "fitting_people": 8,
+    "fitting_histories": 13024,
+    "development_people": 6,
+    "development_histories": 14180,
+    "development_recordings_previously_studied": true,
+    "held_stiffness_kn_per_m": 80,
+    "development_histories_at_held_stiffness": 3556,
+    "scopes_at_held_stiffness": {
+      "heel_history": {
+        "heel": {
+          "vertical_mean_absolute_error_mm": 7.589131197382014,
+          "mean_3d_error_mm": 16.22749330716386,
+          "paired_vertical_error": {
+            "delta_mm": 0.0,
+            "participants_improved": 0,
+            "paired_95_mm": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "compact_74": {
+          "vertical_mean_absolute_error_mm": 6.077777131300243,
+          "mean_3d_error_mm": 13.347823403867377,
+          "paired_vertical_error": {
+            "delta_mm": -1.5113540660817713,
+            "participants_improved": 6,
+            "paired_95_mm": [
+              -2.0455681149738907,
+              -1.0453221831600044
+            ]
+          }
+        },
+        "compact_152": {
+          "vertical_mean_absolute_error_mm": 5.851698388014383,
+          "mean_3d_error_mm": 13.270247096555348,
+          "paired_vertical_error": {
+            "delta_mm": -1.7374328093676301,
+            "participants_improved": 6,
+            "paired_95_mm": [
+              -2.263850630538014,
+              -1.21993990146374
+            ]
+          }
+        }
+      },
+      "heel_and_clearance": {
+        "heel": {
+          "vertical_mean_absolute_error_mm": 7.3593771762685405,
+          "mean_3d_error_mm": 15.86940032889089,
+          "paired_vertical_error": {
+            "delta_mm": 0.0,
+            "participants_improved": 0,
+            "paired_95_mm": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "compact_74": {
+          "vertical_mean_absolute_error_mm": 5.947035141795875,
+          "mean_3d_error_mm": 13.143398597394231,
+          "paired_vertical_error": {
+            "delta_mm": -1.4123420344726678,
+            "participants_improved": 6,
+            "paired_95_mm": [
+              -2.0036232107321656,
+              -0.9448534263750004
+            ]
+          }
+        },
+        "compact_152": {
+          "vertical_mean_absolute_error_mm": 5.7606047292244975,
+          "mean_3d_error_mm": 13.082351814084383,
+          "paired_vertical_error": {
+            "delta_mm": -1.5987724470440432,
+            "participants_improved": 6,
+            "paired_95_mm": [
+              -2.176640900676968,
+              -1.1242606064969733
+            ]
+          }
+        }
+      }
+    },
+    "score_details": "https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/results.json"
+  }
+}
