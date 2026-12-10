@@ -171,7 +171,8 @@ export const JOINT_NAMES = Object.freeze(Object.keys(JOINT_LIMITS));
 // R3-arm: the relaxed-hand "cascade" (ns-rig REST_HAND_POSE_DEG: each finger a little more bent than the one beside
 // it, index to little; thumb slightly turned toward the index; wrist 0). Round 2 used 15/20/10 on every finger, almost
 // the mesh's own straight rest on this rig.
-const rest = { wrist_flex: 0, wrist_dev: 0 };
+// Slight wrist extension exposes the dorsal metacarpals in the opening reach.
+const rest = { wrist_flex: -25, wrist_dev: 0 };
 for (const j of ['thumb_cmc_opp', 'thumb_mcp_flex', 'thumb_ip_flex']) rest[j] = REST_HAND_POSE_DEG[j];
 for (const d of DIGITS) {
   rest[`${d}_mcp_flex`] = REST_HAND_POSE_DEG[`${d}_mcp_flex`];
@@ -1266,7 +1267,7 @@ export const DOUBLE_TAP_SECONDS = DOUBLE_TAP_MS / 1000;
 
 
 
-export const ROTATION = Object.freeze({ defaultState: 'pronated', commandSeconds: 0.5, poseTau: 1 / 16, pronationRangeDeg: 150, restDeg: 15,
+export const ROTATION = Object.freeze({ defaultState: 'pronated', commandSeconds: 0.5, poseTau: 1 / 16, pronationRangeDeg: 150, restDeg: 45,
   // R5-pronation: the pose ease under prefers-reduced-motion (pass createActivity({ rotationTau:
   // ROTATION.reducedMotionPoseTau })): 95 % at about 0.15 s instead of 0.30 s; shorter, still eased (no snap). The whole
   // coupled motion (ns-arm ROTATION_COUPLING: upper arm, shoulder blade, trunk) follows the same eased value.
@@ -1964,7 +1965,7 @@ export function createActivity({
   const REGION_IDS = binding.regionIds;
   const BODY_KEYS = binding.bodyActionKeys;
   const JOINT_IDS = binding.jointIds;
-  // Leave 15 degrees of active pronation from the dorsal resting pose.
+  // The free left arm uses its own elbow plane. Keep the palm down with room to turn farther inward.
   const rotValue = st => (st === 'supinated' ? 1 : ROTATION.restDeg / TURN_RANGE_DEG);
   const channelFor = st => (st === 'supinated' ? 'supination' : 'pronation');
 

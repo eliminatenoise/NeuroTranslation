@@ -742,10 +742,11 @@ export function turnSideLevel(sinceS, reduced = false, o = TURN_SIDES) {
 
 
 
-export function digitsForLook(pitchDeg, K) {
+export function digitsForLook(pitchDeg, K, restPitchDeg = 0) {
   const sm = x => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
   if (!K || K.on === false || !Number.isFinite(pitchDeg)) return { close: 0, open: 0 };
-  return { close: sm((pitchDeg - K.downFromDeg) / (K.downToDeg - K.downFromDeg)), open: sm((pitchDeg - K.upFromDeg) / (K.upToDeg - K.upFromDeg)) };
+  const downFrom = Math.min(K.downFromDeg, restPitchDeg);
+  return { close: sm((pitchDeg - downFrom) / (K.downToDeg - downFrom)), open: sm((pitchDeg - K.upFromDeg) / (K.upToDeg - K.upFromDeg)) };
 }
 
 
@@ -799,12 +800,14 @@ export function viewFrameOf(pose, point, fovYDeg, aspect) {
   const sy = Math.sin(pose.yaw), cy = Math.cos(pose.yaw), sp = Math.sin(pose.pitch), cp = Math.cos(pose.pitch);
   const vx = point[0] - pose.position[0], vy = point[1] - pose.position[1], vz = point[2] - pose.position[2];
   const depth = -sy * cp * vx + sp * vy - cy * cp * vz, rx = cy * vx - sy * vz, up = sy * sp * vx + cp * vy + cy * sp * vz;
+  if (pose.fixedObserver && pose.firstPerson) fovYDeg = NC.firstPersonFov(aspect);
   const height = pose.orthographic ? NC.playerViewHalfHeight(aspect) : depth * Math.tan((fovYDeg * DEG) / 2);
   return { x: depth > 1e-9 ? rx / (height * aspect) : NaN, y: depth > 1e-9 ? up / height : NaN, depth, dist: Math.hypot(vx, vy, vz) };
 }
 /** The world point that stands at picture place (x, y) at `dist` metres from the camera (viewFrameOf's inverse). Pure. */
 export function viewFramePoint(pose, place, fovYDeg, aspect) {
   const sy = Math.sin(pose.yaw), cy = Math.cos(pose.yaw), sp = Math.sin(pose.pitch), cp = Math.cos(pose.pitch);
+  if (pose.fixedObserver && pose.firstPerson) fovYDeg = NC.firstPersonFov(aspect);
   const t = Math.tan((fovYDeg * DEG) / 2), a = place.x * t * aspect, b = place.y * t;
   const dx = -sy * cp + cy * a + sy * sp * b, dy = sp + cp * b, dz = -cy * cp - sy * a + cy * sp * b, n = Math.hypot(dx, dy, dz) || 1, k = place.dist / n;
   return [pose.position[0] + dx * k, pose.position[1] + dy * k, pose.position[2] + dz * k];
@@ -3960,8 +3963,8 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
         if (playerCameraUsed({ referenceGraph, wholeArmOption })) {
           // The model has a fixed display size and position in the room. Its picking
           // and electrical connections use this same transform as the drawn model.
-          const pivotWorld = Object.freeze([initialBrainOrigin[0], .31, -2.30]);
-          brainFrame = Object.freeze({ ...brainFrame, k: .00227, pivotWorld,
+          const pivotWorld = Object.freeze([initialBrainOrigin[0], .66, -1.66]);
+          brainFrame = Object.freeze({ ...brainFrame, k: .00275, pivotWorld,
             distanceM: Math.hypot(...pivotWorld), perspectiveK: 1 });
         }
       }
@@ -7213,6 +7216,12 @@ export function start(params = {}) {
 
   const GRIP_FEET = Object.freeze({ on: true, toeDeg: 40, halluxDeg: 45, ankleDeg: -14,
     look: Object.freeze({ on: true, downFromDeg: -8, downToDeg: -75, upFromDeg: 8, upToDeg: 60, handShare: 0.85, toeLiftDeg: -25, halluxLiftDeg: -30, openDeg: 25, spreadDeg: 18 }) });
+  // Looking at the hands in the opening view leaves the fingers at rest.
+  function fingerLook(pitch) {
+    const restPitch = referenceGraph?.initialLook?.pitch ?? 0;
+    const look = digitsForLook(pitch / DEG, GRIP_FEET.look, restPitch / DEG);
+    return { close: look.close * GRIP_FEET.look.handShare, open: look.open };
+  }
   let leftGrip = 0;
 
 
@@ -10404,7 +10413,7 @@ export function start(params = {}) {
       let limbControlPicked = false;
       let holdLight = null, holdLightKeys = ''; // (22 November 2026, LIMBS2: ns-limb-pace holdLightStep's last result for the held limb, { acc, lit, limb }, and the keys it was made under)
       const chosenLimb = () => LIMB_KEYS.order[limbChoice - 1];
-      const holdFov = () => (simState && simState.viewport && Number.isFinite(simState.viewport.fovYDeg) ? simState.viewport.fovYDeg : FOV_Y_DEG);
+      const holdFov = () => playerCamera && firstPersonNow() ? NC.firstPersonFov(holdAspect()) : (simState && simState.viewport && Number.isFinite(simState.viewport.fovYDeg) ? simState.viewport.fovYDeg : FOV_Y_DEG);
       const holdAspect = () => (appliedSize && appliedSize.height > 0 ? appliedSize.width / appliedSize.height : 16 / 9);
       const firstPersonNow = () => Boolean(cam && cam.view === 'first' && cam.progress === 0);
       /** The camera the chosen limb's hold works from: the frame's camera before NC.EYE_CLEAR moved it off your limbs. */
@@ -10602,28 +10611,57 @@ export function start(params = {}) {
         const yawDelta = Math.atan2(Math.sin(cs.yaw-jointAim.yaw), Math.cos(cs.yaw-jointAim.yaw));
         if (cs.pitch === jointAim.lastPitch && cs.yaw === jointAim.lastYaw) return;
         jointAim.lastPitch = cs.pitch; jointAim.lastYaw = cs.yaw;
+        // Cursor aiming must keep the chosen hand or foot on screen. Check the
+        // requested joint arc against the fixed view; keys and recorded poses
+        // can still use the full anatomical joint ranges.
+        const eye = firstPersonNow() ? NC.playerCameraPose(cam, playerCamera, cs) : null;
+        function visiblePart(sample) {
+          if (!eye) return 1;
+          const visible = fraction => {
+            const point = sample(fraction);
+            if (!point) return false;
+            const frame = viewFrameOf(eye, point, holdFov(), holdAspect());
+            return frame.depth > .14 && Math.abs(frame.x) < .80 && Math.abs(frame.y) < .80;
+          };
+          if (visible(1)) return 1;
+          let lo = 0, hi = 1;
+          for (let pass = 0; pass < 8; pass++) {
+            const mid = (lo + hi) * .5;
+            if (visible(mid)) lo = mid; else hi = mid;
+          }
+          return lo;
+        }
+
         if (jointAim.joint) {
           const { joint, neutral, limits } = jointAim;
           const aim = aimJointDegrees(neutral, limits[0], limits[1], change);
-          const side = jointAim.limb === 'leftLeg' ? 1 : -1;
-          const lateral = jointAim.lateralNeutral + side * yawDelta / DEG;
-          jointAim.bodyEvent = {type:'limbPlace', joints:{[joint]:aim,
-            [jointAim.lateral]:clamp(lateral, jointAim.lateralLimits[0], jointAim.lateralLimits[1])}};
-          jointAim.active = true;
+          const side = limb === 'leftLeg' ? 1 : -1;
+          const lateral = clamp(jointAim.lateralNeutral + side * yawDelta / DEG, ...jointAim.lateralLimits);
+          const joints = t => ({[joint]:neutral + t * (aim-neutral),
+            [jointAim.lateral]:jointAim.lateralNeutral + t * (lateral-jointAim.lateralNeutral)});
+          const t = visiblePart(fraction => {
+            const pose = segmentsFor({...bodyPosed, ...joints(fraction)});
+            return limbEnds(limb, current.out, pose)?.end;
+          });
+          jointAim.bodyEvent = {type:'limbPlace', joints:joints(t)};
         } else {
           const root = limbEnds(limb)?.root, attachment = current.out?.attachment;
           if (!root || !attachment?.bodyToCamera) return;
           const [x, y, z] = jointAim.handPose;
           const sagittal = Math.atan2(-z, -y) / DEG;
           const short = Math.min(-35, sagittal), high = Math.max(175, sagittal);
-          const target = aimJointDegrees(sagittal, short, high, change) * DEG;
+          const target = aimJointDegrees(sagittal, short, high, change);
           const reach = Math.hypot(y, z);
-          const z0 = -reach * Math.sin(target), sine = Math.sin(yawDelta), cosine = Math.cos(yawDelta);
-          const offset = transformDirection(attachment.cameraToWorld,
-            transformDirection(attachment.bodyToCamera, [cosine*x+sine*z0, -reach*Math.cos(target), -sine*x+cosine*z0]));
-          jointAim.hand = handKeepOut(root.map((v, i) => v + offset[i]));
-          jointAim.active = true;
+          const wrist = t => {
+            const lift = (sagittal + t * (target - sagittal)) * DEG;
+            const z0 = -reach * Math.sin(lift), sine = Math.sin(t * yawDelta), cosine = Math.cos(t * yawDelta);
+            const offset = transformDirection(attachment.cameraToWorld,
+              transformDirection(attachment.bodyToCamera, [cosine*x+sine*z0, -reach*Math.cos(lift), -sine*x+cosine*z0]));
+            return handKeepOut(root.map((v, i) => v + offset[i]));
+          };
+          jointAim.hand = wrist(visiblePart(wrist));
         }
+        jointAim.active = true;
         return true;
       }
       /** The posed segments of the drawn body, made once for a pose (the hold asks for them several times a frame). */
@@ -13960,7 +13998,7 @@ export function start(params = {}) {
           // 19 November 2026: the left hand's fingers close as the look goes down and open as it goes up (GRIP_FEET.look,
 
           // or extensors (TURN_SIDES)
-          ...(GRIP_FEET.on && GRIP_FEET.look.on && live ? { handLook: (() => { const d = digitsForLook(cs.pitch / DEG, GRIP_FEET.look); return { close: d.close * GRIP_FEET.look.handShare, open: d.open }; })() } : {}),
+          ...(GRIP_FEET.on && GRIP_FEET.look.on && live ? { handLook: fingerLook(cs.pitch) } : {}),
           ...(turnSideArm ? { armDisplay: turnSideArm } : {})
         };
         const prevSim = simState;
@@ -14495,8 +14533,9 @@ export function start(params = {}) {
               else if (up > 0) { targets[`toe_flex_${S}`] = toe(`toe_flex_${S}`, K.toeLiftDeg * up, false, 0); targets[`hallux_flex_${S}`] = toe(`hallux_flex_${S}`, K.halluxLiftDeg * up, false, 0); }
               if (grip > 0) targets[`ankle_dorsi_${S}`] = Math.max(-50, num(`ankle_dorsi_${S}`) + GRIP_FEET.ankleDeg * grip);
             }
-            if (down > 0) targets.r_grasp = Math.max(num('r_grasp'), GRIP_BOTH.closeDeg * K.handShare * down);
-            else if (up > 0 && !(rightGrip > 0)) { targets.r_open = Math.max(num('r_open'), K.openDeg * up); targets.r_finger_spread = Math.max(num('r_finger_spread'), K.spreadDeg * up); }
+            const fingers = fingerLook(cs.pitch);
+            if (fingers.close > 0) targets.r_grasp = Math.max(num('r_grasp'), GRIP_BOTH.closeDeg * fingers.close);
+            else if (fingers.open > 0 && !(rightGrip > 0)) { targets.r_open = Math.max(num('r_open'), K.openDeg * fingers.open); targets.r_finger_spread = Math.max(num('r_finger_spread'), K.spreadDeg * fingers.open); }
           }
 
           // straight-knee limit is drawn with the knee giving way (ns-body passiveKneeAngles). No ground stops a leg: a knee

@@ -651,6 +651,11 @@ export function playerViewHalfHeight(aspect) {
   return Math.max(1.06, 1.12 / Math.max(0.01, aspect));
 }
 
+export function firstPersonFov(aspect) {
+  const halfWidth = Math.tan(33 * DEG);
+  return Math.max(61, 2 * Math.atan(halfWidth / aspect) / DEG);
+}
+
 const PLAYER_YAW_GAIN = .33;
 const PLAYER_YAW_LIMIT = 12 * DEG;
 
@@ -668,11 +673,11 @@ export function createPlayerCamera(eye, initialLook) {
     const position = Object.freeze(aim.map((value, i) => value - clearance * direction[i]));
     return Object.freeze({ position, yaw, pitch, direction });
   }
-  const firstAnchor = preset(start.yaw, -35 * DEG, [startingEye[0], startingEye[1] - .39, startingEye[2] - .29], 2.30);
-  const openingPitch = -28 * DEG;
+  const openingPitch = -18 * DEG;
+  const eyePosition = Object.freeze([startingEye[0], startingEye[1] + .15, startingEye[2] + .17]);
   return Object.freeze({
     initialLook: Object.freeze(start),
-    first: Object.freeze({ ...firstAnchor, pitch: openingPitch, direction: Object.freeze(gazeDirection(start.yaw, openingPitch)) }),
+    first: Object.freeze({ position: eyePosition, yaw: start.yaw, pitch: openingPitch, direction: Object.freeze(gazeDirection(start.yaw, openingPitch)) }),
     third: preset(start.yaw, -41 * DEG, [startingEye[0], startingEye[1] - .38, startingEye[2] - .35], 2.55)
   });
 }
@@ -690,7 +695,7 @@ export function playerCameraPose(state, camera, look, bodyLook = look) {
   return {
     view: s.view, progress, blend: progress, moving: false, firstPerson: !thirdPerson, thirdPerson,
     position, yaw, pitch, direction, bodyLook, gazeLook: { yaw, pitch }, gazeRay: { origin: position, dir: direction },
-    silentGaze: s.arrived === true, fixedObserver: true, orthographic: true,
+    silentGaze: s.arrived === true, fixedObserver: true, orthographic: thirdPerson,
     headInPlace: progress, faceGhost: 1 - progress,
     overBrainSeeThrough: 1 - progress, nearM: FIRST_PERSON.nearM, fovScale: 1,
     farExtraM: 0

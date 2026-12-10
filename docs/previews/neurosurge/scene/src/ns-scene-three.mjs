@@ -192,7 +192,7 @@ import * as NsColors from './ns-colors.mjs';
 // R5-scene: the 3D compass arrows (R5-arrows) and the mirror body's placement, transform and orbit (R5-mirror).
 import * as NsArrows from './ns-arrows3d.mjs';
 import * as NsMirror from './ns-mirror.mjs';
-import { eyeDolly, followReach, playerViewHalfHeight } from './ns-camera.mjs';
+import { eyeDolly, followReach, playerViewHalfHeight, firstPersonFov } from './ns-camera.mjs';
 import * as RayBvh from './ns-raybvh.mjs';
 import * as NsCollide from './ns-collide.mjs';
 import { readAppliedArmPose } from './ns-body-arm-bridge.mjs';
@@ -9430,7 +9430,7 @@ export function createScene({
   /** Resize supplies the base eye angle. The lens for the current look and outside-view blend, without the pulse. */
   function baseLensFov() {
     const pose = camPose || firstPose;
-    const eyeFov = flatLensFov(pose);
+    const eyeFov = firstPose?.playerEye ? firstPersonFov(camera.aspect) : flatLensFov(pose);
     if (cameraProjectionPlan?.phase === 'locked') return eyeFov;
     return camPose && camPose.fov !== null ? eyeFov + fin01(camPose.blend) * (camPose.fov - eyeFov) : eyeFov;
   }
@@ -9471,7 +9471,7 @@ export function createScene({
         const eyeLook = pose.bodyLook && Number.isFinite(pose.bodyLook.yaw) && Number.isFinite(pose.bodyLook.pitch) ? pose.bodyLook : pose;
         if (lookYaw !== eyeLook.yaw || lookPitch !== eyeLook.pitch) setView(eyeLook.yaw, eyeLook.pitch);
         const roll = Number.isFinite(pose.roll) ? pose.roll : 0;
-        firstPose = { position: Array.from(pose.position), yaw: pose.yaw, pitch: pose.pitch, roll, turned: pose.fixedObserver || roll !== 0 || pose.yaw !== eyeLook.yaw || pose.pitch !== eyeLook.pitch, ...lensOf(pose) };
+        firstPose = { playerEye: pose.fixedObserver === true, position: Array.from(pose.position), yaw: pose.yaw, pitch: pose.pitch, roll, turned: pose.fixedObserver || roll !== 0 || pose.yaw !== eyeLook.yaw || pose.pitch !== eyeLook.pitch, ...lensOf(pose) };
         // R378 opt-in: physical arm-parent frame is separate from the engineering rendering camera.
         const parentPosition = pose.armParentPosition === undefined ? firstPose.position : pose.armParentPosition;
         if (!parentPosition || parentPosition.length !== 3 || !Array.from(parentPosition).every(Number.isFinite)) fail('scene_input', 'arm parent position needs finite world metres');
@@ -14718,7 +14718,7 @@ export function createScene({
       // the hands), not only of the start pose, so no reachable pose ever meets its own reflection.
       const drawnF = Number.isFinite(ex.foremostM) ? ex.foremostM : null, reachF = Number.isFinite(mirror.reachForemostM) ? mirror.reachForemostM : null;
       const foremostM = drawnF === null ? reachF : reachF === null ? drawnF : Math.max(drawnF, reachF);
-      const view = camera.isOrthographicCamera ? { worldFixed: true, magnifyBy: .56, centreM: [eye[0], -.995, -2.48] } : NsMirror.MIRROR_NEAR;
+      const view = planEye ? { worldFixed: true, magnifyBy: .61, centreM: [eye[0], -.52, -1.93] } : NsMirror.MIRROR_NEAR;
       mirror.placement = NsMirror.mirrorReflectionPlacement({ body: mirror.body, eye, foremostM, reach: mirror.reachSphere, view });
       mirror.measured = { ms: Math.round((nowMs() - t0) * 10) / 10, foremostPointM: ex.foremostPoint, drawnForemostM: drawnF, reachForemostM: reachF, meshesRead: ex.meshesRead, vertices: ex.vertices, bodyPoseSerial, armPoseSerial };
       mirror.state = mirror.state ? NsMirror.placeMirror(mirror.state, mirror.placement) : NsMirror.createMirrorState(mirror.placement);
@@ -16512,11 +16512,11 @@ export function createScene({
     const pr = drawRatio(width, height, Number.isFinite(pixelRatio) && pixelRatio > 0 ? pixelRatio : 1);
     if (!applyBuffer(width, height, pr)) return false;
     // Optional narrow-layout FOV from ns-app (effectiveFovYDeg); absent or invalid keeps the current FOV.
+    camera.aspect = width / height;
     if (Number.isFinite(fov) && fov > 0 && fov < 179) {
       eyeFovY = fov;
       camera.fov = activeLensFov();
     }
-    camera.aspect = width / height;
     camera.updateProjectionMatrix();
     cssW = width; cssH = height;
     overlayDirty = true;
@@ -16655,7 +16655,7 @@ export function createScene({
       if (!mesh) return;
       const full = mesh.userData.nsFullGeometry || mesh.geometry;
       if (!mesh.userData.nsFullGeometry) mesh.userData.nsFullGeometry = full;
-      const g = lod ? lodGeometry(full, cell, stat, kind) : full;
+      const g = cell > 0 ? lodGeometry(full, cell, stat, kind) : full;
       mesh.geometry = g;
       for (const c of mesh.children || []) if (c.userData && c.userData.depthTwin) c.geometry = g;
       if (mesh.userData.nsInPlaceTwin) mesh.userData.nsInPlaceTwin.geometry = g;

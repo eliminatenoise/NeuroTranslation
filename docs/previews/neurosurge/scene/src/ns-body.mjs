@@ -3851,7 +3851,7 @@ export const BODY_POSTURES = deepFreezeRig({
 
 
   // The shoulders and hips start turned inward, with the backs of the hands facing the player.
-  open: { pelvic_tilt: 55, neck_flex: 40, trunk_flex: -5, hip_abd_L: 7, hip_abd_R: 7, knee_ext_L: -6, knee_ext_R: -6, hip_rot_L: -15, hip_rot_R: -15, leg_turn_L: -25, leg_turn_R: -25, r_shoulder_flex: 33, r_shoulder_abd: 5, r_elbow_flex: 8, r_pronation: 145, r_shoulder_rot: -15 },
+  open: { pelvic_tilt: 55, neck_flex: 40, trunk_flex: -5, hip_abd_L: 7, hip_abd_R: 7, knee_ext_L: -6, knee_ext_R: -6, hip_rot_L: -15, hip_rot_R: -15, leg_turn_L: -25, leg_turn_R: -25, r_shoulder_flex: 33, r_shoulder_abd: 19, r_elbow_flex: 8, r_pronation: 145, r_shoulder_rot: -15, r_wrist_ext: 25 },
   seated: {
     hip_flex_L: 95, hip_flex_R: 95, knee_ext_L: -45, knee_ext_R: -45, ankle_dorsi_L: -15, ankle_dorsi_R: -15,
     r_shoulder_flex: 15, r_shoulder_abd: 15, r_elbow_flex: 85, r_pronation: 115, r_wrist_flex: 10, r_grasp: 20
