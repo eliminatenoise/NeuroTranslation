@@ -15390,9 +15390,11 @@ export function start(params = {}) {
           // 22 November 2026 (SEEMOVE, section 189): the tip keeps off your own left hand's box on the screen (the same box
           // the region labels keep off, armAvoidShapes), so it no longer covers the palm and thumb at the hand's areas
           const handR = armAvoid ? armAvoid.rects[0] : null;
-          const raisedHandBox = tipModel && playerCamera && firstPersonNow() && cs.pitch > playerCamera.initialLook.pitch &&
-            sceneFn('handTipBounds') ? callScene('handTipBounds', chosenLimb()) : null;
-          const handBox = raisedHandBox || (handR ? { x0: handR.x0 * size.width, y0: handR.y0 * size.height, x1: handR.x1 * size.width, y1: handR.y1 * size.height } : null);
+          const onCompactPortrait = size.width <= 440 && size.width < size.height;
+          const selectedHandBox = tipModel && playerCamera && firstPersonNow() &&
+            (onCompactPortrait || cs.pitch > playerCamera.initialLook.pitch) && sceneFn('handTipBounds')
+            ? callScene('handTipBounds', chosenLimb()) : null;
+          const handBox = selectedHandBox || (handR ? { x0: handR.x0 * size.width, y0: handR.y0 * size.height, x1: handR.x1 * size.width, y1: handR.y1 * size.height } : null);
           quietUi.update(quietArgs = { avoid: handBox, cards: tipModel ? tipCards(now, tipModel.key, typeof quietUi.tipCovers === 'function' && quietUi.tipCovers(), guideNow && guideNow.visible && !guideNow.finished ? guideNow.goalId : null) : null, show: quietOn || lostOnly, tip: tipModel, side: tipArea && tipArea.hemisphere === (BRAIN_FRONT_DOWN ? 'right' : 'left') ? 'left' : null, prompt: quietOn ? quietPromptText(guideNow, NT.GUIDE.short) : '',
             count: quietOn ? quietPromptCount(guideNow) : '', skip: quietOn && guideNow && guideNow.visible && !guideNow.finished && guide.tutorial === true ? (touchTutorial ? NT.GUIDE.touchGoals.skip : NT.GUIDE.short.skip) : '',
             // (24 November 2026, FREE_AIM: beside the aim; a free pointer that is not the aim has only the Space line there)
