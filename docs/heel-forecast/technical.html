@@ -17,7 +17,7 @@
   <header>
     <nav aria-label="Editions">
       <a href="index.html" id="other">Simple</a>
-      <a href="#methods">Methods and results</a>
+      <a href="#methods" id="methods-link">Methods and results</a>
       <a id="offline-download" href="../heel-forecast-offline.zip">Offline viewer and model</a>
     </nav>
     <h1>Heel forecasts on compliant ground</h1>
@@ -41,6 +41,7 @@
       </select></div>
       <div><label for="fit">Compact model</label><select id="fit">
         <option value="A">Run A</option><option value="B">Run B</option>
+        <option value="blend">Average of A and B</option>
       </select></div>
     </div>
     <div class="time">
@@ -79,7 +80,7 @@
     <noscript><p>Enable JavaScript to run a forecast. The development scores and recording sources are below.</p></noscript>
   </section>
   <section class="reading" id="methods" aria-labelledby="methods-title">
-    <h2 id="methods-title">Results at 80 kN/m</h2>
+    <h2 id="methods-title" tabindex="-1">Results at 80 kN/m</h2>
     <p>The table reports mean absolute vertical error in millimetres. Both compact runs improved on the matched linear forecast for all six development participants at 80 kN/m, the stiffness omitted from fitting. The clearance input is the current difference between heel height and the mean height of three markers on that belt.</p>
     <table>
       <thead><tr><th scope="col">Inputs</th><th scope="col">Linear</th><th scope="col">Compact A</th><th scope="col">Compact B</th></tr></thead>
@@ -89,6 +90,8 @@
       </tbody>
     </table>
     <h2>Inputs and evaluation</h2><p>The two-layer transformer predicts a three-dimensional residual for both heels over a ridge forecast. Each input mode shares its available measurements with its linear comparison. The weights are saved in FP32. Runs A and B use identical data with seeds 74 and 152. The displayed cycles come from a separate engineering participant.</p><p>The fitting set includes 13,024 issues from eight people. The development set includes 14,180 issues from six other people and 3,556 at 80 kN/m. The compact comparison reuses the earlier development participants. The weights were fitted at the other three stiffness settings, with five participants reserved. The evaluation uses the processed 100 Hz optical clock. It leaves physical delivery latency and transfer to other treadmills open.</p>
+    <h2>Equal-weight blend</h2>
+    <p><strong>Average of A and B</strong> computes the arithmetic mean of the two predicted three-dimensional positions for each heel. Both runs use the same 150 ms history and 100 ms forecast horizon. In the assessed comparison, both received the current heel-to-belt distances. At 80 kN/m the blend had a mean vertical error of 5.660 mm. Relative to B, the paired difference was −0.101 mm (95% participant-bootstrap interval −0.182 to −0.007 mm). At the three familiar stiffnesses, error was 5.640 mm versus 5.723 mm for B, with a difference of −0.083 mm (−0.177 to +0.003 mm). The six development participants had been assessed previously.</p>
   </section>
   <footer>
     <p>Recordings by Charikleia Angelidou, Vaughn Chambers, Bradley Hobbs, Chrysostomos Karakasis and Panagiotis Artemiadis. The demo uses selected heel measurements, elapsed times and average belt heights from the source files.</p>

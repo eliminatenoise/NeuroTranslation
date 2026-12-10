@@ -4,7 +4,7 @@ import "./forecast.js";
 
 const [file, run = "A"] = process.argv.slice(2);
 if (!file || process.argv.length > 4) {
-  console.error("Use node run.mjs example.json A");
+  console.error("Use node run.mjs example.json blend. Replace blend with A or B for one training run.");
   process.exitCode = 2;
 } else {
   try {

@@ -204,5 +204,61 @@
         }
       }
     }
+  },
+  "compact_pair": {
+    "inputs": "heel_and_clearance",
+    "rule": "Equal average of the two predicted positions on each axis.",
+    "fit_seeds": [
+      74,
+      152
+    ],
+    "scores": {
+      "unseen_stiffness": {
+        "vertical_mae_mm": 5.659899451149016,
+        "3d_mean_distance_mm": 12.696723234792154,
+        "pooled_vertical_p95_mm": 16.563096102549363,
+        "versus_runs": {
+          "A": {
+            "mean_mm": -0.287135690646857,
+            "people_lower": 6,
+            "exact_person_bootstrap_95_mm": [
+              -0.3677063122529381,
+              -0.204392047002651
+            ]
+          },
+          "B": {
+            "mean_mm": -0.10070527807548209,
+            "people_lower": 5,
+            "exact_person_bootstrap_95_mm": [
+              -0.18218742314798098,
+              -0.006974082177241788
+            ]
+          }
+        }
+      },
+      "seen_stiffness": {
+        "vertical_mae_mm": 5.639581636080888,
+        "3d_mean_distance_mm": 12.497127102999562,
+        "pooled_vertical_p95_mm": 16.329082755760435,
+        "versus_runs": {
+          "A": {
+            "mean_mm": -0.34047506457804744,
+            "people_lower": 6,
+            "exact_person_bootstrap_95_mm": [
+              -0.44443138174363367,
+              -0.2372243984361059
+            ]
+          },
+          "B": {
+            "mean_mm": -0.08349794476547749,
+            "people_lower": 4,
+            "exact_person_bootstrap_95_mm": [
+              -0.1774937588533881,
+              0.0033108694243405936
+            ]
+          }
+        }
+      }
+    }
   }
 }

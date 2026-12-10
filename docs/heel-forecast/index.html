@@ -17,7 +17,7 @@
   <header>
     <nav aria-label="Editions">
       <a href="technical.html" id="other">Technical</a>
-      <a href="#methods">Methods and results</a>
+      <a href="#methods" id="methods-link">Methods and results</a>
       <a id="offline-download" href="../heel-forecast-offline.zip">Offline viewer and model</a>
     </nav>
     <h1>Heel forecasts on compliant ground</h1>
@@ -41,6 +41,7 @@
       </select></div>
       <div><label for="fit">Compact model</label><select id="fit">
         <option value="A">Run A</option><option value="B">Run B</option>
+        <option value="blend">Average of A and B</option>
       </select></div>
     </div>
     <div class="time">
@@ -79,7 +80,7 @@
     <noscript><p>Enable JavaScript to run a forecast. The development scores and recording sources are below.</p></noscript>
   </section>
   <section class="reading" id="methods" aria-labelledby="methods-title">
-    <h2 id="methods-title">Results at 80 kN/m</h2>
+    <h2 id="methods-title" tabindex="-1">Results at 80 kN/m</h2>
     <p>These numbers are the average vertical misses in millimetres on six people. The compact model improved on the linear forecast for all six at 80 kN/m. That stiffness was left out of fitting. Adding the current distance from heel to belt gave the compact model a little more information about where the foot was relative to the surface.</p>
     <table>
       <thead><tr><th scope="col">Inputs</th><th scope="col">Linear</th><th scope="col">Compact A</th><th scope="col">Compact B</th></tr></thead>
@@ -89,6 +90,9 @@
       </tbody>
     </table>
     <h2>How the viewer makes a forecast</h2><p>The motion cameras recorded both heels and six points on the belts. The example uses one person outside the groups that fitted and assessed the models. Each forecast uses measurements from five times over the most recent 150 milliseconds. The linear forecast combines those earlier readings with fixed weights. The compact model uses two layers that compare readings across time and add a correction to the linear result. Runs A and B learned from the same recordings and started with different random weights.</p><p>Choose <strong>Heel motion</strong> to give both methods the same movement readings and treadmill speed. Choose <strong>Heel and belt</strong> to also give them the current distance from each heel to its belt. Both methods predict in three dimensions. The plot shows height, and the table gives the difference between the predicted and recorded heights after you reveal the measurement.</p><p>Eight people provided 13,024 fitting examples. Six other people provided 14,180 development examples, including 3,556 at the 80 kN/m setting. Both compact runs used the same six people already studied in the earlier treadmill comparison. Five reserve participants remain available for a future assessment. The measurements use the times stored in the recording. The study leaves live arrival times and use on other treadmills open.</p>
+    <h2>Combining the two forecasts</h2>
+    <p>Choose <strong>Average of A and B</strong> to run both compact models on the same five readings. Each model predicts a point for each heel. The blend puts its forecast halfway between the two points. Select <strong>3D path</strong> and reveal the recording to see how close the point came to the heel.</p>
+    <p>With the current heel-to-belt distances included, the average missed the recorded height by 5.660 mm at the stiffness left out of training. Run A missed by 5.947 mm and Run B by 5.761 mm. The average improved on B for five of the six walkers. Across the three familiar stiffness settings, the average also had a smaller error, 5.640 mm versus 5.723 mm for B. Differences between the six walkers leave that second gain uncertain.</p>
   </section>
   <footer>
     <p>Recordings by Charikleia Angelidou, Vaughn Chambers, Bradley Hobbs, Chrysostomos Karakasis and Panagiotis Artemiadis. The demo uses selected heel measurements, elapsed times and average belt heights from the source files.</p>

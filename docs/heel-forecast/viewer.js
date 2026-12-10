@@ -21,13 +21,16 @@
     return source.cycles.find(item => item.stiffness === Number(stiffness.value) && item.speed === Number(speed.value));
   }
 
-  function syncAddress() {
+  function syncAddress(atMethods) {
     const state = new URLSearchParams({
       stiffness: stiffness.value, speed: speed.value, heel: heel.value, inputs: inputs.value,
       fit: fit.value, issue: issue.value, reveal: showing ? "1" : "0",
     });
     if (pathMode) state.set("view", "path");
-    const hash = "#" + state.toString();
+    const methods = new URLSearchParams(state);
+    methods.set("section", "methods");
+    byId("methods-link").hash = methods.toString();
+    const hash = "#" + (atMethods ? methods : state).toString();
     if (location.hash !== hash) history.replaceState(null, "", hash);
     byId("other").hash = hash;
   }
@@ -44,7 +47,9 @@
     issue.value = wanted !== null && /^\d{1,3}$/.test(wanted) ? wanted : String(Math.floor(cycle.rows.length * .38));
     showing = params.get("reveal") === "1";
     pathMode = params.get("view") === "path";
-    update();
+    const atMethods = location.hash === "#methods" || params.get("section") === "methods";
+    update(atMethods);
+    if (atMethods) showMethods();
   }
 
   function chart(data) {
@@ -146,7 +151,13 @@
     for (const cell of document.querySelectorAll("[data-path-error]")) cell.hidden = !pathMode;
   }
 
-  function update() {
+  function showMethods() {
+    const title = byId("methods-title");
+    title.focus({preventScroll: true});
+    title.scrollIntoView();
+  }
+
+  function update(atMethods = false) {
     applyView();
     const cycle = selectedCycle();
     issue.max = String(cycle.rows.length - 11);
@@ -193,7 +204,7 @@
       : "3D path with both forecasts. The later measurement is hidden.");
     if (pathMode) drawPath(path);
     else chart(current);
-    syncAddress();
+    syncAddress(atMethods);
     document.body.dataset.ready = "1";
   }
 
@@ -229,6 +240,11 @@
   }
   const observer = new ResizeObserver(() => { if (current) chart(current); });
   observer.observe(canvas);
+  byId("methods-link").addEventListener("click", event => {
+    if (event.currentTarget.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      showMethods();
+    }
+  });
   window.addEventListener("hashchange", setAddress);
   setAddress();
 })();

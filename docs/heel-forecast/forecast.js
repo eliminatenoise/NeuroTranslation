@@ -127,10 +127,18 @@
 
   function predict(model, history, speed, clearance, fit) {
     checked(history, speed, clearance);
-    if (!Object.hasOwn(model.fits, fit)) throw new RangeError("Choose compact run A or B.");
+    if (fit !== "blend" && !Object.hasOwn(model.fits, fit)) throw new RangeError("Choose A, B or blend.");
     const prepared = inputs(history, speed, clearance);
     const baseline = reference(model.references[clearance == null ? "heel" : "clearance"], prepared);
-    const compact = add(baseline, learned(model.fits[fit], prepared));
+    const position = weights => add(baseline, learned(weights, prepared));
+    let compact;
+    if (fit === "blend") {
+      const a = position(model.fits.A);
+      const b = position(model.fits.B);
+      compact = a.map((value, axis) => (value + b[axis]) / 2);
+    } else {
+      compact = position(model.fits[fit]);
+    }
     if (!compact.every(Number.isFinite)) throw new RangeError("The forecast is outside the supported numeric range.");
     return { baseline, compact };
   }
