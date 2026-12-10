@@ -146,6 +146,2024 @@
         }
       }
     },
-    "score_details": "https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/results.json"
+    "score_details": "https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/results.json",
+    "five_pass_comparison": {
+      "model": "Released NeuroTranslate 0.1 five-pass decoder, mixed-precision weights held fixed.",
+      "decoder_weights_sha256": "93bdb784b16e63b862f84e3ea995bd7a82c5c42ee64b581c7e6a3c2bc46367cb",
+      "decoder_gradient_updates": 0,
+      "readout": "FP64 ridge on measured inputs and 48 projected or five-pass features; penalty chosen on fitting participants.",
+      "compact_fit_records": {
+        "74": {
+          "chosen_epoch": 16,
+          "selection_steps": 1824,
+          "final_updates": 1632,
+          "parameters": 17958,
+          "fit_side_validation": {
+            "4": {
+              "mean_vertical_mae_mm": 6.787912137530979,
+              "without_belt_mm": 6.942651942545645,
+              "with_belt_mm": 6.633172332516313
+            },
+            "8": {
+              "mean_vertical_mae_mm": 6.537224831639525,
+              "without_belt_mm": 6.76077397876667,
+              "with_belt_mm": 6.313675684512381
+            },
+            "16": {
+              "mean_vertical_mae_mm": 6.247504103898417,
+              "without_belt_mm": 6.432048467298433,
+              "with_belt_mm": 6.0629597404984015
+            },
+            "24": {
+              "mean_vertical_mae_mm": 6.367437867441981,
+              "without_belt_mm": 6.533460188311503,
+              "with_belt_mm": 6.201415546572459
+            }
+          }
+        },
+        "152": {
+          "chosen_epoch": 24,
+          "selection_steps": 1824,
+          "final_updates": 2448,
+          "parameters": 17958,
+          "fit_side_validation": {
+            "4": {
+              "mean_vertical_mae_mm": 7.102739545204533,
+              "without_belt_mm": 7.318379314141722,
+              "with_belt_mm": 6.887099776267344
+            },
+            "8": {
+              "mean_vertical_mae_mm": 6.73617734351779,
+              "without_belt_mm": 6.838288114782143,
+              "with_belt_mm": 6.6340665722534355
+            },
+            "16": {
+              "mean_vertical_mae_mm": 6.5484057792724,
+              "without_belt_mm": 6.650385977651855,
+              "with_belt_mm": 6.446425580892945
+            },
+            "24": {
+              "mean_vertical_mae_mm": 6.384407909839103,
+              "without_belt_mm": 6.4906351591486935,
+              "with_belt_mm": 6.278180660529513
+            }
+          }
+        }
+      },
+      "metric_definitions": {
+        "vertical_mae_mm": "Both heels averaged within issue, cycle, speed-stiffness condition, and person, with equal weighting at each level.",
+        "3d_mean_distance_mm": "Euclidean distance per heel, averaged at the same levels.",
+        "pooled_vertical_p95_mm": "95th percentile across every issue and both heels within the stated scope."
+      },
+      "settings_kn_per_m": {
+        "80": {
+          "issues": 3556,
+          "cycles": 36,
+          "people": 6,
+          "metrics": {
+            "heel_history__linear": {
+              "vertical_mae_mm": 7.589131197382014,
+              "3d_mean_distance_mm": 16.227493307163865,
+              "pooled_vertical_p95_mm": 20.647968762369548,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.175816697523514,
+                "SUB04": 7.090770112078262,
+                "SUB06": 8.509251152998306,
+                "SUB10": 7.137961289701214,
+                "SUB13": 6.591525618049346,
+                "SUB20": 9.029462313941448
+              }
+            },
+            "heel_history__tuned_linear": {
+              "vertical_mae_mm": 7.589131197382014,
+              "3d_mean_distance_mm": 16.227493307163865,
+              "pooled_vertical_p95_mm": 20.647968762369548,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.175816697523514,
+                "SUB04": 7.090770112078262,
+                "SUB06": 8.509251152998306,
+                "SUB10": 7.137961289701214,
+                "SUB13": 6.591525618049346,
+                "SUB20": 9.029462313941448
+              }
+            },
+            "heel_history__projection": {
+              "vertical_mae_mm": 7.008245376710284,
+              "3d_mean_distance_mm": 15.546047859314223,
+              "pooled_vertical_p95_mm": 19.55295981925734,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.373411768205533,
+                "SUB04": 6.600484030194783,
+                "SUB06": 7.8157486193245305,
+                "SUB10": 6.241996765760616,
+                "SUB13": 6.028458947836688,
+                "SUB20": 8.98937212893955
+              }
+            },
+            "heel_history__five_pass": {
+              "vertical_mae_mm": 7.595513335991698,
+              "3d_mean_distance_mm": 16.304100567228744,
+              "pooled_vertical_p95_mm": 20.473361877165946,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.16584449964877,
+                "SUB04": 7.034042166746276,
+                "SUB06": 8.426705532884123,
+                "SUB10": 7.149013646466578,
+                "SUB13": 6.70912974901001,
+                "SUB20": 9.088344421194435
+              }
+            },
+            "heel_and_clearance__linear": {
+              "vertical_mae_mm": 7.359377176268541,
+              "3d_mean_distance_mm": 15.869400328890892,
+              "pooled_vertical_p95_mm": 19.697125841759636,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.749323823354084,
+                "SUB04": 6.853219351746979,
+                "SUB06": 8.200550785299448,
+                "SUB10": 7.048751095597397,
+                "SUB13": 6.24848263106751,
+                "SUB20": 9.055935370545832
+              }
+            },
+            "heel_and_clearance__tuned_linear": {
+              "vertical_mae_mm": 7.359377176268541,
+              "3d_mean_distance_mm": 15.869400328890892,
+              "pooled_vertical_p95_mm": 19.697125841759636,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.749323823354084,
+                "SUB04": 6.853219351746979,
+                "SUB06": 8.200550785299448,
+                "SUB10": 7.048751095597397,
+                "SUB13": 6.24848263106751,
+                "SUB20": 9.055935370545832
+              }
+            },
+            "heel_and_clearance__projection": {
+              "vertical_mae_mm": 6.790104029857782,
+              "3d_mean_distance_mm": 15.06747385066619,
+              "pooled_vertical_p95_mm": 19.158476238908786,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.9566765225711364,
+                "SUB04": 6.333815980043874,
+                "SUB06": 7.5421662704572245,
+                "SUB10": 6.43829908959376,
+                "SUB13": 5.662787413861923,
+                "SUB20": 8.806878902618779
+              }
+            },
+            "heel_and_clearance__five_pass": {
+              "vertical_mae_mm": 7.456843057397201,
+              "3d_mean_distance_mm": 16.214731130223967,
+              "pooled_vertical_p95_mm": 19.60187710485622,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.7386819748698645,
+                "SUB04": 7.278829793995273,
+                "SUB06": 8.14649936769883,
+                "SUB10": 7.03653101817211,
+                "SUB13": 6.257726760713606,
+                "SUB20": 9.28278942893353
+              }
+            },
+            "heel_history__compact_74": {
+              "vertical_mae_mm": 6.077777131300244,
+              "3d_mean_distance_mm": 13.347823403867379,
+              "pooled_vertical_p95_mm": 18.357150624429565,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.409259837003887,
+                "SUB04": 5.438121571928059,
+                "SUB06": 5.848706368931175,
+                "SUB10": 6.06169458821339,
+                "SUB13": 5.878343693476795,
+                "SUB20": 7.830536728248154
+              }
+            },
+            "heel_history__compact_152": {
+              "vertical_mae_mm": 5.851698388014385,
+              "3d_mean_distance_mm": 13.27024709655535,
+              "pooled_vertical_p95_mm": 16.95610956861955,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.129348292778534,
+                "SUB04": 5.460741483865255,
+                "SUB06": 5.700347552880898,
+                "SUB10": 5.762088183474212,
+                "SUB13": 5.924538227595808,
+                "SUB20": 7.133126587491601
+              }
+            },
+            "heel_and_clearance__compact_74": {
+              "vertical_mae_mm": 5.947035141795873,
+              "3d_mean_distance_mm": 13.143398597394237,
+              "pooled_vertical_p95_mm": 17.49853609557565,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.169835681601834,
+                "SUB04": 5.401697510714005,
+                "SUB06": 5.466139006292014,
+                "SUB10": 6.034712030588551,
+                "SUB13": 5.588954987201315,
+                "SUB20": 8.020871634377524
+              }
+            },
+            "heel_and_clearance__compact_152": {
+              "vertical_mae_mm": 5.760604729224499,
+              "3d_mean_distance_mm": 13.082351814084385,
+              "pooled_vertical_p95_mm": 16.51010533322257,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.165367817993676,
+                "SUB04": 5.336592097996505,
+                "SUB06": 5.348630980720064,
+                "SUB10": 5.69675122863868,
+                "SUB13": 5.536393941134703,
+                "SUB20": 7.479892308863365
+              }
+            },
+            "physical__hold": {
+              "vertical_mae_mm": 34.32573941831032,
+              "3d_mean_distance_mm": 115.19442967998646,
+              "pooled_vertical_p95_mm": 104.93449999999997,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 35.47201011751621,
+                "SUB04": 33.50141850532159,
+                "SUB06": 35.321635377485904,
+                "SUB10": 34.03544065914912,
+                "SUB13": 33.38003341765854,
+                "SUB20": 34.243898432730575
+              }
+            },
+            "physical__velocity": {
+              "vertical_mae_mm": 29.377726132179475,
+              "3d_mean_distance_mm": 53.96537529828219,
+              "pooled_vertical_p95_mm": 97.8121166666667,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 29.05062496983409,
+                "SUB04": 28.806007088639547,
+                "SUB06": 33.5323693528461,
+                "SUB10": 29.085090075916835,
+                "SUB13": 28.388526193775323,
+                "SUB20": 27.403739112064954
+              }
+            },
+            "physical__heel": {
+              "vertical_mae_mm": 7.589131197382014,
+              "3d_mean_distance_mm": 16.227493307163865,
+              "pooled_vertical_p95_mm": 20.647968762369548,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.175816697523514,
+                "SUB04": 7.090770112078262,
+                "SUB06": 8.509251152998306,
+                "SUB10": 7.137961289701214,
+                "SUB13": 6.591525618049346,
+                "SUB20": 9.029462313941448
+              }
+            },
+            "physical__stiffness": {
+              "vertical_mae_mm": 7.6003170089450025,
+              "3d_mean_distance_mm": 16.287597487724625,
+              "pooled_vertical_p95_mm": 20.700411243192907,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.145543642634115,
+                "SUB04": 7.0775233291425295,
+                "SUB06": 8.514444616253375,
+                "SUB10": 7.142867531288569,
+                "SUB13": 6.595182710254992,
+                "SUB20": 9.126340224096438
+              }
+            },
+            "physical__belt": {
+              "vertical_mae_mm": 7.413042168398768,
+              "3d_mean_distance_mm": 15.926140897191312,
+              "pooled_vertical_p95_mm": 20.270555957469785,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.766009486294751,
+                "SUB04": 6.380774565073249,
+                "SUB06": 7.663019688328751,
+                "SUB10": 7.655723887150117,
+                "SUB13": 6.068566886994702,
+                "SUB20": 9.944158496551037
+              }
+            },
+            "physical__belt_and_stiffness": {
+              "vertical_mae_mm": 7.422061837309964,
+              "3d_mean_distance_mm": 15.96719746183778,
+              "pooled_vertical_p95_mm": 20.248059994302302,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.713241426703573,
+                "SUB04": 6.38899241541562,
+                "SUB06": 7.633056637748901,
+                "SUB10": 7.659207000239212,
+                "SUB13": 6.055908591832521,
+                "SUB20": 10.081964951919955
+              }
+            },
+            "physical__spring_proxy": {
+              "vertical_mae_mm": 7.457876132396364,
+              "3d_mean_distance_mm": 16.17144173244174,
+              "pooled_vertical_p95_mm": 20.217293034974592,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.647965981918439,
+                "SUB04": 6.466999377626491,
+                "SUB06": 7.705984772565852,
+                "SUB10": 7.807077711482513,
+                "SUB13": 6.042194900908726,
+                "SUB20": 10.077034049876163
+              }
+            }
+          },
+          "pairs": {
+            "heel_history__five_pass_minus_linear": {
+              "mean_mm": 0.006382138609683767,
+              "people_lower": 3,
+              "by_person_mm": {
+                "SUB03": -0.009972197874743571,
+                "SUB04": -0.05672794533198644,
+                "SUB06": -0.08254562011418365,
+                "SUB10": 0.011052356765364202,
+                "SUB13": 0.11760413096066458,
+                "SUB20": 0.05888210725298748
+              },
+              "exact_person_bootstrap_95_mm": [
+                -0.04606549482855652,
+                0.06100315192805983
+              ]
+            },
+            "heel_history__five_pass_minus_projection": {
+              "mean_mm": 0.5872679592814153,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 0.7924327314432373,
+                "SUB04": 0.43355813655149245,
+                "SUB06": 0.6109569135595923,
+                "SUB10": 0.907016880705962,
+                "SUB13": 0.6806708011733225,
+                "SUB20": 0.09897229225488502
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.3665835841761937,
+                0.7817544898385522
+              ]
+            },
+            "heel_history__five_pass_minus_compact_74": {
+              "mean_mm": 1.5177362046914553,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.756584662644883,
+                "SUB04": 1.5959205948182165,
+                "SUB06": 2.5779991639529474,
+                "SUB10": 1.087319058253188,
+                "SUB13": 0.8307860555332152,
+                "SUB20": 1.2578076929462814
+              },
+              "exact_person_bootstrap_95_mm": [
+                1.101393102697557,
+                2.0010329233993813
+              ]
+            },
+            "heel_history__five_pass_minus_compact_152": {
+              "mean_mm": 1.743814947977314,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 2.036496206870236,
+                "SUB04": 1.5733006828810208,
+                "SUB06": 2.7263579800032245,
+                "SUB10": 1.386925462992366,
+                "SUB13": 0.7845915214142023,
+                "SUB20": 1.955217833702834
+              },
+              "exact_person_bootstrap_95_mm": [
+                1.2751892824401068,
+                2.227028585440325
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_linear": {
+              "mean_mm": 0.09746588112866039,
+              "people_lower": 3,
+              "by_person_mm": {
+                "SUB03": -0.010641848484219452,
+                "SUB04": 0.4256104422482938,
+                "SUB06": -0.05405141760061838,
+                "SUB10": -0.012220077425286746,
+                "SUB13": 0.009244129646095445,
+                "SUB20": 0.22685405838769768
+              },
+              "exact_person_bootstrap_95_mm": [
+                -0.02232345148165571,
+                0.24897400523456997
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_projection": {
+              "mean_mm": 0.6667390275394194,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 0.7820054522987281,
+                "SUB04": 0.945013813951399,
+                "SUB06": 0.6043330972416054,
+                "SUB10": 0.5982319285783504,
+                "SUB13": 0.5949393468516826,
+                "SUB20": 0.4759105263147507
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.5573774620254704,
+                0.8022517918849377
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_compact_74": {
+              "mean_mm": 1.5098079156013284,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.568846293268031,
+                "SUB04": 1.8771322832812682,
+                "SUB06": 2.680360361406816,
+                "SUB10": 1.001818987583559,
+                "SUB13": 0.6687717735122911,
+                "SUB20": 1.2619177945560054
+              },
+              "exact_person_bootstrap_95_mm": [
+                1.024530730992951,
+                2.042339227868907
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_compact_152": {
+              "mean_mm": 1.6962383281727034,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.5733141568761884,
+                "SUB04": 1.9422376959987684,
+                "SUB06": 2.7978683869787657,
+                "SUB10": 1.3397797895334298,
+                "SUB13": 0.7213328195789028,
+                "SUB20": 1.8028971200701651
+              },
+              "exact_person_bootstrap_95_mm": [
+                1.2088107447479757,
+                2.208156133890781
+              ]
+            }
+          },
+          "best_preexisting_compact_by_observed_metric": {
+            "vertical_mae_mm": "heel_and_clearance__compact_152",
+            "3d_mean_distance_mm": "heel_and_clearance__compact_152",
+            "pooled_vertical_p95_mm": "heel_and_clearance__compact_152"
+          }
+        },
+        "seen_stiffness": {
+          "issues": 10624,
+          "cycles": 108,
+          "people": 6,
+          "metrics": {
+            "heel_history__linear": {
+              "vertical_mae_mm": 7.525714848051149,
+              "3d_mean_distance_mm": 16.057146629577534,
+              "pooled_vertical_p95_mm": 20.364186124269757,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.466021515536698,
+                "SUB04": 6.7004459825777305,
+                "SUB06": 7.955894455845538,
+                "SUB10": 7.427500409540535,
+                "SUB13": 6.2849126762884024,
+                "SUB20": 9.319514048517998
+              }
+            },
+            "heel_history__tuned_linear": {
+              "vertical_mae_mm": 7.525714848051149,
+              "3d_mean_distance_mm": 16.057146629577534,
+              "pooled_vertical_p95_mm": 20.364186124269757,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.466021515536698,
+                "SUB04": 6.7004459825777305,
+                "SUB06": 7.955894455845538,
+                "SUB10": 7.427500409540535,
+                "SUB13": 6.2849126762884024,
+                "SUB20": 9.319514048517998
+              }
+            },
+            "heel_history__projection": {
+              "vertical_mae_mm": 6.904754479365271,
+              "3d_mean_distance_mm": 15.423370226483149,
+              "pooled_vertical_p95_mm": 19.227978828984682,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.482791028308689,
+                "SUB04": 6.037270656457879,
+                "SUB06": 6.892466553507394,
+                "SUB10": 6.4620668582570575,
+                "SUB13": 5.758237695585429,
+                "SUB20": 9.795694084075178
+              }
+            },
+            "heel_history__five_pass": {
+              "vertical_mae_mm": 7.5666702472819685,
+              "3d_mean_distance_mm": 16.12997769405054,
+              "pooled_vertical_p95_mm": 20.240708229492935,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.378560129512348,
+                "SUB04": 6.74790824161823,
+                "SUB06": 7.850700540921263,
+                "SUB10": 7.459982351612741,
+                "SUB13": 6.411536497223675,
+                "SUB20": 9.551333722803554
+              }
+            },
+            "heel_and_clearance__linear": {
+              "vertical_mae_mm": 7.16588602291845,
+              "3d_mean_distance_mm": 15.632928359733915,
+              "pooled_vertical_p95_mm": 19.449799413060077,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.031836840898127,
+                "SUB04": 6.383832251595419,
+                "SUB06": 7.402926937273701,
+                "SUB10": 7.008941360915698,
+                "SUB13": 6.0315014568189556,
+                "SUB20": 9.136277290008792
+              }
+            },
+            "heel_and_clearance__tuned_linear": {
+              "vertical_mae_mm": 7.16588602291845,
+              "3d_mean_distance_mm": 15.632928359733915,
+              "pooled_vertical_p95_mm": 19.449799413060077,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.031836840898127,
+                "SUB04": 6.383832251595419,
+                "SUB06": 7.402926937273701,
+                "SUB10": 7.008941360915698,
+                "SUB13": 6.0315014568189556,
+                "SUB20": 9.136277290008792
+              }
+            },
+            "heel_and_clearance__projection": {
+              "vertical_mae_mm": 6.583711825638478,
+              "3d_mean_distance_mm": 14.999701981603087,
+              "pooled_vertical_p95_mm": 18.69326681074978,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.189500401735413,
+                "SUB04": 5.822915657273181,
+                "SUB06": 6.534501426355667,
+                "SUB10": 6.161231510885752,
+                "SUB13": 5.420413656053108,
+                "SUB20": 9.373708301527747
+              }
+            },
+            "heel_and_clearance__five_pass": {
+              "vertical_mae_mm": 7.199872997455981,
+              "3d_mean_distance_mm": 15.816311380337604,
+              "pooled_vertical_p95_mm": 19.120521271160595,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.963713907020598,
+                "SUB04": 6.502542879998366,
+                "SUB06": 7.3237599069916035,
+                "SUB10": 6.951869466991494,
+                "SUB13": 6.281490625431991,
+                "SUB20": 9.175861198301835
+              }
+            },
+            "heel_history__compact_74": {
+              "vertical_mae_mm": 6.178873815786191,
+              "3d_mean_distance_mm": 13.3369598816139,
+              "pooled_vertical_p95_mm": 18.139365126861293,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.761012943890731,
+                "SUB04": 5.400455922896849,
+                "SUB06": 6.177849074296673,
+                "SUB10": 5.9628578443950575,
+                "SUB13": 5.88157568470202,
+                "SUB20": 7.889491424535813
+              }
+            },
+            "heel_history__compact_152": {
+              "vertical_mae_mm": 5.892456717649918,
+              "3d_mean_distance_mm": 13.068743919862124,
+              "pooled_vertical_p95_mm": 16.712989379361325,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.568792675579655,
+                "SUB04": 5.556288182192444,
+                "SUB06": 5.677705128894497,
+                "SUB10": 5.53205130661516,
+                "SUB13": 5.807000277864574,
+                "SUB20": 7.21290273475318
+              }
+            },
+            "heel_and_clearance__compact_74": {
+              "vertical_mae_mm": 5.980056700658936,
+              "3d_mean_distance_mm": 13.093645242817486,
+              "pooled_vertical_p95_mm": 17.465112678944674,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.521957418570306,
+                "SUB04": 5.263774840739964,
+                "SUB06": 5.804616470248409,
+                "SUB10": 5.813454571474909,
+                "SUB13": 5.591029533903657,
+                "SUB20": 7.885507369016371
+              }
+            },
+            "heel_and_clearance__compact_152": {
+              "vertical_mae_mm": 5.723079580846367,
+              "3d_mean_distance_mm": 12.793197984817537,
+              "pooled_vertical_p95_mm": 16.413584030033626,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.479937339788127,
+                "SUB04": 5.358353975431754,
+                "SUB06": 5.501131554574658,
+                "SUB10": 5.313921125863749,
+                "SUB13": 5.350617036085484,
+                "SUB20": 7.334516453334424
+              }
+            },
+            "physical__hold": {
+              "vertical_mae_mm": 34.713404994604645,
+              "3d_mean_distance_mm": 115.16437965278686,
+              "pooled_vertical_p95_mm": 103.66730000000005,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 35.05849383208473,
+                "SUB04": 33.615491782632894,
+                "SUB06": 36.75281827332858,
+                "SUB10": 34.36254196568254,
+                "SUB13": 33.51761958309455,
+                "SUB20": 34.97346453080457
+              }
+            },
+            "physical__velocity": {
+              "vertical_mae_mm": 29.29218619024839,
+              "3d_mean_distance_mm": 53.989713463452034,
+              "pooled_vertical_p95_mm": 96.00331666666656,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 28.169761206156277,
+                "SUB04": 27.9120529258592,
+                "SUB06": 33.84440535726648,
+                "SUB10": 29.105394452098324,
+                "SUB13": 28.941525481806107,
+                "SUB20": 27.779977718303954
+              }
+            },
+            "physical__heel": {
+              "vertical_mae_mm": 7.525714848051149,
+              "3d_mean_distance_mm": 16.057146629577534,
+              "pooled_vertical_p95_mm": 20.364186124269757,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.466021515536698,
+                "SUB04": 6.7004459825777305,
+                "SUB06": 7.955894455845538,
+                "SUB10": 7.427500409540535,
+                "SUB13": 6.2849126762884024,
+                "SUB20": 9.319514048517998
+              }
+            },
+            "physical__stiffness": {
+              "vertical_mae_mm": 7.551796083110079,
+              "3d_mean_distance_mm": 16.08303287846282,
+              "pooled_vertical_p95_mm": 20.20898572270969,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.4505129379646595,
+                "SUB04": 6.7450116415888814,
+                "SUB06": 7.954331525329759,
+                "SUB10": 7.442003153356045,
+                "SUB13": 6.275696561176496,
+                "SUB20": 9.443220679244634
+              }
+            },
+            "physical__belt": {
+              "vertical_mae_mm": 7.221089985720616,
+              "3d_mean_distance_mm": 15.681379046035543,
+              "pooled_vertical_p95_mm": 20.284089217339638,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.124307438707091,
+                "SUB04": 6.363795898625638,
+                "SUB06": 6.813471035144361,
+                "SUB10": 7.3005218998354415,
+                "SUB13": 5.76840222162508,
+                "SUB20": 9.956041420386086
+              }
+            },
+            "physical__belt_and_stiffness": {
+              "vertical_mae_mm": 7.248720151362917,
+              "3d_mean_distance_mm": 15.710237188871654,
+              "pooled_vertical_p95_mm": 20.366194287564156,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.1056868864155645,
+                "SUB04": 6.359251022951477,
+                "SUB06": 6.762837723354672,
+                "SUB10": 7.304290826430698,
+                "SUB13": 5.743230505917681,
+                "SUB20": 10.217023943107414
+              }
+            },
+            "physical__spring_proxy": {
+              "vertical_mae_mm": 7.255305689254726,
+              "3d_mean_distance_mm": 15.72430811092095,
+              "pooled_vertical_p95_mm": 20.377252380178845,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.120901977469743,
+                "SUB04": 6.362767773544707,
+                "SUB06": 6.754091593236494,
+                "SUB10": 7.3136646966195995,
+                "SUB13": 5.745414813550172,
+                "SUB20": 10.234993281107643
+              }
+            }
+          },
+          "pairs": {
+            "heel_history__five_pass_minus_linear": {
+              "mean_mm": 0.04095539923081789,
+              "people_lower": 2,
+              "by_person_mm": {
+                "SUB03": -0.0874613860243505,
+                "SUB04": 0.04746225904049961,
+                "SUB06": -0.10519391492427488,
+                "SUB10": 0.03248194207220578,
+                "SUB13": 0.12662382093527214,
+                "SUB20": 0.23181967428555517
+              },
+              "exact_person_bootstrap_95_mm": [
+                -0.05089440013075756,
+                0.1346475276735961
+              ]
+            },
+            "heel_history__five_pass_minus_projection": {
+              "mean_mm": 0.6619157679166973,
+              "people_lower": 1,
+              "by_person_mm": {
+                "SUB03": 0.8957691012036584,
+                "SUB04": 0.7106375851603515,
+                "SUB06": 0.9582339874138688,
+                "SUB10": 0.9979154933556833,
+                "SUB13": 0.6532988016382459,
+                "SUB20": -0.24436036127162453
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.27440467898661636,
+                0.9206386250985364
+              ]
+            },
+            "heel_history__five_pass_minus_compact_74": {
+              "mean_mm": 1.3877964314957776,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.6175471856216168,
+                "SUB04": 1.3474523187213814,
+                "SUB06": 1.6728514666245902,
+                "SUB10": 1.4971245072176833,
+                "SUB13": 0.5299608125216544,
+                "SUB20": 1.6618422982677403
+              },
+              "exact_person_bootstrap_95_mm": [
+                1.0336131062703244,
+                1.6306765371039933
+              ]
+            },
+            "heel_history__five_pass_minus_compact_152": {
+              "mean_mm": 1.6742135296320502,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.8097674539326931,
+                "SUB04": 1.1916200594257864,
+                "SUB06": 2.172995412026766,
+                "SUB10": 1.9279310449975808,
+                "SUB13": 0.6045362193591002,
+                "SUB20": 2.3384309880503737
+              },
+              "exact_person_bootstrap_95_mm": [
+                1.1646652639104242,
+                2.113487084679829
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_linear": {
+              "mean_mm": 0.03398697453753222,
+              "people_lower": 3,
+              "by_person_mm": {
+                "SUB03": -0.06812293387752977,
+                "SUB04": 0.11871062840294666,
+                "SUB06": -0.0791670302820977,
+                "SUB10": -0.05707189392420453,
+                "SUB13": 0.24998916861303577,
+                "SUB20": 0.039583908293042924
+              },
+              "exact_person_bootstrap_95_mm": [
+                -0.05201131899173609,
+                0.13818250204216653
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_projection": {
+              "mean_mm": 0.6161611718175032,
+              "people_lower": 1,
+              "by_person_mm": {
+                "SUB03": 0.7742135052851848,
+                "SUB04": 0.6796272227251849,
+                "SUB06": 0.7892584806359366,
+                "SUB10": 0.7906379561057415,
+                "SUB13": 0.8610769693788836,
+                "SUB20": -0.1978471032259126
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.27789363754315505,
+                0.8111503061483952
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_compact_74": {
+              "mean_mm": 1.2198162967970452,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.4417564884502916,
+                "SUB04": 1.2387680392584022,
+                "SUB06": 1.5191434367431942,
+                "SUB10": 1.1384148955165845,
+                "SUB13": 0.6904610915283342,
+                "SUB20": 1.290353829285464
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.9890969608538344,
+                1.4084869531551396
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_compact_152": {
+              "mean_mm": 1.476793416609615,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.4837765672324705,
+                "SUB04": 1.1441889045666116,
+                "SUB06": 1.8226283524169453,
+                "SUB10": 1.6379483411277445,
+                "SUB13": 0.9308735893465077,
+                "SUB20": 1.8413447449674107
+              },
+              "exact_person_bootstrap_95_mm": [
+                1.19734517515512,
+                1.7365271442891668
+              ]
+            }
+          },
+          "best_preexisting_compact_by_observed_metric": {
+            "vertical_mae_mm": "heel_and_clearance__compact_152",
+            "3d_mean_distance_mm": "heel_and_clearance__compact_152",
+            "pooled_vertical_p95_mm": "heel_and_clearance__compact_152"
+          }
+        },
+        "25": {
+          "issues": 3527,
+          "cycles": 36,
+          "people": 6,
+          "metrics": {
+            "heel_history__linear": {
+              "vertical_mae_mm": 7.5702060560602575,
+              "3d_mean_distance_mm": 15.954497178231037,
+              "pooled_vertical_p95_mm": 19.98478648311564,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 8.42227245750804,
+                "SUB04": 5.91011279711402,
+                "SUB06": 7.299558607603531,
+                "SUB10": 7.1730254887475535,
+                "SUB13": 6.7359532411851415,
+                "SUB20": 9.880313744203258
+              }
+            },
+            "heel_history__tuned_linear": {
+              "vertical_mae_mm": 7.5702060560602575,
+              "3d_mean_distance_mm": 15.954497178231037,
+              "pooled_vertical_p95_mm": 19.98478648311564,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 8.42227245750804,
+                "SUB04": 5.91011279711402,
+                "SUB06": 7.299558607603531,
+                "SUB10": 7.1730254887475535,
+                "SUB13": 6.7359532411851415,
+                "SUB20": 9.880313744203258
+              }
+            },
+            "heel_history__projection": {
+              "vertical_mae_mm": 7.497626872754093,
+              "3d_mean_distance_mm": 16.46057440037787,
+              "pooled_vertical_p95_mm": 20.88097464582376,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.259045175037717,
+                "SUB04": 5.920668759481921,
+                "SUB06": 6.324030945203884,
+                "SUB10": 6.6276617913387526,
+                "SUB13": 6.25498908342386,
+                "SUB20": 12.599365482038428
+              }
+            },
+            "heel_history__five_pass": {
+              "vertical_mae_mm": 7.614902908052689,
+              "3d_mean_distance_mm": 16.138491271073146,
+              "pooled_vertical_p95_mm": 19.902088239925146,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 8.15941106192912,
+                "SUB04": 6.075793797745742,
+                "SUB06": 7.223480895345987,
+                "SUB10": 7.303287711670018,
+                "SUB13": 6.8548518111598185,
+                "SUB20": 10.072592170465445
+              }
+            },
+            "heel_and_clearance__linear": {
+              "vertical_mae_mm": 7.157639183635389,
+              "3d_mean_distance_mm": 15.579768576950906,
+              "pooled_vertical_p95_mm": 19.440619101345916,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.861159970661656,
+                "SUB04": 5.506742006069937,
+                "SUB06": 6.7083515351649865,
+                "SUB10": 6.860220939939351,
+                "SUB13": 6.261888607893281,
+                "SUB20": 9.747472042083121
+              }
+            },
+            "heel_and_clearance__tuned_linear": {
+              "vertical_mae_mm": 7.157639183635389,
+              "3d_mean_distance_mm": 15.579768576950906,
+              "pooled_vertical_p95_mm": 19.440619101345916,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.861159970661656,
+                "SUB04": 5.506742006069937,
+                "SUB06": 6.7083515351649865,
+                "SUB10": 6.860220939939351,
+                "SUB13": 6.261888607893281,
+                "SUB20": 9.747472042083121
+              }
+            },
+            "heel_and_clearance__projection": {
+              "vertical_mae_mm": 6.948983938360741,
+              "3d_mean_distance_mm": 15.93757466569222,
+              "pooled_vertical_p95_mm": 19.494242798285775,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.836802723181119,
+                "SUB04": 5.463896608781124,
+                "SUB06": 5.877773542686684,
+                "SUB10": 6.286638857839005,
+                "SUB13": 5.794820375773228,
+                "SUB20": 11.43397152190329
+              }
+            },
+            "heel_and_clearance__five_pass": {
+              "vertical_mae_mm": 7.248213497976625,
+              "3d_mean_distance_mm": 15.885877985778622,
+              "pooled_vertical_p95_mm": 19.109320852880828,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.784659605646192,
+                "SUB04": 5.676622428712792,
+                "SUB06": 6.650206162719652,
+                "SUB10": 6.927130897098263,
+                "SUB13": 6.645598140845423,
+                "SUB20": 9.805063752837427
+              }
+            },
+            "heel_history__compact_74": {
+              "vertical_mae_mm": 6.621964381035151,
+              "3d_mean_distance_mm": 13.88634573473972,
+              "pooled_vertical_p95_mm": 18.97431018796618,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.254117924945049,
+                "SUB04": 5.762898701602614,
+                "SUB06": 6.0012195156223616,
+                "SUB10": 6.764404232865796,
+                "SUB13": 6.079231047282258,
+                "SUB20": 8.869914863892824
+              }
+            },
+            "heel_history__compact_152": {
+              "vertical_mae_mm": 6.312212024098868,
+              "3d_mean_distance_mm": 13.794209821806783,
+              "pooled_vertical_p95_mm": 17.36672241984632,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.032901592489719,
+                "SUB04": 5.843619863333141,
+                "SUB06": 5.405212211143994,
+                "SUB10": 6.361679675462039,
+                "SUB13": 6.0423888603429585,
+                "SUB20": 8.187469941821353
+              }
+            },
+            "heel_and_clearance__compact_74": {
+              "vertical_mae_mm": 6.374834277876443,
+              "3d_mean_distance_mm": 13.739173667564591,
+              "pooled_vertical_p95_mm": 18.774501959876382,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.916010419210949,
+                "SUB04": 5.629818303466345,
+                "SUB06": 5.691952821778651,
+                "SUB10": 6.600515625518161,
+                "SUB13": 5.631531106583001,
+                "SUB20": 8.779177390701554
+              }
+            },
+            "heel_and_clearance__compact_152": {
+              "vertical_mae_mm": 6.111274030994918,
+              "3d_mean_distance_mm": 13.587148538901012,
+              "pooled_vertical_p95_mm": 17.421545613072553,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.899291761438244,
+                "SUB04": 5.5796351742625045,
+                "SUB06": 5.358012900132449,
+                "SUB10": 6.075737100847068,
+                "SUB13": 5.579036135393281,
+                "SUB20": 8.175931113895956
+              }
+            },
+            "physical__hold": {
+              "vertical_mae_mm": 35.77404332246878,
+              "3d_mean_distance_mm": 115.43328881522172,
+              "pooled_vertical_p95_mm": 103.66274999999997,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 35.13183349122342,
+                "SUB04": 33.949904277351614,
+                "SUB06": 37.972494995837565,
+                "SUB10": 35.629526724415335,
+                "SUB13": 34.86325745749093,
+                "SUB20": 37.09724298849382
+              }
+            },
+            "physical__velocity": {
+              "vertical_mae_mm": 29.64499225907366,
+              "3d_mean_distance_mm": 54.21082187019436,
+              "pooled_vertical_p95_mm": 94.29164999999989,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 27.502530911018425,
+                "SUB04": 27.666724880558768,
+                "SUB06": 34.11751752386721,
+                "SUB10": 29.18470234141774,
+                "SUB13": 30.315349941998257,
+                "SUB20": 29.08312795558156
+              }
+            },
+            "physical__heel": {
+              "vertical_mae_mm": 7.5702060560602575,
+              "3d_mean_distance_mm": 15.954497178231037,
+              "pooled_vertical_p95_mm": 19.98478648311564,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 8.42227245750804,
+                "SUB04": 5.91011279711402,
+                "SUB06": 7.299558607603531,
+                "SUB10": 7.1730254887475535,
+                "SUB13": 6.7359532411851415,
+                "SUB20": 9.880313744203258
+              }
+            },
+            "physical__stiffness": {
+              "vertical_mae_mm": 7.542730385107106,
+              "3d_mean_distance_mm": 15.924362357849311,
+              "pooled_vertical_p95_mm": 19.787527546722742,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 8.334486685189674,
+                "SUB04": 6.009510003182005,
+                "SUB06": 7.213317221172003,
+                "SUB10": 7.191714047090661,
+                "SUB13": 6.696736899922273,
+                "SUB20": 9.810617454086017
+              }
+            },
+            "physical__belt": {
+              "vertical_mae_mm": 7.410512742745431,
+              "3d_mean_distance_mm": 15.714242208683794,
+              "pooled_vertical_p95_mm": 20.260864590331575,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.736438317431153,
+                "SUB04": 6.049436167460682,
+                "SUB06": 6.2722625031862345,
+                "SUB10": 7.646184343979259,
+                "SUB13": 5.940364976155765,
+                "SUB20": 10.818390148259494
+              }
+            },
+            "physical__belt_and_stiffness": {
+              "vertical_mae_mm": 7.382495609007921,
+              "3d_mean_distance_mm": 15.67500395587929,
+              "pooled_vertical_p95_mm": 20.374281087353776,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.6258922204708455,
+                "SUB04": 6.206298107123741,
+                "SUB06": 6.1369051208868335,
+                "SUB10": 7.58134441605147,
+                "SUB13": 5.915189745503644,
+                "SUB20": 10.829344044010986
+              }
+            },
+            "physical__spring_proxy": {
+              "vertical_mae_mm": 7.379903153748427,
+              "3d_mean_distance_mm": 15.6590646843969,
+              "pooled_vertical_p95_mm": 20.36423104763496,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.645564674240047,
+                "SUB04": 6.194581009499888,
+                "SUB06": 6.118350337805575,
+                "SUB10": 7.5648925587417075,
+                "SUB13": 5.910597708870109,
+                "SUB20": 10.845432633333237
+              }
+            }
+          },
+          "pairs": {
+            "heel_history__five_pass_minus_linear": {
+              "mean_mm": 0.04469685199243104,
+              "people_lower": 2,
+              "by_person_mm": {
+                "SUB03": -0.26286139557891985,
+                "SUB04": 0.16568100063172242,
+                "SUB06": -0.07607771225754423,
+                "SUB10": 0.1302622229224646,
+                "SUB13": 0.11889856997467696,
+                "SUB20": 0.19227842626218639
+              },
+              "exact_person_bootstrap_95_mm": [
+                -0.09668038806465074,
+                0.15895266562286192
+              ]
+            },
+            "heel_history__five_pass_minus_projection": {
+              "mean_mm": 0.1172760352985948,
+              "people_lower": 1,
+              "by_person_mm": {
+                "SUB03": 0.9003658868914028,
+                "SUB04": 0.1551250382638214,
+                "SUB06": 0.8994499501421034,
+                "SUB10": 0.6756259203312656,
+                "SUB13": 0.5998627277359585,
+                "SUB20": -2.526773311572983
+              },
+              "exact_person_bootstrap_95_mm": [
+                -0.9750198376636264,
+                0.812214741439273
+              ]
+            },
+            "heel_history__five_pass_minus_compact_74": {
+              "mean_mm": 0.992938527017538,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.9052931369840707,
+                "SUB04": 0.31289509614312827,
+                "SUB06": 1.2222613797236255,
+                "SUB10": 0.5388834788042223,
+                "SUB13": 0.7756207638775603,
+                "SUB20": 1.202677306572621
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.58192266045386,
+                1.4401465955682717
+              ]
+            },
+            "heel_history__five_pass_minus_compact_152": {
+              "mean_mm": 1.3026908839538207,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 2.1265094694394007,
+                "SUB04": 0.23217393441260104,
+                "SUB06": 1.8182686842019926,
+                "SUB10": 0.9416080362079793,
+                "SUB13": 0.8124629508168599,
+                "SUB20": 1.8851222286440912
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.7413261957184872,
+                1.815897045330191
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_linear": {
+              "mean_mm": 0.09057431434123615,
+              "people_lower": 2,
+              "by_person_mm": {
+                "SUB03": -0.07650036501546342,
+                "SUB04": 0.16988042264285586,
+                "SUB06": -0.058145372445334687,
+                "SUB10": 0.06690995715891201,
+                "SUB13": 0.3837095329521416,
+                "SUB20": 0.05759171075430558
+              },
+              "exact_person_bootstrap_95_mm": [
+                -0.024131634501396437,
+                0.222203662920658
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_projection": {
+              "mean_mm": 0.2992295596158831,
+              "people_lower": 1,
+              "by_person_mm": {
+                "SUB03": 0.9478568824650733,
+                "SUB04": 0.21272581993166817,
+                "SUB06": 0.7724326200329674,
+                "SUB10": 0.6404920392592581,
+                "SUB13": 0.8507777650721948,
+                "SUB20": -1.6289077690658633
+              },
+              "exact_person_bootstrap_95_mm": [
+                -0.5084645170267933,
+                0.8302753895472473
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_compact_74": {
+              "mean_mm": 0.8733792201001815,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.8686491864352437,
+                "SUB04": 0.046804125246447725,
+                "SUB06": 0.9582533409410008,
+                "SUB10": 0.32661527158010184,
+                "SUB13": 1.014067034262422,
+                "SUB20": 1.0258863621358731
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.4178301739529567,
+                1.3194504223271177
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_compact_152": {
+              "mean_mm": 1.136939466981708,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.8853678442079485,
+                "SUB04": 0.09698725445028789,
+                "SUB06": 1.2921932625872028,
+                "SUB10": 0.8513937962511955,
+                "SUB13": 1.066562005452142,
+                "SUB20": 1.6291326389414706
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.6569850489962352,
+                1.5697266970782666
+              ]
+            }
+          },
+          "best_preexisting_compact_by_observed_metric": {
+            "vertical_mae_mm": "heel_and_clearance__compact_152",
+            "3d_mean_distance_mm": "heel_and_clearance__compact_152",
+            "pooled_vertical_p95_mm": "heel_history__compact_152"
+          }
+        },
+        "40": {
+          "issues": 3660,
+          "cycles": 36,
+          "people": 6,
+          "metrics": {
+            "heel_history__linear": {
+              "vertical_mae_mm": 7.622929483701078,
+              "3d_mean_distance_mm": 16.977178776712115,
+              "pooled_vertical_p95_mm": 20.953106480559818,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.310464597670007,
+                "SUB04": 6.895254348116984,
+                "SUB06": 8.40996171184559,
+                "SUB10": 7.2678009979286875,
+                "SUB13": 5.9117165120681285,
+                "SUB20": 9.942378734577074
+              }
+            },
+            "heel_history__tuned_linear": {
+              "vertical_mae_mm": 7.622929483701078,
+              "3d_mean_distance_mm": 16.977178776712115,
+              "pooled_vertical_p95_mm": 20.953106480559818,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.310464597670007,
+                "SUB04": 6.895254348116984,
+                "SUB06": 8.40996171184559,
+                "SUB10": 7.2678009979286875,
+                "SUB13": 5.9117165120681285,
+                "SUB20": 9.942378734577074
+              }
+            },
+            "heel_history__projection": {
+              "vertical_mae_mm": 6.9153575078161795,
+              "3d_mean_distance_mm": 15.875378785660166,
+              "pooled_vertical_p95_mm": 19.21236543763352,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.41857320991799,
+                "SUB04": 5.955470580539144,
+                "SUB06": 7.3010875760710245,
+                "SUB10": 6.634665516166436,
+                "SUB13": 5.478922418675635,
+                "SUB20": 9.70342574552685
+              }
+            },
+            "heel_history__five_pass": {
+              "vertical_mae_mm": 7.679615010441336,
+              "3d_mean_distance_mm": 17.107859644193493,
+              "pooled_vertical_p95_mm": 20.7067849193098,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.282092029742483,
+                "SUB04": 6.863942512185702,
+                "SUB06": 8.264689897724324,
+                "SUB10": 7.3246087214345685,
+                "SUB13": 6.116139627028194,
+                "SUB20": 10.226217274532745
+              }
+            },
+            "heel_and_clearance__linear": {
+              "vertical_mae_mm": 7.284772109985236,
+              "3d_mean_distance_mm": 16.54895289494337,
+              "pooled_vertical_p95_mm": 20.446588565433974,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.970314680508847,
+                "SUB04": 6.58910168793956,
+                "SUB06": 7.760783399743657,
+                "SUB10": 6.866077680943814,
+                "SUB13": 5.794042767922695,
+                "SUB20": 9.728312442852845
+              }
+            },
+            "heel_and_clearance__tuned_linear": {
+              "vertical_mae_mm": 7.284772109985236,
+              "3d_mean_distance_mm": 16.54895289494337,
+              "pooled_vertical_p95_mm": 20.446588565433974,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.970314680508847,
+                "SUB04": 6.58910168793956,
+                "SUB06": 7.760783399743657,
+                "SUB10": 6.866077680943814,
+                "SUB13": 5.794042767922695,
+                "SUB20": 9.728312442852845
+              }
+            },
+            "heel_and_clearance__projection": {
+              "vertical_mae_mm": 6.679372384624659,
+              "3d_mean_distance_mm": 15.485047035225243,
+              "pooled_vertical_p95_mm": 19.170088002103736,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.213605532041148,
+                "SUB04": 5.880272850273316,
+                "SUB06": 6.734728675845391,
+                "SUB10": 6.552350798269089,
+                "SUB13": 5.2204065495532515,
+                "SUB20": 9.474869901765757
+              }
+            },
+            "heel_and_clearance__five_pass": {
+              "vertical_mae_mm": 7.326027390045421,
+              "3d_mean_distance_mm": 16.715761571045633,
+              "pooled_vertical_p95_mm": 19.65752177115759,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.90444369156139,
+                "SUB04": 6.714943152313599,
+                "SUB06": 7.720128754706977,
+                "SUB10": 6.8693067328234685,
+                "SUB13": 6.081483922952449,
+                "SUB20": 9.665858085914644
+              }
+            },
+            "heel_history__compact_74": {
+              "vertical_mae_mm": 6.241362401456089,
+              "3d_mean_distance_mm": 13.890266601654497,
+              "pooled_vertical_p95_mm": 18.49899924459219,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.598079195086534,
+                "SUB04": 5.291478276060458,
+                "SUB06": 6.381572554392722,
+                "SUB10": 6.412061226687497,
+                "SUB13": 5.644728134825625,
+                "SUB20": 8.120255021683699
+              }
+            },
+            "heel_history__compact_152": {
+              "vertical_mae_mm": 6.053252992645329,
+              "3d_mean_distance_mm": 13.557071075899964,
+              "pooled_vertical_p95_mm": 17.13256648293493,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.421275891948548,
+                "SUB04": 5.599035176432658,
+                "SUB06": 6.071546698155937,
+                "SUB10": 5.823086434794222,
+                "SUB13": 5.7774434620852215,
+                "SUB20": 7.627130292455382
+              }
+            },
+            "heel_and_clearance__compact_74": {
+              "vertical_mae_mm": 6.080504674981396,
+              "3d_mean_distance_mm": 13.649004248794085,
+              "pooled_vertical_p95_mm": 17.83868037425232,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.361261510613139,
+                "SUB04": 5.228511738092715,
+                "SUB06": 5.982651672226071,
+                "SUB10": 6.334937361157758,
+                "SUB13": 5.387670966965558,
+                "SUB20": 8.187994800833142
+              }
+            },
+            "heel_and_clearance__compact_152": {
+              "vertical_mae_mm": 5.8712518917435785,
+              "3d_mean_distance_mm": 13.208416215075195,
+              "pooled_vertical_p95_mm": 16.86955633758621,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.302930519048779,
+                "SUB04": 5.290675443563821,
+                "SUB06": 5.765121982819556,
+                "SUB10": 5.716386043163297,
+                "SUB13": 5.333163584768659,
+                "SUB20": 7.819233777097352
+              }
+            },
+            "physical__hold": {
+              "vertical_mae_mm": 34.36197653226507,
+              "3d_mean_distance_mm": 114.96744331284206,
+              "pooled_vertical_p95_mm": 102.66309999999993,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 35.032346037312976,
+                "SUB04": 33.28024386453433,
+                "SUB06": 36.93156704778083,
+                "SUB10": 34.104555512142454,
+                "SUB13": 32.54100249313187,
+                "SUB20": 34.28214423868797
+              }
+            },
+            "physical__velocity": {
+              "vertical_mae_mm": 29.003532816213177,
+              "3d_mean_distance_mm": 53.181724480023725,
+              "pooled_vertical_p95_mm": 94.36726666666664,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 27.765146322806338,
+                "SUB04": 27.60294581943589,
+                "SUB06": 34.594766037624424,
+                "SUB10": 28.77447375025416,
+                "SUB13": 28.381097346311094,
+                "SUB20": 26.902767620847122
+              }
+            },
+            "physical__heel": {
+              "vertical_mae_mm": 7.622929483701078,
+              "3d_mean_distance_mm": 16.977178776712115,
+              "pooled_vertical_p95_mm": 20.953106480559818,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.310464597670007,
+                "SUB04": 6.895254348116984,
+                "SUB06": 8.40996171184559,
+                "SUB10": 7.2678009979286875,
+                "SUB13": 5.9117165120681285,
+                "SUB20": 9.942378734577074
+              }
+            },
+            "physical__stiffness": {
+              "vertical_mae_mm": 7.614790221299036,
+              "3d_mean_distance_mm": 16.99090660184368,
+              "pooled_vertical_p95_mm": 20.92373384179097,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.257101542685421,
+                "SUB04": 6.952849998044932,
+                "SUB06": 8.360386242747431,
+                "SUB10": 7.282223717294507,
+                "SUB13": 5.918057117476469,
+                "SUB20": 9.918122709545456
+              }
+            },
+            "physical__belt": {
+              "vertical_mae_mm": 7.6752090274064715,
+              "3d_mean_distance_mm": 16.852131301979785,
+              "pooled_vertical_p95_mm": 21.958043928223578,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.152396302480785,
+                "SUB04": 6.640989672455918,
+                "SUB06": 7.257335795948482,
+                "SUB10": 7.887695553996404,
+                "SUB13": 5.547040521272299,
+                "SUB20": 11.56579631828495
+              }
+            },
+            "physical__belt_and_stiffness": {
+              "vertical_mae_mm": 7.6715618581035265,
+              "3d_mean_distance_mm": 16.858252688701175,
+              "pooled_vertical_p95_mm": 21.836629890793258,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.053184016263394,
+                "SUB04": 6.712959885604752,
+                "SUB06": 7.18924499143635,
+                "SUB10": 7.826843643928751,
+                "SUB13": 5.599110829731743,
+                "SUB20": 11.648027781656168
+              }
+            },
+            "physical__spring_proxy": {
+              "vertical_mae_mm": 7.687464119061517,
+              "3d_mean_distance_mm": 16.933083703825194,
+              "pooled_vertical_p95_mm": 21.862892772455837,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 7.047278774271473,
+                "SUB04": 6.7320804785472905,
+                "SUB06": 7.196922690660976,
+                "SUB10": 7.879558484031622,
+                "SUB13": 5.591008896642976,
+                "SUB20": 11.677935390214765
+              }
+            }
+          },
+          "pairs": {
+            "heel_history__five_pass_minus_linear": {
+              "mean_mm": 0.05668552674025751,
+              "people_lower": 3,
+              "by_person_mm": {
+                "SUB03": -0.028372567927524628,
+                "SUB04": -0.03131183593128206,
+                "SUB06": -0.14527181412126566,
+                "SUB10": 0.056807723505881036,
+                "SUB13": 0.2044231149600657,
+                "SUB20": 0.28383853995567065
+              },
+              "exact_person_bootstrap_95_mm": [
+                -0.05412202408778984,
+                0.179278292660646
+              ]
+            },
+            "heel_history__five_pass_minus_projection": {
+              "mean_mm": 0.764257502625156,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 0.8635188198244927,
+                "SUB04": 0.9084719316465577,
+                "SUB06": 0.9636023216532994,
+                "SUB10": 0.6899432052681327,
+                "SUB13": 0.6372172083525589,
+                "SUB20": 0.5227915290058949
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.6352966362297404,
+                0.8846313016461694
+              ]
+            },
+            "heel_history__five_pass_minus_compact_74": {
+              "mean_mm": 1.4382526089852472,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.6840128346559489,
+                "SUB04": 1.5724642361252439,
+                "SUB06": 1.8831173433316017,
+                "SUB10": 0.9125474947470718,
+                "SUB13": 0.47141149220256917,
+                "SUB20": 2.1059622528490465
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.9637272584686042,
+                1.8578467254995903
+              ]
+            },
+            "heel_history__five_pass_minus_compact_152": {
+              "mean_mm": 1.6263620177960079,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.8608161377939343,
+                "SUB04": 1.264907335753044,
+                "SUB06": 2.1931431995683868,
+                "SUB10": 1.5015222866403466,
+                "SUB13": 0.3386961649429727,
+                "SUB20": 2.599086982077363
+              },
+              "exact_person_bootstrap_95_mm": [
+                1.0350419291121211,
+                2.1655747865135284
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_linear": {
+              "mean_mm": 0.04125528006018501,
+              "people_lower": 3,
+              "by_person_mm": {
+                "SUB03": -0.06587098894745669,
+                "SUB04": 0.1258414643740391,
+                "SUB06": -0.04065464503668004,
+                "SUB10": 0.0032290518796544987,
+                "SUB13": 0.28744115502975376,
+                "SUB20": -0.06245435693820056
+              },
+              "exact_person_bootstrap_95_mm": [
+                -0.04901271415472334,
+                0.15246871997780376
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_projection": {
+              "mean_mm": 0.6466550054207625,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 0.6908381595202417,
+                "SUB04": 0.8346703020402826,
+                "SUB06": 0.985400078861586,
+                "SUB10": 0.31695593455437976,
+                "SUB13": 0.8610773733991977,
+                "SUB20": 0.19098818414888719
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.40669849582956275,
+                0.8685942886301382
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_compact_74": {
+              "mean_mm": 1.245522715064024,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.5431821809482509,
+                "SUB04": 1.4864314142208839,
+                "SUB06": 1.7374770824809058,
+                "SUB10": 0.5343693716657105,
+                "SUB13": 0.6938129559868909,
+                "SUB20": 1.4778632850815026
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.878297316570965,
+                1.5861741828368865
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_compact_152": {
+              "mean_mm": 1.454775498301844,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.601513172512611,
+                "SUB04": 1.4242677087497784,
+                "SUB06": 1.9550067718874207,
+                "SUB10": 1.1529206896601716,
+                "SUB13": 0.74832033818379,
+                "SUB20": 1.846624308817292
+              },
+              "exact_person_bootstrap_95_mm": [
+                1.111462286963102,
+                1.7671345266478147
+              ]
+            }
+          },
+          "best_preexisting_compact_by_observed_metric": {
+            "vertical_mae_mm": "heel_and_clearance__compact_152",
+            "3d_mean_distance_mm": "heel_and_clearance__compact_152",
+            "pooled_vertical_p95_mm": "heel_and_clearance__compact_152"
+          }
+        },
+        "1000": {
+          "issues": 3437,
+          "cycles": 36,
+          "people": 6,
+          "metrics": {
+            "heel_history__linear": {
+              "vertical_mae_mm": 7.384009004392116,
+              "3d_mean_distance_mm": 15.239763933789446,
+              "pooled_vertical_p95_mm": 20.083454889067404,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.665327491432047,
+                "SUB04": 7.295970802502191,
+                "SUB06": 8.15816304808749,
+                "SUB10": 7.841674741945365,
+                "SUB13": 6.2070682756119355,
+                "SUB20": 8.135849666773666
+              }
+            },
+            "heel_history__tuned_linear": {
+              "vertical_mae_mm": 7.384009004392116,
+              "3d_mean_distance_mm": 15.239763933789446,
+              "pooled_vertical_p95_mm": 20.083454889067404,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.665327491432047,
+                "SUB04": 7.295970802502191,
+                "SUB06": 8.15816304808749,
+                "SUB10": 7.841674741945365,
+                "SUB13": 6.2070682756119355,
+                "SUB20": 8.135849666773666
+              }
+            },
+            "heel_history__projection": {
+              "vertical_mae_mm": 6.30127905752554,
+              "3d_mean_distance_mm": 13.934157493411405,
+              "pooled_vertical_p95_mm": 17.81717358767813,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.77075469997036,
+                "SUB04": 6.235672629352572,
+                "SUB06": 7.052281139247275,
+                "SUB10": 6.123873267265983,
+                "SUB13": 5.540801584656791,
+                "SUB20": 7.084291024660262
+              }
+            },
+            "heel_history__five_pass": {
+              "vertical_mae_mm": 7.405492823351881,
+              "3d_mean_distance_mm": 15.143582166884995,
+              "pooled_vertical_p95_mm": 20.019683318639768,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.6941772968654405,
+                "SUB04": 7.303988414923246,
+                "SUB06": 8.063930829693481,
+                "SUB10": 7.752050621733634,
+                "SUB13": 6.263618053483008,
+                "SUB20": 8.355191723412469
+              }
+            },
+            "heel_and_clearance__linear": {
+              "vertical_mae_mm": 7.055246775134722,
+              "3d_mean_distance_mm": 14.770063607307472,
+              "pooled_vertical_p95_mm": 18.7216360824816,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.264035871523882,
+                "SUB04": 7.0556530607767645,
+                "SUB06": 7.739645876912462,
+                "SUB10": 7.300525461863928,
+                "SUB13": 6.03857299464089,
+                "SUB20": 7.933047385090407
+              }
+            },
+            "heel_and_clearance__tuned_linear": {
+              "vertical_mae_mm": 7.055246775134722,
+              "3d_mean_distance_mm": 14.770063607307472,
+              "pooled_vertical_p95_mm": 18.7216360824816,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.264035871523882,
+                "SUB04": 7.0556530607767645,
+                "SUB06": 7.739645876912462,
+                "SUB10": 7.300525461863928,
+                "SUB13": 6.03857299464089,
+                "SUB20": 7.933047385090407
+              }
+            },
+            "heel_and_clearance__projection": {
+              "vertical_mae_mm": 6.122779153930034,
+              "3d_mean_distance_mm": 13.576484243891798,
+              "pooled_vertical_p95_mm": 17.012116648629746,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.518092949983972,
+                "SUB04": 6.124577512765102,
+                "SUB06": 6.991002060534927,
+                "SUB10": 5.644704876549163,
+                "SUB13": 5.2460140428328454,
+                "SUB20": 7.212283480914195
+              }
+            },
+            "heel_and_clearance__five_pass": {
+              "vertical_mae_mm": 7.025378104345898,
+              "3d_mean_distance_mm": 14.847294584188553,
+              "pooled_vertical_p95_mm": 18.688527468385416,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.20203842385421,
+                "SUB04": 7.116063058968708,
+                "SUB06": 7.600944803548181,
+                "SUB10": 7.059170771052754,
+                "SUB13": 6.117389812498102,
+                "SUB20": 8.056661756153431
+              }
+            },
+            "heel_history__compact_74": {
+              "vertical_mae_mm": 5.673294664867331,
+              "3d_mean_distance_mm": 12.234267308447484,
+              "pooled_vertical_p95_mm": 16.484649305514044,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.430841711640609,
+                "SUB04": 5.146990791027472,
+                "SUB06": 6.150755152874934,
+                "SUB10": 4.712108073631882,
+                "SUB13": 5.9207678719981764,
+                "SUB20": 6.678304388030916
+              }
+            },
+            "heel_history__compact_152": {
+              "vertical_mae_mm": 5.31190513620556,
+              "3d_mean_distance_mm": 11.854950861879624,
+              "pooled_vertical_p95_mm": 15.427480139381382,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.252200542300695,
+                "SUB04": 5.226209506811532,
+                "SUB06": 5.556356477383562,
+                "SUB10": 4.411387809589221,
+                "SUB13": 5.601168511165541,
+                "SUB20": 5.824107969982805
+              }
+            },
+            "heel_and_clearance__compact_74": {
+              "vertical_mae_mm": 5.484831149118968,
+              "3d_mean_distance_mm": 11.892757812093775,
+              "pooled_vertical_p95_mm": 15.562316272710234,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.288600325886829,
+                "SUB04": 4.932994480660833,
+                "SUB06": 5.739244916740509,
+                "SUB10": 4.504910727748806,
+                "SUB13": 5.753886528162411,
+                "SUB20": 6.689349915514419
+              }
+            },
+            "heel_and_clearance__compact_152": {
+              "vertical_mae_mm": 5.186712819800603,
+              "3d_mean_distance_mm": 11.584029200476406,
+              "pooled_vertical_p95_mm": 15.155496619594377,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 5.237589738877357,
+                "SUB04": 5.2047513084689365,
+                "SUB06": 5.380259780771967,
+                "SUB10": 4.149640233580885,
+                "SUB13": 5.13965138809451,
+                "SUB20": 6.008384469009963
+              }
+            },
+            "physical__hold": {
+              "vertical_mae_mm": 34.00419512908008,
+              "3d_mean_distance_mm": 115.09240683029684,
+              "pooled_vertical_p95_mm": 104.32854999999994,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 35.01130196771778,
+                "SUB04": 33.61632720601273,
+                "SUB06": 35.35439277636732,
+                "SUB10": 33.35354366048983,
+                "SUB13": 33.14859879866087,
+                "SUB20": 33.54100636523193
+              }
+            },
+            "physical__velocity": {
+              "vertical_mae_mm": 29.228033495458337,
+              "3d_mean_distance_mm": 54.57659404013802,
+              "pooled_vertical_p95_mm": 98.37068333333323,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 29.241606384644072,
+                "SUB04": 28.466488077582945,
+                "SUB06": 32.82093251030782,
+                "SUB10": 29.357007264623064,
+                "SUB13": 28.128129157108972,
+                "SUB20": 27.35403757848318
+              }
+            },
+            "physical__heel": {
+              "vertical_mae_mm": 7.384009004392116,
+              "3d_mean_distance_mm": 15.239763933789446,
+              "pooled_vertical_p95_mm": 20.083454889067404,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.665327491432047,
+                "SUB04": 7.295970802502191,
+                "SUB06": 8.15816304808749,
+                "SUB10": 7.841674741945365,
+                "SUB13": 6.2070682756119355,
+                "SUB20": 8.135849666773666
+              }
+            },
+            "physical__stiffness": {
+              "vertical_mae_mm": 7.4978676429240965,
+              "3d_mean_distance_mm": 15.333829675695476,
+              "pooled_vertical_p95_mm": 19.9692565049594,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.759950586018882,
+                "SUB04": 7.272674923539707,
+                "SUB06": 8.289291112069844,
+                "SUB10": 7.852071695682968,
+                "SUB13": 6.21229566613075,
+                "SUB20": 8.600921874102431
+              }
+            },
+            "physical__belt": {
+              "vertical_mae_mm": 6.5775481870099455,
+              "3d_mean_distance_mm": 14.477763627443045,
+              "pooled_vertical_p95_mm": 18.222028163680157,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.484087696209338,
+                "SUB04": 6.400961855960315,
+                "SUB06": 6.910814806298369,
+                "SUB10": 6.367685801530662,
+                "SUB13": 5.817801167447175,
+                "SUB20": 7.483937794613812
+              }
+            },
+            "physical__belt_and_stiffness": {
+              "vertical_mae_mm": 6.692102986977307,
+              "3d_mean_distance_mm": 14.597454922034494,
+              "pooled_vertical_p95_mm": 18.33443180619779,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.637984422512455,
+                "SUB04": 6.158495076125938,
+                "SUB06": 6.962363057740834,
+                "SUB10": 6.504684419311875,
+                "SUB13": 5.7153909425176534,
+                "SUB20": 8.173700003655085
+              }
+            },
+            "physical__spring_proxy": {
+              "vertical_mae_mm": 6.698549794954235,
+              "3d_mean_distance_mm": 14.580775944540747,
+              "pooled_vertical_p95_mm": 18.504195315948337,
+              "by_person_vertical_mae_mm": {
+                "SUB03": 6.669862483897706,
+                "SUB04": 6.161641832586942,
+                "SUB06": 6.947001751242931,
+                "SUB10": 6.496543047085467,
+                "SUB13": 5.7346378351374305,
+                "SUB20": 8.181611819774933
+              }
+            }
+          },
+          "pairs": {
+            "heel_history__five_pass_minus_linear": {
+              "mean_mm": 0.021483818959764218,
+              "people_lower": 2,
+              "by_person_mm": {
+                "SUB03": 0.028849805433393882,
+                "SUB04": 0.00801761242105492,
+                "SUB06": -0.09423221839400853,
+                "SUB10": -0.08962412021173094,
+                "SUB13": 0.05654977787107285,
+                "SUB20": 0.21934205663880313
+              },
+              "exact_person_bootstrap_95_mm": [
+                -0.055140876559505024,
+                0.10896693883485753
+              ]
+            },
+            "heel_history__five_pass_minus_projection": {
+              "mean_mm": 1.1042137658263396,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 0.9234225968950804,
+                "SUB04": 1.0683157855706744,
+                "SUB06": 1.0116496904462062,
+                "SUB10": 1.6281773544676508,
+                "SUB13": 0.7228164688262178,
+                "SUB20": 1.2709006987522073
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.8954072679099129,
+                1.3484175082494076
+              ]
+            },
+            "heel_history__five_pass_minus_compact_74": {
+              "mean_mm": 1.7321981584845485,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.2633355852248318,
+                "SUB04": 2.1569976238957747,
+                "SUB06": 1.9131756768185468,
+                "SUB10": 3.0399425481017524,
+                "SUB13": 0.34285018148483193,
+                "SUB20": 1.6768873353815534
+              },
+              "exact_person_bootstrap_95_mm": [
+                1.0603432383989415,
+                2.3700386162720246
+              ]
+            },
+            "heel_history__five_pass_minus_compact_152": {
+              "mean_mm": 2.0935876871463206,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 1.4419767545647453,
+                "SUB04": 2.077778908111714,
+                "SUB06": 2.507574352309919,
+                "SUB10": 3.340662812144413,
+                "SUB13": 0.662449542317467,
+                "SUB20": 2.531083753429664
+              },
+              "exact_person_bootstrap_95_mm": [
+                1.394068401664642,
+                2.750437216122928
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_linear": {
+              "mean_mm": -0.029868670788824492,
+              "people_lower": 3,
+              "by_person_mm": {
+                "SUB03": -0.06199744766967186,
+                "SUB04": 0.06040999819194326,
+                "SUB06": -0.13870107336428106,
+                "SUB10": -0.2413546908111739,
+                "SUB13": 0.07881681785721195,
+                "SUB20": 0.12361437106302464
+              },
+              "exact_person_bootstrap_95_mm": [
+                -0.13666596397632982,
+                0.06721248806045743
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_projection": {
+              "mean_mm": 0.9025989504158637,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 0.6839454738702386,
+                "SUB04": 0.9914855462036058,
+                "SUB06": 0.6099427430132538,
+                "SUB10": 1.414465894503591,
+                "SUB13": 0.8713757696652564,
+                "SUB20": 0.8443782752392366
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.7172550797785796,
+                1.1317007455416457
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_compact_74": {
+              "mean_mm": 1.5405469552269302,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 0.9134380979673811,
+                "SUB04": 2.183068578307875,
+                "SUB06": 1.8616998868076724,
+                "SUB10": 2.554260043303948,
+                "SUB13": 0.3635032843356907,
+                "SUB20": 1.3673118406390126
+              },
+              "exact_person_bootstrap_95_mm": [
+                0.9417315734802333,
+                2.1172781617783887
+              ]
+            },
+            "heel_and_clearance__five_pass_minus_compact_152": {
+              "mean_mm": 1.8386652845452947,
+              "people_lower": 0,
+              "by_person_mm": {
+                "SUB03": 0.964448684976853,
+                "SUB04": 1.9113117504997712,
+                "SUB06": 2.2206850227762143,
+                "SUB10": 2.909530537471869,
+                "SUB13": 0.9777384244035918,
+                "SUB20": 2.0482772871434687
+              },
+              "exact_person_bootstrap_95_mm": [
+                1.3051122528295651,
+                2.370003359689901
+              ]
+            }
+          },
+          "best_preexisting_compact_by_observed_metric": {
+            "vertical_mae_mm": "heel_and_clearance__compact_152",
+            "3d_mean_distance_mm": "heel_and_clearance__compact_152",
+            "pooled_vertical_p95_mm": "heel_and_clearance__compact_152"
+          }
+        }
+      },
+      "reserved_people": 5,
+      "scope": "Recorded optical positions 100 ms ahead. The six development people were previously studied. Live control, contact force and clinical outcomes require separate measurements."
+    }
   }
 }

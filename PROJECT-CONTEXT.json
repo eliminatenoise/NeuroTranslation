@@ -80,7 +80,7 @@
     "papers": {
       "latest_rendered": "papers/current",
       "manifest": "papers/current/manifest.json",
-      "manifest_sha256": "46c15c16701713cd6a3567ed962e7a59842476c06812faeb0de2d3e7178f6712",
+      "manifest_sha256": "82c17b6a399a98be0ba18311b6f612946aa1c8c2560ba936b3e8d88c5c9cf8ae",
       "scope": "NeuroTranslation reports wrist torque forecasts from measured movement and torque and tests what surface muscle signals add. It also covers delayed grip, simulated grasps, treadmill loading and transfer across macaque recordings. Technical (70 pages) and Simple (79 pages). Brain2Body has 31 Technical pages and 35 Simple pages.",
       "build_provenance": "Four PDFs built offline with the Tectonic 0.17 TeX engine; a rebuild from the source ZIP gives the same bytes.",
       "historical_erratum": "",
@@ -89,8 +89,8 @@
       "publication_scope": "This block identifies the files of the current edition.",
       "download_bundle": {
         "path": "downloads/NeuroTranslation-Brain2Body-Papers.zip",
-        "bytes": 987590,
-        "sha256": "c15a05889e996939e5a6254bba6f2ee48ca4461841a34545a19a2181520e3591",
+        "bytes": 1004342,
+        "sha256": "869272dd5cfe49b11bd02db89232b9c3e12d24018c0d1a8b77d1e81288bc497a",
         "checksum": "downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256",
         "members": 26,
         "extraction_folder": "NeuroTranslation-Brain2Body-Papers"
@@ -100,8 +100,8 @@
         "directory": "papers/current",
         "archive": {
           "path": "downloads/NeuroTranslation-Brain2Body-Papers.zip",
-          "bytes": 987590,
-          "sha256": "c15a05889e996939e5a6254bba6f2ee48ca4461841a34545a19a2181520e3591",
+          "bytes": 1004342,
+          "sha256": "869272dd5cfe49b11bd02db89232b9c3e12d24018c0d1a8b77d1e81288bc497a",
           "members": 26
         },
         "reading_aid": null,
@@ -109,8 +109,8 @@
         "scope": "NeuroTranslation reports wrist torque forecasts from measured movement and torque and tests what surface muscle signals add. It also covers delayed grip, simulated grasps, treadmill loading and transfer across macaque recordings. Technical (70 pages) and Simple (79 pages). Brain2Body has 31 Technical pages and 35 Simple pages.",
         "selected_manuscript_source": {
           "path": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-          "bytes": 2598974,
-          "sha256": "f883a5f2dc3d55f91cc53339b9efef6ac6e47d6a97657c01f45d61461ddab221",
+          "bytes": 2615014,
+          "sha256": "2281b03c8f24a732d0773e9297d09914bd0d13d495813cbe5ab2f3aa842e04d6",
           "members": 124,
           "scope": "Editable source files for all four paper editions (101 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately."
         }

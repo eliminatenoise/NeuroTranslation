@@ -15,9 +15,9 @@ Start with Simple for a step-by-step explanation. Technical gives the methods an
 | NeuroTranslation | [PDF, 70 pages](neurotranslation-technical.pdf) | [PDF, 79 pages](neurotranslation-simple.pdf) |
 | Brain2Body | [PDF, 31 pages](brain2body-technical.pdf) | [PDF, 35 pages](brain2body-simple.pdf) |
 
-The paper proposes checking how well forecast probabilities match measured slip rates when sensor readings are late or missing. The test reports how often the controller issues a forecast and assesses changes to the controller separately. [Technical protocol](neurotranslation-technical.pdf#page=50) · [Simple protocol](neurotranslation-simple.pdf#page=58)
+The paper proposes checking how well forecast probabilities match measured slip rates when sensor readings are late or missing. The test reports how often the controller issues a forecast and assesses changes to the controller separately. [Technical protocol](neurotranslation-technical.pdf#page=50) · [Simple protocol](neurotranslation-simple.pdf#page=59)
 
-Recent ultrasound lengths beat both five-pass forecasts at all eleven walking paces. In a separate study, both compact fits lowered heel-height error at a treadmill setting left out of fitting. [Technical results](neurotranslation-technical.pdf#nameddest=shin-muscle-forecast) · [Simple results](neurotranslation-simple.pdf#nameddest=shin-muscle-forecast)
+Recent ultrasound lengths beat both five-pass forecasts at all eleven walking paces. In a separate study, a compact model forecast heel height with less error than the frozen five-pass model for all six walkers at a treadmill setting left out of fitting (5.761 versus 7.457 mm with heel-to-belt distance). [Technical results](neurotranslation-technical.pdf#nameddest=heel-position-forecast) · [Simple results](neurotranslation-simple.pdf#nameddest=heel-position-forecast)
 
 Recent motion and measured torque improved a 300 ms wrist torque forecast for seven people performing the same guided task. Adding surface muscle readings raised mean error in this test. [Technical results](neurotranslation-technical.pdf#nameddest=wrist-torque-forecast) · [Simple results](neurotranslation-simple.pdf#nameddest=wrist-torque-forecast).
 

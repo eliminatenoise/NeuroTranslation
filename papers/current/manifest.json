@@ -23,11 +23,11 @@
       "grip_page": 67,
       "development_page": null,
       "filename": "neurotranslation-technical.pdf",
-      "sha256": "8ddd44297c3f0cadff5b4b0d296b5a345ffa215cf7be29c3412b2410b23ebfcb",
-      "bytes": 307114,
+      "sha256": "0efea4a8c0287b361eb4de88d52a59bf492fd3a7532d629d43b62f6f34ffff65",
+      "bytes": 308092,
       "pages": 70,
-      "previous_pdf_sha256": "394c8676b75f47595756e64b47bfe733f0506ef3a24a43de2724766d0a44a82e",
-      "previous_pages": 68,
+      "previous_pdf_sha256": "8ddd44297c3f0cadff5b4b0d296b5a345ffa215cf7be29c3412b2410b23ebfcb",
+      "previous_pages": 70,
       "hyser_end_page": 67,
       "reference_pages": [
         51
@@ -85,8 +85,8 @@
         "ndt3-readout-transfer": 24,
         "grip-sensor-gap": 48,
         "grip-block-motion": 48,
-        "treadmill-load-reference": 49,
-        "wrist-torque-forecast": 47,
+        "treadmill-load-reference": 50,
+        "wrist-torque-forecast": 48,
         "shin-muscle-forecast": 43,
         "heel-position-forecast": 44
       },
@@ -105,11 +105,11 @@
       "grip_page": 76,
       "development_page": null,
       "filename": "neurotranslation-simple.pdf",
-      "sha256": "91db3ebbe6f10c6573a4433546ba3d1381bf9f1a97fccebefbef4044d0577c8c",
-      "bytes": 327542,
+      "sha256": "987191f0b3acf8cff70808cba4a017968667fb864af8e38cdf7100c1e7260665",
+      "bytes": 327677,
       "pages": 79,
-      "previous_pdf_sha256": "1d3d62740d437d0ba7e1bf75beb45d4b5d07b856a6335eac738199e1858d7b8b",
-      "previous_pages": 77,
+      "previous_pdf_sha256": "91db3ebbe6f10c6573a4433546ba3d1381bf9f1a97fccebefbef4044d0577c8c",
+      "previous_pages": 79,
       "hyser_end_page": 76,
       "reference_pages": [
         59
@@ -118,7 +118,8 @@
         49,
         50,
         51,
-        52
+        52,
+        53
       ],
       "prescribed_task_page": 76,
       "pinch_page": 76,
@@ -163,10 +164,10 @@
         "wrist-forearm-correction": 75,
         "appendix.A": 71,
         "appendix.B": 75,
-        "cross-body-control": 53,
+        "cross-body-control": 54,
         "ndt3-readout-transfer": 28,
         "grip-sensor-gap": 56,
-        "grip-block-motion": 56,
+        "grip-block-motion": 57,
         "treadmill-load-reference": 58,
         "wrist-torque-forecast": 55,
         "shin-muscle-forecast": 50,
@@ -174,7 +175,7 @@
       },
       "title": "NeuroTranslation: A New Paradigm In Brain-Body Mapping.",
       "edition": "Simple",
-      "wrist_torque_citation_page": 63
+      "wrist_torque_citation_page": 64
     },
     {
       "correction_page": null,
@@ -318,19 +319,19 @@
     }
   ],
   "named_destinations_note": "Each NeuroTranslation PDF has a named destination at every study's row in its appendix B (and appendix.A, the macaque study in full, and appendix.B, the table of every study), with the page it lands on; link to <file>.pdf#nameddest=<name>. The page keys above give the page of the same row. The Brain2Body editions have no study rows, so their page keys are null; development_page there is the page of section 6, on the marsupial.",
-  "source_manifest_sha256": "ab5819b89f28fe65064c7e018b0d1aa40bf5e1b0ebb6b0d2ee87e3a61f20e717",
+  "source_manifest_sha256": "03500afd82c1a80e6c69f741428bde1de515ad8ac1b9fb207bec66cdbd385b55",
   "evidence_revision_date": "2026-12-04",
   "build": "Four PDFs built offline with the Tectonic 0.17 TeX engine, SOURCE_DATE_EPOCH 1795219200 (21 November 2026, 00:00 UTC). The source ZIP holds everything but the engine and its package files; built from it, the four PDFs come out byte for byte the same.",
   "files_excluding_this_manifest": [
     {
       "path": "NOTICE.md",
-      "sha256": "d4911543745db8d8a9e7274e81e55ba8067c03c4d4de4463c8b3ddde571d0f97",
-      "bytes": 18580
+      "sha256": "36bc3f817e3a61c8982f96af909c21e9fe2f2b1cc2a06e67735073577deff4e0",
+      "bytes": 19055
     },
     {
       "path": "README.md",
-      "sha256": "906961f7734143b614cb1335f451a35082baf3ef1cadb65f250b8ea615a39e25",
-      "bytes": 10695
+      "sha256": "f0f7e9a895fb81f347d9f0c5bb76f69f1705f75a6fad179677d4194a112d7866",
+      "bytes": 10811
     },
     {
       "path": "brain2body-simple.pdf",
@@ -344,23 +345,23 @@
     },
     {
       "path": "font-provenance.json",
-      "sha256": "52f3eaa9dcf780b643c1ca3a09e2b9e12ba5e4bc027ac87a482cbe555512c313",
+      "sha256": "64c4ca6eaf98fb59aade0ed91b30af4360159f5e6484484e54e6248899a72ac9",
       "bytes": 7821
     },
     {
       "path": "index.html",
-      "sha256": "ce3e2a7903b3f5759cc426fff84f1c107dd6ac3e44a4056313c002bdb1d733bd",
-      "bytes": 12750
+      "sha256": "26193854329f56014fa13f1098a5e0045d367d82ff4549a05ec1298937d232aa",
+      "bytes": 12866
     },
     {
       "path": "neurotranslation-simple.pdf",
-      "sha256": "91db3ebbe6f10c6573a4433546ba3d1381bf9f1a97fccebefbef4044d0577c8c",
-      "bytes": 327542
+      "sha256": "987191f0b3acf8cff70808cba4a017968667fb864af8e38cdf7100c1e7260665",
+      "bytes": 327677
     },
     {
       "path": "neurotranslation-technical.pdf",
-      "sha256": "8ddd44297c3f0cadff5b4b0d296b5a345ffa215cf7be29c3412b2410b23ebfcb",
-      "bytes": 307114
+      "sha256": "0efea4a8c0287b361eb4de88d52a59bf492fd3a7532d629d43b62f6f34ffff65",
+      "bytes": 308092
     },
     {
       "path": "results/arc-harness.json",
@@ -444,8 +445,8 @@
     },
     {
       "path": "results/walking-forecast-comparisons.json",
-      "sha256": "21d0bc39bdfa1fd59ab7af0a81dba8f67340ef6c464e4961a7d6fc1837b2385d",
-      "bytes": 5076
+      "sha256": "43348d9e87f10b248f7bd49b74cc6b88af601d18d6bb4a59cb0fd2f16e7db914",
+      "bytes": 86914
     }
   ],
   "hygrip_evidence": {
@@ -626,7 +627,7 @@
   "evidence_blocks_note": "The blocks ending in _evidence pin result files at the commits earlier editions cited, and are kept as history. This edition reads its numbers from a ledger of results whose pointers name the files as they are in the repository now; the small result files of studies without a folder are in results/.",
   "edition_naming_revision": "2026-11-29",
   "brain2body_revision": "2026-12-03",
-  "neurotranslation_revision": "2026-12-10",
+  "neurotranslation_revision": "2026-12-11",
   "previous_canonical_paper_commit": "97439b3e7a8463b0667e81f5af4ed35926c5816a",
   "grip_sensor_gap_evidence": {
     "file": "results/grip-sensor-gap.json",
@@ -653,7 +654,7 @@
     "status": "Proposed evaluation of slip probability and sensor availability.",
     "pages": {
       "technical": 50,
-      "simple": 58
+      "simple": 59
     },
     "recorded_force_result": "results/grip-sensor-gap.json",
     "simulated_grasp_result": "results/mechanical-grounding.json"
