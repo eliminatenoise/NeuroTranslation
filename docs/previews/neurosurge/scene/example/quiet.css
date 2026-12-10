@@ -730,3 +730,22 @@ button.ns-prompt-skip:focus-visible { outline: 2px solid currentColor; border-ra
     width: calc(40% - var(--ns-touch-left));
   }
 }
+
+/* Keep the first-person hand visible as it comes back toward the body. */
+@media (min-width: 700px) and (min-aspect-ratio: 6/5) {
+  .ns-limbs.ns-limbs-first {
+    top: max(6px, env(safe-area-inset-top));
+    right: max(6px, env(safe-area-inset-right));
+    bottom: auto !important;
+    height: max-content;
+    left: auto;
+    transform: none;
+    gap: 4px;
+    padding: 3px;
+  }
+  .ns-limbs.ns-limbs-first .ns-limbs-chip {
+    flex-direction: column;
+    gap: 2px;
+    padding: 3px 6px;
+  }
+}

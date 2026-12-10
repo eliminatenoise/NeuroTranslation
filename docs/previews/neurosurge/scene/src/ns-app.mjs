@@ -4442,7 +4442,7 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
     // is moved level by the keys (W away along the look's heading, S back, A / D sideways) or set from
     // inputs.hand.targetWorld (a world point: the frame loop's limb control), and never depends on the look.
     const freeIn = !displayPlan && att && inputs && inputs.hand && inputs.hand.free === true ? inputs.hand : null;
-    const hand0 = freeIn ? (state.hand && Array.isArray(state.hand.rel) ? state.hand : { rel: FREE_HAND.startBodyM.slice(), side: null }) : null;
+    const hand0 = freeIn ? (state.hand && Array.isArray(state.hand.rel) ? state.hand : { rel: FREE_HAND.openingBodyM.slice(), side: null }) : null;
     let handWant = null;
     if (freeIn) {
       const Bt = rotationTranspose(att.bodyToCamera), W2C = displayedAttachment.worldToCamera;
@@ -4536,6 +4536,19 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
       const rel = targetWrist ? fit.handBodyM : ride && ride.lagging ? (handWant.every((v, i) => v === hand0.rel[i]) ? hand0.rel : freeHandInRange(handWant, fit.reachM).handBodyM) : freeHandKeptPlace(fit, hand0.rel, handWant, swing);
       handMoved = rel.map((v, i) => v - hand0.rel[i]);
       handNext = { rel, side, wristRel: fit.wristBodyM, ...(ride ? { ride: ride.state } : {}) };
+      // Record the customary reaching wrist in this rig's own coordinates.
+      // A measured camera arm and a grasped or keyed hand keep their own targets.
+      let openingWrist = hand0.openingWrist;
+      if (!openingWrist && !state.hand && !freeIn.cameraArm && !keyed) {
+        const start = FREE_HAND.startBodyM;
+        const atRest = clamp(FREE_HAND.wrist.degPerM * (Math.hypot(...start) - FREE_HAND.wrist.refM),
+          -FREE_HAND.wrist.maxDeg, FREE_HAND.wrist.maxDeg);
+        const joints = {...pose.joints, wrist_flex: pose.joints.wrist_flex + (wristReach ? atRest : 0) - wristDeg};
+        const reference = fitHandAt(rig, boxes, {handBodyM:start, joints, rotation:rotationReq,
+          elbowSideBodyM:freeHandPole(start)}, viewport, armOpts);
+        openingWrist = {near:fit.wristBodyM.slice(), extended:reference.wristBodyM.slice()};
+      }
+      if (openingWrist && !freeIn.cameraArm) handNext.openingWrist = openingWrist;
     } else {
     fit = fitHand(rig, boxes, request(base.depth), viewport, armOpts);
     if (pose.elbowDeltaDeg !== 0) {
@@ -5367,7 +5380,7 @@ export function stepSlowNotice(prev, frameMs, o = SLOW_NOTICE) {
 
 
 
-export function hudFrame({ binding, state, out, brainHit = false, mirrorHit = false, frameMs = null, bodyMap = null, slowNote = '', arrowTip = '', bodyPick = null, inFront = '', spaceGrasp = 'none', rotationNote = true, brainSeenShare = null }) {
+export function hudFrame({ binding, state, out, brainHit = false, mirrorHit = false, frameMs = null, bodyMap = null, slowNote = '', arrowTip = '', bodyPick = null, inFront = '', spaceGrasp = 'none', gripInput = null, rotationNote = true, brainSeenShare = null }) {
   const g = out.gaze;
   const onStrip = (g.kind === 'strip' || g.target === 'region') && g.actionId !== null;
   const onOther = g.target === 'region' && g.actionId === null && typeof g.regionId === 'string';
@@ -5392,7 +5405,7 @@ export function hudFrame({ binding, state, out, brainHit = false, mirrorHit = fa
     // (hunt of update 74, finding 8, a third review: while Space grips, a left-hand finger or thumb movement does not
     // start, gripRefuses: the line says the hand grips, not the movement)
     const gripped = gripRefuses(g.actionId, a);
-    gazeText = NT.gazeLine('strip', gripped ? NT.TIP.gripHolds(spaceGrasp === 'kept') : hover, stripArea ? NT.plainTitle(stripArea) : '');
+    gazeText = NT.gazeLine('strip', gripped ? NT.TIP.gripHolds(spaceGrasp === 'kept', gripInput) : hover, stripArea ? NT.plainTitle(stripArea) : '');
     if (gripped) caption = HUD_TEXT.gripCaption;
     // R4-integrator (R4-player 1.1): "Relax left grip" on an open hand shows nothing; the caption says so.
     // R558: Space no longer makes a fist; the hand grips only through a latched hand action (ns-guide handLatched).
@@ -5457,7 +5470,7 @@ export function hudFrame({ binding, state, out, brainHit = false, mirrorHit = fa
     // is added by the frame loop).
     crosshairHold: a.graspHold === true ? (grabbing ? 'item' : 'empty') : '',
 
-    space: [grabbing ? (NT.HUD.holdingItem ? NT.HUD.holdingItem(heldItem, spaceGrasp === 'kept') : HUD_TEXT.grabbing)
+    space: [grabbing ? (NT.HUD.holdingItem ? NT.HUD.holdingItem(heldItem, spaceGrasp === 'kept', gripInput) : HUD_TEXT.grabbing)
       : turnMode === 'hold' ? HUD_TEXT.spaceHeld : turnMode === 'step' ? HUD_TEXT.turnStep : '', rotation]
       .filter(Boolean).join(' \u00b7 '),
     reach: [out.elbow ? NT.elbowLine(out.elbow) : '', out.fit.clamped.x || out.fit.clamped.depth || out.fit.fallback !== null ? HUD_TEXT.reachLimited : '',
@@ -7088,6 +7101,10 @@ export function start(params = {}) {
   let tick = null, controlsApi = null, cs = null, sim = null, simState = null;
   const activitySeconds = () => simState?.t ?? 0;
   let deviceInputs = null;
+  const gripSources = new Set();
+  function deviceGripInstruction() {
+    return NT.heldGripInstruction(deviceInputs?.gripControls(gripSources.has('keyboard')));
+  }
   const frameTimer = createFrameTimer(); // 18 November 2026 (performance): frame time by part (ns-perf; inspect().perf)
   /* 19 November 2026 (performance): what is under the crosshair (targetsAt: a ray against every drawn mesh, 2 to 6 ms)
    * was asked on every frame. While nothing is pressed, held, carried or reached for and no input event arrived, the
@@ -8807,6 +8824,7 @@ export function start(params = {}) {
 
       grip: out.grip === 'close' || out.grip === 'open' ? {
         phase: out.grip,
+        input: deviceGripInstruction(),
         holding: limbGrasp ? limbGrasp.limb
           : out.objectCarry && out.objectCarry.held && out.objectCarry.target === 'mirror' ? 'mirror'
           : (out.objectCarry && out.objectCarry.held && out.objectCarry.target === 'brain') || (out.brainView && out.brainView.grab && out.brainView.grab.active) ? 'brain' : null,
@@ -9121,7 +9139,6 @@ export function start(params = {}) {
       // Shell gating: DOM key presses, clicks and look drive the game only while it is playing (key releases and focus
       // loss always apply, so nothing can stick); look deltas use the persisted sensitivity and invert-Y.
       // Keyboard Space and the combined touch/controller grip drive one physical hold.
-      const gripSources = new Set();
       let gripStartedByDevice = false;
       function guidedSite(point) {
         if (!touchTutorial || !guideCues || !readPointerPick || lockedNow() || !shellIsPlaying(shellState) || !guide?.tutorial || guide.hidden) return null;
@@ -9848,9 +9865,11 @@ export function start(params = {}) {
        * Returns what it did as a word for clearHint's key, so the bar is measured against the hint again when it moved. */
       let limbBarKey = '';
       function placeLimbBar(bar, rows) {
-        const key = rows ? `${rows.side},${rows.bar.left},${rows.bar.right},${rows.tight ? 1 : 0}` : '';
+        const firstPerson = firstPersonNow();
+        const key = rows ? `${rows.side},${rows.bar.left},${rows.bar.right},${rows.tight ? 1 : 0}:${firstPerson}` : String(firstPerson);
         if (key === limbBarKey || !bar || !bar.style) return key;
         limbBarKey = key;
+        bar.classList?.toggle('ns-limbs-first', firstPerson);
         const st = bar.style;
         if (!rows) { st.left = ''; st.right = ''; st.transform = ''; }
         else { st.left = Number.isFinite(rows.bar.left) ? `${rows.bar.left}px` : 'auto'; st.right = Number.isFinite(rows.bar.right) ? `${rows.bar.right}px` : 'auto'; st.transform = 'none'; }
@@ -10007,7 +10026,7 @@ export function start(params = {}) {
       // the picture. carryTipSeen.ready: the tip may show it (carryTipRest).
       const carryTipSeen = { since: NaN, x: NaN, y: NaN, movedAt: -Infinity, moved: false, ready: false, key: '', askedAt: -Infinity, tip: null, line: null };
       const carryTipReset = () => Object.assign(carryTipSeen, { since: NaN, x: NaN, moved: false, ready: false, tip: null, key: '', line: null });
-      function carryPointerTip(nowMs, { brainTransform = null, pictureKey = '', armState = null, rotationState = null, kept = false } = {}) {
+      function carryPointerTip(nowMs, { brainTransform = null, pictureKey = '', armState = null, rotationState = null, kept = false, gripInput = null } = {}) {
         const s = carryTipSeen, p = !lockedNow() && cs && cs.pointer && Number.isFinite(cs.pointer.x) && Number.isFinite(cs.pointer.y) ? cs.pointer : null;
         const onPicture = Boolean(p) && Boolean(appliedSize) && p.x >= 0 && p.y >= 0 && p.x <= appliedSize.width && p.y <= appliedSize.height;
         const r = carryTipRest(Number.isFinite(s.since) ? s : null, { pointer: onPicture ? p : null, nowMs, down: Boolean(cs.button && cs.button.down) });
@@ -10040,7 +10059,7 @@ export function start(params = {}) {
             // (a third review: the grip refuses a left-hand finger or thumb movement, gripRefuses: the tip and the line say
             // the hand grips, and the hold's own tip names no click; they named the movement while the click did nothing)
             const gripped = gripRefuses(id, simState && simState.activity);
-            const hint = gripped ? NT.TIP.gripHolds(kept) : NT.TIP.carryClick(m ? m.label : '');
+            const hint = gripped ? NT.TIP.gripHolds(kept, gripInput) : NT.TIP.carryClick(m ? m.label : '');
             s.tip = { model: quietTipModel({ area, actionId: id, moves: [], color, hint }), area, line: NT.gazeLine('other', hint, NT.plainTitle(area)), click: gripped ? '' : hint };
           }
         } else if (e && e.item !== 'brain' && e.rec && typeof e.rec.name === 'string' && (e.rec.kind === 'muscle' || e.rec.kind === 'bone')) {
@@ -10051,7 +10070,7 @@ export function start(params = {}) {
           if (muscle) { try { route = muscleRoute({ ...e.rec }); } catch { route = null; } }
           const gripped = Boolean(route && gripRefuses(route.actionId, simState && simState.activity));
           const model = quietTipModel({ pick: { name: e.rec.name, kind: e.rec.kind } });
-          const hint = !muscle || !model ? '' : gripped ? NT.TIP.gripHolds(kept) : NT.TIP.carryMuscleClick();
+          const hint = !muscle || !model ? '' : gripped ? NT.TIP.gripHolds(kept, gripInput) : NT.TIP.carryMuscleClick();
           s.tip = { model: hint ? { ...model, hint, key: `${model.key}|${hint}` } : model, area: null,
             line: NT.gazeMuscleLine({ where: mirror ? 'mirror' : 'own', name: e.rec.name, kind: e.rec.kind, part: mirror ? NT.MIRROR_PART_NAMES[e.rec.bodyPart] || NT.MIRROR_PART_NAMES.other : '', gripped }),
             click: muscle && !gripped ? NT.TIP.carryMuscleClick(e.rec.name) : '' }; // (a bone's tap presses nothing)
@@ -10703,7 +10722,9 @@ export function start(params = {}) {
           const handPose = joint ? null : current.out?.fit?.wristBodyM;
           if (!handPose && !(limits && Number.isFinite(neutral))) { jointAim = null; return; }
           const lateral = chain?.joints[1];
-          jointAim = {limb, joint, neutral, limits, handPose, lookMs, pitch:cs.pitch, yaw:cs.yaw,
+          const rest = simState.hand?.openingWrist;
+          const nearOpening = handPose && rest && Math.hypot(...handPose.map((v,i) => v-rest.near[i])) < .012;
+          jointAim = {limb, joint, neutral, limits, handPose, opening:nearOpening ? rest : null, lookMs, pitch:cs.pitch, yaw:cs.yaw,
             lateral, lateralNeutral:lateral ? simState.activity.bodyGoal[lateral] : null, lateralLimits:lateral ? limbLimits()[lateral] : null,
             lastPitch:cs.pitch, lastYaw:cs.yaw, hand:null, bodyEvent:null};
           return;
@@ -10756,7 +10777,13 @@ export function start(params = {}) {
         } else {
           const root = limbEnds(limb)?.root, attachment = current.out?.attachment;
           if (!root || !attachment?.bodyToCamera) return;
-          const [x, y, z] = jointAim.handPose;
+          // As the player aims away from the opening, rejoin the existing arm
+          // trajectory. Both end poses come from the same anatomical rig.
+          const t = Math.min(1, Math.hypot(change, yawDelta) / (10 * DEG));
+          const share = t * t * (3 - 2*t);
+          const opening = jointAim.opening;
+          const [x, y, z] = opening ? jointAim.handPose.map((v,i) =>
+            v + share * (opening.extended[i] - opening.near[i])) : jointAim.handPose;
           const sagittal = Math.atan2(-z, -y) / DEG;
           const short = Math.min(-35, sagittal), high = Math.max(175, sagittal);
           const target = aimJointDegrees(sagittal, short, high, change);
@@ -15101,10 +15128,11 @@ export function start(params = {}) {
 
         const spaceGrasp = cs && cs.space && typeof cs.space.grasp === 'string' ? cs.space.grasp : 'none';
 
+        const gripInput = deviceGripInstruction();
         const rotNow = typeof out.rotationState === 'string' ? out.rotationState : '';
         if (rotationSeen.state !== null && rotNow !== rotationSeen.state) rotationSeen.until = simState.t + ROTATION_NOTE_SECONDS;
         rotationSeen.state = rotNow;
-        const model = hudFrame({ binding: inputs.binding, state: simState, out, brainHit, mirrorHit, frameMs, bodyMap, slowNote, arrowTip, bodyPick: crossPick, inFront, spaceGrasp, rotationNote: simState.t < rotationSeen.until, brainSeenShare: brainSeen });
+        const model = hudFrame({ binding: inputs.binding, state: simState, out, brainHit, mirrorHit, frameMs, bodyMap, slowNote, arrowTip, bodyPick: crossPick, inFront, spaceGrasp, gripInput, rotationNote: simState.t < rotationSeen.until, brainSeenShare: brainSeen });
 
         if (settings.crosshairCaption !== true) model.hover = '';
         if (glowWired && glowData && glowData.links.length) model.note = [NT.GLOW.legend, model.note].filter(Boolean).join(' \u00b7 ');
@@ -15128,7 +15156,7 @@ export function start(params = {}) {
         }
 
         const spaceLimb = limbGrasp && limbGrasp.latched !== true ? limbGrasp.limb : null; // the limb Space holds
-        if (spaceLimb && NT.HUD.holdingLimb) model.space = [NT.HUD.holdingLimb(spaceLimb, spaceGrasp === 'kept'), model.space].filter(Boolean).join(' \u00b7 ');
+        if (spaceLimb && NT.HUD.holdingLimb) model.space = [NT.HUD.holdingLimb(spaceLimb, spaceGrasp === 'kept', gripInput), model.space].filter(Boolean).join(' \u00b7 ');
         else if (limbLatch && NT.HUD.controllingLimb) model.space = [NT.HUD.controllingLimb(limbLatch), model.space].filter(Boolean).join(' \u00b7 ');
         // (19 November: the ring round the crosshair also shows for as long as a click controls a limb)
         if ((spaceLimb && model.crosshairHold === 'empty') || (limbLatch && model.crosshairHold !== 'item')) model.crosshairHold = 'item';
@@ -15150,7 +15178,7 @@ export function start(params = {}) {
         // is carried, carryPointerTip, asked here at every reading level: the tip beside the pointer at the short levels,
         // and at the full level the "Looking at" line, which named the brain glass under the mark, "nothing switches on",
         // while the click switched on the area at the pointer)
-        const heldNow = NT.TIP.holding(spaceLimb || (simState.objectCarry && simState.objectCarry.held ? simState.objectCarry.target : null), spaceGrasp === 'kept');
+        const heldNow = NT.TIP.holding(spaceLimb || (simState.objectCarry && simState.objectCarry.held ? simState.objectCarry.target : null), spaceGrasp === 'kept', gripInput);
         let carryTipNow = null;
         const carryingFree = Boolean(live && heldNow && holdingNow && FREE_AIM.on);
         if (carryingFree) {
@@ -15159,9 +15187,9 @@ export function start(params = {}) {
           // D move it under a still pointer, and the tip and the card named what had been there before)
           const mc = simState.objectCarry && simState.objectCarry.mirror && Array.isArray(simState.objectCarry.mirror.centreWorldM) ? simState.objectCarry.mirror.centreWorldM.map(v => (Number.isFinite(v) ? v.toFixed(4) : '')).join(',') : '';
           // (a third review: and the grip, whose refusal of a left-hand finger movement the tip says, gripRefuses)
-          const gripKey = `${actC && actC.graspHold === true ? 'g' : ''}${spaceGrasp === 'kept' ? 'k' : ''}`;
+          const gripKey = `${actC && actC.graspHold === true ? 'g' : ''}${spaceGrasp === 'kept' ? 'k' : ''}|${gripInput?.controls || ''}`;
           carryTipNow = carryPointerTip(now, { brainTransform: out.brainTransform || null, pictureKey: `${simState.gaze ? simState.gaze.viewKey : ''}|${cs.yaw}|${cs.pitch}|${appliedSize ? `${appliedSize.width}x${appliedSize.height}` : ''}|${mc}|${gripKey}`,
-            armState: actC ? { elbowRad: simState.elbowRad, armJerk: actC.armJerk || null } : null, rotationState: typeof out.rotationState === 'string' ? out.rotationState : null, kept: spaceGrasp === 'kept' });
+            armState: actC ? { elbowRad: simState.elbowRad, armJerk: actC.armJerk || null } : null, rotationState: typeof out.rotationState === 'string' ? out.rotationState : null, kept: spaceGrasp === 'kept', gripInput });
         } else carryTipReset();
         if (carryingFree && carryTipSeen.line) model.gaze = carryTipSeen.line;
         // With a free mouse the presses act under the pointer, so the line describes what is under the pointer.
@@ -15303,7 +15331,7 @@ export function start(params = {}) {
               // start, gripRefuses; with the pointer the aim during a grip on nothing the tip named it while a rest and a
               // click there did nothing)
               const gripped = !overlap && gripRefuses(tipAction, act);
-              const hint = overlap ? 'Click follows the arrow. Shift-click presses this area.' : gripped ? NT.TIP.gripHolds(spaceGrasp === 'kept') : NUMBER_LISTS ? '' : tipNow && typeof tipNow.label === 'string' ? tipNow.label : '';
+              const hint = overlap ? 'Click follows the arrow. Shift-click presses this area.' : gripped ? NT.TIP.gripHolds(spaceGrasp === 'kept', gripInput) : NUMBER_LISTS ? '' : tipNow && typeof tipNow.label === 'string' ? tipNow.label : '';
               tipModel = quietTipModel({ area, actionId: tipAction, moves: NUMBER_LISTS ? areaMoves : [], color: areaCss || '', hint, teach: NUMBER_LISTS && !hint && tipTeachNow(tipPresses) ? NT.TIP.teach : '' });
               if (quietRest.settled || area.id === stepInputs?.keyboardAimId) quietLast = { regionId: area.id, moves: areaMoves };
             // 18 Nov (SMALL, S10): an arrow's words come only from its own caption by the arrow (layoutArrowTips), not twice
@@ -15313,7 +15341,7 @@ export function start(params = {}) {
             // The control display identifies the selected leg.
             if (reachBody && !arrowTip) tipModel = quietTipModel({ pick: reachBody.rec });
             const carried = simState.objectCarry;
-            const held = NT.TIP.holding(spaceLimb || (carried?.held ? carried.target : null), spaceGrasp === 'kept');
+            const held = NT.TIP.holding(spaceLimb || (carried?.held ? carried.target : null), spaceGrasp === 'kept', gripInput);
             // (hunt of update 74, finding 8, a review: Shift with nothing behind reaches nothing, so Space takes what it takes
             // without it, nothingBehind, and the line says plain Space)
             const reachHere = cs.reach === true && !nothingBehind(hudT);

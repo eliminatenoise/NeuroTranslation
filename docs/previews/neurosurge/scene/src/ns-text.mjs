@@ -611,13 +611,13 @@ export const HUD = deepFreeze({
   grabbing: 'Move the pointer to carry it. W moves it farther, S nearer, and A/D sideways. Let go of Space.',
 
 
-  holdingItem: (what, kept = false) => `Holding ${what === 'mirror' ? 'the mirror body' : 'the brain'}. ` +
+  holdingItem: (what, kept = false, gripInput = null) => `Holding ${what === 'mirror' ? 'the mirror body' : 'the brain'}. ` +
     'Move the pointer to carry it. W moves it farther, S nearer, and A/D sideways. ' +
-    (kept ? 'Tap Space to let go.' : 'Let go of Space to leave it there.'),
+    (kept ? 'Tap Space to let go.' : gripInput?.release || 'Let go of Space to leave it there.'),
 
-  holdingLimb: (limb, kept = false) => `Holding your ${({ rightArm: 'right hand', leftArm: 'left hand (W/A/S/D and your look move it, as always)', rightLeg: 'right foot', leftLeg: 'left foot' })[limb] || 'limb'}` +
-    (limb === 'leftArm' ? (kept ? '. Tap Space to let go.' : '. Let go of Space when done.')
-      : `: move the pointer sideways, up or down. W moves it farther, S nearer, and A/D sideways. ${kept ? 'Tap Space to let go.' : 'Let go of Space to leave it there.'}`),
+  holdingLimb: (limb, kept = false, gripInput = null) => `Holding your ${({ rightArm: 'right hand', leftArm: 'left hand (W/A/S/D and your look move it, as always)', rightLeg: 'right foot', leftLeg: 'left foot' })[limb] || 'limb'}` +
+    (limb === 'leftArm' ? (kept ? '. Tap Space to let go.' : gripInput ? '. ' + gripInput.release : '. Let go of Space when done.')
+      : `: move the pointer sideways, up or down. W moves it farther, S nearer, and A/D sideways. ${kept ? 'Tap Space to let go.' : gripInput?.release || 'Let go of Space to leave it there.'}`),
 
 
   // (later the same day, ns-app LIMB_KEYS.view: one limb is always chosen and goes with the view; nothing lets go of it)
@@ -1182,18 +1182,19 @@ export function graspInfoCard(grip) {
   const what = typeof grip.holding === 'string' && Object.prototype.hasOwnProperty.call(GRASP_INFO.holding, grip.holding) ? GRASP_INFO.holding[grip.holding] : null;
   const chose = !what && typeof grip.chosen === 'string' && Object.prototype.hasOwnProperty.call(GRASP_INFO.chosen, grip.chosen) ? GRASP_INFO.chosen[grip.chosen] : null;
   const lead = !closing ? ''
-    : what ? `Holding ${what}. ${kept ? GRASP_INFO.leadKept : GRASP_INFO.leadHeld}`
+    : what ? `Holding ${what}. ${kept ? GRASP_INFO.leadKept : grip.input?.release || GRASP_INFO.leadHeld}`
       : chose ? `${chose} ${GRASP_INFO.leadChosen}${kept ? ` ${GRASP_INFO.leadNothingKept}` : ''}`
         : kept ? GRASP_INFO.leadNothingKept : GRASP_INFO.leadNothingHeld;
   return {
-    key: `${grip.phase}|${what ? grip.holding : chose ? `chose:${grip.chosen}` : '-'}|${closing && kept ? 'kept' : 'held'}`,
+    key: `${grip.phase}|${what ? grip.holding : chose ? `chose:${grip.chosen}` : '-'}|${closing && kept ? 'kept' : 'held'}${grip.input ? '|' + grip.input.controls : ''}`,
     title: part.title,
     tag: GRASP_INFO.tag,
     lead,
     activity: '',
     activations: '',
     rows: [
-      [GRASP_INFO.rows.key, closing ? (kept ? part.keyKept : part.keyHeld) : part.key],
+      [closing && !kept && grip.input ? 'Control' : GRASP_INFO.rows.key,
+       closing ? (kept ? part.keyKept : grip.input?.controls || part.keyHeld) : part.key],
       [GRASP_INFO.rows.area, GRASP_INFO.area],
       [GRASP_INFO.rows.movement, part.movement],
       [GRASP_INFO.rows.muscles, part.muscles]
@@ -1835,6 +1836,24 @@ export const GUIDE = deepFreeze({
 
 
 
+const GRIP_CONTROL_NAMES = Object.freeze({
+  Space: 'Space', Enter: 'Enter', NumpadEnter: 'keypad Enter',
+  touch: 'Grip', mouse: 'the mouse button', pen: 'the pen', pointer: 'Grip',
+  gamepad: 'the controller trigger'
+});
+
+export function heldGripInstruction(sources) {
+  if (!sources?.length) return null;
+  const labels = [...new Set(sources.map(source => GRIP_CONTROL_NAMES[source] || 'Grip'))];
+  const last = labels.at(-1);
+  const controls = labels.length < 2 ? last : labels.slice(0, -1).join(', ') + ' and ' + last;
+  let release = 'Release ' + controls + '.';
+  if (labels.length === 1 && sources.includes('touch')) {
+    release = sources.length === 1 ? 'Lift your finger from Grip.' : 'Lift your fingers from Grip.';
+  } else if (labels.length === 1 && sources.includes('pen')) release = 'Lift the pen from Grip.';
+  return { controls, release };
+}
+
 const HELD_TARGET_WORDS = Object.freeze({
   brain: 'the brain', mirror: 'the mirror body',
   rightArm: 'your right hand', leftArm: 'your left hand', rightLeg: 'your right foot', leftLeg: 'your left foot',
@@ -1859,9 +1878,9 @@ export const TIP = deepFreeze({
     const name = Object.hasOwn(HELD_TARGET_WORDS, target) ? HELD_TARGET_WORDS[target] : null;
     return name ? `${key} holds ${name}` : '';
   },
-  holding(target, kept) {
+  holding(target, kept, gripInput = null) {
     const name = Object.hasOwn(HELD_TARGET_WORDS, target) ? HELD_TARGET_WORDS[target] : null;
-    return name ? { title: `Holding ${name}`, hint: kept ? 'Tap Space to let go.' : 'Let go of Space.' } : null;
+    return name ? { title: `Holding ${name}`, hint: kept ? 'Tap Space to let go.' : gripInput?.release || 'Let go of Space.' } : null;
   },
   /** Hunt of update 74, finding 8 (a review): while something is carried, the tip beside the resting pointer on a motor
    * area says what a click there starts (a rest starts nothing then: moving the pointer carries the held thing). */
@@ -1877,7 +1896,8 @@ export const TIP = deepFreeze({
   /** (A third review: ns-app gripRefuses.) While Space grips, the left hand stays closed, and its finger and thumb
    * movements do not start: the tip and the "Looking at" line say so in place of the movement. kept: the grip was
    * taken with a tap. */
-  gripHolds: kept => (kept ? 'Hand gripping: tap Space, then click.' : 'Hand gripping: let go of Space, then click.'),
+  gripHolds: (kept, input = null) => kept ? 'Hand gripping: tap Space, then click.'
+    : input ? input.release + ' Then click.' : 'Hand gripping: let go of Space, then click.',
 
 
 

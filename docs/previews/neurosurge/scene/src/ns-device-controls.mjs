@@ -45,6 +45,29 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
   let getPads = typeof view.navigator?.getGamepads === 'function' ? () => view.navigator.getGamepads() : null;
   const gripButton = panel?.querySelector('[data-hold="grip"]');
 
+  if (gripButton) {
+    const gripKeys = ['Space', 'Enter', 'NumpadEnter'];
+    listen(gripButton, 'keydown', event => {
+      if (scope() !== 'game' || !gripKeys.includes(event.code) ||
+          event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      if (event.repeat || pointers.has(event.code)) return;
+      // Pointer ids are numbers. Each held key owns its grip independently.
+      pointers.set(event.code, { action: 'grip', source: event.code });
+      perform('intent');
+      syncGrip();
+    });
+    listen(gripButton, 'keyup', event => {
+      if (!pointers.delete(event.code)) return;
+      event.preventDefault();
+      syncGrip();
+    });
+    listen(gripButton, 'blur', () => {
+      for (const code of gripKeys) pointers.delete(code);
+      syncGrip();
+    });
+  }
+
   function updateTouch(mode) {
     const visible = mode === 'game' && touchShown;
     if (panel && panel.hidden === visible) panel.hidden = !visible;
@@ -52,7 +75,7 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
   }
 
   function syncGrip() {
-    const next = padGrip || Array.from(pointers.values()).includes('grip');
+    const next = padGrip || Array.from(pointers.values()).some(hold => hold.action === 'grip');
     if (next === grip) return;
     grip = next;
     gripButton?.setAttribute('aria-pressed', String(grip));
@@ -61,8 +84,8 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
 
   function updateTouchAxes() {
     let x = 0, z = 0;
-    for (const direction of pointers.values()) {
-      const vector = DIRECTIONS[direction];
+    for (const {action} of pointers.values()) {
+      const vector = DIRECTIONS[action];
       if (vector) { x += vector[0]; z += vector[1]; }
     }
     touchAxes = x || z ? {x: limit(x), z: limit(z)} : REST;
@@ -153,7 +176,7 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
         };
         return;
       }
-      pointers.set(event.pointerId, key.dataset.hold);
+      pointers.set(event.pointerId, { action: key.dataset.hold, source: event.pointerType || 'pointer' });
       perform('intent');
       updateTouchAxes();
       syncGrip();
@@ -308,6 +331,16 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
   return {
     poll,
     cancel,
+    gripControls(canvasSpace) {
+      if (!grip) return null;
+      const held = [];
+      for (const {action, source} of pointers.values()) {
+        if (action === 'grip') held.push(source);
+      }
+      if (padGrip) held.push('gamepad');
+      if (canvasSpace) held.push('Space');
+      return held;
+    },
     readback() {
       return {mode: previousMode, controllerConnected: activePad !== null, controllerReady: armed, touchShown: Boolean(panel && !panel.hidden)};
     },
