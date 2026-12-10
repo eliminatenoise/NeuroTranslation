@@ -147,7 +147,10 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
       event.preventDefault();
       key.setPointerCapture?.(event.pointerId);
       if (looking) {
-        lookContact = {id: event.pointerId, x: event.clientX, y: event.clientY};
+        lookContact = {
+          id: event.pointerId, x: event.clientX, y: event.clientY,
+          landscape: view.innerWidth > view.innerHeight, angle: view.screen?.orientation?.angle ?? view.orientation,
+        };
         return;
       }
       pointers.set(event.pointerId, key.dataset.hold);
@@ -161,10 +164,17 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
         activateContact.dragged = true;
       }
       if (lookContact?.id !== event.pointerId || scope() !== 'game') return;
+      const landscape = view.innerWidth > view.innerHeight;
+      const angle = view.screen?.orientation?.angle ?? view.orientation;
+      const rotated = event.pointerType === 'touch' && (landscape !== lookContact.landscape || angle !== lookContact.angle);
       const dx = event.clientX - lookContact.x, dy = event.clientY - lookContact.y;
       lookContact.x = event.clientX;
       lookContact.y = event.clientY;
-      if (dx || dy) perform('look', [dx, dy]);
+      lookContact.landscape = landscape;
+      lookContact.angle = angle;
+      // A retained touch is reported in the new screen axes after rotation.
+      // Its first position re-anchors the drag. The next movement aims normally.
+      if (!rotated && (dx || dy)) perform('look', [dx, dy]);
     });
     const releasePointer = event => {
       activeTouchIds.delete(event.pointerId);
