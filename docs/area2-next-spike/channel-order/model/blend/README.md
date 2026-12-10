@@ -1,0 +1,15 @@
+# Optional Area 2 probability blend
+
+Open **index.html** in this folder. Keep the folder beside the compact forecaster’s `model-data.js`, `inference.js` and `style.css`. The page runs offline.
+
+The blend averages two predictions with fixed weights. The named-unit transformer contributes 54% and the linear model contributes 46%. The transformer component averages probabilities from seeds 9217 and 9218. Both components output 49 source-unit probabilities followed by silence. The application recomputes the linear model’s clock, count and last-spike-age prior after each channel assignment and restores the probabilities to physical unit order. The correctly relabelled option is an implementation control. The original development table compared known, scrambled and the two recovered assignments.
+
+**Save input JSON** exports the selected window and its tick. After a tick edit, the saved input omits the original event label. **Open input JSON** accepts that file or the compact forecaster’s documented input format with a `tick` field added. Supply all eight rows of five observed body readings and all forty flags set to true. The transformer on its own also accepts missing measurements. The blend refuses an incomplete window because the linear model has no missing-data input.
+
+Tick 0 denotes the first 50 ms forecast step. It falls 400 ms after the archive trial start rounded up to the next whole millisecond. Tick 1 is 50 ms later. Use the scheduled index even if an earlier window was excluded for missing recording coverage. The clock prior uses `min(floor(tick / 2), 20)`. Ticks 40 and later share the final bin.
+
+The linear model uses the square roots of the most recent 50 ms count and the preceding 350 ms count for each unit. Its body features are the last readings and their changes from 50 and 200 ms earlier. The last sample in each bin is taken 1 ms before that bin ends. Hand X and Y are in mm. Force X, Y and Z are in newtons. Incorrect or uncertain assignments change both model components. Range messages compare the supplied measurements with the 10,901 fitting windows. Transfer to another recording requires a separate test.
+
+From the folder containing this directory, use `node blend/predict.cjs input.json calibrated_rate_body` with Node.js 18 or newer. Accepted assignment names are `ordinary`, `scrambled`, `correctly_labelled`, `calibrated_rate` and `calibrated_rate_body`. The output contains the blended and individual component probabilities in source unit order. The range warnings also appear in command-line output. No server or package installation is required.
+
+The four derived fitting windows come from Raeed Chowdhury and Lee Miller (2022), *Area2_Bump: macaque somatosensory area 2 spiking activity during reaching with perturbations*, DANDI version 0.220113.0359. The companion model page includes the input conventions and full attribution. [DANDI dataset](https://doi.org/10.48324/dandi.000127/0.220113.0359) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

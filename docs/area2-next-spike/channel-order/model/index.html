@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Area 2 · Next spike forecast</title><link rel="stylesheet" href="style.css">
+<script src="model-data.js" defer></script><script src="inference.js" defer></script><script src="ui.js" defer></script></head>
+<body><main>
+<header><p class="identity">NeuroTranslation / Area 2</p><h1>Next spike forecast</h1>
+<p>The models predict which of 49 recorded neurons fires first in the next 50 milliseconds, or whether all 49 stay silent. They use the previous 400 milliseconds of neural activity, hand position and handle force from one macaque reaching session.</p></header>
+<section class="input"><h2>Forecast input</h2>
+<div class="controls">
+<label>Fitting example<select id="example"></select></label>
+<label>Model<select id="arm"><option value="named_body">Learned unit identities</option><option value="shared_body">Shared weights only</option></select></label>
+<label>Channel assignment<select id="condition"><option value="ordinary">Known order</option><option value="scrambled">Scrambled, labels unchanged</option><option value="correctly_labelled">Scrambled, correct labels</option><option value="calibrated_rate">Recovered from firing rate</option><option value="calibrated_rate_body">Recovered from rate and body signals</option></select></label>
+</div><p id="explanation"></p><label class="check"><input type="checkbox" id="hideBody"> Treat all hand and force readings as missing</label>
+<div class="files"><label class="file">Open input JSON<input type="file" id="upload" accept=".json,application/json"></label><button id="saveInput" type="button">Save input JSON</button></div><p role="status" id="status"></p></section>
+<section aria-labelledby="prediction"><div class="heading"><h2 id="prediction">Forecast and recording</h2><button id="saveForecast" type="button">Save forecast JSON</button></div>
+<div class="cards"><article><h3>First choice</h3><strong id="winner"></strong><p id="confidence"></p></article><article><h3>Recorded first event</h3><strong id="observed"></strong><p id="observedProbability"></p></article></div>
+<div class="tablewrap"><table id="ranking"><caption>Highest forecast probabilities</caption><thead><tr><th>Outcome</th><th>Probability</th></tr></thead><tbody></tbody></table></div></section>
+<section><h2>Recorded input</h2><p>Each column shows a completed 50 ms bin, ordered from oldest to newest. Each row is one recorded unit. Brighter squares mark higher spike counts.</p>
+<canvas id="raster" width="680" height="294" aria-label="Spike counts over eight bins for each of 49 units. Individual counts are available in the input JSON."></canvas>
+<div class="time-axis"><span>−400 ms</span><span>Forecast cutoff</span></div>
+<details><summary>Hand position and handle force</summary><div class="tablewrap"><table id="body"><caption>Measurements taken 1 ms before each bin ends</caption><thead><tr><th>Time (ms)</th><th>Hand X (mm)</th><th>Hand Y (mm)</th><th>Force X (N)</th><th>Force Y (N)</th><th>Force Z (N)</th></tr></thead><tbody></tbody></table></div></details></section>
+<section><h2>Model and source</h2><p>Each forecast averages the probabilities from two independently fitted compact transformers. Both variants attend across the 49 units. Only the first variant learns an embedding for each unit identity. These are small research classifiers, separate from NeuroTranslate 0.1.</p>
+<p>The four windows come from fitting trials and illustrate a match, a miss, a tie and silence. Use them to inspect model behaviour. Independent accuracy needs separate trials. Hand position and force come from archived measurements. The archive records acquisition times. Live delivery delays are unknown.</p>
+<p>Raeed Chowdhury and Lee Miller (2022). <cite>Area2_Bump: macaque somatosensory area 2 spiking activity during reaching with perturbations</cite>, version 0.220113.0359. The examples contain binned spike counts, age categories and sampled hand and force readings derived from the Han recording on 7 December 2017. <a href="https://doi.org/10.48324/dandi.000127/0.220113.0359">DANDI dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://doi.org/10.7554/eLife.48198">Original study</a></p></section>
+</main></body></html>

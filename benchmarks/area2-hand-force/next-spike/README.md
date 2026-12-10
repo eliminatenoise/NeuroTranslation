@@ -2,6 +2,8 @@
 
 **Simple** · [Technical](TECHNICAL.md)
 
+Study what changes when the 49 recording channels are reordered. Open the compact transformer, compare it with the earlier linear forecast and read the timed calibration results. [Simple guide](https://eliminatenoise.github.io/NeuroTranslation/area2-next-spike/channel-order/) · [Offline package](https://eliminatenoise.github.io/NeuroTranslation/area2-next-spike/Area2-channel-order.zip)
+
 Move **Horizontal hand travel** in the browser and watch the chance that the selected unit fires first. Both forecasts start with the same recent brain activity. Only one also sees where the hand moved and how hard it pressed on a handle. The controls make an invented example you can change. The study results farther down the page come from a recording. [Open the viewer](https://eliminatenoise.github.io/NeuroTranslation/area2-next-spike/) · [Download the offline kit](https://eliminatenoise.github.io/NeuroTranslation/area2-next-spike/Area2-next-spike.zip)
 
 ### Use the controls

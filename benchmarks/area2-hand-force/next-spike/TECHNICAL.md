@@ -2,6 +2,8 @@
 
 **Technical** · [Simple](README.md)
 
+Study what changes when the 49 recording channels are reordered. Open the compact transformer, compare it with the earlier linear forecast and read the timed calibration results. [Technical guide](https://eliminatenoise.github.io/NeuroTranslation/area2-next-spike/channel-order/technical.html) · [Offline package](https://eliminatenoise.github.io/NeuroTranslation/area2-next-spike/Area2-channel-order.zip)
+
 `predict.py` assigns probability to each of Han’s 49 observed area 2 units firing first in the next 50 ms, plus silence. It uses `model.json` and `example.json` beside the script by default. Python 3.11 or later runs inference with the standard library. [Browser viewer](https://eliminatenoise.github.io/NeuroTranslation/area2-next-spike/) · [Offline kit](https://eliminatenoise.github.io/NeuroTranslation/area2-next-spike/Area2-next-spike.zip)
 
 ```sh

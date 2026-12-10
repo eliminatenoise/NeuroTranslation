@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Area 2 · Blended spike forecast</title><link rel="stylesheet" href="../style.css"><script defer src="../model-data.js"></script><script defer src="../inference.js"></script><script defer src="blend-data.js"></script><script defer src="blend.js"></script><script defer src="ui.js"></script></head>
+<body><main><header><p class="identity">NeuroTranslation / Area 2</p><h1>Blended spike forecast</h1>
+<p>The blend gives 54% weight to the named-unit transformer forecast and 46% to a linear forecast. Both estimate which of 49 units fires first in the next 50 ms, or whether they all stay silent. The linear model also uses time within the reaching trial.</p>
+<a href="../index.html">Open the compact transformer on its own</a></header>
+<section><h2>Input window</h2><div class="controls">
+<label>Fitting example<select id="example"></select></label>
+<label>Channel assignment<select id="condition"><option value="ordinary">Known order</option><option value="scrambled">Scrambled, labels unchanged</option><option value="correctly_labelled">Scrambled, correct labels</option><option value="calibrated_rate">Recovered from firing rate</option><option value="calibrated_rate_body">Recovered from rate and body signals</option></select></label>
+<label>Trial tick<input type="number" inputmode="numeric" id="tick" min="0" step="1" required aria-describedby="tickhelp"></label>
+</div><p id="tickhelp">Tick 0 is the first scheduled forecast, 400 ms after the trial start rounded up to the next whole millisecond. Each tick advances 50 ms. Changing it keeps the measured window fixed so you can inspect the effect of trial time.</p>
+<p id="mappingInfo"></p><div class="files"><label class="file">Open input JSON<input type="file" id="upload" accept=".json,application/json"></label><button type="button" id="inputSave">Save input JSON</button></div><p id="status" role="status"></p></section>
+<section><div class="heading"><h2>Forecast comparison</h2><button type="button" id="outputSave">Save all probabilities</button></div>
+<div class="cards"><article><h3>Blend’s first choice</h3><strong id="winner"></strong><p id="confidence"></p></article><article><h3>Recorded first event</h3><strong id="observed"></strong><p id="mass"></p></article></div>
+<div class="tablewrap"><table><caption>Five most likely outcomes under the blend</caption><thead><tr><th>Outcome</th><th>Blend</th><th>Transformer</th><th>Linear</th></tr></thead><tbody id="ranks"></tbody></table></div>
+<p id="warning" role="status"></p></section>
+<section><h2>How the forecast was tested</h2>
+<p>The mixing weight was chosen on 72 configuration trials, then fixed. With known channel labels on 58 later development trials, mean trial log loss was 3.0554 for the blend, 3.0707 for the linear model and 3.0815 for the transformer. Lower loss means more probability went to the recorded earliest event or tied events. For intervals with a single earliest spike, first-choice accuracy among the units was 15.07%, 13.72% and 15.11%, respectively.</p>
+<p>The four examples are from fitting trials. The channel-order changes are simulated and the neuron identities stay within one macaque recording. The linear model needs all eight bins of hand X/Y and handle force X/Y/Z. Its clock uses pairs of ticks and one final bin from tick 40 onward.</p>
+<p>Derived from Raeed Chowdhury and Lee Miller’s <cite>Area2_Bump</cite> recording of Han on 7 December 2017, DANDI version 0.220113.0359. <a href="https://doi.org/10.48324/dandi.000127/0.220113.0359">Recording and attribution</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></section>
+</main></body></html>

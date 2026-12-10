@@ -1,0 +1,666 @@
+{
+  "source": {
+    "recording_doi": "https://doi.org/10.48324/dandi.000127/0.220113.0359",
+    "dandi_version": "0.220113.0359",
+    "nwb_asset_id": "ded26b6c-418d-43f5-8a37-dfd072c2dbd4",
+    "nwb_sha256": "639b1a03ab813f96fec76681110a1634942476badc0fd4c93d406c24701f5db2",
+    "original_study": "https://doi.org/10.7554/eLife.48198",
+    "dataset_license": "CC-BY-4.0",
+    "code_and_weights": "CC0-1.0",
+    "scope": "One previously studied macaque session. Four illustrated fitting windows only. Experimental software channel reorder."
+  },
+  "splits": {
+    "fit_trials": 218,
+    "fit_issues": 10901,
+    "configuration_trials": 72,
+    "configuration_issues": 3571,
+    "development_trials": 74,
+    "development_issues": 3564,
+    "development_unique_first": 3010,
+    "development_tied_first": 554,
+    "development_silent": 0,
+    "primary_later_trials": 58,
+    "primary_later_issues": 2904,
+    "calibration_duration_common_trials": 42,
+    "calibration_duration_common_issues": 2048
+  },
+  "training": {
+    "shared_neural-9217": {
+      "curve": {
+        "0": 3.7586937448190025,
+        "128": 3.1950776913885024,
+        "384": 3.186955210667969,
+        "768": 3.1826619746239064,
+        "1536": 3.175746188716096
+      },
+      "choice": 1536,
+      "sha256": "423e5026d0c93cbfd71e4995bdf8faaa4a02d0e6a8b8a5aab4e302f44602b901",
+      "trainable_parameters_used": 2546
+    },
+    "shared_body-9217": {
+      "curve": {
+        "0": 3.765778069472117,
+        "128": 3.201101484517363,
+        "384": 3.192558782138991,
+        "768": 3.193681661191568,
+        "1536": 3.183990070643703
+      },
+      "choice": 1536,
+      "sha256": "e2e91ea8ea5b8c004eb0a8859facfadd2a1893577499041f09d283886dc2f2f1",
+      "trainable_parameters_used": 3842
+    },
+    "named_neural-9217": {
+      "curve": {
+        "0": 3.8199200278228536,
+        "128": 3.1829299539454614,
+        "384": 3.109490387037989,
+        "768": 3.0995418310105163,
+        "1536": 3.0697275260724024
+      },
+      "choice": 1536,
+      "sha256": "3c1ff6fff9eaed3368ade36d6ce76147a5660c05f36bb05f0452e7b5ab55135c",
+      "trainable_parameters_used": 3330
+    },
+    "named_body-9217": {
+      "curve": {
+        "0": 3.821498035355405,
+        "128": 3.186091519564365,
+        "384": 3.116018248799557,
+        "768": 3.1079096919500246,
+        "1536": 3.0816456582340535
+      },
+      "choice": 1536,
+      "sha256": "d5964d107dcc8b0276ea25ea6eaa0e4e87a40ffd1742e0f83ca582107273ff69",
+      "trainable_parameters_used": 4626
+    },
+    "shared_neural-9218": {
+      "curve": {
+        "0": 3.721267294339789,
+        "128": 3.196664636070519,
+        "384": 3.1861173716852655,
+        "768": 3.1782692477709755,
+        "1536": 3.17290274579905
+      },
+      "choice": 1536,
+      "sha256": "c50b6ca887189ee524b53e1d1982d18c0bf059c62e60a1e1e51da99bd3ce69f6",
+      "trainable_parameters_used": 2546
+    },
+    "shared_body-9218": {
+      "curve": {
+        "0": 3.718195439354701,
+        "128": 3.2001686431978325,
+        "384": 3.187307355434646,
+        "768": 3.183344548343475,
+        "1536": 3.1791844719599047
+      },
+      "choice": 1536,
+      "sha256": "abc0273b85852cb8c5456ce0d024748130eea66d42e9fceb5b604bdf98b6df3c",
+      "trainable_parameters_used": 3842
+    },
+    "named_neural-9218": {
+      "curve": {
+        "0": 3.8620556115954336,
+        "128": 3.1996585927985275,
+        "384": 3.1211718757853553,
+        "768": 3.0911587764847552,
+        "1536": 3.0797025147772246
+      },
+      "choice": 1536,
+      "sha256": "8df9407a34407d164acdd7b8c822853bf9b685fae6210f61a78494163f3e88d4",
+      "trainable_parameters_used": 3330
+    },
+    "named_body-9218": {
+      "curve": {
+        "0": 3.858307987881181,
+        "128": 3.2014097152036056,
+        "384": 3.1240921235694836,
+        "768": 3.096439570090442,
+        "1536": 3.0891902162705986
+      },
+      "choice": 1536,
+      "sha256": "e1971e12e1bad98ec304eec76d6a37875e7a5615fb6777c2ef173ef4f657cf9d",
+      "trainable_parameters_used": 4626
+    }
+  },
+  "ordinary_and_shuffled": {
+    "shared_neural__ordinary": {
+      "later": {
+        "equal_trial_nll": 3.1808537214238477,
+        "unique_top1": 0.13556553695385873,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.170846510734169,
+        "unique_top1": 0.1325581395348837,
+        "trials": 74,
+        "issues": 3564
+      }
+    },
+    "shared_neural__scrambled": {
+      "later": {
+        "equal_trial_nll": 3.1808537244841713,
+        "unique_top1": 0.13556553695385873,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.1708465132007833,
+        "unique_top1": 0.1325581395348837,
+        "trials": 74,
+        "issues": 3564
+      }
+    },
+    "shared_neural__correctly_labelled": {
+      "later": {
+        "equal_trial_nll": 3.1808537244841713,
+        "unique_top1": 0.13556553695385873,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.1708465132007833,
+        "unique_top1": 0.1325581395348837,
+        "trials": 74,
+        "issues": 3564
+      }
+    },
+    "shared_body__ordinary": {
+      "later": {
+        "equal_trial_nll": 3.1824773556063666,
+        "unique_top1": 0.13556553695385873,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.1727791038903512,
+        "unique_top1": 0.13421926910299004,
+        "trials": 74,
+        "issues": 3564
+      }
+    },
+    "shared_body__scrambled": {
+      "later": {
+        "equal_trial_nll": 3.182477355373395,
+        "unique_top1": 0.13556553695385873,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.1727791035422244,
+        "unique_top1": 0.13421926910299004,
+        "trials": 74,
+        "issues": 3564
+      }
+    },
+    "shared_body__correctly_labelled": {
+      "later": {
+        "equal_trial_nll": 3.182477355373395,
+        "unique_top1": 0.13556553695385873,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.1727791035422244,
+        "unique_top1": 0.13421926910299004,
+        "trials": 74,
+        "issues": 3564
+      }
+    },
+    "named_neural__ordinary": {
+      "later": {
+        "equal_trial_nll": 3.08475010405483,
+        "unique_top1": 0.15557370355247038,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.0671673467997445,
+        "unique_top1": 0.15614617940199335,
+        "trials": 74,
+        "issues": 3564
+      }
+    },
+    "named_neural__scrambled": {
+      "later": {
+        "equal_trial_nll": 3.725485757565917,
+        "unique_top1": 0.07513270722743977,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.7047857231841963,
+        "unique_top1": 0.07707641196013289,
+        "trials": 74,
+        "issues": 3564
+      }
+    },
+    "named_neural__correctly_labelled": {
+      "later": {
+        "equal_trial_nll": 3.08475010259014,
+        "unique_top1": 0.15557370355247038,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.067167345193923,
+        "unique_top1": 0.15614617940199335,
+        "trials": 74,
+        "issues": 3564
+      }
+    },
+    "named_neural__calibrated_rate": {
+      "later": {
+        "equal_trial_nll": 3.0993877908218446,
+        "unique_top1": 0.15434871376071865,
+        "trials": 58,
+        "issues": 2904
+      }
+    },
+    "named_neural__calibrated_rate_body": {
+      "later": {
+        "equal_trial_nll": 3.0933295891190578,
+        "unique_top1": 0.1559820334830543,
+        "trials": 58,
+        "issues": 2904
+      }
+    },
+    "named_body__ordinary": {
+      "later": {
+        "equal_trial_nll": 3.0814685559437804,
+        "unique_top1": 0.15108207431604737,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.066008194222139,
+        "unique_top1": 0.15016611295681062,
+        "trials": 74,
+        "issues": 3564
+      }
+    },
+    "named_body__scrambled": {
+      "later": {
+        "equal_trial_nll": 3.6966796645099427,
+        "unique_top1": 0.0661494487545937,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.6762219448719877,
+        "unique_top1": 0.07009966777408638,
+        "trials": 74,
+        "issues": 3564
+      }
+    },
+    "named_body__correctly_labelled": {
+      "later": {
+        "equal_trial_nll": 3.081468554308674,
+        "unique_top1": 0.15108207431604737,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.066008191205876,
+        "unique_top1": 0.15016611295681062,
+        "trials": 74,
+        "issues": 3564
+      }
+    },
+    "named_body__calibrated_rate": {
+      "later": {
+        "equal_trial_nll": 3.101583317718165,
+        "unique_top1": 0.15720702327480604,
+        "trials": 58,
+        "issues": 2904
+      }
+    },
+    "named_body__calibrated_rate_body": {
+      "later": {
+        "equal_trial_nll": 3.0896821764932687,
+        "unique_top1": 0.1518987341772152,
+        "trials": 58,
+        "issues": 2904
+      }
+    },
+    "published_probability": {
+      "later": {
+        "equal_trial_nll": 3.117898799314914,
+        "unique_top1": 0.14128215598203347,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.1087139472261156,
+        "unique_top1": 0.14019933554817277,
+        "trials": 74,
+        "issues": 3564
+      }
+    },
+    "published_linear-neural_measured": {
+      "later": {
+        "equal_trial_nll": 3.070713243941199,
+        "unique_top1": 0.13719885667619436,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.0614212205004745,
+        "unique_top1": 0.13986710963455148,
+        "trials": 74,
+        "issues": 3564
+      }
+    },
+    "published_attention-neural_measured": {
+      "later": {
+        "equal_trial_nll": 3.0849810560979996,
+        "unique_top1": 0.14699877501020825,
+        "trials": 58,
+        "issues": 2904
+      },
+      "all": {
+        "equal_trial_nll": 3.0736331760134443,
+        "unique_top1": 0.14750830564784054,
+        "trials": 74,
+        "issues": 3564
+      }
+    }
+  },
+  "channel_recovery": {
+    "rate": {
+      "identities_recovered": 14,
+      "median_squared_assignment_cost": 0.0005860733167359514
+    },
+    "rate_body": {
+      "identities_recovered": 32,
+      "median_squared_assignment_cost": 0.18466919545888835
+    }
+  },
+  "calibration_duration": {
+    "scores": {
+      "1-rate": 3.1452453273399876,
+      "1-rate_body": 3.2028453982832326,
+      "2-rate": 3.1108035732031305,
+      "2-rate_body": 3.216899860951712,
+      "4-rate": 3.109710692863525,
+      "4-rate_body": 3.1564152453835987,
+      "8-rate": 3.101516627664848,
+      "8-rate_body": 3.1285801871093417,
+      "16-rate": 3.109692068113508,
+      "16-rate_body": 3.097905019154384,
+      "32-rate": 3.1047571877684668,
+      "32-rate_body": 3.091993691933531,
+      "named_body__ordinary": 3.089314677898703,
+      "named_body__scrambled": 3.718046810186571,
+      "shared_body__ordinary": 3.192342127574947,
+      "named_neural__ordinary": 3.0918477386000154,
+      "published_linear": 3.077820143325075,
+      "published_prior": 3.1224577127597866
+    },
+    "paired_trial_intervals": {
+      "1": {
+        "rate_body_minus_rate": 0.057600070943245756,
+        "ci95": [
+          0.03858455429232645,
+          0.07640547654762071
+        ],
+        "trials_helped": 6
+      },
+      "2": {
+        "rate_body_minus_rate": 0.10609628774858201,
+        "ci95": [
+          0.0809591018294815,
+          0.1313672395591268
+        ],
+        "trials_helped": 6
+      },
+      "4": {
+        "rate_body_minus_rate": 0.04670455252007317,
+        "ci95": [
+          0.02921505271435273,
+          0.06417632527318771
+        ],
+        "trials_helped": 12
+      },
+      "8": {
+        "rate_body_minus_rate": 0.027063559444493415,
+        "ci95": [
+          0.010624260902008008,
+          0.043369581274947396
+        ],
+        "trials_helped": 13
+      },
+      "16": {
+        "rate_body_minus_rate": -0.011787048959123848,
+        "ci95": [
+          -0.024893433223469867,
+          0.0013519445646180306
+        ],
+        "trials_helped": 23
+      },
+      "32": {
+        "rate_body_minus_rate": -0.012763495834935771,
+        "ci95": [
+          -0.0282669691128203,
+          0.0029054715797070516
+        ],
+        "trials_helped": 23
+      }
+    },
+    "method": "Paired trial bootstrap; 4,000 resamples; seed 5081; rate-plus-body minus rate. Exact tied assignments may have more than one optimum. Recovery counts below are for the stored assignment.",
+    "sample_time": {
+      "1-rate": {
+        "correct": 6,
+        "issues": 33,
+        "distinct_terminal_bin_s": 1.6500000000000001,
+        "first_to_last_issue_s": 1.6
+      },
+      "1-rate_body": {
+        "correct": 4,
+        "issues": 33,
+        "distinct_terminal_bin_s": 1.6500000000000001,
+        "first_to_last_issue_s": 1.6
+      },
+      "2-rate": {
+        "correct": 9,
+        "issues": 77,
+        "distinct_terminal_bin_s": 3.85,
+        "first_to_last_issue_s": 4.75
+      },
+      "2-rate_body": {
+        "correct": 7,
+        "issues": 77,
+        "distinct_terminal_bin_s": 3.85,
+        "first_to_last_issue_s": 4.75
+      },
+      "4-rate": {
+        "correct": 12,
+        "issues": 157,
+        "distinct_terminal_bin_s": 7.8500000000000005,
+        "first_to_last_issue_s": 12.562
+      },
+      "4-rate_body": {
+        "correct": 14,
+        "issues": 157,
+        "distinct_terminal_bin_s": 7.8500000000000005,
+        "first_to_last_issue_s": 12.562
+      },
+      "8-rate": {
+        "correct": 12,
+        "issues": 341,
+        "distinct_terminal_bin_s": 17.05,
+        "first_to_last_issue_s": 43.468
+      },
+      "8-rate_body": {
+        "correct": 22,
+        "issues": 341,
+        "distinct_terminal_bin_s": 17.05,
+        "first_to_last_issue_s": 43.468
+      },
+      "16-rate": {
+        "correct": 14,
+        "issues": 660,
+        "distinct_terminal_bin_s": 33.0,
+        "first_to_last_issue_s": 81.084
+      },
+      "16-rate_body": {
+        "correct": 32,
+        "issues": 660,
+        "distinct_terminal_bin_s": 33.0,
+        "first_to_last_issue_s": 81.084
+      },
+      "32-rate": {
+        "correct": 16,
+        "issues": 1516,
+        "distinct_terminal_bin_s": 75.8,
+        "first_to_last_issue_s": 158.861
+      },
+      "32-rate_body": {
+        "correct": 35,
+        "issues": 1516,
+        "distinct_terminal_bin_s": 75.8,
+        "first_to_last_issue_s": 158.861
+      }
+    }
+  },
+  "fixed_probability_blend": {
+    "configuration_weight_transformer": 0.54,
+    "transformer_input": "known or reassigned unit channels and measured body history",
+    "score": {
+      "ordinary_linear": {
+        "loss": 3.070713243941199,
+        "full_loss": 3.0614212205004745,
+        "top1": 0.13719885667619436
+      },
+      "ordinary_transformer": {
+        "loss": 3.0814685559437813,
+        "full_loss": 3.066008194222139,
+        "top1": 0.15108207431604737
+      },
+      "ordinary_blend": {
+        "loss": 3.0554010297312546,
+        "full_loss": 3.0431032677636707,
+        "top1": 0.15067374438546347
+      },
+      "scrambled_linear": {
+        "loss": 3.712304530256791,
+        "full_loss": 3.701357383432558,
+        "top1": 0.045732952225398124
+      },
+      "scrambled_transformer": {
+        "loss": 3.6966796645099436,
+        "full_loss": 3.6762219448719877,
+        "top1": 0.0661494487545937
+      },
+      "scrambled_blend": {
+        "loss": 3.6332716731033874,
+        "full_loss": 3.615431472240877,
+        "top1": 0.0620661494487546
+      },
+      "calibrated_rate_linear": {
+        "loss": 3.14233107581714,
+        "full_loss": null,
+        "top1": 0.13883217639853002
+      },
+      "calibrated_rate_transformer": {
+        "loss": 3.101583317718166,
+        "full_loss": null,
+        "top1": 0.15720702327480604
+      },
+      "calibrated_rate_blend": {
+        "loss": 3.097940739197877,
+        "full_loss": null,
+        "top1": 0.15312372396896692
+      },
+      "calibrated_rate_body_linear": {
+        "loss": 3.0867469932979734,
+        "full_loss": null,
+        "top1": 0.1380155165373622
+      },
+      "calibrated_rate_body_transformer": {
+        "loss": 3.0896821764932696,
+        "full_loss": null,
+        "top1": 0.1518987341772152
+      },
+      "calibrated_rate_body_blend": {
+        "loss": 3.0651545922138497,
+        "full_loss": null,
+        "top1": 0.15557370355247038
+      }
+    },
+    "paired_trial_intervals": {
+      "ordinary_blend": {
+        "linear": {
+          "change": -0.015312214209943928,
+          "ci95": [
+            -0.023559567250093717,
+            -0.006481688325025525
+          ],
+          "trials_improved": 42
+        },
+        "transformer": {
+          "change": -0.02606752621252648,
+          "ci95": [
+            -0.03397681579634152,
+            -0.01895685472818658
+          ],
+          "trials_improved": 47
+        }
+      },
+      "scrambled_blend": {
+        "linear": {
+          "change": -0.07903285715340364,
+          "ci95": [
+            -0.09516958196095815,
+            -0.06226698279347416
+          ],
+          "trials_improved": 51
+        },
+        "transformer": {
+          "change": -0.06340799140655644,
+          "ci95": [
+            -0.08012797104690329,
+            -0.04763589438078356
+          ],
+          "trials_improved": 50
+        }
+      },
+      "calibrated_rate_blend": {
+        "linear": {
+          "change": -0.04439033661926275,
+          "ci95": [
+            -0.05139641791444906,
+            -0.037565384866856025
+          ],
+          "trials_improved": 56
+        },
+        "transformer": {
+          "change": -0.003642578520288586,
+          "ci95": [
+            -0.00950614494650671,
+            0.0023406334326708887
+          ],
+          "trials_improved": 34
+        }
+      },
+      "calibrated_rate_body_blend": {
+        "linear": {
+          "change": -0.021592401084123074,
+          "ci95": [
+            -0.0295756939843789,
+            -0.01351821829501147
+          ],
+          "trials_improved": 42
+        },
+        "transformer": {
+          "change": -0.024527584279419073,
+          "ci95": [
+            -0.03161623264479044,
+            -0.017652749504151195
+          ],
+          "trials_improved": 46
+        }
+      }
+    }
+  }
+}
