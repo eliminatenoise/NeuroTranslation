@@ -12,6 +12,18 @@ Choose **Regional forecast** to compare two models on the same step. The pressur
 
 The pressure sensors sampled small areas under the foot. Calculating force would also require the area under load. The researchers lined up the readings after the walk, so this replay cannot tell us when a live device would have received them.
 
+## Compare one missing sensor
+
+Open **Forecast with one sensor missing** in the recorded walk. The comparison uses the one-second excerpt around 13.100 seconds. From a later excerpt, the button takes you back to that second and keeps the same foot. Choose one of the two heel pads or one of the three pads under the ball of the foot. Use **Recording time** or the arrow keys on its slider to change the frame.
+
+Read the measured pressure above the table. The first row shows the pressure transformer’s estimate using every recorded sensor. The next row shows what happens when the model receives a zero for the chosen pad at every input time. The last row replaces that pad at each time using the other pad under the heel, or the average of the other two under the ball of the foot. The model uses the same 13 frames for all three estimates. The model stops reading a tenth of a second before the pressure being predicted.
+
+At 13.100 s, choose the left foot and **Ball of foot · first metatarsal**. The three pads actually averaged 1,366.67 mbar. Sending zeros for the missing pad produced a forecast of 946.36 mbar. Filling it from the two surviving pads produced 1,430.93 mbar. The intact forecast was 1,339.31 mbar. If you switch to **Heel · left pad** at that same time, the surviving-pad estimate misses by 13.83 mbar, slightly more than the 13.49 mbar error with zero fill.
+
+A pad can record zero during a real step. The viewer reports how often the selected pad did so. You decide which sensor to treat as missing. The pressure used to check the forecast still comes from the full set of recorded pads.
+
+On nine walks from three people used previously to compare models, the surviving sensors’ mean gave 66.91 mbar of average error in the affected region. Feeding the model zeros gave 113.58 mbar. With every sensor present the average was 42.53 mbar. A particular frame can give a different ordering. The three people were separate from the engineering example and from the eight people who trained the model. Sensor loss was simulated.
+
 ## Try the generated example
 
 Open **Generated pressure example**. Choose a foot, a sensor and a model, then move the pressure level control. The green line shows the earlier readings. The brown dot repeats the last reading a tenth of a second later. The blue dot shows the model's forecast at that same time. The numbers just below the chart give the most recent reading and the forecast. All readings you can change here are generated. The final test table lower down reports the separate study on recorded walks.

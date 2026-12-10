@@ -60,6 +60,18 @@
       #walk-values th, #walk-values td { padding: 6px 2px }
     }
 
+      #sensor-loss { margin: 18px 0; padding: 16px 0; border-block: 1px solid #cddbd4 }
+    #loss-title { margin: 0 0 7px; font-size: 1.12rem }
+    #sensor-loss p { max-width: 79ch; margin: 7px 0 12px }
+    #sensor-loss label { max-width: 340px }
+    #loss-measured { font-size: 1.04rem; font-weight: 700 }
+    #loss-values { max-width: 640px; font-size: .94rem }
+    #loss-values caption { text-align: left; font-size: .86rem }
+    #loss-values th, #loss-values td { padding: 6px; text-align: right }
+    #loss-values th:first-child { text-align: left }
+    #loss-history, #loss-input, .loss-scope { font-size: .9rem }
+    #loss-open-clip { padding: .5em .8em; border: 1px solid #9fb6ab; border-radius: 7px; background: #eff6f1; color: #195341; font: inherit; cursor: pointer }
+
   </style>
 </head>
 <body>
@@ -69,7 +81,7 @@
     <h1>Outdoor insole pressure</h1>
     <p class="intro">Inspect measured heel and forefoot pressures during an outdoor walk, then compare them with a forecast made from the same shoe’s earlier readings.</p>
   </header>
-  <nav class="walk-nav" aria-label="Examples"><a href="#recorded">Recorded walk</a><a href="#generated">Generated pressure example</a><a href="#result-title">Final test results</a></nav><section id="recorded" class="panel" aria-labelledby="recorded-title">
+  <nav class="walk-nav" aria-label="Examples"><a href="#recorded">Recorded walk</a><a href="#sensor-loss">Missing sensor comparison</a><a href="#generated">Generated pressure example</a><a href="#result-title">Final test results</a></nav><section id="recorded" class="panel" aria-labelledby="recorded-title">
   <h2 id="recorded-title">Heel and ball of the foot during a walk</h2>
   <p>Compare the pressure under one walker’s heel with the pressure under the ball of the same foot. Each example shows one second on Course A. The lines show measured pressure in millibars.</p>
   <div class="walk-controls">
@@ -106,6 +118,39 @@
   <canvas id="walk-chart" role="img" aria-label="Measured heel and forefoot pressures across the selected second"></canvas>
   <label for="walk-frame">Recording time <output id="walk-time" for="walk-frame"></output></label>
   <input type="range" id="walk-frame" min="0" max="60" value="30" step="1" aria-label="Frame within this second">
+  <section id="sensor-loss" aria-labelledby="loss-title">
+    <h3 id="loss-title">Forecast with one sensor missing</h3>
+    <div id="loss-available">
+      <p>Choose a sensor to leave out of the pressure transformer’s input. All three forecasts use the same <a href="#walk-foot">foot</a> and <a href="#walk-frame">recording time</a>.</p>
+      <label for="loss-cell">Sensor to leave out
+        <select id="loss-cell">
+          <option value="6">Heel · left pad</option><option value="7">Heel · right pad</option>
+          <option value="2">Ball of foot · first metatarsal</option><option value="3">Ball of foot · third metatarsal</option>
+          <option value="4">Ball of foot · fifth metatarsal</option>
+        </select>
+      </label>
+      <p id="loss-measured" aria-live="polite"></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Forecasts with and without one sensor">
+        <table id="loss-values">
+          <caption>Pressure in millibars (mbar)</caption>
+          <thead><tr><th scope="col">Input to the same model</th><th scope="col">Forecast</th><th scope="col">Absolute error</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">All sensors recorded</th><td id="loss-intact"></td><td id="error-intact"></td></tr>
+            <tr><th scope="row">Missing sensor sent as zero</th><td id="loss-zero"></td><td id="error-zero"></td></tr>
+            <tr><th scope="row">Mean of surviving sensors</th><td id="loss-mean"></td><td id="error-mean"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="loss-history"></p>
+      <p id="loss-input"></p>
+      <p class="loss-scope">A recorded zero is a valid input. This exercise deliberately hides the chosen sensor for thirteen frames. The fallback takes the mean of the other sensors in its region at each frame. The measured outcome uses every original sensor in that region.</p>
+    </div>
+    <div id="loss-unavailable" hidden>
+      <p>The loss example uses the one-second excerpt around 13.100 s in the first 30 seconds of this engineering walk.</p>
+      <button type="button" id="loss-open-clip">Open the 13.100 s excerpt for this foot</button>
+    </div>
+  </section>
+
   <p class="walk-explanation">The heel reading averages two sensors. The ball-of-foot reading averages three sensors under the metatarsal heads. To compare both feet at the same time, change <strong>Foot to inspect</strong>. Choosing an excerpt takes you to its named foot and time.</p>
   <p class="walk-source">From the first minute of one NEWBEE outdoor walk. Losing and Hasenjäger aligned the sensor readings after recording. The timestamps describe the archived walk. <a href="https://doi.org/10.6084/m9.figshare.19834324.v1">Recording and licence</a> · <a href="https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/benchmarks/outdoor-insole-pressure/recorded-windows.json">Source readings (JSON)</a></p>
   <noscript>Enable JavaScript to explore the recorded walk.</noscript>
@@ -533,6 +578,73 @@ globalThis.soleAttentionWeights = {"version":1,"parameters":{"clock":{"type":"f3
     ctx.textAlign = "right"; ctx.fillText(formatTime(rows[duration][0]) + " s", right, height - 4);
   }
 
+  const lossCell = document.querySelector("#loss-cell");
+  const lossAvailable = document.querySelector("#loss-available");
+  const lossUnavailable = document.querySelector("#loss-unavailable");
+  let lastLossKey = "";
+
+  function updateLoss(rows, target, issued, side, history, times, intactPrediction) {
+    // The published engineering fit used the first 30 seconds of id01, Course A.
+    // Show failure trials only for the packaged one-second excerpt inside that interval.
+    const eligible = recording.participant === "id01" && recording.course === "A" &&
+      clips[Number(clipSelect.value)].centerMs === 13100 && rows[0][0] >= 0 && rows.at(-1)[0] < 30000;
+    lossAvailable.hidden = !eligible;
+    lossUnavailable.hidden = eligible;
+    if (!eligible) {
+      lastLossKey = "";
+      return;
+    }
+    const cell = Number(lossCell.value);
+    const key = [side, rows[target][0], cell].join("/");
+    if (key === lastLossKey) return;
+
+    const heel = cell >= 6;
+    const group = heel ? [6, 7] : [2, 3, 4];
+    const peers = group.filter(index => index !== cell);
+    const field = heel ? "heel" : "metatarsals";
+    const originalCell = history.map(row => row[cell]);
+    const peerMeans = history.map(row => peers.reduce((sum, index) => sum + row[index], 0) / peers.length);
+    function replacementHistory(values) {
+      return history.map((row, i) => {
+        const copy = row.slice();
+        copy[cell] = values[i];
+        return copy;
+      });
+    }
+    const intact = intactPrediction || SolePressureAttention.predict(history, times);
+    const zero = SolePressureAttention.predict(replacementHistory(Array(history.length).fill(0)), times);
+    const mean = SolePressureAttention.predict(replacementHistory(peerMeans), times);
+    const targetReading = regional(pressures(rows[target], side))[heel ? 0 : 1];
+    const location = heel ? "the " + side + " heel" : "the ball of the " + side + " foot";
+    document.querySelector("#loss-measured").textContent =
+      "Measured pressure under " + location + " at " + formatTime(rows[target][0]) + " s was " +
+      formatPressure.format(targetReading) + " mbar.";
+    for (const [name, estimate] of [["intact", intact[field]], ["zero", zero[field]], ["mean", mean[field]]]) {
+      const error = Math.abs(estimate - targetReading);
+      for (const [id,value] of [["loss-" + name, estimate], ["error-" + name, error]]) {
+        const output = document.getElementById(id);
+        output.textContent = formatPressure.format(value);
+        output.dataset.mbar = String(value);
+      }
+    }
+    document.querySelector("#loss-history").textContent = "All forecasts use readings from " +
+      formatTime(times[0]) + " to " + formatTime(rows[issued][0]) + " s, ending 100 ms before the outcome.";
+    const zeros = originalCell.filter(value => value === 0).length;
+    document.querySelector("#loss-input").textContent = "At the last input frame, this sensor recorded " +
+      formatPressure.format(originalCell.at(-1)) + " mbar. The surviving " +
+      (peers.length === 1 ? "heel pad read " : "metatarsal pads averaged ") +
+      formatPressure.format(peerMeans.at(-1)) + " mbar. The original sensor recorded zero on " +
+      zeros + " of the 13 input frames.";
+    lastLossKey = key;
+  }
+  lossCell.addEventListener("change", update);
+  document.querySelector("#loss-open-clip").addEventListener("click", () => {
+    clipSelect.value = String(clips.findIndex(clip => clip.centerMs === 13100));
+    frame.value = String(duration / 2);
+    update();
+    lossCell.focus();
+  });
+
   function update() {
     const { rows } = clips[Number(clipSelect.value)];
     const side = footSelect.value;
@@ -542,10 +654,11 @@ globalThis.soleAttentionWeights = {"version":1,"parameters":{"clock":{"type":"f3
     const input = rows.slice(issued - 12, issued + 1);
     const history = input.map(row => pressures(row, side));
     const measured = regional(pressures(rows[target], side));
-    let forecast;
+    let forecast, intactPrediction;
+    const times = input.map(row => row[0]);
     if (forecastSelect.value === "attention") {
-      const result = SolePressureAttention.predict(history, input.map(row => row[0]));
-      forecast = [result.heel, result.metatarsals];
+      intactPrediction = SolePressureAttention.predict(history, times);
+      forecast = [intactPrediction.heel, intactPrediction.metatarsals];
     } else {
       forecast = regional(forecastFoot(history, side, weights));
     }
@@ -564,6 +677,7 @@ globalThis.soleAttentionWeights = {"version":1,"parameters":{"clock":{"type":"f3
     }
     document.querySelector("#walk-issued").textContent = "The model forecast and the last reading both use data through " +
       formatTime(rows[issued][0]) + " s, 100 ms before the measurement.";
+    updateLoss(rows, target, issued, side, history, times, intactPrediction);
     graph(rows.slice(pad), selection);
   }
 
