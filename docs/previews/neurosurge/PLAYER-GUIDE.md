@@ -20,6 +20,8 @@ Open Full or Lite. A surgical lamp lights the muscles in a dim operating theatre
 
 Open **C · Follow movement** or press **C** in Full or Lite. In **Full body (live)**, choose a camera if there is a list, then select **Start camera**. Allow video when the browser asks. If you see **Camera unavailable**, reconnect the selected camera or choose another camera from the list. Then select **Start camera**. Face the lens with your shoulders, wrists, hips and feet in view. Turn slightly sideways and hold each knee bent until the camera sees a bend of at least 45° (half a right angle) in two pictures in a row. Keep each shin, heel and front of the foot in view so Full body (live) can follow that ankle’s up-and-down tilt.
 
+To see which side of your hand faces the camera, press **C**. Under **Follow**, choose **Left fingers**, **Right fingers** or **Fingers on both hands**. Select **Start camera** and hold your hand where the lens can see your wrist and fingers. Turn your hand over. The line beside your fingers can say **Palm faces camera** or **Back of hand faces camera**. If you hold your hand edge-on, the tracker may leave that part of the line blank. To turn the avatar’s forearm, use the game controls.
+
 If the camera or tracking stops during a recording, the game can keep the movement it already followed. If you see “Partial take kept in this tab,” choose Replay take. You can also press F, type “replay my take” and press Enter. The animation plays with the camera off. The take stays in this tab. Choose Finish take to keep a recording yourself, or Stop camera to cancel it.
 
 Choose **Start camera** and allow video access. If you’re asked to return, bring the window back into focus within 15 seconds.
@@ -196,7 +198,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-first-person-view-20261211/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-first-person-view-20261211/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-mobile-controls-and-hand-tracking-20261211/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-mobile-controls-and-hand-tracking-20261211/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 

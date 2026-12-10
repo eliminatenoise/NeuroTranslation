@@ -685,3 +685,41 @@ button.ns-prompt-skip:focus-visible { outline: 2px solid currentColor; border-ra
     max-height: 64px !important;
   }
 }
+
+/* Keep the three rows of touch controls below the hands on compact portrait phones. */
+@media (min-width: 300px) and (max-width: 400px) and (min-height: 550px) and (max-height: 659px) and (orientation: portrait) {
+  body:has(#ns-device-touch:not([hidden])) .preview-note[class] {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+    max-width: none;
+    scrollbar-width: thin;
+  }
+  body:has(#ns-device-touch:not([hidden])) .preview-note > * { flex: 0 0 auto; }
+  .ns-app:has(.ns-device-touch:not([hidden])) {
+    --ns-limb-floor: max(26px, env(safe-area-inset-bottom));
+    --ns-touch-floor: calc(var(--ns-limb-floor) + var(--ns-limb-extra) + 62px);
+  }
+  #ns-device-touch .ns-device-motion,
+  #ns-device-touch .ns-device-actions {
+    left: var(--ns-touch-left);
+    right: var(--ns-touch-right);
+    width: auto;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #ns-device-touch .ns-device-motion {
+    bottom: calc(var(--ns-touch-floor) + 2 * (var(--ns-touch-row) + var(--ns-touch-gap)));
+  }
+  #ns-device-touch .ns-device-motion [data-look-pad] { grid-column: auto; }
+  #ns-device-touch .ns-device-actions button { padding-inline: 1px; }
+  #ns-device-touch .ns-device-actions { grid-template-columns: repeat(5, minmax(max-content, 1fr)); }
+}
+/* Leave the first action row below the top of a short landscape viewport. */
+@media (min-width: 540px) and (max-width: 700px) and (max-height: 320px) and (orientation: landscape) {
+  .ns-app:has(.ns-device-touch:not([hidden])) {
+    --ns-short-actions-floor: min(calc(var(--ns-limbs-reserve, 92px) + env(safe-area-inset-bottom) + 10px),
+      calc(100dvh - 4 * 44px - 3 * 5px - max(4px, env(safe-area-inset-top))));
+  }
+}

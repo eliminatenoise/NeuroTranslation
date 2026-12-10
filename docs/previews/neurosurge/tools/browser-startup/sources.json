@@ -1,14 +1,14 @@
 {
   "router": "./graphics-route.js",
-  "core": "./play-29fdd9622137b0febb5a53cef32c8d88fb073777f4a9f3c356ba5aac8bd2b226.mjs",
+  "core": "./play-86badddcafc8b6a1341037336db6ea533397a2ed7a5c92de052ca08ad59dd8a0.mjs",
   "meshReader": "./mesh-reader-e912f020cbe06a5e00e9c6b7a97483cc7cf9b3efe9f3fa8a59bbd950ba8f6e17.mjs",
-  "bytes": 3861056,
-  "coreSha256": "29fdd9622137b0febb5a53cef32c8d88fb073777f4a9f3c356ba5aac8bd2b226",
-  "inlineSha256": "d712f0ddb5d9be788c5672bac26ed443a682ddcf9a32cff56209b02d58b7f392",
+  "bytes": 3861256,
+  "coreSha256": "86badddcafc8b6a1341037336db6ea533397a2ed7a5c92de052ca08ad59dd8a0",
+  "inlineSha256": "615609e532bdc526625197260e579249debcd460c904f538ae1620ecf46dd96f",
   "camera": {
     "routes": {
-      "worker": "./pose-worker-dfbb44db574f1c5336fb6f597e21b33a70ad941d62fe361245c90724f28ebc14.js",
-      "frame": "./pose-frame-5a415875246f10c501d614e8d2f50bcce530738b06fe14c5ed4f9a5357ee693b.html"
+      "worker": "./pose-worker-4759ea75552d64d75bd77665825ef2314ccee388dea81389cf11bb35797b0e45.js",
+      "frame": "./pose-frame-b63ce9fd9ebc3887dd7f322d715041bb47cb1c2d0236983984ad7022b3594865.html"
     },
     "files": {
       "hand-crop-worker.js": {
@@ -17,23 +17,23 @@
         "bytes": 1467
       },
       "pose-processor.mjs": {
-        "file": "./pose-processor-90209f30edf670687737163015c69e3a86ac736de48c3fe27fe943ddbe42690c.mjs",
-        "sha256": "90209f30edf670687737163015c69e3a86ac736de48c3fe27fe943ddbe42690c",
-        "bytes": 39940
+        "file": "./pose-processor-88450f4b8ae5f263badaf8011105cd767a3f499e25dc7d31c8b2b7bc472c4a2b.mjs",
+        "sha256": "88450f4b8ae5f263badaf8011105cd767a3f499e25dc7d31c8b2b7bc472c4a2b",
+        "bytes": 40875
       },
       "pose-worker.js": {
-        "file": "./pose-worker-dfbb44db574f1c5336fb6f597e21b33a70ad941d62fe361245c90724f28ebc14.js",
-        "sha256": "dfbb44db574f1c5336fb6f597e21b33a70ad941d62fe361245c90724f28ebc14",
+        "file": "./pose-worker-4759ea75552d64d75bd77665825ef2314ccee388dea81389cf11bb35797b0e45.js",
+        "sha256": "4759ea75552d64d75bd77665825ef2314ccee388dea81389cf11bb35797b0e45",
         "bytes": 1110
       },
       "pose-frame.mjs": {
-        "file": "./pose-frame-0b9e3a08cbb5cba9538d1c23b7689472df2f85e0d227842f8c3a9a7b490e6d01.mjs",
-        "sha256": "0b9e3a08cbb5cba9538d1c23b7689472df2f85e0d227842f8c3a9a7b490e6d01",
+        "file": "./pose-frame-7bd3f0f27e9bf5b27562f74e63a04cc5726bd4ff886b8ab505f12247f0bfdedb.mjs",
+        "sha256": "7bd3f0f27e9bf5b27562f74e63a04cc5726bd4ff886b8ab505f12247f0bfdedb",
         "bytes": 1399
       },
       "pose-frame.html": {
-        "file": "./pose-frame-5a415875246f10c501d614e8d2f50bcce530738b06fe14c5ed4f9a5357ee693b.html",
-        "sha256": "5a415875246f10c501d614e8d2f50bcce530738b06fe14c5ed4f9a5357ee693b",
+        "file": "./pose-frame-b63ce9fd9ebc3887dd7f322d715041bb47cb1c2d0236983984ad7022b3594865.html",
+        "sha256": "b63ce9fd9ebc3887dd7f322d715041bb47cb1c2d0236983984ad7022b3594865",
         "bytes": 408
       }
     },
@@ -57,13 +57,14 @@
     "scene/example/ns-hud-ink.mjs": "a6421e83b3fba0fcf625b1e62cce7aa290b6e8522e5c97908032282b9994bd03",
     "scene/src/activity/map.mjs": "bb3f414c0b89256e19646f27bd2bc61100784fdf68143369debc3bdd14632706",
     "scene/src/activity/view-controls.mjs": "411e6822fb04872bf00886b8ffd7cb4ae161a27cf6c9fbe5ec1fad7f8df8046c",
-    "scene/src/camera.mjs": "a44e75dbe22f93bbbfdc97864651a9d59c31e16dc6891b835803992911cf9cea",
+    "scene/src/camera.mjs": "fd7c6e9022243a01a64b464fef67f8f1c4307f87be088c4fa6a212fc451dc7a6",
     "scene/src/camera/body-hands.mjs": "ffe2af709fc79b5bd15ecd46110b7bdb2033d9ca5709f30abd39c12b3340f22e",
     "scene/src/camera/body-pose.mjs": "494339c7db4283f8d0d60fefc6c9237f3ff55f8447af9c91c7c1340679c134a7",
     "scene/src/camera/hand-crop-channel.mjs": "5e132e9032506e6a34d7eafff3a2b495a2f2747c14ae74a99e8d21ff3175586c",
     "scene/src/camera/hand-crop-worker.js": "70d4e174e580be7ee2f4da3e3943dd922376dce697b524f5ad85e3d96c585d6a",
+    "scene/src/camera/hand-facing.mjs": "ee5f22f6e867ea4faeb161e0a84ef35b5be94a5026bf6ecc99f33babfd14f0eb",
     "scene/src/camera/hand-history.mjs": "5a6b1290f47acd496c00db8b1b1739945f604b0205a5d39a705370cb7bf90f68",
-    "scene/src/camera/hand-pose.mjs": "9e209775dceb01b1729b9f04d5785ca39206680f9b0d2d9091b995008e67677d",
+    "scene/src/camera/hand-pose.mjs": "f0430a58ad31deca14bb1247ce33b169409c4269b40f67d7735364e40cd6c8ad",
     "scene/src/camera/hand-recovery.mjs": "5465b48700e417019f6d3b49ce8a49f6cca6ec420176cf5dd8669c4c3e9f80e5",
     "scene/src/camera/hand-search.mjs": "b3ade562eb597b8448d435c9e01f9e9c0683aba601b9116502e9ccab36c3d6ec",
     "scene/src/camera/limb-evidence.mjs": "97323a10e7fbfd71331514d5a7c7e054e9d17882a8de2f52b93a86d61c3e6a07",
@@ -77,7 +78,7 @@
     "scene/src/camera/pose-channel.mjs": "21072f279ec943382bcf9f680adfa00f49a38c967c3e6965b67ae6269b656142",
     "scene/src/camera/pose-frame.html": "6aacfd725cc11c0cbf19603a30e76c57e3bacea6df0a98e4e2110b05dbe15678",
     "scene/src/camera/pose-frame.mjs": "b89604eb0ccf601688556e10d354fb9912cb4cfea9d0aa2fdb6a573484d6a805",
-    "scene/src/camera/pose-processor.mjs": "38d5c328a558adaf430a6a0d7e74a9daeea0a33212c46c182005294fb3a26b42",
+    "scene/src/camera/pose-processor.mjs": "03de0aad0e5ef7838d9391748eaddece110c62efe617e5b3003f8b6cd677f66a",
     "scene/src/camera/pose-worker.js": "d102885795fb3e4f5aeabc97127b71d0f22eaa4a83e7739e0d3094c97c68d41f",
     "scene/src/camera/preview.mjs": "d77b4b3636eca4ce0974bdc28e73b725556b13b2ab6b29e0e58e0e6e24bdd094",
     "scene/src/camera/take-comparison.mjs": "39ddab34df6a09a845113c5d076dd52c7b3170429d92a1584ebf8338a6c46b2b",
@@ -111,7 +112,7 @@
     "scene/src/joint/grips/recording.mjs": "edcdd83e83529378454eac1c722c55d4d5ca222ec028e904ebc6a13629d5257c",
     "scene/src/joint/landmark.mjs": "63fa0431f8435e2c0205da25c18117f0891b5dcdc3c5028621f32ccf6b074ccc",
     "scene/src/joint/live-clock.mjs": "a84561b9e0b050b6fe9afa9268b6dff079374add1a9d1005011afe9cc55f8ddf",
-    "scene/src/joint/media.mjs": "22ce230f0d2b2b7394198787ef0db7e9911935eab99ecb50084d8618b062cf8e",
+    "scene/src/joint/media.mjs": "5021b66edae3906b83fa23b5ddf3c6f19953edc7f2f5b983ad8759dfd1ff8616",
     "scene/src/joint/movement/bends/bend-model.mjs": "a4b31994ae3961e35cf5184823ff3dbc0487a97c824a270cd5c793dc0424624e",
     "scene/src/joint/movement/bends/live-bends.mjs": "f5bf479a062467631000477e723ed0fe4d223b14e533a2e2c80e9ad9695e8deb",
     "scene/src/joint/movement/bends/math.mjs": "9bf954c10a469bdf0fa14bfad7896f9e985577a0ff06a6b0a42a63aa7b8addf9",

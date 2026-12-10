@@ -104,6 +104,7 @@ export function captureSource({kind,video,clip,stills,capturePresentation,follow
         ...(getBodyRevision ? {bodyRevision} : {}),
         ...(getForecastRevision ? {forecastRevision} : {}),
         ...(limbPaths ? {limbPaths:result.limbPaths} : {}),
+        ...(result.handFacing && {handFacing:result.handFacing}),
         ...(captureWrists ? {wrists:result.wrists,armGeometry:result.armGeometry} : {})});
     } catch (error) {
       endPending=false;

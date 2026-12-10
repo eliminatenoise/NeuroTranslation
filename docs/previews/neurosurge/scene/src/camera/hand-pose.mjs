@@ -1,3 +1,4 @@
+import {cameraFacingSurface} from './hand-facing.mjs';
 import {visibleFingerBends} from '../joint/fingers/hand.mjs';
 
 const digits = [['index', 5], ['middle', 9], ['ring', 13], ['little', 17]];
@@ -109,13 +110,13 @@ export function addCroppedHand(current, found, part, path, source) {
   return result;
 }
 
-export function followHands(result, selection, measureFingers = false) {
+export function followHands(result, selection, measureFingers = false, frame = null) {
   if (!Object.hasOwn(handSelections, selection)) return {pose: null, paths: null};
   const side = label => label === 'Left' ? 'leftHand' : label === 'Right' ? 'rightHand' : null;
   const candidates = (result.handedness ?? result.handednesses ?? []).map((items, index) => ({
     part: side(items[0]?.categoryName), confidence: items[0]?.score, index
   }));
-  const pose = {}, paths = {}, fingerAngles = {}, fingerSources = {};
+  const pose = {}, paths = {}, fingerAngles = {}, fingerSources = {}, handFacing = {};
   for (const part of handSelections[selection]) {
     // Withhold ambiguous images. A second estimate of that side can come from
     // another person, and the application cannot safely choose between them.
@@ -125,6 +126,10 @@ export function followHands(result, selection, measureFingers = false) {
     const hand = readHand(result.landmarks?.[index], result.worldLandmarks?.[index], part, measureFingers);
     if (!hand) continue;
     Object.assign(pose, hand.pose);
+    if (frame) {
+      const surface = cameraFacingSurface(result.landmarks[index], part, frame.width, frame.height);
+      if (surface) handFacing[part] = surface;
+    }
     if (measureFingers) {
       fingerSources[part] = 'fullFrame';
       if (hand.angles) fingerAngles[part] = hand.angles;
@@ -132,5 +137,8 @@ export function followHands(result, selection, measureFingers = false) {
     paths[part] = hand.path;
   }
   if (!Object.keys(paths).length) return {pose: null, paths: null};
-  return measureFingers ? {pose, paths, fingerAngles, fingerSources} : {pose, paths};
+  const observation = {pose, paths};
+  if (Object.keys(handFacing).length) observation.handFacing = handFacing;
+  if (measureFingers) Object.assign(observation, {fingerAngles, fingerSources});
+  return observation;
 }

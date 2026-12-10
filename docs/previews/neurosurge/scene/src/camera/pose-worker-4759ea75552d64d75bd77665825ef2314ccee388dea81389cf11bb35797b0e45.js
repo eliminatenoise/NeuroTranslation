@@ -26,7 +26,7 @@ self.onmessage = async ({data}) => {
       return;
     }
     try {
-      const {createPoseProcessor} = await import('./pose-processor-90209f30edf670687737163015c69e3a86ac736de48c3fe27fe943ddbe42690c.mjs');
+      const {createPoseProcessor} = await import('./pose-processor-88450f4b8ae5f263badaf8011105cd767a3f499e25dc7d31c8b2b7bc472c4a2b.mjs');
       processor = createPoseProcessor(message => self.postMessage(message));
     } catch (error) {
       self.postMessage({type: 'error', message: String(error.message || error)});

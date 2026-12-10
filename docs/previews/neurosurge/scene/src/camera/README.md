@@ -1,12 +1,14 @@
 # Camera tracking for arms and legs
 
+Press **C** or select **Follow movement** to open the motion recorder. **Full body (live)** is selected. To follow your fingers, choose your hand under **Follow**, then select **Start camera**. The finger controls estimate how much each finger bends. You can turn the forearms with the game controls. Choose **Movement forecast** for the separate Movement mirror.
+
+Left and right mean your own left and right. The preview shows a mirror image. If your device flips the outgoing video, turn that setting off so the tracker receives the original view. Use the arrow keys to change the selection when **Follow** has focus. If the game has captured the mouse, **1** selects your left arm, **2** your left knee, **3** your right knee and **4** your right arm.
+
 In the connected Movement mirror, select **Save take** to keep recent tracked movement from the active camera, a video, or timed pictures. Open the Command box and enter **replay my take**. The standalone recorder below offers its own capture and replay controls.
 
 The standalone recorder also accepts saved footage. Open it with **C**, set **Source** to **Recorded video**, choose limbs and a local file, and select **Play video**. The recorder uses presentation times for pose updates and releases tracking on pause or seek. **Save video take** keeps up to eight seconds of recent movement on that same clock. Seek, limb and file changes clear the unsaved window. The latest saved take and named takes use the same F controls for both sources. Follow the [Simple player guide](../../../PLAYER-GUIDE.html#follow-a-video-file) or [Technical player guide](../../../PLAYER-GUIDE-TECHNICAL.html#follow-recorded-video).
 
 **Timed pictures** reads local images at user-assigned times. Track them in order, then save a picture take to replay from F. Positions between two tracked poses are calculated only during replay. Saved sample times and positions still come from the individual images. Follow the [picture take instructions](../../../PLAYER-GUIDE.html#make-a-take-from-timed-pictures).
-
-Press **C** or select **Follow movement** in the game toolbar. In the local model version, **C** opens the Movement mirror. Choose **Record a limb take** from the toolbar to open this recorder. Under **Follow**, choose your own left or right side before or during capture. The arrow keys can move through multiple choices while **Follow** has focus. Select **Start camera** to request video. The preview shows a mirror image. If the device already flips its outgoing video, disable that setting so the tracker receives the original view. If the mouse is captured, the usual limb keys also switch the camera. **1** selects your left arm, **2** your left knee, **3** your right knee and **4** your right arm.
 
 **Following** appears with a green line for each limb that meets the tracking checks. **Show a bend** means a knee is visible and still needs its starting bend. **Bring into view** means the tracker could not use that limb in the current image. Each status describes a single selected limb.
 

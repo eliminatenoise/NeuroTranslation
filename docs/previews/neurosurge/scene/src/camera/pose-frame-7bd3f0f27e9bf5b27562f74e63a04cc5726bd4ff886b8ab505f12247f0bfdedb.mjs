@@ -1,4 +1,4 @@
-import {createPoseProcessor} from './pose-processor-90209f30edf670687737163015c69e3a86ac736de48c3fe27fe943ddbe42690c.mjs';
+import {createPoseProcessor} from './pose-processor-88450f4b8ae5f263badaf8011105cd767a3f499e25dc7d31c8b2b7bc472c4a2b.mjs';
 
 // Limit synchronous inference on the document thread. The worker keeps its
 // original cadence and the parent still rejects observations that arrive late.

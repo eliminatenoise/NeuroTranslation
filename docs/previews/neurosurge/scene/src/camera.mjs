@@ -45,7 +45,7 @@ function createTrackingFeedback(document) {
   return {
     element: list,
     clear() { list.hidden = true; },
-    show(parts, observed, accepted, recorded = false, liveBodyKnees = null) {
+    show(parts, observed, accepted, recorded = false, liveBodyKnees = null, handFacing = null) {
       const followed = trackedLimbs(accepted);
       const seen = trackedLimbs(observed);
       for (const [limb, {row, state}] of items) {
@@ -59,6 +59,8 @@ function createTrackingFeedback(document) {
         const count = Object.keys(accepted?.[limb] ?? {}).length;
         let label = (limb === 'leftHand' || limb === 'rightHand') && count > 0 && count < 14
           ? 'Following '+count+' of 14 joint controls' : 'Following';
+        if (following && handFacing?.[limb] === 'palm') label += ' · Palm faces camera';
+        if (following && handFacing?.[limb] === 'back') label += ' · Back of hand faces camera';
         if (!following) {
           if (waitingForKnee) {
             if (liveBodyKnees?.[knee]?.calibrated) label = 'Checking knee position';
@@ -847,7 +849,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
           emit(result, limb, capturedAt);
           const paths = movementPaths?.observe(capturedAt, data.limbPaths, ...session.frameSize);
           preview.draw(data.limbPaths, result, ...session.frameSize, paths);
-          feedback.show(choices[limb].parts, observed, tracked, false, isBodySelection(limb) ? session.knees : null);
+          feedback.show(choices[limb].parts, observed, tracked, false, isBodySelection(limb) ? session.knees : null, data.handFacing);
           take.observe(tracked, capturedAt, false, data.wrists, data.armGeometry);
           const message = limb === 'bodyAndHands' && data.handStatus === 'unavailable'
             ? trackingMessage(result) + ' Finger tracking is unavailable.'
@@ -939,7 +941,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
         emit(result, limb);
         const paths=movementPaths?.observe(frame.t*1000,frame.limbPaths,frame.w,frame.h);
         preview.draw(frame.limbPaths, result, frame.w, frame.h,paths);
-        feedback.show(choices[limb].parts, frame.pose, tracked, true);
+        feedback.show(choices[limb].parts, frame.pose, tracked, true, null, frame.handFacing);
         show(handTrackingMessages[frame.handStatus] ??
           (result ? 'Following the selected limb in the video.' : 'No usable pose in this frame.'), true);
         session.lastFrameAt = performance.now();

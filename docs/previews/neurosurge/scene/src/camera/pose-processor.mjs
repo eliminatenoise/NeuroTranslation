@@ -114,7 +114,7 @@ export function createPoseProcessor(send, documentCanvas) {
             if (wait) await startingHandDetector;
             if (wantsHands && handDetector && !handUnavailable) {
               try {
-                hands = followHands(handDetector.detect(frame), limb, data.fingerAngles === true);
+                hands = followHands(handDetector.detect(frame), limb, data.fingerAngles === true, frame);
               }
               catch { handUnavailable = true; }
             }
@@ -146,7 +146,7 @@ export function createPoseProcessor(send, documentCanvas) {
                 if (data.searchHands) hands = handSearch.search(hands,frame,limb,selection,timestamp,handDetector,data.fingerAngles === true);
               }
               emit({type: 'pose', result: hands?.pose ?? null, selection, timestamp,
-                limbPaths: hands?.paths, handStatus, ...(hands?.fingerAngles && {fingerAngles: hands.fingerAngles, fingerSources: hands.fingerSources})});
+                limbPaths: hands?.paths, handStatus, ...(hands?.handFacing && {handFacing: hands.handFacing}), ...(hands?.fingerAngles && {fingerAngles: hands.fingerAngles, fingerSources: hands.fingerSources})});
               return;
             }
           }
@@ -203,6 +203,7 @@ export function createPoseProcessor(send, documentCanvas) {
           const message = {type: 'pose', result, selection, timestamp};
           if (body) message.bodyConfidence = body.confidence;
           if (data.traceHandDispatch === true) message.parallelHands = Boolean(hands?.usedHelper);
+          if (hands?.handFacing) message.handFacing = hands.handFacing;
           if (hands?.fingerAngles) { message.fingerAngles = hands.fingerAngles; message.fingerSources = hands.fingerSources; }
           if (handStatus) message.handStatus = handStatus;
           if (data.limbPaths === true && result) {
