@@ -17,6 +17,10 @@ Choose an animal to see where a tracked body point is predicted to move next. Th
 
 Change an earlier reading in a worked example and see the forecast move. For a measured outcome, [compare the forecast with the recorded wrist angle](benchmarks/wrist-pointing-temporal/). [See how a late force reading changes a hand forecast](https://eliminatenoise.github.io/NeuroTranslation/reach-disturbance/). [Compare heel forecasts on a spring-supported treadmill](https://eliminatenoise.github.io/NeuroTranslation/heel-forecast/). Choose the stiffness, select a point in the step and reveal the measured heel height.
 
+### [Compare force on 22 soft actuators](https://eliminatenoise.github.io/NeuroTranslation/membrane-force/)
+
+Choose a silicone membrane, plate height and recorded pressure. See how closely a model trained on the other designs predicts the measured push. The [Technical edition](https://eliminatenoise.github.io/NeuroTranslation/membrane-force/technical.html) explains where the simulation contributes to the estimate.
+
 ### [Download models](https://github.com/eliminatenoise/NeuroTranslation/tree/main/models#current-downloads)
 
 Choose NeuroTranslate 0.0 or 0.1 and follow its setup guide.

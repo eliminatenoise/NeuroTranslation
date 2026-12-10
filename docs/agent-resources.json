@@ -402,6 +402,58 @@
         "urlTemplate": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/benchmarks/area2-hand-force/next-spike/model.json",
         "contentType": "application/json"
       }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#membrane-force",
+      "identifier": "membrane-force",
+      "name": "Compare measured and predicted membrane force",
+      "description": "Choose a silicone design, a plate height and a recorded pressure. Inspect the source observation, curve, supported simulation and blend. Rotate, pan or zoom the flat 3D design.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/membrane-force/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#membrane-force-technical",
+      "identifier": "membrane-force-technical",
+      "name": "Read the membrane force methods and results",
+      "description": "Inspect the design-specific fit, simulator coverage, per-design error comparison and uncertainty.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/membrane-force/technical.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#membrane-force-offline",
+      "identifier": "membrane-force-offline",
+      "name": "Download the membrane force viewer and models",
+      "description": "Extract the ZIP and open index.html. It contains both editions, all 22 designs, recorded measurements, simulator estimates and fitted coefficients.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/membrane-force-offline.zip",
+        "contentType": "application/zip"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#membrane-force-reuse",
+      "identifier": "membrane-force-reuse",
+      "name": "Read the membrane data format, sources and reuse terms",
+      "description": "Dryad measurements are CC0. The authors’ compact data and code use the MIT licence. The project’s viewer and fitted coefficients are CC0.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/membrane-force/README.txt",
+        "contentType": "text/plain"
+      }
     }
   ]
 }

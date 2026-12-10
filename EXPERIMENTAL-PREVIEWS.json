@@ -13,8 +13,8 @@
   "files": [
     {
       "path": ".gitattributes",
-      "bytes": 8784,
-      "sha256": "4b60425aab9e44e18e3ee64bfe2e66e0d7de731e5065e13871257b6bf10a821e"
+      "bytes": 9538,
+      "sha256": "ececc20723163820ff3db7d3e7d4764496f5dbde19247bd51f56592fff598dc5"
     },
     {
       "path": "LAUNCHERS.md",
@@ -33,8 +33,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "3a913c471f1e6476f3efb5f4ee8149aaad2e7a4f1991022f23edf5e5539f9345",
-      "bytes": 151177
+      "sha256": "57a532f9f4797ffb3761146710cc381add87fd31def274be8b1a20847eb5d577",
+      "bytes": 151596
     },
     {
       "path": "benchmarks/README.md",
@@ -2728,13 +2728,13 @@
     },
     {
       "path": "docs/START.html",
-      "bytes": 96352,
-      "sha256": "9d1f28d7a50625ffeda5dc2b3a60a1e7a6eb5c52c67e15b6205310f231a3d74a"
+      "bytes": 97676,
+      "sha256": "5ed51ba48a63f7fe06e8a6dd95cccc600f8aa0b597a66bfa87b9bb8414aecfc7"
     },
     {
       "path": "docs/agent-resources.json",
-      "bytes": 16166,
-      "sha256": "ac3d391029316d4d9984e0927bf044615801c20befba7b0586ef1d161b19f005"
+      "bytes": 23318,
+      "sha256": "13d5b7b7f853682a8de22f89ff686b4a3aafaedc1f552e43b971f93a3621b0fa"
     },
     {
       "path": "docs/app.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs",
@@ -5505,6 +5505,186 @@
       "path": "docs/limb-take.03cfc96643fe55f4afa81c62301b556f7a1da73dc25487bb9e7156d91de74b5a.mjs",
       "sha256": "75d43559a69c3b93a9aeb9503a1124fe5d7b4451f232899e12bfd4282dc7eeee",
       "bytes": 19931
+    },
+    {
+      "path": "docs/membrane-force-offline.zip",
+      "bytes": 2810286,
+      "sha256": "4efd424c0628040fa26640a29d3eacd5605535b43fb9300b8bacbe6821fd11d5"
+    },
+    {
+      "path": "docs/membrane-force/AUTHORS-MIT-LICENSE.txt",
+      "bytes": 1105,
+      "sha256": "3d91c4035537ca3070263bb41bf147ac37b150cb935bda45d7cf05508019680a"
+    },
+    {
+      "path": "docs/membrane-force/Open on Linux.sh",
+      "bytes": 77,
+      "sha256": "8c35c393f3c5cd585b29c73290561a761b3ef645d8d42f18967fa6b238506fbc"
+    },
+    {
+      "path": "docs/membrane-force/Open on Windows.cmd",
+      "bytes": 39,
+      "sha256": "0edbd8f5b22789c3f11971244871f1b36e23f9e710fdc8b25ca6429165ec81be"
+    },
+    {
+      "path": "docs/membrane-force/Open on macOS.command",
+      "bytes": 73,
+      "sha256": "3d7289e539694d6052080b94bc54d2e4963476764ae2d7bd2089b9e5d36f5608"
+    },
+    {
+      "path": "docs/membrane-force/PROJECT-LICENSE.txt",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "docs/membrane-force/README.txt",
+      "bytes": 3528,
+      "sha256": "c6615389b172eb074e36c3eab7e5914ca3a99c4b3836fa256ef48d17b4887044"
+    },
+    {
+      "path": "docs/membrane-force/data/design-01.js",
+      "bytes": 110836,
+      "sha256": "4b1b04b127df56b8498619812a322d15c13f5b309b8cb4d61534206ae2a2a27d"
+    },
+    {
+      "path": "docs/membrane-force/data/design-02.js",
+      "bytes": 131992,
+      "sha256": "2626d5c054edf12d206f4ec76fde27926c0fa4aeda6c30a4c400175230b3af05"
+    },
+    {
+      "path": "docs/membrane-force/data/design-03.js",
+      "bytes": 149016,
+      "sha256": "5b7a70222e902dd334eed8f51cb164b433ddb1959dfb271d01b83981bb377f37"
+    },
+    {
+      "path": "docs/membrane-force/data/design-04.js",
+      "bytes": 190384,
+      "sha256": "cb861f59f09641a0b058f714f614b936418d3c3d7cc651b59191e60d9ab7a6e6"
+    },
+    {
+      "path": "docs/membrane-force/data/design-05.js",
+      "bytes": 154664,
+      "sha256": "090cb422ec5d33995d74ba434f5d6938d14294787e54e74cfa320c9dfbed6791"
+    },
+    {
+      "path": "docs/membrane-force/data/design-06.js",
+      "bytes": 170220,
+      "sha256": "2377e48a67606972484d47ccf1e2c5e7d7d4b6b6dcaf089d9c69eedc7736c900"
+    },
+    {
+      "path": "docs/membrane-force/data/design-07.js",
+      "bytes": 49580,
+      "sha256": "ae8500d292ed464d6bbcda023b972ad5a533a56363a7c952ce42521fc48cc15e"
+    },
+    {
+      "path": "docs/membrane-force/data/design-08.js",
+      "bytes": 425656,
+      "sha256": "eb4463f90338a4c95d9dd86c6b7c3d3ec9c7cd4788537d465124075ed4ec6d1f"
+    },
+    {
+      "path": "docs/membrane-force/data/design-09.js",
+      "bytes": 75068,
+      "sha256": "b04552f650bb03cc0478f7932f9f270d23aaab1840ef5aefe1c0225c2633adf2"
+    },
+    {
+      "path": "docs/membrane-force/data/design-10.js",
+      "bytes": 48317,
+      "sha256": "bd9a60381f94fd21e42fa69621f075dc6dcb62a4840fc46f7859f45e32a0b5bf"
+    },
+    {
+      "path": "docs/membrane-force/data/design-11.js",
+      "bytes": 416105,
+      "sha256": "56634a16f5820dd0f0f19419594f3268980979ac18b5b548d829f8d2e4e97c50"
+    },
+    {
+      "path": "docs/membrane-force/data/design-12.js",
+      "bytes": 148129,
+      "sha256": "d58c07729fdf1b23bb5afd0f25e359831b7987b4b68224e4d85abbd0613397b1"
+    },
+    {
+      "path": "docs/membrane-force/data/design-13.js",
+      "bytes": 325537,
+      "sha256": "1a40b8131356cc708834a577fcccc170b1b89f31aa88d8353f3a0589ba190021"
+    },
+    {
+      "path": "docs/membrane-force/data/design-14.js",
+      "bytes": 430873,
+      "sha256": "60160ba15890cd36b6e387f696fab1dd1a3ca21ac2b5586a4474631778aad361"
+    },
+    {
+      "path": "docs/membrane-force/data/design-15.js",
+      "bytes": 232413,
+      "sha256": "4a929ffc693f34f25f134956469a77c0d0b631641e9928a032745632b0657e18"
+    },
+    {
+      "path": "docs/membrane-force/data/design-16.js",
+      "bytes": 318545,
+      "sha256": "13d5f32dee4e547c40554cf141fb0c8e8be43e75acbae420550d4c0d2f126f6d"
+    },
+    {
+      "path": "docs/membrane-force/data/design-17.js",
+      "bytes": 298025,
+      "sha256": "3a0b757ed3e37ad45bc8a6d9e3b20fabe7c3903ebba9283d2c10973275c09d58"
+    },
+    {
+      "path": "docs/membrane-force/data/design-18.js",
+      "bytes": 329869,
+      "sha256": "5266223ce06386439704e3148c71c4a7863f9d909fdaff9a73e1beba32c1f39e"
+    },
+    {
+      "path": "docs/membrane-force/data/design-19.js",
+      "bytes": 363537,
+      "sha256": "77d1f6c09b15fe8f8b0b32e2fa585adf02199c7cd8e708f1acfb2038c4c71e82"
+    },
+    {
+      "path": "docs/membrane-force/data/design-20.js",
+      "bytes": 78565,
+      "sha256": "b4098a2164f5ffd4ce8b7af247e542b15fb2d3175e9b0a25c07c26bc68b43f67"
+    },
+    {
+      "path": "docs/membrane-force/data/design-21.js",
+      "bytes": 214349,
+      "sha256": "d5568480522ac6bdba8046fc65a83ce701dfb1b6ab2a5712cdda9ed6db42956b"
+    },
+    {
+      "path": "docs/membrane-force/data/design-22.js",
+      "bytes": 103517,
+      "sha256": "8dc70400b66f64021987649593788113e0ac975b11ae8c5e894f3f72ec9572be"
+    },
+    {
+      "path": "docs/membrane-force/force.js",
+      "bytes": 1385,
+      "sha256": "10cba7f9987811288894add6ad1013f9d79243fc556d51c505f923c71d7bc7c6"
+    },
+    {
+      "path": "docs/membrane-force/index.html",
+      "bytes": 10706,
+      "sha256": "228dab32469b8b82a034a95e3229700632e254e7c59c778ebf7d1c7ce7ef31ab"
+    },
+    {
+      "path": "docs/membrane-force/models.js",
+      "bytes": 36891,
+      "sha256": "7e5297e2bbc002fcd4eb8fd257e2c4ef98529e5729b39b08cadf201d618701d4"
+    },
+    {
+      "path": "docs/membrane-force/scene.js",
+      "bytes": 8263,
+      "sha256": "dac38578c2a4ec4217be59c2efd57cda56258783017290f0566c547ae9dfe2b7"
+    },
+    {
+      "path": "docs/membrane-force/technical.html",
+      "bytes": 8505,
+      "sha256": "d713d3f895019770576d8a21903fa6f99ea8cd5f1ba90cb616d647da2044c773"
+    },
+    {
+      "path": "docs/membrane-force/viewer.css",
+      "bytes": 4676,
+      "sha256": "c5226440627b2ff853c50fa24d42c00dc86227f1faf0b2bbf837752749e9dcf4"
+    },
+    {
+      "path": "docs/membrane-force/viewer.js",
+      "bytes": 8313,
+      "sha256": "7a43491ca761c44b4aff9d4fb1c7007b232fe5adf31ccc99894e631575c57942"
     },
     {
       "path": "docs/muscle-and-motion-offline.zip",
@@ -21633,8 +21813,8 @@
     },
     {
       "path": "tools/front-pages/templates/README.md",
-      "bytes": 173949,
-      "sha256": "cdfcdc7c06192cad198ffd4735c5bcc55bf43460ddfe8ab3b1ebaac5003db8af"
+      "bytes": 174368,
+      "sha256": "ce5fa990552f747efb6f1cda6abc1cb50855af3df614a772d9919c2b907b5b3a"
     },
     {
       "path": "tools/front-pages/templates/benchmarks-README.md",
@@ -21663,8 +21843,8 @@
     },
     {
       "path": "tools/front-pages/templates/docs-START.html",
-      "bytes": 99973,
-      "sha256": "2d877933ee54305a4b79a89be1f9034dd7529df87799a00741c33afc0127a5e1"
+      "bytes": 101297,
+      "sha256": "ad182b19b6bf0ac94103128f0d729365f1caddab901ae994c39c08a5635b624e"
     },
     {
       "path": "tools/front-pages/templates/docs-papers-current-index.html",
@@ -21783,7 +21963,7 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "829ea00bacb145bf543aabbf6a57b796e4f7dda8",
+  "previous_public_commit": "1a056d9814f3358a0775b9c04b697f48d1c6f167",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
@@ -24272,5 +24452,28 @@
     "mirror_behaviour": "fixed starting transform in both camera modes",
     "room_projection": "one fixed viewpoint with the operating room aligned to the patient table",
     "software_room_depth": "native-pixel depth test for the room in a separate pass"
+  },
+  "membrane_contact_force": {
+    "simple": {
+      "path": "docs/membrane-force/index.html",
+      "bytes": 10706,
+      "sha256": "228dab32469b8b82a034a95e3229700632e254e7c59c778ebf7d1c7ce7ef31ab"
+    },
+    "technical": {
+      "path": "docs/membrane-force/technical.html",
+      "bytes": 8505,
+      "sha256": "d713d3f895019770576d8a21903fa6f99ea8cd5f1ba90cb616d647da2044c773"
+    },
+    "offline": {
+      "path": "docs/membrane-force-offline.zip",
+      "bytes": 2810286,
+      "sha256": "4efd424c0628040fa26640a29d3eacd5605535b43fb9300b8bacbe6821fd11d5"
+    },
+    "source_and_reuse": {
+      "path": "docs/membrane-force/README.txt",
+      "bytes": 3528,
+      "sha256": "c6615389b172eb074e36c3eab7e5914ca3a99c4b3836fa256ef48d17b4887044"
+    },
+    "scope": "The viewer replays 188,074 silicone actuator observations from 22 designs. Interpolated simulation covers 91,361 of those observations. Elsewhere the blend uses the measured-data curve. The comparison reused the development designs."
   }
 }

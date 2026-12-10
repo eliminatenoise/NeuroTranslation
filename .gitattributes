@@ -219,3 +219,6 @@ docs/joint-alpha/** -text
 models/physics-source/** -text
 # Keep the NeuroTranslate 0.2 protocol files byte-for-byte so their published sha256 values hold.
 models/neurotranslate-0.2/** -text
+# Preserve the membrane viewer's standalone package bytes on checkout.
+docs/membrane-force/** -text
+docs/membrane-force/*.cmd whitespace=cr-at-eol
