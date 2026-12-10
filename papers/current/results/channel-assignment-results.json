@@ -1,0 +1,326 @@
+{
+  "source": "https://doi.org/10.48324/dandi.000127/0.220113.0359",
+  "animals": 1,
+  "observed_units": 49,
+  "outcome": "First unit or tied units in the following 50 ms, or silence. Lower equal-trial log loss is better.",
+  "original_roles_trials": {
+    "fit": 218,
+    "configuration": 72,
+    "previously_assessed_development": 74
+  },
+  "calibration": {
+    "rate": {
+      "identities_recovered": 14,
+      "median_squared_assignment_cost": 0.0005860733167359514
+    },
+    "rate_body": {
+      "identities_recovered": 32,
+      "median_squared_assignment_cost": 0.18466919545888835
+    }
+  },
+  "later_58_trials": {
+    "shared_neural__ordinary": {
+      "equal_trial_nll": 3.1808537214238477,
+      "unique_top1": 0.13556553695385873,
+      "trials": 58,
+      "issues": 2904
+    },
+    "shared_neural__scrambled": {
+      "equal_trial_nll": 3.1808537244841713,
+      "unique_top1": 0.13556553695385873,
+      "trials": 58,
+      "issues": 2904
+    },
+    "shared_neural__correctly_labelled": {
+      "equal_trial_nll": 3.1808537244841713,
+      "unique_top1": 0.13556553695385873,
+      "trials": 58,
+      "issues": 2904
+    },
+    "shared_body__ordinary": {
+      "equal_trial_nll": 3.1824773556063666,
+      "unique_top1": 0.13556553695385873,
+      "trials": 58,
+      "issues": 2904
+    },
+    "shared_body__scrambled": {
+      "equal_trial_nll": 3.182477355373395,
+      "unique_top1": 0.13556553695385873,
+      "trials": 58,
+      "issues": 2904
+    },
+    "shared_body__correctly_labelled": {
+      "equal_trial_nll": 3.182477355373395,
+      "unique_top1": 0.13556553695385873,
+      "trials": 58,
+      "issues": 2904
+    },
+    "named_neural__ordinary": {
+      "equal_trial_nll": 3.08475010405483,
+      "unique_top1": 0.15557370355247038,
+      "trials": 58,
+      "issues": 2904
+    },
+    "named_neural__scrambled": {
+      "equal_trial_nll": 3.725485757565917,
+      "unique_top1": 0.07513270722743977,
+      "trials": 58,
+      "issues": 2904
+    },
+    "named_neural__correctly_labelled": {
+      "equal_trial_nll": 3.08475010259014,
+      "unique_top1": 0.15557370355247038,
+      "trials": 58,
+      "issues": 2904
+    },
+    "named_neural__calibrated_rate": {
+      "equal_trial_nll": 3.0993877908218446,
+      "unique_top1": 0.15434871376071865,
+      "trials": 58,
+      "issues": 2904
+    },
+    "named_neural__calibrated_rate_body": {
+      "equal_trial_nll": 3.0933295891190578,
+      "unique_top1": 0.1559820334830543,
+      "trials": 58,
+      "issues": 2904
+    },
+    "named_body__ordinary": {
+      "equal_trial_nll": 3.0814685559437804,
+      "unique_top1": 0.15108207431604737,
+      "trials": 58,
+      "issues": 2904
+    },
+    "named_body__scrambled": {
+      "equal_trial_nll": 3.6966796645099427,
+      "unique_top1": 0.0661494487545937,
+      "trials": 58,
+      "issues": 2904
+    },
+    "named_body__correctly_labelled": {
+      "equal_trial_nll": 3.081468554308674,
+      "unique_top1": 0.15108207431604737,
+      "trials": 58,
+      "issues": 2904
+    },
+    "named_body__calibrated_rate": {
+      "equal_trial_nll": 3.101583317718165,
+      "unique_top1": 0.15720702327480604,
+      "trials": 58,
+      "issues": 2904
+    },
+    "named_body__calibrated_rate_body": {
+      "equal_trial_nll": 3.0896821764932687,
+      "unique_top1": 0.1518987341772152,
+      "trials": 58,
+      "issues": 2904
+    },
+    "published_probability": {
+      "equal_trial_nll": 3.117898799314914,
+      "unique_top1": 0.14128215598203347,
+      "trials": 58,
+      "issues": 2904
+    },
+    "published_linear-neural_measured": {
+      "equal_trial_nll": 3.070713243941199,
+      "unique_top1": 0.13719885667619436,
+      "trials": 58,
+      "issues": 2904
+    },
+    "published_attention-neural_measured": {
+      "equal_trial_nll": 3.0849810560979996,
+      "unique_top1": 0.14699877501020825,
+      "trials": 58,
+      "issues": 2904
+    }
+  },
+  "probability_blend": {
+    "configuration_selected_transformer_weight": 0.54,
+    "scores": {
+      "ordinary_linear": {
+        "loss": 3.070713243941199,
+        "full_loss": 3.0614212205004745,
+        "top1": 0.13719885667619436
+      },
+      "ordinary_transformer": {
+        "loss": 3.0814685559437813,
+        "full_loss": 3.066008194222139,
+        "top1": 0.15108207431604737
+      },
+      "ordinary_blend": {
+        "loss": 3.0554010297312546,
+        "full_loss": 3.0431032677636707,
+        "top1": 0.15067374438546347
+      },
+      "scrambled_linear": {
+        "loss": 3.712304530256791,
+        "full_loss": 3.701357383432558,
+        "top1": 0.045732952225398124
+      },
+      "scrambled_transformer": {
+        "loss": 3.6966796645099436,
+        "full_loss": 3.6762219448719877,
+        "top1": 0.0661494487545937
+      },
+      "scrambled_blend": {
+        "loss": 3.6332716731033874,
+        "full_loss": 3.615431472240877,
+        "top1": 0.0620661494487546
+      },
+      "calibrated_rate_linear": {
+        "loss": 3.14233107581714,
+        "full_loss": null,
+        "top1": 0.13883217639853002
+      },
+      "calibrated_rate_transformer": {
+        "loss": 3.101583317718166,
+        "full_loss": null,
+        "top1": 0.15720702327480604
+      },
+      "calibrated_rate_blend": {
+        "loss": 3.097940739197877,
+        "full_loss": null,
+        "top1": 0.15312372396896692
+      },
+      "calibrated_rate_body_linear": {
+        "loss": 3.0867469932979734,
+        "full_loss": null,
+        "top1": 0.1380155165373622
+      },
+      "calibrated_rate_body_transformer": {
+        "loss": 3.0896821764932696,
+        "full_loss": null,
+        "top1": 0.1518987341772152
+      },
+      "calibrated_rate_body_blend": {
+        "loss": 3.0651545922138497,
+        "full_loss": null,
+        "top1": 0.15557370355247038
+      }
+    },
+    "paired_58": {
+      "ordinary_blend": {
+        "linear": {
+          "change": -0.015312214209943928,
+          "ci95": [
+            -0.023559567250093717,
+            -0.006481688325025525
+          ],
+          "trials_improved": 42
+        },
+        "transformer": {
+          "change": -0.02606752621252648,
+          "ci95": [
+            -0.03397681579634152,
+            -0.01895685472818658
+          ],
+          "trials_improved": 47
+        }
+      },
+      "scrambled_blend": {
+        "linear": {
+          "change": -0.07903285715340364,
+          "ci95": [
+            -0.09516958196095815,
+            -0.06226698279347416
+          ],
+          "trials_improved": 51
+        },
+        "transformer": {
+          "change": -0.06340799140655644,
+          "ci95": [
+            -0.08012797104690329,
+            -0.04763589438078356
+          ],
+          "trials_improved": 50
+        }
+      },
+      "calibrated_rate_blend": {
+        "linear": {
+          "change": -0.04439033661926275,
+          "ci95": [
+            -0.05139641791444906,
+            -0.037565384866856025
+          ],
+          "trials_improved": 56
+        },
+        "transformer": {
+          "change": -0.003642578520288586,
+          "ci95": [
+            -0.00950614494650671,
+            0.0023406334326708887
+          ],
+          "trials_improved": 34
+        }
+      },
+      "calibrated_rate_body_blend": {
+        "linear": {
+          "change": -0.021592401084123074,
+          "ci95": [
+            -0.0295756939843789,
+            -0.01351821829501147
+          ],
+          "trials_improved": 42
+        },
+        "transformer": {
+          "change": -0.024527584279419073,
+          "ci95": [
+            -0.03161623264479044,
+            -0.017652749504151195
+          ],
+          "trials_improved": 46
+        }
+      }
+    }
+  },
+  "limits": "Software permutations in one observed channel population. No test of physical sensor relocation, new participants or accessibility of unobserved neurons.",
+  "calibration_length_final_42_trials": {
+    "trials": 42,
+    "issues": 2048,
+    "rows": {
+      "16": {
+        "rate": {
+          "identities_recovered": 14,
+          "distinct_recorded_seconds": 33.0,
+          "mean_trial_log_loss": 3.109692068113508
+        },
+        "rate_body": {
+          "identities_recovered": 32,
+          "distinct_recorded_seconds": 33.0,
+          "mean_trial_log_loss": 3.097905019154384
+        }
+      },
+      "32": {
+        "rate": {
+          "identities_recovered": 16,
+          "distinct_recorded_seconds": 75.8,
+          "mean_trial_log_loss": 3.1047571877684668
+        },
+        "rate_body": {
+          "identities_recovered": 35,
+          "distinct_recorded_seconds": 75.8,
+          "mean_trial_log_loss": 3.091993691933531
+        }
+      }
+    },
+    "paired_rate_and_body_minus_rate": {
+      "16": {
+        "rate_body_minus_rate": -0.011787048959123848,
+        "ci95": [
+          -0.024893433223469867,
+          0.0013519445646180306
+        ],
+        "trials_helped": 23
+      },
+      "32": {
+        "rate_body_minus_rate": -0.012763495834935771,
+        "ci95": [
+          -0.0282669691128203,
+          0.0029054715797070516
+        ],
+        "trials_helped": 23
+      }
+    },
+    "resampling": "4,000 paired bootstrap resamples of whole trials. The same animal and recording supplied every trial."
+  }
+}
