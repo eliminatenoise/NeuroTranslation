@@ -3021,6 +3021,14 @@ export function createActivity({
           if (!isFiniteNumber(deg)) fail('activity_event', `limbPlace joint ${j} needs finite degrees`);
           s.bodyGoal[j] = limitJoint(j, deg) + 0;
         }
+        // A fast manual return can put the view below the still-rising hand.
+        // Remove only that excess shoulder displacement and upward velocity.
+        const ceiling = ev.rightShoulderReturnCeiling;
+        if (Number.isFinite(ceiling) && Number.isFinite(ev.joints.r_shoulder_flex) &&
+            !s.bodyJerk?.r_shoulder_flex && s.bodyPos.r_shoulder_flex > ceiling) {
+          s.bodyPos.r_shoulder_flex = Math.max(s.bodyGoal.r_shoulder_flex, limitJoint('r_shoulder_flex', ceiling));
+          s.bodyVel.r_shoulder_flex = Math.min(0, s.bodyVel.r_shoulder_flex);
+        }
         return;
       }
       case 'limbPose': {

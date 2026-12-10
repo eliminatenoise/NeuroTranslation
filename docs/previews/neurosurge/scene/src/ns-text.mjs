@@ -1808,6 +1808,8 @@ export const GUIDE = deepFreeze({
     progress: "Follow the current instruction as you play. Enter skips that step. Resume keeps your progress, and Restart takes you to step one.",
     technical: "The shoulder or hip step checks that the wrist or ankle moves at least 2.5 cm relative to the joint. It measures from just before you look up or down, and checks for up to 0.35 seconds of game time after moving the aim. The keyboard movement step needs input on both axes. A limb drag must reach 12 degrees. A brain carry counts on release after a turn of at least 0.12 radians or a key-driven carry of at least 0.2 game metres. The game saves completed steps on this device when local storage is available. The visual cues do not activate the areas they mark.",
     motor: "Motor area",
+    tapRing: "Tap ring",
+    activateRing: label => "Activate " + label,
     limb: "Body part",
     shoulder: "Shoulder aim",
     hip: "Hip aim",

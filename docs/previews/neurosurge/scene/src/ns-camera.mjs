@@ -683,13 +683,18 @@ export function createPlayerCamera(eye, initialLook) {
 }
 
 /** Rotation follows the controls at a fixed world point and a fixed viewing scale. */
-export function playerCameraPose(state, camera, look, bodyLook = look) {
+export function playerCameraPose(state, camera, look, bodyLook = look, { reachReference = false } = {}) {
   const s = checkState(state);
   const thirdPerson = s.view === 'third';
   const preset = camera[s.view];
   const lookIn = lookOf(look, 'player look');
   const yaw = preset.yaw + (limitPlayerYaw(camera, lookIn.yaw) - camera.initialLook.yaw) * PLAYER_YAW_GAIN;
-  const pitch = preset.pitch + clamp((lookIn.pitch - camera.initialLook.pitch) * .32, -9 * DEG, 10 * DEG);
+  const lift = lookIn.pitch - camera.initialLook.pitch;
+  const pitchTravel = clamp(lift * .32, -9 * DEG, 10 * DEG);
+  // Tip the first-person view farther as the player aims up. Input and
+  // reach limits stay in their original frame; the eye and lens stay fixed.
+  const raised = thirdPerson || reachReference ? 0 : clamp(lift / (14 * DEG), 0, 1);
+  const pitch = preset.pitch + pitchTravel + 17 * DEG * raised * raised * (3 - 2 * raised);
   const direction = gazeDirection(yaw, pitch), position = preset.position;
   const progress = thirdPerson ? 1 : 0;
   return {

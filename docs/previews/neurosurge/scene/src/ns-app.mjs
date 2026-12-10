@@ -7028,7 +7028,9 @@ export function start(params = {}) {
   // information cards are off (ns-quiet: the tip by the crosshair and one short prompt). Its root is the HUD root.
   let quietUi = null;
   try { quietUi = createQuietUi({ doc, root: hudRoot, onSkip: queueGuideSkip }); } catch { quietUi = null; }
-  const guideCues = viewGraph && typeof hudRoot?.closest === 'function' ? createGuideCues(hudRoot) : null;
+  let activateGuideRing = null;
+  const guideCues = viewGraph && typeof hudRoot?.closest === 'function'
+    ? createGuideCues(hudRoot, {onMotorActivate: () => activateGuideRing?.()}) : null;
   const brainCue = guideCues ? createBrainCue() : null; // (HUD74: the "Brain" ring's place, ns-cue-place)
   let quietRoot = null, quietLast = null;
   let quietRest = null; // 18 Nov (S2): infoSettleStep state for the number keys' area (quietLast)
@@ -8373,10 +8375,61 @@ export function start(params = {}) {
     touchTutorial = touch;
     shell?.setGuideTouch(touch);
   }
+  // WebKitGTK can deliver a second mouse sequence stamped during the canvas
+  // touch it just finished. A later mouse press, even on the same pixel, is new.
+  let activeCanvasTouch = null;
+  let endedCanvasTouch = null;
+  listen(view, 'pointerdown', event => {
+    if (event.pointerType !== 'touch' || event.target !== canvas || !event.defaultPrevented) return;
+    activeCanvasTouch = {id:event.pointerId, start:event.timeStamp};
+    endedCanvasTouch = null;
+  }, { passive: true });
+  listen(view, 'pointerup', event => {
+    if (event.pointerType !== 'touch' || event.pointerId !== activeCanvasTouch?.id) return;
+    endedCanvasTouch = {start:activeCanvasTouch.start, end:event.timeStamp, x:event.clientX, y:event.clientY, awaitingEnd:true};
+    activeCanvasTouch = null;
+  }, { capture: true, passive: true });
+  listen(view, 'pointercancel', event => {
+    if (event.pointerId === activeCanvasTouch?.id) activeCanvasTouch = null;
+  }, { capture: true, passive: true });
+  listen(view, 'touchend', event => {
+    const touch = endedCanvasTouch;
+    if (touch?.awaitingEnd && event.target === canvas && Array.from(event.changedTouches).some(t => t.clientX === touch.x && t.clientY === touch.y)) {
+      touch.awaitingEnd = false;
+      touch.end = Math.max(touch.end, event.timeStamp);
+    }
+  }, { capture: true, passive: true });
+  const discardTouchMouse = event => {
+    const touch = endedCanvasTouch;
+    if (!touch || event.target !== canvas || (event.pointerType && event.pointerType !== 'mouse')) return;
+    // The synthesized move and button packet can straddle the clock's final
+    // millisecond tick. Beyond the touch interval require that matching move.
+    const time = event.timeStamp;
+    if (event.type === 'pointermove' && event.buttons === 0) touch.mouseMoveAt = time;
+    const trailingPacket = time <= touch.end + 4 && time >= touch.mouseMoveAt && time - touch.mouseMoveAt <= 2;
+    if (event.sourceCapabilities?.firesTouchEvents === false || (time > touch.end && !trailingPacket) ||
+        event.clientX !== touch.x || event.clientY !== touch.y) {
+      endedCanvasTouch = null;
+      return;
+    }
+    if (event.timeStamp < touch.start || event.button > 0) return;
+    event.stopImmediatePropagation();
+    if (event.cancelable) event.preventDefault();
+    if (event.type === 'click') endedCanvasTouch = null;
+  };
+  for (const type of ['pointermove','pointerdown','pointerup','mousemove','mousedown','mouseup','click']) {
+    listen(view, type, discardTouchMouse, { capture: true, passive: false });
+  }
   const tutorialPointer = event => setGuideTouch(event.pointerType === 'touch');
   listen(view, 'pointerdown', tutorialPointer, { capture: true, passive: true });
   listen(view, 'pointermove', tutorialPointer, { capture: true, passive: true });
-  listen(view, 'keydown', () => setGuideTouch(false), { capture: true, passive: true });
+  listen(view, 'keydown', event => {
+    // Keyboard navigation can reach and activate the ring shown to a touch player.
+    const activatesRing = event.target?.classList?.contains('ns-guide-ring-button') &&
+      ['Enter', 'NumpadEnter', 'Space'].includes(event.code);
+    if (activatesRing || (event.code === 'Tab' && touchTutorial && guideCues?.motorAction())) return;
+    setGuideTouch(false);
+  }, { capture: true, passive: true });
   const activityDialog = doc.getElementById?.('ns-activity-map');
   const activityOpen = doc.getElementById?.('ns-activity-open');
   const footer = activityOpen?.closest('.preview-note');
@@ -9070,6 +9123,17 @@ export function start(params = {}) {
       // Keyboard Space and the combined touch/controller grip drive one physical hold.
       const gripSources = new Set();
       let gripStartedByDevice = false;
+      function guidedSite(point) {
+        if (!touchTutorial || !guideCues || !readPointerPick || lockedNow() || !shellIsPlaying(shellState) || !guide?.tutorial || guide.hidden) return null;
+        const rect = canvas.getBoundingClientRect();
+        const clientX = point && point.x + rect.left, clientY = point && point.y + rect.top;
+        const cue = guideCues.motorAction(clientX, clientY);
+        if (!cue || cue.step !== NG.currentGoal(guide) || guideAsyncEvents.some(event => event.type === 'skip' && event.goalId === cue.step)) return null;
+        if ((point && doc.elementFromPoint(clientX, clientY) !== canvas) || doc.elementFromPoint(cue.cx, cue.cy) !== canvas) return null;
+        const center = readPointerPick(cue.cx - rect.left, cue.cy - rect.top);
+        if (center.arrow || center.front?.item !== 'brain' || center.front.kind !== 'area' || center.front.regionId !== cue.regionId) return null;
+        return {regionId:cue.regionId, step:cue.step, center};
+      }
       const gated = Object.freeze({
         ...base,
 
@@ -9111,6 +9175,10 @@ export function start(params = {}) {
           const center = appliedSize && (playerCamera ? playAim(s, appliedSize) : {x:appliedSize.width/2,y:appliedSize.height/2});
           const point = !lockedNow() && Number.isFinite(o?.x) && Number.isFinite(o?.y) ? o : center;
           contactAtPress = point && readPointerPick ? {at:t, ...readPointerPick(point.x,point.y)} : null;
+          if (contactAtPress && o?.touch) {
+            const guide = guidedSite(point);
+            if (guide) contactAtPress.guide = {regionId:guide.regionId, step:guide.step};
+          }
           return base.buttonDown(s,t,o);
         },
         dragEnd: (s, o) => {
@@ -9132,10 +9200,12 @@ export function start(params = {}) {
           if (!deviceActivation) contactAtPress = null;
           // The touch and controller Activate buttons can follow an explicit motor-area step.
           // That selection belongs to the strip, even when the fixed camera's reticle misses it.
+          const guide = o?.guideButton ? guidedSite() : o?.touch && down.guide ? guidedSite(point) : null;
+          if ((o?.guideButton && !guide) || (down.guide && (!guide || guide.regionId !== down.guide.regionId || guide.step !== down.guide.step))) return s;
           const selected = deviceActivation && o?.selectedMotorArea;
-          const hit = selected ? {item:'brain', kind:'area', regionId:selected}
+          const hit = guide ? guide.center.front : selected ? {item:'brain', kind:'area', regionId:selected}
             : o?.behind ? (down.arrow ? down.front : down.behind || down.front) : down.front;
-          const record = {down, release, issuedAt:t, event:hit};
+          const record = {down, release, issuedAt:t, event:hit, ...(guide ? {guideCenter:guide.center} : {})};
           lastClickContacts.push(record);
           if (lastClickContacts.length>12) lastClickContacts.shift();
           return {...next,events:[...next.events.slice(0,-1),{...next.events.at(-1),pressHit:hit || {item:'empty'}}]};
@@ -9284,6 +9354,12 @@ export function start(params = {}) {
             if (action === 'camera') cameraOpen?.click();
           },
         });
+        activateGuideRing = () => {
+          if (!shellIsPlaying(shellState) || cs.button?.down || !guidedSite()) return;
+          manualOverride();
+          const at = clockMs();
+          cs = gated.click(base.tap(cs, at), at, {touchControl:true, guideButton:true});
+        };
         controlsApi = Object.freeze({ ...base, axes: state => deviceInputs.axes(base.axes(state)) });
       }
       // 22 November 2026 (LOOK2, ns-look-calm FOCUS_RING): the canvas's focus ring only for keyboard players
@@ -10582,6 +10658,34 @@ export function start(params = {}) {
         return at ? { x: at.x / width, y: at.y / height } : null;
       }
 
+      // On a rapid downward pointer movement the shoulder spring can leave the
+      // hand above the newly commanded view. Advance only the excess flexion.
+      function rightShoulderReturnCeiling(goal) {
+        const from = bodyPosed.r_shoulder_flex;
+        if (!(from > goal)) return null;
+        const view = NC.playerCameraPose(cam, playerCamera, cs);
+        const halfFov = NC.firstPersonFov(holdAspect()) * DEG / 2;
+        // Leave room beyond each distal bending joint for the visible fingertip.
+        function clearsTop(segments) {
+          return ['thumb', 'index', 'middle', 'ring', 'little'].every(digit => {
+            const pivot = bodyRig.pivots['r_' + digit + (digit === 'thumb' ? '_ip' : '_dip')];
+            const matrix = segments?.['r_' + digit + '_dp'];
+            if (!matrix || !pivot?.point) return false;
+            const point = worldOf(camBodyToWorld, NsCollide.apply(matrix, ...pivot.point));
+            const frame = viewFrameOf(view, point, holdFov(), holdAspect());
+            return frame.depth > .14 && (1 - frame.y) * frame.depth * Math.sin(halfFov) > .032;
+          });
+        }
+        const at = fraction => segmentsFor({ ...bodyPosed, r_shoulder_flex: from + (goal - from) * fraction });
+        if (clearsTop(segsNow()) || !clearsTop(at(1))) return null;
+        let lo = 0, hi = 1;
+        for (let i = 0; i < 8; i++) {
+          const mid = (lo + hi) / 2;
+          if (clearsTop(at(mid))) hi = mid; else lo = mid;
+        }
+        return from + (goal - from) * hi;
+      }
+
       function updateJointAim(axes) {
         const limb = chosenLimb();
         if (!playerCamera || holdBusy() || cameraControlsLimb(limb)) {
@@ -10610,11 +10714,12 @@ export function start(params = {}) {
         const change = cs.pitch - jointAim.pitch;
         const yawDelta = Math.atan2(Math.sin(cs.yaw-jointAim.yaw), Math.cos(cs.yaw-jointAim.yaw));
         if (cs.pitch === jointAim.lastPitch && cs.yaw === jointAim.lastYaw) return;
+        const lowering = cs.pitch < jointAim.lastPitch;
         jointAim.lastPitch = cs.pitch; jointAim.lastYaw = cs.yaw;
         // Cursor aiming must keep the chosen hand or foot on screen. Check the
         // requested joint arc against the fixed view; keys and recorded poses
         // can still use the full anatomical joint ranges.
-        const eye = firstPersonNow() ? NC.playerCameraPose(cam, playerCamera, cs) : null;
+        const eye = firstPersonNow() ? NC.playerCameraPose(cam, playerCamera, cs, cs, { reachReference: true }) : null;
         function visiblePart(sample) {
           if (!eye) return 1;
           const visible = fraction => {
@@ -10644,6 +10749,10 @@ export function start(params = {}) {
             return limbEnds(limb, current.out, pose)?.end;
           });
           jointAim.bodyEvent = {type:'limbPlace', joints:joints(t)};
+          if (limb === 'rightArm' && lowering && eye && canSolveLimbs() && !simState.activity.bodyJerk?.r_shoulder_flex) {
+            const ceiling = rightShoulderReturnCeiling(jointAim.bodyEvent.joints.r_shoulder_flex);
+            if (ceiling !== null) jointAim.bodyEvent.rightShoulderReturnCeiling = ceiling;
+          }
         } else {
           const root = limbEnds(limb)?.root, attachment = current.out?.attachment;
           if (!root || !attachment?.bodyToCamera) return;
@@ -15281,7 +15390,9 @@ export function start(params = {}) {
           // 22 November 2026 (SEEMOVE, section 189): the tip keeps off your own left hand's box on the screen (the same box
           // the region labels keep off, armAvoidShapes), so it no longer covers the palm and thumb at the hand's areas
           const handR = armAvoid ? armAvoid.rects[0] : null;
-          const handBox = handR ? { x0: handR.x0 * size.width, y0: handR.y0 * size.height, x1: handR.x1 * size.width, y1: handR.y1 * size.height } : null;
+          const raisedHandBox = tipModel && playerCamera && firstPersonNow() && cs.pitch > playerCamera.initialLook.pitch &&
+            sceneFn('handTipBounds') ? callScene('handTipBounds', chosenLimb()) : null;
+          const handBox = raisedHandBox || (handR ? { x0: handR.x0 * size.width, y0: handR.y0 * size.height, x1: handR.x1 * size.width, y1: handR.y1 * size.height } : null);
           quietUi.update(quietArgs = { avoid: handBox, cards: tipModel ? tipCards(now, tipModel.key, typeof quietUi.tipCovers === 'function' && quietUi.tipCovers(), guideNow && guideNow.visible && !guideNow.finished ? guideNow.goalId : null) : null, show: quietOn || lostOnly, tip: tipModel, side: tipArea && tipArea.hemisphere === (BRAIN_FRONT_DOWN ? 'right' : 'left') ? 'left' : null, prompt: quietOn ? quietPromptText(guideNow, NT.GUIDE.short) : '',
             count: quietOn ? quietPromptCount(guideNow) : '', skip: quietOn && guideNow && guideNow.visible && !guideNow.finished && guide.tutorial === true ? (touchTutorial ? NT.GUIDE.touchGoals.skip : NT.GUIDE.short.skip) : '',
             // (24 November 2026, FREE_AIM: beside the aim; a free pointer that is not the aim has only the Space line there)
@@ -15303,6 +15414,10 @@ export function start(params = {}) {
               mods.colors?.areaColorCss?.(targeted.area.id)) : null;
             const motor = projectedMotor && size.width <= 440 && size.width < size.height
               ? verifiedMotorCue(projectedMotor, targeted.area.id, size.width, size.height, now) : projectedMotor;
+            if (motor && size.width <= 440 && size.width < size.height) {
+              motor.compactRegionId = targeted.area.id;
+              if (touchTutorial) motor.touchRegionId = targeted.area.id;
+            }
             const limbKeysStep = step === 'chooseLimb' || step === 'aimJoint' || step === 'moveHand' || step === 'dragLimb';
             // (section 213, LIMB_CUE: on the limb where a press takes it; the wrist or ankle as projected until such a
             // place is found, and when none is)

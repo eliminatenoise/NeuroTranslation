@@ -1553,7 +1553,7 @@ export function bindDom(target, controls, getState, setState, options = {}) {
     e.preventDefault(); // Suppress compatibility mouse events. The game already applies touch-action: none.
     const at = eventTime(e);
     finger = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
-    if (hasButtons) apply(s => controls.buttonDown(s, at, { via: 'pointer', x: point.x, y: point.y }));
+    if (hasButtons) apply(s => controls.buttonDown(s, at, { via: 'pointer', x: point.x, y: point.y, touch: true }));
     arrowPress = onArrow(point);
     const item = arrowPress ? null : dragTarget(point);
     pressDrag = item !== null;

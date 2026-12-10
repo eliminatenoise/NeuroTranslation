@@ -1,5 +1,5 @@
 // The game supplies normalized points from the current visible scene. These cues
-// annotate that scene; they neither pick a region nor generate a game input.
+// annotate the scene. In the touch tutorial the motor ring also offers a named action.
 import { tutorialGoalIds } from './ns-guide.mjs';
 import { GUIDE } from './ns-text.mjs';
 import { CUE_WORDS, placeCueWords } from './ns-cue-place.mjs';
@@ -125,6 +125,8 @@ function marker(layer, name) {
   const node = element(layer, 'span', 'ns-guide-mark ns-guide-mark-' + name);
   node.hidden = true;
   const label = element(node, 'span', 'ns-guide-mark-name');
+  node.setAttribute('aria-hidden', 'true');
+  let wideRing = false;
   let lastX, lastY, lastColor, wordsW = 0, wordsH = 0, ringHalf = 0, ringHalfY = 0, ringEdge = 0, ringEdgeY = 0;
   // (HUD74) this mark's ring and its words as last placed, CSS px of the host, for the other marks' words
   const ringBox = { x0: 0, y0: 0, x1: 0, y1: 0, weight: CUE_APART.ringWeight, on: false }, wordsBox = { x0: 0, y0: 0, x1: 0, y1: 0, weight: CUE_APART.wordsWeight, on: false };
@@ -186,6 +188,13 @@ function marker(layer, name) {
       keepOut: place.keepOut.boxes, keep: Number.isFinite(keepDx) ? keep : null, half, out: placed, lagDx, lagDy,
       avoid: leftSide && placements <= avoidUntil ? leftSide : null };
     if (compactMotor) placement.rules = PORTRAIT_MOTOR_WORDS;
+    if (wideRing) {
+      // After the prompt settles, prefer the space above the ring. Keeping an
+      // early side placement can displace both limb labels for the whole step.
+      keep.dx = 0;
+      keep.dy = -ringHalfY - wordsH / 2;
+      placement.keep = keep;
+    }
     const b = placeCueWords(placement);
     const coveredByControls = place.keepOut.boxes.some(box => box.touchPanel && (!b ||
       (b.x0 < box.x1 && b.x1 > box.x0 && b.y0 < box.y1 && b.y1 > box.y0)));
@@ -215,12 +224,19 @@ function marker(layer, name) {
     if (node.dataset.placeKept !== kp) node.dataset.placeKept = kp; // (readback: the place was kept, or slid (pass 3), not chosen afresh)
   }
   return {
-    ringBox, wordsBox,
+    node, ringBox, wordsBox,
+    setActionMode(active) {
+      if (wideRing === active) return;
+      wideRing = active;
+      ringHalf = 0;
+      sCaption = null;
+      node.classList.toggle('ns-guide-touch-ring', active);
+    },
     /** How many times this mark's words came up, went to another place beside the ring, or went with a ring that jumped (CUE_MOVED_PX). */
     moves: () => moves,
     /** (HUD74) Where this mark's ring will be for `point` in a host `width` x `height`: fills ringBox (on false: no mark). */
     ring(point, width, height) {
-      const half = CUE_RINGS[name];
+      const half = wideRing ? [22, 22] : CUE_RINGS[name];
       ringBox.on = Boolean(half) && validPoint(point) && width > 0 && height > 0;
       if (!ringBox.on) { wordsBox.on = false; return ringBox; }
       const x = point.x * width, y = point.y * height;
@@ -267,7 +283,7 @@ function marker(layer, name) {
  * brain is a verified visible grip/drag point. No screen coordinates are guessed.
  * Call update AFTER the normal HUD prompt is drawn; null hides all cues.
  */
-export function createGuideCues(host, { prompt: givenPrompt = null } = {}) {
+export function createGuideCues(host, { prompt: givenPrompt = null, onMotorActivate = null } = {}) {
   const layer = element(host, 'div', 'ns-guide-cues');
   layer.setAttribute('aria-hidden', 'true');
   layer.hidden = true;
@@ -275,6 +291,47 @@ export function createGuideCues(host, { prompt: givenPrompt = null } = {}) {
   const limbMark = marker(layer, 'limb');
   const jointMark = marker(layer, 'joint');
   const brainMark = marker(layer, 'brain');
+  // The canvas owns touch taps, drags and cancellations. The button gives the
+  // same visible ring a native keyboard and assistive-technology action.
+  const ringButton = onMotorActivate ? element(motorMark.node, 'button', 'ns-guide-ring-button') : null;
+  if (ringButton) {
+    ringButton.type = 'button';
+    ringButton.hidden = true;
+    ringButton.addEventListener('click', () => onMotorActivate());
+  }
+  let action = null;
+  function setMotorAction(point, step) {
+    if (!ringButton) return;
+    const active = Boolean(point?.touchRegionId);
+    // On a hybrid display the first touch meets the narrower marker that is
+    // already on screen. Its drawn radius also bounds that first contact.
+    const regionId = point?.touchRegionId || point?.compactRegionId;
+    if (!regionId) action = null;
+    else if (action?.regionId !== regionId || action.step !== step) action = {regionId, step};
+    motorMark.setActionMode(active);
+    if (ringButton.hidden === active) {
+      ringButton.hidden = !active;
+      if (active) {
+        layer.removeAttribute('aria-hidden');
+        motorMark.node.removeAttribute('aria-hidden');
+      } else {
+        layer.setAttribute('aria-hidden', 'true');
+        motorMark.node.setAttribute('aria-hidden', 'true');
+      }
+    }
+    if (active) {
+      const name = GUIDE.cue.activateRing(point.label);
+      if (ringButton.getAttribute('aria-label') !== name) ringButton.setAttribute('aria-label', name);
+    }
+  }
+  function motorAction(x, y) {
+    if (!action || layer.hidden || motorMark.node.hidden || (ringButton.hidden && x === undefined)) return null;
+    const rect = motorMark.node.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+    if (x !== undefined && Math.hypot(x - cx, y - cy) > rect.width / 2) return null;
+    return {...action, cx, cy};
+  }
   const description = element(host, 'span', 'ns-guide-sr');
   description.id = 'ns-guide-cue-description-' + ++nextId;
   let prompt = givenPrompt;
@@ -329,6 +386,7 @@ export function createGuideCues(host, { prompt: givenPrompt = null } = {}) {
     // (25 November 2026: input.keysOnly, the reading level that hides the cards. No ring, no words, no hand picture, but
     // the step's keys on the tutorial's card are still drawn as keys: the arrow signs ↑ ↓ were thin and small there as
     // plain text, where a letter reads well.)
+    if (!AREA_STEPS.has(step) || input?.keysOnly === true) setMotorAction(null, null);
     if (input?.keysOnly === true) {
       if (!layer.hidden) { layer.hidden = true; description.textContent = ''; setGesture(''); descriptionLink(prompt, description.id, false); }
       if (!prompt || !prompt.isConnected) prompt = givenPrompt?.isConnected ? givenPrompt : scope.querySelector('.ns-prompt-words');
@@ -366,6 +424,7 @@ export function createGuideCues(host, { prompt: givenPrompt = null } = {}) {
     if (active) setGesture(g.touchPrompt ? '' : GESTURES[step] || '');
     lastStep = step;
     const motor = AREA_STEPS.has(step) && validPoint(input.motor) ? input.motor : null;
+    setMotorAction(motor, step);
     const limb = (motor || LIMB_STEPS.has(step)) && validPoint(input.limb) ? input.limb : null;
     const brain = (step === 'dragBrain' || step === 'orbit') && validPoint(input.brain) ? input.brain : null;
     // (24 November 2026, UI5: the host's size and what the words keep clear of, when the game hands them in)
@@ -380,7 +439,7 @@ export function createGuideCues(host, { prompt: givenPrompt = null } = {}) {
     // the motor area's mark shows with its body part's, both are placed as they were: section 205 measured them.)
     const w = at ? at.width : 0, hh = at ? at.height : 0;
     motorMark.ring(motor, w, hh); limbMark.ring(limbPoint, w, hh); jointMark.ring(jointPoint, w, hh); brainMark.ring(brain, w, hh);
-    motorMark.move(motor, GUIDE.cue.motor, at);
+    motorMark.move(motor, action ? GUIDE.cue.tapRing : GUIDE.cue.motor, at);
     limbMark.move(limbPoint, motor ? GUIDE.cue.limb : '', motor ? at : placeFor(apartLimb, at));
     jointMark.move(jointPoint, '', placeFor(apartJoint, at));
     brainMark.move(brain, '', placeFor(apartBrain, at));
@@ -402,7 +461,7 @@ export function createGuideCues(host, { prompt: givenPrompt = null } = {}) {
   /** (hunt of update 78, finding 9) A count that changes when a mark's words come up or go to another place, or its ring
    * jumps: the pointer's tip keeps off them (ns-quiet TIP_KEEP_OFF) and reads their boxes again when it changes. */
   const moves = () => motorMark.moves() + limbMark.moves() + jointMark.moves() + brainMark.moves();
-  return { update, dispose, moves };
+  return { update, dispose, moves, motorAction };
 }
 
 /** User-initiated actions. The embedding shell supplies the existing show and

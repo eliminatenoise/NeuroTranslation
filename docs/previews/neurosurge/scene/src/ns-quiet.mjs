@@ -424,6 +424,7 @@ export function createQuietUi({ doc, root, onSkip }) {
         tipW = tipSize.w; tipH = tipSize.h;
       }
       const hard = [card, ...(Array.isArray(cards) ? cards : [])].filter(Boolean);
+      if (avoid?.raisedHand) hard.push(avoid);
       const kx = Math.round(x), ky = Math.round(y);
       // (a review: and off your own hand's box, `avoid`, when the place was clear of it as chosen; a place chosen on it, where
       // no side was clear, stays there)

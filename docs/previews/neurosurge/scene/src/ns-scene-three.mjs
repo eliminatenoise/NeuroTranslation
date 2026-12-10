@@ -12642,6 +12642,39 @@ export function createScene({
   // thousand points projected), and at once when it rests.
   const BODY_BOX = Object.freeze({ ownNearM: 0.3, everyFrames: 4 });
   let bodyBoxCache = null, bodyBoxKey = '', bodyBoxAt = -1e9;
+  // Project the displayed hand bones in the actual first-person camera. The
+  // fitted arm's camera-space rectangle uses a different frame in this view.
+  const handTipMeshes = { leftArm: null, rightArm: null };
+  const tipProjection = new THREE.Matrix4(), tipPoint = new THREE.Vector3();
+  function handTipBounds(limb) {
+    if (limb !== 'leftArm' && limb !== 'rightArm') return null;
+    const records = limb === 'leftArm' ? bones : body;
+    const group = limb === 'leftArm' ? armGroup : bodyGroup;
+    if (!group.visible || !records.length || !(cssW > 0 && cssH > 0)) return null;
+    let list = handTipMeshes[limb];
+    if (!list || list.length !== records.length || list.first !== records[0]) {
+      const handBone = /(?:metacarpal bone|phalanx of (?:left|right) (?:thumb|(?:index|middle|ring|little) finger)|scaphoid|lunate|triquetral|pisiform|trapezium|trapezoid|capitate|hamate)(?:$| \()/i;
+      const side = limb === 'leftArm' ? /left/i : /right/i;
+      const meshes = records.filter(r => (!r.kind || r.kind === 'bone') && side.test(r.mesh.name) && handBone.test(r.mesh.name)).map(r => r.mesh);
+      list = handTipMeshes[limb] = { length: records.length, first: records[0], meshes };
+    }
+    tipProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    const add = (x, y, z) => {
+      tipPoint.set(x, y, z).applyMatrix4(tipProjection);
+      if (tipPoint.z < -1 || tipPoint.z > 1) return;
+      const pixelX = (1 + tipPoint.x) * cssW / 2, pixelY = (1 - tipPoint.y) * cssH / 2;
+      x0 = Math.min(x0, pixelX); x1 = Math.max(x1, pixelX);
+      y0 = Math.min(y0, pixelY); y1 = Math.max(y1, pixelY);
+    };
+    for (const mesh of list.meshes) {
+      if (mesh.visible) mirrorMeshCorners(mesh, mesh.matrixWorld, add);
+    }
+    if (!(x0 <= x1 && y0 <= y1)) return null;
+    // A small border leaves the tissue over the dorsal and palmar surfaces visible.
+    const pad = Math.max(4, .04 * Math.max(x1 - x0, y1 - y0));
+    return { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad, raisedHand: true, weight: 4 };
+  }
   function bodyScreenBoxes() {
     if (!(cssW > 0 && cssH > 0)) return { own: null, mirror: null };
     const cam = arrowCam();
@@ -17325,7 +17358,7 @@ export function createScene({
     setOrbitHandler,
     setLabelAvoid,
     setOrientationRects,
-    overlayObstacles,
+    overlayObstacles, handTipBounds,
     bodyScreenBoxes, // R558 (hunt 2)
     // R4-scene
     setArmEnvelope,
