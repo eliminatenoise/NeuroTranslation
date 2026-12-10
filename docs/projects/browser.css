@@ -40,7 +40,7 @@ h1 { font-size: clamp(2.55rem, 5.6vw, 4.65rem); font-weight: 700; letter-spacing
 .quick-image { display: block; grid-column: 1 / -1; border-radius: .35rem; }
 .quick-image img { display: block; width: 100%; height: clamp(5rem, 8vw, 7.8rem); object-fit: cover; border-radius: inherit; background: #101217; }
 .quick-image:hover img { filter: brightness(1.1); }
-.quick-group[data-for-project="neurosurge"] img { object-position: center 13%; }
+.quick-group[data-for-project="neurosurge"] img { height: clamp(7rem, 12vw, 10rem); object-fit: contain; }
 .quick-group[data-for-project="neurotranslation"] img { object-fit: contain; background: #171a20; }
 .quick-group[data-for-project="interoceptomics"] img { object-fit: contain; }
 .quick-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
