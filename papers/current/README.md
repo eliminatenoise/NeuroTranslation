@@ -12,14 +12,16 @@ Start with Simple for a step-by-step explanation. Technical gives the methods an
 
 | | Technical | Simple |
 | --- | --- | --- |
-| NeuroTranslation | [PDF, 71 pages](neurotranslation-technical.pdf) | [PDF, 80 pages](neurotranslation-simple.pdf) |
+| NeuroTranslation | [PDF, 72 pages](neurotranslation-technical.pdf) | [PDF, 82 pages](neurotranslation-simple.pdf) |
 | Brain2Body | [PDF, 31 pages](brain2body-technical.pdf) | [PDF, 35 pages](brain2body-simple.pdf) |
 
-The paper proposes checking how well forecast probabilities match measured slip rates when sensor readings are late or missing. The test reports how often the controller issues a forecast and assesses changes to the controller separately. [Technical protocol](neurotranslation-technical.pdf#page=51) · [Simple protocol](neurotranslation-simple.pdf#page=60)
+The paper proposes checking how well forecast probabilities match measured slip rates when sensor readings are late or missing. The test reports how often the controller issues a forecast and assesses changes to the controller separately. [Technical protocol](neurotranslation-technical.pdf#page=52) · [Simple protocol](neurotranslation-simple.pdf#page=61)
 
 Recent ultrasound lengths beat both five-pass forecasts at all eleven walking paces. In a separate study, a compact model forecast heel height with less error than the frozen five-pass model for all six walkers at a treadmill setting left out of fitting (5.761 versus 7.457 mm with heel-to-belt distance). [Technical results](neurotranslation-technical.pdf#nameddest=heel-position-forecast) · [Simple results](neurotranslation-simple.pdf#nameddest=heel-position-forecast)
 
 In one macaque recording, hand position and handle force helped restore 32 of 49 shuffled neural channel names after 16 calibration trials. [Technical](neurotranslation-technical.pdf#nameddest=channel-assignment) · [Simple](neurotranslation-simple.pdf#nameddest=channel-assignment).
+
+On a separate day from the same macaque, correcting the simulated forces reduced hand forecast error from 2.126 to 2.022 mm. The trials left the difference from direct position correction unresolved. [Technical](neurotranslation-technical.pdf#nameddest=handle-physics) · [Simple](neurotranslation-simple.pdf#nameddest=handle-physics).
 
 Recent motion and measured torque improved a 300 ms wrist torque forecast for seven people performing the same guided task. Adding surface muscle readings raised mean error in this test. [Technical results](neurotranslation-technical.pdf#nameddest=wrist-torque-forecast) · [Simple results](neurotranslation-simple.pdf#nameddest=wrist-torque-forecast).
 
@@ -32,36 +34,36 @@ Each link opens the NeuroTranslation PDF at the study's row in appendix B, the t
 
 | Study | NeuroTranslation, Technical | NeuroTranslation, Simple |
 | --- | ---: | ---: |
-| 1 · Wrist pointing: brain signal on a learned forecast | [p. 67](neurotranslation-technical.pdf#nameddest=sec:wrist-forecast-evidence) | [p. 76](neurotranslation-simple.pdf#nameddest=sec:wrist-forecast-evidence) |
-| 2 · Wrist pointing: muscle signal on a straight-line fit | [p. 67](neurotranslation-technical.pdf#nameddest=wrist-pointing-muscle) | [p. 76](neurotranslation-simple.pdf#nameddest=wrist-pointing-muscle) |
-| 3 · Wrist pointing: muscle signal on the learned forecast | [p. 67](neurotranslation-technical.pdf#nameddest=sec:forearm-correction) | [p. 76](neurotranslation-simple.pdf#nameddest=sec:forearm-correction) |
-| 4 · Everyday tasks: wrist angle from the muscle signal | [p. 67](neurotranslation-technical.pdf#nameddest=sec:uji-wrist) | [p. 76](neurotranslation-simple.pdf#nameddest=sec:uji-wrist) |
-| 5 · Hand to mouth: one person's muscle signal, another's elbow | [p. 67](neurotranslation-technical.pdf#nameddest=sec:surface-emg-elbow) | [p. 76](neurotranslation-simple.pdf#nameddest=sec:surface-emg-elbow) |
-| 6 · Palm, first try: brain signal alone | [p. 67](neurotranslation-technical.pdf#nameddest=sec:scalp-eeg-pilot) | [p. 77](neurotranslation-simple.pdf#nameddest=sec:scalp-eeg-pilot) |
-| 7 · Palm: brain signal on top of hand history | [p. 67](neurotranslation-technical.pdf#nameddest=sec:scalp-eeg-palm-history) | [p. 77](neurotranslation-simple.pdf#nameddest=sec:scalp-eeg-palm-history) |
-| 8 · Palm: adjusted on the person's first recording | [p. 67](neurotranslation-technical.pdf#nameddest=palm-calibration) | [p. 77](neurotranslation-simple.pdf#nameddest=palm-calibration) |
-| 9 · Pinch and lift: grip force | [p. 68](neurotranslation-technical.pdf#nameddest=sec:way-grip) | [p. 77](neurotranslation-simple.pdf#nameddest=sec:way-grip) |
-| 10 · Pinch and lift: grip force, timed from the squeeze | [p. 68](neurotranslation-technical.pdf#nameddest=way-contact) | [p. 77](neurotranslation-simple.pdf#nameddest=way-contact) |
-| 11 · Paced grip: brain signal | [p. 68](neurotranslation-technical.pdf#nameddest=sec:hygrip-primary) | [p. 77](neurotranslation-simple.pdf#nameddest=sec:hygrip-primary) |
-| 12 · Paced grip: muscle signal | [p. 68](neurotranslation-technical.pdf#nameddest=sec:hygrip-forearm) | [p. 77](neurotranslation-simple.pdf#nameddest=sec:hygrip-forearm) |
-| 13 · Paced grip: a fit that changes with the cue | [p. 68](neurotranslation-technical.pdf#nameddest=hygrip-cue-phase) | [p. 77](neurotranslation-simple.pdf#nameddest=hygrip-cue-phase) |
-| 14 · One finger: muscle signal | [p. 68](neurotranslation-technical.pdf#nameddest=sec:hyser-index) | [p. 77](neurotranslation-simple.pdf#nameddest=sec:hyser-index) |
-| 15 · One finger: next-day adjustment | [p. 68](neurotranslation-technical.pdf#nameddest=hyser-next-day) | [p. 77](neurotranslation-simple.pdf#nameddest=hyser-next-day) |
-| 16 · One finger: the other four fingers | [p. 68](neurotranslation-technical.pdf#nameddest=hyser-whole-hand) | [p. 77](neurotranslation-simple.pdf#nameddest=hyser-whole-hand) |
-| 17 · One finger: new task | [p. 68](neurotranslation-technical.pdf#nameddest=hyser-prescribed) | [p. 77](neurotranslation-simple.pdf#nameddest=hyser-prescribed) |
-| 18 · Pinch: muscle signal | [p. 68](neurotranslation-technical.pdf#nameddest=cemhsey-pinch) | [p. 77](neurotranslation-simple.pdf#nameddest=cemhsey-pinch) |
-| 19 · Pinch: five electrode grids | [p. 68](neurotranslation-technical.pdf#nameddest=cemhsey-five-grid) | [p. 78](neurotranslation-simple.pdf#nameddest=cemhsey-five-grid) |
-| 20 · Pinch: width of the band | [p. 68](neurotranslation-technical.pdf#nameddest=cemhsey-pinch-intervals) | [p. 78](neurotranslation-simple.pdf#nameddest=cemhsey-pinch-intervals) |
-| 21 · Pinch at new targets | [p. 68](neurotranslation-technical.pdf#nameddest=cemhsey-transfer) | [p. 78](neurotranslation-simple.pdf#nameddest=cemhsey-transfer) |
-| 22 · Pinch, next day | [p. 68](neurotranslation-technical.pdf#nameddest=cemhsey-carry) | [p. 78](neurotranslation-simple.pdf#nameddest=cemhsey-carry) |
-| 23 · Pinch: a correction learned from other people | [p. 68](neurotranslation-technical.pdf#nameddest=cemhsey-phase) | [p. 78](neurotranslation-simple.pdf#nameddest=cemhsey-phase) |
-| 24 · Macaque fingers from motor cortex (LINK) | [p. 63](neurotranslation-technical.pdf#nameddest=appendix.A) | [p. 72](neurotranslation-simple.pdf#nameddest=appendix.A) |
-| 25 · One network shared by two signals: first run | [p. 69](neurotranslation-technical.pdf#nameddest=sec:self-forecast) | [p. 78](neurotranslation-simple.pdf#nameddest=sec:self-forecast) |
-| 26 · Walking: a small transformer on an arm sensor | [p. 69](neurotranslation-technical.pdf#nameddest=daily-sports-arm) | [p. 78](neurotranslation-simple.pdf#nameddest=daily-sports-arm) |
-| 27 · Walking: the general model's five-sensor fit | [p. 69](neurotranslation-technical.pdf#nameddest=daily-sports-limbs) | [p. 78](neurotranslation-simple.pdf#nameddest=daily-sports-limbs) |
-| 28 · Wrist pointing: the general model with muscle and brain signals | [p. 67](neurotranslation-technical.pdf#nameddest=paired-wrist-forecast) | [p. 76](neurotranslation-simple.pdf#nameddest=paired-wrist-forecast) |
-| 29 · Wrist pointing: a muscle correction, scored on the people used for fitting | [p. 67](neurotranslation-technical.pdf#nameddest=wrist-forearm-correction) | [p. 76](neurotranslation-simple.pdf#nameddest=wrist-forearm-correction) |
-| Earlier studies of recorded brain signals, with no row on the studies page | [p. 69](neurotranslation-technical.pdf#nameddest=sec:earlier-recorded-signals) | [p. 78](neurotranslation-simple.pdf#nameddest=sec:earlier-recorded-signals) |
+| 1 · Wrist pointing: brain signal on a learned forecast | [p. 68](neurotranslation-technical.pdf#nameddest=sec:wrist-forecast-evidence) | [p. 78](neurotranslation-simple.pdf#nameddest=sec:wrist-forecast-evidence) |
+| 2 · Wrist pointing: muscle signal on a straight-line fit | [p. 68](neurotranslation-technical.pdf#nameddest=wrist-pointing-muscle) | [p. 78](neurotranslation-simple.pdf#nameddest=wrist-pointing-muscle) |
+| 3 · Wrist pointing: muscle signal on the learned forecast | [p. 68](neurotranslation-technical.pdf#nameddest=sec:forearm-correction) | [p. 78](neurotranslation-simple.pdf#nameddest=sec:forearm-correction) |
+| 4 · Everyday tasks: wrist angle from the muscle signal | [p. 68](neurotranslation-technical.pdf#nameddest=sec:uji-wrist) | [p. 78](neurotranslation-simple.pdf#nameddest=sec:uji-wrist) |
+| 5 · Hand to mouth: one person's muscle signal, another's elbow | [p. 68](neurotranslation-technical.pdf#nameddest=sec:surface-emg-elbow) | [p. 78](neurotranslation-simple.pdf#nameddest=sec:surface-emg-elbow) |
+| 6 · Palm, first try: brain signal alone | [p. 68](neurotranslation-technical.pdf#nameddest=sec:scalp-eeg-pilot) | [p. 78](neurotranslation-simple.pdf#nameddest=sec:scalp-eeg-pilot) |
+| 7 · Palm: brain signal on top of hand history | [p. 68](neurotranslation-technical.pdf#nameddest=sec:scalp-eeg-palm-history) | [p. 78](neurotranslation-simple.pdf#nameddest=sec:scalp-eeg-palm-history) |
+| 8 · Palm: adjusted on the person's first recording | [p. 68](neurotranslation-technical.pdf#nameddest=palm-calibration) | [p. 78](neurotranslation-simple.pdf#nameddest=palm-calibration) |
+| 9 · Pinch and lift: grip force | [p. 69](neurotranslation-technical.pdf#nameddest=sec:way-grip) | [p. 78](neurotranslation-simple.pdf#nameddest=sec:way-grip) |
+| 10 · Pinch and lift: grip force, timed from the squeeze | [p. 69](neurotranslation-technical.pdf#nameddest=way-contact) | [p. 78](neurotranslation-simple.pdf#nameddest=way-contact) |
+| 11 · Paced grip: brain signal | [p. 69](neurotranslation-technical.pdf#nameddest=sec:hygrip-primary) | [p. 79](neurotranslation-simple.pdf#nameddest=sec:hygrip-primary) |
+| 12 · Paced grip: muscle signal | [p. 69](neurotranslation-technical.pdf#nameddest=sec:hygrip-forearm) | [p. 79](neurotranslation-simple.pdf#nameddest=sec:hygrip-forearm) |
+| 13 · Paced grip: a fit that changes with the cue | [p. 69](neurotranslation-technical.pdf#nameddest=hygrip-cue-phase) | [p. 79](neurotranslation-simple.pdf#nameddest=hygrip-cue-phase) |
+| 14 · One finger: muscle signal | [p. 69](neurotranslation-technical.pdf#nameddest=sec:hyser-index) | [p. 79](neurotranslation-simple.pdf#nameddest=sec:hyser-index) |
+| 15 · One finger: next-day adjustment | [p. 69](neurotranslation-technical.pdf#nameddest=hyser-next-day) | [p. 79](neurotranslation-simple.pdf#nameddest=hyser-next-day) |
+| 16 · One finger: the other four fingers | [p. 69](neurotranslation-technical.pdf#nameddest=hyser-whole-hand) | [p. 79](neurotranslation-simple.pdf#nameddest=hyser-whole-hand) |
+| 17 · One finger: new task | [p. 69](neurotranslation-technical.pdf#nameddest=hyser-prescribed) | [p. 79](neurotranslation-simple.pdf#nameddest=hyser-prescribed) |
+| 18 · Pinch: muscle signal | [p. 69](neurotranslation-technical.pdf#nameddest=cemhsey-pinch) | [p. 79](neurotranslation-simple.pdf#nameddest=cemhsey-pinch) |
+| 19 · Pinch: five electrode grids | [p. 69](neurotranslation-technical.pdf#nameddest=cemhsey-five-grid) | [p. 79](neurotranslation-simple.pdf#nameddest=cemhsey-five-grid) |
+| 20 · Pinch: width of the band | [p. 69](neurotranslation-technical.pdf#nameddest=cemhsey-pinch-intervals) | [p. 79](neurotranslation-simple.pdf#nameddest=cemhsey-pinch-intervals) |
+| 21 · Pinch at new targets | [p. 69](neurotranslation-technical.pdf#nameddest=cemhsey-transfer) | [p. 79](neurotranslation-simple.pdf#nameddest=cemhsey-transfer) |
+| 22 · Pinch, next day | [p. 69](neurotranslation-technical.pdf#nameddest=cemhsey-carry) | [p. 79](neurotranslation-simple.pdf#nameddest=cemhsey-carry) |
+| 23 · Pinch: a correction learned from other people | [p. 69](neurotranslation-technical.pdf#nameddest=cemhsey-phase) | [p. 79](neurotranslation-simple.pdf#nameddest=cemhsey-phase) |
+| 24 · Macaque fingers from motor cortex (LINK) | [p. 64](neurotranslation-technical.pdf#nameddest=appendix.A) | [p. 73](neurotranslation-simple.pdf#nameddest=appendix.A) |
+| 25 · One network shared by two signals: first run | [p. 70](neurotranslation-technical.pdf#nameddest=sec:self-forecast) | [p. 80](neurotranslation-simple.pdf#nameddest=sec:self-forecast) |
+| 26 · Walking: a small transformer on an arm sensor | [p. 70](neurotranslation-technical.pdf#nameddest=daily-sports-arm) | [p. 79](neurotranslation-simple.pdf#nameddest=daily-sports-arm) |
+| 27 · Walking: the general model's five-sensor fit | [p. 70](neurotranslation-technical.pdf#nameddest=daily-sports-limbs) | [p. 79](neurotranslation-simple.pdf#nameddest=daily-sports-limbs) |
+| 28 · Wrist pointing: the general model with muscle and brain signals | [p. 68](neurotranslation-technical.pdf#nameddest=paired-wrist-forecast) | [p. 78](neurotranslation-simple.pdf#nameddest=paired-wrist-forecast) |
+| 29 · Wrist pointing: a muscle correction, scored on the people used for fitting | [p. 68](neurotranslation-technical.pdf#nameddest=wrist-forearm-correction) | [p. 78](neurotranslation-simple.pdf#nameddest=wrist-forearm-correction) |
+| Earlier studies of recorded brain signals, with no row on the studies page | [p. 70](neurotranslation-technical.pdf#nameddest=sec:earlier-recorded-signals) | [p. 80](neurotranslation-simple.pdf#nameddest=sec:earlier-recorded-signals) |
 
 ## The files beside the papers
 

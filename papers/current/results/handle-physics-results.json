@@ -1,0 +1,1079 @@
+{
+  "study": "Compact transformer forecasts of planar handle displacement in Han, one macaque. Both assessments reused the original study assignments.",
+  "units": "mm",
+  "donor_source": "https://doi.org/10.48324/dandi.000127/0.220113.0359",
+  "receiver_source": "https://doi.org/10.5061/dryad.nk98sf7q7",
+  "study_reference": "https://doi.org/10.7554/eLife.48198",
+  "fit_trials": 218,
+  "configuration_trials": 72,
+  "simulator": "MuJoCo 3.17.0: Euler integration, 1 kg and two unconstrained slide joints; fitted viscous damping. Five steps of 20 ms.",
+  "neural_input": "49 benchmark-observed units on the fitting day and 83 sorted units on the separate day; pooled summaries.",
+  "evaluation": {
+    "within_day": {
+      "forecast_times": 624,
+      "trials": 74,
+      "initial_mean_mm": {
+        "motion-direct": {
+          "endpoint_mm": 3.0757018489742523,
+          "length_mm": 2.516728225784884
+        },
+        "motion-physics": {
+          "endpoint_mm": 2.9974771477826683,
+          "length_mm": 2.3878652442705466
+        },
+        "force-direct": {
+          "endpoint_mm": 2.6416933001295364,
+          "length_mm": 2.003458478942644
+        },
+        "force-physics": {
+          "endpoint_mm": 2.559043330452934,
+          "length_mm": 1.8124928134847096
+        },
+        "spikes-direct": {
+          "endpoint_mm": 2.7449738060610076,
+          "length_mm": 2.0799685387803386
+        },
+        "spikes-physics": {
+          "endpoint_mm": 2.7200644851170073,
+          "length_mm": 1.9649324627940845
+        },
+        "prior-stay_put": {
+          "endpoint_mm": 8.017655404195617,
+          "length_mm": 8.017655404195617
+        },
+        "prior-constant_velocity": {
+          "endpoint_mm": 4.159339483900828,
+          "length_mm": 3.1853469093195876
+        },
+        "prior-motion": {
+          "endpoint_mm": 2.3961855454737524,
+          "length_mm": 1.8177832677695593
+        },
+        "prior-motion_force": {
+          "endpoint_mm": 2.2756514605677265,
+          "length_mm": 1.6954111737848525
+        },
+        "prior-motion_area2": {
+          "endpoint_mm": 2.4529592061291665,
+          "length_mm": 1.8237307638922224
+        },
+        "prior-motion_force_area2": {
+          "endpoint_mm": 2.3277644469924312,
+          "length_mm": 1.7163787219512023
+        }
+      },
+      "ridge_start_mean_mm": {
+        "ridge": [
+          2.2756513888007346,
+          1.695411099248207
+        ],
+        "force-direct": [
+          2.044165569286767,
+          1.4664208830879564
+        ],
+        "force-direct-mix": [
+          2.044165569286767,
+          1.4664208830879564
+        ],
+        "force-physics": [
+          2.018470004778039,
+          1.4444973171225828
+        ],
+        "force-physics-mix": [
+          2.018470004778039,
+          1.4444973171225828
+        ],
+        "spikes-direct": [
+          2.0732471298363113,
+          1.4947710809709143
+        ],
+        "spikes-direct-mix": [
+          2.0732471298363113,
+          1.4947710809709143
+        ],
+        "spikes-physics": [
+          2.0457639871311284,
+          1.4745753356597668
+        ],
+        "spikes-physics-mix": [
+          2.0457639871311284,
+          1.4745753356597668
+        ],
+        "original-ridge": [
+          2.275651460567727,
+          1.695411173784852
+        ],
+        "initial-force-direct": [
+          2.6416933001295355,
+          2.0034584789426444
+        ],
+        "initial-force-physics": [
+          2.5590433304529343,
+          1.8124928134847103
+        ],
+        "initial-spikes-direct": [
+          2.7449738060610076,
+          2.0799685387803377
+        ],
+        "initial-spikes-physics": [
+          2.7200644851170077,
+          1.9649324627940845
+        ]
+      },
+      "paired_trial_intervals": {
+        "force-physics vs original-ridge": {
+          "difference_mm": [
+            -0.25718145578968743,
+            -0.2509138566622701
+          ],
+          "CI95": [
+            [
+              -0.332886210047536,
+              -0.185787645028994
+            ],
+            [
+              -0.3258895484861448,
+              -0.17857126636067705
+            ]
+          ],
+          "better_trials": 59
+        },
+        "force-physics vs initial-force-physics": {
+          "difference_mm": [
+            -0.5405733256748955,
+            -0.3679954963621274
+          ],
+          "CI95": [
+            [
+              -0.7516449356330804,
+              -0.33434057610104384
+            ],
+            [
+              -0.5638833816926765,
+              -0.1822904774043851
+            ]
+          ],
+          "better_trials": 59
+        },
+        "force-physics vs force-direct": {
+          "difference_mm": [
+            -0.025695564508728577,
+            -0.021923565965374096
+          ],
+          "CI95": [
+            [
+              -0.056165551438915606,
+              0.0025591473359768612
+            ],
+            [
+              -0.05815523878097229,
+              0.013584829448729753
+            ]
+          ],
+          "better_trials": 41
+        },
+        "force-physics-mix vs original-ridge": {
+          "difference_mm": [
+            -0.25718145578968743,
+            -0.2509138566622701
+          ],
+          "CI95": [
+            [
+              -0.332886210047536,
+              -0.185787645028994
+            ],
+            [
+              -0.3258895484861448,
+              -0.17857126636067705
+            ]
+          ],
+          "better_trials": 59
+        },
+        "force-physics-mix vs initial-force-physics": {
+          "difference_mm": [
+            -0.5405733256748955,
+            -0.3679954963621274
+          ],
+          "CI95": [
+            [
+              -0.7516449356330804,
+              -0.33434057610104384
+            ],
+            [
+              -0.5638833816926765,
+              -0.1822904774043851
+            ]
+          ],
+          "better_trials": 59
+        },
+        "force-physics-mix vs force-direct-mix": {
+          "difference_mm": [
+            -0.025695564508728577,
+            -0.021923565965374096
+          ],
+          "CI95": [
+            [
+              -0.056165551438915606,
+              0.0025591473359768612
+            ],
+            [
+              -0.05815523878097229,
+              0.013584829448729753
+            ]
+          ],
+          "better_trials": 41
+        },
+        "force-direct vs original-ridge": {
+          "difference_mm": [
+            -0.23148589128095898,
+            -0.22899029069689614
+          ],
+          "CI95": [
+            [
+              -0.29952350216005974,
+              -0.16648092511780163
+            ],
+            [
+              -0.29983728906739787,
+              -0.15852120549371862
+            ]
+          ],
+          "better_trials": 58
+        },
+        "force-direct vs initial-force-direct": {
+          "difference_mm": [
+            -0.5975277308427687,
+            -0.5370375958546875
+          ],
+          "CI95": [
+            [
+              -0.8064062118149213,
+              -0.4010354913077481
+            ],
+            [
+              -0.7285636163174457,
+              -0.3591806756474482
+            ]
+          ],
+          "better_trials": 57
+        },
+        "force-direct-mix vs original-ridge": {
+          "difference_mm": [
+            -0.23148589128095898,
+            -0.22899029069689614
+          ],
+          "CI95": [
+            [
+              -0.29952350216005974,
+              -0.16648092511780163
+            ],
+            [
+              -0.29983728906739787,
+              -0.15852120549371862
+            ]
+          ],
+          "better_trials": 58
+        },
+        "force-direct-mix vs initial-force-direct": {
+          "difference_mm": [
+            -0.5975277308427687,
+            -0.5370375958546875
+          ],
+          "CI95": [
+            [
+              -0.8064062118149213,
+              -0.4010354913077481
+            ],
+            [
+              -0.7285636163174457,
+              -0.3591806756474482
+            ]
+          ],
+          "better_trials": 57
+        },
+        "spikes-physics vs original-ridge": {
+          "difference_mm": [
+            -0.2298874734365985,
+            -0.220835838125085
+          ],
+          "CI95": [
+            [
+              -0.30342730586513866,
+              -0.1639423399068054
+            ],
+            [
+              -0.29201707169640984,
+              -0.15309274563348113
+            ]
+          ],
+          "better_trials": 58
+        },
+        "spikes-physics vs initial-spikes-physics": {
+          "difference_mm": [
+            -0.6743004979858793,
+            -0.4903571271343166
+          ],
+          "CI95": [
+            [
+              -0.8970859044061484,
+              -0.46171568289310655
+            ],
+            [
+              -0.6957272226139265,
+              -0.30365696767081346
+            ]
+          ],
+          "better_trials": 58
+        },
+        "spikes-physics vs spikes-direct": {
+          "difference_mm": [
+            -0.02748314270518334,
+            -0.02019574531114654
+          ],
+          "CI95": [
+            [
+              -0.06855105908869581,
+              0.009423396328221258
+            ],
+            [
+              -0.06298248289988327,
+              0.01841089260670007
+            ]
+          ],
+          "better_trials": 42
+        },
+        "spikes-physics vs force-physics": {
+          "difference_mm": [
+            0.02729398235308912,
+            0.030078018537185218
+          ],
+          "CI95": [
+            [
+              -0.009414128005934694,
+              0.06328207954689596
+            ],
+            [
+              -0.008845907188425465,
+              0.06901115930202789
+            ]
+          ],
+          "better_trials": 32
+        },
+        "spikes-physics-mix vs original-ridge": {
+          "difference_mm": [
+            -0.2298874734365985,
+            -0.220835838125085
+          ],
+          "CI95": [
+            [
+              -0.30342730586513866,
+              -0.1639423399068054
+            ],
+            [
+              -0.29201707169640984,
+              -0.15309274563348113
+            ]
+          ],
+          "better_trials": 58
+        },
+        "spikes-physics-mix vs initial-spikes-physics": {
+          "difference_mm": [
+            -0.6743004979858793,
+            -0.4903571271343166
+          ],
+          "CI95": [
+            [
+              -0.8970859044061484,
+              -0.46171568289310655
+            ],
+            [
+              -0.6957272226139265,
+              -0.30365696767081346
+            ]
+          ],
+          "better_trials": 58
+        },
+        "spikes-physics-mix vs spikes-direct-mix": {
+          "difference_mm": [
+            -0.02748314270518334,
+            -0.02019574531114654
+          ],
+          "CI95": [
+            [
+              -0.06855105908869581,
+              0.009423396328221258
+            ],
+            [
+              -0.06298248289988327,
+              0.01841089260670007
+            ]
+          ],
+          "better_trials": 42
+        },
+        "spikes-physics-mix vs force-physics-mix": {
+          "difference_mm": [
+            0.02729398235308912,
+            0.030078018537185218
+          ],
+          "CI95": [
+            [
+              -0.009414128005934694,
+              0.06328207954689596
+            ],
+            [
+              -0.008845907188425465,
+              0.06901115930202789
+            ]
+          ],
+          "better_trials": 32
+        },
+        "spikes-direct vs original-ridge": {
+          "difference_mm": [
+            -0.20240433073141503,
+            -0.2006400928139384
+          ],
+          "CI95": [
+            [
+              -0.26518274111864865,
+              -0.14404505577023136
+            ],
+            [
+              -0.2671345466082203,
+              -0.13993968413163307
+            ]
+          ],
+          "better_trials": 58
+        },
+        "spikes-direct vs initial-spikes-direct": {
+          "difference_mm": [
+            -0.6717266762246968,
+            -0.5851974578094239
+          ],
+          "CI95": [
+            [
+              -0.8802327616690436,
+              -0.47245839076189106
+            ],
+            [
+              -0.7927908258405576,
+              -0.39570740927518205
+            ]
+          ],
+          "better_trials": 57
+        },
+        "spikes-direct vs force-direct": {
+          "difference_mm": [
+            0.02908156054954388,
+            0.028350197882957662
+          ],
+          "CI95": [
+            [
+              -0.00692651109315874,
+              0.06531695328407516
+            ],
+            [
+              -0.006831413355482996,
+              0.0631342452096539
+            ]
+          ],
+          "better_trials": 28
+        },
+        "spikes-direct-mix vs original-ridge": {
+          "difference_mm": [
+            -0.20240433073141503,
+            -0.2006400928139384
+          ],
+          "CI95": [
+            [
+              -0.26518274111864865,
+              -0.14404505577023136
+            ],
+            [
+              -0.2671345466082203,
+              -0.13993968413163307
+            ]
+          ],
+          "better_trials": 58
+        },
+        "spikes-direct-mix vs initial-spikes-direct": {
+          "difference_mm": [
+            -0.6717266762246968,
+            -0.5851974578094239
+          ],
+          "CI95": [
+            [
+              -0.8802327616690436,
+              -0.47245839076189106
+            ],
+            [
+              -0.7927908258405576,
+              -0.39570740927518205
+            ]
+          ],
+          "better_trials": 57
+        },
+        "spikes-direct-mix vs force-direct-mix": {
+          "difference_mm": [
+            0.02908156054954388,
+            0.028350197882957662
+          ],
+          "CI95": [
+            [
+              -0.00692651109315874,
+              0.06531695328407516
+            ],
+            [
+              -0.006831413355482996,
+              0.0631342452096539
+            ]
+          ],
+          "better_trials": 28
+        }
+      },
+      "ridge_replay_max_mm": 1.1128166104157344e-05
+    },
+    "separate_day": {
+      "forecast_times": 5921,
+      "trials": 786,
+      "initial_mean_mm": {
+        "motion-direct": {
+          "endpoint_mm": 2.747280555621602,
+          "length_mm": 2.129286176292501
+        },
+        "motion-physics": {
+          "endpoint_mm": 2.750415077687962,
+          "length_mm": 2.1099586610250105
+        },
+        "force-direct": {
+          "endpoint_mm": 2.7212034084246435,
+          "length_mm": 2.036493630005105
+        },
+        "force-physics": {
+          "endpoint_mm": 2.742560941405678,
+          "length_mm": 2.0211525768141843
+        },
+        "spikes-direct": {
+          "endpoint_mm": 2.868770505575322,
+          "length_mm": 2.1491069197867665
+        },
+        "spikes-physics": {
+          "endpoint_mm": 2.808945925746239,
+          "length_mm": 2.068864777959316
+        },
+        "prior-stay_put": {
+          "endpoint_mm": 7.391155631453073,
+          "length_mm": 7.391155631453073
+        },
+        "prior-constant_velocity": {
+          "endpoint_mm": 3.7880969781252936,
+          "length_mm": 2.7577571994822994
+        },
+        "prior-motion_force": {
+          "endpoint_mm": 2.126081855281759,
+          "length_mm": 1.527524017146887
+        },
+        "prior-pooled_area2": {
+          "endpoint_mm": 2.1411499306163395,
+          "length_mm": 1.5383825182077133
+        },
+        "prior-constant_mix": {
+          "endpoint_mm": 2.12599629208835,
+          "length_mm": 1.527951113212244
+        },
+        "prior-dynamic_mix": {
+          "endpoint_mm": 2.1260704300299254,
+          "length_mm": 1.5279999154874415
+        }
+      },
+      "ridge_start_mean_mm": {
+        "ridge": [
+          2.1260818731955133,
+          1.52752400386742
+        ],
+        "force-direct": [
+          2.02971006108803,
+          1.4193546429252752
+        ],
+        "force-direct-mix": [
+          2.02971006108803,
+          1.4193546429252752
+        ],
+        "force-physics": [
+          2.0218975067931835,
+          1.4115076250023708
+        ],
+        "force-physics-mix": [
+          2.0218975067931835,
+          1.4115076250023708
+        ],
+        "spikes-direct": [
+          2.038184198693842,
+          1.423592900925684
+        ],
+        "spikes-direct-mix": [
+          2.038184198693842,
+          1.423592900925684
+        ],
+        "spikes-physics": [
+          2.0322021500990597,
+          1.4194895794481395
+        ],
+        "spikes-physics-mix": [
+          2.0322021500990597,
+          1.4194895794481395
+        ],
+        "original-ridge": [
+          2.126081855281757,
+          1.5275240171468876
+        ],
+        "initial-force-direct": [
+          2.7212034084246457,
+          2.036493630005106
+        ],
+        "initial-force-physics": [
+          2.74256094140568,
+          2.021152576814185
+        ],
+        "initial-spikes-direct": [
+          2.8687705055753225,
+          2.149106919786765
+        ],
+        "initial-spikes-physics": [
+          2.8089459257462415,
+          2.068864777959313
+        ]
+      },
+      "paired_trial_intervals": {
+        "force-physics vs original-ridge": {
+          "difference_mm": [
+            -0.10418434848857536,
+            -0.11601639214451605
+          ],
+          "CI95": [
+            [
+              -0.1268293360369394,
+              -0.08052124916585635
+            ],
+            [
+              -0.14019457350108938,
+              -0.09041188695785458
+            ]
+          ],
+          "better_trials": 521
+        },
+        "force-physics vs initial-force-physics": {
+          "difference_mm": [
+            -0.7206634346124937,
+            -0.6096449518118133
+          ],
+          "CI95": [
+            [
+              -0.7890697112044674,
+              -0.6505380201319186
+            ],
+            [
+              -0.6737988824957468,
+              -0.5463758402657768
+            ]
+          ],
+          "better_trials": 621
+        },
+        "force-physics vs force-direct": {
+          "difference_mm": [
+            -0.007812554294845373,
+            -0.007847017922902818
+          ],
+          "CI95": [
+            [
+              -0.019603539276581473,
+              0.004252021057097103
+            ],
+            [
+              -0.019584023162866972,
+              0.004084379946209823
+            ]
+          ],
+          "better_trials": 417
+        },
+        "force-physics-mix vs original-ridge": {
+          "difference_mm": [
+            -0.10418434848857536,
+            -0.11601639214451605
+          ],
+          "CI95": [
+            [
+              -0.1268293360369394,
+              -0.08052124916585635
+            ],
+            [
+              -0.14019457350108938,
+              -0.09041188695785458
+            ]
+          ],
+          "better_trials": 521
+        },
+        "force-physics-mix vs initial-force-physics": {
+          "difference_mm": [
+            -0.7206634346124937,
+            -0.6096449518118133
+          ],
+          "CI95": [
+            [
+              -0.7890697112044674,
+              -0.6505380201319186
+            ],
+            [
+              -0.6737988824957468,
+              -0.5463758402657768
+            ]
+          ],
+          "better_trials": 621
+        },
+        "force-physics-mix vs force-direct-mix": {
+          "difference_mm": [
+            -0.007812554294845373,
+            -0.007847017922902818
+          ],
+          "CI95": [
+            [
+              -0.019603539276581473,
+              0.004252021057097103
+            ],
+            [
+              -0.019584023162866972,
+              0.004084379946209823
+            ]
+          ],
+          "better_trials": 417
+        },
+        "force-direct vs original-ridge": {
+          "difference_mm": [
+            -0.09637179419372993,
+            -0.10816937422161302
+          ],
+          "CI95": [
+            [
+              -0.11912106566290703,
+              -0.0736087246417886
+            ],
+            [
+              -0.13173771353449076,
+              -0.08423139384848895
+            ]
+          ],
+          "better_trials": 507
+        },
+        "force-direct vs initial-force-direct": {
+          "difference_mm": [
+            -0.6914933473366143,
+            -0.6171389870798305
+          ],
+          "CI95": [
+            [
+              -0.759302885188285,
+              -0.6261612104961909
+            ],
+            [
+              -0.681984100834568,
+              -0.5535329209376658
+            ]
+          ],
+          "better_trials": 617
+        },
+        "force-direct-mix vs original-ridge": {
+          "difference_mm": [
+            -0.09637179419372993,
+            -0.10816937422161302
+          ],
+          "CI95": [
+            [
+              -0.11912106566290703,
+              -0.0736087246417886
+            ],
+            [
+              -0.13173771353449076,
+              -0.08423139384848895
+            ]
+          ],
+          "better_trials": 507
+        },
+        "force-direct-mix vs initial-force-direct": {
+          "difference_mm": [
+            -0.6914933473366143,
+            -0.6171389870798305
+          ],
+          "CI95": [
+            [
+              -0.759302885188285,
+              -0.6261612104961909
+            ],
+            [
+              -0.681984100834568,
+              -0.5535329209376658
+            ]
+          ],
+          "better_trials": 617
+        },
+        "spikes-physics vs original-ridge": {
+          "difference_mm": [
+            -0.09387970518270078,
+            -0.10803443769874815
+          ],
+          "CI95": [
+            [
+              -0.11398879167537515,
+              -0.07354312097317021
+            ],
+            [
+              -0.12860393113159346,
+              -0.0870048286637594
+            ]
+          ],
+          "better_trials": 514
+        },
+        "spikes-physics vs initial-spikes-physics": {
+          "difference_mm": [
+            -0.7767437756471808,
+            -0.6493751985111775
+          ],
+          "CI95": [
+            [
+              -0.8511536753258202,
+              -0.7027926796264915
+            ],
+            [
+              -0.7160733811585633,
+              -0.5845128144896544
+            ]
+          ],
+          "better_trials": 633
+        },
+        "spikes-physics vs spikes-direct": {
+          "difference_mm": [
+            -0.005982048594784103,
+            -0.004103321477543879
+          ],
+          "CI95": [
+            [
+              -0.01801979782793032,
+              0.005892872012663342
+            ],
+            [
+              -0.015572313272767131,
+              0.007348536847733442
+            ]
+          ],
+          "better_trials": 392
+        },
+        "spikes-physics vs force-physics": {
+          "difference_mm": [
+            0.010304643305874593,
+            0.007981954445767681
+          ],
+          "CI95": [
+            [
+              -0.0036978877047264638,
+              0.023467120716646278
+            ],
+            [
+              -0.006519604612288014,
+              0.02119315884711963
+            ]
+          ],
+          "better_trials": 355
+        },
+        "spikes-physics-mix vs original-ridge": {
+          "difference_mm": [
+            -0.09387970518270078,
+            -0.10803443769874815
+          ],
+          "CI95": [
+            [
+              -0.11398879167537515,
+              -0.07354312097317021
+            ],
+            [
+              -0.12860393113159346,
+              -0.0870048286637594
+            ]
+          ],
+          "better_trials": 514
+        },
+        "spikes-physics-mix vs initial-spikes-physics": {
+          "difference_mm": [
+            -0.7767437756471808,
+            -0.6493751985111775
+          ],
+          "CI95": [
+            [
+              -0.8511536753258202,
+              -0.7027926796264915
+            ],
+            [
+              -0.7160733811585633,
+              -0.5845128144896544
+            ]
+          ],
+          "better_trials": 633
+        },
+        "spikes-physics-mix vs spikes-direct-mix": {
+          "difference_mm": [
+            -0.005982048594784103,
+            -0.004103321477543879
+          ],
+          "CI95": [
+            [
+              -0.01801979782793032,
+              0.005892872012663342
+            ],
+            [
+              -0.015572313272767131,
+              0.007348536847733442
+            ]
+          ],
+          "better_trials": 392
+        },
+        "spikes-physics-mix vs force-physics-mix": {
+          "difference_mm": [
+            0.010304643305874593,
+            0.007981954445767681
+          ],
+          "CI95": [
+            [
+              -0.0036978877047264638,
+              0.023467120716646278
+            ],
+            [
+              -0.006519604612288014,
+              0.02119315884711963
+            ]
+          ],
+          "better_trials": 355
+        },
+        "spikes-direct vs original-ridge": {
+          "difference_mm": [
+            -0.08789765658791658,
+            -0.10393111622120439
+          ],
+          "CI95": [
+            [
+              -0.10940347357944001,
+              -0.06704291131138665
+            ],
+            [
+              -0.12539256550077008,
+              -0.08226476463628231
+            ]
+          ],
+          "better_trials": 491
+        },
+        "spikes-direct vs initial-spikes-direct": {
+          "difference_mm": [
+            -0.8305863068814798,
+            -0.7255140188610832
+          ],
+          "CI95": [
+            [
+              -0.9022403967114208,
+              -0.7605551581582856
+            ],
+            [
+              -0.7898444875310164,
+              -0.6602326460165028
+            ]
+          ],
+          "better_trials": 649
+        },
+        "spikes-direct vs force-direct": {
+          "difference_mm": [
+            0.008474137605813304,
+            0.004238258000408759
+          ],
+          "CI95": [
+            [
+              -0.0026918157310530768,
+              0.01940384738758817
+            ],
+            [
+              -0.006832137405586892,
+              0.015441035560985939
+            ]
+          ],
+          "better_trials": 366
+        },
+        "spikes-direct-mix vs original-ridge": {
+          "difference_mm": [
+            -0.08789765658791658,
+            -0.10393111622120439
+          ],
+          "CI95": [
+            [
+              -0.10940347357944001,
+              -0.06704291131138665
+            ],
+            [
+              -0.12539256550077008,
+              -0.08226476463628231
+            ]
+          ],
+          "better_trials": 491
+        },
+        "spikes-direct-mix vs initial-spikes-direct": {
+          "difference_mm": [
+            -0.8305863068814798,
+            -0.7255140188610832
+          ],
+          "CI95": [
+            [
+              -0.9022403967114208,
+              -0.7605551581582856
+            ],
+            [
+              -0.7898444875310164,
+              -0.6602326460165028
+            ]
+          ],
+          "better_trials": 649
+        },
+        "spikes-direct-mix vs force-direct-mix": {
+          "difference_mm": [
+            0.008474137605813304,
+            0.004238258000408759
+          ],
+          "CI95": [
+            [
+              -0.0026918157310530768,
+              0.01940384738758817
+            ],
+            [
+              -0.006832137405586892,
+              0.015441035560985939
+            ]
+          ],
+          "better_trials": 366
+        }
+      },
+      "ridge_replay_max_mm": 1.544430499933469e-05
+    }
+  },
+  "full_native_0.1_optimizer_updates": 0,
+  "reading_the_results": {
+    "metric_order": [
+      "planar endpoint error in mm",
+      "absolute error in displacement length in mm"
+    ],
+    "applies_to": [
+      "ridge_start_mean_mm",
+      "difference_mm",
+      "CI95"
+    ],
+    "CI95_axes": [
+      "metric in the order above",
+      "lower then upper bound of the 95% trial-bootstrap interval"
+    ],
+    "difference_sign": "First named method minus second. Negative values indicate less error. Trials receive equal weight.",
+    "better_trials": "Number of trials with a smaller planar endpoint error for the first named method.",
+    "ridge_replay_max_mm": "Largest absolute coordinate difference between the recomputed starting linear forecast and its archived forecast, by recording day.",
+    "mujoco_replay": "Independently replaying the corrected physics trajectories in MuJoCo gave a maximum coordinate difference of 0.00001263 mm (rounded upward). This separate comparison checks the simulated trajectories."
+  }
+}
