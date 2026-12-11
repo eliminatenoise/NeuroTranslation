@@ -33,8 +33,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "5e376c87622335219ab1eac3559a7b4142d9a00b52e94e3f46a477f7255f172e",
-      "bytes": 151460
+      "sha256": "8ac26865797c205e8fe2bffbfc476a07f6e7e6db0cb9ba29a87be7c3d5c45a5c",
+      "bytes": 151482
     },
     {
       "path": "benchmarks/README.md",
@@ -7038,8 +7038,8 @@
     },
     {
       "path": "docs/previews/neurosurge/manifest.json",
-      "bytes": 202706,
-      "sha256": "5bc42a8f6b2589b4ed12faf9b03ce25674d6ee8b078813b523eb709251a460e5"
+      "bytes": 203231,
+      "sha256": "1f4d272b4ec163913e5050243031bf891c12dc936af207b3b765c2d5365dc4d9"
     },
     {
       "path": "docs/previews/neurosurge/media/game-view.webp",
@@ -22323,8 +22323,8 @@
     },
     {
       "path": "tools/front-pages/templates/README.md",
-      "bytes": 173919,
-      "sha256": "1ca6984c82370429c0bddb835799043b43418bfd0abe93cb89683f9f87b47d04"
+      "bytes": 173941,
+      "sha256": "ca0b24c0a96a2f36ea58d1f43748a35f7a887cb92d3d4c30c38d25efebbbe68e"
     },
     {
       "path": "tools/front-pages/templates/benchmarks-README.md",
@@ -22473,7 +22473,7 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "115e2e963cb9f06566bdfa3a4ee5db853d8d457f",
+  "previous_public_commit": "54a537deebe6cc4cb874ca12c157b1eedc71834a",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
@@ -22650,8 +22650,11 @@
     "preserved_other_rows": true,
     "latest_change_paths": [
       "EXPERIMENTAL-PREVIEWS.json",
-      "docs/projects/index.html",
-      "docs/projects/technical.html"
+      "README.md",
+      "docs/previews/neurosurge/manifest.json",
+      "docs/previews/neurosurge/scene/src/joint/grasp-load/viewer.mjs",
+      "docs/previews/neurosurge/scene/src/joint/pressure-pad/viewer.mjs",
+      "tools/front-pages/templates/README.md"
     ]
   },
   "paper_content": {
@@ -24961,5 +24964,26 @@
       "sha256": "c6615389b172eb074e36c3eab7e5914ca3a99c4b3836fa256ef48d17b4887044"
     },
     "scope": "The viewer replays 188,074 silicone actuator observations from 22 designs. Interpolated simulation covers 91,361 of those observations. Elsewhere the blend uses the measured-data curve. The comparison reused the development designs."
+  },
+  "recording_viewers": {
+    "version": "neurotranslate-recording-viewers-20261212",
+    "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neurotranslate-recording-viewers-20261212",
+    "checksums": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurotranslate-recording-viewers-20261212/SHA256SUMS",
+    "assets": [
+      {
+        "file": "NeuroTranslate-Grasp-Viewer.zip",
+        "url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurotranslate-recording-viewers-20261212/NeuroTranslate-Grasp-Viewer.zip",
+        "bytes": 644695,
+        "sha256": "3b29fa04759c531f5a2bf41448879fd487358428b88072192d1d1d27b90e7528",
+        "entries": 35
+      },
+      {
+        "file": "NeuroTranslate-Pressure-Pad-Viewer.zip",
+        "url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurotranslate-recording-viewers-20261212/NeuroTranslate-Pressure-Pad-Viewer.zip",
+        "bytes": 121964,
+        "sha256": "a079f2fd53e162297890c991b99a525637f1437f1f53b021da3c2327e43afc6b",
+        "entries": 30
+      }
+    ]
   }
 }

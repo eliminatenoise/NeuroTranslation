@@ -50,11 +50,11 @@ Read [NeuroTranslation](https://eliminatenoise.github.io/Papers-and-Publications
 
 [Forecast hand movement in daily tasks](models/myoki-hand/) · [Download both checkpoints](https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/models/myoki-hand.zip) · [See the test results](models/myoki-hand/TECHNICAL.md)
 
-[Compare pad pressure from two camera views](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/pressure-pad/) · [Run or train the model](models/pressure-pad/) · [Download the offline study](https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-touch-pressure-20261204/NeuroTranslate-Pressure-Pad-Viewer.zip)
+[Compare pad pressure from two camera views](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/pressure-pad/) · [Run or train the model](models/pressure-pad/) · [Download the offline study](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurotranslate-recording-viewers-20261212/NeuroTranslate-Pressure-Pad-Viewer.zip)
 
 [Compare camera movement and measured touch](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/camera-contact/) · [Run or refit the model](models/camera-contact/) · [Download the offline viewer](https://github.com/eliminatenoise/NeuroTranslation/releases/download/recorded-viewer-controls-20261203/NeuroTranslate-Camera-Contact-Viewer.zip)
 
-[Compare finger movement, grip force and bottle height](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grasp-load/) · [Run the model](models/grasp-load/) · [Download the offline viewer](https://github.com/eliminatenoise/NeuroTranslation/releases/download/grasp-load-2026-11-30/NeuroTranslate-Grasp-Viewer.zip)
+[Compare finger movement, grip force and bottle height](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grasp-load/) · [Run the model](models/grasp-load/) · [Download the offline viewer](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurotranslate-recording-viewers-20261212/NeuroTranslate-Grasp-Viewer.zip)
 
 [Finger movement and pressing force](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/untimed-hand/) · [Run the compact hand model](models/continuous-hand/) · [Download the offline hand viewer](https://github.com/eliminatenoise/NeuroTranslation/releases/download/continuous-hand-2026-11-30/NeuroTranslate-Continuous-Hand-Viewer.zip)
 

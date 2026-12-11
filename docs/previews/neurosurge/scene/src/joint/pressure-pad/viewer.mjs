@@ -37,13 +37,30 @@ function table(title,r){
   for(let y=0;y<5;y++){const row=e.insertRow();for(let x=0;x<8;x++){const i=y*8+x;row.insertCell().textContent=pressure(r[2+i],i).toFixed(2);}}
   return e;
 }
+function clearPhoto(){
+  const hand=by('hand');
+  hand.getContext('2d').clearRect(0,0,hand.width,hand.height);
+  delete hand.dataset.frame;delete hand.dataset.view;
+}
 function sheet(url){
-  if(!photos.has(url))photos.set(url,new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error('A recorded photograph could not be opened.'));i.src=new URL(url,import.meta.url);}));
+  if(!photos.has(url)){
+    const request=new Promise((ok,no)=>{
+      const i=new Image();
+      i.onload=()=>ok(i);
+      i.onerror=i.onabort=()=>no(Error('A recorded photograph could not be opened.'));
+      i.src=new URL(url,import.meta.url);
+    });
+    photos.set(url,request);
+    request.catch(()=>{if(photos.get(url)===request)photos.delete(url);});
+  }
   return photos.get(url);
 }
 async function draw(){
-  if(!chosen||!record)return;
-  const id=++generation,item=chosen,v=Number(by('view').value),vi=item.views.indexOf(v),mode=by('mode').value,mi=modes.indexOf(mode);
+  if(!chosen)return;
+  const item=chosen,v=Number(by('view').value);
+  by('rig-file').href=item.rig_file;rig.set(item.rig,v);
+  if(!record)return;
+  const id=++generation,vi=item.views.indexOf(v),mode=by('mode').value,mi=modes.indexOf(mode);
   const t=Number(by('time').value),hz=Number(by('lead').value),lead=hz===1?0:1;
   const frame=item.frames[t],truth=record.truth.subarray(42*(t*2+lead),42*(t*2+lead+1));
   const offset=42*(((t*2+lead)*item.views.length+vi)*modes.length+mi),forecast=record.predictions.subarray(offset,offset+42);
@@ -57,7 +74,7 @@ async function draw(){
   map(by('forecast-map'),forecast);map(by('measured-map'),revealed?truth:null);
   by('measured-map').setAttribute('aria-label',revealed?'Measured pressure in forty pad regions':'Later measured pressure is hidden until revealed');
   by('tables').replaceChildren(table('Forecast',forecast));if(revealed)by('tables').append(table('Measured',truth));
-  by('rig-file').href=item.rig_file;rig.set(item.rig,v);
+  clearPhoto();by('status').textContent='';
   try{
     const photo=await sheet(item.photos[vi]);if(id!==generation)return;
     const canvas=by('hand'),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
@@ -70,10 +87,13 @@ async function draw(){
 async function choose(){
   const id=++generation;chosen=cases.find(c=>c.id===by('case').value);record=null;revealed=false;
   by('status').textContent='';by('reveal').disabled=true;by('estimate').textContent='—';by('probability').textContent='—';by('later').textContent='Hidden';
-  by('hand').getContext('2d').clearRect(0,0,by('hand').width,by('hand').height);by('tables').replaceChildren();
+  clearPhoto();by('tables').replaceChildren();
+  by('clock').textContent=by('context').textContent=by('input-summary').textContent='';
+  by('reveal').textContent='Reveal later measurement';by('reveal').setAttribute('aria-pressed','false');
+  by('measured-map').setAttribute('aria-label','Later measured pressure is hidden until revealed');
   for(const name of ['forecast-map','measured-map'])by(name).getContext('2d').clearRect(0,0,by(name).width,by(name).height);
   by('view').replaceChildren(...chosen.views.map(v=>new Option('Camera '+v+(v===3?' · reserved view':''),String(v))));
-  by('time').max=String(chosen.frames.length-1);by('time').value=String(chosen.initial_sample);
+  by('time').max=String(chosen.frames.length-1);by('time').value=String(chosen.initial_sample);draw();
   try{
     if(!loaded.has(chosen.id)){
       const response=await fetch(new URL(chosen.readings,import.meta.url));if(!response.ok)throw Error('The recorded readings could not be opened.');

@@ -7,6 +7,7 @@ const el = id => document.getElementById(id);
 const markers = markerView(el('markers'));
 const text = (v,places) => Number.isFinite(v) ? v.toFixed(places) : 'Missing';
 const evidence = new URLSearchParams(location.search);
+let requestedBin = evidence.get('bin');
 let engine, recording, forecast, later = false, inGame = false, drawing, version = 0, configured = false;
 
 function selected(){
@@ -54,27 +55,55 @@ function render(){
   el('play-measured').disabled=!later;
   el('practice').disabled=!later||![1,2,3,4].every(i=>Number.isFinite(now.values[i])&&Number.isFinite(ref?.values[i]));
 }
+const opening=el('status').textContent, revealLabel=el('reveal').textContent;
+const views=document.querySelector('.views');
+function clearMeasurement(){
+  recording=forecast=null;later=false;
+  el('time').textContent=el('flow-ground').textContent=el('marker-caption').textContent='';
+  el('digits').replaceChildren();el('world-readings').replaceChildren();
+  views.hidden=el('world').hidden=el('game').hidden=true;
+  el('reveal').textContent=revealLabel;el('reveal').setAttribute('aria-pressed','false');
+  for(const key of ['issue','reveal','play-forecast','play-measured','practice'])el(key).disabled=true;
+}
+const requests=new Map();
+function requestCase(id){
+  if(!requests.has(id))requests.set(id,openCase(id).finally(()=>requests.delete(id)));
+  return requests.get(id);
+}
 async function update(newCase=false){
-  const token=++version;later=false;forecast=null;el('reveal').disabled=true;
-  const id=el('recording').value;
+  const token=++version, id=el('recording').value;
+  if(!engine)return;
   try{
-    const rec=await openCase(id);
+    newCase ||= recording?.meta.id!==id;
+    if(newCase){
+      clearMeasurement();
+      el('status').textContent=opening;
+    }
+    const rec=newCase?await requestCase(id):recording;
     if(token!==version)return;
-    recording=rec;
     const max=9+5*Math.floor((rec.meta.bins-1-LEADS[Number(el('lead').value)]-9)/5);
     if(max<9)throw Error('This recording is too short for the selected forecast.');
     el('issue').max=String(max);
     if(newCase) {
-      const requested=Number(evidence.get('bin'));
-      el('issue').value=String(!configured&&evidence.has('bin')&&requested>=9&&requested<=max&&(requested-9)%5===0?requested:9+5*Math.floor((max-9)/15));
+      const requested=Number(requestedBin);
+      const sameCase=!evidence.has('id')||evidence.get('id')===id;
+      const valid=!configured&&sameCase&&requestedBin!==null&&requested>=9&&requested<=max&&(requested-9)%5===0;
+      el('issue').value=String(valid?requested:9+5*Math.floor((max-9)/15));
     }
     const s=selected();
     if(!validate(s,rec.meta))throw Error('Choose a time within the recorded movement.');
-    forecast=forecastAt(engine,rec,s);configured=true;el('reveal').disabled=false;
+    later=false;
+    forecast=forecastAt(engine,rec,s);recording=rec;
+    views.hidden=el('issue').disabled=el('reveal').disabled=el('play-forecast').disabled=false;
     el('status').textContent='Volunteer '+rec.meta.person+' · '+rec.meta.side+' hand · repetition '+rec.meta.repetition+
         '. The forecast uses readings through '+((s.bin+1)*.05).toFixed(2)+' s.';
     render();send({type:'ns-grasp-load-selection',selection:s});
-  }catch(error){if(token===version)el('status').textContent=error.message;}
+    if(!configured){configured=true;send('ns-grasp-load-ready');}
+  }catch(error){
+    if(token!==version)return;
+    clearMeasurement();
+    el('status').textContent=error.message;
+  }
 }
 async function anatomy(){
   const urls=[new URL('anatomy.json',bones),new URL('anatomy.bin',bones),rigFile];
@@ -94,9 +123,9 @@ for(const [id,options] of [['mode',INPUTS],['method',METHODS]]){
 }
 el('mode').value='paired';
 for(const id of ['mode','method','lead','context','world-mode'])el(id).addEventListener('change',()=>update());
-el('recording').addEventListener('change',()=>update(true));
+el('recording').addEventListener('change',()=>{requestedBin=null;return update(true);});
 el('issue').addEventListener('input',()=>update());
-el('reveal').addEventListener('click',()=>{later=!later;render();});
+el('reveal').addEventListener('click',()=>{if(forecast){later=!later;render();}});
 for(const [key,play] of [['play-forecast','forecast'],['play-measured','measured'],['practice','practice']]){
   el(key).addEventListener('click',()=>{
     if(inGame&&forecast&&(play==='forecast'||later))send({type:'ns-grasp-load-play',selection:selected(),play});
@@ -105,17 +134,17 @@ for(const [key,play] of [['play-forecast','forecast'],['play-measured','measured
 addEventListener('message',event=>{
   if(event.source!==parent||event.origin!==location.origin)return;
   if(event.data==='ns-grasp-load-game'){inGame=true;render();}
-  if(event.data?.type==='ns-grasp-load-error')el('status').textContent=event.data.message;
+  if(forecast&&event.data?.type==='ns-grasp-load-error')el('status').textContent=event.data.message;
 });
 try{
-  const list=await catalogue();
-  for(const r of list.examples)el('recording').add(new Option(r.object+' · '+r.side+' hand',r.id));
-  for(const id of ['recording','mode','method','lead']){
-    const key=id==='recording'?'id':id,value=evidence.get(key);
+  for(const [id,key] of [['mode','mode'],['method','method'],['lead','lead']]){
+    const value=evidence.get(key);
     if([...el(id).options].some(o=>o.value===value))el(id).value=value;
   }
   el('context').checked=evidence.get('context')==='true';
+  const list=await catalogue();
+  for(const r of list.examples)el('recording').add(new Option(r.object+' · '+r.side+' hand',r.id));
+  if(list.examples.some(r=>r.id===evidence.get('id')))el('recording').value=evidence.get('id');
   engine=await openEngine();await update(true);
-  send('ns-grasp-load-ready');
   await anatomy().catch(error=>{el('anatomy').parentElement.querySelector('figcaption').append(' '+error.message);});
 }catch(error){el('status').textContent=error.message;}

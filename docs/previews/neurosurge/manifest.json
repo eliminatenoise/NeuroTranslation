@@ -2947,8 +2947,8 @@
     },
     {
       "path": "scene/src/joint/grasp-load/viewer.mjs",
-      "bytes": 7129,
-      "sha256": "dca5b0a090de2a2d08e2ebc16e0c2e63d95c15130edbf4524b420300d88cb287"
+      "bytes": 8439,
+      "sha256": "a0dd9aa9257baa40f82c70f7490bbc5c276ab2578c16c6f0634ac919ff641b8c"
     },
     {
       "path": "scene/src/joint/grasp-panel.mjs",
@@ -3646,8 +3646,8 @@
     },
     {
       "path": "scene/src/joint/pressure-pad/viewer.mjs",
-      "sha256": "a5831fdc608fc7d91064c4a35dfdeab5f30fe78322d053315ee600beed5be5b3",
-      "bytes": 6827
+      "sha256": "276b9b8d6ee43baacf5386ad4a0209bdd509ef46ab233f45a547710caf4bc8aa",
+      "bytes": 7449
     },
     {
       "path": "scene/src/joint/route.mjs",
@@ -4946,8 +4946,13 @@
       "sha256": "c72a2ac80054af0a15c7e209fd58812ce441d7bf828b647b0265e8e60a652b92"
     },
     "viewer": {
-      "bytes": 644375,
-      "sha256": "6f38e4c0d119bdc21b92721ba260d84f45156d6511747d25b9dd9b615a13ee40"
+      "version": "neurotranslate-recording-viewers-20261212",
+      "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neurotranslate-recording-viewers-20261212",
+      "checksums": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurotranslate-recording-viewers-20261212/SHA256SUMS",
+      "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurotranslate-recording-viewers-20261212/NeuroTranslate-Grasp-Viewer.zip",
+      "bytes": 644695,
+      "sha256": "3b29fa04759c531f5a2bf41448879fd487358428b88072192d1d1d27b90e7528",
+      "entries": 35
     }
   },
   "camera_contact": {
@@ -5009,12 +5014,12 @@
     "study": "scene/src/joint/pressure-pad/index.html",
     "screen_target": "scene/src/camera/target.mjs",
     "standalone_viewer": {
-      "version": "movement-mirror-touch-pressure-20261204",
-      "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/movement-mirror-touch-pressure-20261204",
-      "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-touch-pressure-20261204/NeuroTranslate-Pressure-Pad-Viewer.zip",
-      "checksums": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/movement-mirror-touch-pressure-20261204/SHA256SUMS",
-      "sha256": "f077e4d67011be63f82b10f3eb0d5d05fe9d561b1bac803ebe00fa9621fa55c2",
-      "bytes": 121813,
+      "version": "neurotranslate-recording-viewers-20261212",
+      "release": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neurotranslate-recording-viewers-20261212",
+      "checksums": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurotranslate-recording-viewers-20261212/SHA256SUMS",
+      "download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurotranslate-recording-viewers-20261212/NeuroTranslate-Pressure-Pad-Viewer.zip",
+      "bytes": 121964,
+      "sha256": "a079f2fd53e162297890c991b99a525637f1437f1f53b021da3c2327e43afc6b",
       "entries": 30
     }
   },
