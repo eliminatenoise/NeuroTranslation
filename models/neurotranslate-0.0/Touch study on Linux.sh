@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
-cd -P -- "$(dirname -- "$0")"
-exec /bin/sh "./Demo on Linux.sh" --touch "$@"
+root=$(CDPATH='' cd -P -- "$(dirname -- "$0")" && pwd)
+exec /bin/sh "$root/Demo on Linux.sh" --touch "$@"

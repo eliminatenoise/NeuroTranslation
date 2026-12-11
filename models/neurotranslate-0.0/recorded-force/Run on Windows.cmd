@@ -1,10 +1,9 @@
 @echo off
 setlocal
-cd /d "%~dp0"
 if defined PYTHON (
-  "%PYTHON%" -B forecast.py %*
+  "%PYTHON%" -B "%~dp0forecast.py" %*
 ) else (
-  py -3 -B forecast.py %*
+  py -3 -B "%~dp0forecast.py" %*
 )
 set "RESULT=%errorlevel%"
 if "%~1"=="" pause

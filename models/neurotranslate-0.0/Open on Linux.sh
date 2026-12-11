@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")"
-exec xdg-open "$(pwd -P)/results.html"
+root=$(CDPATH='' cd -P -- "$(dirname -- "$0")" && pwd -P) || exit 1
+exec xdg-open "$root/results.html"

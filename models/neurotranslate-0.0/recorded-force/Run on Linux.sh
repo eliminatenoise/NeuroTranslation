@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
-cd -P -- "$(dirname -- "$0")"
-exec "${PYTHON:-python3}" -B forecast.py "$@"
+root=$(CDPATH='' cd -P -- "$(dirname -- "$0")" && pwd)
+exec "${PYTHON:-python3}" -B "$root/forecast.py" "$@"
