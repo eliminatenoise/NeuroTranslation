@@ -6,6 +6,8 @@ During training, the proposed model links neural activity, muscle activity, moti
 
 Hochberg and colleagues demonstrated brain-controlled reach and grasp with robotic arms in 2012. NDT3 predicts movement-related signals across recordings from the brain. μSim trains controllers with sensory feedback from a simulated body. NeuroTranslate’s proposed test is whether the same intended action succeeds on unfamiliar biological or artificial anatomy. The first studies address narrower questions. One tested simulated training examples for walking. Another corrected commands in a simulated arm replay. The camera demo below predicts visible movement on animals with different body shapes. [Hochberg et al.](https://www.nature.com/articles/nature11076) · [NDT3](https://papers.nips.cc/paper_files/paper/2025/file/a00000e6a2208172700510bcd69d48e9-Paper-Conference.pdf) · [μSim](https://pubmed.ncbi.nlm.nih.gov/38405828/)
 
+A compact model now advances a simulated handle through five 20 ms steps during fitting and playback. Change a recorded input or the virtual mass and compare the forecast with Han’s measured path. [Open the handle dynamics experiment](https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/).
+
 ## Start here
 
 ### [Compare movements across body shapes](https://eliminatenoise.github.io/NeuroTranslation/first-use-body/)

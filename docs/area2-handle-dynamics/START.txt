@@ -1,0 +1,15 @@
+NEUROTRANSLATE / HANDLE DYNAMICS
+
+Extract the full ZIP before opening it. On Windows use Open on Windows.cmd.
+On macOS use Open on macOS.command. On Linux use Open on Linux.sh. Opening
+index.html in your browser also works. The model, its weights and the four
+recorded fitting excerpts are in this folder. The simulation runs offline.
+
+Select a trial. The amber path is recorded movement. The green path is the
+model's forecast. Use Replay or the 20 ms slider to choose an instant.
+Change the last X-force input to issue a new forecast. To keep the commands
+and change the simulation, adjust mass or damping, or switch the drive off.
+Reset experiment restores the fitted model on the selected trial.
+
+Read simple.html for a walkthrough, technical.html for the equations and
+historical comparisons, and reuse.html for the recording credits and licence.

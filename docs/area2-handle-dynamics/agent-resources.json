@@ -1,0 +1,20 @@
+{
+  "title": "NeuroTranslate handle dynamics",
+  "entry": "index.html",
+  "simple": "simple.html",
+  "technical": "technical.html",
+  "reuse": "reuse.html",
+  "offline_instructions": "START.txt",
+  "source": "https://doi.org/10.48324/dandi.000127/0.220113.0359",
+  "data_licence": "CC-BY-4.0",
+  "implementation_licence": "CC0-1.0",
+  "example_scope": "Four recorded fitting windows from Han on 2017-12-07",
+  "experiment": "Five simulated planar movement steps of 20 ms from measured handle position and prior velocity",
+  "load_order": ["model-weights.js", "examples.js", "handle-dynamics.js"],
+  "examples_global": "HandleDynamicsExamples",
+  "inference": "HandleDynamics.predict",
+  "simulation": "HandleDynamics.rollout",
+  "output_shape": [5, 2],
+  "output_units": "mm relative to the measured issue position, in original X/Y order",
+  "defaults": {"family":"ridge-start","inputs":"force","lastForceXDeltaN":0,"massKg":1,"dampingScale":1,"driveEnabled":true}
+}

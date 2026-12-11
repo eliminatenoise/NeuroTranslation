@@ -1,5 +1,7 @@
 # Hand movement from motion, force and sensory cortex
 
+The handle dynamics experiment runs a fitted compact transformer and a planar simulator. Compare the recorded reach with the model’s next five points, change the mass or replace one force input. [Run the experiment](https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/) · [Download the offline ZIP](https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/NeuroTranslate-handle-dynamics.zip) · [Technical results](https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/technical.html)
+
 The same recording also supports a forecast in the other direction. Adding hand position and handle force helped predict which recorded unit in sensory cortex fired next in 58 of 74 later trials. [Try the next-spike forecast](https://eliminatenoise.github.io/NeuroTranslation/area2-next-spike/) · [Simple](next-spike/README.md) · [Technical](next-spike/TECHNICAL.md)
 
 The [separate-day test](separate-day/) compares fixed and adaptive blends of the motion and force forecast and the forecast that also uses Area 2.
