@@ -7,20 +7,33 @@
 <p id="status" role="status"></p>
 <section id="setup" aria-labelledby="setup-title">
 <h2 id="setup-title">Open the joint demo</h2>
-<p>The model runs in Python on your computer. The launcher opens the controls in your browser.</p>
+<div id="file-links" hidden>
+<p><a href="../cervical/index.html">Try a separate neck voltage example without Python</a> · <a href="../README.md">Setup and replay instructions (README.md)</a> · <a href="../results.html">All forecasts</a></p>
+<details id="terminal-help"><summary>Install NumPy or replay a saved input</summary>
+<p>Open a terminal in the extracted <strong>neurotranslate-0.0</strong> folder, beside <code>predict.py</code>. Use Python 3.10 or later. If your command is <code>py -3</code> or <code>python3</code>, use it in place of <code>python</code> throughout.</p>
+<p>If you need NumPy, run the following command. Installation may need an internet connection.</p>
+<p><code>python -m pip install numpy</code></p>
+<p>To repeat a forecast, use the model that made it. If your file is beside <code>predict.py</code>, replace <code>my input.json</code> with its name. Otherwise enter its full path. Keep the quotation marks.</p>
+<p><strong>Demo</strong><br><code>python predict.py "my input.json"</code></p>
+<p><strong>Touch study</strong><br><code>python predict.py --touch "my input.json"</code></p>
+<p><code>--touch</code> selects the Touch study model, even if you first saved the readings in Demo. The two models can give different forecasts from the same readings.</p>
+<p>To check which model ran, compare <code>checkpoint_sha256</code> in the terminal output with the fingerprint under <strong>Which weights ran this forecast?</strong> in the demo.</p>
+</details>
+</div>
+<p><strong>Demo</strong> offers seven tasks. <strong>Touch study</strong> adds a forecast of spikes from a fingertip nerve fibre. Both run on your computer with Python 3.10 or later and NumPy.</p>
 <ol>
-<li>Extract the complete ZIP and open the <strong>neurotranslate-0.0</strong> folder. If you opened this page from <strong>joint_alpha</strong>, go up one folder.</li>
-<li>Use Python 3.10 or later with NumPy installed. See <strong>README.md</strong> for setup.</li>
-<li>Run the launcher for your system.
+<li>Extract the whole ZIP and open <strong>neurotranslate-0.0</strong>. From <strong>joint_alpha</strong>, go up one folder. For installation help, open the <strong>README.md</strong> beside the launchers in a text editor.</li>
+<li>Choose a launcher for your system.
 <ul>
-<li>On Windows, open <strong>Demo on Windows.cmd</strong>.</li>
-<li>On macOS, open <strong>Demo on macOS.command</strong>.</li>
-<li>On Linux, run <strong>Demo on Linux.sh</strong> in a terminal.</li>
+<li>Windows · Open <strong>Demo on Windows.cmd</strong> or <strong>Touch study on Windows.cmd</strong>.</li>
+<li>macOS · Open <strong>Demo on macOS.command</strong> or <strong>Touch study on macOS.command</strong>.</li>
+<li>Linux · Run <strong>Demo on Linux.sh</strong> or <strong>Touch study on Linux.sh</strong> in a terminal.</li>
 </ul></li>
-<li>Leave the terminal open. If the browser stays closed, copy the address that starts with <code>http://127.0.0.1</code> from the terminal into your browser. Use that page to change a reading and select <strong>Run forecast</strong>.</li>
+<li>Keep the terminal open. If the browser stays closed, copy the address starting with <code>http://127.0.0.1</code> from the terminal into your browser.</li>
+<li>Change a reading and choose <strong>Run forecast</strong>. To load a saved file, choose the matching <strong>Forecast task</strong> first, then open <strong>Use your own input</strong>.</li>
 </ol>
-<p>To stop the demo, press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal.</p>
-<p id="file-links" hidden><a href="../cervical/index.html">Try a separate neck voltage example without Python</a> · <a href="../results.html">All forecasts</a></p>
+<p>If the launcher opens as text, open a terminal in the extracted folder. Run <code>python joint_demo.py</code> for Demo or <code>python joint_demo.py --touch</code> for Touch study. Use the Python with NumPy installed, such as <code>py -3</code> on Windows or <code>python3</code> on macOS and Linux.</p>
+<p>To stop, press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal.</p>
 </section>
 <div id="work" hidden>
 <section class="task"><form id="outcome-form"><label for="outcome-text">Command box</label>
