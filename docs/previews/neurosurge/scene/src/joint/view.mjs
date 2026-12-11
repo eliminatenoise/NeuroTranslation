@@ -256,7 +256,19 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
     speech.onresult=speech.onerror=speech.onend=null;
     try {speech.abort();} catch { /* already ended */ }
   }
+  let armedKey=false, retryOwner=null;
+  if (!embedded) {
+    startButton.addEventListener('blur',()=>{armedKey=false;});
+    startButton.addEventListener('keyup',e=>{
+      if (!armedKey) return;
+      if (!e.isTrusted || e.defaultPrevented || e.key!==' ') {armedKey=false;return;}
+      const release=armedKey=e;
+      setTimeout(()=>{if(armedKey===release)armedKey=false;},0);
+    });
+    stopButton.addEventListener('blur',()=>{retryOwner=null;});
+  }
   function stop(keep=false) {
+    if (!embedded) {armedKey=false;retryOwner=null;}
     displayFrame.clear();
     media?.stop();media=null;clearTimeout(schedule);schedule=null;active=false;simSide=null;
     stopDictation();
@@ -473,8 +485,24 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
     showSourceHint();
     text('[data-status]','Images stay on this device. Only numeric movement features reach the local checkpoint.');
   }
-  function start() {
+  function revealCameraControls(focus=startButton) {
+    if (document.activeElement!==focus) return;
+    // Allow a longer status to wrap without moving focus from the current control.
+    for (const panel of [el('.joint-inputs'),node]) {
+      if (!(panel.scrollHeight>panel.clientHeight) || !['auto','scroll'].includes(getComputedStyle(panel).overflowY)) continue;
+      const top=panel.getBoundingClientRect().top+panel.clientTop;
+      const above=startButton.getBoundingClientRect().top-top;
+      const below=el('[data-status]').getBoundingClientRect().bottom-top-panel.clientHeight;
+      if (above>=0 && below<=0) continue;
+      // If both cannot fit, keep Start and its focus outline visible.
+      panel.scrollTop+=Math.min(Math.floor(above-8),Math.max(0,Math.ceil(below+8)));
+    }
+  }
+  function start(event) {
     if (source.value==='camera' && document.hidden) return;
+    const keyboard=!embedded && source.value==='camera' && armedKey && !armedKey.defaultPrevented &&
+      event?.isTrusted && event.detail===0 && document.activeElement===startButton &&
+      document.hasFocus() && node.isConnected ? {} : null;
     stop();const kind=source.value;
     try {
       const clip=el('[data-clip]').files[0],stills=kind==='stills'?readKeyframes([...el('[data-stills]').files],el('[data-times]').value):null;
@@ -482,15 +510,28 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
       active=true;stopButton.disabled=false;compact(false);video.hidden=kind!=='clip';video.controls=kind==='clip';
       cameraFollow.hidden=!embedded;
       if (kind==='camera') {
+        if (keyboard) {
+          stopButton.focus({preventScroll:true});
+          if (document.activeElement===stopButton) retryOwner=keyboard;
+        }
         // Disabling Start can leave focus on the document while permission is pending.
         if (embedded && document.activeElement===startButton) title.focus({preventScroll:true});
         startButton.disabled=true;
         const message='Waiting for camera permission.';
         text('[data-status]',message);
         cameraMessage(message);
+        if (embedded) revealCameraControls(title);
       }
       captureChoice=embedded ? poseChoice() : 'bothArms';
-      media=captureSource({kind,video,clip,stills,capturePresentation:displayFrame.capture,followKnees:embedded,jointPoints:true,getSpatialPoints:()=>spatialPanel.open,
+      const capture=keyboard ? options=>captureSource({...options,onError:m=>{
+        const restore=retryOwner===keyboard && document.activeElement===stopButton;
+        options.onError(m);
+        if (restore && node.isConnected && !node.hidden && !document.hidden && document.hasFocus() &&
+            (document.activeElement===stopButton || document.activeElement===document.body)) {
+          startButton.focus({preventScroll:true});
+        }
+      }}) : captureSource;
+      media=capture({kind,video,clip,stills,capturePresentation:displayFrame.capture,followKnees:embedded,jointPoints:true,getSpatialPoints:()=>spatialPanel.open,
         getLimb:embedded ? () => captureChoice : undefined,captureWrists:canSaveTake,waitForFinalFrame:true,
         getBodyRevision:()=>kind==='clip' && video.paused ? null : bodyRevision,
         getForecastRevision:()=>epoch,
@@ -532,18 +573,7 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
           stop();compact(false);text('[data-status]',m);
           if (document.activeElement===title) {
             startButton.focus({preventScroll:true});
-            if (embedded && kind==='camera' && document.activeElement===startButton) {
-              // Keep the retry and its error together after the compact panel expands.
-              for (const panel of [el('.joint-inputs'),node]) {
-                if (!(panel.scrollHeight>panel.clientHeight) || !['auto','scroll'].includes(getComputedStyle(panel).overflowY)) continue;
-                const top=panel.getBoundingClientRect().top+panel.clientTop;
-                const above=startButton.getBoundingClientRect().top-top;
-                const below=el('[data-status]').getBoundingClientRect().bottom-top-panel.clientHeight;
-                if (above>=0 && below<=0) continue;
-                // If both cannot fit, keep Start and its focus outline visible.
-                panel.scrollTop+=Math.min(Math.floor(above-8),Math.max(0,Math.ceil(below+8)));
-              }
-            }
+            if (embedded && kind==='camera') revealCameraControls();
           }
         },
         onEnd:()=>{
@@ -672,9 +702,11 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
   startButton.onclick=start;
   stopButton.onclick=()=>{
     const restart=simSide ? goalField : startButton;
+    const compactCamera=embedded && !simSide && source.value==='camera' && node.classList.contains('joint-compact');
     stop();
     compact(false);
     restart.focus({preventScroll:true});
+    if (compactCamera) revealCameraControls();
   };
   const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
   const localSpeech=!!Speech && 'processLocally' in Speech.prototype;
@@ -712,6 +744,7 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
     if (!node.hidden) compact(false);
   }
   function unfocus() {
+    if (!embedded) {armedKey=false;retryOwner=null;}
     if (media?.cameraAttached) {
       stop();
       compact(false);
@@ -729,6 +762,12 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
     close();
   }
   function keys(e){
+    if (source.value==='camera' && (e.target===startButton || e.target===stopButton)) {
+      // Holding Enter must not activate the button that just received focus.
+      if (e.repeat && e.key==='Enter') { e.preventDefault();return; }
+      if (!embedded && !e.repeat) armedKey=e.target===startButton && e.isTrusted && !e.defaultPrevented &&
+        !e.isComposing && !e.ctrlKey && !e.altKey && !e.metaKey && (e.key==='Enter' || e.key===' ');
+    }
     if(node.hidden||e.repeat||e.ctrlKey||e.metaKey||e.altKey || e.isComposing || e.target?.closest?.('input,select,textarea,button,dialog[open]'))return;
     if(e.code==='Escape' && embedded){e.preventDefault();close();}
     if(!embedded && e.code==='KeyF'){e.preventDefault();goalField.focus();goalField.select();}
