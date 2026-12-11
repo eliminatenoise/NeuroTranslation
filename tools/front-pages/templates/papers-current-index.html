@@ -2,49 +2,244 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeuroTranslation and Brain2Body</title>
-<style>
-:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.55; }
-body { max-width: 52rem; padding: 1.5rem; margin: 2rem auto; }
-h1 { line-height: 1.12; margin: .35em 0 .5em; } h2 { line-height: 1.2; margin: 1.6em 0 .3em; } p { max-width: 68ch; }
-a { text-underline-offset: .18em; }
-table { border-collapse: collapse; margin: 1rem 0; }
-th, td { padding: .35rem .7rem; text-align: left; border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
-tbody th { font-weight: 500; } td { white-space: nowrap; }
-.wide { overflow-x: auto; }
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papers &amp; Publications</title>
+<meta name="description" content="Read Brain2Body and NeuroTranslation online in Simple and Technical editions, with linked references and PDF downloads.">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://eliminatenoise.github.io/Papers-and-Publications/">
+<link rel="describedby" type="application/json" href="https://eliminatenoise.github.io/Papers-and-Publications/agent-resources.json">
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Papers & Publications",
+  "url": "https://eliminatenoise.github.io/Papers-and-Publications/",
+  "description": "Read Brain2Body and NeuroTranslation online in Simple and Technical editions, with linked references and PDF downloads.",
+  "hasPart": [
+    {
+      "@id": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.html"
+    },
+    {
+      "@id": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html"
+    },
+    {
+      "@id": "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.html"
+    },
+    {
+      "@id": "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.html"
+    }
+  ]
+}
+</script>
+<style>:root {
+  color-scheme: light;
+  --paper: #fcfcf9; --ink: #172932; --soft: #516269; --edge: #d4dcd9;
+  --em: #006658; --pale: #e5f2ee; --head: 4rem;
+  font: 100%/1.6 "Inter","Helvetica Neue",Arial,sans-serif;
+  color: var(--ink); background: var(--paper); scrollbar-gutter:stable;
+}
+.brain2body { --em: #8f3922; --pale: #f8ece5; }
+* { box-sizing: border-box; }
+body { margin:0; overflow-wrap: anywhere; }
+a {color:var(--em);text-decoration-thickness:.065em;text-underline-offset:.18em}
+a:hover,summary:hover{color:var(--ink);text-decoration-thickness:.13em}
+a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #296fba;outline-offset:3px}
+:target{scroll-margin-top:calc(var(--head) + 1.6rem)}
+.skip{position:fixed;top:-12rem;left:1rem;background:white;padding:.65rem;z-index:10}
+.skip:focus{top:.3rem}
+.mast {position:sticky;top:0;z-index:4; background:var(--paper);border-bottom:1px solid var(--edge)}
+.top,.rail,.book,.home,.foot{max-width:80rem;margin:auto;padding-inline:clamp(1rem,4vw,3rem)}
+.top,.brand,.tools,.jump,.meta,.formats,.foot,.path,.actions{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
+.top{min-height:4rem;justify-content:space-between;padding-block:.55rem;gap:.5rem}
+.brand{gap:.55rem;color:var(--ink);text-decoration:none;letter-spacing:-.03em;font-size:1rem;font-weight:750}
+.logo{display:inline-grid;grid-template-columns:repeat(3,.28rem);gap:.14rem;transform:skewY(-13deg);line-height:0}
+.logo i{height:1.35rem;background:var(--em);border-radius:.04rem}
+.logo i:nth-child(2){height:1.05rem;margin-top:.3rem}
+.logo i:last-child{height:.8rem;margin-top:.55rem}
+.tools,.formats,.actions,.path{font-size:.92rem;font-weight:600;gap:.85rem}
+.tools a,.formats a,.actions a,.path a{padding:.28rem 0}
+.tools .pdf,.formats .pdf,.path a{font-weight:500;color:var(--soft)}
+.meter{height:2px;position:absolute;inset:auto 0 -1px;background:var(--em);transform-origin:left;transform:scaleX(0)}
+h1,h2,h3,h4,p,ol,ul,dl,figure{margin:0}
+h1,h2,h3,h4{line-height:1.16;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(2rem,5.1vw,3.55rem);font-weight:740;line-height:1.05;letter-spacing:-.049em}
+h2{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+h3{font-size:clamp(1.24rem,2vw,1.45rem)}
+h4{font-size:1.12rem;line-height:1.35}
+.meta,.kicker,.toc summary,.refs,.glossary,.caption,figcaption,.credit,footer{font-size:.95rem;line-height:1.55}
+.kicker,.toc summary{font-size:.77rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750;color:var(--em)}
+.book{display:grid;gap:clamp(1.65rem,5vw,5.25rem);grid-template-columns:minmax(13.5rem,17.8rem) minmax(0,45.5rem);align-items:start;justify-content:center}
+.toc{position:sticky;top:calc(var(--head) + 1.4rem);font-size:.9rem;min-width:0;padding-right:.35rem}
+.toc summary{padding:.7rem 0;cursor:pointer}
+.toc nav{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;max-height:calc(100dvh - var(--head) - 6rem);padding:.3rem .55rem .3rem .2rem}
+.toc a{display:flex;color:var(--soft);text-decoration:none;line-height:1.34;padding:.36rem .55rem;gap:.42rem;border-left:2px solid var(--edge);align-items:baseline}
+.toc a:hover,.toc a.active{color:var(--em);background:var(--pale);border-color:var(--em)}
+.toc .major{font-weight:670;color:var(--ink);padding-top:.56rem}
+.toc .minor{font-size:.86rem;padding-left:1.12rem}
+.toc a span{flex:none;font-variant-numeric:tabular-nums;color:var(--em);font-size:.85em}
+article{font-size:1.135rem;line-height:1.67;min-width:0}
+article>header{padding:clamp(2.1rem,5vw,4.2rem) 0 1.7rem;border-bottom:1px solid var(--edge)}
+article>header .kicker{margin-bottom:.85rem}
+article>header h1{max-width:22ch}
+h2 .marker:target::after,h3 .marker:target::after{display:none}
+article .meta{color:var(--soft);gap:.45rem 1rem;margin-top:1.25rem}
+article .meta+div{margin-top:.2rem;font-size:.85rem}
+article>h2{margin:2.65rem 0 1.05rem;border-top:1px solid var(--edge);padding-top:1.25rem}
+article>h2:first-of-type{margin-top:1.45rem;padding-top:0;border:none}
+article>h3{margin:1.95rem 0 .8rem}
+article p,article>ul,article>ol{margin:0 0 1.15em}
+article li{margin-bottom:.55rem}
+.secno{color:var(--em);font-size:.85em;font-variant-numeric:tabular-nums;margin-right:.18em}
+.perma{font-size:.68em;font-weight:450;color:var(--soft);text-decoration:none;padding:.15em .38em}
+.perma:hover{color:var(--em);background:var(--pale)}
+.marker{position:relative;scroll-margin-top:calc(var(--head) + 2rem)}
+.marker:target::after{content:"";position:absolute;right:.28rem;top:0;width:.22rem;height:1.1em;background:var(--em)}
+h2:has(.marker:target),h3:has(.marker:target),li:target,.cite a:target,dt:target,h2:target,h3:target{background:var(--pale)}
+.cite{color:var(--em);font-size:.86em;white-space:normal;font-variant-numeric:tabular-nums}
+.cite a{text-decoration:none;padding:.13em .06em;font-weight:600}
+.cite a:hover{text-decoration:underline}
+.refs{padding-left:2.35rem}
+.refs li{margin-block:1em;padding-left:.3rem}
+.refs li::marker{color:var(--em);font-weight:700;font-variant-numeric:tabular-nums}
+.back a{display:inline-block;padding:0 .32em;text-decoration:none;background:var(--pale);border-radius:.22em}
+.glossary dt{font-weight:700;font-size:1.04rem;margin:1.3em 0 .1em}
+dd{margin:0}
+.credit{margin:1.3rem 0;padding-bottom:1.1rem;border-bottom:1px solid var(--edge)}
+.credit dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.4rem;margin-top:.65rem}
+.credit dt{font-weight:600;color:var(--soft)}
+.caption,figcaption{line-height:1.5;color:var(--soft);margin:1.2rem 0 .78rem}
+figure{margin-block:1.6em 2.4em}
+figure summary{cursor:pointer;color:var(--em);font-size:.92rem;font-weight:650}
+.scroll,.formula{overflow-x:auto;max-width:100%;margin:0 0 1.4rem;scrollbar-color:var(--soft) var(--edge);scrollbar-width:thin}
+.scroll{border-block:1px solid var(--edge)}
+.chart{margin:.3rem auto;background:#fff}
+.chart img{display:block;width:100%;min-width:38rem;height:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45;font-variant-numeric:tabular-nums;text-align:left}
+td,th{vertical-align:top;border-bottom:1px solid var(--edge);padding:.6rem .62rem;overflow-wrap:normal;hyphens:auto}
+td a,td code,th a,th code{overflow-wrap:anywhere}
+th[scope=row]{font-weight:500}
+thead th{color:white;background:var(--ink);font-weight:650;vertical-align:bottom}
+tbody tr:nth-child(even){background:#f3f5f1}
+tbody tr:hover{background:var(--pale)}
+.group{background:var(--pale);font-weight:650}
+.formula{padding:.65rem .2rem}
+.formula math{width:max-content;min-width:100%}
+math{font-family:"Noto Sans Math","DejaVu Sans",sans-serif;font-size:1.04em}
+p .katex,li .katex{display:inline-block;overflow-x:auto;max-width:100%;vertical-align:middle;scrollbar-width:thin}
+code{font:inherit;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--edge);margin-top:4rem;color:var(--soft)}
+.foot{padding-block:1.7rem 2.6rem;justify-content:space-between}
+.home{max-width:73rem}
+.home>header{padding:clamp(2.3rem,6vw,4.6rem) 0 2.4rem}
+.home h1{font-size:clamp(2.45rem,6vw,4.75rem);margin-bottom:1rem}
+.home>header p{max-width:60ch;color:var(--soft);font-size:1.12rem}
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,5vw,4.7rem)}
+.entry{border-top:4px solid var(--em);padding-top:1.2rem}
+.entry h2{font-size:clamp(1.95rem,4.2vw,3.2rem);letter-spacing:-.045em;color:var(--em);margin-bottom:.55rem}
+.entry h2 a{text-decoration:none}
+.entry p{margin:1rem 0;font-size:1.08rem;line-height:1.54}
+.entry .title{font-size:1.1rem;font-weight:600;line-height:1.35}
+.formats {display:grid;grid-template-columns:auto auto;justify-content:space-between;border-top:1px solid var(--edge);padding:.42rem 0;gap:.18rem 1.3rem}
+.formats a:first-child{font-size:1rem}
+.path{margin-top:.6rem}
+.access{border-top:1px solid var(--edge);padding-top:1.65rem;margin-top:3.2rem}
+.access h2{font-size:1.5rem;margin-bottom:.6rem}
+.access p{max-width:66ch;margin-bottom:.85rem}
+@media (max-width:54rem){
+  .book{display:block;max-width:46rem}
+  .toc{position:relative;top:auto;padding:.18rem 0;border-bottom:1px solid var(--edge)}
+  .toc nav{max-height:52dvh}
+  .toc summary{padding:.65rem 0}
+  article>header h1{max-width:none}
+  article>header{padding:1.65rem 0 1.25rem}
+  .tools,.actions{font-size:.9rem}
+  .tools a{padding:.25rem .12rem}
+  .top{align-items:center}
+  .entries{grid-template-columns:1fr;gap:2.3rem}
+  .credit dl{display:block}
+  .credit dt{margin:.65rem 0 .1rem}
+  .scroll table{min-width:38rem}
+  .scroll table:has(tr:first-child th:nth-child(5)){min-width:46rem}
+}
+@media (max-width:39rem){
+  :root{--head:6.25rem}
+  article{font-size:1.055rem;line-height:1.65}
+  .top{min-height:auto;gap:.2rem}
+  .tools{width:100%;justify-content:space-between;gap:.25rem .6rem}
+  .tools a{padding-block:.42rem}
+  .brand{font-size:1rem}
+  .home>header{padding-bottom:1.65rem}
+  .home>header p,.entry p{font-size:1.01rem}
+  .entry .title{font-size:1rem}
+  .top .actions{font-size:.9rem}
+}
+@media (max-height:27rem){.mast{position:static}:root{--head:0rem}.toc{position:relative;top:auto} }
+@media (min-width:54.01rem){.show-contents{display:none} }
+@media print{
+  .mast,.toc,.perma,.back,.skip,footer{display:none}
+  .book{display:block;max-width:none;padding:0}article{font-size:11pt;color:#111}
+  .scroll,.formula{overflow:visible}.scroll table{min-width:0;font-size:8pt}
+  h2,h3,h4{break-after:avoid}tr,.credit{break-inside:avoid}a{color:inherit}
+  .chart img{min-width:0}details:not([open]){display:none}
+}
+
+.mast.unstuck{position:static}
+@media (max-width:24rem) and (max-height:36rem){.mast{position:static}:root{--head:0rem} }
 </style>
 </head>
-<body><main>
-<h1>NeuroTranslation and Brain2Body</h1>
-<p>Start with Simple for a step-by-step explanation. Technical gives the methods and results in a more compact form.</p>
-<h2>NeuroTranslation: A New Paradigm In Brain-Body Mapping.</h2>
-<p>NeuroTranslate proposes to decouple a brain’s intended action from the body that carries it out. The paper examines physics in training and deployment, linked neural, muscle, movement and force recordings, and transfer to biological and robotic bodies. <a href="neurotranslation-simple.pdf#nameddest=cross-body-control">Read the implications in the Simple edition</a>.</p>
-
-<p>NDT3 forecasts helped train the last step of NeuroTranslate 0.1 on macaque L. Normalized muscle-forecast error fell by 14.4% against fitting to recordings alone. On macaque X, the existing model gave smaller errors than L’s transferred readout. The comparisons used previously studied recordings. <a href="neurotranslation-technical.pdf#nameddest=ndt3-readout-transfer">Technical results</a> · <a href="neurotranslation-simple.pdf#nameddest=ndt3-readout-transfer">Simple results</a>.</p>
-
-<p>NeuroTranslation tests how much brain and muscle recordings add to forecasts that already use recent movement. It reports all {{ n_in_papers() }} studies in the numbered table. Chapter 7 adds walking forecasts and a separate Next Neuron Prediction test on one rat recording.</p>
-<p><a href="neurotranslation-technical.pdf">Technical</a> (PDF, {{ pages(0) }} pages) · <a href="neurotranslation-simple.pdf">Simple</a> (PDF, {{ pages(1) }} pages)</p>
-
-<p>The paper proposes checking how well forecast probabilities match measured slip rates when sensor readings are late or missing. The test reports how often the controller issues a forecast and assesses changes to the controller separately. <a href="neurotranslation-technical.pdf#page=54">Technical protocol</a> · <a href="neurotranslation-simple.pdf#page=63">Simple protocol</a></p>
-<p>Recent ultrasound lengths beat both five-pass forecasts at all {{ spell(int(N('papers/current/results/walking-forecast-comparisons.json', 'shin_muscle/pace_count'))) }} walking paces. In a separate study, a compact model forecast heel height with less error than the frozen five-pass model for all {{ spell(int(N('papers/current/results/walking-forecast-comparisons.json', 'heel_position/development_people'))) }} walkers at a treadmill setting left out of fitting ({{ N('papers/current/results/walking-forecast-comparisons.json', 'heel_position/five_pass_comparison/settings_kn_per_m/80/metrics/heel_and_clearance__compact_152/vertical_mae_mm', 3) }} versus {{ N('papers/current/results/walking-forecast-comparisons.json', 'heel_position/five_pass_comparison/settings_kn_per_m/80/metrics/heel_and_clearance__five_pass/vertical_mae_mm', 3) }} mm with heel-to-belt distance). <a href="neurotranslation-technical.pdf#nameddest=heel-position-forecast">Technical results</a> · <a href="neurotranslation-simple.pdf#nameddest=heel-position-forecast">Simple results</a></p>
-<p>In one macaque recording, hand position and handle force helped restore 32 of 49 shuffled neural channel names after 16 calibration trials. <a href="neurotranslation-technical.pdf#nameddest=channel-assignment">Technical</a> · <a href="neurotranslation-simple.pdf#nameddest=channel-assignment">Simple</a>.</p>
-<p>On a separate day from the same macaque, correcting the simulated forces reduced hand forecast error from 2.126 to 2.022 mm. The trials left the difference from direct position correction unresolved. <a href="neurotranslation-technical.pdf#nameddest=handle-physics">Technical</a> · <a href="neurotranslation-simple.pdf#nameddest=handle-physics">Simple</a>.</p>
-<p>Motion-only forecasts trained on Han transferred differently to two other macaques. A separate motion-and-force model reduced error by 0.219 mm against a linear baseline in the first 200 ms after a recorded disturbance. <a href="neurotranslation-technical.pdf#nameddest=handle-transfer">Technical</a> · <a href="neurotranslation-simple.pdf#nameddest=handle-transfer">Simple</a> · <a href="results/handle-transfer-results.json">Results</a> · <a href="https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/">Try the Han handle experiment</a>.</p>
-<p>Recent motion and measured torque improved a 300 ms wrist torque forecast for seven people performing the same guided task. Adding surface muscle readings raised mean error in this test. <a href="neurotranslation-technical.pdf#nameddest=wrist-torque-forecast">Technical results</a> · <a href="neurotranslation-simple.pdf#nameddest=wrist-torque-forecast">Simple results</a>.</p>
-
-<h2>Brain2Body: The Next Generation In Body-Brain Interfacing.</h2>
-<p>Brain2Body proposes testing what a person retains after a machine stops guiding their hand through a skill. The paper reports no experiment on skill retention.</p>
-<p><a href="brain2body-technical.pdf">Technical</a> (PDF, {{ pages(2) }} pages) · <a href="brain2body-simple.pdf">Simple</a> (PDF, {{ pages(3) }} pages)</p>
-<h2>Where each study is</h2>
-<p>Each link opens the NeuroTranslation PDF at the study’s row in appendix B, the table of every study (the macaque study at appendix A, where it is told in full). The study numbers are those of the <a href="https://github.com/eliminatenoise/NeuroTranslation/blob/main/benchmarks/README.md">studies page</a> of the repository, which lists every study with its results.</p>
-<div class="wide">
-{{ page_table_html('') }}
-</div>
-<p>These papers are working drafts. Project reviewers checked the results against their sources and read the current text for clarity. They have not been peer reviewed.</p>
-<p><a href="NOTICE.md">Credits and licences</a> ·
-<a href="results/">Result files of the studies without a folder</a> ·
-<a href="training-diagnostic-summary.json">The long training run</a> ·
-<a href="manifest.json">File manifest</a> ·
-<a href="https://github.com/eliminatenoise/NeuroTranslation/blob/main/docs/RIGHTS.md">All dataset credits</a></p>
-</main></body></html>
+<body id="top">
+<a class="skip" href="#papers">Skip to papers</a>
+<header class="mast"><div class="top"><a href="#top" class="brand"><span aria-hidden="true" class="logo"><i></i><i></i><i></i></span>Papers &amp; Publications</a><nav class="actions" aria-label="Library"><a href="#downloads">Downloads</a><a href="https://github.com/eliminatenoise/Papers-and-Publications/">GitHub</a></nav></div></header>
+<main class="home">
+<header><h1>Papers &amp; Publications</h1>
+<p>Read the complete papers here. Each Simple edition explains the methods step by step. The Technical editions give the same evidence in a more compact form. Both are working drafts and have yet to undergo peer review.</p></header>
+<div class="entries" id="papers"><section class="entry brain2body" id="brain2body"><h2><a href="brain2body-simple.html">Brain2Body</a></h2><div class="title">The Next Generation In Body-Brain Interfacing.</div><p>The proposed experiment tests what a learner can play after computer guidance stops. A separate simulation shows why the outcome matters. A hand followed all 54 commands, but only 41 of 60 attempted presses were correct.</p><div class="formats"><a href="brain2body-simple.html" aria-label="Read Brain2Body Simple">Read Simple <span aria-hidden="true">→</span></a><a class="pdf" href="brain2body-simple.pdf" aria-label="Brain2Body Simple PDF">Simple PDF</a></div><div class="formats"><a href="brain2body-technical.html" aria-label="Read Brain2Body Technical">Read Technical <span aria-hidden="true">→</span></a><a class="pdf" href="brain2body-technical.pdf" aria-label="Brain2Body Technical PDF">Technical PDF</a></div><div class="path"><a href="brain2body-simple.html#section-7">Skill test</a><a href="brain2body-simple.html#guidance-options">Guidance options</a><a href="brain2body-simple.html#references">References</a></div></section><section class="entry neurotranslation" id="neurotranslation"><h2><a href="neurotranslation-simple.html">NeuroTranslation</a></h2><div class="title">A New Paradigm In Brain-Body Mapping.</div><p>A hand and a robotic gripper can lift the same cup. The paper examines how a model could learn the task and adapt its commands to a different body. It compares forecasts with measured movement, muscle activity and force.</p><div class="formats"><a href="neurotranslation-simple.html" aria-label="Read NeuroTranslation Simple">Read Simple <span aria-hidden="true">→</span></a><a class="pdf" href="neurotranslation-simple.pdf" aria-label="NeuroTranslation Simple PDF">Simple PDF</a></div><div class="formats"><a href="neurotranslation-technical.html" aria-label="Read NeuroTranslation Technical">Read Technical <span aria-hidden="true">→</span></a><a class="pdf" href="neurotranslation-technical.pdf" aria-label="NeuroTranslation Technical PDF">Technical PDF</a></div><div class="path"><a href="neurotranslation-simple.html#handle-spike">Simulated forces</a><a href="neurotranslation-simple.html#individual-calibration">Personal calibration</a></div></section></div>
+<section class="access" id="downloads"><h2>Downloads and sources</h2>
+<p><a href="https://eliminatenoise.github.io/Papers-and-Publications/downloads/NeuroTranslation-Brain2Body-Papers.zip">All four editions (ZIP)</a> · <a href="https://eliminatenoise.github.io/Papers-and-Publications/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip">Manuscript source (ZIP)</a> · <a href="https://github.com/eliminatenoise/Papers-and-Publications/blob/main/SHA256SUMS">Checksums</a></p>
+<p>Use <a href="https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/">Backslash of the Brain</a> to locate structures discussed in the papers. The atlas shows anatomy. The papers describe how to test function.</p>
+<p>The project dedicates its own writing to the public domain under <a href="https://github.com/eliminatenoise/Papers-and-Publications/blob/main/LICENSE">CC0 1.0</a>. Outside material retains its original terms. See the <a href="https://github.com/eliminatenoise/Papers-and-Publications/blob/main/papers/NOTICE.md">credits and licences</a>.</p>
+</section></main>
+<footer><div class="foot"><a href="#top">Back to top</a><a href="https://eliminatenoise.github.io/Papers-and-Publications/agent-resources.json">Machine-readable resources (JSON)</a></div></footer>
+<script>(() => {
+  const toc=document.querySelector('.toc'), mast=document.querySelector('.mast');
+  const size=()=>{
+    mast.classList.toggle('unstuck',mast.offsetHeight>innerHeight/3);
+    document.documentElement.style.setProperty('--head',getComputedStyle(mast).position==='sticky'?mast.offsetHeight+'px':'0px');
+  };
+  new ResizeObserver(size).observe(mast);
+  addEventListener('resize',size,{passive:true});
+  size();
+  if(!toc)return;
+  const view=matchMedia('(max-width:54rem)'), rail=toc.querySelector('nav');
+  function layout(){ toc.open=!view.matches; }
+  layout();
+  view.addEventListener('change',layout);
+  document.querySelector('.show-contents').addEventListener('click',()=>{
+    toc.open=true;
+    toc.querySelector('summary').focus({preventScroll:true});
+  });
+  const links=Array.from(rail.querySelectorAll('a'));
+  const targets=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  const progress=document.querySelector('.meter');
+  let active,scheduled;
+  function update(){
+    scheduled=false;
+    let y=Math.max(0,mast.getBoundingClientRect().bottom)+45,index=0;
+    for(let i=1;i<targets.length;i++){if(targets[i].getBoundingClientRect().top>y)break;index=i;}
+    const link=links[index];
+    if(active!==link){
+      if(active){active.classList.remove('active'); active.removeAttribute('aria-current');}
+      active=link; active.classList.add('active'); active.setAttribute('aria-current','location');
+      if(!view.matches && !rail.contains(document.activeElement)){
+        let r=rail.getBoundingClientRect(),a=active.getBoundingClientRect();
+        if(a.top<r.top||a.bottom>r.bottom) rail.scrollTop+=a.top-r.top-r.height*.3;
+      }
+    }
+    progress.style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';
+  }
+  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update)} }
+  for(const event of ['scroll','resize','load','hashchange'])addEventListener(event,schedule,{passive:true});
+  update();
+})();
+</script>
+</body></html>

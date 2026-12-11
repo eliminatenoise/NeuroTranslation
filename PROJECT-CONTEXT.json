@@ -80,8 +80,8 @@
     "papers": {
       "latest_rendered": "papers/current",
       "manifest": "papers/current/manifest.json",
-      "manifest_sha256": "dbe9c833a3ecd8c4b9b95cb8e09a4ba2f1b220d2cb5fecd2bb50563943dcbfc6",
-      "scope": "NeuroTranslation reports wrist torque forecasts from measured movement and torque and tests what surface muscle signals add. It also covers delayed grip, simulated grasps, treadmill loading and transfer across macaque recordings. Technical (74 pages) and Simple (83 pages). Brain2Body has 31 Technical pages and 35 Simple pages.",
+      "manifest_sha256": "e2432a81420d611f2a98248e665992e03447816f414af17c3d71af15c4683992",
+      "scope": "Read both papers in HTML or PDF. NeuroTranslation compares movement and sensory forecasts, including a simulated handle in one recording. Its Technical PDF has 75 pages and Simple has 85. Brain2Body proposes tests of guidance and learning. Its Technical PDF has 33 pages and Simple has 38.",
       "build_provenance": "Four PDFs built offline with the Tectonic 0.17 TeX engine; a rebuild from the source ZIP gives the same bytes.",
       "historical_erratum": "",
       "historical_source": "",
@@ -89,29 +89,29 @@
       "publication_scope": "This block identifies the files of the current edition.",
       "download_bundle": {
         "path": "downloads/NeuroTranslation-Brain2Body-Papers.zip",
-        "bytes": 1051844,
-        "sha256": "7e13759dcfde9ae1119a931896f7bb316efc3813659b765890fa48bec93409ac",
+        "bytes": 1761642,
+        "sha256": "af5886bd7dacac137a85e5e5602c1cc2b39d9e4129e6667b8ad62d62c69d6e74",
         "checksum": "downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256",
-        "members": 29,
+        "members": 33,
         "extraction_folder": "NeuroTranslation-Brain2Body-Papers"
       },
       "latest_experimental_candidate": {
-        "version": "2026-12-04",
+        "version": "2026-12-12",
         "directory": "papers/current",
         "archive": {
           "path": "downloads/NeuroTranslation-Brain2Body-Papers.zip",
-          "bytes": 1051844,
-          "sha256": "7e13759dcfde9ae1119a931896f7bb316efc3813659b765890fa48bec93409ac",
-          "members": 29
+          "bytes": 1761642,
+          "sha256": "af5886bd7dacac137a85e5e5602c1cc2b39d9e4129e6667b8ad62d62c69d6e74",
+          "members": 33
         },
         "reading_aid": null,
-        "pages_total": 223,
-        "scope": "NeuroTranslation reports wrist torque forecasts from measured movement and torque and tests what surface muscle signals add. It also covers delayed grip, simulated grasps, treadmill loading and transfer across macaque recordings. Technical (74 pages) and Simple (83 pages). Brain2Body has 31 Technical pages and 35 Simple pages.",
+        "pages_total": 231,
+        "scope": "Read both papers in HTML or PDF. NeuroTranslation compares movement and sensory forecasts, including a simulated handle in one recording. Its Technical PDF has 75 pages and Simple has 85. Brain2Body proposes tests of guidance and learning. Its Technical PDF has 33 pages and Simple has 38.",
         "selected_manuscript_source": {
           "path": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-          "bytes": 2647492,
-          "sha256": "0622f31ca91d93b835e4bbb9a2d32c52601f2af37e515af44395392f80aa7531",
-          "members": 127,
+          "bytes": 2678438,
+          "sha256": "bfbce0123e465b07573fcccdb3c83c59e227efe73dc65d3b317f99b602d2448f",
+          "members": 132,
           "scope": "Editable source files for all four paper editions (101 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately."
         }
       },
@@ -131,7 +131,9 @@
         },
         "source_status": "No matching source was published with that edition."
       },
-      "online_reader": "https://eliminatenoise.github.io/NeuroTranslation/papers/current/"
+      "online_reader": "https://eliminatenoise.github.io/NeuroTranslation/papers/current/",
+      "primary_format": "HTML",
+      "reading_index": "https://eliminatenoise.github.io/Papers-and-Publications/"
     },
     "portable_interface": {
       "source": "interfaces/experimental/portable",

@@ -128,7 +128,7 @@ These papers contain no recordings. For each dataset below, this work selected t
 - Made by: Raeed H. Chowdhury, Joshua I. Glaser and Lee E. Miller
 - Version and where: DANDI Archive 000127, version 0.220113.0359, credited by the archive to Raeed Chowdhury and Lee Miller, <https://doi.org/10.48324/dandi.000127/0.220113.0359>. Paper: <https://doi.org/10.7554/eLife.48198>
 - Licence: CC BY 4.0, as the DANDI record states, <https://creativecommons.org/licenses/by/4.0/>
-- Used for: The earlier touch-area decoders of hand and arm variables.
+- Used for: Hand and arm decoding, channel identity, simulated handle motion and first-spike forecasts. We report aggregate scores.
 
 ## Trained models
 
@@ -217,3 +217,5 @@ These studies selected recorded samples and report combined scores. The releases
 **Hand displacement through a simulated handle.** The handle positions, forces and Area 2 recordings used in this comparison came from Han, a macaque studied by Raeed H. Chowdhury, Joshua I. Glaser and Lee E. Miller. The downloadable results give aggregate forecast errors. [7 December recording](https://doi.org/10.48324/dandi.000127/0.220113.0359) · [4 December source archive](https://doi.org/10.5061/dryad.nk98sf7q7) · [Original study](https://doi.org/10.7554/eLife.48198)
 
 **Transfer and recorded disturbances.** The additional analyses use planar handle positions from Han, L and Chips and recorded task-event times from Han. Raeed H. Chowdhury, Joshua I. Glaser and Lee E. Miller describe the apparatus and recordings in [eLife](https://doi.org/10.7554/eLife.48198). The Han 7 December export is [DANDI 000127, version 0.220113.0359](https://doi.org/10.48324/dandi.000127/0.220113.0359) (CC BY 4.0). The other recording dates are from the [Dryad deposit](https://doi.org/10.5061/dryad.nk98sf7q7) (CC0 1.0). The paper package contains aggregate errors and trial counts.
+
+**HTML editions.** The browser articles use the same text, citations, source figures and results as the PDFs. The mathematical notation uses MathML generated with [KaTeX](https://katex.org/). The source package includes its MIT notice. The equations and the recorded measurements retain their respective source terms.

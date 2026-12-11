@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brain2Body · Technical | Papers &amp; Publications</title>
+<meta name="description" content="Brain2Body proposes measuring how much skill a learner retains after computer guidance stops.">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html">
+<link rel="describedby" type="application/json" href="https://eliminatenoise.github.io/Papers-and-Publications/agent-resources.json">
+<meta name="citation_title" content="Brain2Body: The Next Generation In Body-Brain Interfacing. (Technical)">
+<meta name="citation_author" content="@eliminatenoise">
+<meta name="citation_pdf_url" content="https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.pdf">
+<meta name="citation_fulltext_html_url" content="https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html">
+<link rel="alternate" type="application/pdf" title="PDF" href="brain2body-technical.pdf">
+<link rel="alternate" type="text/html" title="Simple" href="brain2body-simple.html">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html",
+  "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html",
+  "headline": "Brain2Body: The Next Generation In Body-Brain Interfacing.",
+  "name": "Brain2Body: The Next Generation In Body-Brain Interfacing. (Technical)",
+  "inLanguage": "en",
+  "dateModified": "2026-12-12",
+  "abstract": "Brain2Body proposes measuring how much skill a learner retains after computer guidance stops. Published studies demonstrate movement with brain interfaces. For example, recorded brain activity controlled stimulation of one person’s forearm muscles. In a separate study, brain recordings controlled spinal cord stimulation that helped another person stand and walk. Neither study shows an unfamiliar skill passed on and kept. In our own replay, a computer’s reading of which finger a paralysed person was trying to move drove a simulated hand: the hand carried out all 54 commands, and only 41 of the 60 attempted presses came out right, because some readings were wrong. The replay measured command execution and correct key presses. In the companion NeuroTranslation paper, the brain’s electrical activity picked up on the scalp (EEG) made a forecast of movement worse in five of the six studies whose main question it was, adding 0.47° of error at the wrist, where the muscles’ activity picked up on the forearm (EMG) took 0.10° away. This article proposes three interfaces, none built: a brain pad, a spinal strip and a skin-prick suit. A trainer guides a trainee; the commands stop while any interface the trainee needs to move stays connected; what is left is measured. It argues for trying everything first in a small marsupial, a mammal born very early that finishes developing outside the womb, and specifies controls and results that would reject the claim. The proposed teaching test has yet to run on a living body.",
+  "author": {
+    "@type": "Person",
+    "name": "@eliminatenoise"
+  },
+  "version": "Technical",
+  "creativeWorkStatus": "Working draft, not peer reviewed",
+  "isAccessibleForFree": true,
+  "license": "https://raw.githubusercontent.com/eliminatenoise/Papers-and-Publications/main/LICENSE",
+  "usageInfo": "https://raw.githubusercontent.com/eliminatenoise/Papers-and-Publications/main/papers/NOTICE.md",
+  "isPartOf": {
+    "@id": "https://eliminatenoise.github.io/Papers-and-Publications/agent-resources.json"
+  },
+  "encodingFormat": "text/html",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.pdf"
+  },
+  "hasPart": [
+    {
+      "@type": "WebPageElement",
+      "name": "Abstract",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html#abstract"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "Measuring Skill After Guidance Stops",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html#section-1"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "Brain Interfaces Tested in People",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html#section-2"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "Testing What a Simulation Shows",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html#section-3"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "Evidence From Simulated Hands and Recorded Movement",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html#section-4"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "Proposed Brain, Spinal and Skin Interfaces",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html#section-5"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "Evidence for Considering a Marsupial",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html#section-6"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "A Proposed Test of Retained Skill",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html#section-7"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "Five Results That Would Reject the Claim",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html#section-8"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "Short- and long-term implications",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html#section-9"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "Limits of the Current Evidence",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html#section-10"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "References",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html#references"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "Glossary",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html#glossary"
+    },
+    {
+      "@type": "WebPageElement",
+      "name": "Data, Licences And Credits",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html#credits"
+    }
+  ]
+}
+</script>
+<style>:root {
+  color-scheme: light;
+  --paper: #fcfcf9; --ink: #172932; --soft: #516269; --edge: #d4dcd9;
+  --em: #006658; --pale: #e5f2ee; --head: 4rem;
+  font: 100%/1.6 "Inter","Helvetica Neue",Arial,sans-serif;
+  color: var(--ink); background: var(--paper); scrollbar-gutter:stable;
+}
+.brain2body { --em: #8f3922; --pale: #f8ece5; }
+* { box-sizing: border-box; }
+body { margin:0; overflow-wrap: anywhere; }
+a {color:var(--em);text-decoration-thickness:.065em;text-underline-offset:.18em}
+a:hover,summary:hover{color:var(--ink);text-decoration-thickness:.13em}
+a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #296fba;outline-offset:3px}
+:target{scroll-margin-top:calc(var(--head) + 1.6rem)}
+.skip{position:fixed;top:-12rem;left:1rem;background:white;padding:.65rem;z-index:10}
+.skip:focus{top:.3rem}
+.mast {position:sticky;top:0;z-index:4; background:var(--paper);border-bottom:1px solid var(--edge)}
+.top,.rail,.book,.home,.foot{max-width:80rem;margin:auto;padding-inline:clamp(1rem,4vw,3rem)}
+.top,.brand,.tools,.jump,.meta,.formats,.foot,.path,.actions{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
+.top{min-height:4rem;justify-content:space-between;padding-block:.55rem;gap:.5rem}
+.brand{gap:.55rem;color:var(--ink);text-decoration:none;letter-spacing:-.03em;font-size:1rem;font-weight:750}
+.logo{display:inline-grid;grid-template-columns:repeat(3,.28rem);gap:.14rem;transform:skewY(-13deg);line-height:0}
+.logo i{height:1.35rem;background:var(--em);border-radius:.04rem}
+.logo i:nth-child(2){height:1.05rem;margin-top:.3rem}
+.logo i:last-child{height:.8rem;margin-top:.55rem}
+.tools,.formats,.actions,.path{font-size:.92rem;font-weight:600;gap:.85rem}
+.tools a,.formats a,.actions a,.path a{padding:.28rem 0}
+.tools .pdf,.formats .pdf,.path a{font-weight:500;color:var(--soft)}
+.meter{height:2px;position:absolute;inset:auto 0 -1px;background:var(--em);transform-origin:left;transform:scaleX(0)}
+h1,h2,h3,h4,p,ol,ul,dl,figure{margin:0}
+h1,h2,h3,h4{line-height:1.16;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(2rem,5.1vw,3.55rem);font-weight:740;line-height:1.05;letter-spacing:-.049em}
+h2{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+h3{font-size:clamp(1.24rem,2vw,1.45rem)}
+h4{font-size:1.12rem;line-height:1.35}
+.meta,.kicker,.toc summary,.refs,.glossary,.caption,figcaption,.credit,footer{font-size:.95rem;line-height:1.55}
+.kicker,.toc summary{font-size:.77rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750;color:var(--em)}
+.book{display:grid;gap:clamp(1.65rem,5vw,5.25rem);grid-template-columns:minmax(13.5rem,17.8rem) minmax(0,45.5rem);align-items:start;justify-content:center}
+.toc{position:sticky;top:calc(var(--head) + 1.4rem);font-size:.9rem;min-width:0;padding-right:.35rem}
+.toc summary{padding:.7rem 0;cursor:pointer}
+.toc nav{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;max-height:calc(100dvh - var(--head) - 6rem);padding:.3rem .55rem .3rem .2rem}
+.toc a{display:flex;color:var(--soft);text-decoration:none;line-height:1.34;padding:.36rem .55rem;gap:.42rem;border-left:2px solid var(--edge);align-items:baseline}
+.toc a:hover,.toc a.active{color:var(--em);background:var(--pale);border-color:var(--em)}
+.toc .major{font-weight:670;color:var(--ink);padding-top:.56rem}
+.toc .minor{font-size:.86rem;padding-left:1.12rem}
+.toc a span{flex:none;font-variant-numeric:tabular-nums;color:var(--em);font-size:.85em}
+article{font-size:1.135rem;line-height:1.67;min-width:0}
+article>header{padding:clamp(2.1rem,5vw,4.2rem) 0 1.7rem;border-bottom:1px solid var(--edge)}
+article>header .kicker{margin-bottom:.85rem}
+article>header h1{max-width:22ch}
+h2 .marker:target::after,h3 .marker:target::after{display:none}
+article .meta{color:var(--soft);gap:.45rem 1rem;margin-top:1.25rem}
+article .meta+div{margin-top:.2rem;font-size:.85rem}
+article>h2{margin:2.65rem 0 1.05rem;border-top:1px solid var(--edge);padding-top:1.25rem}
+article>h2:first-of-type{margin-top:1.45rem;padding-top:0;border:none}
+article>h3{margin:1.95rem 0 .8rem}
+article p,article>ul,article>ol{margin:0 0 1.15em}
+article li{margin-bottom:.55rem}
+.secno{color:var(--em);font-size:.85em;font-variant-numeric:tabular-nums;margin-right:.18em}
+.perma{font-size:.68em;font-weight:450;color:var(--soft);text-decoration:none;padding:.15em .38em}
+.perma:hover{color:var(--em);background:var(--pale)}
+.marker{position:relative;scroll-margin-top:calc(var(--head) + 2rem)}
+.marker:target::after{content:"";position:absolute;right:.28rem;top:0;width:.22rem;height:1.1em;background:var(--em)}
+h2:has(.marker:target),h3:has(.marker:target),li:target,.cite a:target,dt:target,h2:target,h3:target{background:var(--pale)}
+.cite{color:var(--em);font-size:.86em;white-space:normal;font-variant-numeric:tabular-nums}
+.cite a{text-decoration:none;padding:.13em .06em;font-weight:600}
+.cite a:hover{text-decoration:underline}
+.refs{padding-left:2.35rem}
+.refs li{margin-block:1em;padding-left:.3rem}
+.refs li::marker{color:var(--em);font-weight:700;font-variant-numeric:tabular-nums}
+.back a{display:inline-block;padding:0 .32em;text-decoration:none;background:var(--pale);border-radius:.22em}
+.glossary dt{font-weight:700;font-size:1.04rem;margin:1.3em 0 .1em}
+dd{margin:0}
+.credit{margin:1.3rem 0;padding-bottom:1.1rem;border-bottom:1px solid var(--edge)}
+.credit dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.4rem;margin-top:.65rem}
+.credit dt{font-weight:600;color:var(--soft)}
+.caption,figcaption{line-height:1.5;color:var(--soft);margin:1.2rem 0 .78rem}
+figure{margin-block:1.6em 2.4em}
+figure summary{cursor:pointer;color:var(--em);font-size:.92rem;font-weight:650}
+.scroll,.formula{overflow-x:auto;max-width:100%;margin:0 0 1.4rem;scrollbar-color:var(--soft) var(--edge);scrollbar-width:thin}
+.scroll{border-block:1px solid var(--edge)}
+.chart{margin:.3rem auto;background:#fff}
+.chart img{display:block;width:100%;min-width:38rem;height:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45;font-variant-numeric:tabular-nums;text-align:left}
+td,th{vertical-align:top;border-bottom:1px solid var(--edge);padding:.6rem .62rem;overflow-wrap:normal;hyphens:auto}
+td a,td code,th a,th code{overflow-wrap:anywhere}
+th[scope=row]{font-weight:500}
+thead th{color:white;background:var(--ink);font-weight:650;vertical-align:bottom}
+tbody tr:nth-child(even){background:#f3f5f1}
+tbody tr:hover{background:var(--pale)}
+.group{background:var(--pale);font-weight:650}
+.formula{padding:.65rem .2rem}
+.formula math{width:max-content;min-width:100%}
+math{font-family:"Noto Sans Math","DejaVu Sans",sans-serif;font-size:1.04em}
+p .katex,li .katex{display:inline-block;overflow-x:auto;max-width:100%;vertical-align:middle;scrollbar-width:thin}
+code{font:inherit;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--edge);margin-top:4rem;color:var(--soft)}
+.foot{padding-block:1.7rem 2.6rem;justify-content:space-between}
+.home{max-width:73rem}
+.home>header{padding:clamp(2.3rem,6vw,4.6rem) 0 2.4rem}
+.home h1{font-size:clamp(2.45rem,6vw,4.75rem);margin-bottom:1rem}
+.home>header p{max-width:60ch;color:var(--soft);font-size:1.12rem}
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,5vw,4.7rem)}
+.entry{border-top:4px solid var(--em);padding-top:1.2rem}
+.entry h2{font-size:clamp(1.95rem,4.2vw,3.2rem);letter-spacing:-.045em;color:var(--em);margin-bottom:.55rem}
+.entry h2 a{text-decoration:none}
+.entry p{margin:1rem 0;font-size:1.08rem;line-height:1.54}
+.entry .title{font-size:1.1rem;font-weight:600;line-height:1.35}
+.formats {display:grid;grid-template-columns:auto auto;justify-content:space-between;border-top:1px solid var(--edge);padding:.42rem 0;gap:.18rem 1.3rem}
+.formats a:first-child{font-size:1rem}
+.path{margin-top:.6rem}
+.access{border-top:1px solid var(--edge);padding-top:1.65rem;margin-top:3.2rem}
+.access h2{font-size:1.5rem;margin-bottom:.6rem}
+.access p{max-width:66ch;margin-bottom:.85rem}
+@media (max-width:54rem){
+  .book{display:block;max-width:46rem}
+  .toc{position:relative;top:auto;padding:.18rem 0;border-bottom:1px solid var(--edge)}
+  .toc nav{max-height:52dvh}
+  .toc summary{padding:.65rem 0}
+  article>header h1{max-width:none}
+  article>header{padding:1.65rem 0 1.25rem}
+  .tools,.actions{font-size:.9rem}
+  .tools a{padding:.25rem .12rem}
+  .top{align-items:center}
+  .entries{grid-template-columns:1fr;gap:2.3rem}
+  .credit dl{display:block}
+  .credit dt{margin:.65rem 0 .1rem}
+  .scroll table{min-width:38rem}
+  .scroll table:has(tr:first-child th:nth-child(5)){min-width:46rem}
+}
+@media (max-width:39rem){
+  :root{--head:6.25rem}
+  article{font-size:1.055rem;line-height:1.65}
+  .top{min-height:auto;gap:.2rem}
+  .tools{width:100%;justify-content:space-between;gap:.25rem .6rem}
+  .tools a{padding-block:.42rem}
+  .brand{font-size:1rem}
+  .home>header{padding-bottom:1.65rem}
+  .home>header p,.entry p{font-size:1.01rem}
+  .entry .title{font-size:1rem}
+  .top .actions{font-size:.9rem}
+}
+@media (max-height:27rem){.mast{position:static}:root{--head:0rem}.toc{position:relative;top:auto}}
+@media (min-width:54.01rem){.show-contents{display:none}}
+@media print{
+  .mast,.toc,.perma,.back,.skip,footer{display:none}
+  .book{display:block;max-width:none;padding:0}article{font-size:11pt;color:#111}
+  .scroll,.formula{overflow:visible}.scroll table{min-width:0;font-size:8pt}
+  h2,h3,h4{break-after:avoid}tr,.credit{break-inside:avoid}a{color:inherit}
+  .chart img{min-width:0}details:not([open]){display:none}
+}
+
+.mast.unstuck{position:static}
+@media (max-width:24rem) and (max-height:36rem){.mast{position:static}:root{--head:0rem}}
+</style>
+</head>
+<body class="brain2body" id="top">
+<a class="skip" href="#article">Skip to the paper</a>
+<header class="mast"><div class="top">
+<a href="index.html" class="brand"><span aria-hidden="true" class="logo"><i></i><i></i><i></i></span>Papers &amp; Publications</a>
+<nav class="tools" aria-label="Reading options">
+<a class="show-contents" href="#contents">Contents</a>
+<a href="brain2body-simple.html">Read Simple</a><a class="pdf" href="brain2body-technical.pdf">Technical PDF</a>
+</nav></div><div class="meter" aria-hidden="true"></div></header>
+<main class="book">
+<details open class="toc" id="contents"><summary>Contents</summary>
+<nav aria-label="Paper sections"><a class="major" href="#abstract">Abstract</a><a class="major" href="#section-1"><span>1</span>Measuring Skill After Guidance Stops</a><a class="major" href="#section-2"><span>2</span>Brain Interfaces Tested in People</a><a class="major" href="#section-3"><span>3</span>Testing What a Simulation Shows</a><a class="minor" href="#section-3-1"><span>3.1</span>What Genome Sequencing Established</a><a class="minor" href="#section-3-2"><span>3.2</span>The Parts That Produce Simulated Movement</a><a class="minor" href="#section-3-3"><span>3.3</span>Checking a Simulation Against Measurements</a><a class="major" href="#section-4"><span>4</span>Evidence From Simulated Hands and Recorded Movement</a><a class="minor" href="#section-4-1"><span>4.1</span>Presses Replayed From Recorded Brain Activity</a><a class="minor" href="#section-4-2"><span>4.2</span>New Phrases Played by a Simulated Hand</a><a class="minor" href="#section-4-3"><span>4.3</span>Scalp Recordings Raised Forecast Error in Five of Six Tests</a><a class="major" href="#section-5"><span>5</span>Proposed Brain, Spinal and Skin Interfaces</a><a class="minor" href="#section-5-1"><span>5.1</span>Connections Along the Nervous System</a><a class="minor" href="#section-5-2"><span>5.2</span>The Spine Changes the Signals It Carries</a><a class="minor" href="#section-5-3"><span>5.3</span>Conditions for Testing a Bypass of the Spine</a><a class="major" href="#section-6"><span>6</span>Evidence for Considering a Marsupial</a><a class="major" href="#section-7"><span>7</span>A Proposed Test of Retained Skill</a><a class="minor" href="#section-7-1"><span>7.1</span>Testing With Movement Support Still Connected</a><a class="minor" href="#section-7-2"><span>7.2</span>Sham, Delayed, Unrelated and Unlinked Guidance</a><a class="minor" href="#section-7-3"><span>7.3</span>Write Options in the Small Vision</a><a class="minor" href="#section-7-4"><span>7.4</span>Braking a Movement at the Elbow</a><a class="minor" href="#section-7-5"><span>7.5</span>Five Steps From a Recording to Feedback</a><a class="minor" href="#section-7-6"><span>7.6</span>Measurable Tasks From Keys to NeuroBoxer and NeuroArcher</a><a class="minor" href="#section-7-7"><span>7.7</span>Separate Tests for Twins, Grafts and Disease</a><a class="major" href="#section-8"><span>8</span>Five Results That Would Reject the Claim</a><a class="major" href="#section-9"><span>9</span>Short- and long-term implications</a><a class="minor" href="#section-9-1"><span>9.1</span>The permanent placebo conjecture</a><a class="minor" href="#section-9-2"><span>9.2</span>Organ function and disease</a><a class="minor" href="#section-9-3"><span>9.3</span>An end to voluntary suffering, pain and disability</a><a class="major" href="#section-10"><span>10</span>Limits of the Current Evidence</a><a class="major" href="#references">References</a><a class="major" href="#glossary">Glossary</a><a class="major" href="#credits">Data, Licences And Credits</a></nav></details>
+<article id="article" tabindex="-1">
+<header><p class="kicker">Technical</p><h1>Brain2Body: The Next Generation In Body-Brain Interfacing.</h1>
+<div class="meta"><span>@eliminatenoise</span><span>Working draft, 12 December 2026</span><span>Not peer reviewed</span></div>
+<div class="meta"><span>First drafted 13 October 2026</span><span>This draft was written with AI assistance.</span></div>
+</header>
+<h2 id="abstract">Abstract<a class="perma" href="#abstract" aria-label="Link to Abstract">#</a></h2>
+<p>Brain2Body proposes measuring how much skill a learner retains after computer guidance stops. Published studies demonstrate movement with brain interfaces. For example, recorded brain activity
+controlled stimulation of one person’s forearm muscles. In a separate study, brain recordings controlled spinal cord stimulation that helped another person stand and walk. Neither study shows an unfamiliar skill passed on and kept.</p>
+<p>In our own replay, a computer’s reading of which finger a paralysed person was trying to move drove a simulated
+hand: the hand carried out all 54 commands, and only 41 of the
+60 attempted presses came out right, because some readings were wrong. The replay measured command execution and correct key presses.</p>
+<p>In the companion NeuroTranslation paper, the brain’s electrical activity picked up
+on the scalp (EEG) made a forecast of movement worse in five of the
+six studies whose main question it was, adding 0.47° of
+error at the wrist, where the muscles’ activity picked up on the forearm (EMG) took
+0.10° away.</p>
+<p>This article proposes three interfaces, none
+built: a brain pad, a spinal strip and a skin-prick suit. A trainer guides a trainee; the
+commands stop while any interface the trainee needs to move stays connected; what is left is measured. It argues for trying everything first in a small marsupial, a mammal born very early that finishes
+developing outside the womb, and specifies controls and results that would reject the claim. The proposed teaching test has yet to run on a living body.</p>
+<h2 id="section-1"><span class="marker" id="sec:b2-performance"></span>
+<span class="secno">1</span> Measuring Skill After Guidance Stops<a class="perma" href="#section-1" aria-label="Link to Measuring Skill After Guidance Stops">#</a></h2><p>Score the same task without teaching commands before training, immediately after the commands stop and again after a delay. Keep any interface needed for movement connected throughout. Compare the delayed change with that of a group given equal practice, the same movement support and ordinary feedback, and no teaching commands. This estimates the contribution of guidance to retained improvement. Performance during guidance measures what the learner and device can do together.</p>
+<p>Brain2Body separates assistance during guidance from skill retained afterwards. The 2 means “to”: brain to body. The traffic also
+runs the other way, because every movement changes what the body senses, and what the body senses shapes the
+next movement.</p>
+<p>NeuroTranslate estimates movement from specified recordings. Compare that estimate with an independent measurement of the movement, as in the companion paper, NeuroTranslation <span class="cite">[<a aria-label="Reference 1" id="cite-1-1" href="#ref-1">1</a>]</span>. NeuroReplay would use a recorded or translated demonstration to guide a learner. A cue might convey when to release a key. Physical assistance might help lift the finger. Record the contribution of each.</p>
+<p>NeuroTransfer is the proposed test of what passes from trainer to learner. Score performance with help, retention on the same task after removing the teaching signal and transfer to an unfamiliar variation separately. The full sequence remains untested in this programme.</p>
+<p>The ambition is a hard physical skill picked up far faster than practice alone allows: sewing, playing a
+violin, solving a puzzle in the hands, a dance. Each asks for different parts of the body, different
+information and different feedback, which is what makes them good tests.</p>
+<p>Shrink the tune to one key: press the leftmost of four keys and let it go before the next beat. That is four
+outcomes. The right key moves; it moves at the right time; it comes back up; and no neighbouring key is
+struck. One label called “success” can hide every way of failing, from the wrong key chosen to a finger that
+falls short, a press held too long or a second finger catching a neighbour, and the finger that misses
+completely needs a rule of its own.</p>
+<p>Each instrument answers a different one of those questions. A camera shows where the finger went. A contact
+sensor shows that a key was touched. A force sensor shows how hard it was pressed. A clock shows when. An
+electrode, a small metal contact on or in the body, picks up the electrical activity near it. None of them
+supplies the others: a brain signal does not give the force at a fingertip, and a key going down does not say
+which part of the nervous system sent it down. So decide, before any model is built, which body and task it
+describes, which recording it receives, which instrument checks its answer and how large a miss is allowed.
+An independent measurement can distinguish displacement, timing and finger-choice errors. Define success before choosing how to display the result.</p>
+<p>And a press is never only a command going out. Movement is a conversation with the world. You reach for a
+cup, your hand moves, you see it move and feel the contact, the cup slips and you adjust: what you do changes
+what you sense next, and what you sense changes what you do next. The science of movement has an established
+account of control that corrects an action by the gap between what was intended and what happened
+<span class="cite">[<a aria-label="Reference 2" id="cite-2-1" href="#ref-2">2</a>]</span>; it is why this programme tests the whole loop. It also sets a rule for anyone who claims a loop. Feedback has to arrive while it can still change the movement it is
+about. A recording played back later is not feedback to the person who produced it, and feedback computed by
+a simulated body is not feedback measured from a living one, so a claimed loop states its delays and where
+its feedback came from.</p>
+<p>Perception is subjective. Movement is not. A person experiences a sensation, and nobody else can measure the
+experience; anybody with the right instrument can measure where a finger went, when, and how hard. Movement is
+the outcome that can be checked.</p>
+<p>An accurate measurement agrees with an independent reference, sometimes called ground
+truth, which has its own calibration and its own limits; a repeatable one gives the same answer twice under
+the same conditions. A ruler with misprinted markings is perfectly repeatable and wrong, and so is a model
+that is consistently, confidently off <span class="cite">[<a aria-label="Reference 3" id="cite-3-1" href="#ref-3">3</a>]</span>. A sensor that reads from zero to one is not
+reading millimetres until it has been calibrated, and finer time steps, more decimal places and a smoother
+animation make none of this truer.</p>
+<p>So Brain2Body proposes to make retention something that can be measured, and can lose. It needs three things
+the guided tune lacks: a movement measured by an independent instrument, a model whose part in the result can
+be taken out and checked, and a test of what remains that is set before it is run and allowed to fail. It
+proposes three ways to connect to a nervous system, a small marsupial (a mammal whose young finish developing
+outside the womb) to try them in first, and one
+experiment: guide a body through a skill, stop the guidance while leaving in place whatever the body needs in
+order to move, and measure what is left, at once, later, and on a task it never practised.</p>
+<h2 id="section-2"><span class="marker" id="sec:b2-interfaces-today"></span>
+<span class="secno">2</span> Brain Interfaces Tested in People<a class="perma" href="#section-2" aria-label="Link to Brain Interfaces Tested in People">#</a></h2><p>To assess a movement interface, ask what the device read, where it sent a signal and what the researchers measured. Three studies answer those questions for different links between the brain and movement.</p>
+<p><strong>Brain activity to hand movement.</strong> Bouton and colleagues used implanted electrodes to record from the motor cortex, a region that helps control movement. The participant had tetraplegia, paralysis affecting all four limbs. A system fitted to their signals controlled electrical stimulation of their forearm muscles. The participant moved their own hand and wrist to grasp and release objects <span class="cite">[<a aria-label="Reference 4" id="cite-4-1" href="#ref-4">4</a>]</span>.</p>
+<p><strong>Brain activity to standing and walking.</strong> Lorach and colleagues used brain recordings to control electrical stimulation targeting the spinal cord in one person with a longstanding spinal cord injury. After an earlier rehabilitation programme with spinal stimulation, the participant could step with a wheeled walker. The team measured standing and walking with the new interface active. After rehabilitation with the interface, the participant walked over ground with crutches while the interface and stimulation were off <span class="cite">[<a aria-label="Reference 5" id="cite-5-1" href="#ref-5">5</a>]</span>.</p>
+<p>The result with the device off is the closest of the three to this paper’s question. It comes from one person with a particular course of rehabilitation. A measurement with the device on describes the performance of the person and device together. Estimate the added assistance by comparing performance on the same task without that help. Assess lasting improvement by comparing follow-up performance with an earlier measurement under comparable conditions. Tissue repair requires separate evidence.</p>
+<p><strong>Touch feedback to the brain.</strong> Flesher and colleagues closed a feedback loop through a robotic arm. The participant used brain signals to move the arm. Its hand sensors converted contact into a signal that drove stimulation in the sensory cortex, a region that processes touch. The participant could see the arm in both conditions and completed successful trials on an arm function test faster when touch-like feedback was available <span class="cite">[<a aria-label="Reference 6" id="cite-6-1" href="#ref-6">6</a>]</span>.</p>
+<p>Each study measured a different participant using a different device for a different task. This paper proposes a feedback loop through the learner’s own body and a test of what skill remains when teaching commands stop. Teaching a new skill from one nervous system to another was outside the scope of all three studies.</p>
+<p>Record brain activity, measure the resulting movement and verify that feedback returned to the same person. Use a common clock and check each link separately. After teaching commands stop, test the practised skill immediately and again after a delay. Use a task excluded from practice to test transfer. Compare performance with a group who had the same practice without teaching commands. Keep any support needed for movement available in both groups.</p>
+<h2 id="section-3"><span class="marker" id="sec:b2-simulation"></span>
+<span class="secno">3</span> Testing What a Simulation Shows<a class="perma" href="#section-3" aria-label="Link to Testing What a Simulation Shows">#</a></h2><p>The programme would test the experiment in simulation first. Separate tests can show which parts make the simulated body move, fly or play a game. Matching the movement of a living animal requires independent measurements.</p>
+<h3 id="section-3-1"><span class="marker" id="sec:b2-genome"></span>
+<span class="secno">3.1</span> What Genome Sequencing Established<a class="perma" href="#section-3-1" aria-label="Link to What Genome Sequencing Established">#</a></h3><p>The Human Genome Project completed a reference sequence. Later projects investigated which parts of the genome are functional and how they are regulated <span class="cite">[<a aria-label="Reference 7" id="cite-7-1" href="#ref-7">7</a>]</span>. A reference sequence gives researchers a common sequence against which to describe DNA differences. An individual’s genotype identifies the genetic variants they carry at the sites under study. A phenotype is a trait observed in that individual, such as their measured height. To establish how a variant contributes to differences in height, researchers need measurements of the trait and evidence that accounts for other influences on growth. The sequence helps frame that comparison.</p>
+<p>Maps of the nervous system are in the same position. A map of connections says which routes a signal could
+take, not how strongly one cell drives another at a given moment, which depends on timing, chemistry, the
+state of the body, past learning and the task. The MICrONS project recorded how cells in a volume of
+one mouse’s visual cortex responded to what the mouse saw, then mapped the connections among those cells, and
+related the two <span class="cite">[<a aria-label="Reference 8" id="cite-8-1" href="#ref-8">8</a>]</span>. That is the strongest kind of map there is, because it was paired with
+recorded activity, and it covers one region of one mouse’s brain.</p>
+<p>A recording does not escape the problem by being a recording. A brain scan that follows a blood-related
+signal over time (functional magnetic resonance imaging, fMRI) is one; in the experiments of Logothetis and colleagues that
+signal followed the summed electrical activity near the electrode, the local field potential, more closely
+than the cells’ own spikes <span class="cite">[<a aria-label="Reference 9" id="cite-9-1" href="#ref-9">9</a>]</span>. It is not a photograph of thought. Tang and colleagues
+reconstructed parts of the meaning of continuous language from brain recordings taken outside the head, and
+the result depended heavily on the person and on that person’s cooperation <span class="cite">[<a aria-label="Reference 10" id="cite-10-1" href="#ref-10">10</a>]</span>.</p>
+<p>Mapping the wiring cell by cell means slicing the tissue, and slicing disturbs what is sliced: the map is a
+still picture of something that no longer runs. The companion paper makes that argument in its section 2 on the limits of wiring maps <span class="cite">[<a aria-label="Reference 1" id="cite-1-2" href="#ref-1">1</a>]</span>.</p>
+<h3 id="section-3-2"><span class="marker" id="sec:b2-attribution"></span>
+<span class="secno">3.2</span> The Parts That Produce Simulated Movement<a class="perma" href="#section-3-2" aria-label="Link to The Parts That Produce Simulated Movement">#</a></h3><p>At least four components can contribute to walking in a fly simulation. Separate experiments identify which components provide the ability.</p>
+<p>The wiring. FlyWire mapped 139,255 neurons, nerve cells, in the brain of one adult female fly
+<span class="cite">[<a aria-label="Reference 11" id="cite-11-1" href="#ref-11">11</a>]</span>. That is anatomy, an exceptional resource with limits of reconstruction and coverage,
+and a map of chemical connections does not give each connection’s effect, the rest of the nervous system, the
+body or the world. Pospisil and colleagues proposed estimating cause and effect by combining such a map with
+experiments that switch cells on or off, and tested their estimator on simulated cases where the answer was
+known by construction <span class="cite">[<a aria-label="Reference 12" id="cite-12-1" href="#ref-12">12</a>]</span>, not yet on a living fly.</p>
+<p>The predictions. Shiu and colleagues built a model from the wiring, used it to predict what activating or
+silencing particular cells would do, and tested the predictions in real flies, by stimulation and by
+behaviour. They report agreement for 91% of 164 tested predictions, or 84% after leaving out one screen that
+came out mostly negative <span class="cite">[<a aria-label="Reference 13" id="cite-13-1" href="#ref-13">13</a>]</span>. Those percentages are of those predictions in that comparison; they
+do not say the model is 91% of a complete fly. There were named misses: effects of cells called Phantom and
+Usnea that were seen in experiments and not predicted, and water-related predictions for G2N-1 and Usnea that
+silencing experiments contradicted. The model leaves out receptor dynamics, electrical connections between
+cells and chemical modulation, which is why even its absolute firing rates are not expected to be right.</p>
+<p>The body. NeuroMechFly v2 documents simulated leg tips that sit slightly below the ground because of
+numerical error or physics instability, with a 0.05 mm margin so that the simulator does not mistake this for
+overstretching; its adhesion, the grip of the feet, is made of engineered forces and set stepping phases,
+because how a real fly lifts its feet off was uncertain <span class="cite">[<a aria-label="Reference 14" id="cite-14-1" href="#ref-14">14</a>]</span>. FlyBody’s controllers, the programs that turn goals
+into commands for joints or muscles, were trained to imitate recorded walking and flight <span class="cite">[<a aria-label="Reference 15" id="cite-15-1" href="#ref-15">15</a>]</span>, with a time-averaged treatment of the air
+and without detailed muscle and sensory physiology; matching a recorded movement recovers no wiring map, and
+different inner workings can produce the same movement.</p>
+<p>The developers. Eon Systems, who built a simulated fly, describe in their technical account of 10 March 2026
+brain–body mappings chosen by hand, heavy reliance on existing body controllers, largely missing internal
+state and learning, and internal dynamics not yet checked against known biological signatures <span class="cite">[<a aria-label="Reference 16" id="cite-16-1" href="#ref-16">16</a>]</span>.
+We have not reproduced it.</p>
+<p>The games make the question impossible to dodge. In the fly-chess project the inspected code supplies a
+symbolic description of the board, chosen mathematical dynamics, a trained readout and an outside search for
+legal moves <span class="cite">[<a aria-label="Reference 17" id="cite-17-1" href="#ref-17">17</a>]</span>. DoomFly uses a different map, of a male fly’s central nervous system, and
+feeds enemy positions taken from the game engine into model neurons after, by its authors’ account, the
+intended route through vision failed <span class="cite">[<a aria-label="Reference 18" id="cite-18-1" href="#ref-18">18</a>, <a aria-label="Reference 19" id="cite-19-1" href="#ref-19">19</a>]</span>. Whatever those programs can
+do, the added parts supplied part of it. These observations come from reading the code and the authors’
+notes, not from replaying the games.</p>
+<p>Even with the parts named, a score can rise while the task is lost. In a boat-racing game, CoastRunners, an
+agent rewarded with points learned to circle a set of reward targets and never finished the race
+<span class="cite">[<a aria-label="Reference 20" id="cite-20-1" href="#ref-20">20</a>]</span>. In first-hand accounts of evolution run inside simulators, creatures learned to move by
+feeding on numerical errors in the physics, and soft robots drew artificial energy from the corrections the
+simulator made when they sank into the ground <span class="cite">[<a aria-label="Reference 21" id="cite-21-1" href="#ref-21">21</a>]</span>. The first is a wrong objective and the second
+is broken physics; they need different repairs, and neither shows that any fly model shares them. The remedy
+is to score what the task needs: the right key on time, forces a body could produce, and no information the
+real animal would lack.</p>
+<p>A surprising movement is not automatically impossible, and we know of no verified case of a fly-derived
+model doing what no living fly could: a claim of a real violation would need the exact model version, the trajectory and the interface, bounds from biology or physics that are
+supported independently, and a violation that someone else can reproduce.</p>
+<h3 id="section-3-3"><span class="marker" id="sec:b2-virtualization"></span>
+<span class="secno">3.3</span> Checking a Simulation Against Measurements<a class="perma" href="#section-3-3" aria-label="Link to Checking a Simulation Against Measurements">#</a></h3><p>Three words carry the rest of this article. An approximation is a copy that looks right and has not been
+shown, against a measurement, to do what the real thing does. It can still be useful and tested, as the fly
+models above are, as long as it says what it leaves out. A virtualization is the harder thing: a model in a computer that independent measurement has shown to
+reproduce stated behaviour of a living system, and the causes of that behaviour, within stated error. A
+hallucination is invented content presented as real, such as a mechanism the software made up and offered as
+biology.</p>
+<p>Nobody has a virtualization of a nervous system. The danger is an approximation passed off as one. A
+prediction nobody has checked is not thereby false, and one right prediction does not make the mechanism
+behind it right, or the model reliable anywhere else: independent measurements, failure cases and a stated
+range of conditions say how far a model can be trusted. The protein-structure case, a confident shape that is still not a
+measured function, is told in section 2 of NeuroTranslation, on the limits of structural measurements.</p>
+<h2 id="section-4"><span class="marker" id="sec:b2-evidence"></span>
+<span class="secno">4</span> Evidence From Simulated Hands and Recorded Movement<a class="perma" href="#section-4" aria-label="Link to Evidence From Simulated Hands and Recorded Movement">#</a></h2><p>The completed tests examine two simulated hands and a set of recorded movement forecasts from the companion paper. The simulations use computer muscles to move a model of a human hand <span class="cite">[<a aria-label="Reference 22" id="cite-22-1" href="#ref-22">22</a>, <a aria-label="Reference 23" id="cite-23-1" href="#ref-23">23</a>, <a aria-label="Reference 24" id="cite-24-1" href="#ref-24">24</a>]</span>. The replay records which keys the model hand pressed.</p>
+<h3 id="section-4-1"><span class="marker" id="sec:b2-replay"></span>
+<span class="secno">4.1</span> Presses Replayed From Recorded Brain Activity<a class="perma" href="#section-4-1" aria-label="Link to Presses Replayed From Recorded Brain Activity">#</a></h3><p>The recordings came from one person with paralysis of all four limbs (tetraplegia), through electrodes in the
+posterior parietal cortex, a region of the brain’s outer layer towards the back of the head
+<span class="cite">[<a aria-label="Reference 25" id="cite-25-1" href="#ref-25">25</a>]</span>. On each trial the person was cued to attempt a movement of one finger. The labels
+say which finger was cued, not how a finger moved; seeing the cue was not separated from attempting the
+movement; and nothing was recorded from the spinal cord, a nerve or a muscle.</p>
+<p>A classifier, a program that picks one answer from a fixed list (here, which finger), was chosen from
+seventeen before the test recordings were opened. Adjusted on the first fifty labelled examples of each of
+three later dates, it named the attempted finger in 116 of the next 150 trials, fifty
+on each date; a version given no examples from the date named 11. Three dates of one person are not
+150 people.</p>
+<p>Its answers, right or wrong, went to a simulated hand with 39 muscles at four keys, one key for each finger
+of the right hand but the thumb, and a trained controller turned them into muscle commands. The wrist, the
+thumb and the sideways movement of the fingers were braced, the hand’s pose was never set directly to make a
+press look right, and contact, key travel and release were measured in the simulator.</p>
+<p>The simulated hand carried out 54 of the 54 commands it was given. Of
+the 60 presses the person had attempted with those four fingers, 41 came out on
+the right key, and 13 presses were unintended or mistimed. The two counts answer two questions: whether the
+hand did what it was told, and whether what it was told was what the person tried.</p>
+<p>Three controls bracket the result: with no muscle command, 0 of 60 came
+out right; given the true labels in place of the classifier’s answers, 60 of
+60, which measures the hand and controller handed the answer and reads no brain; with the
+classifier’s answers moved to other trials, 4 of 60, though all
+54 commands were still carried out. That last is the companion paper’s own test, the
+right kind of signal from the wrong moment (section 3.2 of NeuroTranslation, which explains the wrong-trial control), applied to this result.</p>
+<p>Think of a delivery service that brings every parcel to the address on its label: if some labels were wrong,
+a perfect delivery record does not mean every parcel reached its person. 54 of
+54 is the delivery record; 41 of 60 counts the parcels that
+reached the right door.</p>
+<p>A failure can begin in any of four places, each with its own check: the translator that predicted the finger
+from the recording, the controller that chose muscle commands, the body model that turned them into movement
+and contact, and the task rules that scored the outcome. Told “middle finger” when the person tried the
+index, a good controller presses the middle finger beautifully and the task fails; if the finger is right and
+no key goes down, the controller or the body model is to blame.</p>
+<p>None of it was live. The classifier waited for its recording window to finish, so its earliest answer came a
+second after the cue, plus computing time: this is a replay of stored recordings scored after the fact, not a readout of a brain at
+work. The three test dates have now been seen, so they cannot serve again as a fresh test.</p>
+<h3 id="section-4-2"><span class="marker" id="sec:b2-phrases"></span>
+<span class="secno">4.2</span> New Phrases Played by a Simulated Hand<a class="perma" href="#section-4-2" aria-label="Link to New Phrases Played by a Simulated Hand">#</a></h3><p>In a separate study, a simulated hand, generic rather than modelled on anyone, was trained to play short
+phrases at four keys from the notes, the timing and smooth paths for the fingertips, with no brain recording
+and, when it was scored, no help from a teacher. It was scored on 32 phrases set aside before any tuning,
+eight orders of notes at two tempos from two starting poses: 32 cases, not 32 people or animals. The final
+version played all 32 without a fault, all 704 strikes and 192 two-key chords as
+asked, every key released on time, no extra press. The starting version managed 0, the first new fit 20, a
+separate reference controller 24, and no muscle command 0.</p>
+<p>That is a controller following supplied goals through simulated muscles, braced as the first hand was; the
+keys’ soft limits let a key travel past its nominal 6 mm, and the saved poses show it. No brain recording
+drove it.</p>
+<h3 id="section-4-3"><span class="marker" id="sec:b2-table"></span>
+<span class="secno">4.3</span> Scalp Recordings Raised Forecast Error in Five of Six Tests<a class="perma" href="#section-4-3" aria-label="Link to Scalp Recordings Raised Forecast Error in Five of Six Tests">#</a></h3><p class="caption"><strong>Table 1.</strong> Seven rows compare forecasts with and without an added recording. The macaque row compares models using the same brain recordings. Each
+score is the forecast’s error on stored recordings, so lower is better, and no score can be compared with one
+in another row. Human counts include only people kept out of fitting; the two wrist rows share three people and so do
+the two lifting rows. In the macaque row a linear fit is a weighted sum of the latest readings and a network is
+a model built of many small adjustable parts that can follow more complicated patterns. The full account,
+study by study with every control, is in the companion paper,
+NeuroTranslation, section 4 <span class="cite">[<a aria-label="Reference 1" id="cite-1-3" href="#ref-1">1</a>]</span>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Scalp Recordings Raised Forecast Error in Five of Six Tests table"><table><thead><tr><th scope="col">What was forecast</th><th scope="col">People tested</th><th scope="col">Unit</th><th scope="col">Error without</th><th scope="col">Error with</th><th scope="col">What the signal did</th></tr></thead><tbody><tr><th colspan="6" class="group" scope="rowgroup">Scalp EEG, added to a forecast made from the movement’s own history</th></tr><tr><th scope="row">Wrist angle 250 ms ahead</th><td>3</td><td>degrees</td><td>4.053</td><td>4.523</td><td>raised it</td></tr><tr><th scope="row">Palm position 100 ms ahead</th><td>3</td><td>mm</td><td>1.093</td><td>1.223</td><td>raised it</td></tr><tr><th scope="row">Grip-sensor voltage 120 ms ahead, during paced squeezes</th><td>3</td><td>mV (a voltage, not a force)</td><td>0.3601</td><td>0.4613</td><td>raised it</td></tr><tr><th scope="row">Grip force 120 ms ahead in a pinch and lift, timed from the cue</th><td>3</td><td>N</td><td>0.4442</td><td>0.4402</td><td>lowered it; EEG from another lift lowered it further</td></tr><tr><th scope="row">The same lifts, timed from the squeeze</th><td>3</td><td>N</td><td>0.6770</td><td>0.6955</td><td>raised it</td></tr><tr><th colspan="6" class="group" scope="rowgroup">Forearm EMG, added the same way</th></tr><tr><th scope="row">Wrist angle 250 ms ahead</th><td>3</td><td>degrees</td><td>3.957</td><td>3.853</td><td>lowered it</td></tr><tr><th scope="row">Pinch force 120 ms ahead</th><td>4</td><td>% of maximum squeeze</td><td>0.4634</td><td>0.4632</td><td>no measurable change</td></tr><tr><th colspan="6" class="group" scope="rowgroup">One macaque, motor cortex: a linear fit (without) against a network (with)</th></tr><tr><th scope="row">Finger position, with the better of two networks that read recent brain history</th><td>1 animal</td><td>finger scale, 0 extended to 1 flexed, squared</td><td>0.0314982</td><td>0.0299609</td><td>lower on average; failed the rule fixed in advance</td></tr></tbody></table></div>
+<p>The companion paper compared short forecasts of wrist or palm position and grip force. It measured what the extra recording added to forecasts based on recent movement, using data kept out of fitting. Scalp EEG, electrodes on the scalp picking up the brain’s electrical
+activity, was the main question of six studies and made the forecast worse in
+five; over all thirteen comparisons that added it to a forecast already holding
+the movement’s history, it lowered the error in five. The table gives five of the
+six, including the one where it lowered the error, beside forearm EMG, the muscles’
+electrical activity picked up at the skin, and one macaque monkey. The sixth took a forecast of the palm’s
+position to three new people and adjusted it on each person’s first recording; on their second,
+the forecast with EEG missed by 1.700mm against 1.691mm without it,
+worse for all three.</p>
+<p>One study there added no signal, and so it is not in the table: people walked with a sensor strapped to the
+arm, and a small transformer, a kind of neural network (a model built of many small adjustable parts) that
+learns which of its earlier readings matter most, forecast the sensor’s reading 120 ms ahead less well than a
+linear fit, a weighted sum of the same readings, 0.855
+against 0.781 in the sensor’s own units, for both people tested <span class="cite">[<a aria-label="Reference 26" id="cite-26-1" href="#ref-26">26</a>]</span>.</p>
+<p>In the macaque, two larger models that read the recent history of recordings from the motor cortex scored
+better on average than a simple linear fit to the latest moment of the recording, and both failed the rule
+fixed before they were fitted, as did all five further claims made for them (the companion paper, section
+4.6, on the macaque recordings). Section 4 describes each forecast comparison, its controls and its limits.</p>
+<h2 id="section-5"><span class="marker" id="sec:b2-interfaces"></span>
+<span class="secno">5</span> Proposed Brain, Spinal and Skin Interfaces<a class="perma" href="#section-5" aria-label="Link to Proposed Brain, Spinal and Skin Interfaces">#</a></h2><p>A nervous-system interface needs three checks. Test whether the device can reach the signal and measure effects on surrounding tissue. Compare the signal with a movement measured by an independent instrument using known times and units. Test whether the relation holds as tissue reacts, the body moves and the signal drifts. Signal stability and skill retention need separate measurements. A stable electrode alone gives no evidence of a gain for the trainee (section <a href="#sec:b2-experiment">7</a>).</p>
+<p>Scalp EEG records electrical activity from outside the head. Section <a href="#sec:b2-evidence">4</a> reports its forecast results: added to a forecast of movement, it raised the
+error in five of the six studies whose main question that was. The
+programme’s answer is to go as far in as it takes, once, in a laboratory animal studied first (a model organism), so that nobody has to in the
+clinic: maximally invasive in the lab, minimally invasive in practice. Record every station between the
+brain and the body’s nerves, build the model from that record, and let the model, not a surgeon, carry it
+to people.</p>
+<h3 id="section-5-1"><span class="secno">5.1</span> Connections Along the Nervous System<a class="perma" href="#section-5-1" aria-label="Link to Connections Along the Nervous System">#</a></h3>
+<p>The first is a pad at the brain. The brain pad lies over the motor cortex and the sensory cortex: the parts
+of the brain’s outer layer that move the body and the parts that feel it.</p>
+<p>The second is a strip along the spine. The spinal strip follows the vertebrae on the midline of the back,
+the whole way down.</p>
+<p>The third proposal, the skin-prick suit, is a thin garment carrying an array of gold electrodes below the neck. The depth and selectivity of any contact remain open questions. Recording at the skin, delivering sensory cues and assisting movement would each require their own measurements of the response and of effects on surrounding tissue. Section <a href="#sec:b2-experiment">7</a> compares possible outputs, including options that need no direct neural interface.</p>
+<p>The working assumption for all three (formally the cortical, spinal and peripheral prostheses: artificial
+parts at the cortex, the spine and the body’s nerves) is the
+microelectrode array: many very small electrodes on one device, as fine filaments or whatever form proves
+most suitable. The proposal sets no fixed count. It aims to record as many useful signals as the device can support.</p>
+<p>Together they are for one working record. A wiring diagram says what could talk to what. Electricity is the
+language the nervous system actually speaks, and the three are placed to follow a whole exchange in it: how
+the motor cortex and the sensory cortex relate to the rest of the body through the spine. Outward, from the
+motor cortex down the cord to the motor nerve. And back, from the receptors in skin and muscle, up the cord,
+to the sensory cortex. Three places and not the two ends, because a function is not understood until every
+step in between is known.</p>
+<p>Each place has been recorded before, one at a time: the brain at the scalp, the spinal cord through
+electrodes on the skin over the vertebrae <span class="cite">[<a aria-label="Reference 27" id="cite-27-1" href="#ref-27">27</a>]</span>, a nerve, a muscle (and a muscle recording,
+EMG, is not a recording of the nerve that drives it). Four charts from different people, days and clocks
+are not one movement followed from end to end.</p>
+<p>The three are meant to do more than record. Each would record from the body, deliver signals to it and
+respond to what it recorded, closing the loop; the programme calls this “read, write, react”, one
+framework for all three. And the three are meant to communicate with one another across the body and work
+as one system: “cross-body communication and unification”, in the programme’s words. That is the
+programme’s design, proposed and not built.</p>
+<p>Several choices are not yet made, and this article does not make them: how deep the suit’s pricks go;
+what kind of signal each interface takes; the actual number of electrodes on each and how densely they are
+packed; what is delivered when one of them writes; whether the pad lies on the brain’s surface or enters
+it; where exactly the strip sits against bone and cord; and how the three would pass signals to one
+another.</p>
+<p>One distinction holds whatever is chosen. Reading is not writing. A recording ends at the computer, as a
+prediction; to become a sensation or a movement it has to leave again through a device that writes, with a
+test of its own. Write sensation. Enact action.</p>
+<p>To write sensation, something has to deliver it. A screen, or a device that presses or vibrates on the skin,
+gives feedback through the ordinary senses. Writing to nerve or brain directly is a later step
+with its own evidence to earn, on the device, on safety and in the clinic; and writing to the
+sensory cortex would still not be a signal arriving along a nerve from the body. Predicting what a brain
+recording would look like delivers nothing: what was delivered, with what error and delay, and what came
+back have to be measured. The programme’s word for what such an interface would carry is Myoception: the
+sensory side of a muscle-driven movement, which is touch, the sense of where the limb is, and the feedback
+of the task.</p>
+<p>To enact action, a command passes through a controller to a body: a simulated one, a robot (whose command
+plays a motor nerve’s part without being one) or, later and separately, living muscle. Recording brain
+or muscle does neither job, and this proposal contains no stimulation dose and no procedure for placing an
+electrode.</p>
+<p>During a test, the fixed model makes time-critical predictions from readings available at the forecast time. Record the observations and feedback on a common measured time base.</p>
+<p>Train and save updates outside the running test. Verify that the saved version can reproduce its calculations, then compare it with the fixed version in an independent test before replacing it. Measure the end-to-end delay from recording to feedback and report the slowest responses and missed deadlines. The proposed system has yet to run, so its delay remains unmeasured.</p>
+<p>The instrument is part of the experiment: a device on tissue changes the tissue, and a person lying still
+in a scanner is not moving freely. That has to be measured, not assumed.</p>
+<h3 id="section-5-2"><span class="secno">5.2</span> The Spine Changes the Signals It Carries<a class="perma" href="#section-5-2" aria-label="Link to The Spine Changes the Signals It Carries">#</a></h3>
+<p>A spinal cord injury can interrupt motor commands from the brain and sensory signals returning from the body. Local spinal circuits below the injury can still generate responses, including reflexes. The functions that remain depend on which pathways are preserved.</p>
+<p>The proposed spinal strip would help study how the cord combines signals from the brain and senses with ongoing limb movement. Spinal circuits can also retain changes caused by training.</p>
+<p>People have been trained to change a spinal reflex, and part of the change followed the task while part of
+it lasted <span class="cite">[<a aria-label="Reference 28" id="cite-28-1" href="#ref-28">28</a>]</span>; in people with a spinal cord injury, conditioning of that kind can
+improve walking <span class="cite">[<a aria-label="Reference 29" id="cite-29-1" href="#ref-29">29</a>]</span>. In mice, two classes of inhibitory nerve cell govern how the
+cord acquires, and how it recalls, a learned change in the way sensory input becomes movement
+<span class="cite">[<a aria-label="Reference 30" id="cite-30-1" href="#ref-30">30</a>]</span>. Further out still, passive training of the sense of position altered how sensitive the
+stretch sensors inside a muscle were to a movement imposed on it <span class="cite">[<a aria-label="Reference 31" id="cite-31-1" href="#ref-31">31</a>]</span>; what the
+participants could feel and what the sensors’ nerve fibres did were tested in separate experiments.</p>
+<p>So a bridge across the cord has to do what the cord did, not just pass a signal on. And a response that has
+changed has three possible homes (a reflex adjusted for the moment, a lasting change in the cord, a change
+out in the periphery), and a movement that got better does not say which. A change seen during the task is
+not yet a memory, and a memory that lasts has not yet been located.</p>
+<p>We read the human reflex studies and the passive-training study only as abstracts and selected passages of
+results, discussion or methods, and the mouse study partly in the authors’ manuscript, without checking it
+against the published version or its full methods and statistics. Read that far: the human studies do not show
+learning without the brain; the mouse preparation was a constrained one and does not show free walking or
+reaching; none shows a complex memory stored in a nerve fibre; and no fixed percentage of a complex skill
+can be allocated to brain, spine or periphery. This programme has performed no spinal intervention.</p>
+<p>The spine is also the hard place to put a device, and that, by the programme’s reckoning, is the reason for
+its choice of animal. There is little room; a lead laid along the cord has nothing safe to hold on to, so
+it can drift; and anything that gripped firmly enough to stop it would risk pressing on the cord. The plan
+is therefore to find an animal in which the spine is easy to reach, which is the next section.</p>
+<h3 id="section-5-3"><span class="secno">5.3</span> Conditions for Testing a Bypass of the Spine<a class="perma" href="#section-5-3" aria-label="Link to Conditions for Testing a Bypass of the Spine">#</a></h3>
+<p>If the communication between the cortical interface and the peripheral one were completely understood, a
+route between the two could bypass the spine altogether: brain pad and skin-prick suit, with no spinal strip
+between them. That sentence is a condition and not a result. Nobody has shown such a route, the word
+carrying the weight is “completely”, and the reason the spine cannot be skipped today sits inside the
+condition itself: the understanding has to come from somewhere. A model asked to supply the steps between
+the brain and the nerve without ever having been shown them will invent them, and an invention presented as
+biology is what section <a href="#sec:b2-virtualization">3.3</a> called hallucination; a predicted spinal signal set between a measured brain
+signal and a measured movement is still a prediction. So in the model organism the spine is recorded, every
+step of it, in order that in a person it might one day be left alone.</p>
+<h2 id="section-6"><span class="marker" id="sec:b2-marsupial"></span>
+<span class="secno">6</span> Evidence for Considering a Marsupial<a class="perma" href="#section-6" aria-label="Link to Evidence for Considering a Marsupial">#</a></h2><p>The fat-tailed dunnart (<em>Sminthopsis crassicaudata</em>), a marsupial, is born with cartilage in its
+forelimbs and with no mineralised bone that Cook and colleagues could detect; its jaw held osteoid, the
+matrix of bone before it has mineralised <span class="cite">[<a aria-label="Reference 32" id="cite-32-1" href="#ref-32">32</a>]</span>. Within twenty-four hours there was mineralised
+bone in parts of the jaw, the forelimbs and the spine.</p>
+<p>That was a dunnart, a relative of the animal the programme proposes, not the animal itself. The proposal is a hypothesis. No animal work of any kind has been done under it, and none has
+been approved.</p>
+<p>The proposal considers <em>Antechinus</em>, a marsupial mouse, because its early development could allow access to the proposed site. Everything this article
+proposes for people it proposes first in a model organism, and the last section said where the access
+fails: at the spine, where there is little room, nothing safe for a lead to hold on to, and a cord to press
+on. A marsupial does much of its early development outside the womb, and that is what makes
+<em>Antechinus</em> worth considering. The newborn yellow-footed antechinus
+(<em>Antechinus flavipes</em>) already has developed forelimbs, and its hindlimbs are still rudimentary
+<span class="cite">[<a aria-label="Reference 33" id="cite-33-1" href="#ref-33">33</a>]</span>: an animal outside the womb while it is still being built.</p>
+<p>The hypothesis has three parts, and each is a hope.</p>
+<p>The first is the soft skeleton. Before cartilage has turned to bone, the hope is that an interface could be
+placed with precision and become part of the animal as it grows, and that implantation, and recovery from
+it, would be far easier.</p>
+<p>Tissue repair is the second area the proposal would need to test. The evidence below covers early skin healing in a related species and cells reprogrammed in culture.</p>
+<p>The third is milk. A young marsupial is raised on it, and the hope is that what is put into the milk could
+steer the development of its nervous system and of its immune system from end to end.</p>
+<p>Beside each hope stands what has been measured, and none of it was measured in <em>Antechinus</em>.</p>
+<p>Take bone first. The dunnart’s first day is the best evidence for the soft skeleton and the first warning
+about it. If
+<em>Antechinus</em> keeps a timetable anything like it, bone begins to mineralise at the spine within a day
+of birth, and nothing cited here says how long after that a device could still be placed.</p>
+<p>For healing, the evidence is an opossum’s skin. In the grey short-tailed opossum (<em><span>Monodelphis</span>
+domestica</em>), the skin of very young animals healed without a visible scar, and scarring began at about nine
+days after birth <span class="cite">[<a aria-label="Reference 34" id="cite-34-1" href="#ref-34">34</a>]</span>. That is skin, in an opossum, and it runs out in the second week.
+Opossum cells have also been turned into pluripotent cells in a dish <span class="cite">[<a aria-label="Reference 35" id="cite-35-1" href="#ref-35">35</a>]</span>. That shows
+what a laboratory can do to such cells. It does not show that the young animal is naturally rich in them,
+and nothing here shows a nerve repaired or a body regrowing.</p>
+<p>For milk, it is a wallaby. In the tammar wallaby (<em>Notamacropus eugenii</em>), milk changes in composition
+as the young grow
+<span class="cite">[<a aria-label="Reference 36" id="cite-36-1" href="#ref-36">36</a>]</span>, and neighbouring glands of one mother can make different milk at the same time for
+young of different ages <span class="cite">[<a aria-label="Reference 37" id="cite-37-1" href="#ref-37">37</a>]</span>. The milk a young marsupial gets is matched to its age,
+which is what makes it look like a lever. Then somebody pulled it. Young tammars given milk from a later
+stage grew heavier, and the measures of how far their stomach and small intestine had matured did not speed
+up <span class="cite">[<a aria-label="Reference 38" id="cite-38-1" href="#ref-38">38</a>]</span>. More weight; no faster development of the gut. In the opossum, antibodies from
+the mother’s blood pass to the young in her milk over the period in which the young animal’s own antibody
+response is developing <span class="cite">[<a aria-label="Reference 39" id="cite-39-1" href="#ref-39">39</a>]</span>, so something of hers does reach its defences as they
+form. Whether milk can be made to direct a chosen step in the development of nerves or immunity in
+<em>Antechinus</em> is a hypothesis.</p>
+<p><em>Antechinus</em> itself is untested on bone, repair and milk. Three things have to be measured before this
+proposal is more than a reading of the animal’s relatives: when each part of its skeleton hardens; when a
+given site can be studied safely, and at what cost to the animal in implantation and recovery; and whether
+a device placed in a growing animal would stay where it was put.</p>
+<h2 id="section-7"><span class="marker" id="sec:b2-experiment"></span>
+<span class="secno">7</span> A Proposed Test of Retained Skill<a class="perma" href="#section-7" aria-label="Link to A Proposed Test of Retained Skill">#</a></h2><p>The proposed experiment tests the last two steps of section <a href="#sec:b2-performance">1</a>. NeuroReplay supplies the trainer’s guidance. The NeuroTransfer test measures what the trainee can do during guidance, after it stops and on an unpractised task. The experiment has yet to run in a person or animal.</p>
+<p>It has two parties: a trainer and a trainee. The trainer supplies the guidance. The trainee is the one whose
+control is tested afterwards, with the guidance gone. A trainer may be a living partner who already has the
+skill, or a computer model. The programme’s own names follow that split: a NeuroTwin is a living trainer, one
+animal guiding another; a NeuroTrainer is software that does the guiding, the stage after it; a NeuroTrainee
+is the one being guided. The names claim neither twins by birth nor a proven digital copy of a body, and the
+rest of this article says trainer and trainee. Either can lift a trainee’s performance while the link is live and leave nothing
+behind when it is cut. That is assistance, and assistance can be worth having; it is not the claim.</p>
+<p>The nearest thing in print is a study in rats. Pais-Vieira and colleagues linked brain recordings in one
+rat to stimulation in another, in real time, and the pair shared information that bore on a task
+<span class="cite">[<a aria-label="Reference 40" id="cite-40-1" href="#ref-40">40</a>]</span>. The animals had already learned parts of the task, and the sharing depended on the
+stimulation: nothing in it shows an untrained animal acquiring another’s skill.</p>
+<p>What a trainer is given matters as much as what it is. A model handed the correct next action has been
+spared the very problem that a model reading the trainee’s brain has to solve, and their scores cannot be
+laid side by side. A goal, an expert’s path, the right answers and sensory feedback are four different
+resources. The experiment says which the trainer had.</p>
+<h3 id="section-7-1"><span class="secno">7.1</span> Testing With Movement Support Still Connected<a class="perma" href="#section-7-1" aria-label="Link to Testing With Movement Support Still Connected">#</a></h3>
+<p>Train the trainee with the trainer’s commands. Stop the commands. Measure what
+the trainee can do.</p>
+<p>One thing must not stop with them. A trainee with an interrupted pathway may need a bridge in order to move
+at all: an interface that carries their own intention to a limb. The bridge is not teaching. It is access to
+the body. Take it away together with the trainer and the trainee cannot move, whatever was learned.</p>
+<p><strong>Example of interpreting a four-key task.</strong> Suppose the proposed task requires a particular order and timing of four key presses. Score every attempt, including wrong, missed and late presses. Keep the movement interface and ordinary feedback constant. If the trainee improves only while receiving the trainer’s commands, the gain measures assisted performance. Compare performance on the same sequence before training, immediately after the commands stop and again after a delay. For comparison, a practice-only group would receive equal practice, movement support and ordinary feedback throughout. A larger improvement for the previously guided group at the delayed test would support retention on the practised sequence.</p>
+<p>For transfer, compare both groups without teaching commands on the same unfamiliar key order, reserved before the method was chosen. Account for its difficulty. A retained gain on the familiar order alone would leave transfer unestablished. An advantage on the reserved order would support transfer to that variation. These are possible outcomes of the proposed comparison.</p>
+<p>So the measurement before and the measurement after need the same access to movement, the same task and the
+same feedback, with a record of whatever help is still present. Then measure three times: at once, when the
+commands stop; later, after a delay; and on variations of the task that the trainee never practised.</p>
+<p>Three claims come apart on those measurements. Help that lasts only while it is supplied is assistance. A
+gain still there with the commands gone is where a claim of retained learning starts, and it still owes its
+limits: how much, on which variations, with what uncertainty, against which controls. Repair of tissue is a
+third claim with measurements of its own. A trainee who moves better through a bridge has not been shown to
+have regrown anything, and holding the bridge constant proves no repair; it only makes the learning
+question answerable.</p>
+<p>The bridge cuts both ways. A failure with the bridge switched off cannot show that nothing was learned; that
+question may need an intact group. And a success with it switched on may be the bridge’s own computing, so
+the experiment states what stayed constant, what the trainer used to supply and what the trainee now
+controls; a trainee can gain control through a bridge they still need. If the gain disappears, that is
+reported as plainly as a gain that stayed. It counts against learning.</p>
+<h3 id="section-7-2"><span class="secno">7.2</span> Sham, Delayed, Unrelated and Unlinked Guidance<a class="perma" href="#section-7-2" aria-label="Link to Sham, Delayed, Unrelated and Unlinked Guidance">#</a></h3>
+<p>A trainee who improves beside a trainer has been given several things at once, and any one of them could
+explain the gain. Each control takes one explanation away.</p>
+<p>Sham help has the form of the real procedure and none of the intended information. If it works as well,
+the device did the work, not what it carried.</p>
+<p>Delayed help carries the right information too late. If it works as well, timing was never the
+ingredient.</p>
+<p>Unrelated help is the same amount of help, set by another trial and not by what this trainee needs now (a
+yoked control). If it works as well, the quantity mattered and the fit to the moment did not.</p>
+<p>No link keeps the partner, the task, the setting and the exposure, and removes the live connection. If it
+works as well, there was nothing in the link.</p>
+<p>Round the four stand the plainer comparisons. An experienced partner against an inexperienced one: if
+either helps as much, expertise is not what passed. Practice alone, which is a control during training and
+is not the same thing as a guided trainee tested alone afterwards. A simple controller that reads no brain,
+and a predictor that uses movement only: more neural measurement has to buy something those do not. And
+equal exposure before retention is judged, because a group given more practice, more watching or more
+time under help will seem to have learned more through the link.</p>
+<p>Conditions are assigned at random, the help actually delivered is recorded with what it cost the trainee to
+receive it, and outcomes are scored independently on the whole task, misses and delays included, not on the
+clip that looked best. The variations to be tested are set aside before the method is chosen, and an
+unfamiliar variation has to be shown to be unfamiliar: a task that looks new is not thereby a new test (a maze
+with right-angle turns and one without them, for example, make different demands), and how much harder one is
+than the other is a measurement, not a label. Nor does the time a computer takes to
+train say how long a nervous system takes to learn.</p>
+<h3 id="section-7-3"><span class="marker" id="guidance-options"></span>
+<span class="secno">7.3</span> Write Options in the Small Vision<a class="perma" href="#section-7-3" aria-label="Link to Write Options in the Small Vision">#</a></h3><p>A learner releases a key late. A bar on a screen can show the timing error. A vibration can convey the same information through touch. A device could also help lift the finger. Only the last option contributes directly to the movement. Each is a possible output of the proposed system. We call the delivery step Write. A command sent to an avatar establishes a software response. A claim about the wearer requires an independently measured effect on that person.</p>
+<p><strong>Movement assistance.</strong> Functional electrical stimulation (FES) recruits muscles electrically to help perform a task. In a study by Ajiboye and colleagues, one participant with tetraplegia used a brain interface, FES and arm support to drink from a mug successfully on eleven of twelve attempts in one session <span class="cite">[<a aria-label="Reference 41" id="cite-41-1" href="#ref-41">41</a>]</span>. That result measures assisted performance. The trainee’s own control of an assistive device and a trainer’s contribution to its commands must be logged separately.</p>
+<p><strong>Sensory coaching.</strong> A display, sound, pressure or vibration can carry a cue while the learner supplies the movement. Risi and colleagues conveyed the position of the reaching hand through vibration on the other arm. Reaching accuracy improved with that feedback <span class="cite">[<a aria-label="Reference 42" id="cite-42-1" href="#ref-42">42</a>]</span>. A cue derived from measured brain activity would be neurofeedback. A cue derived from a camera would report movement. The same wrist vibration could deliver either.</p>
+<p>A learned code could substitute touch for a cue that the learner would otherwise have to see or hear. Perrotta, Asgeirsdottir and Eagleman tested sound identification by wrist vibration in eighteen people with severe or profound hearing loss. Mean accuracy was seventy per cent with three choices. Performance improved over a month <span class="cite">[<a aria-label="Reference 43" id="cite-43-1" href="#ref-43">43</a>]</span>. For a new code conveying movement error, first test whether the learner can distinguish its meanings on unfamiliar examples. Then measure correction of the movement and later performance without the code. Recognising a pattern alone establishes neither a new biological sense nor retained motor skill.</p>
+<h3 id="section-7-4"><span class="secno">7.4</span> Braking a Movement at the Elbow<a class="perma" href="#section-7-4" aria-label="Link to Braking a Movement at the Elbow">#</a></h3>
+<p>Consider a supported forearm moving horizontally towards a marker as the elbow bends. The biceps is one agonist, contributing to flexion. The triceps is an antagonist in this movement. Its extension torque can help brake the approach. In fast elbow extension, where those roles reverse, Marsden and colleagues found that antagonist activity varied with speed and distance <span class="cite">[<a aria-label="Reference 44" id="cite-44-1" href="#ref-44">44</a>]</span>. In fast flexion, Gottlieb compared stopping at a target with returning immediately. The antagonist burst began later on return trials and had no greater amplitude. Flexor activity ended more abruptly <span class="cite">[<a aria-label="Reference 45" id="cite-45-1" href="#ref-45">45</a>]</span>. Stopping and reversing therefore warrant separate tests.</p>
+<p>Reciprocal inhibition is a spinal interaction. In nine participants, Katz and colleagues found that sensory input from one muscle group could briefly reduce the excitability of motor neurones supplying its opponent <span class="cite">[<a aria-label="Reference 46" id="cite-46-1" href="#ref-46">46</a>]</span>. This pathway allows graded inhibition. Flexion does not require complete silence in the triceps. During rapid elbow extension, Yamazaki and colleagues recorded overlapping electrical activity in the biceps and triceps <span class="cite">[<a aria-label="Reference 47" id="cite-47-1" href="#ref-47">47</a>]</span>. Both muscles can exert force together, a condition called co-contraction. Electromyography (EMG) can show overlapping activation. It cannot by itself identify the underlying spinal circuit or quantify each muscle’s force.</p>
+<p>Our hypothesis is that a controller informed by the timing of excitation and inhibition could reduce unwanted opposing effort while preserving braking and joint stability. Compare it with guidance from movement alone at matched speed, load and target distance. Measure stopping error, reversal time, unintended movement and resistance to a change in position independently of the EMG. A drop in muscle activity with worse stopping would count against the proposal. A later study of physical assistance would also have to assess discomfort, fatigue and the ability to stop. Surface stimulation can cause discomfort <span class="cite">[<a aria-label="Reference 48" id="cite-48-1" href="#ref-48">48</a>]</span>. The proposal establishes no reliable way to relax a muscle on demand. Full writability of the peripheral nervous system, meaning selective control of the desired motor and sensory signals across the body, remains unproven.</p>
+<h3 id="section-7-5"><span class="secno">7.5</span> Five Steps From a Recording to Feedback<a class="perma" href="#section-7-5" aria-label="Link to Five Steps From a Recording to Feedback">#</a></h3>
+<p><strong>Map Brain2Body.</strong> First score a movement prediction without added guidance. Compare later trials in which the learner sees the measured wrist angle or feels a cue encoding its error. Keep the instructed target, brain recording, muscle recording and measured angle separate on the same clock.</p>
+<p><strong>Map Body2Body.</strong> Match the endpoint of a demonstrated reach across two bodies with different limb lengths. Write the translated goal to a virtual hand or report the learner’s remaining distance through touch. Compare endpoint error in millimetres and timing error in milliseconds in a common frame.</p>
+<p><strong>Virtual challenge.</strong> Compare an avatar controlled by the player with a replay and an automated response to the same screen cue. Test immediate visual feedback against a tone carrying the same timing information. Record who chose the action and when the display or sound reached the player.</p>
+<p><strong>Learn from a demonstration.</strong> NeuroReplay could show the trainer’s trajectory, reproduce its rhythm through vibration or provide separately assessed movement assistance. A recording of the trajectory supplies no direct measurement of the trainer’s neural drive. Compare routes at equal practice time and record exactly which information each supplies.</p>
+<p><strong>MotorSensation Is All You Need.</strong> This proposed study tests whether adding the sensory consequences of an action improves the next prediction. For example, compare a forecast of fingertip contact with an independent contact sensor. Test whether returning the measured contact as a sound or a tactile cue improves the next correction on reserved trials. Report forecast accuracy separately from the effect of delivering the cue.</p>
+<h3 id="section-7-6"><span class="secno">7.6</span> Measurable Tasks From Keys to NeuroBoxer and NeuroArcher<a class="perma" href="#section-7-6" aria-label="Link to Measurable Tasks From Keys to NeuroBoxer and NeuroArcher">#</a></h3>
+<p><strong>NeuroHandler</strong> tests dexterity. A display can identify the selected key and a click can mark its release. Score choice, contact, timing, adjacent key presses and misses, first for one key and then for four. For threading, compare a visual trace of the flexible thread with a touch cue marking contact at the opening. For a handheld puzzle, measure grip and changes in the object’s orientation before and after a cue.</p>
+<p><strong>NeuroJuggler</strong> tests coordination between limbs. In a hand-to-hand pass, then in two-ball juggling, compare a visible trajectory with a sound marking release. Track both hands and each object independently. Score release time, catch time and misses, including trials in which the other hand adjusts too late.</p>
+<p><strong>NeuroBoxer</strong> is a proposed virtual, non-contact test of response timing. Read the cue time, arm trajectory and wrist stability. For Write, a command can move a virtual glove. The player could instead receive a visual timing error, a tone or a vibration distinguishing early from late. A separate assistance comparison could give the avatar part of the movement automatically. For React, change the cue time unpredictably and measure movement onset, stopping error, false starts and misses. Report how much of each response the player controlled.</p>
+<p><strong>NeuroArcher</strong> tests two-hand coordination on screen. Read both hands on one clock, marking any time one hand obscures the other. One hand keeps a marker within a ring while the other signals a virtual release. For Write, show the marker’s drift or encode it through pressure. Compare a visible release cue with a vibration of the same timing. An optional software aid could stabilise the marker. For React, vary the timing and score drift, release error and the virtual endpoint separately. Log every correction supplied by the software.</p>
+<p>Both games would start with measured motion. A later brain-control claim would require tests for eye movements, residual muscle activity, shared cues and automated corrections. A later FES comparison could examine arm support in NeuroBoxer or steadying one hand in NeuroArcher. Each would require separate evidence for the supported movement and its safety. The screen tests provide no such evidence. Whole-body tasks such as dance would also require measurements of balance and forces.</p>
+<p>For NeuroTransfer, remove the trainer’s cues and automatic teaching corrections. Keep necessary movement support and ordinary feedback unchanged. Compare with equal practice before training, immediately afterwards and after a specified delay. Reserve an unfamiliar rhythm for NeuroBoxer and a different combination of hand roles and timing for NeuroArcher before selecting the method. Report uncertainty across learners for delayed retention and for each new task separately. A gain confined to the assisted trials supports assistance alone.</p>
+<p>A better hand forecast from NeuroTranslate 0.0 or another model would establish a prediction result for the measured task (section <a href="#sec:b2-evidence">4</a> and the companion paper <span class="cite">[<a aria-label="Reference 1" id="cite-1-4" href="#ref-1">1</a>]</span>). Testing the learner requires a separate comparison. A shared task description can apply to a hand, a paw or a four-legged body. Fit and test the mapping for each body’s mechanics and available signals.</p>
+<h3 id="section-7-7"><span class="secno">7.7</span> Separate Tests for Twins, Grafts and Disease<a class="perma" href="#section-7-7" aria-label="Link to Separate Tests for Twins, Grafts and Disease">#</a></h3>
+<p>Three further families of experiment are in the programme, and none can borrow its answer from another.</p>
+<p>Twins. Identical twins, non-identical twins and unrelated pairs vary different things. Even identical twins
+differ in experience, in the state of their bodies and in where an electrode ends up, so a mapping that
+moves between them only after fresh calibration has shown that calibration was needed, and each comparison
+needs matched tasks, stages of development and recording conditions before it can be read. Kinship proves
+no shared channel.</p>
+<p>Grafts. Revah and colleagues grew human cortical tissue in the laboratory, transplanted it into rats, and
+found that it matured and joined the host’s circuits <span class="cite">[<a aria-label="Reference 49" id="cite-49-1" href="#ref-49">49</a>]</span>. It did not make the host human, move
+a skill or repair an injury. The paper has a later author correction about one duplicated image panel
+<span class="cite">[<a aria-label="Reference 50" id="cite-50-1" href="#ref-50">50</a>]</span>; a correction is not a retraction, and it is not support for anything more.</p>
+<p>Disease. An injury that interrupts a pathway, a disease that changes sensation or muscle, and a difficulty
+with learning itself are three problems, and an interface that helps one has not been tested on the
+others. Each needs its own outcome: which function is impaired, what the interface receives and changes,
+and what measured result would count as a benefit.</p>
+<h2 id="section-8"><span class="marker" id="sec:b2-sink"></span>
+<span class="secno">8</span> Five Results That Would Reject the Claim<a class="perma" href="#section-8" aria-label="Link to Five Results That Would Reject the Claim">#</a></h2><p>The proposal names five results that would count against its claims. The study has yet to run.</p>
+<p>The proposed guidance fails its comparison if the matched controls do as well as the trainer: if sham help, delayed help, unrelated help or
+no link at all leaves the trainee with the same gain.</p>
+<p>The link between signal and movement fails its stability check if it stops working on later recordings: a tie between signal and movement that held on the day
+it was fitted and does not hold afterwards.</p>
+<p>The retention claim fails if the gain disappears when the commands stop. What is left then is assistance, not what was
+claimed.</p>
+<p>The case for guided practice fails if what the trainee keeps is no better than ordinary practice with the same exposure would have
+left.</p>
+<p>A simulated result fails its physical check if it breaks independently established bounds: a
+simulated body that does what no body can is evidence about the simulator.</p>
+<p>A claim whose target cannot yet be measured stays unvalidated. It does not become true by being drawn with
+confidence.</p>
+<p>Where it fails matters as much as whether. Three of the four places a failure can begin
+(section <a href="#sec:b2-replay">4.1</a>) each need a different measurement. A missed key may be a wrong decoded intention, a late command or a wrong model of the
+movement, and the three are checked against three different references: the label of the task, the clock on
+the command, and a trajectory measured independently. Revise the model before telling them apart and a
+score can improve while the miss stays unexplained. The thresholds set beforehand and the trials that
+failed stay in the comparison.</p>
+<p>A larger model cannot create a measurement that was never taken. Generated examples can support practice
+and controlled development; the outcome that decides is an independently measured one, on the person and
+the task the claim names.</p>
+<p>Sensing inside the body, a heartbeat or a breath, is a later question with measurements of its own, and the
+programme’s name for that study is <span>Interoceptomics</span>.</p>
+<p>None of this needs a universal translator to be worth doing. A narrow interface that demonstrably helps
+someone do one thing, under stated conditions, is worth having even if nothing universal ever appears.</p>
+<h2 id="section-9"><span class="marker" id="sec:b2-implications"></span>
+<span class="secno">9</span> Short- and long-term implications<a class="perma" href="#section-9" aria-label="Link to Short- and long-term implications">#</a></h2><h3 id="section-9-1"><span class="secno">9.1</span> The permanent placebo conjecture<a class="perma" href="#section-9-1" aria-label="Link to The permanent placebo conjecture">#</a></h3>
+<p><em>Myoception</em> is the programme’s term for sensing muscle-driven action and its feedback. <em>Visceroception</em> is sensing conditions inside organs, such as stretch or pressure. If an interface could measure and return useful information from either route, a person might learn to recruit a beneficial response. The <em>permanent placebo</em> conjecture is that access to that response could persist after teaching cues end. The name refers to the learning hypothesis. Feedback that changes bodily regulation would itself be an active intervention.</p>
+<p>Some recorded responses are striking. Ulubas and colleagues assessed one person with functional neurological disorder at six randomized, blinded time points. The assessed movement symptoms disappeared on three occasions, twice after placebo and once after levodopa. The observations establish the magnitude of change in that case. Its durability and the independent effect of the treatment context remain open <span class="cite">[<a aria-label="Reference 51" id="cite-51-1" href="#ref-51">51</a>]</span>. In a Parkinson’s disease study, placebo reduced wrist rigidity by about as much as apomorphine in one previously conditioned group of seven. A fresh placebo elicited relief again at 24 hours. No response was found on retesting at 48 hours. The measurements concern elicited relief of one symptom at specific times <span class="cite">[<a aria-label="Reference 52" id="cite-52-1" href="#ref-52">52</a>]</span>.</p>
+<p>Relief can occur when people know the intervention is a placebo. In a three-week randomized low-back-pain study, adding a disclosed placebo to usual care improved reported pain by 1.5 points on a 0–10 scale, compared with 0.2 under usual care alone. On the separate 24-point Roland–Morris disability questionnaire, scores improved by 2.9 and 0.0 points, respectively <span class="cite">[<a aria-label="Reference 53" id="cite-53-1" href="#ref-53">53</a>]</span>. A three-year follow-up of 89 people from a separate three-week trial found no detectable pain or disability difference between its original groups <span class="cite">[<a aria-label="Reference 54" id="cite-54-1" href="#ref-54">54</a>]</span>. To test the conjecture, compare informative feedback with a condition matched for attention and practice, while retaining usual care. Assess whether a participant can call on the response when they choose, after task-specific cues are withdrawn, at preregistered follow-up times and in unfamiliar settings. Record dependence on assistance and any loss of benefit.</p>
+<h3 id="section-9-2"><span class="secno">9.2</span> Organ function and disease<a class="perma" href="#section-9-2" aria-label="Link to Organ function and disease">#</a></h3>
+<p>Some learned responses appear in physiological measurements. In one experiment, growth hormone rose and cortisol fell after placebo following pharmacological conditioning. Suggestions alone produced no measured changes in those hormones in that experiment <span class="cite">[<a aria-label="Reference 55" id="cite-55-1" href="#ref-55">55</a>]</span>. The outcome must still match the claim. In a crossover asthma study, mean reported improvement was 45% with a placebo inhaler and 46% with sham acupuncture, compared with 21% with no intervention. The volume forcibly exhaled in one second improved by approximately 7% in all three conditions and by approximately 20% with active albuterol <span class="cite">[<a aria-label="Reference 56" id="cite-56-1" href="#ref-56">56</a>]</span>.</p>
+<p>The stronger conjecture is that learning from measured internal feedback could improve particular organ functions. Better sensing of bladder filling, for example, could help someone judge when to act. An independent measure of emptying would test whether organ performance also changed. A claim of cure requires evidence that a specified disease process was reversed and that the benefit persisted over follow-up appropriate to that condition. Repeated measurements under changing conditions could also expose previously hidden functions. Assign a proposed function to a signal only after it predicts an independent outcome and the study can distinguish it from competing explanations. Understanding all such functions is the long-range ambition.</p>
+<h3 id="section-9-3"><span class="secno">9.3</span> An end to voluntary suffering, pain and disability<a class="perma" href="#section-9-3" aria-label="Link to An end to voluntary suffering, pain and disability">#</a></h3>
+<p>The farthest conjecture is that people could choose to end otherwise avoidable suffering and gain lasting relief from pain and disability. Voluntary describes the choice to call on relief. Measure the person’s experience, the actions and daily activities they regain, the state of the affected organ, and the course of the disease as separate outcomes. Test whether useful warning sensations and the ability to stop the assistance are preserved. Follow-up can establish how long an improvement in one outcome lasts. The wider ambition depends on reproducing it across people, conditions and settings.</p>
+<h2 id="section-10"><span class="marker" id="sec:b2-limits"></span>
+<span class="secno">10</span> Limits of the Current Evidence<a class="perma" href="#section-10" aria-label="Link to Limits of the Current Evidence">#</a></h2><p>The programme has yet to teach a skill to a living body.</p>
+<p>No interface of section <a href="#sec:b2-interfaces">5</a> exists. This programme has performed no spinal intervention
+and has built no device that writes sensation or moves a body.</p>
+<p>The article’s own evidence is two simulated hands. The measured results it borrows are stored recordings,
+of one to four people at a time and of one macaque, and they were scored after the fact.</p>
+<p>The case for the marsupial rests on related species: a dunnart, an opossum and a wallaby.</p>
+<p>The pictures and the interactive viewer that go with this programme explain the proposal and replay saved
+results; neither is evidence, and a template body on a screen is not the animal or the person that was
+recorded.</p>
+<p>The programme’s picture of a network through which skills pass between people is a metaphor, not a service:
+who could reach such a thing, who would own what it carried and whether it could be sold are separate
+questions.</p>
+<p>A retention result would require the trainee to play better later after teaching commands stop, while any needed movement connection stays active. The result would also have to beat sham, delayed, unrelated and unlinked guidance by more than chance could explain on a tune the trainee has never practised. The proposed study has yet to run.</p>
+<p>The next paper is <em>Motorsensation Is All You Need.</em></p>
+<h2 id="references">References<a class="perma" href="#references" aria-label="Link to References">#</a></h2><p>Figures and findings quoted from other groups’ papers are given as
+those papers report them; for this edition they were not re-read in the full papers.</p><ol class="refs"><li id="ref-1">@eliminatenoise.
+  NeuroTranslation: A New Paradigm In Brain-Body Mapping., 2026.
+  Companion working draft, published with this article. Not peer
+  reviewed. <span class="back"><a href="#cite-1-1" aria-label="Return to citation 1, occurrence 1">↩1</a> <a href="#cite-1-2" aria-label="Return to citation 1, occurrence 2">↩2</a> <a href="#cite-1-3" aria-label="Return to citation 1, occurrence 3">↩3</a> <a href="#cite-1-4" aria-label="Return to citation 1, occurrence 4">↩4</a></span></li><li id="ref-2">Emanuel Todorov and Michael I. Jordan.
+  Optimal feedback control as a theory of motor coordination, 2002.
+  URL <a href="https://www.nature.com/articles/nn963">https://www.nature.com/articles/nn963</a>.
+  Feedback-control theory of movement; applying it to teaching is our
+  reasoning, not the paper’s. <span class="back"><a href="#cite-2-1" aria-label="Return to citation 2, occurrence 1">↩</a></span></li><li id="ref-3">Barry N. Taylor and Chris E. Kuyatt.
+  Guidelines for Evaluating and Expressing the Uncertainty of NIST
+  Measurement Results, 1994.
+  URL
+  <a href="https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology">https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology</a>.
+  NIST Technical Note 1297, Appendix D1: Terminology. <span class="back"><a href="#cite-3-1" aria-label="Return to citation 3, occurrence 1">↩</a></span></li><li id="ref-4">Chad E. Bouton, Ammar Shaikhouni, Nicholas V. Annetta, Marcia A. Bockbrader,
+  David A. Friedenberg, Dylan M. Nielson, Gaurav Sharma, Per B. Sederberg,
+  Bradley C. Glenn, W. Jerry Mysiw, Austin G. Morgan, Milind Deogaonkar, and
+  Ali R. Rezai.
+  Restoring cortical control of functional movement in a human with
+  quadriplegia.
+  <em>Nature</em>, 533(7602):247–250, 2016.
+  doi: <a href="https://doi.org/10.1038/nature17435">10.1038/nature17435</a>.
+  URL <a href="https://www.nature.com/articles/nature17435">https://www.nature.com/articles/nature17435</a>. <span class="back"><a href="#cite-4-1" aria-label="Return to citation 4, occurrence 1">↩</a></span></li><li id="ref-5">Henri Lorach, Andrea Galvez, Valeria Spagnolo, Felix Martel, Serpil Karakas,
+  Nadine Intering, Molywan Vat, Olivier Faivre, Cathal Harte, Salif Komi, Jimmy
+  Ravier, Thibault Collin, Laure Coquoz, Icare Sakr, Edeny Baaklini,
+  Sergio Daniel Hernandez-Charpak, Gregory Dumont, Rik Buschman, Nicholas Buse,
+  Tim Denison, Ilse van Nes, Leonie Asboth, Anne Watrin, Lucas Struber, Fabien
+  Sauter-Starace, Lilia Langar, Vincent Auboiroux, Stefano Carda, Stephan
+  Chabardes, Tetiana Aksenova, Robin Demesmaeker, Guillaume Charvet, Jocelyne
+  Bloch, and Grégoire Courtine.
+  Walking naturally after spinal cord injury using a brain–spine
+  interface.
+  <em>Nature</em>, 618(7963):126–133, 2023.
+  doi: <a href="https://doi.org/10.1038/s41586-023-06094-5">10.1038/s41586-023-06094-5</a>.
+  URL <a href="https://www.nature.com/articles/s41586-023-06094-5">https://www.nature.com/articles/s41586-023-06094-5</a>. <span class="back"><a href="#cite-5-1" aria-label="Return to citation 5, occurrence 1">↩</a></span></li><li id="ref-6">Sharlene N. Flesher, John E. Downey, Jeffrey M. Weiss, Christopher L. Hughes,
+  Angelica J. Herrera, Elizabeth C. Tyler-Kabara, Michael L. Boninger,
+  Jennifer L. Collinger, and Robert A. Gaunt.
+  A brain-computer interface that evokes tactile sensations improves
+  robotic arm control.
+  <em>Science</em>, 372(6544):831–836, 2021.
+  doi: <a href="https://doi.org/10.1126/science.abd0380">10.1126/science.abd0380</a>.
+  URL <a href="https://www.science.org/doi/10.1126/science.abd0380">https://www.science.org/doi/10.1126/science.abd0380</a>. <span class="back"><a href="#cite-6-1" aria-label="Return to citation 6, occurrence 1">↩</a></span></li><li id="ref-7">National Human Genome Research Institute.
+  Beyond Genes: Scientists Venture Deeper into the Human Genome,
+  2003.
+  URL
+  <a href="https://www.genome.gov/11009066/2003-release-scientists-venture-deeper-into-the-human-genome">https://www.genome.gov/11009066/2003-release-scientists-venture-deeper-into-the-human-genome</a>. <span class="back"><a href="#cite-7-1" aria-label="Return to citation 7, occurrence 1">↩</a></span></li><li id="ref-8">The MICrONS Consortium.
+  Functional connectomics spanning multiple areas of mouse visual
+  cortex.
+  <em>Nature</em>, 640(8058):435–447, 2025.
+  doi: <a href="https://doi.org/10.1038/s41586-025-08790-w">10.1038/s41586-025-08790-w</a>.
+  URL <a href="https://www.nature.com/articles/s41586-025-08790-w">https://www.nature.com/articles/s41586-025-08790-w</a>. <span class="back"><a href="#cite-8-1" aria-label="Return to citation 8, occurrence 1">↩</a></span></li><li id="ref-9">N. K. Logothetis, J. Pauls, M. Augath, T. Trinath, and A. Oeltermann.
+  Neurophysiological investigation of the basis of the fMRI signal.
+  <em>Nature</em>, 412(6843):150–157, 2001.
+  doi: <a href="https://doi.org/10.1038/35084005">10.1038/35084005</a>.
+  URL <a href="https://pubmed.ncbi.nlm.nih.gov/11449264/">https://pubmed.ncbi.nlm.nih.gov/11449264/</a>.
+  Brain scans and electrode recordings taken together in macaque visual
+  cortex: they limit how a scan can be read. <span class="back"><a href="#cite-9-1" aria-label="Return to citation 9, occurrence 1">↩</a></span></li><li id="ref-10">Jerry Tang, Amanda LeBel, Shailee Jain, and Alexander G. Huth.
+  Semantic reconstruction of continuous language from non-invasive
+  brain recordings.
+  <em>Nature Neuroscience</em>, 26(5):858–866, 2023.
+  doi: <a href="https://doi.org/10.1038/s41593-023-01304-9">10.1038/s41593-023-01304-9</a>.
+  URL <a href="https://pubmed.ncbi.nlm.nih.gov/37127759/">https://pubmed.ncbi.nlm.nih.gov/37127759/</a>.
+  Rebuilds the gist of language from brain scans, task by task, with
+  the person’s cooperation; not a literal reading of thought. <span class="back"><a href="#cite-10-1" aria-label="Return to citation 10, occurrence 1">↩</a></span></li><li id="ref-11">Dorkenwald et al.
+  Neuronal wiring diagram of an adult brain, 2024.
+  URL <a href="https://www.nature.com/articles/s41586-024-07558-y">https://www.nature.com/articles/s41586-024-07558-y</a>. <span class="back"><a href="#cite-11-1" aria-label="Return to citation 11, occurrence 1">↩</a></span></li><li id="ref-12">Pospisil et al.
+  The fly connectome reveals a path to the effectome, 2024.
+  URL <a href="https://www.nature.com/articles/s41586-024-07982-0">https://www.nature.com/articles/s41586-024-07982-0</a>. <span class="back"><a href="#cite-12-1" aria-label="Return to citation 12, occurrence 1">↩</a></span></li><li id="ref-13">Shiu et al.
+  A Drosophila computational brain model reveals sensorimotor
+  processing, 2024.
+  URL <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11446845/">https://pmc.ncbi.nlm.nih.gov/articles/PMC11446845/</a>. <span class="back"><a href="#cite-13-1" aria-label="Return to citation 13, occurrence 1">↩</a></span></li><li id="ref-14">Wang-Chen et al.
+  NeuroMechFly v2: simulating embodied sensorimotor control in adult
+  Drosophila, 2024.
+  URL
+  <a href="https://gizemozd.github.io/assets/pdf/2024_neuromechflyv2.pdf">https://gizemozd.github.io/assets/pdf/2024_neuromechflyv2.pdf</a>. <span class="back"><a href="#cite-14-1" aria-label="Return to citation 14, occurrence 1">↩</a></span></li><li id="ref-15">Vaxenburg et al.
+  Whole-body physics simulation of fruit fly locomotion, 2025.
+  URL <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12310536/">https://pmc.ncbi.nlm.nih.gov/articles/PMC12310536/</a>. <span class="back"><a href="#cite-15-1" aria-label="Return to citation 15, occurrence 1">↩</a></span></li><li id="ref-16">Eon Systems team.
+  How the Eon Team Produced a Virtual Embodied Fly, 2026.
+  URL <a href="https://eon.systems/updates/embodied-brain-emulation">https://eon.systems/updates/embodied-brain-emulation</a>.
+  The developer’s technical account, 10 March 2026; not peer reviewed
+  or checked against a living animal. <span class="back"><a href="#cite-16-1" aria-label="Return to citation 16, occurrence 1">↩</a></span></li><li id="ref-17">mncrftfrcnm.
+  Fly-chess trainer (source code).
+  URL
+  <a href="https://github.com/mncrftfrcnm/making-fly-play-chess/blob/b97dfefbf9b8850f3cdf6b412c2ed840be94e260/scripts/fly_chess_trainer.py">https://github.com/mncrftfrcnm/making-fly-play-chess/blob/b97dfefbf9b8850f3cdf6b412c2ed840be94e260/scripts/fly_chess_trainer.py</a>.
+  Code read at commit b97dfefbf9b8850f3cdf6b412c2ed840be94e260; not
+  run. <span class="back"><a href="#cite-17-1" aria-label="Return to citation 17, occurrence 1">↩</a></span></li><li id="ref-18">shreyash-sharma.
+  DoomFly threat input (source code).
+  URL
+  <a href="https://github.com/shreyash-sharma/doomFly/blob/5f6c2881be5f5f40b0592a75e6ee231b50333b40/src/doom/fearless/danger.py">https://github.com/shreyash-sharma/doomFly/blob/5f6c2881be5f5f40b0592a75e6ee231b50333b40/src/doom/fearless/danger.py</a>.
+  Code read at commit 5f6c2881be5f5f40b0592a75e6ee231b50333b40; not
+  run. <span class="back"><a href="#cite-18-1" aria-label="Return to citation 18, occurrence 1">↩</a></span></li><li id="ref-19">DoomFly.
+  DoomFly: how it works (methods and limitations).
+  Repository of shreyash-sharma, commit
+  5f6c2881be5f5f40b0592a75e6ee231b50333b40.
+  URL
+  <a href="https://github.com/shreyash-sharma/doomFly/blob/5f6c2881be5f5f40b0592a75e6ee231b50333b40/docs/how-it-works.md">https://github.com/shreyash-sharma/doomFly/blob/5f6c2881be5f5f40b0592a75e6ee231b50333b40/docs/how-it-works.md</a>.
+  Not run here; the released model it names is absent. <span class="back"><a href="#cite-19-1" aria-label="Return to citation 19, occurrence 1">↩</a></span></li><li id="ref-20">Google DeepMind.
+  Specification gaming: the flip side of AI ingenuity, 2020.
+  URL
+  <a href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/</a>.
+  The developer’s own examples of goals met in unintended ways. <span class="back"><a href="#cite-20-1" aria-label="Return to citation 20, occurrence 1">↩</a></span></li><li id="ref-21">Lehman et al.
+  The Surprising Creativity of Digital Evolution, 2018.
+  URL <a href="https://arxiv.org/html/1803.03453v4">https://arxiv.org/html/1803.03453v4</a>.
+  First-hand accounts of programs exploiting their simulators; arXiv
+  version 4. <span class="back"><a href="#cite-21-1" aria-label="Return to citation 21, occurrence 1">↩</a></span></li><li id="ref-22">Vittorio Caggiano, Huawei Wang, Guillaume Durandau, Massimo Sartori, and Vikash
+  Kumar.
+  MyoSuite: A Contact-rich Simulation Suite for Musculoskeletal
+  Motor Control.
+  In <em>Proceedings of the 4th Annual Learning for Dynamics and
+  Control Conference</em>, volume 168 of <em>Proceedings of Machine Learning
+  Research</em>, pages 492–507. PMLR, 2022.
+  URL <a href="https://proceedings.mlr.press/v168/caggiano22a.html">https://proceedings.mlr.press/v168/caggiano22a.html</a>. <span class="back"><a href="#cite-22-1" aria-label="Return to citation 22, occurrence 1">↩1</a> <a href="#cite-22-2" aria-label="Return to citation 22, occurrence 2">↩2</a></span></li><li id="ref-23">MyoHub.
+  MyoSim.
+  Software repository, version 0.2.3, 2026.
+  URL
+  <a href="https://github.com/MyoHub/myo_sim/tree/93b0ca8f4ec90c9899ee7f05fee561e9911da91b">https://github.com/MyoHub/myo_sim/tree/93b0ca8f4ec90c9899ee7f05fee561e9911da91b</a>.
+  Revision 93b0ca8f4ec90c9899ee7f05fee561e9911da91b, committed 16
+  September 2026. <span class="back"><a href="#cite-23-1" aria-label="Return to citation 23, occurrence 1">↩1</a> <a href="#cite-23-2" aria-label="Return to citation 23, occurrence 2">↩2</a></span></li><li id="ref-24">Emanuel Todorov, Tom Erez, and Yuval Tassa.
+  MuJoCo: A physics engine for model-based control.
+  In <em>2012 IEEE/RSJ International Conference on Intelligent Robots
+  and Systems</em>, pages 5026–5033. IEEE, 2012.
+  doi: <a href="https://doi.org/10.1109/IROS.2012.6386109">10.1109/IROS.2012.6386109</a>.
+  URL <a href="https://doi.org/10.1109/IROS.2012.6386109">https://doi.org/10.1109/IROS.2012.6386109</a>. <span class="back"><a href="#cite-24-1" aria-label="Return to citation 24, occurrence 1">↩1</a> <a href="#cite-24-2" aria-label="Return to citation 24, occurrence 2">↩2</a></span></li><li id="ref-25">Charles Guan, Tyson Aflalo, Kelly Kadlec, and Jorge Gamez.
+  Finger_RL: human intracortical recordings during attempted finger
+  movements of right and left hands.
+  DANDI Archive dataset, version 0.230408.2207, 2023.
+  URL <a href="https://dandiarchive.org/dandiset/000252/0.230408.2207">https://dandiarchive.org/dandiset/000252/0.230408.2207</a>. <span class="back"><a href="#cite-25-1" aria-label="Return to citation 25, occurrence 1">↩1</a> <a href="#cite-25-2" aria-label="Return to citation 25, occurrence 2">↩2</a></span></li><li id="ref-26">Billur Barshan and Kerem Altun.
+  Daily and Sports Activities.
+  UCI Machine Learning Repository, 2010.
+  URL <a href="https://doi.org/10.24432/C5C59F">https://doi.org/10.24432/C5C59F</a>. <span class="back"><a href="#cite-26-1" aria-label="Return to citation 26, occurrence 1">↩1</a> <a href="#cite-26-2" aria-label="Return to citation 26, occurrence 2">↩2</a></span></li><li id="ref-27">Birgit Nierula, Tilman Stephani, Emma Bailey, Merve Kaptan, Lisa-Marie Geertje
+  Pohle, Ulrike Horn, André Mouraux, Burkhard Maess, Arno Villringer,
+  Gabriel Curio, Vadim V. Nikulin, and Falk Eippert.
+  A multichannel electrophysiological approach to noninvasively and
+  precisely record human spinal cord activity.
+  <em>PLOS Biology</em>, 22(10):e3002828, 2024.
+  doi: <a href="https://doi.org/10.1371/journal.pbio.3002828">10.1371/journal.pbio.3002828</a>.
+  URL
+  <a href="https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3002828">https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3002828</a>. <span class="back"><a href="#cite-27-1" aria-label="Return to citation 27, occurrence 1">↩</a></span></li><li id="ref-28">Aiko K. Thompson, Xiang Yang Chen, and Jonathan R. Wolpaw.
+  Acquisition of a Simple Motor Skill: Task-Dependent Adaptation Plus
+  Long-Term Change in the Human Soleus H-Reflex.
+  <em>The Journal of Neuroscience</em>, 29(18):5784–5792, 2009.
+  doi: <a href="https://doi.org/10.1523/JNEUROSCI.4326-08.2009">10.1523/JNEUROSCI.4326-08.2009</a>.
+  URL <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2696311/">https://pmc.ncbi.nlm.nih.gov/articles/PMC2696311/</a>. <span class="back"><a href="#cite-28-1" aria-label="Return to citation 28, occurrence 1">↩</a></span></li><li id="ref-29">Aiko K. Thompson, Ferne R. Pomerantz, and Jonathan R. Wolpaw.
+  Operant Conditioning of a Spinal Reflex Can Improve Locomotion after
+  Spinal Cord Injury in Humans.
+  <em>The Journal of Neuroscience</em>, 33(6):2365–2375, 2013.
+  doi: <a href="https://doi.org/10.1523/jneurosci.3968-12.2013">10.1523/jneurosci.3968-12.2013</a>.
+  URL <a href="https://doi.org/10.1523/jneurosci.3968-12.2013">https://doi.org/10.1523/jneurosci.3968-12.2013</a>. <span class="back"><a href="#cite-29-1" aria-label="Return to citation 29, occurrence 1">↩</a></span></li><li id="ref-30">Simon Lavaud, Charlotte Bichara, Mattia D’Andola, Shu-Hao Yeh, and Aya Takeoka.
+  Two inhibitory neuronal classes govern acquisition and recall of
+  spinal sensorimotor adaptation.
+  <em>Science</em>, 2024.
+  doi: <a href="https://doi.org/10.1126/science.adf6801">10.1126/science.adf6801</a>.
+  URL <a href="https://pubmed.ncbi.nlm.nih.gov/38603479/">https://pubmed.ncbi.nlm.nih.gov/38603479/</a>. <span class="back"><a href="#cite-30-1" aria-label="Return to citation 30, occurrence 1">↩</a></span></li><li id="ref-31">Rochelle Ackerley, Léonard Samain-Aupic, and Edith Ribot-Ciscar.
+  Passive Proprioceptive Training Alters the Sensitivity of Muscle
+  Spindles to Imposed Movements.
+  <em>eneuro</em>, 9(1):ENEURO.0249–21.2021, 2022.
+  doi: <a href="https://doi.org/10.1523/eneuro.0249-21.2021">10.1523/eneuro.0249-21.2021</a>.
+  URL <a href="https://doi.org/10.1523/eneuro.0249-21.2021">https://doi.org/10.1523/eneuro.0249-21.2021</a>. <span class="back"><a href="#cite-31-1" aria-label="Return to citation 31, occurrence 1">↩</a></span></li><li id="ref-32">Laura E. Cook, Axel H. Newton, Christy A. Hipsley, and Andrew J. Pask.
+  Postnatal development in a marsupial model, the fat-tailed dunnart
+  (Sminthopsis crassicaudata; Dasyuromorphia: Dasyuridae).
+  <em>Communications Biology</em>, 4(1):1028, 2021.
+  doi: <a href="https://doi.org/10.1038/s42003-021-02506-2">10.1038/s42003-021-02506-2</a>.
+  URL <a href="https://www.nature.com/articles/s42003-021-02506-2">https://www.nature.com/articles/s42003-021-02506-2</a>. <span class="back"><a href="#cite-32-1" aria-label="Return to citation 32, occurrence 1">↩</a></span></li><li id="ref-33">B. J. Marlow.
+  Reproductive behaviour of the marsupial mouse, Antechinus flavipes
+  (waterhouse) (marsupialia) and the development of the pouch young.
+  <em>Australian Journal of Zoology</em>, 9(2):203–218, 1961.
+  doi: <a href="https://doi.org/10.1071/ZO9610203">10.1071/ZO9610203</a>.
+  URL <a href="https://doi.org/10.1071/ZO9610203">https://doi.org/10.1071/ZO9610203</a>. <span class="back"><a href="#cite-33-1" aria-label="Return to citation 33, occurrence 1">↩</a></span></li><li id="ref-34">J. R. Armstrong and M. W. Ferguson.
+  Ontogeny of the skin and the transition from scar-free to scarring
+  phenotype during wound healing in the pouch young of a marsupial, Monodelphis
+  domestica.
+  <em>Developmental Biology</em>, 169(1):242–260,
+  1995.
+  doi: <a href="https://doi.org/10.1006/dbio.1995.1141">10.1006/dbio.1995.1141</a>.
+  URL <a href="https://doi.org/10.1006/dbio.1995.1141">https://doi.org/10.1006/dbio.1995.1141</a>. <span class="back"><a href="#cite-34-1" aria-label="Return to citation 34, occurrence 1">↩</a></span></li><li id="ref-35">Satish Kumar, Erica M. De Leon, Jose Granados, Deanne J. Whitworth, and John L.
+  VandeBerg.
+  Monodelphis domestica induced pluripotent stem cells reveal
+  metatherian pluripotency architecture.
+  <em>International Journal of Molecular Sciences</em>, 23(20):12623, 2022.
+  doi: <a href="https://doi.org/10.3390/ijms232012623">10.3390/ijms232012623</a>.
+  URL <a href="https://doi.org/10.3390/ijms232012623">https://doi.org/10.3390/ijms232012623</a>. <span class="back"><a href="#cite-35-1" aria-label="Return to citation 35, occurrence 1">↩</a></span></li><li id="ref-36">B. Green, K. Newgrain, and J. Merchant.
+  Changes in milk composition during lactation in the tammar wallaby
+  (Macropus eugenii).
+  <em>Australian Journal of Biological Sciences</em>, 33(1):35–42, 1980.
+  doi: <a href="https://doi.org/10.1071/BI9800035">10.1071/BI9800035</a>.
+  URL <a href="https://doi.org/10.1071/BI9800035">https://doi.org/10.1071/BI9800035</a>. <span class="back"><a href="#cite-36-1" aria-label="Return to citation 36, occurrence 1">↩</a></span></li><li id="ref-37">K. R. Nicholas.
+  Asynchronous dual lactation in a marsupial, the tammar wallaby
+  (Macropus eugenii).
+  <em>Biochemical and Biophysical Research Communications</em>,
+  154(2):529–536, 1988.
+  doi: <a href="https://doi.org/10.1016/0006-291x(88)90172-6">10.1016/0006-291x(88)90172-6</a>.
+  URL <a href="https://doi.org/10.1016/0006-291x(88)90172-6">https://doi.org/10.1016/0006-291x(88)90172-6</a>. <span class="back"><a href="#cite-37-1" aria-label="Return to citation 37, occurrence 1">↩</a></span></li><li id="ref-38">Rosemary Waite, Andrew Giraud, Julie Old, Meegan Howlett, Geoffrey Shaw, Kevin
+  Nicholas, and Mary Familari.
+  Cross-fostering in Macropus eugenii leads to increased weight but
+  not accelerated gastrointestinal maturation.
+  <em>Journal of Experimental Zoology Part A: Comparative
+  Experimental Biology</em>, 303A(5):331–344, 2005.
+  doi: <a href="https://doi.org/10.1002/jez.a.174">10.1002/jez.a.174</a>.
+  URL <a href="https://doi.org/10.1002/jez.a.174">https://doi.org/10.1002/jez.a.174</a>. <span class="back"><a href="#cite-38-1" aria-label="Return to citation 38, occurrence 1">↩</a></span></li><li id="ref-39">Bethaney D. Fehrenkamp, Kimberly A. Morrissey, and Robert D. Miller.
+  Opossum milk IgG is from maternal circulation and timing of
+  transfer correlates with neonatal immune development.
+  <em>Reproduction, Fertility and Development</em>, 31(7):1246–1251, 2019.
+  doi: <a href="https://doi.org/10.1071/RD18121">10.1071/RD18121</a>.
+  URL <a href="https://doi.org/10.1071/RD18121">https://doi.org/10.1071/RD18121</a>. <span class="back"><a href="#cite-39-1" aria-label="Return to citation 39, occurrence 1">↩</a></span></li><li id="ref-40">Miguel Pais-Vieira, Mikhail Lebedev, Carolina Kunicki, Jing Wang, and Miguel
+  A. L. Nicolelis.
+  A Brain-to-Brain Interface for Real-Time Sharing of Sensorimotor
+  Information.
+  <em>Scientific Reports</em>, 3:1319, 2013.
+  doi: <a href="https://doi.org/10.1038/srep01319">10.1038/srep01319</a>.
+  URL <a href="https://www.nature.com/articles/srep01319">https://www.nature.com/articles/srep01319</a>. <span class="back"><a href="#cite-40-1" aria-label="Return to citation 40, occurrence 1">↩</a></span></li><li id="ref-41">A. Bolu Ajiboye, Francis R. Willett, Daniel R. Young, William D. Memberg,
+  Brian A. Murphy, Jonathan P. Miller, Benjamin L. Walter, Jennifer A. Sweet,
+  Harry A. Hoyen, Michael W. Keith, P. Hunter Peckham, John D. Simeral, John P.
+  Donoghue, Leigh R. Hochberg, and Robert F. Kirsch.
+  Restoration of reaching and grasping movements through
+  brain-controlled muscle stimulation in a person with tetraplegia: a
+  proof-of-concept demonstration.
+  <em>The Lancet</em>, 389(10081):1821–1830, 2017.
+  doi: <a href="https://doi.org/10.1016/S0140-6736(17)30601-3">10.1016/S0140-6736(17)30601-3</a>.
+  URL <a href="https://pubmed.ncbi.nlm.nih.gov/28363483/">https://pubmed.ncbi.nlm.nih.gov/28363483/</a>. <span class="back"><a href="#cite-41-1" aria-label="Return to citation 41, occurrence 1">↩</a></span></li><li id="ref-42">Nicoletta Risi, Valay Shah, Leigh A. Mrotek, Maura Casadio, and Robert A.
+  Scheidt.
+  Supplemental vibrotactile feedback of real-time limb position
+  enhances precision of goal-directed reaching.
+  <em>Journal of Neurophysiology</em>, 122(1):22–38,
+  2019.
+  doi: <a href="https://doi.org/10.1152/jn.00337.2018">10.1152/jn.00337.2018</a>.
+  URL <a href="https://pubmed.ncbi.nlm.nih.gov/30995149/">https://pubmed.ncbi.nlm.nih.gov/30995149/</a>. <span class="back"><a href="#cite-42-1" aria-label="Return to citation 42, occurrence 1">↩</a></span></li><li id="ref-43">Michael V. Perrotta, Thorhildur Asgeirsdottir, and David M. Eagleman.
+  Deciphering sounds through patterns of vibration on the skin.
+  <em>Neuroscience</em>, 458:77–86, 2021.
+  doi: <a href="https://doi.org/10.1016/j.neuroscience.2021.01.008">10.1016/j.neuroscience.2021.01.008</a>.
+  URL <a href="https://pubmed.ncbi.nlm.nih.gov/33465416/">https://pubmed.ncbi.nlm.nih.gov/33465416/</a>. <span class="back"><a href="#cite-43-1" aria-label="Return to citation 43, occurrence 1">↩</a></span></li><li id="ref-44">C. D. Marsden, J. A. Obeso, and J. C. Rothwell.
+  The function of the antagonist muscle during fast limb movements in
+  man.
+  <em>The Journal of Physiology</em>, 335:1–13, 1983.
+  doi: <a href="https://doi.org/10.1113/jphysiol.1983.sp014514">10.1113/jphysiol.1983.sp014514</a>.
+  URL <a href="https://pubmed.ncbi.nlm.nih.gov/6875870/">https://pubmed.ncbi.nlm.nih.gov/6875870/</a>. <span class="back"><a href="#cite-44-1" aria-label="Return to citation 44, occurrence 1">↩</a></span></li><li id="ref-45">G. L. Gottlieb.
+  Muscle activation patterns during two types of voluntary single-joint
+  movement.
+  <em>Journal of Neurophysiology</em>, 80(4):1860–1867, 1998.
+  doi: <a href="https://doi.org/10.1152/jn.1998.80.4.1860">10.1152/jn.1998.80.4.1860</a>.
+  URL <a href="https://pubmed.ncbi.nlm.nih.gov/9772245/">https://pubmed.ncbi.nlm.nih.gov/9772245/</a>. <span class="back"><a href="#cite-45-1" aria-label="Return to citation 45, occurrence 1">↩</a></span></li><li id="ref-46">R. Katz, A. Penicaud, and A. Rossi.
+  Reciprocal Ia inhibition between elbow flexors and extensors in the
+  human.
+  <em>The Journal of Physiology</em>, 437:269–286, 1991.
+  doi: <a href="https://doi.org/10.1113/jphysiol.1991.sp018595">10.1113/jphysiol.1991.sp018595</a>.
+  URL <a href="https://pubmed.ncbi.nlm.nih.gov/1890635/">https://pubmed.ncbi.nlm.nih.gov/1890635/</a>. <span class="back"><a href="#cite-46-1" aria-label="Return to citation 46, occurrence 1">↩</a></span></li><li id="ref-47">Y. Yamazaki, H. Itoh, and T. Ohkuwa.
+  Muscle activation in the elbow-forearm complex during rapid elbow
+  extension.
+  <em>Brain Research Bulletin</em>, 38(3):285–295,
+  1995.
+  doi: <a href="https://doi.org/10.1016/0361-9230(95)00101-J">10.1016/0361-9230(95)00101-J</a>.
+  URL <a href="https://pubmed.ncbi.nlm.nih.gov/7496823/">https://pubmed.ncbi.nlm.nih.gov/7496823/</a>. <span class="back"><a href="#cite-47-1" aria-label="Return to citation 47, occurrence 1">↩</a></span></li><li id="ref-48">S. C. Naaman, R. B. Stein, and C. Thomas.
+  Minimizing discomfort with surface neuromuscular stimulation.
+  <em>Neurorehabilitation and Neural Repair</em>, 14(3):223–228, 2000.
+  doi: <a href="https://doi.org/10.1177/154596830001400308">10.1177/154596830001400308</a>.
+  URL <a href="https://pubmed.ncbi.nlm.nih.gov/11272479/">https://pubmed.ncbi.nlm.nih.gov/11272479/</a>. <span class="back"><a href="#cite-48-1" aria-label="Return to citation 48, occurrence 1">↩</a></span></li><li id="ref-49">Omer Revah, Felicity Gore, Kevin W. Kelley, Jimena Andersen, Noriaki Sakai,
+  Xiaoyu Chen, Min-Yin Li, Fikri Birey, Xiao Yang, Nay L. Saw, Samuel W. Baker,
+  Neal D. Amin, Shravanti Kulkarni, Rachana Mudipalli, Bianxiao Cui, Seiji
+  Nishino, Gerald A. Grant, Juliet K. Knowles, Mehrdad Shamloo, John R.
+  Huguenard, Karl Deisseroth, and Sergiu P. Pașca.
+  Maturation and circuit integration of transplanted human cortical
+  organoids.
+  <em>Nature</em>, 610(7931):319–326, 2022.
+  doi: <a href="https://doi.org/10.1038/s41586-022-05277-w">10.1038/s41586-022-05277-w</a>.
+  URL <a href="https://www.nature.com/articles/s41586-022-05277-w">https://www.nature.com/articles/s41586-022-05277-w</a>.
+  Author correction: 10.1038/s41586-026-10943-4, 3 August 2026. <span class="back"><a href="#cite-49-1" aria-label="Return to citation 49, occurrence 1">↩</a></span></li><li id="ref-50">Omer Revah, Felicity Gore, Kevin W. Kelley, Jimena Andersen, Noriaki Sakai,
+  Xiaoyu Chen, Min-Yin Li, Fikri Birey, Xiao Yang, Nay L. Saw, Samuel W. Baker,
+  Neal D. Amin, Shravanti Kulkarni, Rachana Mudipalli, Bianxiao Cui, Seiji
+  Nishino, Gerald A. Grant, Juliet K. Knowles, Mehrdad Shamloo, John R.
+  Huguenard, Karl Deisseroth, and Sergiu P. Paşca.
+  Author Correction: Maturation and circuit integration of
+  transplanted human cortical organoids.
+  <em>Nature</em>, 656(8128):E41, 2026.
+  doi: <a href="https://doi.org/10.1038/s41586-026-10943-4">10.1038/s41586-026-10943-4</a>.
+  URL <a href="https://www.nature.com/articles/s41586-026-10943-4">https://www.nature.com/articles/s41586-026-10943-4</a>. <span class="back"><a href="#cite-50-1" aria-label="Return to citation 50, occurrence 1">↩</a></span></li><li id="ref-51">Merve Ulubas, Jeannette Gelauff, and Martijn Beudel.
+  Treat by suggestion: The potential use of N = 1 trials in
+  functional neurological disorders.
+  <em>Movement Disorders Clinical Practice</em>, 9(6):843–845, 2022.
+  doi: <a href="https://doi.org/10.1002/mdc3.13496">10.1002/mdc3.13496</a>.
+  URL <a href="https://doi.org/10.1002/mdc3.13496">https://doi.org/10.1002/mdc3.13496</a>. <span class="back"><a href="#cite-51-1" aria-label="Return to citation 51, occurrence 1">↩</a></span></li><li id="ref-52">Fabrizio Benedetti, Elisa Frisaldi, Elisa Carlino, Lucia Giudetti, Alan
+  Pampallona, Maurizio Zibetti, Michele Lanotte, and Leonardo Lopiano.
+  Teaching neurons to respond to placebos.
+  <em>The Journal of Physiology</em>, 594(19):5647–5660, 2016.
+  doi: <a href="https://doi.org/10.1113/JP271322">10.1113/JP271322</a>.
+  URL <a href="https://doi.org/10.1113/JP271322">https://doi.org/10.1113/JP271322</a>. <span class="back"><a href="#cite-52-1" aria-label="Return to citation 52, occurrence 1">↩</a></span></li><li id="ref-53">Cláudia Carvalho, Joaquim Machado Caetano, Lidia Cunha, Paula Rebouta,
+  Ted J. Kaptchuk, and Irving Kirsch.
+  Open-label placebo treatment in chronic low back pain: a randomized
+  controlled trial.
+  <em>Pain</em>, 157(12):2766–2772, 2016.
+  doi: <a href="https://doi.org/10.1097/j.pain.0000000000000700">10.1097/j.pain.0000000000000700</a>.
+  URL <a href="https://doi.org/10.1097/j.pain.0000000000000700">https://doi.org/10.1097/j.pain.0000000000000700</a>. <span class="back"><a href="#cite-53-1" aria-label="Return to citation 53, occurrence 1">↩</a></span></li><li id="ref-54">Julian Kleine-Borgmann, Tim-Niklas Dietz, Katharina Schmidt, and Ulrike Bingel.
+  No long-term effects after a 3-week open-label placebo treatment for
+  chronic low back pain: a 3-year follow-up of a randomized controlled trial.
+  <em>Pain</em>, 164(3):645–652, 2023.
+  doi: <a href="https://doi.org/10.1097/j.pain.0000000000002752">10.1097/j.pain.0000000000002752</a>.
+  URL <a href="https://doi.org/10.1097/j.pain.0000000000002752">https://doi.org/10.1097/j.pain.0000000000002752</a>. <span class="back"><a href="#cite-54-1" aria-label="Return to citation 54, occurrence 1">↩</a></span></li><li id="ref-55">Fabrizio Benedetti, Antonella Pollo, Leonardo Lopiano, Michele Lanotte, Sergio
+  Vighetti, and Innocenzo Rainero.
+  Conscious expectation and unconscious conditioning in analgesic,
+  motor, and hormonal placebo/nocebo responses.
+  <em>The Journal of Neuroscience</em>, 23(10):4315–4323, 2003.
+  doi: <a href="https://doi.org/10.1523/JNEUROSCI.23-10-04315.2003">10.1523/JNEUROSCI.23-10-04315.2003</a>.
+  URL <a href="https://doi.org/10.1523/JNEUROSCI.23-10-04315.2003">https://doi.org/10.1523/JNEUROSCI.23-10-04315.2003</a>. <span class="back"><a href="#cite-55-1" aria-label="Return to citation 55, occurrence 1">↩</a></span></li><li id="ref-56">Michael E. Wechsler, John M. Kelley, Ingrid O. E. Boyd, Stefanie Dutile,
+  Gautham Marigowda, Irving Kirsch, Elliot Israel, and Ted J. Kaptchuk.
+  Active albuterol or placebo, sham acupuncture, or no intervention in
+  asthma.
+  <em>The New England Journal of Medicine</em>, 365(2):119–126, 2011.
+  doi: <a href="https://doi.org/10.1056/NEJMoa1103319">10.1056/NEJMoa1103319</a>.
+  URL <a href="https://doi.org/10.1056/NEJMoa1103319">https://doi.org/10.1056/NEJMoa1103319</a>. <span class="back"><a href="#cite-56-1" aria-label="Return to citation 56, occurrence 1">↩</a></span></li><li id="ref-57">Jorge German Perez Blanco and Javier Mauricio Anteliz Ortiz.
+  EEG-EMG-WristMotion Dataset.
+  Figshare, dataset, version 3.
+  URL
+  <a href="https://figshare.com/articles/dataset/EEG-EMG-WristMotion_Dataset/29666735/3">https://figshare.com/articles/dataset/EEG-EMG-WristMotion_Dataset/29666735/3</a>.
+  CC BY 4.0. Descriptor: doi:10.1038/s41597-026-07287-z. <span class="back"><a href="#cite-57-1" aria-label="Return to citation 57, occurrence 1">↩</a></span></li><li id="ref-58">Mengpu Cai, Rongrong Fu, Yaodong Wang, Bin Lu, Saiwei Guo, and Fangyao Xu.
+  Intention-action conflict EEG-hand kinematics dataset (IACKD).
+  OpenNeuro ds006840, version 1.0.0, 2026<span>a</span>.
+  URL <a href="https://doi.org/10.18112/openneuro.ds006840.v1.0.0">https://doi.org/10.18112/openneuro.ds006840.v1.0.0</a>. <span class="back"><a href="#cite-58-1" aria-label="Return to citation 58, occurrence 1">↩</a></span></li><li id="ref-59">Mengpu Cai, Rongrong Fu, Yaodong Wang, Bin Lu, Saiwei Guo, and Fangyao Xu.
+  Intention-action conflict EEG-hand kinematics dataset for unimanual
+  control under congruent and incongruent conditions.
+  <em>Scientific Data</em>, 13:933, 2026<span>b</span>.
+  doi: <a href="https://doi.org/10.1038/s41597-026-07146-x">10.1038/s41597-026-07146-x</a>.
+  URL <a href="https://doi.org/10.1038/s41597-026-07146-x">https://doi.org/10.1038/s41597-026-07146-x</a>. <span class="back"><a href="#cite-59-1" aria-label="Return to citation 59, occurrence 1">↩</a></span></li><li id="ref-60">Matthew D. Luciw, Ewa Jarocka, and Benoni B. Edin.
+  Multi-channel EEG recordings during 3,936 grasp and lift trials with
+  varying weight and friction.
+  <em>Scientific Data</em>, 1, 2014.
+  doi: <a href="https://doi.org/10.1038/sdata.2014.47">10.1038/sdata.2014.47</a>.
+  URL <a href="https://doi.org/10.1038/sdata.2014.47">https://doi.org/10.1038/sdata.2014.47</a>. <span class="back"><a href="#cite-60-1" aria-label="Return to citation 60, occurrence 1">↩</a></span></li><li id="ref-61">Pablo Ortega, Tong Zhao, and A. Aldo Faisal.
+  HYGRIP: Full-stack characterization of neurobehavioral signals
+  (fNIRS, EEG, EMG, force, and breathing) during a bimanual grip force
+  control task.
+  <em>Frontiers in Neuroscience</em>, 14:919, 2020.
+  doi: <a href="https://doi.org/10.3389/fnins.2020.00919">10.3389/fnins.2020.00919</a>.
+  URL <a href="https://doi.org/10.3389/fnins.2020.00919">https://doi.org/10.3389/fnins.2020.00919</a>. <span class="back"><a href="#cite-61-1" aria-label="Return to citation 61, occurrence 1">↩</a></span></li><li id="ref-62">Aldo A. Faisal and Pablo Ortega.
+  hygrip.h5, version 1, 2020.
+  URL <a href="https://doi.org/10.6084/m9.figshare.12383639.v1">https://doi.org/10.6084/m9.figshare.12383639.v1</a>.
+  Data deposit. <span class="back"><a href="#cite-62-1" aria-label="Return to citation 62, occurrence 1">↩</a></span></li><li id="ref-63">Shutian Yang, Dongxuan Li, Chen Chen, and Xiangyang Zhu.
+  CEMHSEY GRASP.
+  Zenodo, dataset in two parts, version 2.
+  URL <a href="https://doi.org/10.5281/zenodo.15077957">https://doi.org/10.5281/zenodo.15077957</a>.
+  Part II: doi:10.5281/zenodo.15070187. CC BY 4.0. Acquisition paper:
+  doi:10.1038/s41597-025-05733-y. <span class="back"><a href="#cite-63-1" aria-label="Return to citation 63, occurrence 1">↩</a></span></li><li id="ref-64">Hisham Temmar, Nina Gill, Yixuan Wang, Nicholas B. Mellon, Chang Liu,
+  Luis Hernan Cubillos, Rio I. Parsons, Joseph T. Costello, Matteo Ceradini,
+  Madison M. Kelberman, Matthew J. Mender, Aren I. Hite, Dylan M. Wallace,
+  Samuel R. Nason-Tomaszewski, Matthew S. Willsey, Parag G. Patil, Anne W.
+  Draelos, and Cynthia A. Chestek.
+  LINK: Long-Term Intracortical Neural Activity and Kinematics.
+  DANDI Archive, data set, version 0.251023.2336, 2025.
+  URL <a href="https://dandiarchive.org/dandiset/001201/0.251023.2336">https://dandiarchive.org/dandiset/001201/0.251023.2336</a>. <span class="back"><a href="#cite-64-1" aria-label="Return to citation 64, occurrence 1">↩</a></span></li></ol>
+<h2 id="glossary">Glossary<a class="perma" href="#glossary" aria-label="Link to Glossary">#</a></h2>
+<dl class="glossary"><dt id="term-neurotranslation">NeuroTranslation</dt><dd>The field and the project: translating between what the nervous system does, what muscle does and how the body moves. It is proposed, and each translation has to state its inputs, its outputs and the test it has passed.</dd><dt id="term-neurotranslate">NeuroTranslate</dt><dd>The first of the programme’s three proposed steps, the reading step: map a recording of the nervous system onto a measured movement, or back, in a stated task, and check the mapping against an instrument.</dd><dt id="term-neurotranslatezero">NeuroTranslate 0.0</dt><dd>The model the project is building, version 0.0: one model meant to take in brain, muscle, measured movement and simulated physics. Its program, called the general model in NeuroTranslation, is fitted in that paper to motion sensors and to brain, muscle and wrist recordings together; in the wrist fits, the brain and muscle signals did not help. No fit reported in NeuroTranslation has been tested on a new person, and the model has not been validated.</dd><dt id="term-neurotranslator">NeuroTranslator</dt><dd>The project’s software: it joins particular recordings, prediction models, playback and checks on a computer body.</dd><dt id="term-brain2body">Brain2Body</dt><dd>The research programme these papers belong to. It connects the function of brain, spine, nerves and body through models and experiments; the 2 means “to”.</dd><dt id="term-antechinus">Antechinus</dt><dd>A small Australian marsupial, sometimes called a marsupial mouse: the animal the programme proposes as its model organism. It is untested for that use.</dd><dt id="term-approximation">Approximation</dt><dd>A forecast or a copy that looks right but has not been shown, against a measurement, to do what the real thing does. It gets you towards plausibility, not to precision.</dd><dt id="term-assistance">Assistance</dt><dd>Help that improves what a body does while the help is on. What the body keeps once the help stops is a separate question.</dd><dt id="term-brainpad">Brain pad</dt><dd>The proposed interface at the brain: a pad of very many tiny electrodes over the motor cortex and the sensory cortex (the cortical prosthesis). Not built.</dd><dt id="term-bridge">Bridge</dt><dd>An interface that a trainee with an interrupted pathway needs in order to move at all, carrying the trainee’s own intention to a limb. It stays connected when the trainer’s commands stop, because it is access, not teaching.</dd><dt id="term-channel">Channel</dt><dd>One line of a recording: the voltage from one electrode, or one pair of electrodes, over time.</dd><dt id="term-classifier">Classifier</dt><dd>A model that sorts each input into one of a few named classes: here, which finger a person was attempting to move.</dd><dt id="term-controller">Controller</dt><dd>A program that turns a goal or a decision into commands for the muscles or joints of a simulated body.</dd><dt id="term-eeg">EEG</dt><dd>A recording of the brain’s electrical activity made by electrodes on the scalp (electroencephalography). Each electrode hears the summed activity of very many cells through the skull.</dd><dt id="term-electrode">Electrode</dt><dd>A small conductor on the skin or in tissue that picks up the voltage there, or delivers a current.</dd><dt id="term-emg">EMG</dt><dd>A recording of muscles’ electrical activity made by electrodes on the skin over them (electromyography). It records muscle, not the nerve that drives it, and it is not a force.</dd><dt id="term-error">Error</dt><dd>How far a forecast landed from the measured value, in the unit of the thing measured: degrees, millimetres, newtons, millivolts or percent of maximum squeeze. Lower is better.</dd><dt id="term-forecast">Forecast</dt><dd>A guess, made now, of what an instrument will read a set time later, such as a wrist angle a quarter of a second ahead.</dd><dt id="term-functionalmri">Functional MRI</dt><dd>A brain scan that follows a signal tied to blood oxygen. It is not an electrical recording of the cells.</dd><dt id="term-hallucination">Hallucination</dt><dd>An approximation that invents what was never measured and presents it as faithful.</dd><dt id="term-interoceptomics">Interoceptomics</dt><dd>The programme’s proposed study of how the body senses its own inside, a heartbeat or a breath, and of the nerve connections that carry that sensing. A later question, with measurements of its own.</dd><dt id="term-linearfit">Linear fit</dt><dd>A forecast that adds up recent readings, each multiplied by a weight learned from the fitting people, with the weights kept small so as not to chase noise (ridge regression).</dd><dt id="term-macaque">Macaque</dt><dd>A kind of monkey. One macaque, moving its fingers while electrodes in its motor cortex recorded, is the animal study of NeuroTranslation.</dd><dt id="term-marsupial">Marsupial</dt><dd>A mammal whose young are born very early and finish developing outside the womb, usually in a pouch.</dd><dt id="term-mvc">Maximum squeeze (MVC)</dt><dd>The hardest a person can squeeze on that day (maximum voluntary contraction). Pinch force is given as a percentage of it.</dd><dt id="term-microelectrodearray">Microelectrode array</dt><dd>Many very small electrodes on one device, as fine filaments or another form, to record from or stimulate many sites at once.</dd><dt id="term-modelorganism">Model organism</dt><dd>An animal studied in the laboratory so that what is learned in it can be carried to people.</dd><dt id="term-motorcortex">Motor cortex</dt><dd>The part of the brain’s outer layer that drives movement.</dd><dt id="term-myoception">Myoception</dt><dd>Proposed term for the sensing that goes with muscle contraction and movement: touch, the sense of where the limbs are, the feedback of the task. A muscle recording such as EMG is not a recording of it.</dd><dt id="term-network">Network</dt><dd>A model built of many simple adjustable units in layers that learns patterns from examples. It is more flexible than a linear fit and has more numbers to fit.</dd><dt id="term-neuroarcher">NeuroArcher</dt><dd>A proposed virtual task in which one hand keeps a marker steady while the other signals a release. The game measures timing and accuracy on screen.</dd><dt id="term-neuroboxer">NeuroBoxer</dt><dd>A proposed non-contact game in which the player moves a virtual glove in response to a cue. The game measures timing and stopping accuracy.</dd><dt id="term-neuroreplay">NeuroReplay</dt><dd>The proposed use of a recorded or translated demonstration to guide a learner through sensory cues or movement assistance.</dd><dt id="term-neurotransfer">NeuroTransfer</dt><dd>The third proposed step: passing a skill or a mapping from one system to another, tested three separate ways: what the body does with the help on, what it keeps once the help stops, and what carries over to a task it never practised. Not shown.</dd><dt id="term-posteriorparietal">Posterior parietal cortex</dt><dd>A region of the brain’s outer layer towards the top and back of the head. Electrodes there recorded two people’s attempted finger movements in the earlier work.</dd><dt id="term-readwritereact">Read, write, react</dt><dd>The programme’s proposed framework, the same for each of its three interfaces: record from the body (read), deliver signals to it (write) and respond to what was recorded (react), closing the loop. None of it is built.</dd><dt id="term-retention">Retention</dt><dd>What a body can still do once the help has stopped. It is the claim Brain2Body tests, as distinct from performance while helped.</dd><dt id="term-sensorycortex">Sensory cortex</dt><dd>The part of the brain’s outer layer that feels the body: touch, and the sense of where the limbs are.</dd><dt id="term-setaside">Set aside</dt><dd>Kept back from fitting and from every design choice, to be scored once as a fresh test. The groups of people set aside in NeuroTranslation have not been opened.</dd><dt id="term-sham">Sham</dt><dd>A control that has the form of the real help and none of its information. If it works as well, the procedure did the work, not what it carried.</dd><dt id="term-simulation">Simulation</dt><dd>A computation of what a model body would do under stated rules. It is true of the model, and of a living body only once a measurement agrees.</dd><dt id="term-skinpricksuit">Skin-prick suit</dt><dd>The proposed interface on the body’s side: a garment of very fine pricks with gold electrodes, covering the body below the neck (the peripheral prosthesis). Not built; how far under the skin it reaches is not decided.</dd><dt id="term-spinalstrip">Spinal strip</dt><dd>The proposed interface along the spine: a strip of electrodes following the vertebrae down the midline of the back (the spinal prosthesis). Not built.</dd><dt id="term-tetraplegia">Tetraplegia</dt><dd>Paralysis of all four limbs, also called quadriplegia.</dd><dt id="term-trainertrainee">Trainer and trainee</dt><dd>The trainer supplies guidance; the trainee is the one whose control is tested once the guidance has gone. The programme names a living trainer a NeuroTwin, a software trainer a NeuroTrainer and the one guided a NeuroTrainee.</dd><dt id="term-transformer">Transformer</dt><dd>A kind of network built on attention: for each piece of input it scores how much every other piece bears on it and takes the weighted mix, so that each reading is interpreted in its context.</dd><dt id="term-biologicalvirtualization">Virtualization</dt><dd>A model in a computer that independent measurement has shown to reproduce stated behaviour of a living system, and the causes behind it, within stated error. A standard to be met; nobody has met it.</dd><dt id="term-wrongtrial">Wrong-trial control</dt><dd>The same model fed the right kind of signal from a different trial or moment. A signal that does no better than its wrong-trial copy has added nothing of its own.</dd></dl>
+<h2 id="credits">Data, Licences And Credits<a class="perma" href="#credits" aria-label="Link to Data, Licences And Credits">#</a></h2>
+<p>These papers contain no recordings. For each dataset below, this work selected trials, derived features from
+them and reports aggregate errors; that is what was changed. The recordings stay with the people who made them.</p>
+<h3 class="sources">Recordings of people</h3>
+<section class="credit"><h4>EEG-EMG-WristMotion Dataset</h4><dl><dt>Made by</dt><dd>Jorge German Perez Blanco and Javier Mauricio Anteliz Ortiz <span class="cite">[<a aria-label="Reference 57" id="cite-57-1" href="#ref-57">57</a>]</span></dd><dt>Version and where</dt><dd>Version 3, Figshare, <a href="https://doi.org/10.6084/m9.figshare.29666735.v3">https://doi.org/10.6084/m9.figshare.29666735.v3</a>. Descriptor: <a href="https://doi.org/10.1038/s41597-026-07287-z">https://doi.org/10.1038/s41597-026-07287-z</a></dd><dt>Licence</dt><dd>CC BY 4.0, <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></dd><dt>Used for</dt><dd>The four wrist-pointing studies (the fourth holds the wrist fits of NeuroTranslate 0.0, the general model) and one correction analysis among the fitting people: scalp EEG and forearm EMG added to a forecast of wrist angle. Pointing trials were selected; encoder angles were decoded; motion, EEG and EMG features were derived.</dd></dl></section>
+<section class="credit"><h4>IACKD: Intention Action Conflict EEG-Hand Kinematics Dataset</h4><dl><dt>Made by</dt><dd>Mengpu Cai, Rongrong Fu, Yaodong Wang, Bin Lu, Saiwei Guo and Fangyao Xu <span class="cite">[<a aria-label="Reference 58" id="cite-58-1" href="#ref-58">58</a>, <a aria-label="Reference 59" id="cite-59-1" href="#ref-59">59</a>]</span></dd><dt>Version and where</dt><dd>OpenNeuro ds006840, version 1.0.0, <a href="https://doi.org/10.18112/openneuro.ds006840.v1.0.0">https://doi.org/10.18112/openneuro.ds006840.v1.0.0</a>. Descriptor: <a href="https://doi.org/10.1038/s41597-026-07146-x">https://doi.org/10.1038/s41597-026-07146-x</a></dd><dt>Licence</dt><dd>CC0 1.0. No credit is legally required; the release and its descriptor are cited.</dd><dt>Used for</dt><dd>The three palm-position studies: scalp EEG against a task clock, EEG added to a forecast of palm position, and that forecast adjusted to a person.</dd></dl></section>
+<section class="credit"><h4>WAY-EEG-GAL</h4><dl><dt>Made by</dt><dd>Matthew D. Luciw, Ewa Jarocka and Benoni B. Edin <span class="cite">[<a aria-label="Reference 60" id="cite-60-1" href="#ref-60">60</a>]</span>. The European Commission supported the original recordings through the WAY project (Wearable interfaces for hAnd function recoverY, FP7-ICT-288551).</dd><dt>Version and where</dt><dd>Figshare collection, version 2, <a href="https://doi.org/10.6084/m9.figshare.c.988376.v2">https://doi.org/10.6084/m9.figshare.c.988376.v2</a>. Descriptor: <a href="https://doi.org/10.1038/sdata.2014.47">https://doi.org/10.1038/sdata.2014.47</a></dd><dt>Licence</dt><dd>The two notices disagree: each of the twelve Figshare participant records says CC0 1.0, and the descriptor paper says the data and scripts are under CC BY 4.0, <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>. This work follows the stricter one: the authors are credited, the changes are listed and the WAY project is acknowledged, as the descriptor asks.</dd><dt>Used for</dt><dd>The two pinch-and-lift studies: scalp EEG and forearm EMG added to a forecast of grip force. The sign of the stored grip force was reversed so that squeezing is positive; timed features were derived.</dd></dl></section>
+<section class="credit"><h4>HYGRIP</h4><dl><dt>Made by</dt><dd>Pablo Ortega, Tong Zhao and A. Aldo Faisal wrote the acquisition paper <span class="cite">[<a aria-label="Reference 61" id="cite-61-1" href="#ref-61">61</a>]</span>; the data deposit names Aldo A. Faisal and Pablo Ortega <span class="cite">[<a aria-label="Reference 62" id="cite-62-1" href="#ref-62">62</a>]</span></dd><dt>Version and where</dt><dd>Figshare deposit <code>hygrip.h5</code>, version 1, <a href="https://doi.org/10.6084/m9.figshare.12383639.v1">https://doi.org/10.6084/m9.figshare.12383639.v1</a>. Acquisition paper: <a href="https://doi.org/10.3389/fnins.2020.00919">https://doi.org/10.3389/fnins.2020.00919</a></dd><dt>Licence</dt><dd>MIT for the data deposit (its terms: <a href="https://api.figshare.com/v2/articles/12383639/versions/1">https://api.figshare.com/v2/articles/12383639/versions/1</a>); CC BY 4.0 for the acquisition paper. Nothing from the deposit is redistributed here; its MIT notice stays with it.</dd><dt>Used for</dt><dd>The three paced-grip studies: scalp EEG, forearm EMG and a cue-phase term added to a forecast of the grip sensor’s voltage, from right-hand trials.</dd></dl></section>
+<section class="credit"><h4>CEMHSEY GRASP</h4><dl><dt>Made by</dt><dd>Shutian Yang, Dongxuan Li, Chen Chen and Xiangyang Zhu <span class="cite">[<a aria-label="Reference 63" id="cite-63-1" href="#ref-63">63</a>]</span></dd><dt>Version and where</dt><dd>Version 2, two Zenodo deposits, <a href="https://doi.org/10.5281/zenodo.15077957">https://doi.org/10.5281/zenodo.15077957</a> and <a href="https://doi.org/10.5281/zenodo.15070187">https://doi.org/10.5281/zenodo.15070187</a>. Acquisition paper: <a href="https://doi.org/10.1038/s41597-025-05733-y">https://doi.org/10.1038/s41597-025-05733-y</a></dd><dt>Licence</dt><dd>CC BY 4.0, <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></dd><dt>Used for</dt><dd>The six pinch studies: forearm EMG, the five electrode grids, error bands, new target levels, the next day and a correction learned from other people, each scored on a forecast of pinch force.</dd></dl></section>
+<section class="credit"><h4>Daily and Sports Activities</h4><dl><dt>Made by</dt><dd>Billur Barshan and Kerem Altun <span class="cite">[<a aria-label="Reference 26" id="cite-26-2" href="#ref-26">26</a>]</span></dd><dt>Version and where</dt><dd>UCI Machine Learning Repository, <a href="https://doi.org/10.24432/C5C59F">https://doi.org/10.24432/C5C59F</a></dd><dt>Licence</dt><dd>CC BY 4.0, <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></dd><dt>Used for</dt><dd>The walking study (NeuroTranslation section 3.1, Brain2Body section 4.3) and the walking fits of NeuroTranslate 0.0, the general model (NeuroTranslation section 7.4). Two walking activities and the accelerometer axes of the right arm or of all five sensor units were selected, windows of 16 readings with the reading 120 ms later were cut, forecasts were fitted and errors calculated.</dd></dl></section>
+<section class="credit"><h4>Attempted finger movements recorded from two participants (Finger_RL)</h4><dl><dt>Made by</dt><dd>Charles Guan, Tyson Aflalo, Kelly Kadlec and Jorge Gamez <span class="cite">[<a aria-label="Reference 25" id="cite-25-2" href="#ref-25">25</a>]</span></dd><dt>Version and where</dt><dd>DANDI Archive 000252, version 0.230408.2207, <a href="https://doi.org/10.48324/dandi.000252/0.230408.2207">https://doi.org/10.48324/dandi.000252/0.230408.2207</a></dd><dt>Licence</dt><dd>CC BY 4.0, as the DANDI record states, <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></dd><dt>Used for</dt><dd>The earlier finger classifier (one participant, one session), the later classifier (a second participant, three dates) and the simulated-hand replay of the later classifier’s decisions.</dd></dl></section>
+<h3 class="sources">Recordings of animals</h3>
+<section class="credit"><h4>LINK: Long-Term Intracortical Neural Activity and Kinematics</h4><dl><dt>Made by</dt><dd>Hisham Temmar, Nina Gill, Yixuan Wang and colleagues; the full list of authors is in the reference <span class="cite">[<a aria-label="Reference 64" id="cite-64-1" href="#ref-64">64</a>]</span></dd><dt>Version and where</dt><dd>DANDI Archive 001201, version 0.251023.2336, <a href="https://doi.org/10.48324/dandi.001201/0.251023.2336">https://doi.org/10.48324/dandi.001201/0.251023.2336</a></dd><dt>Licence</dt><dd>CC BY 4.0, as the DANDI record states, <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></dd><dt>Used for</dt><dd>The macaque study: finger position forecast from motor-cortex recordings of one animal.</dd></dl></section>
+<h3 class="sources">Simulators and body models</h3>
+<section class="credit"><h4>MuJoCo</h4><dl><dt>Made by</dt><dd>Emanuel Todorov, Tom Erez and Yuval Tassa <span class="cite">[<a aria-label="Reference 24" id="cite-24-2" href="#ref-24">24</a>]</span></dd><dt>Version and where</dt><dd>Physics engine, version 3.14.0 in the muscle-pulse run of NeuroTranslation section 7.3; paper: <a href="https://doi.org/10.1109/IROS.2012.6386109">https://doi.org/10.1109/IROS.2012.6386109</a></dd><dt>Licence</dt><dd>Apache License 2.0 for the source code, as its repository states at version 3.14.0, <a href="https://www.apache.org/licenses/LICENSE-2.0">https://www.apache.org/licenses/LICENSE-2.0</a></dd><dt>Used for</dt><dd>The physics of the simulated hand and arm.</dd></dl></section>
+<section class="credit"><h4>MyoSuite and MyoSim</h4><dl><dt>Made by</dt><dd>Vittorio Caggiano, Huawei Wang, Guillaume Durandau, Massimo Sartori and Vikash Kumar <span class="cite">[<a aria-label="Reference 22" id="cite-22-2" href="#ref-22">22</a>]</span>; MyoHub <span class="cite">[<a aria-label="Reference 23" id="cite-23-2" href="#ref-23">23</a>]</span></dd><dt>Version and where</dt><dd>MyoSuite paper: <a href="https://proceedings.mlr.press/v168/caggiano22a.html">https://proceedings.mlr.press/v168/caggiano22a.html</a>. MyoSim, version 0.2.3: <a href="https://github.com/MyoHub/myo_sim">https://github.com/MyoHub/myo_sim</a></dd><dt>Licence</dt><dd>Apache License 2.0, as both repositories state (MyoSim at version 0.2.3), <a href="https://www.apache.org/licenses/LICENSE-2.0">https://www.apache.org/licenses/LICENSE-2.0</a></dd><dt>Used for</dt><dd>The muscle-driven hand and arm models used in the simulated-hand and simulated-arm studies.</dd></dl></section>
+<h3 class="sources">Typefaces</h3>
+<section class="credit"><h4>Noto Sans and Noto Sans Mono</h4><dl><dt>Made by</dt><dd>The Noto Project Authors</dd><dt>Version and where</dt><dd><a href="https://github.com/notofonts/latin-greek-cyrillic">https://github.com/notofonts/latin-greek-cyrillic</a></dd><dt>Licence</dt><dd>SIL Open Font License 1.1</dd><dt>Used for</dt><dd>The text of this paper.</dd></dl></section>
+<p>The text of this paper is dedicated to the public domain under CC0 1.0, to the extent the project holds the
+rights. Material made by others, which is everything listed above and every publication cited, keeps its own
+licence and its own requirement of credit.</p>
+</article>
+</main>
+<footer><div class="foot"><a href="#top">Back to top</a><a href="neurotranslation-technical.html">Read NeuroTranslation</a>
+<a href="#credits">Credits and licences</a><a href="https://raw.githubusercontent.com/eliminatenoise/Papers-and-Publications/main/downloads/NeuroTranslation-Brain2Body-Papers-Source.zip">Manuscript source (ZIP)</a></div></footer>
+<script>(() => {
+  const toc=document.querySelector('.toc'), mast=document.querySelector('.mast');
+  const size=()=>{
+    mast.classList.toggle('unstuck',mast.offsetHeight>innerHeight/3);
+    document.documentElement.style.setProperty('--head',getComputedStyle(mast).position==='sticky'?mast.offsetHeight+'px':'0px');
+  };
+  new ResizeObserver(size).observe(mast);
+  addEventListener('resize',size,{passive:true});
+  size();
+  if(!toc)return;
+  const view=matchMedia('(max-width:54rem)'), rail=toc.querySelector('nav');
+  function layout(){ toc.open=!view.matches; }
+  layout();
+  view.addEventListener('change',layout);
+  document.querySelector('.show-contents').addEventListener('click',()=>{
+    toc.open=true;
+    toc.querySelector('summary').focus({preventScroll:true});
+  });
+  const links=Array.from(rail.querySelectorAll('a'));
+  const targets=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  const progress=document.querySelector('.meter');
+  let active,scheduled;
+  function update(){
+    scheduled=false;
+    let y=Math.max(0,mast.getBoundingClientRect().bottom)+45,index=0;
+    for(let i=1;i<targets.length;i++){if(targets[i].getBoundingClientRect().top>y)break;index=i;}
+    const link=links[index];
+    if(active!==link){
+      if(active){active.classList.remove('active'); active.removeAttribute('aria-current');}
+      active=link; active.classList.add('active'); active.setAttribute('aria-current','location');
+      if(!view.matches && !rail.contains(document.activeElement)){
+        let r=rail.getBoundingClientRect(),a=active.getBoundingClientRect();
+        if(a.top<r.top||a.bottom>r.bottom) rail.scrollTop+=a.top-r.top-r.height*.3;
+      }
+    }
+    progress.style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';
+  }
+  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
+  for(const event of ['scroll','resize','load','hashchange'])addEventListener(event,schedule,{passive:true});
+  update();
+})();
+</script>
+</body></html>

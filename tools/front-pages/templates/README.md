@@ -26,9 +26,9 @@ Choose a silicone membrane, plate height and recorded pressure. See how closely 
 
 Choose NeuroTranslate 0.0 or 0.1 and follow its setup guide.
 
-### [Read the papers](https://github.com/eliminatenoise/Papers-and-Publications)
+### [Read the papers](https://eliminatenoise.github.io/Papers-and-Publications/)
 
-Read [NeuroTranslation](https://github.com/eliminatenoise/Papers-and-Publications#neurotranslation) or [Brain2Body](https://github.com/eliminatenoise/Papers-and-Publications#brain2body) in the Technical or Simple edition.
+Read [NeuroTranslation](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.html) or [Brain2Body](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.html) in the browser. [Papers & Publications](https://eliminatenoise.github.io/Papers-and-Publications/) has the Technical and Simple editions and the matching PDFs.
 
 <a id="choose-how-to-start"></a>
 
@@ -330,12 +330,12 @@ Start with Simple for a step-by-step explanation. Technical gives the methods an
 
 | | Technical | Simple |
 | --- | --- | --- |
-| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, {{ pages(0) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.pdf) | [PDF, {{ pages(1) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.pdf) |
-| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, {{ pages(2) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.pdf) | [PDF, {{ pages(3) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.pdf) |
+| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [Read online](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.html) · [PDF, {{ pages(0) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.pdf) | [Read online](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.html) · [PDF, {{ pages(1) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.pdf) |
+| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [Read online](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html) · [PDF, {{ pages(2) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.pdf) | [Read online](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.html) · [PDF, {{ pages(3) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.pdf) |
 
 The first paper asks what a recording of brain or muscle adds once a model already knows how the body has been moving. It reports every row of the numbered table above, with the macaque study told in full, and [the papers page](papers/README.md) links each study to its place in it. The second asks what a person keeps when a machine guides their hand through a skill and then stops. It is a proposal: it reports no experiment of its own on that question. Brain2Body is also the name of the whole programme, of which NeuroTranslation is one part.
 
-Both are working drafts, built on {{ built_date() }}. Inside the project they have been read by checkers who had not written them, one for every number and statement against its source, the other for the writing: the whole of two editions, then every change made after that, the licences included. Every fix in this edition has been checked; the last few were made in the words the last check gave. Nobody outside the project has reviewed them. They do not contain what came after them: the general model's shared fit and its wrist-angle task, the studies published after the table, the walk/run generator, the knee forecasts and the rhythm comparison, the knee turning moments, the three finger studies, the walking-force, walking-marker, elbow, neck-voltage, back-sensor, shin-muscle, pedal, heel-and-force, walking-instruction, visual-balance, muscle-and-motion, wrist-and-sacrum, muscle-spindle, cortical-reach, contact-forecast, target-reach, cylinder-rotation, reach-feedback and two-wrist studies, the wrist forecast tested on a different person, the reach-feedback models' test a week later, the arm forecasts tested on five new people, with and without scalp readings, the general model's right-foot, single-marker, cued-arm, back-sensor, shin-muscle, pedal, heel-and-force, walking-instruction and visual-balance tasks, and the supplements published after them.{{ not_in_papers() }} The two of those studies that search recordings with words are reported in a separate {{ pdf_pages('language') }}-page supplement. [How to read the papers, where each study sits, and the source that builds them](papers/README.md).
+These working drafts have not been peer reviewed. The later studies that search recordings with words are reported in a separate {{ pdf_pages('language') }}-page supplement. [How to read the papers, where each study sits, and the source that builds them](papers/README.md).
 
 <a id="everything-here-runs-on-your-own-computer"></a>
 

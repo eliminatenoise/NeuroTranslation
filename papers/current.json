@@ -1,28 +1,30 @@
 {
-  "version": "2026-12-11",
+  "version": "2026-12-12",
   "status": "Working drafts",
   "manifest": "current/manifest.json",
-  "manifest_sha256": "dbe9c833a3ecd8c4b9b95cb8e09a4ba2f1b220d2cb5fecd2bb50563943dcbfc6",
+  "manifest_sha256": "e2432a81420d611f2a98248e665992e03447816f414af17c3d71af15c4683992",
   "matching_public_source_bundle_provided": true,
   "source_scope": "Editable source files for all four paper editions (101 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately.",
   "download_bundle": {
     "path": "downloads/NeuroTranslation-Brain2Body-Papers.zip",
-    "bytes": 1051844,
-    "sha256": "7e13759dcfde9ae1119a931896f7bb316efc3813659b765890fa48bec93409ac",
+    "bytes": 1761642,
+    "sha256": "af5886bd7dacac137a85e5e5602c1cc2b39d9e4129e6667b8ad62d62c69d6e74",
     "checksum": "downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256",
-    "members": 29,
+    "members": 33,
     "extraction_folder": "NeuroTranslation-Brain2Body-Papers"
   },
   "selected_manuscript_source": {
     "path": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-    "bytes": 2647492,
-    "sha256": "0622f31ca91d93b835e4bbb9a2d32c52601f2af37e515af44395392f80aa7531",
+    "bytes": 2678438,
+    "sha256": "bfbce0123e465b07573fcccdb3c83c59e227efe73dc65d3b317f99b602d2448f",
     "checksum": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip.sha256",
-    "members": 127,
+    "members": 132,
     "extraction_folder": "NeuroTranslation-Brain2Body-Papers-Source",
     "scope": "Editable source files for all four paper editions (101 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately."
   },
   "edition_naming_revision": "2026-11-29",
-  "neurotranslation_revision": "2026-12-11",
-  "brain2body_revision": "2026-12-03"
+  "neurotranslation_revision": "2026-12-12",
+  "brain2body_revision": "2026-12-12",
+  "primary_format": "HTML",
+  "entry": "current/index.html"
 }

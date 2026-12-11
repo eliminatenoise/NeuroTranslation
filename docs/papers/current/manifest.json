@@ -1,76 +1,74 @@
 {
-  "edition": "2026-12-11",
+  "edition": "2026-12-12",
   "site": "https://eliminatenoise.github.io/NeuroTranslation/papers/current/",
-  "source_manifest_sha256": "dbe9c833a3ecd8c4b9b95cb8e09a4ba2f1b220d2cb5fecd2bb50563943dcbfc6",
+  "source_manifest_sha256": "e2432a81420d611f2a98248e665992e03447816f414af17c3d71af15c4683992",
   "source_manifest": "https://github.com/eliminatenoise/NeuroTranslation/blob/main/papers/current/manifest.json",
   "pdfs": [
     {
       "filename": "neurotranslation-technical.pdf",
-      "pages": 74,
-      "bytes": 320086,
-      "sha256": "3b4b459a0718e477521af517cc72fb1e24ab24d36d1a22e098e4d986b1699dd0",
-      "linked_pages": [
-        24,
-        37,
-        38,
-        39,
-        47,
-        51,
-        54,
-        66,
-        70,
-        71,
-        72
-      ],
-      "url": "neurotranslation-technical.pdf?edition=2026-12-11-3b4b459a0718",
+      "pages": 75,
+      "bytes": 326647,
+      "sha256": "d539a45a0e676e66f6a7dfcb10cbd00dc25313ecf75770c746354930f41900c7",
+      "linked_pages": [],
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.pdf",
       "title": "NeuroTranslation: A New Paradigm In Brain-Body Mapping.",
       "edition": "Technical"
     },
     {
       "filename": "neurotranslation-simple.pdf",
-      "pages": 83,
-      "bytes": 339335,
-      "sha256": "c68227c0c2da10667ec0f05f912471d517c3fab9d3cb9c1b6d7aeac5058d232b",
-      "linked_pages": [
-        28,
-        42,
-        43,
-        45,
-        55,
-        58,
-        59,
-        63,
-        75,
-        79,
-        80,
-        81
-      ],
-      "url": "neurotranslation-simple.pdf?edition=2026-12-11-c68227c0c2da",
+      "pages": 85,
+      "bytes": 346368,
+      "sha256": "02e0bd69d4a1d2df780c228f9b6027eba97a2dab4cdbba926eb8cbb2d7206788",
+      "linked_pages": [],
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.pdf",
       "title": "NeuroTranslation: A New Paradigm In Brain-Body Mapping.",
       "edition": "Simple"
     },
     {
       "filename": "brain2body-technical.pdf",
-      "pages": 31,
-      "bytes": 145041,
-      "sha256": "c7b15c2febf30de1b21fcefc03b8e074a25756295010d68743f5909570562c98",
+      "pages": 33,
+      "bytes": 154482,
+      "sha256": "89744e4f77c4c49470f16dbccb81f533836fa682c59e95bd3d0f515ed922047b",
       "linked_pages": [],
-      "url": "brain2body-technical.pdf?edition=2026-12-03-c7b15c2febf3",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.pdf",
       "title": "Brain2Body: The Next Generation In Body-Brain Interfacing.",
       "edition": "Technical"
     },
     {
       "filename": "brain2body-simple.pdf",
-      "pages": 35,
-      "bytes": 153649,
-      "sha256": "a7f80a7ea656d1f6e1a78b94d52417a413f463add6b00597e1e32d8d3908b5de",
+      "pages": 38,
+      "bytes": 165717,
+      "sha256": "2ecf132988ef480101b85093f9468b09585c26b18e4012a8bcf09c295b7068f5",
       "linked_pages": [],
-      "url": "brain2body-simple.pdf?edition=2026-12-03-a7f80a7ea656",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.pdf",
       "title": "Brain2Body: The Next Generation In Body-Brain Interfacing.",
       "edition": "Simple"
     }
   ],
   "edition_naming_revision": "2026-11-29",
-  "brain2body_revision": "2026-12-03",
-  "neurotranslation_revision": "2026-12-11"
+  "brain2body_revision": "2026-12-12",
+  "neurotranslation_revision": "2026-12-12",
+  "primary_format": "HTML",
+  "articles": [
+    {
+      "filename": "brain2body-simple.html",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.html",
+      "sha256": "5f410d534ab7b9c7fa09ab13a5a4933a44a91f231099f8dd2a34d7f394813061"
+    },
+    {
+      "filename": "brain2body-technical.html",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html",
+      "sha256": "a46a8f63628f72c0aef4c33d10192b98ff1cf89a9590d7bac625d2515e45990d"
+    },
+    {
+      "filename": "neurotranslation-simple.html",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.html",
+      "sha256": "23b9a4e7eaaf51a90c5fa9ca6010a1fbd968957357f4bfc36a57fb726cfe734b"
+    },
+    {
+      "filename": "neurotranslation-technical.html",
+      "url": "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.html",
+      "sha256": "6b1ce4657ca64a2509c08e3cedabd0d90f618bf5f233ca267d0d1e0806db329f"
+    }
+  ]
 }

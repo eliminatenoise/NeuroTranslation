@@ -966,7 +966,7 @@ def pages_total():
 def page_table_md(prefix=''):
     out = ['| Study | ' + ' | '.join(lab for _, _, lab in NT) + ' |', '| --- | ' + ' | '.join(['---:'] * len(NT)) + ' |']
     for label, name in _page_rows():
-        cells = [f'[p. {dest(i, name)}]({prefix}{pdf}#nameddest={name})' for i, pdf, _ in NT]
+        cells = [f'[Read]({prefix}{pdf[:-4]}.html#{name})' for i, pdf, _ in NT]
         out.append(f'| {label} | ' + ' | '.join(cells) + ' |')
     return '\n'.join(out)
 
@@ -4248,8 +4248,9 @@ def render(name):
     out = re.sub(r'\{\{\s*(.*?)\s*\}\}', fill, text, flags=re.S)
     assert '{{' not in out and '}}' not in out, name
     if name in ('README.md', 'papers-README.md', 'docs-papers-current-index.html'):
-        # Route the online study tables to their current PDFs. Keep the offline editions self-contained.
-        out = re.sub(r'(\]\(|href=")(?:papers/current/|current/)?((?:neurotranslation|brain2body)-(?:technical|simple)\.pdf)(?=[?#)"])',
+        # Online entries open the HTML paper first. Keep the explicit PDF download links.
+        out = out.replace('.pdf#nameddest=', '.html#')
+        out = re.sub(r'(\]\(|href=")(?:papers/current/|current/)?((?:neurotranslation|brain2body)-(?:technical|simple)\.(?:pdf|html))(?=[?#)"])',
                      r'\g<1>https://eliminatenoise.github.io/Papers-and-Publications/papers/\g<2>', out)
     return source_note(name, out)
 

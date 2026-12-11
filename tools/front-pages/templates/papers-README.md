@@ -5,20 +5,20 @@ NeuroTranslation tests how much brain and muscle recordings add to forecasts tha
 
 **Brain2Body** proposes testing what a person retains after a machine stops guiding their hand through a tune. The paper proposes three ways to connect to a body (a pad on the brain, a strip along the spine, and a suit of fine gold electrodes that prick the skin), argues for trying them first in a small marsupial, and sets out the experiment and the results that would sink it. All three interfaces remain proposals. The paper reports no experiment on skill retention.
 
-The current papers are in [Papers & Publications](https://github.com/eliminatenoise/Papers-and-Publications). Simple explains the work step by step. Technical gives the methods and results in a more compact form. This repository keeps matching PDF and ZIP copies for older links and for checking the study results.
+The current papers are in [Papers & Publications](https://eliminatenoise.github.io/Papers-and-Publications/). Simple explains the work step by step. Technical gives the methods and results in a more compact form. The HTML articles open in your browser. Matching PDFs and ZIP files remain available here.
 
 | | Technical | Simple |
 | --- | --- | --- |
-| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [PDF, {{ pages(0) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.pdf) | [PDF, {{ pages(1) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.pdf) |
-| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [PDF, {{ pages(2) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.pdf) | [PDF, {{ pages(3) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.pdf) |
+| *NeuroTranslation: A New Paradigm In Brain-Body Mapping.* | [Read online](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.html) · [PDF, {{ pages(0) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.pdf) | [Read online](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.html) · [PDF, {{ pages(1) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.pdf) |
+| *Brain2Body: The Next Generation In Body-Brain Interfacing.* | [Read online](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html) · [PDF, {{ pages(2) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.pdf) | [Read online](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.html) · [PDF, {{ pages(3) }} pages](https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.pdf) |
 
-The paper proposes checking how well forecast probabilities match measured slip rates when sensor readings are late or missing. The test reports how often the controller issues a forecast and assesses changes to the controller separately. [Technical protocol](neurotranslation-technical.pdf#page=54) · [Simple protocol](neurotranslation-simple.pdf#page=63)
+The paper proposes checking how well forecast probabilities match measured slip rates when sensor readings are late or missing. The test reports how often the controller issues a forecast and assesses changes to the controller separately. [Technical protocol](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.html#forecast-calibration) · [Simple protocol](https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.html#forecast-calibration)
 
-[Read the papers online](https://github.com/eliminatenoise/Papers-and-Publications), or [download them in one ZIP](https://raw.githubusercontent.com/eliminatenoise/Papers-and-Publications/main/downloads/NeuroTranslation-Brain2Body-Papers.zip) and unpack the whole folder so that the links between its files work.
+[Read the papers online](https://eliminatenoise.github.io/Papers-and-Publications/), or [download them in one ZIP](https://raw.githubusercontent.com/eliminatenoise/Papers-and-Publications/main/downloads/NeuroTranslation-Brain2Body-Papers.zip) and unpack the whole folder so that the links between its files work.
 
 ## Every study of the numbered table has its place in the NeuroTranslation paper
 
-Appendix B of each NeuroTranslation edition is a table of every study: what was recorded, who was fitted and who was tested, and the link to its folder. It starts on {{ appendix_pages('B') }}. Each link below opens the PDF at that study's row (the macaque study at appendix A, where it is told in full). Study numbers are those of [the studies page](../benchmarks/README.md); rows 27 and 29 are not tests, and the paper says so.{{ not_in_papers() }}
+Appendix B of each NeuroTranslation edition is a table of every study: what was recorded, who was fitted and who was tested, and the link to its folder. Each link below opens the article at that study's row (the macaque study at appendix A, where it is told in full). Study numbers are those of [the studies page](../benchmarks/README.md); rows 27 and 29 are not tests, and the paper says so.{{ not_in_papers() }}
 
 {{ page_table_md('current/') }}
 
@@ -86,7 +86,7 @@ The reports below give results and source material for related studies and demos
 
 ## Review status
 
-These papers are working drafts. Project reviewers checked the results against their sources and read the current text for clarity. They have not been peer reviewed.
+Both papers are working drafts and have not been peer reviewed.
 
 Where a paper and a result file disagree, the result file is right: [the studies page](../benchmarks/README.md) is written from the result files.
 
