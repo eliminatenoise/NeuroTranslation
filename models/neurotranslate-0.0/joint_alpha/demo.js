@@ -173,7 +173,13 @@ el("proposal-form").addEventListener("submit",event=>{
   catch {sayIntent("Paste one JSON proposal with the supported task or game goal.");}
 });
 (async()=>{
+  // The downloaded page has no API until the platform launcher starts Python.
+  if (location.protocol === "file:") {
+    el("file-links").hidden=false;
+    return;
+  }
   try{
+    tell("Loading the checkpoint…");
     catalog=await api("/api/tasks");el("digest").textContent=catalog.checkpoint_sha256;
     for (const [key,spec] of Object.entries(catalog.tasks)) el("task").add(new Option(spec.description.title,key));
     if (catalog.initial_task && catalog.tasks[catalog.initial_task]) {
@@ -183,5 +189,6 @@ el("proposal-form").addEventListener("submit",event=>{
       el("outcome-text").placeholder="How many spikes will the touch nerve send?";
     }
     el("work").hidden=false;resetCase();
+    el("setup").hidden=true;
   }catch(error){tell(error.message,true);}
 })();

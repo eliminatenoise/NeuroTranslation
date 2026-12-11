@@ -4,3 +4,11 @@
 #range{font-size:.9rem;color:#415951;margin:.25rem 0 .6rem}
 
 .intent-input{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}.intent-input input{flex:1 1 15rem;width:auto}#intent-result p{margin:.45rem 0}#intent-result button{margin:0 .5rem .5rem 0}#intent-result a{color:#075d52}
+
+h1,#setup,.task,.pair,footer{overflow-wrap:anywhere}
+#setup{max-width:65ch}
+#setup ol,#setup ul{padding-inline-start:1.4em}
+#setup li{margin-block:.55rem}
+#setup a{color:var(--accent);text-underline-offset:.18em}
+#setup a:focus-visible{outline:3px solid #d65317;outline-offset:2px}
+@media(max-width:40rem){.controls{grid-template-columns:minmax(0,1fr)}}

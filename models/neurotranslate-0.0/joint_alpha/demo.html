@@ -1,10 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NeuroTranslate 0.0 joint alpha</title><link rel="stylesheet" href="/demo.css"><script src="/outcome.js" defer></script><script src="/demo.js" defer></script></head>
+<title>NeuroTranslate 0.0 joint alpha</title><link rel="stylesheet" href="demo.css"><script src="outcome.js" defer></script><script src="demo.js" defer></script></head>
 <body><main>
 <header><p class="overline">NeuroTranslation · Experimental model</p><h1>NeuroTranslate 0.0 <span>joint alpha</span></h1>
 <p>Change a past reading and forecast what comes next. You can switch tasks while the same trained model stays in memory on your computer.</p></header>
-<p id="status" role="status">Loading the checkpoint…</p>
+<p id="status" role="status"></p>
+<section id="setup" aria-labelledby="setup-title">
+<h2 id="setup-title">Open the joint demo</h2>
+<p>The model runs in Python on your computer. The launcher opens the controls in your browser.</p>
+<ol>
+<li>Extract the complete ZIP and open the <strong>neurotranslate-0.0</strong> folder. If you opened this page from <strong>joint_alpha</strong>, go up one folder.</li>
+<li>Use Python 3.10 or later with NumPy installed. See <strong>README.md</strong> for setup.</li>
+<li>Run the launcher for your system.
+<ul>
+<li>On Windows, open <strong>Demo on Windows.cmd</strong>.</li>
+<li>On macOS, open <strong>Demo on macOS.command</strong>.</li>
+<li>On Linux, run <strong>Demo on Linux.sh</strong> in a terminal.</li>
+</ul></li>
+<li>Leave the terminal open. If the browser stays closed, copy the address that starts with <code>http://127.0.0.1</code> from the terminal into your browser. Use that page to change a reading and select <strong>Run forecast</strong>.</li>
+</ol>
+<p>To stop the demo, press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal.</p>
+<p id="file-links" hidden><a href="../cervical/index.html">Try a separate neck voltage example without Python</a> · <a href="../results.html">All forecasts</a></p>
+</section>
 <div id="work" hidden>
 <section class="task"><form id="outcome-form"><label for="outcome-text">Command box</label>
 <p class="horizon">“Where will the tracked wrist move?” forecasts from the input history. “Raise the avatar’s left hand above its left shoulder” proposes a goal for the local game to confirm.</p>
