@@ -372,6 +372,8 @@ export function bindCompactTouchLayout(view, panel, listen) {
     return spot;
   });
   const held = new Map();
+  const moreTouches = new Map();
+  let moreTouchRelease = null;
   let compact = false;
   let deferredClose = false;
   let disposed = false;
@@ -415,8 +417,61 @@ export function bindCompactTouchLayout(view, panel, listen) {
     if (button && (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter')) held.set(event.code, button);
   });
   listen(view, 'keyup', event => released(event.code), true);
-  listen(view, 'blur', () => { held.clear(); expand(false); arrange(); });
-  listen(more, 'click', () => expand(options.hidden));
+  listen(view, 'blur', () => { held.clear(); moreTouches.clear(); moreTouchRelease = null; expand(false); arrange(); });
+  // A second finger can finish a tap without producing a compatibility click.
+  // Keep ordinary single-touch, mouse and keyboard activation on the native button.
+  listen(more, 'pointerdown', event => {
+    if (event.sourceCapabilities?.firesTouchEvents !== true) moreTouchRelease = null;
+  });
+  listen(panel, 'touchstart', event => {
+    if (!compact || panel.hidden) return;
+    for (const touch of event.changedTouches) {
+      if (more.contains(touch.target)) {
+        moreTouches.set(touch.identifier, { x: touch.clientX, y: touch.clientY, chord: false, dragged: false });
+      }
+    }
+    if (event.touches.length > 1) {
+      for (const contact of moreTouches.values()) contact.chord = true;
+    }
+  }, { passive: true });
+  listen(more, 'touchmove', event => {
+    for (const touch of event.changedTouches) {
+      const contact = moreTouches.get(touch.identifier);
+      if (contact && Math.hypot(touch.clientX - contact.x, touch.clientY - contact.y) >= DRAG_CLICK_SLOP_PX) {
+        contact.dragged = true;
+      }
+    }
+  }, { passive: true });
+  listen(more, 'pointercancel', () => moreTouches.clear());
+  listen(more, 'touchcancel', event => {
+    for (const touch of event.changedTouches) moreTouches.delete(touch.identifier);
+  });
+  listen(more, 'touchend', event => {
+    for (const touch of event.changedTouches) {
+      const contact = moreTouches.get(touch.identifier);
+      moreTouches.delete(touch.identifier);
+      if (!contact?.chord || !event.cancelable) continue;
+      // Prevent the native click on browsers that also synthesize one for this touch.
+      event.preventDefault();
+      moreTouchRelease = { at: view.performance.now(), x: touch.clientX, y: touch.clientY };
+      const distance = Math.hypot(touch.clientX - contact.x, touch.clientY - contact.y);
+      if (!contact.dragged && distance < DRAG_CLICK_SLOP_PX && compact && !panel.hidden &&
+          more.contains(panel.ownerDocument.elementFromPoint(touch.clientX, touch.clientY))) {
+        expand(options.hidden);
+      }
+    }
+  }, { passive: false });
+  listen(more, 'click', event => {
+    // WebKit can still deliver a mouse click when the primary finger of a chord lifts last.
+    // A new pointer press clears the release record. Keyboard and accessibility clicks have detail 0.
+    const last = moreTouchRelease;
+    if (last && event.isTrusted && event.detail > 0 && view.performance.now() - last.at < 1000 &&
+        Math.abs(event.clientX - last.x) <= 1 && Math.abs(event.clientY - last.y) <= 1) {
+      moreTouchRelease = null;
+      return;
+    }
+    expand(options.hidden);
+  });
   listen(view, 'keydown', event => {
     if (event.key === 'Escape' && !panel.hidden && !options.hidden && !panel.ownerDocument.querySelector('dialog[open]')) {
       event.preventDefault();
@@ -431,6 +486,7 @@ export function bindCompactTouchLayout(view, panel, listen) {
     if (disposed) return;
     disposed = true;
     held.clear();
+    moreTouches.clear();
     expand(false);
     secondary.forEach((button, i) => { homes[i].after(button); homes[i].remove(); });
     more.hidden = true;

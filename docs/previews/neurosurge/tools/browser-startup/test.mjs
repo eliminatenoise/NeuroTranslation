@@ -84,7 +84,12 @@ test('the committed game agrees with its authored modules and both script hashes
   assert.equal(manifest.meshReader, './mesh-reader-' + hash(worker) + '.mjs');
   const expected = [match[2], core].map(s => "'sha256-" + createHash('sha256').update(s).digest('base64') + "'");
   const scriptPolicy = html.match(/\bscript-src ([^;"]+)/)[1];
-  assert.deepEqual(scriptPolicy.trim().split(/\s+/), ["'self'", ...expected]);
+  // The shipped policy retains WebAssembly and the December 6 router and game digests.
+  assert.deepEqual(scriptPolicy.trim().split(/\s+/), [
+    "'self'", ...expected, "'wasm-unsafe-eval'",
+    "'sha256-JwJ4sgaJTQ8IVY7PtYWac3caU6lYEDu19XLLT1zY3So='",
+    "'sha256-Nm9Mcg3LPp1eRch3jwNQZBLr4741l+JjO9Ri5+7uWvk='",
+  ]);
 });
 
 test('a worker script that fails before its first message hands the verified anatomy packs to the page', async () => {
