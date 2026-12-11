@@ -10809,8 +10809,10 @@ export function createScene({
   // R4-fix (review F2): the small-area switched-on markers (DOM rings over the brain, one per marked small area).
   const markDots = new Map(); // region id -> { el, x, y, shown, small, at }
   let markFrame = 0;
-  function updateMarkDots(reserveRight = 0, reserveBottom = 0) {
-    markFrame++;
+  // The tutorial places its words before layoutOverlay draws the small marks.
+  // Preview the same frame without changing the DOM or advancing the size cache.
+  function updateMarkDots(reserveRight = 0, reserveBottom = 0, preview = null) {
+    const frame = preview ? markFrame + 1 : ++markFrame;
     const mw = brainGroup.matrixWorld, vi = camera.matrixWorldInverse, pm = camera.projectionMatrix;
     const proj = (x, y, z) => { pv.set(x, y, z).applyMatrix4(mw).applyMatrix4(vi); if (pv.z > -near) return null; pv.applyMatrix4(pm); return [(pv.x + 1) * 0.5 * cssW, (1 - pv.y) * 0.5 * cssH]; };
     const inView = brainTransformSet && cssW > 0 && cssH > 0;
@@ -10818,7 +10820,8 @@ export function createScene({
       let d = markDots.get(rec.id);
       // 17 November: not while the area is lit (the lit key shows itself; the ring would sit on its bright core).
       const want = inView && rec.activated > 0 && rec.markPts && rec.markCentre && rec.puOn !== true;
-      if (!want) { if (d && d.shown) { d.shown = false; d.el.hidden = true; } continue; }
+      if (!want) { if (!preview && d && d.shown) { d.shown = false; d.el.hidden = true; } continue; }
+      if (preview && (!d || d.small === null || frame - d.at >= SMALL_MARK.everyFrames)) d = { small: null };
       if (!d) {
         const e = el('div', 'ns-mark-dot', overlay);
         e.setAttribute('data-ns-mark-dot', rec.id);
@@ -10828,18 +10831,19 @@ export function createScene({
         markDots.set(rec.id, d);
       }
       // Re-measure the drawn size every SMALL_MARK.everyFrames frames (the view, an orbit or a drag change it).
-      if (d.small === null || markFrame - d.at >= SMALL_MARK.everyFrames) {
+      if (d.small === null || frame - d.at >= SMALL_MARK.everyFrames) {
         const P = rec.markPts, xy = [];
         for (let i = 0; i < P.length; i += 3) { const q = proj(P[i], P[i + 1], P[i + 2]); if (q) xy.push(q[0], q[1]); }
         let area = 0;
         if (xy.length >= 6) { const h = convexHull2d(xy), n = h.length >> 1; for (let i = 0; i < n; i++) { const j = (i + 1) % n; area += h[2 * i] * h[2 * j + 1] - h[2 * j] * h[2 * i + 1]; } area = Math.abs(area) / 2; }
         d.small = xy.length >= 2 && area < SMALL_MARK.areaFrac * cssW * cssH;
         d.area = Math.round(area);
-        d.at = markFrame;
+        d.at = frame;
       }
       const c = rec.markCentre, q = d.small ? proj(c[0], c[1], c[2]) : null;
       const ok = Boolean(q) && q[0] >= 0 && q[0] <= cssW && q[1] >= 0 && q[1] <= cssH
         && !(reserveRight > 0 && q[0] > cssW - reserveRight) && !(reserveBottom > 0 && q[1] > cssH - reserveBottom);
+      if (preview) { if (ok) preview(q[0], q[1]); continue; }
       if (!ok) { if (d.shown) { d.shown = false; d.el.hidden = true; } continue; }
       const l = px(q[0]), t = px(q[1]);
       d.px = q[0]; d.py = q[1];
@@ -13252,6 +13256,13 @@ export function createScene({
     for (const set of [arrowSets.brain, arrowSets.mirror]) {
       if (!set || !set.shown || !set.boxes) continue;
       for (const d of ARROW_DIRS) { const b = set.boxes[d]; if (b) put(b.x0, b.y0, b.x1, b.y1, 2, true); }
+    }
+    if (overlay && regionMode && regions.length && brainTransformSet) {
+      const reserve = info && !info.panel.hidden ? infoPanelRect({ width: cssW, height: cssH }) : null;
+      const right = reserve?.layout === 'column' ? cssW - reserve.x0 : 0;
+      const bottom = reserve?.layout === 'portrait' ? cssH - reserve.y0 : 0;
+      const r = SMALL_MARK.sizePx / 2 + 3;
+      updateMarkDots(right, bottom, (x, y) => put(x - r, y - r, x + r, y + r, HUD_CLEAR.hudWeight));
     }
     for (const r of hudRectCache || []) if (!r.cue && r !== tipZone) put(r.x0, r.y0, r.x1, r.y1, HUD_CLEAR.hudWeight);
     // (24 November 2026, HUD74: and, in the tutorial's step 7, "Drag the brain to turn it", the plain captions that

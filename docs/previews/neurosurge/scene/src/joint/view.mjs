@@ -474,6 +474,7 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
     text('[data-status]','Images stay on this device. Only numeric movement features reach the local checkpoint.');
   }
   function start() {
+    if (source.value==='camera' && document.hidden) return;
     stop();const kind=source.value;
     try {
       const clip=el('[data-clip]').files[0],stills=kind==='stills'?readKeyframes([...el('[data-stills]').files],el('[data-times]').value):null;
