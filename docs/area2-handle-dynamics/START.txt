@@ -7,7 +7,10 @@ recorded fitting excerpts are in this folder. The simulation runs offline.
 
 Select a trial. The amber path is recorded movement. The green path is the
 model's forecast. Use Replay or the 20 ms slider to choose an instant.
-Change the last X-force input to issue a new forecast. To keep the commands
+Choose Motion only to predict from the ten X/Y offsets. Adjust the last
+X-position input to issue a new forecast. The force slider becomes active
+when a force-enabled history is selected. Model fit switches between the
+initial velocity-start model and the model that corrects the linear path. To keep the commands
 and change the simulation, adjust mass or damping, or switch the drive off.
 Reset experiment restores the fitted model on the selected trial.
 

@@ -5,10 +5,14 @@
   const dt = 0.02;
   const unpacked = new Map();
 
+  const decoded = new WeakMap();
+
   function tensor(record) {
+    if (decoded.has(record)) return decoded.get(record);
     const bytes = Uint8Array.from(atob(record.b64), char => char.charCodeAt(0));
     const values = record.type === 'f64' ? new Float64Array(bytes.buffer) : new Float32Array(bytes.buffer);
     if (record.shape.reduce((n, k) => n * k, 1) !== values.length) throw new Error('Invalid tensor size');
+    decoded.set(record, values);
     return values;
   }
 
@@ -84,9 +88,10 @@
     return affine(affine(norm(state, w, 'output.0'), w, 'output.1').map(gelu), w, 'output.3');
   }
 
-  function ridge(rows) {
-    const w = weights('ridge');
-    const x = rows.flatMap(r => r.slice(0,2)).concat(rows.flatMap(r => r.slice(2,5)));
+  function ridge(rows, motionOnly) {
+    const w = weights(motionOnly ? 'motion-ridge' : 'ridge');
+    const motion = rows.flatMap(r => r.slice(0,2));
+    const x = motionOnly ? motion : motion.concat(rows.flatMap(r => r.slice(2,5)));
     const y = Array.from(w.intercept);
     for (let i = 0; i < x.length; i++) {
       const value = (x[i] - w.mean[i]) / w.scale[i];
@@ -112,17 +117,23 @@
   }
 
   function predict(example, options = {}) {
-    const {family = 'ridge-start', inputs = 'force', lastForceXDeltaN = 0} = options;
-    if (!['initial','ridge-start'].includes(family) || !['force','spikes'].includes(inputs)) throw new Error('Unknown input condition or model family');
+    const {family = 'ridge-start', inputs = 'force', lastForceXDeltaN = 0, lastMotionXDeltaMm = 0} = options;
+    if (!['initial','ridge-start'].includes(family) || !['motion','force','spikes'].includes(inputs)) throw new Error('Unknown input condition or model family');
+    const motionOnly = inputs === 'motion';
+    if (!Number.isFinite(lastMotionXDeltaMm)) throw new Error('Position adjustment must be finite');
     if (!Number.isFinite(lastForceXDeltaN)) throw new Error('Force adjustment must be finite');
     if (!Array.isArray(example.inputRows) || example.inputRows.length !== 10) throw new Error('Expected ten history bins');
     const rows = example.inputRows.map(row => {
-      if (!Array.isArray(row) || row.length !== 8 || !row.every(Number.isFinite)) throw new Error('Expected eight finite input values per bin');
-      return row.map(Math.fround);
+      if (!Array.isArray(row) || !(row.length === 8 || (motionOnly && row.length === 2)) || !row.every(v => Number.isFinite(Math.fround(v)))) throw new Error('Use ten finite history samples with the required input columns');
+      const values = row.map(Math.fround);
+      while (values.length < 8) values.push(0);
+      return values;
     });
-    rows[9][2] = Math.fround(rows[9][2] + lastForceXDeltaN);
+    rows[9][0] = Math.fround(rows[9][0] + lastMotionXDeltaMm);
+    if (!motionOnly) rows[9][2] = Math.fround(rows[9][2] + lastForceXDeltaN);
+    if (!Number.isFinite(rows[9][0]) || !Number.isFinite(rows[9][2])) throw new Error('The edited sample exceeds the numeric range');
     const initialVelocityMps = rows[9].slice(0,2).map(v => -v/(dt * 1000));
-    const ridgePathMm = ridge(rows), count = inputs === 'force' ? 5 : 8;
+    const ridgePathMm = ridge(rows, motionOnly), count = motionOnly ? 2 : inputs === 'force' ? 5 : 8;
     const directPaths = [];
     const seeds = [7831,7832].map(seed => {
       const w = weights([family,inputs,'physics',seed].join('-'));
@@ -143,7 +154,9 @@
             baselinePosition = ridgePathMm[t][a];
           } else {
             baselineForce = 0;
-            for (let j = 0; j < 3; j++) baselineForce += rows[9][2+j]*w.force_map[2*j+a];
+            if (!motionOnly) {
+              for (let j = 0; j < 3; j++) baselineForce += rows[9][2+j]*w.force_map[2*j+a];
+            }
             baselinePosition = initialVelocityMps[a]*1000*(t+1)*dt;
           }
           force.push(baselineForce + raw[2*t+a]*w.force_scale[0]);

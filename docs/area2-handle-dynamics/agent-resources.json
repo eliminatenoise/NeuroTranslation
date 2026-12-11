@@ -10,11 +10,57 @@
   "implementation_licence": "CC0-1.0",
   "example_scope": "Four recorded fitting windows from Han on 2017-12-07",
   "experiment": "Five simulated planar movement steps of 20 ms from measured handle position and prior velocity",
-  "load_order": ["model-weights.js", "examples.js", "handle-dynamics.js"],
+  "load_order": [
+    "model-weights.js",
+    "examples.js",
+    "handle-dynamics.js"
+  ],
   "examples_global": "HandleDynamicsExamples",
   "inference": "HandleDynamics.predict",
   "simulation": "HandleDynamics.rollout",
-  "output_shape": [5, 2],
+  "output_shape": [
+    5,
+    2
+  ],
   "output_units": "mm relative to the measured issue position, in original X/Y order",
-  "defaults": {"family":"ridge-start","inputs":"force","lastForceXDeltaN":0,"massKg":1,"dampingScale":1,"driveEnabled":true}
+  "defaults": {
+    "family": "ridge-start",
+    "inputs": "force",
+    "lastForceXDeltaN": 0,
+    "massKg": 1,
+    "dampingScale": 1,
+    "driveEnabled": true,
+    "lastMotionXDeltaMm": 0
+  },
+  "model_histories": {
+    "motion": [
+      "relative_x_mm",
+      "relative_y_mm"
+    ],
+    "force": [
+      "relative_x_mm",
+      "relative_y_mm",
+      "fx_N",
+      "fy_N",
+      "fz_N"
+    ],
+    "spikes": [
+      "relative_x_mm",
+      "relative_y_mm",
+      "fx_N",
+      "fy_N",
+      "fz_N",
+      "mean_log1p_count",
+      "sd_log1p_count",
+      "fraction_active"
+    ]
+  },
+  "families": [
+    "initial",
+    "ridge-start"
+  ],
+  "paper_simple": "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.pdf#nameddest=handle-physics",
+  "paper_technical": "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.pdf#nameddest=handle-physics",
+  "motion_transfer_simple": "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.pdf#nameddest=handle-transfer",
+  "motion_transfer_technical": "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.pdf#nameddest=handle-transfer"
 }
