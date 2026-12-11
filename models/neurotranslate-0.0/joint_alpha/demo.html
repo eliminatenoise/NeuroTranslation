@@ -40,8 +40,9 @@
 <div class="buttons"><button id="run" class="run">Run forecast</button><button id="reset">Restore example</button></div>
 <details><summary>Use your own input</summary><p>Choose one JSON record for this task. <span id="missing-hint">A null channel value represents a missing reading.</span> The file stays on this computer.</p>
 <label>Input JSON file<input id="upload" type="file" accept=".json,application/json"></label>
-<button id="save" aria-describedby="save-note">Save this input as JSON</button>
-<p id="save-note">This saves the input values without their source.</p></details>
+<button id="save" aria-describedby="save-note replay-note">Save this input as JSON</button>
+<p id="save-note">This saves the input values without their source.</p>
+<p id="replay-note"></p></details>
 </section><section><h2>Forecast</h2><p id="forecast-note"></p>
 <div id="output" aria-live="polite"></div>
 <aside id="study" hidden><h3>Earlier tests</h3><p id="recordings"></p><p id="evidence"></p></aside>

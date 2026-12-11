@@ -8,6 +8,7 @@ const isRank = () => Array.isArray(record.X[0][0][0]);
 const series = () => isRank() ? record.X[0][Number(el("candidate").value)] : record.X[0];
 const row = () => catalog.tasks[task];
 const label = text => String(text).replaceAll("_", " ");
+const candidateLabel = i => "Candidate "+(i+1)+(record.valid?.[0]?.[i]===false?" (excluded)":"");
 
 async function api(path, options) {
   const response = await fetch(path, options);
@@ -37,13 +38,37 @@ function showSeries(editing=false) {
   const w = canvas.width, h = canvas.height, pad = 13;
   ctx.clearRect(0, 0, w, h);
   const finite = values.filter(value => typeof value === "number" && Number.isFinite(value));
-  if (!finite.length) {canvas.setAttribute("aria-label","All selected input readings are missing."); el("range").textContent="All readings are missing."; return;}
+  const step = Number(el("step").value), chosen = values[step];
+  const suffix = !unit || unit==="0 or 1" || unit==="-1 or +1" ? "" : " "+unit;
+  const channel = label(row().schema.channels[Number(el("channel").value)]);
+  const who = isRank()?candidateLabel(Number(el("candidate").value))+" · ":"";
+  const name = who+channel+" · Step "+(step+1)+" of "+values.length+" · ";
+  const distinct = [...new Set(finite)];
+  const short = n => n.toLocaleString(undefined,{maximumSignificantDigits:5});
+  const number = new Set(distinct.map(short)).size===distinct.length ? short : String;
   const lo = Math.min(...finite), hi = Math.max(...finite);
-  const number = v => v.toLocaleString(undefined,{maximumSignificantDigits:5});
-  el("range").textContent = values.length===1 ? "One observation · "+number(lo)+" "+unit :
-    "Earliest to latest · Range "+number(lo)+" to "+number(hi)+" "+unit;
-  const point = (v,i) => [pad+(w-2*pad)*(values.length===1?.5:i/(values.length-1)),
-    hi===lo?h/2:h-pad-(h-2*pad)*(v-lo)/(hi-lo)];
+  const reading = chosen===null ? (finite.length?"Missing reading":"All readings are missing") : number(chosen)+suffix;
+  const current = name+reading+".";
+  let detail = "";
+  if(values.length>1 && finite.length===1) detail=" Only one reading is available.";
+  else if(distinct.length>1) detail=" Range "+number(lo)+" to "+number(hi)+suffix+".";
+  else if(finite.length>1) detail=chosen===null ? " Available readings equal "+number(lo)+suffix+"." : " Available readings are equal.";
+  if(chosen===null && task==="human_touch_afferent") detail+=" Touch needs every reading.";
+  el("range").textContent=current+detail;
+  el("step").setAttribute("aria-describedby","range");
+  const list = distinct.length>1 || (finite.length>0 && finite.length<values.length);
+  const sequence = list ? " In time order"+(suffix?" ("+unit+")":"")+", "+
+    values.map(v=>v===null?"missing":number(v)).join(", ")+"." : "";
+  canvas.setAttribute("aria-label",current+detail+sequence);
+  const stepX = i => pad+(w-2*pad)*(values.length===1 ? 0.5 : i/(values.length-1));
+  const x = stepX(step);
+  // The guide marks the time step even when no value exists at that step.
+  ctx.save();
+  ctx.strokeStyle="#173d40";ctx.lineWidth=3;ctx.setLineDash([6,5]);
+  ctx.beginPath();ctx.moveTo(x,3);ctx.lineTo(x,h-3);ctx.stroke();
+  ctx.restore();
+  if(!finite.length)return;
+  const point = (v,i) => [stepX(i), hi===lo?h/2:h-pad-(h-2*pad)*(v-lo)/(hi-lo)];
   ctx.strokeStyle="#096e63";ctx.fillStyle="#096e63";ctx.lineWidth=3;
   let drawing=false;
   ctx.beginPath();
@@ -58,11 +83,15 @@ function showSeries(editing=false) {
     if (v === null) return;
     const [x,y]=point(v,i);ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();
   });
-  canvas.setAttribute("aria-label", "Input readings in order: "+values.map(v=>v===null?"missing":v).join(", ")+" "+unit);
+  if(chosen!==null){
+    const y=point(chosen,step)[1];
+    ctx.save();ctx.strokeStyle="#173d40";ctx.lineWidth=4;
+    ctx.strokeRect(x-9,y-9,18,18);ctx.restore();
+  }
 }
 function initializeControls() {
   el("candidate-wrap").hidden = !isRank();
-  if (isRank()) options(el("candidate"), record.X[0].map((_,i)=>"Candidate "+(i+1)));
+  if (isRank()) options(el("candidate"), record.X[0].map((_,i)=>candidateLabel(i)));
   options(el("channel"), row().schema.channels.map(label));
   options(el("step"), series().map((_,i)=>String(i+1)+(i===series().length-1?" (latest)":"")));
   el("step").value=String(series().length-1);
@@ -175,6 +204,7 @@ async function forecast() {
   } catch(error){if(version===serial)tell(error.message,true);}
 }
 function resetCase() {
+  clearInputIntent();
   el("run").disabled=false;
   task=el("task").value;
   record=copy(row().example);
@@ -185,13 +215,23 @@ function resetCase() {
   el("missing-hint").textContent=task==="human_touch_afferent" ? "Provide all five readings in every 20 ms bin." : "A null channel value represents a missing reading.";
   describeInput();initializeControls();forecast();
 }
+const incompleteReading = "Enter a complete number.";
+const inputChanged = "Input changed. Run the forecast again.";
+const readingCorrection = "Correct the reading first.";
 function dirty() {
-  ++serial;edited=true;describeInput();clearForecast();tell("Input changed. Run the forecast again.");
+  clearInputIntent();
+  ++serial;edited=true;describeInput();clearForecast();tell(el("value").validity.badInput ? incompleteReading : inputChanged);
 }
-el("task").addEventListener("change",()=>{el("intent-result").replaceChildren();resetCase();});
+el("task").addEventListener("change",resetCase);
 el("reset").addEventListener("click",resetCase);
 el("run").addEventListener("click",forecast);
-for(const id of ["candidate","channel","step"]) el(id).addEventListener("change",() => {el("run").disabled=false;showSeries();});
+for(const id of ["candidate","channel","step"]) el(id).addEventListener("change",() => {
+  el("run").disabled=false;showSeries();
+  if (!el("value").validity.badInput) {
+    if (el("status").textContent===incompleteReading) tell(inputChanged);
+    if (inputIntent && el("intent-result").textContent===readingCorrection) clearInputIntent();
+  }
+});
 el("value").addEventListener("input",() => {
   const field=el("value");
   if (field.validity.badInput) {dirty();el("run").disabled=true;syncSave();return;}
@@ -217,6 +257,7 @@ el("upload").addEventListener("change",async e=>{
     const result=await api("/api/forecast",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(input)});
     if(version!==serial)return;
     checkForecast(result);
+    clearInputIntent();
     record=input;inputName=file.name;edited=false;el("run").disabled=false;
     describeInput();initializeControls();displayForecast(result);tell("Forecast ready.");
   }catch(error){if(version===serial)tell(error.message+" The input was kept.",true);}
@@ -226,21 +267,31 @@ el("save").addEventListener("click",()=>{
   const a=document.createElement("a"), url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)+"\n"],{type:"application/json"}));
   a.href=url;a.download=task+"-input.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
-function sayIntent(message) {
-  const p=document.createElement("p");p.textContent=message;el("intent-result").replaceChildren(p);
+let inputIntent=false;
+function replaceIntent(...nodes) {
+  const box=el("intent-result"), hadFocus=box.contains(document.activeElement);
+  box.replaceChildren(...nodes);
+  if(hadFocus)el("task").focus();
+}
+function clearInputIntent() {
+  if(inputIntent){inputIntent=false;replaceIntent();}
+}
+function sayIntent(message, forInput=false) {
+  inputIntent=forInput;
+  const p=document.createElement("p");p.textContent=message;replaceIntent(p);
 }
 function proposeTask(id) {
   if (!catalog.tasks[id]) {sayIntent("This checkpoint does not include that task.");return;}
   const title=catalog.tasks[id].description.title;
   if (task===id) {
-    if(el("run").disabled){sayIntent("Correct the reading first.");return;}
-    sayIntent(title+" · Forecasting from the current input history.");forecast();return;
+    if(el("run").disabled){sayIntent(readingCorrection,true);return;}
+    sayIntent(title+" · Forecasting from the current input history.",true);forecast();return;
   }
-  sayIntent(title+" changes the forecast target. Loading its invented example will replace the current input.");
+  sayIntent(title+" changes the forecast target. Loading its invented example will replace the current input.",true);
   const accept=document.createElement("button"),cancel=document.createElement("button");
   accept.textContent="Load invented example and forecast";cancel.textContent="Keep current input";
-  accept.onclick=()=>{el("task").value=id;resetCase();sayIntent(title+" · Invented input loaded.");};
-  cancel.onclick=()=>sayIntent("Current task and input kept.");
+  accept.onclick=()=>{el("task").value=id;resetCase();sayIntent(title+" · Invented input loaded.",true);};
+  cancel.onclick=()=>sayIntent("Current task and input kept.",true);
   el("intent-result").append(accept,cancel);
 }
 function handleIntent(intent) {
@@ -276,6 +327,9 @@ el("proposal-form").addEventListener("submit",event=>{
   try{
     tell("Loading the checkpoint…");
     catalog=await api("/api/tasks");el("digest").textContent=catalog.checkpoint_sha256;
+    el("replay-note").textContent=catalog.tasks.human_touch_afferent
+      ? "In Touch study, choose the same task before loading your file. Or open a terminal in the extracted folder and enter python predict.py --touch followed by the file path, even for a Demo input. If you use --checkpoint instead of --touch, match the fingerprint under “Which weights ran this forecast?”"
+      : "In Demo, choose the same task before loading your file. Or open a terminal in the extracted folder and enter python predict.py followed by the file path. If you use --checkpoint, match the fingerprint under “Which weights ran this forecast?”";
     for (const [key,spec] of Object.entries(catalog.tasks)) el("task").add(new Option(spec.description.title,key));
     if (catalog.initial_task && catalog.tasks[catalog.initial_task]) {
       el("task").value=catalog.initial_task;
