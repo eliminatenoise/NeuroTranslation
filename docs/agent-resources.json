@@ -532,6 +532,110 @@
         "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/wrist-range/NeuroTranslate-wrist-range.zip",
         "contentType": "application/x-zip-compressed"
       }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#area2-handle-dynamics",
+      "identifier": "area2-handle-dynamics",
+      "name": "Compare a simulated handle with a recorded reach",
+      "description": "Change the simulated handle’s mass and follow its path for 100 ms. The four recorded examples come from trials used to fit the model to Han, a macaque.",
+      "object": {
+        "@type": "CreativeWork",
+        "url": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/",
+        "usageInfo": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/reuse.html",
+        "subjectOf": [
+          {
+            "@id": "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.html#handle-physics"
+          },
+          {
+            "@id": "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.html#handle-physics"
+          },
+          {
+            "@id": "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.html#handle-transfer"
+          },
+          {
+            "@id": "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.html#handle-transfer"
+          }
+        ]
+      },
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#area2-handle-interface",
+      "identifier": "area2-handle-interface",
+      "name": "Use the handle simulation in a program",
+      "description": "Find the inputs and file order. The model returns five positions in millimetres relative to the handle’s position when the forecast starts. Check the separate reuse terms for the recordings and code.",
+      "object": {
+        "@type": "CreativeWork",
+        "url": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/agent-resources.json",
+        "usageInfo": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/reuse.html"
+      },
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/agent-resources.json",
+        "contentType": "application/json"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#area2-frame-forecast",
+      "identifier": "area2-frame-forecast",
+      "name": "Turn the measuring axes for a recorded reach",
+      "description": "Rotate or reflect the axes and see how far each forecast moves. The measured path stays fixed. The four examples come from trials used to fit the model for Han, a macaque.",
+      "object": {
+        "@type": "CreativeWork",
+        "url": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/frames/",
+        "usageInfo": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/frames/credits.html"
+      },
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/frames/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#area2-frame-interface",
+      "identifier": "area2-frame-interface",
+      "name": "Run the same forecast with different axes",
+      "description": "Read how to enter positions in millimetres and set the angle in degrees. The file lists the scripts and separate reuse terms for the example data and code.",
+      "object": {
+        "@type": "CreativeWork",
+        "url": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/frames/agent-resources.json",
+        "usageInfo": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/frames/credits.html"
+      },
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/frames/agent-resources.json",
+        "contentType": "application/json"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#area2-frame-results",
+      "identifier": "area2-frame-results",
+      "name": "Read the results for axis changes and forecast errors",
+      "description": "Across five forecast times, find the largest change in one coordinate after turning or reflecting the axes. The results also give the mean distance between predicted and recorded positions at 100 ms. These recordings had already been studied.",
+      "object": {
+        "@type": "CreativeWork",
+        "url": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/frames/results.json",
+        "usageInfo": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/frames/credits.html"
+      },
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/frames/results.json",
+        "contentType": "application/json"
+      }
     }
   ]
 }
