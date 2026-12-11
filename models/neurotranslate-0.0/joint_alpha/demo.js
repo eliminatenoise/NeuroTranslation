@@ -1,6 +1,8 @@
 "use strict";
 const el = id => document.getElementById(id);
 let catalog, task, record, serial = 0;
+// Keep the input's origin in the page, outside the predictor's JSON format.
+let inputName = null, edited = false;
 const copy = value => JSON.parse(JSON.stringify(value));
 const isRank = () => Array.isArray(record.X[0][0][0]);
 const series = () => isRank() ? record.X[0][Number(el("candidate").value)] : record.X[0];
@@ -60,6 +62,61 @@ function initializeControls() {
   el("step").value=String(series().length-1);
   showSeries();
 }
+function sameValues(a,b) {
+  if (a===b) return true;
+  return Array.isArray(a) && Array.isArray(b) && a.length===b.length &&
+    a.every((v,i)=>sameValues(v,b[i]));
+}
+function matchesExample() {
+  const example=row().example;
+  if (task!==example.task || record.task!==task || !sameValues(record.X,example.X)) return false;
+  // The predictor includes every candidate when the mask is omitted.
+  const mask=input=>input.valid ?? [input.X[0].map(()=>true)];
+  return !isRank() || sameValues(mask(record),mask(example));
+}
+function describeInput() {
+  let source;
+  if (inputName===null) source=edited ? "Invented example · edited" : "Invented example";
+  else if (edited) source="Edited input from "+inputName;
+  else source="Input file · "+inputName+". "+(matchesExample()
+    ? "These readings match the invented example."
+    : "The file does not tell us how the readings were obtained.");
+  el("source").textContent=source;
+  if (task==="landmark_motion") {
+    el("horizon").textContent=!edited && matchesExample()
+      ? "The invented example asks for movement 120 milliseconds ahead."
+      : "Five camera frames · The requested lead is in seconds in each frame.";
+  }
+}
+function showStudy() {
+  const recordings={
+    human_leg_emg:"Look for leg muscle voltage in six adults.",
+    human_sacrum_path:"Look for movement at the sacrum in six adults. In the Touch study file this is the pelvis path.",
+    macaque_cortex_to_motion:"Both movement tests used one macaque on the same day, a week after the training recording. Read blocks 1 and 2.",
+    macaque_motion_to_cortex:"Both spike count tests used one macaque on the same day, a week after the training recording. Read blocks 1 and 2.",
+    rat_next_unit:"Read the results for later trips by rat JS14 and for a different rat, ER1.",
+    optical_fluorescence:"The test used fluorescence recordings from seven fish.",
+    landmark_motion:"Cameras tracked points on animals. One test used 13 recordings to predict movement 120 milliseconds ahead. A separate test used one locust recording to predict movement 200 milliseconds ahead. Neither test measured accuracy for a human wrist.",
+    human_touch_afferent:"The fingertip test used recordings from three people outside training."
+  };
+  el("recordings").textContent=recordings[task];
+  // A Demo file can be opened with the Touch study weights. Follow the loaded model.
+  const touch=Boolean(catalog.tasks.human_touch_afferent);
+  let note="In the extracted folder, open joint_alpha/README.md. Find this task under “What held recordings showed” and read the Joint column.";
+  if (touch) note=task==="human_touch_afferent"
+    ? "In the extracted folder, open joint_alpha/touch/README.md for the fingertip test."
+    : "In the extracted folder, open joint_alpha/touch/study.json. Under old_tasks, find "+task+". Read candidate for the Touch study result.";
+  el("evidence").textContent=note;
+  el("study").hidden=false;
+}
+function clearForecast() {
+  el("output").replaceChildren();
+  el("study").hidden=true;
+}
+function checkForecast(result) {
+  if (result.task!==task || result.checkpoint_sha256!==catalog.checkpoint_sha256)
+    throw Error("The reported model identity changed. Reopen the demo.");
+}
 function displayForecast(result) {
   const values=result.prediction[0];
   const table = document.createElement("table");
@@ -76,16 +133,38 @@ function displayForecast(result) {
     tr.insertCell().textContent=Number(values[i]).toLocaleString(undefined,{maximumSignificantDigits:6});
     tr.insertCell().textContent=isRank()?"probability":row().schema.output_units[i];
   }
-  el("output").replaceChildren(table);
+  const source=document.createElement("p"), note=document.createElement("p");
+  source.id="forecast-source";
+  source.textContent=el("source").textContent;
+  note.textContent="These are model estimates. The demo has no later measurement to check them against.";
+  const wrap=document.createElement("div");
+  wrap.className="forecast-table";
+  wrap.setAttribute("role","region");
+  wrap.setAttribute("aria-label","Forecast table");
+  wrap.tabIndex=0;
+  // Keep row and column associations when enlarged text makes each row stack.
+  table.setAttribute("role","table");
+  for (const group of [table.tHead,body]) {
+    group.setAttribute("role","rowgroup");
+    for (const tr of group.rows) {
+      tr.setAttribute("role","row");
+      for (const cell of tr.cells) {
+        cell.setAttribute("role",group===table.tHead ? "columnheader" : cell.cellIndex===0 ? "rowheader" : "cell");
+      }
+    }
+  }
+  wrap.append(table);
+  el("output").replaceChildren(source,note,wrap);
+  showStudy();
 }
 async function forecast() {
   const version=++serial;
   const payload=JSON.stringify(record);
-  el("output").replaceChildren();tell("Computing forecast…");
+  clearForecast();tell("Computing forecast…");
   try {
     const result = await api("/api/forecast",{method:"POST",headers:{"Content-Type":"application/json"},body:payload});
     if(version!==serial) return;
-    if (result.task!==task || result.checkpoint_sha256!==catalog.checkpoint_sha256) throw Error("The reported model identity changed. Reopen the demo.");
+    checkForecast(result);
     displayForecast(result);tell("Forecast ready.");
   } catch(error){if(version===serial)tell(error.message,true);}
 }
@@ -93,15 +172,15 @@ function resetCase() {
   el("run").disabled=false;
   task=el("task").value;
   record=copy(row().example);
-  el("source").textContent="Invented example";el("upload").value="";
+  inputName=null;edited=false;el("upload").value="";
   el("task-note").textContent=row().description.input;
   el("horizon").textContent=row().description.horizon;
   el("forecast-note").textContent=row().description.forecast;
   el("missing-hint").textContent=task==="human_touch_afferent" ? "Provide all five readings in every 20 ms bin." : "A null channel value represents a missing reading.";
-  initializeControls();forecast();
+  describeInput();initializeControls();forecast();
 }
 function dirty() {
-  ++serial;el("output").replaceChildren();tell("Input changed. Run the forecast again.");
+  ++serial;edited=true;describeInput();clearForecast();tell("Input changed. Run the forecast again.");
 }
 el("task").addEventListener("change",()=>{el("intent-result").replaceChildren();resetCase();});
 el("reset").addEventListener("click",resetCase);
@@ -117,16 +196,24 @@ el("value").addEventListener("input",() => {
 });
 el("upload").addEventListener("change",async e=>{
   const file=e.target.files[0];if(!file)return;
+  e.target.value="";
+  const version=++serial;
+  clearForecast();tell("Checking the input file…");
   try {
     if(file.size>2_000_000)throw Error("Choose one input under 2 MB.");
-    const input=JSON.parse(await file.text());
-    if(input.task!==task || !Array.isArray(input.X) || input.X.length!==1)throw Error("Choose one input for the selected task.");
-    const version=++serial;
+    const text=await file.text();
+    if(version!==serial)return;
+    const input=JSON.parse(text,(_,v)=>{
+      if(typeof v==="number" && !Number.isFinite(v))throw Error("Use finite numbers for readings.");
+      return v;
+    });
+    if(input?.task!==task || !Array.isArray(input.X) || input.X.length!==1)throw Error("Choose one input for the selected task.");
     const result=await api("/api/forecast",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(input)});
     if(version!==serial)return;
-    record=input;el("source").textContent="Input file · "+file.name;
-    initializeControls();displayForecast(result);tell("Forecast ready.");
-  }catch(error){tell(error.message,true);}
+    checkForecast(result);
+    record=input;inputName=file.name;edited=false;el("run").disabled=false;
+    describeInput();initializeControls();displayForecast(result);tell("Forecast ready.");
+  }catch(error){if(version===serial)tell(error.message+" The input was kept.",true);}
 });
 el("save").addEventListener("click",()=>{
   const a=document.createElement("a"), url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)+"\n"],{type:"application/json"}));
@@ -139,9 +226,10 @@ function proposeTask(id) {
   if (!catalog.tasks[id]) {sayIntent("This checkpoint does not include that task.");return;}
   const title=catalog.tasks[id].description.title;
   if (task===id) {
+    if(el("run").disabled){sayIntent("Correct the reading first.");return;}
     sayIntent(title+" · Forecasting from the current input history.");forecast();return;
   }
-  sayIntent(title+" uses different measurements. Load its invented example to replace the current history?");
+  sayIntent(title+" changes the forecast target. Loading its invented example will replace the current input.");
   const accept=document.createElement("button"),cancel=document.createElement("button");
   accept.textContent="Load invented example and forecast";cancel.textContent="Keep current input";
   accept.onclick=()=>{el("task").value=id;resetCase();sayIntent(title+" · Invented input loaded.");};
