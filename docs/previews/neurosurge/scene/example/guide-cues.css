@@ -89,3 +89,6 @@
   pointer-events: none;
 }
 .ns-guide-ring-button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+
+/* A measured collision hides only the affected text. Preserve the label box. */
+:is(.ns-tip, .ns-region-label)[data-ns-guide-covered] { visibility: hidden; }

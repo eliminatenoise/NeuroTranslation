@@ -10010,6 +10010,42 @@ export function start(params = {}) {
         }
         touchPanelLayout = { key, boxes }; return touchPanelLayout;
       }
+      // Read the final rectangles together. Hidden paint keeps its original box
+      // so the next placement and the brain hit test see the same geometry.
+      const coveredGuideLabels = new Set();
+      function checkTouchLabels(goal, width, height) {
+        const short = touchTutorial && width > height && height <= 520 &&
+          (goal === 'orbit' || goal === 'thirdPerson');
+        const panel = short && doc.getElementById('ns-device-touch');
+        if (!panel || panel.hidden) {
+          for (const label of coveredGuideLabels) label.removeAttribute('data-ns-guide-covered');
+          coveredGuideLabels.clear();
+          return;
+        }
+        const controls = [...panel.querySelectorAll('button'),
+          ...doc.querySelectorAll('#ns-device-toggle, .ns-limbs-chip, .ns-prompt, .ns-infopanel')];
+        const marks = doc.querySelectorAll('.ns-guide-cues .ns-guide-mark, .ns-guide-cues .ns-guide-mark-name');
+        const boxes = [...controls, ...marks].map(el => el.getBoundingClientRect()).filter(b => b.width && b.height);
+        const next = new Set();
+        const candidates = goal === 'orbit' ? '.ns-tip, .ns-region-label' : '.ns-region-label';
+        for (const label of doc.querySelectorAll(candidates)) {
+          const r = label.getBoundingClientRect();
+          if (r.width && r.height && boxes.some(b =>
+            r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top)) next.add(label);
+        }
+        for (const label of coveredGuideLabels) {
+          if (!next.has(label)) {
+            label.removeAttribute('data-ns-guide-covered');
+            coveredGuideLabels.delete(label);
+          }
+        }
+        for (const label of next) {
+          if (!coveredGuideLabels.has(label)) {
+            label.setAttribute('data-ns-guide-covered', '');
+            coveredGuideLabels.add(label);
+          }
+        }
+      }
       function tipCards(nowMs, tipKey = null, soon = false, step = null) {
         const cue = guideCues && typeof guideCues.moves === 'function' ? guideCues.moves() : 0;
         if (step !== tipCardsStep) { tipCardsStep = step; tipCardsStepAt = nowMs; }
@@ -15663,6 +15699,7 @@ export function start(params = {}) {
             captureWholeArm(() => callScene('releaseCameraProjectionPlan'));
           } catch (err) { return postStepRefused(err); }
         } else scene.render(live && fixed !== true ? { frameStartMs: now } : { live: false });
+        checkTouchLabels(live && guide?.tutorial && guideNow?.visible && !guideNow.finished ? guideNow.goalId : null, size.width, size.height);
         if (live) {
           // Only use a gaze for the look that was drawn. A compass tip blocks activation but does not erase the
           // underlying landmark from the arrow-key walk. A head movement alone does not replace the last step.

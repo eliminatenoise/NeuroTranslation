@@ -23,7 +23,7 @@ export function captureSource({kind,video,clip,stills,capturePresentation,follow
   waitForFinalFrame=false,getHandSearch,getFingerAngles,getSpatialPoints,getBodyRevision,getForecastRevision,onFrame,onReset,onStatus,onError,onEnd}) {
   const limbPaths = Boolean(getLimb) && !jointPoints;
   let closed=false, epoch=0, id=0, busy=false, callback, stream, objectURL, worker, timer, silence, finish;
-  let endPending=false, focusWait;
+  let endPending=false, focusWait, firstFrame, firstResult;
   const buffer=document.createElement('canvas');
   // Request a CPU canvas for the frames passed to the pose tracker.
   const ctx=buffer.getContext('2d',{alpha:false,willReadFrequently:true});
@@ -34,6 +34,7 @@ export function captureSource({kind,video,clip,stills,capturePresentation,follow
     closed=true; epoch++;
     focusWait?.cancel();
     clearTimeout(timer);clearTimeout(silence);
+    clearTimeout(firstFrame);clearTimeout(firstResult);
     if (callback!==undefined) video.cancelVideoFrameCallback?.(callback);
     finish?.(cancel()); worker?.terminate();
     video.removeEventListener('seeking',seeking); video.removeEventListener('ended',ended); video.removeEventListener('error',mediaError);
@@ -72,6 +73,11 @@ export function captureSource({kind,video,clip,stills,capturePresentation,follow
   async function track(source,w,h,t,sequence,captureTime) {
     const timestamp = t * 1000;
     if (!w || !h || !Number.isFinite(timestamp) || busy || closed) return;
+    if (firstFrame!==undefined) {
+      clearTimeout(firstFrame);firstFrame=undefined;
+      // The first decoded image can stall or be discarded. Later attempts share this deadline.
+      firstResult=setTimeout(()=>fail(Error('The local pose tracker timed out.')),15000);
+    }
     const gen=epoch, grabbed=performance.now(), scale=Math.min(1,640/Math.max(w,h));
     const liveClock = kind==='camera' ? cameraImageClock(grabbed, captureTime) : null;
     const limb = getLimb ? getLimb() : followKnees ? 'armsAndKnees' : 'bothArms';
@@ -94,6 +100,8 @@ export function captureSource({kind,video,clip,stills,capturePresentation,follow
         reset('Camera processing lag. Waiting for a current frame.');return;
       }
       if(kind==='camera') {
+        // A fresh result counts even when no joints are visible.
+        if (firstResult!==undefined) {clearTimeout(firstResult);firstResult=undefined;}
         clearTimeout(silence);
         silence=setTimeout(()=>{if(!closed)reset('Camera frame gap. Waiting for fresh observations.');},400);
       }
@@ -172,12 +180,13 @@ export function captureSource({kind,video,clip,stills,capturePresentation,follow
     video.addEventListener('seeking',seeking); video.addEventListener('ended',ended); video.addEventListener('error',mediaError);
     if(kind==='clip') {
       objectURL=URL.createObjectURL(clip); video.src=objectURL;
-      timer=setTimeout(()=>fail(Error('This browser did not start the video.')),15000);
     }
+    timer=setTimeout(()=>fail(Error('This browser did not start the video.')),15000);
     video.muted=true; video.playsInline=true;
     await video.play();
     clearTimeout(timer);
     if(!closed) {
+      if (kind==='camera') firstFrame=setTimeout(()=>fail(Error('Camera off. The video stream stopped delivering frames.')),15000);
       onStatus(followKnees && kind==='camera'
         ? 'Tracking the camera image.'
         : 'Following decoded frames. Keep your shoulders, elbows and wrists visible.');
