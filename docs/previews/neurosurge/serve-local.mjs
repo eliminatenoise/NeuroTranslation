@@ -90,22 +90,19 @@ const WASM_WORKER_HEADERS = Object.freeze({
   'Content-Security-Policy': "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
 });
 
-/** 20 November 2026: validators, so that the browser may keep a copy and ask again with If-None-Match /
- * If-Modified-Since, and an unchanged file costs a "304 Not Modified" instead of the whole file. Cache-Control stays
- * no-cache (every use asks again, so an edited file is never stale), as before. Until now there were no validators, so a
- * second request for the same file (the page and a worker both import three.module.js) downloaded it twice. The tag is
- * the file's size and modification time (no hashing: the server stays as cheap as before). */
+// Large assets keep the existing size and time validators.
 export function etagFor(stat) {
   return `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
 }
 
-/** Is the client's copy still good? (If-None-Match wins over If-Modified-Since, as HTTP says.) */
-export function notModified(headers, stat) {
+// HTML and file lists can retain its size and timestamp across upgrades. Only compare its content tag.
+export function notModified(headers, stat, contentTag) {
   const inm = headers && headers['if-none-match'];
   if (typeof inm === 'string' && inm.length) {
-    const tag = etagFor(stat), weak = t => t.trim().replace(/^W\//, '');
+    const tag = contentTag ?? etagFor(stat), weak = t => t.trim().replace(/^W\//, '');
     return inm.split(',').some(t => t.trim() === '*' || weak(t) === weak(tag));
   }
+  if (contentTag) return false;
   const ims = headers && headers['if-modified-since'];
   if (typeof ims === 'string' && ims.length) {
     const since = Date.parse(ims);
@@ -184,7 +181,13 @@ export function createHandler({ root, allowedHosts = null, log = () => {} }) {
         real = indexReal; st = indexStat; fsPath = index;
       }
       if (!st.isFile()) { send(res, 404, 'Not found'); return done(404); }
-      const validators = { ETag: etagFor(st), 'Last-Modified': new Date(Math.floor(st.mtimeMs / 1000) * 1000).toUTCString() };
+      const checkContent = path.extname(real).toLowerCase() === '.html' ||
+        ['SHA256SUMS', 'release-manifest.json', 'manifest.json'].includes(path.basename(real)) ||
+        real === path.join(rootReal, 'tools', 'browser-startup', 'sources.json');
+      const snapshot = checkContent ? await fsp.readFile(real) : null;
+      const contentTag = snapshot && '"sha256-' + createHash('sha256').update(snapshot).digest('hex') + '"';
+      const validators = contentTag ? { ETag: contentTag } :
+        { ETag: etagFor(st), 'Last-Modified': new Date(Math.floor(st.mtimeMs / 1000) * 1000).toUTCString() };
       let headers = SECURITY_HEADERS;
       const studyDirs = ['grasp','birdsong','movement','movement/phone','movement/bends','grips','fingers','paths','cues','glove','untimed-hand','grasp-load','camera-contact','pressure-pad'].map(name => path.join(rootReal, 'scene', 'src', 'joint', name));
       if ((studyDirs.includes(path.dirname(real)) && ['index.html','simple.html','technical.html','credits.html'].includes(path.basename(real))) || real === path.join(rootReal, 'scene', 'src', 'joint', 'fingers', 'recurrence.html') || real === path.join(rootReal, 'scene', 'src', 'joint', 'fingers', 'partial.html') || real === path.join(rootReal, 'scene', 'src', 'joint', 'fingers', 'range.html') || real === path.join(rootReal, 'scene', 'src', 'joint', 'grasp-load', 'sources.html')) {
@@ -206,9 +209,10 @@ export function createHandler({ root, allowedHosts = null, log = () => {} }) {
             "script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'")
         };
       }
-      if (notModified(req.headers, st)) { res.writeHead(304, { ...headers, ...validators }); res.end(); return done(304); }
-      res.writeHead(200, { ...headers, 'Content-Type': contentTypeFor(real), 'Content-Length': st.size, ...validators });
+      if (notModified(req.headers, st, contentTag)) { res.writeHead(304, { ...headers, ...validators }); res.end(); return done(304); }
+      res.writeHead(200, { ...headers, 'Content-Type': contentTypeFor(real), 'Content-Length': snapshot?.length ?? st.size, ...validators });
       if (req.method === 'HEAD') { res.end(); return done(200); }
+      if (snapshot) { res.end(snapshot); return done(200); }
       await new Promise((resolve, reject) => {
         const stream = fs.createReadStream(real);
         stream.on('error', reject);
