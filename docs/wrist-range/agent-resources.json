@@ -1,0 +1,32 @@
+{
+  "title": "Optical wrist forecast and error circle",
+  "entry": "index.html",
+  "simple": "simple.html",
+  "technical": "technical.html",
+  "sources": "credits.html",
+  "license": "CC0-1.0",
+  "offline": "START.txt",
+  "hosted": "https://eliminatenoise.github.io/NeuroTranslation/wrist-range/",
+  "download": "https://eliminatenoise.github.io/NeuroTranslation/wrist-range/NeuroTranslate-wrist-range.zip",
+  "source_doi": "10.6084/m9.figshare.13377506.v2",
+  "aggregate_results": "results.json",
+  "program": [
+    "wrist-weights.js",
+    "wrist-forecast.js"
+  ],
+  "constructor": "createWristForecast(wristForecastWeights)",
+  "call": "model.forecast(path, method)",
+  "input": "Eleven [X,Y] pairs in mm, oldest first, 20 ms apart, including the current position. Finite values within ±1e12 mm on each axis.",
+  "methods": [
+    "constant",
+    "speed",
+    "motion",
+    "dense_motion"
+  ],
+  "returns": {
+    "displacement": "[dx, dy] in mm from last input point",
+    "endpoint": "[X, Y] in same coordinates as input",
+    "radius": "mm around endpoint; calibrated to target 80% coverage at eligible issue times"
+  },
+  "examples": "Three invented planar paths. The locally evaluated models require only positions. The study tables also compare archived five-pass and bypass features."
+}

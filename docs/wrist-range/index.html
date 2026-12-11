@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrist forecast · NeuroTranslation</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="wrist-weights.js"></script>
+<script defer src="wrist-forecast.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the forecast</a>
+<header><span>NeuroTranslation</span><nav aria-label="Study guides"><a href="simple.html">Simple</a><a href="technical.html">Technical</a></nav></header>
+<main id="main">
+<h1>Forecasting the wrist’s next position</h1>
+<p class="intro">Follow a wrist for 200 milliseconds. The green line joins eleven positions. The cross shows where a model expects the wrist to be 100 milliseconds later.</p>
+<p id="startup" role="status">To use the forecast, open the complete folder with JavaScript enabled. The study guides can be read on their own.</p>
+<div class="instrument">
+<section class="sheet" aria-label="Wrist path and forecast">
+<div class="plot-head"><h2 id="plot-title">Reaching straight ahead</h2><span id="sample">Invented path</span></div>
+<canvas id="plot" aria-label="Planar wrist path, predicted position and calibrated circle. X increases rightward and Y upward." role="img" aria-describedby="legend numbers">Wrist path, predicted endpoint and error circle. Coordinates and radius follow.</canvas>
+<p class="directions">X increases to the right and Y upward. The large green dot marks the current position.</p>
+<div id="legend"><span><i class="line"></i>Earlier positions</span><span><b>+</b> Forecast</span><span><i class="ring"></i> Error circle</span></div>
+<dl id="numbers"><div><dt>Forecast X, Y</dt><dd id="position">Unavailable</dd></div><div><dt>Circle radius</dt><dd id="radius">Unavailable</dd></div></dl>
+</section>
+<section class="controls" aria-label="Forecast controls">
+<label for="path">Wrist path</label>
+<select disabled id="path"><option value="reach">Reaching straight ahead</option><option value="turn">Turning during a reach</option><option value="slow">Slowing to a stop</option><option value="custom" hidden>Entered positions</option></select>
+<label for="estimate">Estimate the radius using</label>
+<select disabled id="estimate"><option value="motion">Ten earlier positions</option><option value="constant">One fixed radius</option><option value="speed">Last 20 ms of travel</option><option value="dense_motion">Positions, trained on more examples</option></select>
+<p>The circle aims to contain the measured wrist position at 80% of forecast times. Changing the radius method keeps the predicted position fixed.</p>
+<details id="editor"><summary>Enter your own positions</summary>
+<label for="coordinates">Eleven X, Y pairs in millimetres, one per line, 20 ms apart. End with the current position.</label>
+<textarea disabled id="coordinates" rows="8" spellcheck="false"></textarea>
+<button type="button" disabled id="apply">Plot these positions</button><p id="message" role="status"></p>
+</details>
+</section></div>
+<section class="study"><h2>Circle coverage on recorded reaches</h2>
+<p>The version using ten earlier positions drew a circle with an average radius of <strong>10.59 mm</strong>. It contained the later wrist position at <strong>78.7%</strong> of the sampled times, after giving each trial and each of the two people equal weight. Adding features from the five-pass NeuroTranslate 0.1 model widened the circle to <strong>15.15 mm</strong> and raised coverage to <strong>87.8%</strong>. It scored worse on the measure that balances missed positions against unnecessarily wide circles.</p>
+<p>The page runs the movement-only models locally. The three preset paths are invented examples. A measured future position is available only for the original study. <a href="simple.html">Read the comparison</a>.</p>
+<p class="links"><a id="download" href="NeuroTranslate-wrist-range.zip" download>Download the offline wrist forecast</a><a href="credits.html">Sources and reuse</a></p>
+</section></main>
+</body></html>

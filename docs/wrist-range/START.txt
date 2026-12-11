@@ -1,0 +1,17 @@
+Wrist position forecast and calibrated error circle
+Extract the entire ZIP. Open index.html in your browser or use the launcher
+for Linux, macOS or Windows. The program, both guides and all fitted optical
+models run from these files with the network disconnected.
+
+Choose a wrist path and a radius method. The cross marks the forecast
+position for about 100 ms later. Its coordinates and the circle radius are
+printed below the plot. The three preset reaches are invented.
+
+To change a path, expand Enter your own positions. Supply eleven X,Y pairs
+in millimetres, 20 ms apart, one pair per line. Choose Plot these positions.
+The last dot is the current wrist position. Use Tab to reach the controls and
+the arrow keys to select a path or radius. A rejected entry can be corrected.
+
+Simple: simple.html. Methods, results and callable example: technical.html.
+Source credit and licence: credits.html and LICENSE. Machine-readable model
+description: agent-resources.json. Aggregate study comparisons: results.json.
