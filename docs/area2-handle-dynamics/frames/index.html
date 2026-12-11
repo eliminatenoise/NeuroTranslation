@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c36"><title>Reach in a rotated frame · NeuroTranslate</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="distribution.js"></script><script defer src="weights.js"></script><script defer src="examples.js"></script><script defer src="frame-forecast.js"></script><script defer src="instrument.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to instrument</a>
+<header class="mast"><div class="wrap mast-row"><span class="brand"><i class="mark" aria-hidden="true"></i>NeuroTranslate</span><a id="offline" href="NeuroTranslate-frame-forecast.zip" download>Download offline ZIP <span aria-hidden="true">↓</span></a></div></header>
+<main class="wrap" id="main">
+<div class="intro"><div><h1>Reach in a rotated frame</h1><p>Turn or reflect the sensor axes. The recording stays fixed while two models forecast Han’s next 100 milliseconds.</p></div><div class="example"><label for="sample">Recording</label><select id="sample" disabled><option>Loading examples…</option></select></div></div>
+<noscript><p>Enable JavaScript to run the instrument. The <a href="simple.html">Simple guide</a> and <a href="technical.html">Technical guide</a> open without it.</p></noscript>
+<p id="failure" role="alert" hidden></p>
+<div class="bench">
+<section class="plot-card" aria-labelledby="plot-title"><div class="plot-head"><h2 id="plot-title">Handle trajectory</h2><span id="source-name">Han · 7 Dec 2017</span></div>
+<div class="plot-area"><svg id="plot" viewBox="0 0 650 398" role="img" aria-labelledby="svg-title svg-desc"><title id="svg-title">Planar handle movement in laboratory coordinates</title><desc id="svg-desc">Labelled x and y positions in millimetres. The coordinate table follows the instrument.</desc><g id="chart"></g></svg></div>
+<ul class="legend" aria-label="Trajectory legend"><li><i class="past"></i>Input history</li><li id="observation-key"><i class="observed"></i>Recorded</li><li><i class="forecast"></i>Selected model</li><li><i class="ordinary"></i>Han linear</li></ul>
+<div class="readings" aria-live="off"><div><span>Selected model miss</span><strong id="miss">—</strong></div><div><span>Han linear miss</span><strong id="base-miss">—</strong></div><div><span>Time after issue</span><strong id="display-time">—</strong></div></div>
+<div class="step-panel"><label for="step">Forecast time</label><input id="step" type="range" min="1" max="5" value="5" step="1"><div class="step-ticks" aria-hidden="true"><span>20 ms</span><span>60 ms</span><span>100 ms</span></div></div></section>
+<aside class="controls" aria-label="Forecast controls">
+<section><h2>Sensor axes</h2><div class="dial-row"><svg id="dial" role="slider" tabindex="-1" aria-label="Turn sensor axes" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0" aria-disabled="true" aria-describedby="dial-help" viewBox="0 0 142 142"><g id="dial-graphic"></g></svg><div><div class="angle-line"><output id="angle-value" for="angle">0°</output></div><label class="check" for="reflect"><input id="reflect" type="checkbox">Reflect X</label></div></div><p class="sr" id="dial-help">Drag the dial or use the arrow keys. Home restores zero degrees.</p>
+<label class="sr" for="angle">Sensor angle in degrees</label><input id="angle" type="range" min="-180" max="180" step="1" value="0"><div class="range-labels" aria-hidden="true"><span>−180°</span><span>0°</span><span>180°</span></div><div class="angle-buttons"><button type="button" data-angle="37">37°</button><button type="button" data-angle="111">111°</button><button type="button" id="reset-axes">Reset axes</button></div></section>
+<section><h2>Forecast model</h2><label for="population">Training observations</label><select id="population"><option value="han">Han · handle</option><option value="human">Human · wrist</option><option value="joint">Han + human</option></select><label for="head">Forecast method</label><select id="head"><option value="physics">Simulated handle</option><option value="direct">Direct positions</option></select><p class="quiet">The dashed comparison always uses the original linear model trained on Han.</p></section>
+</aside></div>
+<section class="inspection"><h2>Frame comparison</h2><p id="frame-result" aria-live="polite"></p><div class="detail-grid">
+<details id="coordinates"><summary>Read the coordinates</summary><p>Each pair is laboratory X, Y relative to the position at issue.</p><div class="scroll" tabindex="0" role="region" aria-label="Position table"><table><thead><tr><th scope="col">Time</th><th scope="col">Recorded</th><th scope="col">Model</th><th scope="col">Han linear</th></tr></thead><tbody id="table"></tbody></table></div></details>
+<details><summary>Try a local history</summary><form id="custom-form"><label for="custom">Ten [X, Y] pairs in mm, oldest first</label><p id="input-help">Enter positions at −200, −180, …, −20 ms relative to the position at 0 ms. A custom history has no recorded future. It stays in this browser.</p><textarea id="custom" rows="4" spellcheck="false" aria-describedby="input-help input-error"></textarea><div class="form-actions"><button type="submit">Run history</button><button type="button" id="fill-example">Copy current history</button></div><p id="input-error" role="alert"></p></form></details>
+</div></section>
+<section class="guide-strip"><h2>About these forecasts</h2><p>These four excerpts came from Han’s fitting trials. Errors on other people, recording days and animals are in the guides.</p><div class="guide-links"><a href="simple.html">Simple guide</a><a href="technical.html">Technical guide and model files</a></div></section>
+</main><footer class="wrap"><span>NeuroTranslate · Research edition</span><a href="credits.html">Sources and reuse</a></footer>
+</body></html>

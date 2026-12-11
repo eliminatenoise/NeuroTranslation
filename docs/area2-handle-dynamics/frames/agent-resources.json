@@ -1,0 +1,64 @@
+{
+  "title": "Reach in a rotated frame",
+  "edition": "2026-12-11",
+  "entry": "index.html",
+  "simple": "simple.html",
+  "technical": "technical.html",
+  "credits": "credits.html",
+  "aggregate_results": "results.json",
+  "implementation_license": "CC0-1.0",
+  "example_license": "CC-BY-4.0",
+  "example_source": "https://doi.org/10.48324/dandi.000127/0.220113.0359",
+  "scripts_in_load_order": [
+    "weights.js",
+    "examples.js",
+    "frame-forecast.js"
+  ],
+  "exact_model_files": {
+    "examples.js": {
+      "sha256": "60037e16bed795d5fc6df0038f10c4eef2d3dfd098ed753f070e2f235d490709",
+      "bytes": 2829
+    },
+    "weights.js": {
+      "sha256": "7ee73c3a3122ac4a667f102b993660ba8cc73c3dc0d01695b660901b8e29eff9",
+      "bytes": 445969
+    },
+    "frame-forecast.js": {
+      "sha256": "d2b8f03851a7bec04a1a42830fb28985f33639ac6c407b5c02b3cdf4ae7e2ee5",
+      "bytes": 8598
+    }
+  },
+  "training_populations": {
+    "han": "One macaque, Dec 7 fitting trials",
+    "human": "Five human participants, unchanged targets only",
+    "joint": "Equal human and Han source mass"
+  },
+  "model": "FrameForecast.predict(history,{population,mode,angle,reflect})",
+  "input": "Ten [x,y] arrays in mm relative to the time-zero position, at −200, −180, …, −20 ms. Numbers must be finite and within single-precision range; unrealistic magnitudes are outside the scientific evidence.",
+  "mode": [
+    "direct",
+    "physics"
+  ],
+  "population": [
+    "han",
+    "human",
+    "joint"
+  ],
+  "angle": "Finite degrees, passive sensor coordinates. A positive angle turns the sensor basis counterclockwise.",
+  "reflect": "Boolean. Reverse laboratory X before re-expression.",
+  "returns": {
+    "path": "Selected model path, five [x,y] pairs in original laboratory mm.",
+    "linear": "Symmetric linear model from the selected population, same shape and units.",
+    "originalLinear": "Original ordinary linear model from Han only, same shape and units.",
+    "horizonsMs": [
+      20,
+      40,
+      60,
+      80,
+      100
+    ]
+  },
+  "offline": "START.txt",
+  "public_zip": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/frames/NeuroTranslate-frame-forecast.zip",
+  "training_examples": "Four Han fitting windows, laboratory planar handle positions. No recipient trajectories distributed."
+}

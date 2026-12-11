@@ -1,0 +1,3785 @@
+{
+  "description": "Mean 100 ms planar endpoint error and absolute net-displacement-length error, both in mm. Average issues within each original trial, then give trials equal weight. Human averages give P7 and P8 equal weight. All assessment recordings were previously exposed. Data from four Han fitting windows are included as interactive examples.",
+  "frame_test": {
+    "artificial_axes": [
+      "original",
+      "37 deg",
+      "111 deg",
+      "x reflection then 37 deg"
+    ],
+    "macaque_forecast_histories": 20364,
+    "output_times_ms": [
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "largest_coordinate_difference_mm": 0.00014949402393682476,
+    "registered_threshold_mm": 0.001,
+    "portable_native_checks": {
+      "cases": 384,
+      "original_reference_scalar_comparisons": 5760,
+      "max_path_mm": 2.6286169001465964e-06,
+      "max_simulated_drive_N": 6.220035268289514e-06,
+      "frame_scalar_comparisons": 1920,
+      "max_frame_difference_mm": 4.440892098500626e-15
+    }
+  },
+  "fields": {
+    "human_prefix": "Symmetric model fitted only on five people.",
+    "joint_prefix": "Symmetric model fitted on Han and five people.",
+    "han-symmetric_prefix": "Symmetric model fitted on Han.",
+    "original-linear": "The ordinary Han-only motion ridge, with separate coordinate weights.",
+    "human-task-ridge": "Ordinary human ten-history ridge from the earlier study; it used more human fitting rows.",
+    "other_controls": "original-direct and original-physics are earlier Han ridge-start heads. velocity uses the most recent 20 ms. human-clock and previous-human-four-lag use the earlier human four-lag fits.",
+    "length_mm": "Absolute error in length of net displacement, measured between issue and endpoint.",
+    "paired": "First named model minus second. 95% intervals come from 4,000 paired whole-trial resamples (seed 1157), conditional on each recording."
+  },
+  "macaque_recordings": {
+    "held": {
+      "windows": 624,
+      "trials": 74,
+      "metrics": {
+        "human-linear": {
+          "endpoint_mm": 4.36217303336908,
+          "length_mm": 3.4684016789957512
+        },
+        "human-direct": {
+          "endpoint_mm": 4.814158156928095,
+          "length_mm": 3.8748291925772755
+        },
+        "human-physics": {
+          "endpoint_mm": 4.425800370695694,
+          "length_mm": 3.520787086994436
+        },
+        "joint-linear": {
+          "endpoint_mm": 3.846462630377729,
+          "length_mm": 3.042630880104934
+        },
+        "joint-direct": {
+          "endpoint_mm": 3.182119055919424,
+          "length_mm": 2.468014608169041
+        },
+        "joint-physics": {
+          "endpoint_mm": 2.938665345016193,
+          "length_mm": 2.2301537265833646
+        },
+        "han-symmetric-direct": {
+          "endpoint_mm": 2.203362400206611,
+          "length_mm": 1.5998213759325468
+        },
+        "han-symmetric-physics": {
+          "endpoint_mm": 2.2078288289684336,
+          "length_mm": 1.6066220796490416
+        },
+        "original-linear": {
+          "endpoint_mm": 2.3961855454737524,
+          "length_mm": 1.8177832677695593
+        },
+        "velocity": {
+          "endpoint_mm": 4.159339483900828,
+          "length_mm": 3.1853469093195876
+        },
+        "original-direct": {
+          "endpoint_mm": 2.28512382804714,
+          "length_mm": 1.725972540256586
+        },
+        "original-physics": {
+          "endpoint_mm": 2.2735125125996034,
+          "length_mm": 1.709872079696495
+        }
+      },
+      "paired": {
+        "joint-direct minus human-direct": {
+          "endpoint_mm": {
+            "difference": -1.6320391010086708,
+            "interval95": [
+              -1.854695180951512,
+              -1.4146361280857935
+            ],
+            "less_error_trials": 74
+          },
+          "length_mm": {
+            "difference": -1.4068145844082338,
+            "interval95": [
+              -1.6338687083677652,
+              -1.1827576872954095
+            ],
+            "less_error_trials": 69
+          }
+        },
+        "joint-direct minus han-symmetric-direct": {
+          "endpoint_mm": {
+            "difference": 0.9787566557128135,
+            "interval95": [
+              0.7189180408936855,
+              1.250921142541878
+            ],
+            "less_error_trials": 11
+          },
+          "length_mm": {
+            "difference": 0.8681932322364943,
+            "interval95": [
+              0.6298690863743698,
+              1.1176429235428393
+            ],
+            "less_error_trials": 17
+          }
+        },
+        "joint-direct minus original-linear": {
+          "endpoint_mm": {
+            "difference": 0.7859335104456721,
+            "interval95": [
+              0.5620868361956176,
+              1.012215442691634
+            ],
+            "less_error_trials": 13
+          },
+          "length_mm": {
+            "difference": 0.6502313403994823,
+            "interval95": [
+              0.4570137860866179,
+              0.856368884152937
+            ],
+            "less_error_trials": 18
+          }
+        },
+        "joint-direct minus joint-linear": {
+          "endpoint_mm": {
+            "difference": -0.6643435744583055,
+            "interval95": [
+              -0.7811717442990214,
+              -0.552705445369233
+            ],
+            "less_error_trials": 66
+          },
+          "length_mm": {
+            "difference": -0.5746162719358928,
+            "interval95": [
+              -0.6939951432410192,
+              -0.4631371064227476
+            ],
+            "less_error_trials": 63
+          }
+        },
+        "joint-physics minus human-physics": {
+          "endpoint_mm": {
+            "difference": -1.487135025679502,
+            "interval95": [
+              -1.7241251399919693,
+              -1.249381963284705
+            ],
+            "less_error_trials": 71
+          },
+          "length_mm": {
+            "difference": -1.290633360411072,
+            "interval95": [
+              -1.5448259292573383,
+              -1.048771724940028
+            ],
+            "less_error_trials": 67
+          }
+        },
+        "joint-physics minus han-symmetric-physics": {
+          "endpoint_mm": {
+            "difference": 0.7308365160477592,
+            "interval95": [
+              0.510392515878039,
+              0.9643740611677071
+            ],
+            "less_error_trials": 16
+          },
+          "length_mm": {
+            "difference": 0.6235316469343233,
+            "interval95": [
+              0.42796406437307216,
+              0.8250340838815556
+            ],
+            "less_error_trials": 20
+          }
+        },
+        "joint-physics minus original-linear": {
+          "endpoint_mm": {
+            "difference": 0.5424797995424404,
+            "interval95": [
+              0.356156945004236,
+              0.7324620413466496
+            ],
+            "less_error_trials": 18
+          },
+          "length_mm": {
+            "difference": 0.4123704588138058,
+            "interval95": [
+              0.25888999141342856,
+              0.5686243183357068
+            ],
+            "less_error_trials": 23
+          }
+        },
+        "joint-physics minus joint-linear": {
+          "endpoint_mm": {
+            "difference": -0.9077972853615371,
+            "interval95": [
+              -1.0419867089512727,
+              -0.7781661825477498
+            ],
+            "less_error_trials": 71
+          },
+          "length_mm": {
+            "difference": -0.812477153521569,
+            "interval95": [
+              -0.9511746660653585,
+              -0.6754415475519542
+            ],
+            "less_error_trials": 68
+          }
+        }
+      }
+    },
+    "other_day": {
+      "windows": 5921,
+      "trials": 786,
+      "metrics": {
+        "human-linear": {
+          "endpoint_mm": 3.9368274268247143,
+          "length_mm": 2.935010476757838
+        },
+        "human-direct": {
+          "endpoint_mm": 4.57485801371434,
+          "length_mm": 3.5836200806277803
+        },
+        "human-physics": {
+          "endpoint_mm": 4.293624924533479,
+          "length_mm": 3.361158908586159
+        },
+        "joint-linear": {
+          "endpoint_mm": 3.4424024032962075,
+          "length_mm": 2.5533962286111604
+        },
+        "joint-direct": {
+          "endpoint_mm": 2.953054742557617,
+          "length_mm": 2.2108338334501494
+        },
+        "joint-physics": {
+          "endpoint_mm": 2.7042648683391737,
+          "length_mm": 2.0170914046983404
+        },
+        "han-symmetric-direct": {
+          "endpoint_mm": 2.0621690152213565,
+          "length_mm": 1.4381632300098692
+        },
+        "han-symmetric-physics": {
+          "endpoint_mm": 2.064243777869152,
+          "length_mm": 1.4409792780192858
+        },
+        "original-linear": {
+          "endpoint_mm": 2.170242086600389,
+          "length_mm": 1.5681020893479203
+        },
+        "velocity": {
+          "endpoint_mm": 3.7880969781252936,
+          "length_mm": 2.7577571994822994
+        },
+        "original-direct": {
+          "endpoint_mm": 2.118257659996422,
+          "length_mm": 1.520842113205043
+        },
+        "original-physics": {
+          "endpoint_mm": 2.1016040347775977,
+          "length_mm": 1.5068301980562038
+        }
+      },
+      "paired": {
+        "joint-direct minus human-direct": {
+          "endpoint_mm": {
+            "difference": -1.6218032711567225,
+            "interval95": [
+              -1.7206183679524263,
+              -1.5283683870934917
+            ],
+            "less_error_trials": 734
+          },
+          "length_mm": {
+            "difference": -1.3727862471776306,
+            "interval95": [
+              -1.4744974302801201,
+              -1.2741036854623795
+            ],
+            "less_error_trials": 700
+          }
+        },
+        "joint-direct minus han-symmetric-direct": {
+          "endpoint_mm": {
+            "difference": 0.8908857273362611,
+            "interval95": [
+              0.8181851024472282,
+              0.9634504815055198
+            ],
+            "less_error_trials": 107
+          },
+          "length_mm": {
+            "difference": 0.7726706034402802,
+            "interval95": [
+              0.705758696948716,
+              0.8416035883668724
+            ],
+            "less_error_trials": 140
+          }
+        },
+        "joint-direct minus original-linear": {
+          "endpoint_mm": {
+            "difference": 0.7828126559572286,
+            "interval95": [
+              0.7116134958760084,
+              0.8526524788473179
+            ],
+            "less_error_trials": 134
+          },
+          "length_mm": {
+            "difference": 0.642731744102229,
+            "interval95": [
+              0.5805395418988486,
+              0.704832408491878
+            ],
+            "less_error_trials": 159
+          }
+        },
+        "joint-direct minus joint-linear": {
+          "endpoint_mm": {
+            "difference": -0.4893476607385905,
+            "interval95": [
+              -0.5365290389605336,
+              -0.44137665100743345
+            ],
+            "less_error_trials": 643
+          },
+          "length_mm": {
+            "difference": -0.34256239516101095,
+            "interval95": [
+              -0.3971294665722598,
+              -0.29020682341157816
+            ],
+            "less_error_trials": 562
+          }
+        },
+        "joint-physics minus human-physics": {
+          "endpoint_mm": {
+            "difference": -1.5893600561943046,
+            "interval95": [
+              -1.6981739491546142,
+              -1.4871101567705352
+            ],
+            "less_error_trials": 729
+          },
+          "length_mm": {
+            "difference": -1.3440675038878183,
+            "interval95": [
+              -1.4501861127774702,
+              -1.2441567286971633
+            ],
+            "less_error_trials": 689
+          }
+        },
+        "joint-physics minus han-symmetric-physics": {
+          "endpoint_mm": {
+            "difference": 0.6400210904700223,
+            "interval95": [
+              0.5813889056231512,
+              0.7003867491390985
+            ],
+            "less_error_trials": 136
+          },
+          "length_mm": {
+            "difference": 0.576112126679055,
+            "interval95": [
+              0.5213194114629569,
+              0.6352854954032636
+            ],
+            "less_error_trials": 149
+          }
+        },
+        "joint-physics minus original-linear": {
+          "endpoint_mm": {
+            "difference": 0.5340227817387853,
+            "interval95": [
+              0.4778387797283807,
+              0.5904523309335408
+            ],
+            "less_error_trials": 172
+          },
+          "length_mm": {
+            "difference": 0.4489893153504203,
+            "interval95": [
+              0.3972922876187416,
+              0.5015778039587396
+            ],
+            "less_error_trials": 192
+          }
+        },
+        "joint-physics minus joint-linear": {
+          "endpoint_mm": {
+            "difference": -0.7381375349570338,
+            "interval95": [
+              -0.7971788851137668,
+              -0.6813454921270164
+            ],
+            "less_error_trials": 685
+          },
+          "length_mm": {
+            "difference": -0.5363048239128196,
+            "interval95": [
+              -0.5993169606960281,
+              -0.47763724954089715
+            ],
+            "less_error_trials": 619
+          }
+        }
+      }
+    },
+    "L": {
+      "windows": 9725,
+      "trials": 312,
+      "metrics": {
+        "human-linear": {
+          "endpoint_mm": 4.797377438457437,
+          "length_mm": 3.5663725933686825
+        },
+        "human-direct": {
+          "endpoint_mm": 5.678701365037895,
+          "length_mm": 4.453325408571381
+        },
+        "human-physics": {
+          "endpoint_mm": 5.278828767938838,
+          "length_mm": 4.223717496067961
+        },
+        "joint-linear": {
+          "endpoint_mm": 4.221448036084417,
+          "length_mm": 3.1426563970559505
+        },
+        "joint-direct": {
+          "endpoint_mm": 3.593348435765123,
+          "length_mm": 2.7704210870143147
+        },
+        "joint-physics": {
+          "endpoint_mm": 3.1943476782094047,
+          "length_mm": 2.4669107917108453
+        },
+        "han-symmetric-direct": {
+          "endpoint_mm": 2.3593331681666174,
+          "length_mm": 1.750831152826479
+        },
+        "han-symmetric-physics": {
+          "endpoint_mm": 2.3575964985341935,
+          "length_mm": 1.7498255391480773
+        },
+        "original-linear": {
+          "endpoint_mm": 2.4472762015964222,
+          "length_mm": 1.7955762650194622
+        },
+        "velocity": {
+          "endpoint_mm": 4.238049926987469,
+          "length_mm": 3.13042214493856
+        },
+        "original-direct": {
+          "endpoint_mm": 2.401323442740963,
+          "length_mm": 1.7691286835482884
+        },
+        "original-physics": {
+          "endpoint_mm": 2.406454687808408,
+          "length_mm": 1.7726192694835738
+        }
+      },
+      "paired": {
+        "joint-direct minus human-direct": {
+          "endpoint_mm": {
+            "difference": -2.0853529292727724,
+            "interval95": [
+              -2.1636829168547123,
+              -2.0081211910444923
+            ],
+            "less_error_trials": 312
+          },
+          "length_mm": {
+            "difference": -1.6829043215570665,
+            "interval95": [
+              -1.7543419800899904,
+              -1.610573219600441
+            ],
+            "less_error_trials": 312
+          }
+        },
+        "joint-direct minus han-symmetric-direct": {
+          "endpoint_mm": {
+            "difference": 1.2340152675985057,
+            "interval95": [
+              1.1612068737458514,
+              1.3093661112756114
+            ],
+            "less_error_trials": 1
+          },
+          "length_mm": {
+            "difference": 1.0195899341878356,
+            "interval95": [
+              0.9493836707070544,
+              1.0905300066610226
+            ],
+            "less_error_trials": 8
+          }
+        },
+        "joint-direct minus original-linear": {
+          "endpoint_mm": {
+            "difference": 1.1460722341687009,
+            "interval95": [
+              1.077572848475534,
+              1.2166940717229493
+            ],
+            "less_error_trials": 5
+          },
+          "length_mm": {
+            "difference": 0.9748448219948526,
+            "interval95": [
+              0.9089970205643867,
+              1.04176573588694
+            ],
+            "less_error_trials": 8
+          }
+        },
+        "joint-direct minus joint-linear": {
+          "endpoint_mm": {
+            "difference": -0.6280996003192941,
+            "interval95": [
+              -0.6686241958565047,
+              -0.5878273209138256
+            ],
+            "less_error_trials": 303
+          },
+          "length_mm": {
+            "difference": -0.372235310041636,
+            "interval95": [
+              -0.41404276959677433,
+              -0.3301703735899802
+            ],
+            "less_error_trials": 266
+          }
+        },
+        "joint-physics minus human-physics": {
+          "endpoint_mm": {
+            "difference": -2.0844810897294335,
+            "interval95": [
+              -2.170504368800491,
+              -1.9991017733381247
+            ],
+            "less_error_trials": 312
+          },
+          "length_mm": {
+            "difference": -1.7568067043571152,
+            "interval95": [
+              -1.8356289488768465,
+              -1.6786979860370204
+            ],
+            "less_error_trials": 312
+          }
+        },
+        "joint-physics minus han-symmetric-physics": {
+          "endpoint_mm": {
+            "difference": 0.836751179675211,
+            "interval95": [
+              0.7790549780787834,
+              0.8956580330950975
+            ],
+            "less_error_trials": 6
+          },
+          "length_mm": {
+            "difference": 0.7170852525627678,
+            "interval95": [
+              0.6596692403911204,
+              0.7750744929543512
+            ],
+            "less_error_trials": 16
+          }
+        },
+        "joint-physics minus original-linear": {
+          "endpoint_mm": {
+            "difference": 0.7470714766129826,
+            "interval95": [
+              0.6957961880370495,
+              0.800187501626798
+            ],
+            "less_error_trials": 9
+          },
+          "length_mm": {
+            "difference": 0.671334526691383,
+            "interval95": [
+              0.6189168874982987,
+              0.7238753731092441
+            ],
+            "less_error_trials": 13
+          }
+        },
+        "joint-physics minus joint-linear": {
+          "endpoint_mm": {
+            "difference": -1.0271003578750124,
+            "interval95": [
+              -1.0858712701324302,
+              -0.9701276488585476
+            ],
+            "less_error_trials": 310
+          },
+          "length_mm": {
+            "difference": -0.6757456053451054,
+            "interval95": [
+              -0.7323821721791072,
+              -0.620539884638654
+            ],
+            "less_error_trials": 290
+          }
+        }
+      }
+    },
+    "sept12_validation": {
+      "windows": 864,
+      "trials": 108,
+      "metrics": {
+        "human-linear": {
+          "endpoint_mm": 13.235839061725484,
+          "length_mm": 10.419692183243887
+        },
+        "human-direct": {
+          "endpoint_mm": 14.702511178446613,
+          "length_mm": 11.74395003451211
+        },
+        "human-physics": {
+          "endpoint_mm": 14.497330032817626,
+          "length_mm": 11.724360085421145
+        },
+        "joint-linear": {
+          "endpoint_mm": 11.945957141055276,
+          "length_mm": 9.58200613155615
+        },
+        "joint-direct": {
+          "endpoint_mm": 10.362629616629938,
+          "length_mm": 8.653750461992347
+        },
+        "joint-physics": {
+          "endpoint_mm": 8.983691017418211,
+          "length_mm": 7.677545748501478
+        },
+        "han-symmetric-direct": {
+          "endpoint_mm": 6.046291124301629,
+          "length_mm": 5.245242447357281
+        },
+        "han-symmetric-physics": {
+          "endpoint_mm": 6.090189794518267,
+          "length_mm": 5.2990901192440525
+        },
+        "original-linear": {
+          "endpoint_mm": 6.621272067872319,
+          "length_mm": 5.960505819061173
+        },
+        "velocity": {
+          "endpoint_mm": 10.282080230566928,
+          "length_mm": 7.86834341606705
+        },
+        "original-direct": {
+          "endpoint_mm": 6.688323694642879,
+          "length_mm": 6.056985581624053
+        },
+        "original-physics": {
+          "endpoint_mm": 6.705425514239142,
+          "length_mm": 6.089902884896737
+        }
+      },
+      "paired": {
+        "joint-direct minus human-direct": {
+          "endpoint_mm": {
+            "difference": -4.339881561816675,
+            "interval95": [
+              -4.477907723659133,
+              -4.201833817262737
+            ],
+            "less_error_trials": 108
+          },
+          "length_mm": {
+            "difference": -3.0901995725197593,
+            "interval95": [
+              -3.366030663039169,
+              -2.8049894895689005
+            ],
+            "less_error_trials": 104
+          }
+        },
+        "joint-direct minus han-symmetric-direct": {
+          "endpoint_mm": {
+            "difference": 4.316338492328311,
+            "interval95": [
+              4.041776565261269,
+              4.581762837853563
+            ],
+            "less_error_trials": 0
+          },
+          "length_mm": {
+            "difference": 3.4085080146350686,
+            "interval95": [
+              3.153811808013455,
+              3.6499081071391384
+            ],
+            "less_error_trials": 0
+          }
+        },
+        "joint-direct minus original-linear": {
+          "endpoint_mm": {
+            "difference": 3.7413575487576196,
+            "interval95": [
+              3.511439063145332,
+              3.973810525593223
+            ],
+            "less_error_trials": 0
+          },
+          "length_mm": {
+            "difference": 2.6932446429311745,
+            "interval95": [
+              2.504634501637115,
+              2.88467106244959
+            ],
+            "less_error_trials": 0
+          }
+        },
+        "joint-direct minus joint-linear": {
+          "endpoint_mm": {
+            "difference": -1.583327524425339,
+            "interval95": [
+              -1.6952005809308146,
+              -1.4737247605124975
+            ],
+            "less_error_trials": 108
+          },
+          "length_mm": {
+            "difference": -0.9282556695638026,
+            "interval95": [
+              -1.1492194728943412,
+              -0.7055121676315955
+            ],
+            "less_error_trials": 76
+          }
+        },
+        "joint-physics minus human-physics": {
+          "endpoint_mm": {
+            "difference": -5.513639015399417,
+            "interval95": [
+              -5.730627140065813,
+              -5.28887414681097
+            ],
+            "less_error_trials": 108
+          },
+          "length_mm": {
+            "difference": -4.046814336919666,
+            "interval95": [
+              -4.354988034261707,
+              -3.73369659546126
+            ],
+            "less_error_trials": 108
+          }
+        },
+        "joint-physics minus han-symmetric-physics": {
+          "endpoint_mm": {
+            "difference": 2.893501222899942,
+            "interval95": [
+              2.704146795951406,
+              3.070383609716438
+            ],
+            "less_error_trials": 0
+          },
+          "length_mm": {
+            "difference": 2.3784556292574246,
+            "interval95": [
+              2.213093354620604,
+              2.5390213588115422
+            ],
+            "less_error_trials": 0
+          }
+        },
+        "joint-physics minus original-linear": {
+          "endpoint_mm": {
+            "difference": 2.3624189495458903,
+            "interval95": [
+              2.216068535962716,
+              2.5047347357059904
+            ],
+            "less_error_trials": 0
+          },
+          "length_mm": {
+            "difference": 1.717039929440304,
+            "interval95": [
+              1.60076636951646,
+              1.835098050832076
+            ],
+            "less_error_trials": 0
+          }
+        },
+        "joint-physics minus joint-linear": {
+          "endpoint_mm": {
+            "difference": -2.9622661236370678,
+            "interval95": [
+              -3.199241890907432,
+              -2.721466028838527
+            ],
+            "less_error_trials": 107
+          },
+          "length_mm": {
+            "difference": -1.9044603830546734,
+            "interval95": [
+              -2.2285616399406782,
+              -1.578706200200885
+            ],
+            "less_error_trials": 88
+          }
+        }
+      }
+    },
+    "sept12_test": {
+      "windows": 848,
+      "trials": 106,
+      "metrics": {
+        "human-linear": {
+          "endpoint_mm": 13.18116241556288,
+          "length_mm": 10.291751592940924
+        },
+        "human-direct": {
+          "endpoint_mm": 14.766931953144026,
+          "length_mm": 11.694363403389712
+        },
+        "human-physics": {
+          "endpoint_mm": 14.506685005209967,
+          "length_mm": 11.67524880013964
+        },
+        "joint-linear": {
+          "endpoint_mm": 11.862492736535545,
+          "length_mm": 9.421409193591884
+        },
+        "joint-direct": {
+          "endpoint_mm": 10.352834687393937,
+          "length_mm": 8.54363669710134
+        },
+        "joint-physics": {
+          "endpoint_mm": 9.113976694629228,
+          "length_mm": 7.745278992852135
+        },
+        "han-symmetric-direct": {
+          "endpoint_mm": 6.113595663594418,
+          "length_mm": 5.3223247297553495
+        },
+        "han-symmetric-physics": {
+          "endpoint_mm": 6.146057105784972,
+          "length_mm": 5.353428119151387
+        },
+        "original-linear": {
+          "endpoint_mm": 6.642712063295505,
+          "length_mm": 5.961624144250569
+        },
+        "velocity": {
+          "endpoint_mm": 10.29330054047189,
+          "length_mm": 7.736480237771667
+        },
+        "original-direct": {
+          "endpoint_mm": 6.72831370191443,
+          "length_mm": 6.063130188756696
+        },
+        "original-physics": {
+          "endpoint_mm": 6.738941646813222,
+          "length_mm": 6.092229850593749
+        }
+      },
+      "paired": {
+        "joint-direct minus human-direct": {
+          "endpoint_mm": {
+            "difference": -4.41409726575009,
+            "interval95": [
+              -4.636683080559087,
+              -4.20654822203173
+            ],
+            "less_error_trials": 106
+          },
+          "length_mm": {
+            "difference": -3.1507267062883746,
+            "interval95": [
+              -3.4947483610471144,
+              -2.8068314420298175
+            ],
+            "less_error_trials": 103
+          }
+        },
+        "joint-direct minus han-symmetric-direct": {
+          "endpoint_mm": {
+            "difference": 4.239239023799519,
+            "interval95": [
+              3.954709199709162,
+              4.53064072311654
+            ],
+            "less_error_trials": 0
+          },
+          "length_mm": {
+            "difference": 3.221311967345987,
+            "interval95": [
+              2.9818229327063057,
+              3.4723175088236786
+            ],
+            "less_error_trials": 0
+          }
+        },
+        "joint-direct minus original-linear": {
+          "endpoint_mm": {
+            "difference": 3.7101226240984317,
+            "interval95": [
+              3.4765153012105747,
+              3.9449038830113436
+            ],
+            "less_error_trials": 0
+          },
+          "length_mm": {
+            "difference": 2.5820125528507663,
+            "interval95": [
+              2.3909055116169404,
+              2.7822425353186455
+            ],
+            "less_error_trials": 0
+          }
+        },
+        "joint-direct minus joint-linear": {
+          "endpoint_mm": {
+            "difference": -1.5096580491416114,
+            "interval95": [
+              -1.6771764306158214,
+              -1.347682948642263
+            ],
+            "less_error_trials": 100
+          },
+          "length_mm": {
+            "difference": -0.8777724964905459,
+            "interval95": [
+              -1.1250840650990115,
+              -0.6304131259925857
+            ],
+            "less_error_trials": 73
+          }
+        },
+        "joint-physics minus human-physics": {
+          "endpoint_mm": {
+            "difference": -5.392708310580738,
+            "interval95": [
+              -5.698623096346426,
+              -5.08654631331273
+            ],
+            "less_error_trials": 106
+          },
+          "length_mm": {
+            "difference": -3.929969807287503,
+            "interval95": [
+              -4.285773621012125,
+              -3.5768046357709378
+            ],
+            "less_error_trials": 106
+          }
+        },
+        "joint-physics minus han-symmetric-physics": {
+          "endpoint_mm": {
+            "difference": 2.9679195888442567,
+            "interval95": [
+              2.7902694283121527,
+              3.1489780427998384
+            ],
+            "less_error_trials": 0
+          },
+          "length_mm": {
+            "difference": 2.391850873700748,
+            "interval95": [
+              2.238222556074987,
+              2.542871335554291
+            ],
+            "less_error_trials": 0
+          }
+        },
+        "joint-physics minus original-linear": {
+          "endpoint_mm": {
+            "difference": 2.4712646313337245,
+            "interval95": [
+              2.3449606412725568,
+              2.597390980953708
+            ],
+            "less_error_trials": 0
+          },
+          "length_mm": {
+            "difference": 1.783654848601564,
+            "interval95": [
+              1.6568720792300684,
+              1.911318397946395
+            ],
+            "less_error_trials": 0
+          }
+        },
+        "joint-physics minus joint-linear": {
+          "endpoint_mm": {
+            "difference": -2.7485160419063197,
+            "interval95": [
+              -3.05513335053942,
+              -2.445690142160983
+            ],
+            "less_error_trials": 99
+          },
+          "length_mm": {
+            "difference": -1.6761302007397494,
+            "interval95": [
+              -2.031452580333922,
+              -1.3291615013642166
+            ],
+            "less_error_trials": 76
+          }
+        }
+      }
+    },
+    "sept13_test": {
+      "windows": 2382,
+      "trials": 1276,
+      "metrics": {
+        "human-linear": {
+          "endpoint_mm": 6.3551805902566745,
+          "length_mm": 5.08645084258522
+        },
+        "human-direct": {
+          "endpoint_mm": 6.547320041254938,
+          "length_mm": 5.2159280932040435
+        },
+        "human-physics": {
+          "endpoint_mm": 5.973988390847619,
+          "length_mm": 4.721083715676747
+        },
+        "joint-linear": {
+          "endpoint_mm": 5.581280197024616,
+          "length_mm": 4.440829906030206
+        },
+        "joint-direct": {
+          "endpoint_mm": 4.576286488897909,
+          "length_mm": 3.750127856669757
+        },
+        "joint-physics": {
+          "endpoint_mm": 3.5460972163432865,
+          "length_mm": 2.921999164273101
+        },
+        "han-symmetric-direct": {
+          "endpoint_mm": 2.436739648307742,
+          "length_mm": 2.1009838348243943
+        },
+        "han-symmetric-physics": {
+          "endpoint_mm": 2.4382506510516055,
+          "length_mm": 2.1023756419734556
+        },
+        "original-linear": {
+          "endpoint_mm": 2.351974095978451,
+          "length_mm": 1.8336731516936857
+        },
+        "velocity": {
+          "endpoint_mm": 5.229766845884266,
+          "length_mm": 4.185045369421329
+        },
+        "original-direct": {
+          "endpoint_mm": 2.345934552500887,
+          "length_mm": 1.8672137472792083
+        },
+        "original-physics": {
+          "endpoint_mm": 2.383227129857856,
+          "length_mm": 1.9090232094505795
+        }
+      },
+      "paired": {
+        "joint-direct minus human-direct": {
+          "endpoint_mm": {
+            "difference": -1.9710335523570288,
+            "interval95": [
+              -2.104051513743961,
+              -1.834212949692653
+            ],
+            "less_error_trials": 1131
+          },
+          "length_mm": {
+            "difference": -1.4658002365342873,
+            "interval95": [
+              -1.5816538591866656,
+              -1.3547593529238808
+            ],
+            "less_error_trials": 1080
+          }
+        },
+        "joint-direct minus han-symmetric-direct": {
+          "endpoint_mm": {
+            "difference": 2.139546840590167,
+            "interval95": [
+              1.9266744868934988,
+              2.3534615331688085
+            ],
+            "less_error_trials": 467
+          },
+          "length_mm": {
+            "difference": 1.6491440218453615,
+            "interval95": [
+              1.4552581623988683,
+              1.8445200829982418
+            ],
+            "less_error_trials": 513
+          }
+        },
+        "joint-direct minus original-linear": {
+          "endpoint_mm": {
+            "difference": 2.2243123929194577,
+            "interval95": [
+              2.0337526831590274,
+              2.4133237467360833
+            ],
+            "less_error_trials": 457
+          },
+          "length_mm": {
+            "difference": 1.9164547049760705,
+            "interval95": [
+              1.742649805766637,
+              2.0921097566777602
+            ],
+            "less_error_trials": 454
+          }
+        },
+        "joint-direct minus joint-linear": {
+          "endpoint_mm": {
+            "difference": -1.0049937081267066,
+            "interval95": [
+              -1.065397363674774,
+              -0.9457216019343798
+            ],
+            "less_error_trials": 1092
+          },
+          "length_mm": {
+            "difference": -0.6907020493604509,
+            "interval95": [
+              -0.7533867762735699,
+              -0.6282311900318719
+            ],
+            "less_error_trials": 969
+          }
+        },
+        "joint-physics minus human-physics": {
+          "endpoint_mm": {
+            "difference": -2.4278911745043326,
+            "interval95": [
+              -2.6023898322830483,
+              -2.2518510923163464
+            ],
+            "less_error_trials": 1098
+          },
+          "length_mm": {
+            "difference": -1.7990845514036464,
+            "interval95": [
+              -1.933191252603624,
+              -1.663777844414341
+            ],
+            "less_error_trials": 1070
+          }
+        },
+        "joint-physics minus han-symmetric-physics": {
+          "endpoint_mm": {
+            "difference": 1.1078465652916807,
+            "interval95": [
+              0.9648988029621629,
+              1.2500012624933476
+            ],
+            "less_error_trials": 496
+          },
+          "length_mm": {
+            "difference": 0.8196235222996454,
+            "interval95": [
+              0.6876062409656142,
+              0.9469766410879437
+            ],
+            "less_error_trials": 545
+          }
+        },
+        "joint-physics minus original-linear": {
+          "endpoint_mm": {
+            "difference": 1.1941231203648346,
+            "interval95": [
+              1.0740271604689202,
+              1.316949072779427
+            ],
+            "less_error_trials": 478
+          },
+          "length_mm": {
+            "difference": 1.0883260125794152,
+            "interval95": [
+              0.9789664158889185,
+              1.1970280621048381
+            ],
+            "less_error_trials": 475
+          }
+        },
+        "joint-physics minus joint-linear": {
+          "endpoint_mm": {
+            "difference": -2.0351829806813293,
+            "interval95": [
+              -2.1753010979829805,
+              -1.8959065142361935
+            ],
+            "less_error_trials": 973
+          },
+          "length_mm": {
+            "difference": -1.5188307417571059,
+            "interval95": [
+              -1.6497659746571796,
+              -1.3890928978910029
+            ],
+            "less_error_trials": 912
+          }
+        }
+      }
+    }
+  },
+  "human_recordings": {
+    "P7": {
+      "stable": {
+        "windows": 14542,
+        "trials": 379,
+        "metrics": {
+          "human-linear": {
+            "endpoint_mm": 8.189149834287097,
+            "length_mm": 6.663550258383173
+          },
+          "human-direct": {
+            "endpoint_mm": 6.906987760910403,
+            "length_mm": 5.411890029040857
+          },
+          "human-physics": {
+            "endpoint_mm": 6.670424158035004,
+            "length_mm": 5.187843137925452
+          },
+          "joint-linear": {
+            "endpoint_mm": 8.241863734252323,
+            "length_mm": 6.866113296012461
+          },
+          "joint-direct": {
+            "endpoint_mm": 7.713427769180069,
+            "length_mm": 6.362277229017456
+          },
+          "joint-physics": {
+            "endpoint_mm": 7.615405714038078,
+            "length_mm": 6.241987918345118
+          },
+          "han-symmetric-direct": {
+            "endpoint_mm": 25.538009417171267,
+            "length_mm": 21.387519506831833
+          },
+          "han-symmetric-physics": {
+            "endpoint_mm": 25.55582781576584,
+            "length_mm": 21.39252578849079
+          },
+          "original-linear": {
+            "endpoint_mm": 23.486423202427712,
+            "length_mm": 20.063591289469798
+          },
+          "human-task-ridge": {
+            "endpoint_mm": 6.477567886392384,
+            "length_mm": 5.679025266433515
+          },
+          "previous-human-four-lag": {
+            "endpoint_mm": 11.281674670234281,
+            "length_mm": 10.623185175851395
+          },
+          "human-clock": {
+            "endpoint_mm": 8.475073641588487,
+            "length_mm": 7.7454938978234775
+          },
+          "velocity": {
+            "endpoint_mm": 12.568343475086525,
+            "length_mm": 11.780051071354904
+          }
+        },
+        "paired": {
+          "joint-direct minus human-direct": {
+            "endpoint_mm": {
+              "difference": 0.8064400082696661,
+              "interval95": [
+                0.7268159455422342,
+                0.8843140957346433
+              ],
+              "less_error_trials": 57
+            },
+            "length_mm": {
+              "difference": 0.9503871999765992,
+              "interval95": [
+                0.860870544017124,
+                1.0369598152510149
+              ],
+              "less_error_trials": 49
+            }
+          },
+          "joint-direct minus han-symmetric-direct": {
+            "endpoint_mm": {
+              "difference": -17.8245816479912,
+              "interval95": [
+                -18.15532267827565,
+                -17.510679675299006
+              ],
+              "less_error_trials": 379
+            },
+            "length_mm": {
+              "difference": -15.025242277814376,
+              "interval95": [
+                -15.374029770871669,
+                -14.7046419537266
+              ],
+              "less_error_trials": 379
+            }
+          },
+          "joint-direct minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.772995433247639,
+              "interval95": [
+                -16.070659303212583,
+                -15.498801060916398
+              ],
+              "less_error_trials": 379
+            },
+            "length_mm": {
+              "difference": -13.70131406045234,
+              "interval95": [
+                -13.99945356808535,
+                -13.43783575965451
+              ],
+              "less_error_trials": 379
+            }
+          },
+          "joint-direct minus joint-linear": {
+            "endpoint_mm": {
+              "difference": -0.5284359650722522,
+              "interval95": [
+                -0.5725976530070233,
+                -0.48373795035724
+              ],
+              "less_error_trials": 333
+            },
+            "length_mm": {
+              "difference": -0.5038360669950059,
+              "interval95": [
+                -0.5503620299859049,
+                -0.4573764442935796
+              ],
+              "less_error_trials": 323
+            }
+          },
+          "joint-direct minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 1.235859882787686,
+              "interval95": [
+                1.1187658428378162,
+                1.351338030214692
+              ],
+              "less_error_trials": 53
+            },
+            "length_mm": {
+              "difference": 0.6832519625839406,
+              "interval95": [
+                0.56982872108264,
+                0.7914990182677585
+              ],
+              "less_error_trials": 93
+            }
+          },
+          "joint-physics minus human-physics": {
+            "endpoint_mm": {
+              "difference": 0.9449815560030737,
+              "interval95": [
+                0.8630389461739502,
+                1.0253008453006927
+              ],
+              "less_error_trials": 42
+            },
+            "length_mm": {
+              "difference": 1.054144780419666,
+              "interval95": [
+                0.9634363070972531,
+                1.1423404099088075
+              ],
+              "less_error_trials": 41
+            }
+          },
+          "joint-physics minus han-symmetric-physics": {
+            "endpoint_mm": {
+              "difference": -17.940422101727762,
+              "interval95": [
+                -18.270723867881074,
+                -17.627615038017403
+              ],
+              "less_error_trials": 379
+            },
+            "length_mm": {
+              "difference": -15.150537870145671,
+              "interval95": [
+                -15.494236243037998,
+                -14.831295020283363
+              ],
+              "less_error_trials": 379
+            }
+          },
+          "joint-physics minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.87101748838963,
+              "interval95": [
+                -16.160707929622976,
+                -15.59939637183236
+              ],
+              "less_error_trials": 379
+            },
+            "length_mm": {
+              "difference": -13.821603371124676,
+              "interval95": [
+                -14.11331388425841,
+                -13.552704012185556
+              ],
+              "less_error_trials": 379
+            }
+          },
+          "joint-physics minus joint-linear": {
+            "endpoint_mm": {
+              "difference": -0.6264580202142436,
+              "interval95": [
+                -0.6800260574181463,
+                -0.5709835556741892
+              ],
+              "less_error_trials": 336
+            },
+            "length_mm": {
+              "difference": -0.6241253776673438,
+              "interval95": [
+                -0.6795182896613181,
+                -0.5671223129340267
+              ],
+              "less_error_trials": 335
+            }
+          },
+          "joint-physics minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 1.1378378276456946,
+              "interval95": [
+                1.0271042673114634,
+                1.2467415200210012
+              ],
+              "less_error_trials": 55
+            },
+            "length_mm": {
+              "difference": 0.5629626519116028,
+              "interval95": [
+                0.4547404673461877,
+                0.6657352868221087
+              ],
+              "less_error_trials": 96
+            }
+          }
+        }
+      },
+      "all_changes": {
+        "windows": 10193,
+        "trials": 270,
+        "metrics": {
+          "human-linear": {
+            "endpoint_mm": 8.605022802730563,
+            "length_mm": 7.094660624404102
+          },
+          "human-direct": {
+            "endpoint_mm": 7.89649106543701,
+            "length_mm": 6.371299732828609
+          },
+          "human-physics": {
+            "endpoint_mm": 7.592495632231981,
+            "length_mm": 6.077715457199482
+          },
+          "joint-linear": {
+            "endpoint_mm": 8.754806403558081,
+            "length_mm": 7.3512522875638515
+          },
+          "joint-direct": {
+            "endpoint_mm": 8.736088735001314,
+            "length_mm": 7.384221452240791
+          },
+          "joint-physics": {
+            "endpoint_mm": 8.635133518361997,
+            "length_mm": 7.274365076010331
+          },
+          "han-symmetric-direct": {
+            "endpoint_mm": 26.13790849765574,
+            "length_mm": 22.54735674781113
+          },
+          "han-symmetric-physics": {
+            "endpoint_mm": 26.163293793608105,
+            "length_mm": 22.5623178910937
+          },
+          "original-linear": {
+            "endpoint_mm": 24.02168611679098,
+            "length_mm": 21.037579115977913
+          },
+          "human-task-ridge": {
+            "endpoint_mm": 6.718722380458655,
+            "length_mm": 5.938535526295421
+          },
+          "previous-human-four-lag": {
+            "endpoint_mm": 9.800210533198834,
+            "length_mm": 9.133479042210622
+          },
+          "human-clock": {
+            "endpoint_mm": 8.608817675459326,
+            "length_mm": 7.90462603045365
+          },
+          "velocity": {
+            "endpoint_mm": 11.447133968205755,
+            "length_mm": 10.568873898361138
+          }
+        },
+        "paired": {
+          "joint-direct minus human-direct": {
+            "endpoint_mm": {
+              "difference": 0.8395976695643035,
+              "interval95": [
+                0.7503531626621344,
+                0.9308539784976199
+              ],
+              "less_error_trials": 28
+            },
+            "length_mm": {
+              "difference": 1.0129217194121827,
+              "interval95": [
+                0.9160848694257739,
+                1.1098261310292168
+              ],
+              "less_error_trials": 28
+            }
+          },
+          "joint-direct minus han-symmetric-direct": {
+            "endpoint_mm": {
+              "difference": -17.401819762654426,
+              "interval95": [
+                -17.832140789244434,
+                -16.99976109109012
+              ],
+              "less_error_trials": 270
+            },
+            "length_mm": {
+              "difference": -15.163135295570338,
+              "interval95": [
+                -15.544648619486042,
+                -14.79959827415769
+              ],
+              "less_error_trials": 270
+            }
+          },
+          "joint-direct minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.28559738178967,
+              "interval95": [
+                -15.701276343900034,
+                -14.885303064769715
+              ],
+              "less_error_trials": 270
+            },
+            "length_mm": {
+              "difference": -13.653357663737124,
+              "interval95": [
+                -14.031768203685386,
+                -13.30198425256213
+              ],
+              "less_error_trials": 270
+            }
+          },
+          "joint-direct minus joint-linear": {
+            "endpoint_mm": {
+              "difference": -0.018717668556768253,
+              "interval95": [
+                -0.1262154662676268,
+                0.07323670202911918
+              ],
+              "less_error_trials": 141
+            },
+            "length_mm": {
+              "difference": 0.03296916467693999,
+              "interval95": [
+                -0.07814429769770097,
+                0.13033142174590953
+              ],
+              "less_error_trials": 131
+            }
+          },
+          "joint-direct minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 2.017366354542658,
+              "interval95": [
+                1.892313387890092,
+                2.1354764079919124
+              ],
+              "less_error_trials": 4
+            },
+            "length_mm": {
+              "difference": 1.4456859259453703,
+              "interval95": [
+                1.3314755992754628,
+                1.5580592980050938
+              ],
+              "less_error_trials": 11
+            }
+          },
+          "joint-physics minus human-physics": {
+            "endpoint_mm": {
+              "difference": 1.0426378861300154,
+              "interval95": [
+                0.9579720423057484,
+                1.123506142398796
+              ],
+              "less_error_trials": 19
+            },
+            "length_mm": {
+              "difference": 1.1966496188108475,
+              "interval95": [
+                1.1068113695717265,
+                1.2839968935425583
+              ],
+              "less_error_trials": 23
+            }
+          },
+          "joint-physics minus han-symmetric-physics": {
+            "endpoint_mm": {
+              "difference": -17.528160275246112,
+              "interval95": [
+                -17.95948536510888,
+                -17.126708647660127
+              ],
+              "less_error_trials": 270
+            },
+            "length_mm": {
+              "difference": -15.287952815083365,
+              "interval95": [
+                -15.670939483606745,
+                -14.924697332363294
+              ],
+              "less_error_trials": 270
+            }
+          },
+          "joint-physics minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.386552598428986,
+              "interval95": [
+                -15.811008622980431,
+                -14.983595144551616
+              ],
+              "less_error_trials": 270
+            },
+            "length_mm": {
+              "difference": -13.763214039967584,
+              "interval95": [
+                -14.147817471641591,
+                -13.403796859149901
+              ],
+              "less_error_trials": 270
+            }
+          },
+          "joint-physics minus joint-linear": {
+            "endpoint_mm": {
+              "difference": -0.11967288519608588,
+              "interval95": [
+                -0.26511782937503786,
+                -1.3042386700676656e-05
+              ],
+              "less_error_trials": 150
+            },
+            "length_mm": {
+              "difference": -0.07688721155352146,
+              "interval95": [
+                -0.2237095233279578,
+                0.04606903337931305
+              ],
+              "less_error_trials": 142
+            }
+          },
+          "joint-physics minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 1.9164111379033406,
+              "interval95": [
+                1.7965520857619202,
+                2.027334605242732
+              ],
+              "less_error_trials": 4
+            },
+            "length_mm": {
+              "difference": 1.335829549714909,
+              "interval95": [
+                1.2314118038934947,
+                1.4370057330179462
+              ],
+              "less_error_trials": 15
+            }
+          }
+        }
+      },
+      "change_100": {
+        "windows": 5047,
+        "trials": 134,
+        "metrics": {
+          "human-linear": {
+            "endpoint_mm": 8.490011490687493,
+            "length_mm": 6.934754323157159
+          },
+          "human-direct": {
+            "endpoint_mm": 7.510795461669992,
+            "length_mm": 5.9230214706747475
+          },
+          "human-physics": {
+            "endpoint_mm": 7.237370095935094,
+            "length_mm": 5.669719668215935
+          },
+          "joint-linear": {
+            "endpoint_mm": 8.784929516599977,
+            "length_mm": 7.349695582428757
+          },
+          "joint-direct": {
+            "endpoint_mm": 8.609793818657673,
+            "length_mm": 7.219354097798343
+          },
+          "joint-physics": {
+            "endpoint_mm": 8.430316804220269,
+            "length_mm": 7.043165120764431
+          },
+          "han-symmetric-direct": {
+            "endpoint_mm": 26.71711928908024,
+            "length_mm": 23.250022035207227
+          },
+          "han-symmetric-physics": {
+            "endpoint_mm": 26.74248741038968,
+            "length_mm": 23.264411479622712
+          },
+          "original-linear": {
+            "endpoint_mm": 24.54684638615293,
+            "length_mm": 21.661558576205287
+          },
+          "human-task-ridge": {
+            "endpoint_mm": 6.489529350407482,
+            "length_mm": 5.642175366350235
+          },
+          "previous-human-four-lag": {
+            "endpoint_mm": 10.341401954621572,
+            "length_mm": 9.660763195808427
+          },
+          "human-clock": {
+            "endpoint_mm": 8.31769661029191,
+            "length_mm": 7.559454021157693
+          },
+          "velocity": {
+            "endpoint_mm": 12.010576240596299,
+            "length_mm": 11.12955574696973
+          }
+        },
+        "paired": {
+          "joint-direct minus human-direct": {
+            "endpoint_mm": {
+              "difference": 1.0989983569876833,
+              "interval95": [
+                0.9752175468737785,
+                1.2350609959849888
+              ],
+              "less_error_trials": 9
+            },
+            "length_mm": {
+              "difference": 1.296332627123596,
+              "interval95": [
+                1.156345776722307,
+                1.441287131416599
+              ],
+              "less_error_trials": 9
+            }
+          },
+          "joint-direct minus han-symmetric-direct": {
+            "endpoint_mm": {
+              "difference": -18.10732547042256,
+              "interval95": [
+                -18.754318139567054,
+                -17.495349287087183
+              ],
+              "less_error_trials": 134
+            },
+            "length_mm": {
+              "difference": -16.030667937408886,
+              "interval95": [
+                -16.607470787749875,
+                -15.483807574085036
+              ],
+              "less_error_trials": 134
+            }
+          },
+          "joint-direct minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.937052567495256,
+              "interval95": [
+                -16.555115365229646,
+                -15.356721779125527
+              ],
+              "less_error_trials": 134
+            },
+            "length_mm": {
+              "difference": -14.442204478406945,
+              "interval95": [
+                -15.036736191991912,
+                -13.91438780321161
+              ],
+              "less_error_trials": 134
+            }
+          },
+          "joint-direct minus joint-linear": {
+            "endpoint_mm": {
+              "difference": -0.1751356979423018,
+              "interval95": [
+                -0.37569850109294306,
+                -0.032664718454737444
+              ],
+              "less_error_trials": 82
+            },
+            "length_mm": {
+              "difference": -0.1303414846304129,
+              "interval95": [
+                -0.3385300231406717,
+                0.019167150293685167
+              ],
+              "less_error_trials": 75
+            }
+          },
+          "joint-direct minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 2.1202644682501925,
+              "interval95": [
+                1.9269895350666943,
+                2.314975296270159
+              ],
+              "less_error_trials": 3
+            },
+            "length_mm": {
+              "difference": 1.5771787314481067,
+              "interval95": [
+                1.391544486736766,
+                1.7672366799615566
+              ],
+              "less_error_trials": 6
+            }
+          },
+          "joint-physics minus human-physics": {
+            "endpoint_mm": {
+              "difference": 1.1929467082851732,
+              "interval95": [
+                1.078172389326574,
+                1.3098721096854138
+              ],
+              "less_error_trials": 6
+            },
+            "length_mm": {
+              "difference": 1.373445452548497,
+              "interval95": [
+                1.2461129993308913,
+                1.4983640264796732
+              ],
+              "less_error_trials": 6
+            }
+          },
+          "joint-physics minus han-symmetric-physics": {
+            "endpoint_mm": {
+              "difference": -18.31217060616941,
+              "interval95": [
+                -18.958881682726318,
+                -17.707078618896254
+              ],
+              "less_error_trials": 134
+            },
+            "length_mm": {
+              "difference": -16.221246358858284,
+              "interval95": [
+                -16.790152927426615,
+                -15.684212001490051
+              ],
+              "less_error_trials": 134
+            }
+          },
+          "joint-physics minus original-linear": {
+            "endpoint_mm": {
+              "difference": -16.116529581932664,
+              "interval95": [
+                -16.75560838409089,
+                -15.530413504534575
+              ],
+              "less_error_trials": 134
+            },
+            "length_mm": {
+              "difference": -14.618393455440858,
+              "interval95": [
+                -15.230167623280172,
+                -14.079332970047062
+              ],
+              "less_error_trials": 134
+            }
+          },
+          "joint-physics minus joint-linear": {
+            "endpoint_mm": {
+              "difference": -0.3546127123797103,
+              "interval95": [
+                -0.6334678768096837,
+                -0.165614250936637
+              ],
+              "less_error_trials": 88
+            },
+            "length_mm": {
+              "difference": -0.30653046166432457,
+              "interval95": [
+                -0.5894643198049394,
+                -0.1151718623410199
+              ],
+              "less_error_trials": 85
+            }
+          },
+          "joint-physics minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 1.9407874538127843,
+              "interval95": [
+                1.760208994334205,
+                2.117645360957738
+              ],
+              "less_error_trials": 3
+            },
+            "length_mm": {
+              "difference": 1.4009897544141954,
+              "interval95": [
+                1.2367771127043954,
+                1.5622246705397527
+              ],
+              "less_error_trials": 11
+            }
+          }
+        }
+      },
+      "change_200": {
+        "windows": 5146,
+        "trials": 136,
+        "metrics": {
+          "human-linear": {
+            "endpoint_mm": 8.718342771949466,
+            "length_mm": 7.252215362397414
+          },
+          "human-direct": {
+            "endpoint_mm": 8.276514675030983,
+            "length_mm": 6.812985667597855
+          },
+          "human-physics": {
+            "endpoint_mm": 7.942398734171561,
+            "length_mm": 6.479711308109743
+          },
+          "joint-linear": {
+            "endpoint_mm": 8.725126277472684,
+            "length_mm": 7.352786099976373
+          },
+          "joint-direct": {
+            "endpoint_mm": 8.86052637316343,
+            "length_mm": 7.54666428676497
+          },
+          "joint-physics": {
+            "endpoint_mm": 8.83693822200164,
+            "length_mm": 7.502165031914378
+          },
+          "han-symmetric-direct": {
+            "endpoint_mm": 25.567215511987484,
+            "length_mm": 21.855024773464976
+          },
+          "han-symmetric-physics": {
+            "endpoint_mm": 25.592617730014496,
+            "length_mm": 21.87054920827834
+          },
+          "original-linear": {
+            "endpoint_mm": 23.50424879256671,
+            "length_mm": 20.422775824283296
+          },
+          "human-task-ridge": {
+            "endpoint_mm": 6.944544924773782,
+            "length_mm": 6.230537448594354
+          },
+          "previous-human-four-lag": {
+            "endpoint_mm": 9.266977809149962,
+            "length_mm": 8.613949067342196
+          },
+          "human-clock": {
+            "endpoint_mm": 8.895657548491927,
+            "length_mm": 8.244721980789373
+          },
+          "velocity": {
+            "endpoint_mm": 10.891977611585661,
+            "length_mm": 10.016437371055614
+          }
+        },
+        "paired": {
+          "joint-direct minus human-direct": {
+            "endpoint_mm": {
+              "difference": 0.5840116981324438,
+              "interval95": [
+                0.46166557039111644,
+                0.695638575538105
+              ],
+              "less_error_trials": 19
+            },
+            "length_mm": {
+              "difference": 0.7336786191671134,
+              "interval95": [
+                0.6033444866676817,
+                0.8511651802635208
+              ],
+              "less_error_trials": 19
+            }
+          },
+          "joint-direct minus han-symmetric-direct": {
+            "endpoint_mm": {
+              "difference": -16.706689138824057,
+              "interval95": [
+                -17.264050510844648,
+                -16.17253473702897
+              ],
+              "less_error_trials": 136
+            },
+            "length_mm": {
+              "difference": -14.308360486700003,
+              "interval95": [
+                -14.802801061619043,
+                -13.809996284430015
+              ],
+              "less_error_trials": 136
+            }
+          },
+          "joint-direct minus original-linear": {
+            "endpoint_mm": {
+              "difference": -14.643722419403284,
+              "interval95": [
+                -15.185869648208271,
+                -14.121132935458554
+              ],
+              "less_error_trials": 136
+            },
+            "length_mm": {
+              "difference": -12.876111537518327,
+              "interval95": [
+                -13.366436451479023,
+                -12.409819897760766
+              ],
+              "less_error_trials": 136
+            }
+          },
+          "joint-direct minus joint-linear": {
+            "endpoint_mm": {
+              "difference": 0.1354000956907427,
+              "interval95": [
+                0.04432045217825722,
+                0.2280690403661704
+              ],
+              "less_error_trials": 59
+            },
+            "length_mm": {
+              "difference": 0.1938781867885965,
+              "interval95": [
+                0.0920712675234283,
+                0.2959222218798502
+              ],
+              "less_error_trials": 56
+            }
+          },
+          "joint-direct minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 1.9159814483896458,
+              "interval95": [
+                1.775730675507009,
+                2.0552298616575277
+              ],
+              "less_error_trials": 1
+            },
+            "length_mm": {
+              "difference": 1.316126838170615,
+              "interval95": [
+                1.1882548924135714,
+                1.4460865886956749
+              ],
+              "less_error_trials": 5
+            }
+          },
+          "joint-physics minus human-physics": {
+            "endpoint_mm": {
+              "difference": 0.8945394878300806,
+              "interval95": [
+                0.7699943400545081,
+                1.0073500401725826
+              ],
+              "less_error_trials": 13
+            },
+            "length_mm": {
+              "difference": 1.0224537238046343,
+              "interval95": [
+                0.8938278197103792,
+                1.1413508926152074
+              ],
+              "less_error_trials": 17
+            }
+          },
+          "joint-physics minus han-symmetric-physics": {
+            "endpoint_mm": {
+              "difference": -16.755679508012854,
+              "interval95": [
+                -17.310225133158802,
+                -16.224767758039164
+              ],
+              "less_error_trials": 136
+            },
+            "length_mm": {
+              "difference": -14.368384176363964,
+              "interval95": [
+                -14.8688774726074,
+                -13.869164106246666
+              ],
+              "less_error_trials": 136
+            }
+          },
+          "joint-physics minus original-linear": {
+            "endpoint_mm": {
+              "difference": -14.667310570565071,
+              "interval95": [
+                -15.204066927188192,
+                -14.156381152864533
+              ],
+              "less_error_trials": 136
+            },
+            "length_mm": {
+              "difference": -12.920610792368919,
+              "interval95": [
+                -13.407696862225615,
+                -12.456088567791804
+              ],
+              "less_error_trials": 136
+            }
+          },
+          "joint-physics minus joint-linear": {
+            "endpoint_mm": {
+              "difference": 0.11181194452895582,
+              "interval95": [
+                -0.0056200323784280125,
+                0.23119054429393163
+              ],
+              "less_error_trials": 62
+            },
+            "length_mm": {
+              "difference": 0.14937893193800506,
+              "interval95": [
+                0.026629678474802562,
+                0.269981308055895
+              ],
+              "less_error_trials": 57
+            }
+          },
+          "joint-physics minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 1.8923932972278588,
+              "interval95": [
+                1.7459263082874297,
+                2.0431750011441485
+              ],
+              "less_error_trials": 1
+            },
+            "length_mm": {
+              "difference": 1.2716275833200237,
+              "interval95": [
+                1.1408590864117865,
+                1.401244673983549
+              ],
+              "less_error_trials": 4
+            }
+          }
+        }
+      },
+      "all": {
+        "windows": 24735,
+        "trials": 649,
+        "metrics": {
+          "human-linear": {
+            "endpoint_mm": 8.362163241805948,
+            "length_mm": 6.842902798946579
+          },
+          "human-direct": {
+            "endpoint_mm": 7.3186455301279425,
+            "length_mm": 5.811028118444082
+          },
+          "human-physics": {
+            "endpoint_mm": 7.054028623417413,
+            "length_mm": 5.558051961044078
+          },
+          "joint-linear": {
+            "endpoint_mm": 8.455260530419588,
+            "length_mm": 7.0679430767811455
+          },
+          "joint-direct": {
+            "endpoint_mm": 8.138879942942376,
+            "length_mm": 6.787431220188952
+          },
+          "joint-physics": {
+            "endpoint_mm": 8.039637620305347,
+            "length_mm": 6.67148226745083
+          },
+          "han-symmetric-direct": {
+            "endpoint_mm": 25.78758222415248,
+            "length_mm": 21.870040392909505
+          },
+          "han-symmetric-physics": {
+            "endpoint_mm": 25.808548638596985,
+            "length_mm": 21.879188142424205
+          },
+          "original-linear": {
+            "endpoint_mm": 23.709105770806886,
+            "length_mm": 20.468794237323714
+          },
+          "human-task-ridge": {
+            "endpoint_mm": 6.577894101181125,
+            "length_mm": 5.786987932323676
+          },
+          "previous-human-four-lag": {
+            "endpoint_mm": 10.66534906622878,
+            "length_mm": 10.003430698065557
+          },
+          "human-clock": {
+            "endpoint_mm": 8.530714456912257,
+            "length_mm": 7.81169678813187
+          },
+          "velocity": {
+            "endpoint_mm": 12.10189267869545,
+            "length_mm": 11.276171507859809
+          }
+        },
+        "paired": {
+          "joint-direct minus human-direct": {
+            "endpoint_mm": {
+              "difference": 0.8202344128144305,
+              "interval95": [
+                0.7603543252801576,
+                0.8795385848158204
+              ],
+              "less_error_trials": 85
+            },
+            "length_mm": {
+              "difference": 0.9764031017448697,
+              "interval95": [
+                0.9110316651564434,
+                1.0402166762132958
+              ],
+              "less_error_trials": 77
+            }
+          },
+          "joint-direct minus han-symmetric-direct": {
+            "endpoint_mm": {
+              "difference": -17.64870228121011,
+              "interval95": [
+                -17.899758309966202,
+                -17.396355611722754
+              ],
+              "less_error_trials": 649
+            },
+            "length_mm": {
+              "difference": -15.082609172720554,
+              "interval95": [
+                -15.327492054309863,
+                -14.841254913030655
+              ],
+              "less_error_trials": 649
+            }
+          },
+          "joint-direct minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.570225827864508,
+              "interval95": [
+                -15.808493357147425,
+                -15.333182395929542
+              ],
+              "less_error_trials": 649
+            },
+            "length_mm": {
+              "difference": -13.68136301713476,
+              "interval95": [
+                -13.909011353453733,
+                -13.458093024707006
+              ],
+              "less_error_trials": 649
+            }
+          },
+          "joint-direct minus joint-linear": {
+            "endpoint_mm": {
+              "difference": -0.3163805874772127,
+              "interval95": [
+                -0.3691177166696288,
+                -0.26714418939628054
+              ],
+              "less_error_trials": 474
+            },
+            "length_mm": {
+              "difference": -0.28051185659219335,
+              "interval95": [
+                -0.33674345934510974,
+                -0.22779618454598946
+              ],
+              "less_error_trials": 454
+            }
+          },
+          "joint-direct minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 1.560985841761249,
+              "interval95": [
+                1.4700112949930704,
+                1.6503333523341523
+              ],
+              "less_error_trials": 57
+            },
+            "length_mm": {
+              "difference": 1.000443287865275,
+              "interval95": [
+                0.9135634762241205,
+                1.086649121391141
+              ],
+              "less_error_trials": 104
+            }
+          },
+          "joint-physics minus human-physics": {
+            "endpoint_mm": {
+              "difference": 0.9856089968879339,
+              "interval95": [
+                0.9254388793419341,
+                1.0450894454004729
+              ],
+              "less_error_trials": 61
+            },
+            "length_mm": {
+              "difference": 1.1134303064067523,
+              "interval95": [
+                1.04953822325234,
+                1.1769420488647648
+              ],
+              "less_error_trials": 64
+            }
+          },
+          "joint-physics minus han-symmetric-physics": {
+            "endpoint_mm": {
+              "difference": -17.768911018291636,
+              "interval95": [
+                -18.021010172883212,
+                -17.51625615434177
+              ],
+              "less_error_trials": 649
+            },
+            "length_mm": {
+              "difference": -15.207705874973374,
+              "interval95": [
+                -15.455170067803945,
+                -14.960932580117976
+              ],
+              "less_error_trials": 649
+            }
+          },
+          "joint-physics minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.669468150501537,
+              "interval95": [
+                -15.910023986843862,
+                -15.433713021014222
+              ],
+              "less_error_trials": 649
+            },
+            "length_mm": {
+              "difference": -13.79731196987288,
+              "interval95": [
+                -14.027815387660706,
+                -13.576227154925848
+              ],
+              "less_error_trials": 649
+            }
+          },
+          "joint-physics minus joint-linear": {
+            "endpoint_mm": {
+              "difference": -0.4156229101142396,
+              "interval95": [
+                -0.48404953755560015,
+                -0.3524836881117424
+              ],
+              "less_error_trials": 486
+            },
+            "length_mm": {
+              "difference": -0.3964608093303144,
+              "interval95": [
+                -0.46746783478572973,
+                -0.33197479359292925
+              ],
+              "less_error_trials": 477
+            }
+          },
+          "joint-physics minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 1.461743519124222,
+              "interval95": [
+                1.3732467214614617,
+                1.5460833147728485
+              ],
+              "less_error_trials": 59
+            },
+            "length_mm": {
+              "difference": 0.8844943351271538,
+              "interval95": [
+                0.8053858609123504,
+                0.965060387823797
+              ],
+              "less_error_trials": 111
+            }
+          }
+        }
+      }
+    },
+    "P8": {
+      "stable": {
+        "windows": 14263,
+        "trials": 372,
+        "metrics": {
+          "human-linear": {
+            "endpoint_mm": 7.230289221605485,
+            "length_mm": 5.896689852796803
+          },
+          "human-direct": {
+            "endpoint_mm": 6.345599642647779,
+            "length_mm": 5.0467569461624775
+          },
+          "human-physics": {
+            "endpoint_mm": 6.097748070095992,
+            "length_mm": 4.898143989010574
+          },
+          "joint-linear": {
+            "endpoint_mm": 7.140093129192359,
+            "length_mm": 5.89496508058924
+          },
+          "joint-direct": {
+            "endpoint_mm": 6.835681048485831,
+            "length_mm": 5.609694120682395
+          },
+          "joint-physics": {
+            "endpoint_mm": 6.8097908181141715,
+            "length_mm": 5.693550908347694
+          },
+          "han-symmetric-direct": {
+            "endpoint_mm": 24.330923802695413,
+            "length_mm": 20.210770715587344
+          },
+          "han-symmetric-physics": {
+            "endpoint_mm": 24.34621277813492,
+            "length_mm": 20.211463613779227
+          },
+          "original-linear": {
+            "endpoint_mm": 22.613729986150705,
+            "length_mm": 19.36152705636274
+          },
+          "human-task-ridge": {
+            "endpoint_mm": 6.860328584584418,
+            "length_mm": 5.677834434235981
+          },
+          "previous-human-four-lag": {
+            "endpoint_mm": 10.39443312034363,
+            "length_mm": 9.630474563136586
+          },
+          "human-clock": {
+            "endpoint_mm": 9.16671220067963,
+            "length_mm": 7.932260274949967
+          },
+          "velocity": {
+            "endpoint_mm": 10.702762571667712,
+            "length_mm": 10.11656940063925
+          }
+        },
+        "paired": {
+          "joint-direct minus human-direct": {
+            "endpoint_mm": {
+              "difference": 0.49008140583805104,
+              "interval95": [
+                0.4231868027621561,
+                0.5577546317978334
+              ],
+              "less_error_trials": 95
+            },
+            "length_mm": {
+              "difference": 0.5629371745199169,
+              "interval95": [
+                0.48999200971185675,
+                0.6356687686428626
+              ],
+              "less_error_trials": 80
+            }
+          },
+          "joint-direct minus han-symmetric-direct": {
+            "endpoint_mm": {
+              "difference": -17.49524275420958,
+              "interval95": [
+                -17.84699816645064,
+                -17.153930293503755
+              ],
+              "less_error_trials": 372
+            },
+            "length_mm": {
+              "difference": -14.601076594904951,
+              "interval95": [
+                -14.971001358601868,
+                -14.23567712022415
+              ],
+              "less_error_trials": 372
+            }
+          },
+          "joint-direct minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.778048937664876,
+              "interval95": [
+                -16.06176598071524,
+                -15.495980014647811
+              ],
+              "less_error_trials": 372
+            },
+            "length_mm": {
+              "difference": -13.751832935680346,
+              "interval95": [
+                -14.043320670032807,
+                -13.459350924669273
+              ],
+              "less_error_trials": 372
+            }
+          },
+          "joint-direct minus joint-linear": {
+            "endpoint_mm": {
+              "difference": -0.3044120807065286,
+              "interval95": [
+                -0.355757850352724,
+                -0.25417989322424567
+              ],
+              "less_error_trials": 276
+            },
+            "length_mm": {
+              "difference": -0.28527095990684553,
+              "interval95": [
+                -0.3441638571636795,
+                -0.22921219938495516
+              ],
+              "less_error_trials": 268
+            }
+          },
+          "joint-direct minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": -0.024647536098588253,
+              "interval95": [
+                -0.12090090303883146,
+                0.07092905752366913
+              ],
+              "less_error_trials": 189
+            },
+            "length_mm": {
+              "difference": -0.06814031355358674,
+              "interval95": [
+                -0.16132613824006156,
+                0.0283810400981794
+              ],
+              "less_error_trials": 185
+            }
+          },
+          "joint-physics minus human-physics": {
+            "endpoint_mm": {
+              "difference": 0.7120427480181788,
+              "interval95": [
+                0.6428449826678166,
+                0.7814738712928343
+              ],
+              "less_error_trials": 58
+            },
+            "length_mm": {
+              "difference": 0.7954069193371205,
+              "interval95": [
+                0.7182296273845096,
+                0.872331483153687
+              ],
+              "less_error_trials": 53
+            }
+          },
+          "joint-physics minus han-symmetric-physics": {
+            "endpoint_mm": {
+              "difference": -17.53642196002075,
+              "interval95": [
+                -17.891595099998778,
+                -17.188069777575564
+              ],
+              "less_error_trials": 372
+            },
+            "length_mm": {
+              "difference": -14.517912705431534,
+              "interval95": [
+                -14.896990481059383,
+                -14.144906208277396
+              ],
+              "less_error_trials": 372
+            }
+          },
+          "joint-physics minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.803939168036536,
+              "interval95": [
+                -16.094965757020297,
+                -15.518783063439939
+              ],
+              "less_error_trials": 372
+            },
+            "length_mm": {
+              "difference": -13.667976148015045,
+              "interval95": [
+                -13.968061882315961,
+                -13.374490053103463
+              ],
+              "less_error_trials": 372
+            }
+          },
+          "joint-physics minus joint-linear": {
+            "endpoint_mm": {
+              "difference": -0.33030231107818686,
+              "interval95": [
+                -0.4026540518403611,
+                -0.25712348591507483
+              ],
+              "less_error_trials": 273
+            },
+            "length_mm": {
+              "difference": -0.20141417224154584,
+              "interval95": [
+                -0.276169628291799,
+                -0.12923190385135613
+              ],
+              "less_error_trials": 244
+            }
+          },
+          "joint-physics minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": -0.0505377664702465,
+              "interval95": [
+                -0.14538323095279038,
+                0.04315679614913888
+              ],
+              "less_error_trials": 205
+            },
+            "length_mm": {
+              "difference": 0.015716474111712956,
+              "interval95": [
+                -0.07820669839409454,
+                0.1096151260061741
+              ],
+              "less_error_trials": 168
+            }
+          }
+        }
+      },
+      "all_changes": {
+        "windows": 9920,
+        "trials": 258,
+        "metrics": {
+          "human-linear": {
+            "endpoint_mm": 7.6208998783992286,
+            "length_mm": 6.396901478250141
+          },
+          "human-direct": {
+            "endpoint_mm": 7.83485869184967,
+            "length_mm": 6.696114410841657
+          },
+          "human-physics": {
+            "endpoint_mm": 7.604820995836228,
+            "length_mm": 6.5359790506277795
+          },
+          "joint-linear": {
+            "endpoint_mm": 7.521858299866619,
+            "length_mm": 6.349405996790004
+          },
+          "joint-direct": {
+            "endpoint_mm": 7.944616437024749,
+            "length_mm": 6.812863490777081
+          },
+          "joint-physics": {
+            "endpoint_mm": 8.058052403406508,
+            "length_mm": 7.014940427476072
+          },
+          "han-symmetric-direct": {
+            "endpoint_mm": 25.082756308163223,
+            "length_mm": 21.265867294094292
+          },
+          "han-symmetric-physics": {
+            "endpoint_mm": 25.107606491879512,
+            "length_mm": 21.27321859386109
+          },
+          "original-linear": {
+            "endpoint_mm": 23.389110701883318,
+            "length_mm": 20.504130433918448
+          },
+          "human-task-ridge": {
+            "endpoint_mm": 7.210416247803481,
+            "length_mm": 6.122978882748067
+          },
+          "previous-human-four-lag": {
+            "endpoint_mm": 8.687199187276027,
+            "length_mm": 7.868776630785688
+          },
+          "human-clock": {
+            "endpoint_mm": 9.646969664695503,
+            "length_mm": 8.470823291899642
+          },
+          "velocity": {
+            "endpoint_mm": 9.323350533749466,
+            "length_mm": 8.718000366336023
+          }
+        },
+        "paired": {
+          "joint-direct minus human-direct": {
+            "endpoint_mm": {
+              "difference": 0.10975774517507697,
+              "interval95": [
+                0.013583158466342627,
+                0.20768327157746339
+              ],
+              "less_error_trials": 116
+            },
+            "length_mm": {
+              "difference": 0.1167490799354233,
+              "interval95": [
+                0.009772144332807837,
+                0.22569788225603715
+              ],
+              "less_error_trials": 116
+            }
+          },
+          "joint-direct minus han-symmetric-direct": {
+            "endpoint_mm": {
+              "difference": -17.13813987113848,
+              "interval95": [
+                -17.43373550856647,
+                -16.836779695491092
+              ],
+              "less_error_trials": 258
+            },
+            "length_mm": {
+              "difference": -14.453003803317209,
+              "interval95": [
+                -14.777994207797969,
+                -14.129677978653739
+              ],
+              "less_error_trials": 258
+            }
+          },
+          "joint-direct minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.444494264858571,
+              "interval95": [
+                -15.722099840333657,
+                -15.175254957704347
+              ],
+              "less_error_trials": 258
+            },
+            "length_mm": {
+              "difference": -13.691266943141366,
+              "interval95": [
+                -13.952846124124784,
+                -13.430943278636446
+              ],
+              "less_error_trials": 258
+            }
+          },
+          "joint-direct minus joint-linear": {
+            "endpoint_mm": {
+              "difference": 0.42275813715812915,
+              "interval95": [
+                0.35392745499044864,
+                0.49274439306784246
+              ],
+              "less_error_trials": 59
+            },
+            "length_mm": {
+              "difference": 0.4634574939870775,
+              "interval95": [
+                0.38964855971255563,
+                0.5385555654737592
+              ],
+              "less_error_trials": 59
+            }
+          },
+          "joint-direct minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 0.7342001892212664,
+              "interval95": [
+                0.6311447737759689,
+                0.8392656814979259
+              ],
+              "less_error_trials": 53
+            },
+            "length_mm": {
+              "difference": 0.6898846080290136,
+              "interval95": [
+                0.5920506271107374,
+                0.7865076417446439
+              ],
+              "less_error_trials": 54
+            }
+          },
+          "joint-physics minus human-physics": {
+            "endpoint_mm": {
+              "difference": 0.4532314075702787,
+              "interval95": [
+                0.3619644321337439,
+                0.5472593849938551
+              ],
+              "less_error_trials": 66
+            },
+            "length_mm": {
+              "difference": 0.4789613768482921,
+              "interval95": [
+                0.37852174029064933,
+                0.5841411063308867
+              ],
+              "less_error_trials": 64
+            }
+          },
+          "joint-physics minus han-symmetric-physics": {
+            "endpoint_mm": {
+              "difference": -17.04955408847301,
+              "interval95": [
+                -17.355380299325642,
+                -16.743189442566237
+              ],
+              "less_error_trials": 258
+            },
+            "length_mm": {
+              "difference": -14.258278166385017,
+              "interval95": [
+                -14.598805125380197,
+                -13.926042319149545
+              ],
+              "less_error_trials": 258
+            }
+          },
+          "joint-physics minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.33105829847681,
+              "interval95": [
+                -15.607831496746819,
+                -15.061277277267882
+              ],
+              "less_error_trials": 258
+            },
+            "length_mm": {
+              "difference": -13.489190006442374,
+              "interval95": [
+                -13.755255017441574,
+                -13.221877914769513
+              ],
+              "less_error_trials": 258
+            }
+          },
+          "joint-physics minus joint-linear": {
+            "endpoint_mm": {
+              "difference": 0.5361941035398883,
+              "interval95": [
+                0.4409366152181754,
+                0.6325904481907743
+              ],
+              "less_error_trials": 72
+            },
+            "length_mm": {
+              "difference": 0.6655344306860688,
+              "interval95": [
+                0.5653315036314613,
+                0.7646021140140582
+              ],
+              "less_error_trials": 59
+            }
+          },
+          "joint-physics minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 0.8476361556030256,
+              "interval95": [
+                0.7354230342920534,
+                0.9604347914426902
+              ],
+              "less_error_trials": 52
+            },
+            "length_mm": {
+              "difference": 0.8919615447280048,
+              "interval95": [
+                0.7867301529032126,
+                0.9957408828910047
+              ],
+              "less_error_trials": 41
+            }
+          }
+        }
+      },
+      "change_100": {
+        "windows": 5146,
+        "trials": 134,
+        "metrics": {
+          "human-linear": {
+            "endpoint_mm": 7.389781182095315,
+            "length_mm": 6.16147511457957
+          },
+          "human-direct": {
+            "endpoint_mm": 7.329698704658692,
+            "length_mm": 6.189418670674703
+          },
+          "human-physics": {
+            "endpoint_mm": 7.102778346342146,
+            "length_mm": 6.025260761597839
+          },
+          "joint-linear": {
+            "endpoint_mm": 7.457802544883644,
+            "length_mm": 6.295063451346293
+          },
+          "joint-direct": {
+            "endpoint_mm": 7.750998720318641,
+            "length_mm": 6.626295283406864
+          },
+          "joint-physics": {
+            "endpoint_mm": 7.794642756941283,
+            "length_mm": 6.744818938866843
+          },
+          "han-symmetric-direct": {
+            "endpoint_mm": 25.30632813633217,
+            "length_mm": 21.780809845302677
+          },
+          "han-symmetric-physics": {
+            "endpoint_mm": 25.332200442595354,
+            "length_mm": 21.791419716272465
+          },
+          "original-linear": {
+            "endpoint_mm": 23.494389821722738,
+            "length_mm": 20.698789504045457
+          },
+          "human-task-ridge": {
+            "endpoint_mm": 6.948553103070124,
+            "length_mm": 5.83083488160373
+          },
+          "previous-human-four-lag": {
+            "endpoint_mm": 8.910334495052082,
+            "length_mm": 8.152396691328939
+          },
+          "human-clock": {
+            "endpoint_mm": 8.980375615534467,
+            "length_mm": 7.767263615110407
+          },
+          "velocity": {
+            "endpoint_mm": 9.515658141923705,
+            "length_mm": 8.900821003573494
+          }
+        },
+        "paired": {
+          "joint-direct minus human-direct": {
+            "endpoint_mm": {
+              "difference": 0.42130001565995023,
+              "interval95": [
+                0.29203470759791655,
+                0.5419047216641925
+              ],
+              "less_error_trials": 38
+            },
+            "length_mm": {
+              "difference": 0.4368766127321587,
+              "interval95": [
+                0.29424902164869066,
+                0.5720832993668252
+              ],
+              "less_error_trials": 41
+            }
+          },
+          "joint-direct minus han-symmetric-direct": {
+            "endpoint_mm": {
+              "difference": -17.55532941601353,
+              "interval95": [
+                -17.95405049551097,
+                -17.143343512035134
+              ],
+              "less_error_trials": 134
+            },
+            "length_mm": {
+              "difference": -15.154514561895812,
+              "interval95": [
+                -15.587743667341455,
+                -14.73157510960777
+              ],
+              "less_error_trials": 134
+            }
+          },
+          "joint-direct minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.7433911014041,
+              "interval95": [
+                -16.125587297929254,
+                -15.36425431895702
+              ],
+              "less_error_trials": 134
+            },
+            "length_mm": {
+              "difference": -14.072494220638594,
+              "interval95": [
+                -14.445256686286392,
+                -13.715179724336231
+              ],
+              "less_error_trials": 134
+            }
+          },
+          "joint-direct minus joint-linear": {
+            "endpoint_mm": {
+              "difference": 0.29319617543499815,
+              "interval95": [
+                0.19466030542462878,
+                0.39086853717584075
+              ],
+              "less_error_trials": 38
+            },
+            "length_mm": {
+              "difference": 0.3312318320605708,
+              "interval95": [
+                0.2234676390063628,
+                0.43545947519670164
+              ],
+              "less_error_trials": 38
+            }
+          },
+          "joint-direct minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 0.8024456172485175,
+              "interval95": [
+                0.65805149281405,
+                0.9504224430122031
+              ],
+              "less_error_trials": 24
+            },
+            "length_mm": {
+              "difference": 0.7954604018031337,
+              "interval95": [
+                0.650632106429555,
+                0.936641146488618
+              ],
+              "less_error_trials": 22
+            }
+          },
+          "joint-physics minus human-physics": {
+            "endpoint_mm": {
+              "difference": 0.6918644105991355,
+              "interval95": [
+                0.5676504621815964,
+                0.8084242291643637
+              ],
+              "less_error_trials": 18
+            },
+            "length_mm": {
+              "difference": 0.7195581772690034,
+              "interval95": [
+                0.5842711379051206,
+                0.8478022929920777
+              ],
+              "less_error_trials": 18
+            }
+          },
+          "joint-physics minus han-symmetric-physics": {
+            "endpoint_mm": {
+              "difference": -17.537557685654072,
+              "interval95": [
+                -17.941796424521296,
+                -17.118582200984118
+              ],
+              "less_error_trials": 134
+            },
+            "length_mm": {
+              "difference": -15.046600777405626,
+              "interval95": [
+                -15.488548110785125,
+                -14.623958798180727
+              ],
+              "less_error_trials": 134
+            }
+          },
+          "joint-physics minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.699747064781455,
+              "interval95": [
+                -16.08175500015616,
+                -15.320642281721405
+              ],
+              "less_error_trials": 134
+            },
+            "length_mm": {
+              "difference": -13.953970565178619,
+              "interval95": [
+                -14.32955919336637,
+                -13.585210381884057
+              ],
+              "less_error_trials": 134
+            }
+          },
+          "joint-physics minus joint-linear": {
+            "endpoint_mm": {
+              "difference": 0.3368402120576363,
+              "interval95": [
+                0.20521949396984868,
+                0.4671097771842196
+              ],
+              "less_error_trials": 48
+            },
+            "length_mm": {
+              "difference": 0.4497554875205509,
+              "interval95": [
+                0.31613164053406195,
+                0.5849238571457822
+              ],
+              "less_error_trials": 40
+            }
+          },
+          "joint-physics minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 0.8460896538711558,
+              "interval95": [
+                0.6903531645891134,
+                1.0032516806211165
+              ],
+              "less_error_trials": 27
+            },
+            "length_mm": {
+              "difference": 0.9139840572631136,
+              "interval95": [
+                0.7626828842127863,
+                1.0568085352362186
+              ],
+              "less_error_trials": 21
+            }
+          }
+        }
+      },
+      "change_200": {
+        "windows": 4774,
+        "trials": 124,
+        "metrics": {
+          "human-linear": {
+            "endpoint_mm": 7.8706571792437785,
+            "length_mm": 6.651313838990921
+          },
+          "human-direct": {
+            "endpoint_mm": 8.380757387685081,
+            "length_mm": 7.243672710699495
+          },
+          "human-physics": {
+            "endpoint_mm": 8.14735095577338,
+            "length_mm": 7.087884298450457
+          },
+          "joint-linear": {
+            "endpoint_mm": 7.591079841541767,
+            "length_mm": 6.40813100557595
+          },
+          "joint-direct": {
+            "endpoint_mm": 8.153848485723278,
+            "length_mm": 7.014477521322316
+          },
+          "joint-physics": {
+            "endpoint_mm": 8.342704763296346,
+            "length_mm": 7.3068459071021765
+          },
+          "han-symmetric-direct": {
+            "endpoint_mm": 24.84115449385162,
+            "length_mm": 20.709397117788452
+          },
+          "han-symmetric-physics": {
+            "endpoint_mm": 24.864900125783365,
+            "length_mm": 20.71322705835202
+          },
+          "original-linear": {
+            "endpoint_mm": 23.275341330443943,
+            "length_mm": 20.293773051684415
+          },
+          "human-task-ridge": {
+            "endpoint_mm": 7.493397388079849,
+            "length_mm": 6.438682883984692
+          },
+          "previous-human-four-lag": {
+            "endpoint_mm": 8.446069096614808,
+            "length_mm": 7.562283984714756
+          },
+          "human-clock": {
+            "endpoint_mm": 10.367321298466303,
+            "length_mm": 9.231121652300907
+          },
+          "velocity": {
+            "endpoint_mm": 9.115534247496658,
+            "length_mm": 8.520436129321341
+          }
+        },
+        "paired": {
+          "joint-direct minus human-direct": {
+            "endpoint_mm": {
+              "difference": -0.22690890196180205,
+              "interval95": [
+                -0.354637565613708,
+                -0.09410234478997205
+              ],
+              "less_error_trials": 78
+            },
+            "length_mm": {
+              "difference": -0.22919518937717798,
+              "interval95": [
+                -0.3705099533173824,
+                -0.08612055689871043
+              ],
+              "less_error_trials": 75
+            }
+          },
+          "joint-direct minus han-symmetric-direct": {
+            "endpoint_mm": {
+              "difference": -16.687306008128342,
+              "interval95": [
+                -17.12767208976464,
+                -16.26202315443623
+              ],
+              "less_error_trials": 124
+            },
+            "length_mm": {
+              "difference": -13.69491959646614,
+              "interval95": [
+                -14.156591645992394,
+                -13.25839397998728
+              ],
+              "less_error_trials": 124
+            }
+          },
+          "joint-direct minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.121492844720665,
+              "interval95": [
+                -15.530984799346033,
+                -14.733075903341454
+              ],
+              "less_error_trials": 124
+            },
+            "length_mm": {
+              "difference": -13.279295530362104,
+              "interval95": [
+                -13.658725268754786,
+                -12.91006303751779
+              ],
+              "less_error_trials": 124
+            }
+          },
+          "joint-direct minus joint-linear": {
+            "endpoint_mm": {
+              "difference": 0.5627686441815125,
+              "interval95": [
+                0.4697208115630182,
+                0.660224347782281
+              ],
+              "less_error_trials": 21
+            },
+            "length_mm": {
+              "difference": 0.606346515746367,
+              "interval95": [
+                0.5028835871022261,
+                0.7124753360886685
+              ],
+              "less_error_trials": 21
+            }
+          },
+          "joint-direct minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 0.6604510976434306,
+              "interval95": [
+                0.5087838414356156,
+                0.8102005362155309
+              ],
+              "less_error_trials": 29
+            },
+            "length_mm": {
+              "difference": 0.5757946373376258,
+              "interval95": [
+                0.4377382692258671,
+                0.7093663817454454
+              ],
+              "less_error_trials": 32
+            }
+          },
+          "joint-physics minus human-physics": {
+            "endpoint_mm": {
+              "difference": 0.19535380752296566,
+              "interval95": [
+                0.06621986845162232,
+                0.33101039951988515
+              ],
+              "less_error_trials": 48
+            },
+            "length_mm": {
+              "difference": 0.21896160865171696,
+              "interval95": [
+                0.07435550379388846,
+                0.3635616176454464
+              ],
+              "less_error_trials": 46
+            }
+          },
+          "joint-physics minus han-symmetric-physics": {
+            "endpoint_mm": {
+              "difference": -16.522195362487015,
+              "interval95": [
+                -16.96781072823682,
+                -16.095742046197838
+              ],
+              "less_error_trials": 124
+            },
+            "length_mm": {
+              "difference": -13.406381151249844,
+              "interval95": [
+                -13.879983075175339,
+                -12.954801412864171
+              ],
+              "less_error_trials": 124
+            }
+          },
+          "joint-physics minus original-linear": {
+            "endpoint_mm": {
+              "difference": -14.932636567147597,
+              "interval95": [
+                -15.33937967717571,
+                -14.543880649638645
+              ],
+              "less_error_trials": 124
+            },
+            "length_mm": {
+              "difference": -12.986927144582245,
+              "interval95": [
+                -13.370481494283284,
+                -12.6179580630591
+              ],
+              "less_error_trials": 124
+            }
+          },
+          "joint-physics minus joint-linear": {
+            "endpoint_mm": {
+              "difference": 0.7516249217545797,
+              "interval95": [
+                0.6212894987344345,
+                0.88317941667265
+              ],
+              "less_error_trials": 24
+            },
+            "length_mm": {
+              "difference": 0.898714901526225,
+              "interval95": [
+                0.7630663314343086,
+                1.0372989733269984
+              ],
+              "less_error_trials": 19
+            }
+          },
+          "joint-physics minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 0.8493073752164978,
+              "interval95": [
+                0.6912764844505453,
+                1.0102131072298006
+              ],
+              "less_error_trials": 25
+            },
+            "length_mm": {
+              "difference": 0.8681630231174837,
+              "interval95": [
+                0.7167186434042563,
+                1.015559064958187
+              ],
+              "less_error_trials": 20
+            }
+          }
+        }
+      },
+      "all": {
+        "windows": 24183,
+        "trials": 630,
+        "metrics": {
+          "human-linear": {
+            "endpoint_mm": 7.3902535858162555,
+            "length_mm": 6.101538423220551
+          },
+          "human-direct": {
+            "endpoint_mm": 6.955486681844744,
+            "length_mm": 5.722208098364427
+          },
+          "human-physics": {
+            "endpoint_mm": 6.714930315875328,
+            "length_mm": 5.568876442815715
+          },
+          "joint-linear": {
+            "endpoint_mm": 7.296435056230388,
+            "length_mm": 6.081069455795267
+          },
+          "joint-direct": {
+            "endpoint_mm": 7.289816493316054,
+            "length_mm": 6.102420624625933
+          },
+          "joint-physics": {
+            "endpoint_mm": 7.320983657805318,
+            "length_mm": 6.234691378085983
+          },
+          "han-symmetric-direct": {
+            "endpoint_mm": 24.638817114458423,
+            "length_mm": 20.64285788583305
+          },
+          "han-symmetric-physics": {
+            "endpoint_mm": 24.658021632335085,
+            "length_mm": 20.64627755800323
+          },
+          "original-linear": {
+            "endpoint_mm": 22.931266850688825,
+            "length_mm": 19.82945034431413
+          },
+          "human-task-ridge": {
+            "endpoint_mm": 7.003697818093178,
+            "length_mm": 5.860131684579026
+          },
+          "previous-human-four-lag": {
+            "endpoint_mm": 9.695280176325468,
+            "length_mm": 8.909017314650027
+          },
+          "human-clock": {
+            "endpoint_mm": 9.363389066895655,
+            "length_mm": 8.152814653319835
+          },
+          "velocity": {
+            "endpoint_mm": 10.137860498996428,
+            "length_mm": 9.543822081829358
+          }
+        },
+        "paired": {
+          "joint-direct minus human-direct": {
+            "endpoint_mm": {
+              "difference": 0.33432981147130925,
+              "interval95": [
+                0.2736870115545376,
+                0.39439688628945174
+              ],
+              "less_error_trials": 211
+            },
+            "length_mm": {
+              "difference": 0.38021252626150515,
+              "interval95": [
+                0.3143664081753189,
+                0.4474461677589708
+              ],
+              "less_error_trials": 196
+            }
+          },
+          "joint-direct minus han-symmetric-direct": {
+            "endpoint_mm": {
+              "difference": -17.349000621142366,
+              "interval95": [
+                -17.577834165317267,
+                -17.11171662755252
+              ],
+              "less_error_trials": 630
+            },
+            "length_mm": {
+              "difference": -14.540437261207112,
+              "interval95": [
+                -14.784317889340613,
+                -14.28831750839531
+              ],
+              "less_error_trials": 630
+            }
+          },
+          "joint-direct minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.64145035737277,
+              "interval95": [
+                -15.830620375280422,
+                -15.438844415510458
+              ],
+              "less_error_trials": 630
+            },
+            "length_mm": {
+              "difference": -13.727029719688193,
+              "interval95": [
+                -13.920819513900739,
+                -13.521354833114009
+              ],
+              "less_error_trials": 630
+            }
+          },
+          "joint-direct minus joint-linear": {
+            "endpoint_mm": {
+              "difference": -0.006618562914335434,
+              "interval95": [
+                -0.05736848471069035,
+                0.04492353704069862
+              ],
+              "less_error_trials": 335
+            },
+            "length_mm": {
+              "difference": 0.021351168830665845,
+              "interval95": [
+                -0.03290311500582194,
+                0.07722906795348074
+              ],
+              "less_error_trials": 327
+            }
+          },
+          "joint-direct minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 0.2861186752228761,
+              "interval95": [
+                0.2108253085852195,
+                0.36412632099033804
+              ],
+              "less_error_trials": 242
+            },
+            "length_mm": {
+              "difference": 0.24228894004690676,
+              "interval95": [
+                0.1684012144179988,
+                0.31949779756024577
+              ],
+              "less_error_trials": 239
+            }
+          },
+          "joint-physics minus human-physics": {
+            "endpoint_mm": {
+              "difference": 0.6060533419299912,
+              "interval95": [
+                0.5484058327216793,
+                0.6639537555360363
+              ],
+              "less_error_trials": 124
+            },
+            "length_mm": {
+              "difference": 0.6658149352702669,
+              "interval95": [
+                0.6019473626080477,
+                0.7304769223572741
+              ],
+              "less_error_trials": 117
+            }
+          },
+          "joint-physics minus han-symmetric-physics": {
+            "endpoint_mm": {
+              "difference": -17.337037974529768,
+              "interval95": [
+                -17.569109062068183,
+                -17.09617854032656
+              ],
+              "less_error_trials": 630
+            },
+            "length_mm": {
+              "difference": -14.411586179917244,
+              "interval95": [
+                -14.656641767183986,
+                -14.152763082950452
+              ],
+              "less_error_trials": 630
+            }
+          },
+          "joint-physics minus original-linear": {
+            "endpoint_mm": {
+              "difference": -15.610283192883504,
+              "interval95": [
+                -15.801730029715333,
+                -15.403732399496759
+              ],
+              "less_error_trials": 630
+            },
+            "length_mm": {
+              "difference": -13.594758966228145,
+              "interval95": [
+                -13.79109604991938,
+                -13.392132070098349
+              ],
+              "less_error_trials": 630
+            }
+          },
+          "joint-physics minus joint-linear": {
+            "endpoint_mm": {
+              "difference": 0.024548601574929607,
+              "interval95": [
+                -0.042061021717479594,
+                0.09144917466911696
+              ],
+              "less_error_trials": 345
+            },
+            "length_mm": {
+              "difference": 0.15362192229071533,
+              "interval95": [
+                0.08516118434732005,
+                0.2233885905797967
+              ],
+              "less_error_trials": 303
+            }
+          },
+          "joint-physics minus human-task-ridge": {
+            "endpoint_mm": {
+              "difference": 0.31728583971214114,
+              "interval95": [
+                0.23844501458545936,
+                0.3996815073171753
+              ],
+              "less_error_trials": 257
+            },
+            "length_mm": {
+              "difference": 0.3745596935069563,
+              "interval95": [
+                0.29709180100310495,
+                0.45302825394466517
+              ],
+              "less_error_trials": 209
+            }
+          }
+        }
+      }
+    }
+  },
+  "human_equal_person_endpoint_mm": {
+    "stable": {
+      "human-linear": 7.709719527946291,
+      "human-direct": 6.626293701779091,
+      "human-physics": 6.384086114065498,
+      "joint-linear": 7.690978431722341,
+      "joint-direct": 7.27455440883295,
+      "joint-physics": 7.2125982660761245,
+      "han-symmetric-direct": 24.934466609933338,
+      "han-symmetric-physics": 24.951020296950382,
+      "original-linear": 23.05007659428921,
+      "human-task-ridge": 6.668948235488401,
+      "previous-human-four-lag": 10.838053895288954,
+      "human-clock": 8.820892921134059,
+      "velocity": 11.635553023377119
+    },
+    "all_changes": {
+      "human-linear": 8.112961340564896,
+      "human-direct": 7.86567487864334,
+      "human-physics": 7.598658314034104,
+      "joint-linear": 8.13833235171235,
+      "joint-direct": 8.340352586013031,
+      "joint-physics": 8.346592960884252,
+      "han-symmetric-direct": 25.61033240290948,
+      "han-symmetric-physics": 25.635450142743807,
+      "original-linear": 23.70539840933715,
+      "human-task-ridge": 6.964569314131069,
+      "previous-human-four-lag": 9.24370486023743,
+      "human-clock": 9.127893670077414,
+      "velocity": 10.38524225097761
+    },
+    "change_100": {
+      "human-linear": 7.939896336391405,
+      "human-direct": 7.420247083164342,
+      "human-physics": 7.17007422113862,
+      "joint-linear": 8.121366030741811,
+      "joint-direct": 8.180396269488156,
+      "joint-physics": 8.112479780580776,
+      "han-symmetric-direct": 26.011723712706207,
+      "han-symmetric-physics": 26.037343926492518,
+      "original-linear": 24.020618103937835,
+      "human-task-ridge": 6.719041226738803,
+      "previous-human-four-lag": 9.625868224836827,
+      "human-clock": 8.649036112913187,
+      "velocity": 10.763117191260001
+    },
+    "change_200": {
+      "human-linear": 8.294499975596622,
+      "human-direct": 8.328636031358032,
+      "human-physics": 8.04487484497247,
+      "joint-linear": 8.158103059507226,
+      "joint-direct": 8.507187429443354,
+      "joint-physics": 8.589821492648994,
+      "han-symmetric-direct": 25.20418500291955,
+      "han-symmetric-physics": 25.22875892789893,
+      "original-linear": 23.389795061505325,
+      "human-task-ridge": 7.218971156426815,
+      "previous-human-four-lag": 8.856523452882385,
+      "human-clock": 9.631489423479115,
+      "velocity": 10.00375592954116
+    },
+    "all": {
+      "human-linear": 7.876208413811102,
+      "human-direct": 7.137066105986343,
+      "human-physics": 6.8844794696463705,
+      "joint-linear": 7.875847793324988,
+      "joint-direct": 7.714348218129215,
+      "joint-physics": 7.680310639055333,
+      "han-symmetric-direct": 25.213199669305453,
+      "han-symmetric-physics": 25.233285135466033,
+      "original-linear": 23.320186310747857,
+      "human-task-ridge": 6.790795959637151,
+      "previous-human-four-lag": 10.180314621277123,
+      "human-clock": 8.947051761903957,
+      "velocity": 11.119876588845939
+    }
+  },
+  "pooled_decisions": {
+    "direct": {
+      "human_both_conditions_both_people_lower_mean": false,
+      "human_all_intervals_lower": false,
+      "chips_both_dates_lower_mean": false,
+      "chips_both_intervals_lower": false
+    },
+    "physics": {
+      "human_both_conditions_both_people_lower_mean": false,
+      "human_all_intervals_lower": false,
+      "chips_both_dates_lower_mean": false,
+      "chips_both_intervals_lower": false
+    }
+  },
+  "han_symmetric_vs_previous_native_best_on_Chips": {
+    "direct": {
+      "by_test_date": {
+        "sept12_test": {
+          "difference": -0.5291163997010869,
+          "interval95": [
+            -0.6210540638482905,
+            -0.4321611346833328
+          ],
+          "improved_trials": 92
+        },
+        "sept13_test": {
+          "difference": 0.09080509580685525,
+          "interval95": [
+            0.04489039991730489,
+            0.13757763711899076
+          ],
+          "improved_trials": 637
+        }
+      },
+      "wins_by_mean_on_both": false,
+      "both_intervals_below_zero": false
+    },
+    "physics": {
+      "by_test_date": {
+        "sept12_test": {
+          "difference": -0.49665495751053224,
+          "interval95": [
+            -0.5849830020183792,
+            -0.4027841243111905
+          ],
+          "improved_trials": 92
+        },
+        "sept13_test": {
+          "difference": 0.09231609855071857,
+          "interval95": [
+            0.04797192946123344,
+            0.13772105476662927
+          ],
+          "improved_trials": 635
+        }
+      },
+      "wins_by_mean_on_both": false,
+      "both_intervals_below_zero": false
+    }
+  },
+  "overall_scope": "The human and macaque recordings differ in species, anatomical observable, task, and sensor. The benchmark concerns this tested sample and training budget."
+}
