@@ -482,6 +482,8 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
       active=true;stopButton.disabled=false;compact(false);video.hidden=kind!=='clip';video.controls=kind==='clip';
       cameraFollow.hidden=!embedded;
       if (kind==='camera') {
+        // Disabling Start can leave focus on the document while permission is pending.
+        if (embedded && document.activeElement===startButton) title.focus({preventScroll:true});
         startButton.disabled=true;
         const message='Waiting for camera permission.';
         text('[data-status]',message);
@@ -519,12 +521,30 @@ export function bindJointView({host,onPose=()=>{},embedded=false,readRig=null,on
           cameraMessage('Waiting for a fresh source image.');
         },onStatus:m=>{
           text('[data-status]',m);
-          if (kind==='camera' && media?.cameraAttached) compact(true);
+          if (kind==='camera' && media?.cameraAttached) {
+            // Leave the controls open if the player has moved to another input.
+            const focused=document.activeElement;
+            if (focused===title || focused===startButton || focused===node || !node.contains(focused)) compact(true);
+          }
           cameraMessage(kind==='camera' ? m : 'Waiting for the first source image.');
         },
         onError:m=>{
           stop();compact(false);text('[data-status]',m);
-          if (document.activeElement===title) el('[data-start]').focus({preventScroll:true});
+          if (document.activeElement===title) {
+            startButton.focus({preventScroll:true});
+            if (embedded && kind==='camera' && document.activeElement===startButton) {
+              // Keep the retry and its error together after the compact panel expands.
+              for (const panel of [el('.joint-inputs'),node]) {
+                if (!(panel.scrollHeight>panel.clientHeight) || !['auto','scroll'].includes(getComputedStyle(panel).overflowY)) continue;
+                const top=panel.getBoundingClientRect().top+panel.clientTop;
+                const above=startButton.getBoundingClientRect().top-top;
+                const below=el('[data-status]').getBoundingClientRect().bottom-top-panel.clientHeight;
+                if (above>=0 && below<=0) continue;
+                // If both cannot fit, keep Start and its focus outline visible.
+                panel.scrollTop+=Math.min(Math.floor(above-8),Math.max(0,Math.ceil(below+8)));
+              }
+            }
+          }
         },
         onEnd:()=>{
           finishComparisons();

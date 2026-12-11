@@ -1,10 +1,10 @@
 {
   "router": "./graphics-route.js",
-  "core": "./play-93ace74ceead9e6c54b79bbc30e50387802e2e58e5e5e794b454331ecd2233bc.mjs",
+  "core": "./play-894a766e7fc2c038a6ae8c881ec55a45d24a5a18be0a6856e0fb37e7346da018.mjs",
   "meshReader": "./mesh-reader-e912f020cbe06a5e00e9c6b7a97483cc7cf9b3efe9f3fa8a59bbd950ba8f6e17.mjs",
-  "bytes": 3879003,
-  "coreSha256": "93ace74ceead9e6c54b79bbc30e50387802e2e58e5e5e794b454331ecd2233bc",
-  "inlineSha256": "f079134cf8b7271bfb02fe6636a4a9da0a50508711182403af4df858436d0a6a",
+  "bytes": 3879905,
+  "coreSha256": "894a766e7fc2c038a6ae8c881ec55a45d24a5a18be0a6856e0fb37e7346da018",
+  "inlineSha256": "6473bd3778da45679d240f1fb202c229ac0759abce0ecb83775718ed0b25d02c",
   "camera": {
     "routes": {
       "worker": "./pose-worker-4759ea75552d64d75bd77665825ef2314ccee388dea81389cf11bb35797b0e45.js",
@@ -112,7 +112,7 @@
     "scene/src/joint/grips/recording.mjs": "edcdd83e83529378454eac1c722c55d4d5ca222ec028e904ebc6a13629d5257c",
     "scene/src/joint/landmark.mjs": "63fa0431f8435e2c0205da25c18117f0891b5dcdc3c5028621f32ccf6b074ccc",
     "scene/src/joint/live-clock.mjs": "a84561b9e0b050b6fe9afa9268b6dff079374add1a9d1005011afe9cc55f8ddf",
-    "scene/src/joint/media.mjs": "d08a1fff2ded8417ec4308919274952905302f3c6d52e1ba655b97f92c94df59",
+    "scene/src/joint/media.mjs": "4e5c4239f66292bc9a6b79bb38121fb1b901bd4d9024a9d1d54539dfb8636233",
     "scene/src/joint/movement/bends/bend-model.mjs": "a4b31994ae3961e35cf5184823ff3dbc0487a97c824a270cd5c793dc0424624e",
     "scene/src/joint/movement/bends/live-bends.mjs": "f5bf479a062467631000477e723ed0fe4d223b14e533a2e2c80e9ad9695e8deb",
     "scene/src/joint/movement/bends/math.mjs": "9bf954c10a469bdf0fa14bfad7896f9e985577a0ff06a6b0a42a63aa7b8addf9",
@@ -125,7 +125,7 @@
     "scene/src/joint/untimed-hand/camera-session.mjs": "e3676083b073b699b3c165650cddc7cac22b5c4c9dee55c5fdddf30d68e0df26",
     "scene/src/joint/untimed-hand/engine.mjs": "a606d79f5af255bf6047ab7489561179100e6f43b85244bd8964a45dd634bb3b",
     "scene/src/joint/untimed-hand/shared.mjs": "1c75e2ac2e359726f0d563e34783fe57e70cb5e3ee728c2a38f2bd2424696c92",
-    "scene/src/joint/view.mjs": "d0cd80d382b67253f816d6cb204cd4b091491c1380ca2c127ece7a0e68c776c8",
+    "scene/src/joint/view.mjs": "d7e0047522b9ea34286e42e1059ef3ed0c8dc3abeec5cb23869f29236f48356d",
     "scene/src/ns-action-chat.mjs": "cd1071c200c78bb5d302ad42aea9adcd5c6042abfe4425981983d3abd52bb814",
     "scene/src/ns-actions.mjs": "94861e80ca521873fb423d26a73dc32a40e27dc7b9cd19cce182ce7c36a2d5dd",
     "scene/src/ns-activation-wave.mjs": "2e8833b17c11deaaec65e6eb02d54e740e0e5c6b01b72f25d8c8a4765ffcdfd3",

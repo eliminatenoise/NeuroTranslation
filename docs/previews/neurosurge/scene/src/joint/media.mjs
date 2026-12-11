@@ -76,7 +76,7 @@ export function captureSource({kind,video,clip,stills,capturePresentation,follow
     if (firstFrame!==undefined) {
       clearTimeout(firstFrame);firstFrame=undefined;
       // The first decoded image can stall or be discarded. Later attempts share this deadline.
-      firstResult=setTimeout(()=>fail(Error('The local pose tracker timed out.')),15000);
+      firstResult=setTimeout(()=>fail(Error('Camera off. No fresh tracking result arrived in time. Select Start camera to try again.')),15000);
     }
     const gen=epoch, grabbed=performance.now(), scale=Math.min(1,640/Math.max(w,h));
     const liveClock = kind==='camera' ? cameraImageClock(grabbed, captureTime) : null;
@@ -90,7 +90,11 @@ export function captureSource({kind,video,clip,stills,capturePresentation,follow
       buffer.width=Math.max(1,Math.round(w*scale)); buffer.height=Math.max(1,Math.round(h*scale));
       ctx.drawImage(source,0,0,buffer.width,buffer.height);
       const displayBitmap=capturePresentation?.(source,w,h,buffer.width,buffer.height);
+      // After startup, a conversion can hang before the worker's own timeout exists.
+      const watchBitmap=kind==='camera' && firstResult===undefined;
+      if (watchBitmap) timer=setTimeout(()=>fail(Error('Camera off. The next image took too long to process. Select Start camera to try again.')),15000);
       const frame=await createImageBitmap(buffer);
+      if (watchBitmap && !closed) clearTimeout(timer);
       if(closed || gen!==epoch) {frame.close();return;}
       // Hand recovery expires on elapsed media time even when the browser skips frames.
       const result=await callWorker({type:'frame',frame,timestamp,limb,selection:gen,
@@ -181,12 +185,12 @@ export function captureSource({kind,video,clip,stills,capturePresentation,follow
     if(kind==='clip') {
       objectURL=URL.createObjectURL(clip); video.src=objectURL;
     }
-    timer=setTimeout(()=>fail(Error('This browser did not start the video.')),15000);
+    timer=setTimeout(()=>fail(Error(kind==='camera' ? 'Camera off. Video did not start. Select Start camera to try again.' : 'This browser did not start the video.')),15000);
     video.muted=true; video.playsInline=true;
     await video.play();
     clearTimeout(timer);
     if(!closed) {
-      if (kind==='camera') firstFrame=setTimeout(()=>fail(Error('Camera off. The video stream stopped delivering frames.')),15000);
+      if (kind==='camera') firstFrame=setTimeout(()=>fail(Error('Camera off. No usable image arrived in time. Select Start camera to try again.')),15000);
       onStatus(followKnees && kind==='camera'
         ? 'Tracking the camera image.'
         : 'Following decoded frames. Keep your shoulders, elbows and wrists visible.');
