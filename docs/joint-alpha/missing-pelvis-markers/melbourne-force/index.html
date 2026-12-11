@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Compare camera forecasts with and without treadmill force for the same seven Melbourne walkers.">
-<title>Can force from the treadmill sharpen a camera forecast? · NeuroTranslation</title>
+<title>Melbourne treadmill force comparison · Simple · NeuroTranslation</title>
 <style>
 :root{color-scheme:light;color:#18362d;background:#f8faf5;font:17px/1.6 system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}
 main{max-width:58rem;margin:auto;padding:clamp(1.25rem,4vw,2.7rem) 1rem 4rem}
 nav{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1.4rem;font-size:.85rem}
+nav[aria-label="Study editions"]{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 nav a:first-child{font-weight:700}a{color:#1a4f42;text-underline-offset:.2em}
 :focus-visible{outline:3px solid #18614e;outline-offset:3px}p{max-width:72ch;margin:.55rem 0 .8rem}
 h1{font-size:clamp(2.05rem,5.7vw,4.15rem);line-height:1.03;letter-spacing:-.045em;margin:.45em 0 .35em;max-width:19ch}
@@ -37,9 +38,19 @@ tbody th{font-weight:540}td{text-align:right}tbody tr:nth-child(even){background
   <a href="../melbourne-walking/">Melbourne walking comparison</a>
   <a href="lee-transfer/">Lee treadmill transfer test</a>
 </nav>
-<h1>Can force from the treadmill sharpen a camera forecast?</h1>
-<p class="intro">A camera can see the hips rise and fall. A force plate under the treadmill measures the push against it. With the seven walkers from our earlier Melbourne comparison, adding the latest stored force lowered the ridge model’s average error from <strong>2.54 to 2.24 mm</strong> for all four pelvis markers and from <strong>2.72 to 2.46 mm</strong> for the rear pair.</p>
-<p>Ridge fits a weighted sum of the past readings. Its latest-force version also beat the control that used force from one second earlier. In the attention model, which learns which readings to weigh, the intervals for adding force span zero. The attention model with the latest force had higher average errors than the earlier-stride replay.</p>
+<nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+<h1>Melbourne treadmill force comparison</h1>
+<p>Simple</p>
+<p class="intro">This page tests one way to forecast how the hips move during walking. Cameras followed four small markers fixed over the pelvis, the ring of bone at the hips. The treadmill had two belts, and each belt sat on a force plate: a sensor that measures how hard the feet push down on it. A computer model looked at the recent camera readings and forecast how much the average height of the pelvis markers would change over the next 100 milliseconds, a tenth of a second. The test asked whether the forecast misses by less when the model also receives the latest force readings.</p>
+<p>The seven walkers are the same people as in the earlier <a href="../melbourne-walking/">Melbourne walking comparison</a>. With a ridge model, explained below, adding the latest force made the average miss smaller. It fell from <strong>2.54 mm to 2.24 mm</strong> when the forecast followed all four markers, and from <strong>2.72 mm to 2.46 mm</strong> when it followed only the two rear markers. Those are improvements of 0.30 mm and 0.26 mm.</p>
+<p>The same ridge model was also given force readings from one second earlier. It did better with the latest force than with that shifted force, by 0.27 mm for both sets of markers, and the uncertainty ranges for both differences lie wholly below zero. So for ridge, the force readings were more useful when they stayed lined up in time with the camera readings, as recorded.</p>
+<p>A second model, called attention, gave a less clear result. Against its camera-only version, the latest force changed the average miss by −0.10 mm for all four markers and −0.01 mm for the rear pair, but both uncertainty ranges include zero, so these data cannot tell whether the force helped it. Against its version with the shifted force, the latest force lowered the miss by 0.63 mm for all four markers, with a range from −1.05 to −0.26 mm, wholly below zero. For the rear pair the change was −0.41 mm, and its range, from −0.84 to +0.02 mm, just reaches past zero.</p>
+<p>With the latest force, the attention model also missed by more on average than replaying an earlier stride, a simple method that needs no fitting: 3.62 mm against 3.42 mm for all four markers, and 3.95 mm against 3.67 mm for the rear pair. The ranges for these two differences include zero as well (+0.20 mm, from −0.65 to +1.22, and +0.29 mm, from −0.56 to +1.27), so this ordering is not settled either.</p>
+<p>The camera positions and the plate forces are measurements. The forecasts are outputs of models fitted to those measurements. All seven walkers had been studied before, so this is development work on people already studied, not an independent test.</p>
+<h2>How to read the results</h2>
+<p>The menu chooses which markers the forecast follows: all four pelvis markers, or only the two at the back. Without JavaScript, both panels appear one after the other.</p>
+<p>Each panel starts with a table of the eight forecasting methods and two error numbers in millimetres. “Average” is the typical size of a miss. “90th percentile” describes the larger misses: nine forecasts in ten missed by less than this number, one in ten by more. The lowest average is shaded.</p>
+<p>The second table shows how much the average miss changed when the latest force was added, compared with another version of the same model. Each change comes with a 95% interval, a range worked out from the seven people as explained at the end of this page. If the whole range lies below zero, the latest force lowered the miss in this test. If the range includes zero, the data cannot tell whether it helped.</p>
 <div class="pick" id="pick" hidden>
   <label for="marker-target">Markers in the forecast
     <select id="marker-target">
@@ -49,6 +60,7 @@ tbody th{font-weight:540}td{text-align:right}tbody tr:nth-child(even){background
   </label>
 </div>
 
+
 <section class="result" data-target="four_marker" aria-labelledby="heading-four_marker">
   <h2 id="heading-four_marker">All four pelvis markers</h2>
   <p class="support">7 people · 917 matched forecasts for each method</p>
@@ -57,7 +69,7 @@ tbody th{font-weight:540}td{text-align:right}tbody tr:nth-child(even){background
     <thead><tr><th scope="col">Method</th><th scope="col">Average</th><th scope="col">90th percentile</th></tr></thead>
     <tbody><tr><th scope="row">Replay an earlier stride</th><td>3.42</td><td>7.19</td></tr><tr><th scope="row">Continue recent camera speed</th><td>8.65</td><td>16.51</td></tr><tr><th scope="row">Ridge · camera only</th><td>2.54</td><td>5.27</td></tr><tr><th scope="row">Ridge · camera + latest force</th><td class="lowest">2.24</td><td>4.76</td></tr><tr><th scope="row">Ridge · camera + shifted force</th><td>2.52</td><td>5.01</td></tr><tr><th scope="row">Attention · camera only</th><td>3.71</td><td>8.24</td></tr><tr><th scope="row">Attention · camera + latest force</th><td>3.62</td><td>7.63</td></tr><tr><th scope="row">Attention · camera + shifted force</th><td>4.25</td><td>8.61</td></tr></tbody>
   </table>
-  <p>Each row subtracts the alternative’s error from the error with the latest force. A negative change means the latest force helped.</p>
+  <p>Each change is the average miss with the latest force minus the average miss of the version it is compared with. A negative change means the miss got smaller with the latest force.</p>
   <table class="contrasts">
     <caption>Change in average error with the latest force, in mm</caption>
     <thead><tr><th scope="col">Comparison</th><th scope="col">Change</th><th scope="col">95% interval</th></tr></thead>
@@ -65,13 +77,13 @@ tbody th{font-weight:540}td{text-align:right}tbody tr:nth-child(even){background
   </table>
   <details>
     <summary>See which readings qualified</summary>
-    <p>Every scheduled forecast was made and scored. All four markers had a positive residual throughout the history in 866 forecasts.</p>
+    <p>Every planned forecast was made and scored. In 866 of them, all four markers had a positive residual, a number stored with each marker position and explained below, at every frame of the history.</p>
     <table class="gaps">
       <caption>Marker availability in the released export</caption>
       <thead><tr><th scope="col">History</th><th scope="col">Scored</th><th scope="col">People</th></tr></thead>
       <tbody><tr><th scope="row">All markers present</th><td>917</td><td>7</td></tr><tr><th scope="row">Front gaps only</th><td>0</td><td>0</td></tr><tr><th scope="row">Rear gaps only</th><td>0</td><td>0</td></tr><tr><th scope="row">Front and rear gaps</th><td>0</td><td>0</td></tr></tbody>
     </table>
-    <p>The download keeps groups with fewer than six people to counts.</p>
+    <p>The download keeps groups with fewer than six people to counts: for such small groups it gives only the number of forecasts, not their errors.</p>
   </details>
 </section>
 
@@ -83,7 +95,7 @@ tbody th{font-weight:540}td{text-align:right}tbody tr:nth-child(even){background
     <thead><tr><th scope="col">Method</th><th scope="col">Average</th><th scope="col">90th percentile</th></tr></thead>
     <tbody><tr><th scope="row">Replay an earlier stride</th><td>3.67</td><td>7.76</td></tr><tr><th scope="row">Continue recent camera speed</th><td>8.83</td><td>16.40</td></tr><tr><th scope="row">Ridge · camera only</th><td>2.72</td><td>5.37</td></tr><tr><th scope="row">Ridge · camera + latest force</th><td class="lowest">2.46</td><td>5.11</td></tr><tr><th scope="row">Ridge · camera + shifted force</th><td>2.73</td><td>5.46</td></tr><tr><th scope="row">Attention · camera only</th><td>3.97</td><td>8.47</td></tr><tr><th scope="row">Attention · camera + latest force</th><td>3.95</td><td>7.71</td></tr><tr><th scope="row">Attention · camera + shifted force</th><td>4.37</td><td>8.72</td></tr></tbody>
   </table>
-  <p>Each row subtracts the alternative’s error from the error with the latest force. A negative change means the latest force helped.</p>
+  <p>Each change is the average miss with the latest force minus the average miss of the version it is compared with. A negative change means the miss got smaller with the latest force.</p>
   <table class="contrasts">
     <caption>Change in average error with the latest force, in mm</caption>
     <thead><tr><th scope="col">Comparison</th><th scope="col">Change</th><th scope="col">95% interval</th></tr></thead>
@@ -91,28 +103,41 @@ tbody th{font-weight:540}td{text-align:right}tbody tr:nth-child(even){background
   </table>
   <details>
     <summary>See which readings qualified</summary>
-    <p>Every scheduled forecast was made and scored. All four markers had a positive residual throughout the history in 866 forecasts.</p>
+    <p>Every planned forecast was made and scored. In 866 of them, all four markers had a positive residual, a number stored with each marker position and explained below, at every frame of the history.</p>
     <table class="gaps">
       <caption>Marker availability in the released export</caption>
       <thead><tr><th scope="col">History</th><th scope="col">Scored</th><th scope="col">People</th></tr></thead>
       <tbody><tr><th scope="row">All markers present</th><td>917</td><td>7</td></tr><tr><th scope="row">Front gaps only</th><td>0</td><td>0</td></tr><tr><th scope="row">Rear gaps only</th><td>0</td><td>0</td></tr><tr><th scope="row">Front and rear gaps</th><td>0</td><td>0</td></tr></tbody>
     </table>
-    <p>The download keeps groups with fewer than six people to counts.</p>
+    <p>The download keeps groups with fewer than six people to counts: for such small groups it gives only the number of forecasts, not their errors.</p>
   </details>
 </section>
-<h2>What the model knew when it made a forecast</h2>
-<p>The camera stored 100 frames per second. Each forecast used 80 camera frames through its last reading and predicted the change in average height 100 milliseconds later. Two treadmill plates each stored 2,000 force readings per second. We averaged each plate’s vertical force in groups of 20 readings. The final group ended just before the last camera reading on the stored clock.</p>
-<p>The shifted control uses the same force history from one second earlier. This tests whether the recorded timing helped the models. Establishing how a change in force causes a change in movement would require a separate experiment. Use in real time would also require measuring when force samples actually reach the model.</p>
-<p>All eight methods used the same 917 forecast windows for each marker target. A shared camera clock selected the windows within the first 15 seconds of the recordings, beginning once enough history was available for the one-second control. Muscle electrical activity, or EMG, was outside this test.</p>
-<h2>What seven people can tell us</h2>
-<p>These walkers already appeared in the Melbourne walking comparison. Each time, we fitted the models and set their scales on six people, saved the forecasts for the seventh, and then checked that person’s later camera readings. We repeated this for each person in turn. An independent test of the gain would need new people.</p>
-<p>All 917 tested camera histories contained all four exported marker positions. A separate reconstruction field, called a residual, was positive throughout 866 of the 917 histories. Every scored forecast met the residual rule at both endpoints for its chosen marker average. <a href="https://www.c3d.org/HTML/Documents/3dpointresiduals.htm">How C3D records residuals</a>.</p>
+<h2>The eight forecasting methods</h2>
+<p>Two methods need no fitting and use only the camera readings. They serve as reference points for judging the fitted models.</p>
+<p><strong>Replay an earlier stride.</strong> Walking repeats itself step after step. This method searches the recent camera history for a stretch that looks like the last few moments and borrows the movement that followed it.</p>
+<p><strong>Continue recent camera speed.</strong> This method measures how fast the marker height changed over the last 50 milliseconds and assumes it keeps changing at that speed.</p>
+<p>Two kinds of model were fitted to the recordings. <strong>Ridge</strong> multiplies each past reading by a weight and adds up the results; the weights are learned from the recordings of the people the model is fitted on. <strong>Attention</strong> is a model that learns which of the past readings deserve the most weight for each forecast.</p>
+<p>Ridge and attention were each fitted three times with the same design: with camera readings alone, with camera readings and the latest force, and with camera readings and force from one second earlier. The camera-only versions still had the two force inputs, but those inputs always held zeros. Within each kind of model, the three versions share one design and differ in the force they receive.</p>
+<h2>What each forecast was allowed to use</h2>
+<p>The cameras stored 100 frames per second, one every 10 milliseconds. Each forecast looked at the last 80 frames, which is 0.8 seconds of walking. It forecast the change in average marker height 100 milliseconds, or 10 frames, after its last frame.</p>
+<p>Each of the two force plates stored 2,000 readings per second. For each plate, groups of 20 readings, one camera frame’s worth, were averaged into one value of the vertical force. The last group always ended just before the last camera frame that the forecast used, judged by the clock stored with the recording. No forecast received force from after its last camera frame.</p>
+<h2>The one-second-earlier control</h2>
+<p>This control checks whether the timing of the force readings matters. A copy of each model received the same kind of force readings, shifted one second, or 100 camera frames, back in time. If the latest force gives smaller misses than the shifted force, the timing of the readings, as recorded, carried useful information. For ridge it did, for both sets of markers.</p>
+<p>This does not establish that changes in force cause changes in hip movement. That would need a different experiment. A live system would also need to measure when each force reading actually reaches the model. This test used stored recordings and did not measure that delay.</p>
+<p>All eight methods were scored on the same 917 moments for each set of markers, so every method was judged on exactly the same walking. The moments were chosen from the first 15 seconds of the recordings using the camera clock only, starting once a full second of earlier force was available for the shifted control. The force readings played no part in choosing them. Muscle electrical activity recorded by skin sensors, called EMG, was not used in this test.</p>
+<h2>Which people the forecasts were tested on</h2>
+<p>Seven people walked in these recordings. Each model was fitted on six of them, and the scales of its inputs were also set from those six. The seventh person’s forecasts were saved and then checked against what that person’s markers did next, according to the cameras. This was repeated seven times, so each person was the test person once.</p>
+<p>All seven people had already appeared in the earlier Melbourne walking comparison. The result therefore counts as development work on people already studied. An independent test needs walkers who played no part in building the models. The <a href="lee-transfer/">Lee treadmill transfer test</a> tries the models on such a new group.</p>
+<h2>Checking the camera readings</h2>
+<p>Every one of the 917 camera histories had positions for all four markers. The camera files, stored in a format called C3D, keep a second number beside each marker position, called a residual. It comes from the step in which the camera system works out each 3D position, and the linked C3D description explains how it is recorded. As in the Melbourne walking comparison, a reading counts as passing the residual rule when its residual is positive.</p>
+<p>All four markers had a positive residual at every frame of the history in 866 of the 917 forecasts. Every scored forecast passed the residual rule at both ends of the 100 milliseconds it was scored on, for the markers it followed. <a href="https://www.c3d.org/HTML/Documents/3dpointresiduals.htm">How C3D records residuals</a>.</p>
 <details>
-  <summary>How the eight forecasts were compared</summary>
-  <p>Replay finds a similar stretch in the recent camera history and borrows the movement that followed it. The speed estimate extends the last 50 milliseconds of change. These two reference methods use only the camera. We fitted ridge and attention three ways each, with cameras alone, with the latest force, and with the one-second-shifted force. The fitted models had the same architecture within a family. The camera-only versions received zeros in the two force channels.</p>
-  <p>We average absolute errors within each person and give every person equal weight in the average. The 90th percentile marks the start of the largest tenth of errors across all scored forecasts. Each difference compares methods on the same forecast windows. The 95% intervals come from resampling people 5,000 times while keeping each person’s two results together. These intervals apply to each comparison separately.</p>
+  <summary>How the errors and the ranges were calculated</summary>
+  <p>An error is the size of a miss: the difference between the forecast change and the change the cameras recorded, counted the same whether the forecast was too high or too low. Each person’s errors were averaged first, and then the seven personal averages were averaged. Every person therefore counts equally, however many forecasts they contributed.</p>
+  <p>The 90th percentile comes from putting all scored forecasts of a method in order of error. It marks where the largest tenth of errors begins.</p>
+  <p>Each change in the second table compares two methods on exactly the same forecast moments. Its 95% interval comes from resampling. A new group of seven is drawn at random from the seven people, with repeats allowed, and the change is worked out again for that group. Doing this 5,000 times gives 5,000 versions of the change, and the interval covers the middle 95% of them. Each person’s two results, one for each method in the comparison, always stay together. Each interval belongs to its own comparison only.</p>
 </details>
-<p>Walking recordings by Tomislav Baček and colleagues. The Melbourne source dataset, version 1, is released under CC BY 4.0.</p>
+<p>The walking recordings are by Tomislav Baček and colleagues. The Melbourne source dataset, version 1, is released under the CC BY 4.0 licence.</p>
 <p><a href="results.json" download>Download aggregate results</a> · <a href="https://doi.org/10.26188/24288265.v1">Source dataset</a> · <a href="https://doi.org/10.1038/s41597-024-03444-4">Recording methods</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Source licence</a></p>
 </main>
 <script>
