@@ -47,6 +47,10 @@ function update() {
   const select=byId("path");
   byId("plot-title").textContent=select.selectedOptions[0].textContent;
   byId("sample").textContent=select.value==="custom"?"Entered path":"Invented path";
+  for (const row of document.querySelectorAll("#observed [data-method]")) {
+    const hide = row.dataset.method !== byId("estimate").value;
+    if (row.hidden !== hide) row.hidden = hide;
+  }
   draw();
 }
 function populate(){byId("coordinates").value=path.map(p=>p.join(", ")).join("\n");}

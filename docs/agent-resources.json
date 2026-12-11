@@ -400,7 +400,7 @@
         "@type": "EntryPoint",
         "httpMethod": "GET",
         "urlTemplate": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/benchmarks/area2-hand-force/next-spike/model.json",
-        "contentType": "application/json"
+        "contentType": "text/plain"
       }
     },
     {
@@ -439,7 +439,7 @@
         "@type": "EntryPoint",
         "httpMethod": "GET",
         "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/membrane-force-offline.zip",
-        "contentType": "application/zip"
+        "contentType": "application/x-zip-compressed"
       }
     },
     {
@@ -453,6 +453,84 @@
         "httpMethod": "GET",
         "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/membrane-force/README.txt",
         "contentType": "text/plain"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#wrist-range",
+      "identifier": "wrist-range",
+      "name": "Wrist forecast and error circle",
+      "description": "Try an invented wrist path or enter eleven positions in millimetres. Change the radius rule while the predicted point stays fixed.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/wrist-range/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#wrist-range-simple",
+      "identifier": "wrist-range-simple",
+      "name": "Read the wrist forecast example",
+      "description": "Follow a reach and compare the fraction of measured wrist positions inside the circle at three forecast times.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/wrist-range/simple.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#wrist-range-technical",
+      "identifier": "wrist-range-technical",
+      "name": "Read the wrist forecast methods",
+      "description": "Check the optical models, calibration data, trial weighting and limits of the two-person comparison.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/wrist-range/technical.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#wrist-range-results",
+      "identifier": "wrist-range-results",
+      "name": "Read wrist forecast measurements and scores",
+      "description": "Get the aggregate scores and coverage intervals for the recorded reaches. The timing groups use elapsed time since switch release.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/wrist-range/results.json",
+        "contentType": "application/json"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#wrist-range-interface",
+      "identifier": "wrist-range-interface",
+      "name": "Use the optical wrist forecast in a program",
+      "description": "Find the model files, input order, units, output fields, source identifier and reuse terms.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/wrist-range/agent-resources.json",
+        "contentType": "application/json"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#wrist-range-offline",
+      "identifier": "wrist-range-offline",
+      "name": "Download the wrist forecast for offline use",
+      "description": "Extract the folder and open index.html or use the launcher for your operating system. The package includes both study guides.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/wrist-range/NeuroTranslate-wrist-range.zip",
+        "contentType": "application/x-zip-compressed"
       }
     }
   ]

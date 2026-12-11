@@ -1,7 +1,7 @@
 {
   "title": "Planar wrist forecast and calibrated error circle",
   "data": "10.6084/m9.figshare.13377506.v2",
-  "unit": "mm except coverage fractions and counts",
+  "unit": "Distances, radii and losses are in millimetres. Times and forecast horizons are in milliseconds. Coverage and differences in coverage are fractions. Sample sizes are counts.",
   "assessment": "Two previously assessed people. Sparse intersection of recorded issues from 50 original trials each. Equal issues per trial in each trial mean, equal trials per person, equal people. 4,000 paired intact-trial bootstrap samples within each person.",
   "common_issues": {
     "P7": 143,
@@ -7693,5 +7693,193 @@
       }
     },
     "native_test": false
+  },
+  "timing": {
+    "description": "Forecast start times in milliseconds after switch release, rounded to the nearest millisecond. Each reach contributes at most once per row. The same reach can appear in several rows. Each person has equal weight. The measured wrist position follows about 100 ms later.",
+    "target": 0.8,
+    "methods": {
+      "motion": "Ten earlier positions",
+      "constant": "One fixed radius",
+      "speed": "Last 20 ms of travel",
+      "dense_motion": "Positions, trained on more examples"
+    },
+    "format": "Coverage arrays give the fraction inside, followed by its 2.5th and 97.5th percentiles from 4,000 whole-trial resamples within each person. The same format applies to the paired change in fractions. Models, calibration and the two people stay fixed.",
+    "samples": [
+      {
+        "start_ms_rounded": [
+          92,
+          94
+        ],
+        "forecasts": 91,
+        "people": {
+          "P7": {
+            "total": 44,
+            "inside": {
+              "motion": 32,
+              "constant": 32,
+              "speed": 32,
+              "dense_motion": 32
+            }
+          },
+          "P8": {
+            "total": 47,
+            "inside": {
+              "motion": 29,
+              "constant": 30,
+              "speed": 29,
+              "dense_motion": 29
+            }
+          }
+        },
+        "coverage": {
+          "motion": [
+            0.6721470019342359,
+            0.573482833655706,
+            0.7630560928433269
+          ],
+          "constant": [
+            0.6827852998065764,
+            0.5841392649903288,
+            0.7722437137330754
+          ],
+          "speed": [
+            0.6721470019342359,
+            0.573482833655706,
+            0.7630560928433269
+          ],
+          "dense_motion": [
+            0.6721470019342359,
+            0.573482833655706,
+            0.7630560928433269
+          ]
+        }
+      },
+      {
+        "start_ms_rounded": [
+          293,
+          307
+        ],
+        "forecasts": 99,
+        "people": {
+          "P7": {
+            "total": 49,
+            "inside": {
+              "motion": 36,
+              "constant": 42,
+              "speed": 41,
+              "dense_motion": 41
+            }
+          },
+          "P8": {
+            "total": 50,
+            "inside": {
+              "motion": 40,
+              "constant": 45,
+              "speed": 43,
+              "dense_motion": 43
+            }
+          }
+        },
+        "coverage": {
+          "motion": [
+            0.7673469387755103,
+            0.6771428571428572,
+            0.8483673469387756
+          ],
+          "constant": [
+            0.8785714285714286,
+            0.8083673469387755,
+            0.9391836734693877
+          ],
+          "speed": [
+            0.8483673469387756,
+            0.7773418367346939,
+            0.9187755102040815
+          ],
+          "dense_motion": [
+            0.8483673469387756,
+            0.7773418367346939,
+            0.9187755102040815
+          ]
+        }
+      },
+      {
+        "start_ms_rounded": [
+          493,
+          517
+        ],
+        "forecasts": 100,
+        "people": {
+          "P7": {
+            "total": 50,
+            "inside": {
+              "motion": 44,
+              "constant": 46,
+              "speed": 46,
+              "dense_motion": 46
+            }
+          },
+          "P8": {
+            "total": 50,
+            "inside": {
+              "motion": 47,
+              "constant": 47,
+              "speed": 47,
+              "dense_motion": 47
+            }
+          }
+        },
+        "coverage": {
+          "motion": [
+            0.9099999999999999,
+            0.85,
+            0.96
+          ],
+          "constant": [
+            0.9299999999999999,
+            0.88,
+            0.97
+          ],
+          "speed": [
+            0.9299999999999999,
+            0.88,
+            0.97
+          ],
+          "dense_motion": [
+            0.9299999999999999,
+            0.88,
+            0.97
+          ]
+        }
+      }
+    ],
+    "paired_late_minus_early": {
+      "trials": {
+        "P7": 44,
+        "P8": 47
+      },
+      "coverage": {
+        "motion": [
+          0.23911992263056092,
+          0.12693423597678918,
+          0.3505802707930368
+        ],
+        "constant": [
+          0.25120889748549324,
+          0.1419245647969052,
+          0.36049323017408125
+        ],
+        "speed": [
+          0.2618471953578337,
+          0.15256286266924565,
+          0.3725822050290135
+        ],
+        "dense_motion": [
+          0.2618471953578337,
+          0.15256286266924565,
+          0.3725822050290135
+        ]
+      }
+    }
   }
 }

@@ -3,7 +3,8 @@
     python tools/read_project_resource.py
     python tools/read_project_resource.py NeuroTranslation
     python tools/read_project_resource.py NeuroTranslation turning-lift-results
-    python tools/read_project_resource.py Papers-and-Publications brain2body-simple > paper.pdf
+    python tools/read_project_resource.py Papers-and-Publications brain2body-simple > paper.html
+    python tools/read_project_resource.py Papers-and-Publications brain2body-simple-pdf > paper.pdf
 
 Each run reads the current catalog. To list another file, add a ReadAction to
 the project's agent-resources.json. Keep its identifier stable if the address

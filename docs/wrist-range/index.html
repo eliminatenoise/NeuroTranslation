@@ -36,9 +36,43 @@
 <button type="button" disabled id="apply">Plot these positions</button><p id="message" role="status"></p>
 </details>
 </section></div>
-<section class="study"><h2>Circle coverage on recorded reaches</h2>
-<p>The version using ten earlier positions drew a circle with an average radius of <strong>10.59 mm</strong>. It contained the later wrist position at <strong>78.7%</strong> of the sampled times, after giving each trial and each of the two people equal weight. Adding features from the five-pass NeuroTranslate 0.1 model widened the circle to <strong>15.15 mm</strong> and raised coverage to <strong>87.8%</strong>. It scored worse on the measure that balances missed positions against unnecessarily wide circles.</p>
-<p>The page runs the movement-only models locally. The three preset paths are invented examples. A measured future position is available only for the original study. <a href="simple.html">Read the comparison</a>.</p>
+<section class="study" aria-labelledby="recorded"><h2 id="recorded">Coverage on recorded reaches</h2>
+<p>Two people made 50 reaches each. We checked 290 forecasts against the recorded wrist positions. All four methods fell short of the 80% target at the earliest sample.</p>
+<p>Choose a radius method above to compare the same reaches. Changing the path only changes the example in the plot.</p>
+<div class="timing">
+<p class="key"><span>Time after switch release</span><span><i></i>80% target</span></p>
+<div aria-live="polite" aria-atomic="true" id="observed"><div data-method="motion">
+<p class="method"><strong>Ten earlier positions</strong><span>78.7% overall</span><span>Mean radius 10.59 mm</span></p>
+<ul class="ranges">
+<li><span class="stamp">92–94 ms <small>91 forecasts</small></span><span class="rail" aria-hidden="true" style="--low:57.34828%;--span:18.95733%;--value:67.21470%"><i></i></span><span class="reading"><strong>67.2%</strong><small>57.3–76.3%</small></span></li>
+<li><span class="stamp">293–307 ms <small>99 forecasts</small></span><span class="rail" aria-hidden="true" style="--low:67.71429%;--span:17.12245%;--value:76.73469%"><i></i></span><span class="reading"><strong>76.7%</strong><small>67.7–84.8%</small></span></li>
+<li><span class="stamp">493–517 ms <small>100 forecasts</small></span><span class="rail" aria-hidden="true" style="--low:85.00000%;--span:11.00000%;--value:91.00000%"><i></i></span><span class="reading"><strong>91.0%</strong><small>85.0–96.0%</small></span></li>
+</ul></div>
+<div data-method="constant" hidden>
+<p class="method"><strong>One fixed radius</strong><span>83.3% overall</span><span>Mean radius 11.53 mm</span></p>
+<ul class="ranges">
+<li><span class="stamp">92–94 ms <small>91 forecasts</small></span><span class="rail" aria-hidden="true" style="--low:58.41393%;--span:18.81044%;--value:68.27853%"><i></i></span><span class="reading"><strong>68.3%</strong><small>58.4–77.2%</small></span></li>
+<li><span class="stamp">293–307 ms <small>99 forecasts</small></span><span class="rail" aria-hidden="true" style="--low:80.83673%;--span:13.08163%;--value:87.85714%"><i></i></span><span class="reading"><strong>87.9%</strong><small>80.8–93.9%</small></span></li>
+<li><span class="stamp">493–517 ms <small>100 forecasts</small></span><span class="rail" aria-hidden="true" style="--low:88.00000%;--span:9.00000%;--value:93.00000%"><i></i></span><span class="reading"><strong>93.0%</strong><small>88.0–97.0%</small></span></li>
+</ul></div>
+<div data-method="speed" hidden>
+<p class="method"><strong>Last 20 ms of travel</strong><span>82.0% overall</span><span>Mean radius 11.04 mm</span></p>
+<ul class="ranges">
+<li><span class="stamp">92–94 ms <small>91 forecasts</small></span><span class="rail" aria-hidden="true" style="--low:57.34828%;--span:18.95733%;--value:67.21470%"><i></i></span><span class="reading"><strong>67.2%</strong><small>57.3–76.3%</small></span></li>
+<li><span class="stamp">293–307 ms <small>99 forecasts</small></span><span class="rail" aria-hidden="true" style="--low:77.73418%;--span:14.14337%;--value:84.83673%"><i></i></span><span class="reading"><strong>84.8%</strong><small>77.7–91.9%</small></span></li>
+<li><span class="stamp">493–517 ms <small>100 forecasts</small></span><span class="rail" aria-hidden="true" style="--low:88.00000%;--span:9.00000%;--value:93.00000%"><i></i></span><span class="reading"><strong>93.0%</strong><small>88.0–97.0%</small></span></li>
+</ul></div>
+<div data-method="dense_motion" hidden>
+<p class="method"><strong>Positions, trained on more examples</strong><span>82.0% overall</span><span>Mean radius 10.76 mm</span></p>
+<ul class="ranges">
+<li><span class="stamp">92–94 ms <small>91 forecasts</small></span><span class="rail" aria-hidden="true" style="--low:57.34828%;--span:18.95733%;--value:67.21470%"><i></i></span><span class="reading"><strong>67.2%</strong><small>57.3–76.3%</small></span></li>
+<li><span class="stamp">293–307 ms <small>99 forecasts</small></span><span class="rail" aria-hidden="true" style="--low:77.73418%;--span:14.14337%;--value:84.83673%"><i></i></span><span class="reading"><strong>84.8%</strong><small>77.7–91.9%</small></span></li>
+<li><span class="stamp">493–517 ms <small>100 forecasts</small></span><span class="rail" aria-hidden="true" style="--low:88.00000%;--span:9.00000%;--value:93.00000%"><i></i></span><span class="reading"><strong>93.0%</strong><small>88.0–97.0%</small></span></li>
+</ul></div></div>
+<p class="note">Each dot shows the share of forecasts that contained the measured position about 100 ms later. Lines show 95% intervals from resampling these two people’s reaches. The scale runs from 0 to 100%.</p>
+</div>
+<p>Each person counts equally. A reach can appear in all three rows. For the overall figure, we averaged the forecasts within each reach first. <a href="technical.html#timing">Check the counts and intervals</a>.</p>
+<p>In a separate comparison, adding five-pass NeuroTranslate 0.1 features to the ten-position rule widened the average radius from 10.59 to 15.15 mm. Coverage rose from 78.7% to 87.8%, but the wider circle scored worse once we counted the space it left unused. <a href="simple.html#size">How the score works</a>.</p>
 <p class="links"><a id="download" href="NeuroTranslate-wrist-range.zip" download>Download the offline wrist forecast</a><a href="credits.html">Sources and reuse</a></p>
 </section></main>
 </body></html>
