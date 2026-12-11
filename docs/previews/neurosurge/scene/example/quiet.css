@@ -907,3 +907,70 @@ html[data-ns-short-tray] #ns-game-links summary::-webkit-details-marker { displa
   gap: 0;
 }
 #ns-app[data-ns-compact-touch] .ns-limbs-chip .ns-limbs-name { white-space: normal; }
+
+/* Group the limb buttons above the menu labels and keep the right side open for the inward hand. */
+html[data-ns-short-tray] { container: ns-short-viewport / inline-size; }
+
+@container ns-short-viewport (max-width: 17rem) {
+  html[data-ns-short-tray] body { --ns-label-height: max(44px, 1.35rem); }
+  html[data-ns-short-tray] body #ns-game-links.preview-note,
+  html[data-ns-short-tray] body:has(#ns-device-touch:not([hidden])) #ns-game-links.preview-note {
+    grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr);
+    left: max(4px, env(safe-area-inset-left));
+    right: max(4px, env(safe-area-inset-right));
+    bottom: calc(max(2px, env(safe-area-inset-bottom)) + 46px);
+    width: auto;
+    max-width: none;
+    height: var(--ns-label-height);
+  }
+  #ns-game-links #ns-game-menu, #ns-game-links #ns-device-toggle {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+  html[data-ns-short-tray] #ns-game-links #ns-game-menu > summary, html[data-ns-short-tray] #ns-game-links #ns-device-toggle {
+    height: var(--ns-label-height);
+    min-height: 44px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    padding-inline: 1px;
+    overflow-wrap: anywhere;
+  }
+  html[data-ns-short-tray] #ns-app[data-ns-compact-touch] .ns-limbs {
+    left: max(4px, env(safe-area-inset-left));
+    bottom: calc(max(2px, env(safe-area-inset-bottom)) + 48px + var(--ns-label-height)) !important;
+    right: auto;
+    width: min(64%, 206px);
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+  }
+  #ns-touch-options:not([hidden]) {
+    grid-template-columns: repeat(auto-fit, minmax(min(5.4rem, 100%), 1fr));
+    inset-block-end: calc(100% + 50px + var(--ns-label-height));
+    max-height: max(44px, calc(100dvh - 110px - var(--ns-label-height)));
+  }
+}
+
+@container ns-short-viewport (max-width: 10.5rem) {
+  #ns-touch-options:not([hidden]) {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  }
+  #ns-device-touch[data-compact-tray] #ns-touch-options button {
+    height: auto;
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@container ns-short-viewport (max-width: 9.6rem) {
+  html[data-ns-short-tray] body { --ns-label-height: max(44px, 2.15rem); }
+}
+@container ns-short-viewport (max-width: 9.5rem) {
+  #ns-touch-options:not([hidden]) { grid-template-columns: 1fr; }
+}
+
+#ns-app[data-ns-compact-touch] .ns-limbs-key { min-height: 0; padding-block: 0; line-height: 1; }
+#ns-app[data-ns-compact-touch] .ns-limbs-name { line-height: 1.05; }
+
+@media (max-width: 319px) {
+  #ns-device-touch[data-compact-tray] button[data-control="activate"] { padding-inline: 0; }
+}
