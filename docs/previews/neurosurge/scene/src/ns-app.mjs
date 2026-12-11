@@ -8400,7 +8400,30 @@ export function start(params = {}) {
     obj.addEventListener(type, fn, opts);
     pageListeners.push([obj, type, fn, opts]);
   };
-  const releaseCompactTouchLayout = bindCompactTouchLayout(view, doc.getElementById?.('ns-device-touch'), listen);
+  const tutorialPanel = doc.getElementById?.('ns-device-touch');
+  const releaseCompactTouchLayout = bindCompactTouchLayout(view, tutorialPanel, listen);
+  const tutorialMore = doc.getElementById?.('ns-touch-more');
+  const guideButtonSelectors = {
+    panel: '#ns-device-toggle', more: '#ns-touch-more', aim: '[data-look-pad]',
+    in: '[data-hold="back"]', side: '[data-hold="left"], [data-hold="right"]',
+    depth: '[data-hold="back"], [data-hold="forward"]',
+    carry: '[data-hold="grip"], [data-hold="back"], [data-hold="forward"]',
+    view: '[data-control="view"]', info: '[data-control="info"]', pause: '[data-control="pause"]'
+  };
+  function tutorialOptions() {
+    if (!touchTutorial || !tutorialPanel) return { touch: touchTutorial };
+    const folded = tutorialMore && !tutorialMore.hidden && tutorialMore.getAttribute('aria-expanded') !== 'true';
+    return { touch: true, touchLayout: tutorialPanel.hidden ? 'closed' : folded ? 'compact' : 'open' };
+  }
+  let markedAction = '', markedButtons = [];
+  function guideButtons(key = '') {
+    if (key === markedAction) return;
+    for (const button of markedButtons) button.removeAttribute('data-ns-next-control');
+    markedAction = key;
+    const scope = key === 'panel' ? doc : tutorialPanel;
+    markedButtons = guideButtonSelectors[key] ? Array.from(scope?.querySelectorAll?.(guideButtonSelectors[key]) || []) : [];
+    for (const button of markedButtons) button.setAttribute('data-ns-next-control', '');
+  }
   shell?.setGuideTouch(touchTutorial);
   function setGuideTouch(touch) {
     if (touch === touchTutorial) return;
@@ -11220,6 +11243,16 @@ export function start(params = {}) {
           if (keyed && innerL) T = pts.end.slice();
           // (for checks, qa().limbs.lastSolve: on frames of the keys, what the left hand's step did)
           if (keyed) {
+            // Anchor the next pointer movement to the wrist the player just placed.
+            // Otherwise releasing a direction restores the old aim target.
+            if (playerCamera && jointAim?.limb === limb && out.fit?.wristBodyM) {
+              jointAim.hand = null;
+              jointAim.opening = null;
+              jointAim.handPose = out.fit.wristBodyM.slice();
+              jointAim.pitch = jointAim.lastPitch = cs.pitch;
+              jointAim.yaw = jointAim.lastYaw = cs.yaw;
+              jointAim.lookMs = cs.lookMs ?? null;
+            }
             holdInfo = { limb, errorMm: Array.isArray(usedTarget) ? Math.round(Math.hypot(usedTarget[0] - pts.end[0], usedTarget[1] - pts.end[1], usedTarget[2] - pts.end[2]) * 10000) / 10 : null, inner: innerL,
               dbg: { keyed, carried, refused: holdDbg.refused || 0, shoulder: Boolean(out.fit && out.fit.clamped && out.fit.clamped.shoulder), depth: [Math.round(keepOutDepth(pts.end) * 1000), Array.isArray(usedTarget) ? Math.round(keepOutDepth(usedTarget) * 1000) : null], leftCut: holdDbg.leftCut || 0, leftWait: holdDbg.leftWait || 0 } };
             holdDbg.refused = 0;
@@ -15243,7 +15276,8 @@ export function start(params = {}) {
         // guideFloatSpot: off the brain and the drawn arrows; the usable view already excludes the information column /
         // band); with no clear spot it is not drawn. It goes back into the card GUIDE_COVER.clearFrames frames after
         // the brain has left its place (no flicker at the edge).
-        const guideNow = shellIsPlaying(shellState) ? NG.guideView(guide, simState.t, { touch: touchTutorial }) : null;
+        const guideNow = shellIsPlaying(shellState) ? NG.guideView(guide, simState.t, tutorialOptions()) : null;
+        guideButtons(guideNow?.visible && touchTutorial ? guideNow.touchTarget : '');
         const guidePoint = (world, label, color) => {
           const point = world && callScene('projectWorld', { cue: world })?.cue;
           return point?.visible ? { ...point, label, color } : null;
@@ -15732,6 +15766,7 @@ export function start(params = {}) {
     if (raf && typeof view.cancelAnimationFrame === 'function') view.cancelAnimationFrame(raf);
     raf = 0;
     if (unbind) { unbind(); unbind = null; }
+    guideButtons();
     releaseCompactTouchLayout?.();
     touchTurn?.dispose(); touchTurn = null;
     deviceInputs?.dispose();
@@ -16047,7 +16082,7 @@ export function start(params = {}) {
       headPacket: { loaded: headLoaded, note: headNote || null, packet: HEAD_PACKET_ID, conform: headConform },
       missingMuscles: { loaded: musclesLoaded, note: musclesNote || null, packet: MISSING_MUSCLES_PACKET_ID, sheathOpened: plainCopy(sheathOpened) }, chestFlattened: plainCopy(chestFlattened), bellyClosed: plainCopy(bellyClosed), bodyBulk: plainCopy({ body: bodyBulked, arm: armBulked, swell: swellState }),
       arrowInput: { ...plainCopy(arrowInput), events: plainCopy(arrowEvents), targets: [...ARROW_INPUT_TARGETS] },
-      guide: (() => { try { const t = simState && Number.isFinite(simState.t) ? simState.t : 0; return { ...NG.guideView(guide, t, { touch: touchTutorial }), done: NG.goalsDone(guide), hidden: guide.hidden === true, current: NG.currentGoal(guide) }; } catch { return null; } })(),
+      guide: (() => { try { const t = simState && Number.isFinite(simState.t) ? simState.t : 0; return { ...NG.guideView(guide, t, tutorialOptions()), done: NG.goalsDone(guide), hidden: guide.hidden === true, current: NG.currentGoal(guide) }; } catch { return null; } })(),
       reducedMotion: (() => { try { return typeof view.matchMedia === 'function' ? view.matchMedia('(prefers-reduced-motion: reduce)').matches : null; } catch { return null; } })(),
       brainFrame: (() => {
         const f = out && out.brainFrame;

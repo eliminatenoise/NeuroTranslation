@@ -974,3 +974,16 @@ html[data-ns-short-tray] { container: ns-short-viewport / inline-size; }
 @media (max-width: 319px) {
   #ns-device-touch[data-compact-tray] button[data-control="activate"] { padding-inline: 0; }
 }
+
+/* A recessed keyline points to a control without moving its hit area or replacing keyboard focus. */
+#ns-device-touch button[data-ns-next-control]:not(:active):not([aria-pressed="true"]),
+#ns-game-links #ns-device-toggle[data-ns-next-control]:not(:active) {
+  box-shadow: inset 0 0 0 2px #ffdf88, inset 0 -5px 0 #ffdf88;
+  color: #fff6cf;
+}
+@media (forced-colors: active) {
+  #ns-device-touch button[data-ns-next-control], #ns-game-links #ns-device-toggle[data-ns-next-control] {
+    outline: 2px solid Highlight;
+    outline-offset: -5px;
+  }
+}

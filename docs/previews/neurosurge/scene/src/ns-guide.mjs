@@ -393,9 +393,11 @@ export function guideView(state, now = 0, opts = GUIDE_OPTIONS) {
   if (s.hidden || s.paused) return base;
   if (id === null) {
     const shown = isNum(s.finishedAt) && nowOf(now) - s.finishedAt < o.finishS;
-    const finished = s.tutorial && o.touch === true ? GUIDE.touchGoals.finished : GUIDE.finished;
+    const end = o.touchLayout === 'closed' ? GUIDE.touchGoals.donePanel :
+      o.touchLayout === 'compact' ? GUIDE.touchGoals.morePause : GUIDE.touchGoals.finished;
+    const finished = s.tutorial && o.touch === true ? end : GUIDE.finished;
     return { ...base, visible: shown, text: shown ? finished : '', line: shown ? finished : '',
-      ...(shown && s.tutorial && o.touch === true ? { touchPrompt: finished } : {}) };
+      ...(shown && s.tutorial && o.touch === true ? { touchPrompt: finished, touchTarget: o.touchLayout === 'closed' ? 'panel' : o.touchLayout === 'compact' ? 'more' : 'pause' } : {}) };
   }
   let text = s.tutorial ? (GUIDE.tutorialGoals[id] ?? GUIDE.goals[id]) : GUIDE.goals[id];
   if (id === 'moveHand' && s.axes.x !== s.axes.z) text = s.axes.z ? GUIDE.partial.moveHandNeedX : GUIDE.partial.moveHandNeedZ;
@@ -414,6 +416,7 @@ export function guideView(state, now = 0, opts = GUIDE_OPTIONS) {
   else if (id === 'mirror' && s.mirrorMoved === true) text = GUIDE.partial.mirrorNowArrows;
   const nice = isNum(s.flashUntil) && nowOf(now) < s.flashUntil;
   let touchPrompt = '';
+  let touchTarget = '';
   if (s.tutorial && o.touch === true) {
     touchPrompt = GUIDE.touchGoals[id] || '';
     if (id === 'lookStrip' && s.lookStill) touchPrompt = GUIDE.touchGoals.lookStripStill;
@@ -423,9 +426,25 @@ export function guideView(state, now = 0, opts = GUIDE_OPTIONS) {
     if (id === 'moveHand' && s.axes.x !== s.axes.z) {
       touchPrompt = s.axes.z ? GUIDE.touchGoals.moveHandNeedX : GUIDE.touchGoals.moveHandNeedZ;
     }
+    // Describe the next reachable action, including a folded row of phone controls.
+    if (id === 'aimJoint') touchTarget = s.view === 'third' ? 'view' : 'aim';
+    if (id === 'moveHand') {
+      touchTarget = s.axes.z ? 'side' : s.axes.x ? 'depth' : 'in';
+      if (touchTarget === 'in') touchPrompt = GUIDE.touchGoals.moveFirst;
+    }
+    if (id === 'thirdPerson') touchTarget = 'view';
+    if (id === 'readInfo') touchTarget = 'info';
+    if (id === 'dragBrain') touchTarget = 'carry';
+    if (touchTarget && o.touchLayout === 'closed') {
+      touchTarget = 'panel';
+      touchPrompt = GUIDE.touchGoals.showPanel;
+    } else if (o.touchLayout === 'compact') {
+      const cue = {side: GUIDE.touchGoals.moreSide, view: GUIDE.touchGoals.moreView, info: GUIDE.touchGoals.moreInfo}[touchTarget];
+      if (cue) { touchTarget = 'more'; touchPrompt = cue; }
+    }
     if (touchPrompt) text = touchPrompt;
   }
-  return { ...base, visible: true, text, line: guideLine(base.step, total, text, nice), nice, ...(touchPrompt ? { touchPrompt } : {}) };
+  return { ...base, visible: true, text, line: guideLine(base.step, total, text, nice), nice, ...(touchPrompt ? { touchPrompt, touchTarget } : {}) };
 }
 
 /** Hide the guide (Esc page "Hide the guide"). Progress is kept, and events still count while hidden. */
