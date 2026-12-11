@@ -22,11 +22,17 @@ function tell(message, failed=false) {
 function options(node, labels) {
   node.replaceChildren(...labels.map((label, index) => new Option(label, String(index))));
 }
-function showSeries() {
+function syncSave() {
+  const blocked = !record || el("run").disabled || el("value").validity.badInput;
+  el("save").disabled = blocked;
+  return !blocked;
+}
+function showSeries(editing=false) {
   const values = series().map(frame => frame[Number(el("channel").value)]);
   const unit = row().schema.input_units[Number(el("channel").value)];
   el("unit").textContent = unit ? "(" + unit + ")" : "";
-  el("value").value = values[Number(el("step").value)] ?? "";
+  if (!editing) el("value").value = values[Number(el("step").value)] ?? "";
+  syncSave();
   const canvas = el("plot"), ctx = canvas.getContext("2d");
   const w = canvas.width, h = canvas.height, pad = 13;
   ctx.clearRect(0, 0, w, h);
@@ -188,11 +194,11 @@ el("run").addEventListener("click",forecast);
 for(const id of ["candidate","channel","step"]) el(id).addEventListener("change",() => {el("run").disabled=false;showSeries();});
 el("value").addEventListener("input",() => {
   const field=el("value");
-  if (field.validity.badInput) {dirty();el("run").disabled=true;return;}
+  if (field.validity.badInput) {dirty();el("run").disabled=true;syncSave();return;}
   el("run").disabled=false;
   const value=field.value===""?null:Number(field.value);
   series()[Number(el("step").value)][Number(el("channel").value)]=value;
-  dirty();const position=field.value;showSeries();field.value=position;
+  dirty();showSeries(true);
 });
 el("upload").addEventListener("change",async e=>{
   const file=e.target.files[0];if(!file)return;
@@ -216,6 +222,7 @@ el("upload").addEventListener("change",async e=>{
   }catch(error){if(version===serial)tell(error.message+" The input was kept.",true);}
 });
 el("save").addEventListener("click",()=>{
+  if (!syncSave()) return;
   const a=document.createElement("a"), url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)+"\n"],{type:"application/json"}));
   a.href=url;a.download=task+"-input.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
