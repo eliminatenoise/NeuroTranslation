@@ -356,3 +356,86 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
     }
   };
 }
+
+/** Keep the five primary controls in place while short portrait phones show more actions. */
+export function bindCompactTouchLayout(view, panel, listen) {
+  const more = panel?.querySelector('#ns-touch-more');
+  const options = panel?.querySelector('#ns-touch-options');
+  const size = view.matchMedia?.('(min-width: 312px) and (max-width: 440px) and (orientation: portrait)');
+  if (!more || !options || !size) return null;
+
+  const primary = '[data-look-pad], [data-hold="forward"], [data-hold="back"], [data-control="activate"], [data-hold="grip"]';
+  const secondary = [...panel.querySelectorAll('.ns-device-motion button, .ns-device-actions button')].filter(button => !button.matches(primary));
+  const homes = secondary.map(button => {
+    const spot = panel.ownerDocument.createComment('touch control');
+    button.before(spot);
+    return spot;
+  });
+  const held = new Map();
+  let compact = false;
+  let deferredClose = false;
+  let disposed = false;
+
+  function expand(open) {
+    if (!open && [...held.values()].some(button => options.contains(button))) {
+      deferredClose = true;
+      return;
+    }
+    deferredClose = false;
+    options.hidden = !open;
+    more.setAttribute('aria-expanded', String(open));
+  }
+  function arrange() {
+    if (disposed || held.size || compact === size.matches) return;
+    const focused = panel.ownerDocument.activeElement;
+    compact = size.matches;
+    panel.toggleAttribute('data-compact-tray', compact);
+    panel.closest('.ns-app')?.toggleAttribute('data-ns-compact-touch', compact);
+    panel.ownerDocument.documentElement.toggleAttribute('data-ns-short-tray', compact);
+    more.hidden = !compact;
+    expand(false);
+    secondary.forEach((button, i) => compact ? options.append(button) : homes[i].after(button));
+    if (secondary.includes(focused)) (compact ? more : focused).focus({ preventScroll: true });
+    else if (!compact && focused === more) panel.querySelector('[data-look-pad]')?.focus({ preventScroll: true });
+  }
+  function released(key) {
+    if (!held.delete(key)) return;
+    if (deferredClose) expand(false);
+    arrange();
+  }
+  listen(panel, 'pointerdown', event => {
+    const button = event.target.closest?.('button');
+    if (button) held.set(event.pointerId, button);
+  }, true);
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    listen(view, type, event => released(event.pointerId), true);
+  }
+  listen(panel, 'keydown', event => {
+    const button = event.target.closest?.('button');
+    if (button && (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter')) held.set(event.code, button);
+  });
+  listen(view, 'keyup', event => released(event.code), true);
+  listen(view, 'blur', () => { held.clear(); expand(false); arrange(); });
+  listen(more, 'click', () => expand(options.hidden));
+  listen(view, 'keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden && !options.hidden && !panel.ownerDocument.querySelector('dialog[open]')) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      expand(false);
+      more.focus({ preventScroll: true });
+    }
+  }, true);
+  listen(size, 'change', arrange);
+  arrange();
+  return () => {
+    if (disposed) return;
+    disposed = true;
+    held.clear();
+    expand(false);
+    secondary.forEach((button, i) => { homes[i].after(button); homes[i].remove(); });
+    more.hidden = true;
+    panel.removeAttribute('data-compact-tray');
+    panel.closest('.ns-app')?.removeAttribute('data-ns-compact-touch');
+    panel.ownerDocument.documentElement.removeAttribute('data-ns-short-tray');
+  };
+}

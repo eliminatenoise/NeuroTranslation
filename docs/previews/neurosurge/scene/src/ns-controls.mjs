@@ -1070,7 +1070,7 @@ export function isPanelShortcut(event, code) {
   const cameraPanel = target?.closest?.('#ns-motion-camera:not([hidden])');
   if (cameraPanel) return target === cameraPanel || Boolean(target.closest('button:not(:disabled)'));
   if (insideGamePanel(target)) return false;
-  return !isPageControl(target) || Boolean(target?.closest?.('[data-ns-panel-shortcuts] button:not(:disabled)'));
+  return !isPageControl(target) || Boolean(target?.closest?.('[data-ns-panel-shortcuts] button:not(:disabled), #ns-game-menu > summary'));
 }
 
 

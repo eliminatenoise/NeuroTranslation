@@ -2132,7 +2132,7 @@ const ARM_SHAPE_GAIN = (() => { const L = BODY_SHAPE.limbs; if (!L || !L.on) ret
 export const FREE_HAND = Object.freeze({
   // Give the hand room beside the leg, with the thumb toward the midline.
   startBodyM: Object.freeze([-0.205, -0.379, -0.348].map(v => v * ARM_SHAPE_GAIN)),
-  openingBodyM: Object.freeze([-0.14, -0.16, -0.32].map(v => v * ARM_SHAPE_GAIN)),
+  openingBodyM: Object.freeze([-0.14, -0.10797111, -0.34108978].map(v => v * ARM_SHAPE_GAIN)),
   speedMps: 0.6, leadM: 0.02,
   freeBelowDeg: 35, acrossDeg: 135,
   behind: Object.freeze([[35, -120], [60, -90], [90, -40], [180, 0]].map(p => Object.freeze(p))),

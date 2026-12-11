@@ -50,3 +50,103 @@ html:not([data-ns-input="pointer"]) .ns-canvas:focus-visible { outline: 2px soli
 
 .preview-note > :is(a,button) { margin-inline-end: .28rem; }
 .preview-note > :is(a,button):focus-visible { outline: 2px solid #fff1bd; outline-offset: 2px; }
+
+/* Keep the running game clear. The native disclosure also works before the game starts. */
+#ns-game-links.preview-note,
+body:has(#ns-device-touch:not([hidden])) #ns-game-links.preview-note {
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  left: max(6px, env(safe-area-inset-left));
+  bottom: max(4px, env(safe-area-inset-bottom));
+  top: auto;
+  right: auto;
+  width: max-content;
+  max-width: calc(100% - 12px);
+  padding: 0;
+  overflow: visible;
+  opacity: 1;
+  color: #e5edf3;
+  font: 500 .8rem/1.25 system-ui, sans-serif;
+  white-space: normal;
+}
+#ns-game-links summary, #ns-game-links #ns-device-toggle {
+  box-sizing: border-box;
+  min-height: 38px;
+  margin: 0;
+  padding: .55em .7em;
+  border: 1px solid #53616d;
+  border-radius: .45rem;
+  background: #101a21f2;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+#ns-game-links summary { align-content: center; }
+#ns-game-links :is(summary, a, button):focus-visible {
+  outline: 3px solid #ffe29b;
+  outline-offset: -3px;
+}
+#ns-game-links .ns-menu-panel {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 0;
+  display: grid;
+  width: min(19rem, calc(100vw - 18px));
+  max-height: calc(var(--ns-menu-room, 65vh) - env(safe-area-inset-top));
+  box-sizing: border-box;
+  padding: .65rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #607381;
+  border-radius: .65rem;
+  background: #111d25;
+  color: #f0f5f7;
+  box-shadow: 0 4px 18px #0008;
+}
+#ns-game-links .ns-menu-panel p { margin: 0 0 .45rem; }
+#ns-game-links .ns-product-kind { font-weight: 700; }
+#ns-game-links .ns-menu-panel :is(button,a) {
+  display: flex;
+  align-items: center;
+  min-height: 2.15rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: .3rem .45rem;
+  border: 0;
+  color: #cae8fa;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+}
+#ns-game-links .ns-menu-panel [hidden] { display: none; }
+#ns-game-links #ns-sequence-status:empty { display: none; }
+#ns-game-links #ns-sequence-status:not(:empty) {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 5px);
+  max-width: min(19rem, 85vw);
+  width: max-content;
+  padding: .3rem .45rem;
+  background: #101a21f2;
+}
+#ns-game-links:has(details[open]) #ns-sequence-status { position: static; max-width: 8rem; }
+@media (pointer: coarse) {
+  #ns-game-links summary, #ns-game-links #ns-device-toggle, #ns-game-links .ns-menu-panel :is(button,a) { min-height: 44px; }
+}
+
+@media (min-width: 700px) and (min-aspect-ratio: 6/5) {
+  #ns-game-links.preview-note,
+  body:has(#ns-device-touch:not([hidden])) #ns-game-links.preview-note {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+#ns-game-links > details, #ns-game-links > #ns-device-toggle {
+  min-width: 0;
+  max-width: calc((100vw - 18px) / 2);
+  white-space: normal;
+}

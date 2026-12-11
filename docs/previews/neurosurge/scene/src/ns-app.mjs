@@ -73,7 +73,7 @@ import { rightHandTargets } from './camera/hand-pose.mjs';
 import { isBodySelection } from './camera/limb-pose.mjs';
 import { createControls, bindDom, CONTROL_CODES, MOVE_CODES, moveKeyNumber, AREA_CODES, areaKeyDir, LOOK_CODES, VIEW_CODE, DETAIL_CODE, isPanelShortcut } from './ns-controls.mjs';
 import { bindTouchTurn } from './ns-touch-turn.mjs';
-import { bindDeviceControls } from './ns-device-controls.mjs';
+import { bindCompactTouchLayout, bindDeviceControls } from './ns-device-controls.mjs';
 import { walkQuietStep, walkUiEvent, AREA_WALK_QUIET, bindFocusRing } from './ns-look-calm.mjs'; // 22 November 2026 (LOOK2)
 import {
   loadAssets, validateManifest, boneInputs, compartmentDirections, SEGMENT_OF, MUSCLE_OF, BRAIN, ATTRIBUTION,
@@ -4471,7 +4471,18 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
     // ns-arm wasdWristDeg (WASD_WRIST_SYNERGY; the sideways term follows the forearm turn); `wristReach` is the on/off
     // switch (WASD_WRIST / wristReachDeg stay exported for the round-2 tests).
     // (the free hand: the wrist's share comes from the shoulder-to-hand distance, FREE_HAND.wrist)
-    const wristDeg = !wristReach ? 0 : freeIn ? clamp(FREE_HAND.wrist.degPerM * (Math.hypot(handWant[0], handWant[1], handWant[2]) - FREE_HAND.wrist.refM), -FREE_HAND.wrist.maxDeg, FREE_HAND.wrist.maxDeg) + 0 : wasdWristDeg(base, rotationReq);
+    const handDistance = freeIn ? Math.hypot(...handWant) : 0;
+    const manualWrist = freeIn && !freeIn.cameraArm && !freeIn.cameraHand;
+    const fold = manualWrist ? clamp((.24 - handDistance) / .13, 0, 1) : 0;
+    const wristDrive = Math.max(drives.wrist_flexion || 0, drives.wrist_extension || 0);
+    const wristFlexion = 35 * fold * fold * (3 - 2 * fold) * (1 - clamp(wristDrive, 0, 1));
+    const reachWrist = !wristReach ? 0 : freeIn ?
+      clamp(FREE_HAND.wrist.degPerM * (handDistance - FREE_HAND.wrist.refM),
+        -FREE_HAND.wrist.maxDeg, FREE_HAND.wrist.maxDeg) : wasdWristDeg(base, rotationReq);
+    // The reach posture only uses the flexion left by the player's wrist command.
+    const freeReachWrist = manualWrist ? reachWrist * (1 - clamp(wristDrive, 0, 1)) : reachWrist;
+    const room = Math.max(0, WRIST_LIMITS_DEG[1] - (pose0.joints.wrist_flex + freeReachWrist));
+    const wristDeg = freeReachWrist + (wristReach ? Math.min(wristFlexion, room) : 0);
     let pose = wristDeg !== 0 && pose0.joints && Number.isFinite(pose0.joints.wrist_flex)
       ? { ...pose0, joints: { ...pose0.joints, wrist_flex: pose0.joints.wrist_flex + wristDeg } } : pose0;
 
@@ -6505,6 +6516,7 @@ export function createShell({ doc, root, text = SHELL_TEXT, settings = SETTINGS_
   const contextReload = button('ns-shell-secondary', context, text.reload, 'reload');
   contextReload.hidden = true;
   const toast = el('div', 'ns-shell-toast', root, text.freeLookHint);
+  const menuHint = doc.getElementById?.('ns-menu-hint');
   toast.setAttribute('role', 'status');
   toast.hidden = true;
   let toastSpotKey = '', toastRaisePx = 0; // R558: placeToast (FOOT_LINE: how far the hint stands above the page's foot line)
@@ -6635,7 +6647,8 @@ export function createShell({ doc, root, text = SHELL_TEXT, settings = SETTINGS_
   function renderToast(s) {
     const t = shellToastText(s, { dragLook, touch: touchGuide, cursorLook:current.cursorLook });
     if (t && toast.textContent !== t) toast.textContent = t;
-    show(toast, t !== '');
+    if (menuHint) setText(menuHint, t);
+    show(toast, t !== '' && (!menuHint || (s.lockFailed && t === text.lockRefused)));
   }
   function render(s) {
     if (!s) return;
@@ -8386,6 +8399,7 @@ export function start(params = {}) {
     obj.addEventListener(type, fn, opts);
     pageListeners.push([obj, type, fn, opts]);
   };
+  const releaseCompactTouchLayout = bindCompactTouchLayout(view, doc.getElementById?.('ns-device-touch'), listen);
   shell?.setGuideTouch(touchTutorial);
   function setGuideTouch(touch) {
     if (touch === touchTutorial) return;
@@ -8449,10 +8463,31 @@ export function start(params = {}) {
   }, { capture: true, passive: true });
   const activityDialog = doc.getElementById?.('ns-activity-map');
   const activityOpen = doc.getElementById?.('ns-activity-open');
+  const gameMenu = doc.getElementById?.('ns-game-menu');
+  if (gameMenu) {
+    const trigger = gameMenu.querySelector('summary');
+    const close = () => { gameMenu.open = false; };
+    listen(view, 'pointerdown', event => {
+      if (gameMenu.open && !gameMenu.contains(event.target)) close();
+    }, { capture: true, passive: true });
+    listen(gameMenu, 'click', event => {
+      if (event.target.closest?.('.ns-menu-panel a, .ns-menu-panel button')) close();
+    });
+    listen(view, 'keydown', event => {
+      if (gameMenu.open && event.key === 'Escape' && !doc.querySelector('dialog[open]')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        close();
+        trigger.focus({ preventScroll: true });
+      }
+    }, true);
+  }
   const footer = activityOpen?.closest('.preview-note');
   const reserveFooter = () => {
     if (!footer) return;
-    const clearance = Math.ceil(view.innerHeight - footer.getBoundingClientRect().top + 8);
+    const top = footer.getBoundingClientRect().top;
+    if (gameMenu) footer.style.setProperty('--ns-menu-room', `${Math.max(0, Math.floor(top) - 13)}px`);
+    const clearance = Math.ceil(view.innerHeight - top + 8);
     infoRoot()?.style.setProperty('--ns-preview-tools-bottom', `${clearance}px`);
   };
   const footerResize = footer && typeof view.ResizeObserver === 'function' ? new view.ResizeObserver(reserveFooter) : null;
@@ -8698,6 +8733,7 @@ export function start(params = {}) {
     if (raf && typeof view.cancelAnimationFrame === 'function') view.cancelAnimationFrame(raf);
     raf = 0;
     if (unbind) { unbind(); unbind = null; }
+    releaseCompactTouchLayout?.();
     touchTurn?.dispose(); touchTurn = null;
     deviceInputs?.dispose();
     if (unRing) { unRing(); unRing = null; }
@@ -15695,6 +15731,7 @@ export function start(params = {}) {
     if (raf && typeof view.cancelAnimationFrame === 'function') view.cancelAnimationFrame(raf);
     raf = 0;
     if (unbind) { unbind(); unbind = null; }
+    releaseCompactTouchLayout?.();
     touchTurn?.dispose(); touchTurn = null;
     deviceInputs?.dispose();
     if (unRing) { unRing(); unRing = null; }

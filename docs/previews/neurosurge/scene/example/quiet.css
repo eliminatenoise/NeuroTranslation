@@ -749,3 +749,161 @@ button.ns-prompt-skip:focus-visible { outline: 2px solid currentColor; border-ra
     padding: 3px 6px;
   }
 }
+@media (max-width: 640px) and (orientation: portrait) {
+  .ns-app:is(:has(.ns-device-touch:not([hidden])), [data-ns-compact-touch])[data-ns-read="read"] {
+    --ns-portrait-feedback-height: clamp(40px, 7.5dvh, 64px);
+    --ns-portrait-feedback-top: max(4px, env(safe-area-inset-top));
+  }
+
+  .ns-app:is(:has(.ns-device-touch:not([hidden])), [data-ns-compact-touch])[data-ns-read="read"] .ns-infopanel[data-mode="region"] {
+    top: var(--ns-portrait-feedback-top);
+    right: var(--ns-touch-right, max(8px, env(safe-area-inset-right)));
+    bottom: auto;
+    left: var(--ns-touch-left, max(8px, env(safe-area-inset-left)));
+    width: auto;
+    max-height: var(--ns-portrait-feedback-height) !important;
+    padding: 4px 8px;
+  }
+
+  .ns-app:is(:has(.ns-device-touch:not([hidden])), [data-ns-compact-touch])[data-ns-read="read"]:has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-prompt:not([hidden]) {
+    top: max(var(--ns-touch-safe-top, 8px), calc(var(--ns-portrait-feedback-top) + var(--ns-portrait-feedback-height) + 4px));
+    max-height: clamp(72px, 13dvh, 108px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .ns-app:is(:has(.ns-device-touch:not([hidden])), [data-ns-compact-touch])[data-ns-read="read"] .ns-infopanel[data-mode="region"] .ns-infopanel-rows:not([hidden]) {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: 2px 6px;
+    margin: 2px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .ns-app:is(:has(.ns-device-touch:not([hidden])), [data-ns-compact-touch])[data-ns-read="read"] .ns-infopanel[data-mode="region"] .ns-infopanel-rows :is(dt, dd) {
+    margin: 0;
+    padding: 0;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 400px) and (max-height: 659px) and (orientation: portrait) {
+  .ns-app:is(:has(.ns-device-touch:not([hidden])), [data-ns-compact-touch])[data-ns-read="read"]:has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-prompt-count {
+    padding: 3px 7px;
+  }
+  .ns-app:is(:has(.ns-device-touch:not([hidden])), [data-ns-compact-touch])[data-ns-read="read"]:has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-prompt-words {
+    padding: 3px 7px 0;
+    line-height: 1.17;
+  }
+  .ns-app:is(:has(.ns-device-touch:not([hidden])), [data-ns-compact-touch])[data-ns-read="read"]:has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-prompt-skip {
+    padding: 1px 7px 3px;
+    line-height: 1.15;
+  }
+}
+
+/* A compact screen keeps the movement, activation and grip controls on one fixed row. */
+#ns-device-touch[data-compact-tray]:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(44px, 1fr)) minmax(54px, 1.2fr) repeat(2, minmax(44px, 1fr));
+  grid-template-rows: 44px;
+  align-content: end;
+  gap: 4px;
+  top: auto;
+  bottom: calc(var(--ns-touch-floor, 56px) - 2px);
+  left: max(6px, env(safe-area-inset-left));
+  right: max(6px, env(safe-area-inset-right));
+  width: auto;
+  height: auto;
+  pointer-events: none;
+}
+#ns-device-touch[data-compact-tray] :is(.ns-device-motion, .ns-device-actions) { display: contents; }
+#ns-device-touch[data-compact-tray] button {
+  position: static;
+  inset: auto;
+  grid-column: auto;
+  grid-row: auto;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 2px;
+  pointer-events: auto;
+}
+#ns-touch-more { color: #fff; background: #25313a; border: 1px solid #8a969f; border-radius: 5px; }
+#ns-touch-options:not([hidden]) {
+  position: absolute;
+  inset: auto 0 calc(100% + 50px) auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(4.5rem, 100%), 1fr));
+  gap: 4px;
+  width: 100%;
+  max-height: 50dvh;
+  box-sizing: border-box;
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid #657582;
+  border-radius: 7px;
+  background: #101b23;
+  pointer-events: auto;
+}
+#ns-device-touch :is(#ns-touch-more, #ns-touch-options)[hidden] { display: none; }
+#ns-touch-more[aria-expanded="true"] { border-color: #ffe39b; }
+#ns-touch-options button { color: #fff; background: #25313a; border: 1px solid #8495a1; border-radius: 4px; font: inherit; }
+#ns-device-touch :is(#ns-touch-more, #ns-touch-options button):focus-visible { outline: 3px solid #ffe29b; outline-offset: -3px; }
+#ns-device-touch[data-compact-tray] .ns-device-motion [data-look-pad] { grid-column: auto; }
+/* On a short portrait screen, the primary row and the chooser occupy the bottom 92px. */
+#ns-device-touch[data-compact-tray]:not([hidden]) { bottom: max(2px, env(safe-area-inset-bottom)); }
+html[data-ns-short-tray] body #ns-game-links.preview-note,
+html[data-ns-short-tray] body:has(#ns-device-touch:not([hidden])) #ns-game-links.preview-note {
+  left: max(4px, env(safe-area-inset-left));
+  right: auto;
+  bottom: calc(max(2px, env(safe-area-inset-bottom)) + 46px);
+  width: min(37%, 8.5rem);
+  height: 44px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(44px, 1fr));
+  align-items: stretch;
+  gap: 2px;
+}
+html[data-ns-short-tray] #ns-game-links :is(summary, #ns-device-toggle) {
+  height: 44px;
+  min-height: 44px;
+  padding: 2px;
+  line-height: 1.08;
+  font-size: .75rem;
+  text-align: center;
+}
+html[data-ns-short-tray] #ns-game-links summary {
+  display: grid;
+  align-content: center;
+  list-style: none;
+}
+html[data-ns-short-tray] #ns-game-links summary::-webkit-details-marker { display: none; }
+#ns-app[data-ns-compact-touch] .ns-limbs {
+  left: auto;
+  right: max(4px, env(safe-area-inset-right));
+  bottom: calc(max(2px, env(safe-area-inset-bottom)) + 46px) !important;
+  top: auto;
+  width: calc(100% - min(37%, 8.5rem) - max(4px, env(safe-area-inset-left)) - max(4px, env(safe-area-inset-right)) - 4px);
+  height: 44px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(44px, 1fr));
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  transform: none;
+}
+#ns-app[data-ns-compact-touch] .ns-limbs-chip {
+  box-sizing: border-box;
+  min-width: 44px;
+  width: 100%;
+  min-height: 44px;
+  height: 44px;
+  padding: 1px;
+  gap: 0;
+}
+#ns-app[data-ns-compact-touch] .ns-limbs-chip .ns-limbs-name { white-space: normal; }
