@@ -30,7 +30,7 @@ The avatar holds the last angle for a knee the camera can no longer track. Track
 
 When the browser lists another camera and omits the selected device, **Start camera** is disabled for that choice. A blank list keeps the previous choices. Selecting another camera or reconnecting the same one leaves capture off until you select **Start camera**.
 
-The game checks WebGL inside its pose worker. Where that context is unavailable, a page on the same site uses the same MediaPipe weights and sends the game the resulting pose estimates. Frames stay on the device. The fallback page has camera and microphone access disabled. The main game requests video after Start camera and releases the camera and tracker on Stop camera. Recorded video and timed pictures can use the fallback without opening a camera. Tracking speed depends on the browser and graphics hardware.
+The game checks WebGL inside its pose worker. Where that context is unavailable, a page on the same site uses the same MediaPipe weights and sends the game the resulting pose estimates. Frames stay on the device. The fallback page has camera and microphone access disabled. The main game requests video after Start camera and releases the camera and tracker on Stop camera. Recorded video and timed pictures can use the fallback without opening a camera. The left-arm tracker estimates a direction and an elbow angle. When the arm leaves view or capture stops, manual control starts from the hand position the game last drew. Tracking speed depends on the browser and graphics hardware.
 
 The optional WebAssembly kernel draws each eligible opaque triangle in one call. Ordinary Canvas drawing remains available. In matched desktop WebKit camera tests, median Lite frame time fell from 187 to 139 ms at 780 × 1,560 pixels. The 95th percentile fell from 282 to 207 ms. These tests used recorded input on Linux. Physical mobile Safari remains untested.
 
@@ -182,7 +182,7 @@ The operating theatre has tiled walls, round observation windows, a surgical lam
 
 Press **E** to switch between first person and the outside view. Both retain the same scale for a given viewport. The information cards and limb buttons use the space available on the screen.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-grip-and-more-20261211/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-grip-and-more-20261211/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-handoff-20261211/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-handoff-20261211/NeuroSurge-Full.zip)
 
 ## Input and movement
 

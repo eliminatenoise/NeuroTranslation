@@ -4544,7 +4544,8 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
       // other way then answers at once. (Not while a motor area holds the elbow elsewhere along the line.)
       // (20 November 2026, night, R3 / a shoulder movement never moves the kept place: freeHandKeptPlace)
       // (TRUNK_RIDE: while the hand is drawn behind its place the kept place is the place asked, not where it is drawn)
-      const rel = targetWrist ? fit.handBodyM : ride && ride.lagging ? (handWant.every((v, i) => v === hand0.rel[i]) ? hand0.rel : freeHandInRange(handWant, fit.reachM).handBodyM) : freeHandKeptPlace(fit, hand0.rel, handWant, swing);
+      // Camera tracking prescribes the elbow angle as well as the bearing. Resume from the hand position that fit produced.
+      const rel = targetWrist || freeIn.cameraArm ? fit.handBodyM : ride && ride.lagging ? (handWant.every((v, i) => v === hand0.rel[i]) ? hand0.rel : freeHandInRange(handWant, fit.reachM).handBodyM) : freeHandKeptPlace(fit, hand0.rel, handWant, swing);
       handMoved = rel.map((v, i) => v - hand0.rel[i]);
       handNext = { rel, side, wristRel: fit.wristBodyM, ...(ride ? { ride: ride.state } : {}) };
       // Record the customary reaching wrist in this rig's own coordinates.
