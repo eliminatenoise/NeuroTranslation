@@ -636,6 +636,64 @@
         "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/frames/results.json",
         "contentType": "application/json"
       }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#shared-motion",
+      "identifier": "shared-motion",
+      "name": "Try NeuroTranslate 0.0 in your browser",
+      "description": "The first example uses invented wrist positions. See how many centimetres the model expects the wrist to be from its last position a quarter of a second later. Choose Save offline copy to keep the viewer. Your browser needs JavaScript and Web Crypto.",
+      "object": {
+        "@type": "WebApplication",
+        "url": "https://eliminatenoise.github.io/NeuroTranslation/shared-motion/",
+        "usageInfo": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/models/neurotranslate-browser/NOTICE.md",
+        "softwareHelp": {
+          "@type": "CreativeWork",
+          "url": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/docs/shared-motion/README.md"
+        }
+      },
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/shared-motion/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#grasp-load",
+      "identifier": "grasp-load",
+      "name": "Compare finger movement and grip force",
+      "description": "Choose a recorded grasp. Set Time ahead to 300 ms, then select Reveal later measurements to check the forecasts for finger bends and fingertip forces.",
+      "object": {
+        "@type": "WebApplication",
+        "url": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grasp-load/",
+        "usageInfo": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grasp-load/sources.html"
+      },
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/grasp-load/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#pressure-pad",
+      "identifier": "pressure-pad",
+      "name": "Compare a camera forecast with pressure pad readings",
+      "description": "Choose a recorded action and a camera view. Under Forecast inputs, select Camera images. Select Reveal later measurement to check the predicted load in newtons.",
+      "object": {
+        "@type": "WebApplication",
+        "url": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/pressure-pad/",
+        "usageInfo": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/pressure-pad/credits.html"
+      },
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/pressure-pad/",
+        "contentType": "text/html"
+      }
     }
   ]
 }
