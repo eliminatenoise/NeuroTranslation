@@ -398,8 +398,10 @@ function discOffsets(r) {
  *  - now(): a clock in ms for the frame's budget.
  */
 export function createBrainCue(rules = BRAIN_CUE) {
-  let place = null, search = null, waitUntil = -1, viewSeen = null;
+  let place = null, search = null, waitUntil = -1, viewSeen = null, stepKey = null;
   const give = { x: 0, y: 0 }, words = {};
+  // Sample narrow gaps more closely on phones. Keep the full clearance and frame budgets.
+  const portrait = { ...rules, gridMinPx: 10, gridFrac: 1 / 36 };
   const stats = { searches: 0, picks: 0, found: 0, lost: 0, none: 0, roomy: false, searchPicks: 0, searchFrames: 0 };
   let used = 0, t0 = 0, clock = null;
   const spent = () => used >= rules.maxPicks || (used >= rules.minPicks && clock !== null && clock() - t0 >= rules.msPerFrame);
@@ -414,8 +416,7 @@ export function createBrainCue(rules = BRAIN_CUE) {
     return Boolean(b && b.clear);
   };
   // the place is taken when, picked afresh in this frame, it is the brain with the ring's own room
-  const take = (input, c, roomy) => {
-    const hit = ask(input, c.x, c.y);
+  const take = (input, c, roomy, hit = ask(input, c.x, c.y)) => {
     if (!hit || !roomAt(input, c.x, c.y, rules.ringRoomPx)) return false;
     let local = null;
     try { local = Array.isArray(hit.point) ? input.toLocal(hit.point) : null; } catch { local = null; }
@@ -427,7 +428,7 @@ export function createBrainCue(rules = BRAIN_CUE) {
   };
   function runSearch(input) {
     if (!search) {
-      search = { list: brainCueGrid({ width: input.width, height: input.height, anchor: input.anchor, busy: input.busy, rules }), i: 0, stage: 0, plain: true, spare: [], spareAt: -1, pass: 0, picks: 0, startedAt: input.frame };
+      search = { list: brainCueGrid({ width: input.width, height: input.height, anchor: input.anchor, busy: input.busy, rules: input.touchStep ? portrait : rules }), i: 0, stage: 0, plain: true, spare: [], spareAt: -1, pass: 0, picks: 0, startedAt: input.frame };
       stats.searches++;
     }
     const Q = search;
@@ -440,6 +441,14 @@ export function createBrainCue(rules = BRAIN_CUE) {
         if (!clearOfBoxes(c.x, c.y, rules.ringPx, input.keepOut, rules.padPx) || (typeof input.maybe === 'function' && input.maybe(c.x, c.y) === false)) { Q.i++; continue; }
         const hit = ask(input, c.x, c.y);
         if (!hit) { Q.i++; continue; }
+        // On portrait touch screens a plain centre and a clear label
+        // suffice once all eight points around the ring hit the brain.
+        // Reuse the centre hit from this frame. No extra room is claimed.
+        if (input.touchStep && hit.plain === true && used + 8 <= rules.maxPicks && wordsClear(input, c.x, c.y)) {
+          if (take(input, c, false, hit)) return true;
+          Q.i++;
+          continue;
+        }
         Q.plain = hit.plain !== false; Q.stage = 1;
         continue;
       }
@@ -480,6 +489,9 @@ export function createBrainCue(rules = BRAIN_CUE) {
       if (!rules.on || !input || !(input.width > 0 && input.height > 0) || typeof input.pick !== 'function' || typeof input.project !== 'function' || typeof input.toLocal !== 'function' || !fin(input.frame)) return null;
       used = 0; clock = typeof input.now === 'function' ? input.now : null; t0 = clock ? clock() : 0;
       const view = `${input.width}x${input.height}|${input.view || ''}`, hold = input.hold === true;
+      const lastStep = stepKey;
+      stepKey = input.touchStep || null;
+      if (stepKey !== lastStep) { search = null; waitUntil = -1; viewSeen = null; }
       if (input.away === true) { viewSeen = null; search = null; return null; }
       if (place) {
         let p = null;
@@ -510,7 +522,7 @@ export function createBrainCue(rules = BRAIN_CUE) {
       return p && fin(p.x) && fin(p.y) ? out(p) : out(place);
     },
     /** Forgets the place (the cue is not shown): the next step searches afresh. */
-    reset() { place = null; search = null; waitUntil = -1; viewSeen = null; },
+    reset() { place = null; search = null; waitUntil = -1; viewSeen = null; stepKey = null; },
     /** For checks: { placed, searching, ...counts }. */
     state() { return { placed: Boolean(place), searching: Boolean(search), ...stats }; }
   };

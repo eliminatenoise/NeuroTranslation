@@ -215,8 +215,9 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     }
     cameraSelect.value = selected;
     updateCameraChooser();
-    updateStartAvailability();
     const unavailable = selectedCameraUnavailable();
+    if (unavailable && document.activeElement === startButton) cameraSelect.focus({preventScroll:true});
+    updateStartAvailability();
     if (!current && wasUnavailable !== unavailable) {
       status.textContent = unavailable ? SELECTED_CAMERA_UNAVAILABLE : beforeStart();
     }
@@ -595,7 +596,9 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     if (forecastButton) forecastButton.hidden=active || sourceMode!=='camera' || Boolean(fileInput.files?.length || pictureFiles.files?.length);
     button.textContent = active ? (pictures ? 'Stop tracking' : recorded ? 'Stop video' : 'Stop camera') : 'Dismiss';
     if (focusStop) button.focus({preventScroll:true});
-    if (focusStart || focusAfterCameraLoss) startButton.focus({preventScroll:true});
+    if (focusStart || focusAfterCameraLoss) {
+      (startButton.disabled ? cameraSelect : startButton).focus({preventScroll:true});
+    }
     videoSave.hidden = !recorded || (!active && !videoTake?.hasSamples);
     videoSave.disabled = !videoTake?.hasSamples;
     videoSaveStatus.hidden = !recorded;
@@ -736,7 +739,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   }
 
   async function start() {
-    if (disposed || current) return;
+    if (disposed || current || document.hidden) return;
     if (take?.playing) { stop(); return; }
     if (selectedCameraUnavailable()) {
       show(SELECTED_CAMERA_UNAVAILABLE, false);
@@ -1014,8 +1017,12 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
     // A visible permission prompt may move focus without leaving the tab.
     if (document.hidden || video.srcObject) failed(current, CAMERA_AWAY);
   }
-  function hide() {
-    if (!document.hidden) return;
+  function onVisibilityChange() {
+    if (!document.hidden) {
+      // Device changes can go unreported while this tab is hidden. Never restart capture here.
+      refreshCameras();
+      return;
+    }
     clearVideoTake();
     clearPictureTake();
     stopUnfocusedCamera();
@@ -1037,7 +1044,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
   }
   window.addEventListener('blur', stopUnfocusedCamera);
   window.addEventListener('pagehide', forget);
-  document.addEventListener('visibilitychange', hide);
+  document.addEventListener('visibilitychange', onVisibilityChange);
   return {
     openBodyPose() {
       if (disposed || current || take?.playing) return false;
@@ -1134,7 +1141,7 @@ export function createCameraCapture({ onPose, onArmPose, openForecast, returnFoc
       navigator.mediaDevices?.removeEventListener?.('devicechange', refreshCameras);
       window.removeEventListener('blur', stopUnfocusedCamera);
       window.removeEventListener('pagehide', forget);
-      document.removeEventListener('visibilitychange', hide);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       panel?.remove();
     }
   };

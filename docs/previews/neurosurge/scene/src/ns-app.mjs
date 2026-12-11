@@ -10694,6 +10694,10 @@ export function start(params = {}) {
             const r = canvas.getBoundingClientRect();
             const top = doc.elementFromPoint(r.left + x * r.width / width, r.top + y * r.height / height);
             if (top !== canvas || usableArrowHitAt(x, y) !== null) return false;
+            // A phone control can cover the bottom of the square while its centre still hits the arm.
+            for (const dx of [-9, 9]) for (const dy of [-9, 9]) {
+              if (doc.elementFromPoint(r.left + (x + dx) * r.width / width, r.top + (y + dy) * r.height / height) !== canvas) return false;
+            }
           }
           const it = itemFromTargets(targetsAt(x, y));
           return Boolean(it && it.target === 'limb' && it.limb === limb);
@@ -15561,6 +15565,7 @@ export function start(params = {}) {
               try { const bb = sceneFn('bodyScreenBoxes') ? callScene('bodyScreenBoxes') : null; if (bb && bb.own) brainCueBusy.push(bb.own); if (bb && bb.mirror) brainCueBusy.push(bb.mirror); } catch { /* no boxes: every place is tried by its distance */ }
               if (showJointAim) { const jy = ((1 - LIMB_AIM_Y_NDC) / 2) * size.height; brainCueJoint.x0 = size.width / 2 - 64; brainCueJoint.x1 = size.width / 2 + 64; brainCueJoint.y0 = jy - 36; brainCueJoint.y1 = jy + 36; brainCueKeep.push(brainCueJoint); }
               const at = brainCue.step({ frame: frames, width: size.width, height: size.height, view: camPose.firstPerson ? 'eye' : 'outside',
+                touchStep: touchTutorial && size.width <= 500 && size.width < size.height ? step : null,
                 anchor: (() => { const c = guidePoint(out.brainTransform.pivotWorld, ''); return c ? { x: c.x * size.width, y: c.y * size.height } : null; })(),
                 pick: (x, y) => { const T = targetsAt(x, y), f = T && !T.arrow ? T.front : null; return f && f.item === 'brain' && (f.kind === 'glass' || f.kind === 'outline') && Array.isArray(f.point) ? { brain: true, point: f.point, plain: !f.part } : null; },
                 maybe: sceneFn('brainCoversRect') ? (x, y) => callScene('brainCoversRect', { x0: x - 1, y0: y - 1, x1: x + 1, y1: y + 1 }) === true : null,
