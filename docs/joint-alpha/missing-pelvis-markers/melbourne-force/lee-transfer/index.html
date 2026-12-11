@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Three frozen Melbourne camera models and an earlier-stride reference forecast pelvis movement on a new group of Lee treadmill walkers.">
-<title>Does treadmill force help on a new group of walkers? · NeuroTranslation</title>
+<title>Lee treadmill transfer test · Simple · NeuroTranslation</title>
 <style>
 :root{color-scheme:light;color:#18362d;background:#f8faf5;font:17px/1.6 system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0}
 main{max-width:58rem;margin:auto;padding:clamp(1.25rem,4vw,2.7rem) 1rem 4rem}
 nav{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1.4rem;font-size:.85rem}
+nav[aria-label="Study editions"]{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 nav a:first-child{font-weight:700}a{color:#1a4f42;text-underline-offset:.2em}
 :focus-visible{outline:3px solid #18614e;outline-offset:3px}
 p{max-width:72ch;margin:.55rem 0 .8rem}.intro{font-size:1.08rem}
@@ -32,12 +33,17 @@ details{margin:1rem 0}summary{font-weight:690;cursor:pointer}
   <a href="../">Melbourne treadmill force comparison</a>
   <a href="#forecast-errors">Forecast errors</a>
 </nav>
-<h1>Does treadmill force help on a new group of walkers?</h1>
-<p class="intro">A force plate measures how hard a foot pushes against the treadmill. We tested whether that reading helps predict how far markers on the pelvis will rise or fall 100 milliseconds later. We kept the models fitted in Melbourne fixed and tried them on a new group of walkers recorded by Lee and Lee.</p>
-<p>Adding the latest total force lowered average error from <strong>2.79 to 2.49 mm</strong> for all four pelvis markers and raised it from <strong>2.62 to 2.74 mm</strong> for the rear pair. All four intervals for the main comparisons include zero. The test fell short of the rule for a consistent gain.</p>
+<nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+<h1>Lee treadmill transfer test</h1>
+<p>Simple</p>
+<p class="intro">Under each belt of a treadmill, a force plate measures how hard the foot pushes down. The <a href="../">Melbourne treadmill force comparison</a> found that adding the latest force reading helped a model forecast how far markers on the pelvis, the ring of bone at the hips, would rise or fall over the next 100 milliseconds. Those forecasts were tested on walkers whose recordings had already been studied. This page asks whether the help carries over to new people.</p>
+<p>To find out, the models built in Melbourne were kept exactly as they were and used on 11 new walkers, recorded by Chang June Lee and Jung Keun Lee. Nothing in the models was retrained on these new recordings.</p>
+<p>For forecasts of all four pelvis markers, adding the latest total force lowered the average miss from <strong>2.79 mm to 2.49 mm</strong>. For forecasts of the two rear markers, it raised the average miss from <strong>2.62 mm to 2.74 mm</strong>. The uncertainty range of every one of the four main comparisons includes zero, so none of these changes is clear. The test was judged by a rule for a consistent gain, and the result fell short of it.</p>
 <section class="result" aria-labelledby="forecast-errors">
-  <h2 id="forecast-errors">How far did the forecasts miss?</h2>
+  <h2 id="forecast-errors">Forecast errors on the new walkers</h2>
   <p class="support">11 new people · 1,441 matched forecasts per marker target</p>
+  <p>Each forecast predicts how much the average height of the markers changes over the next 100 milliseconds. Its error is the size of the miss: the difference between the forecast and the change the cameras recorded, counted the same whether the forecast was too high or too low. The table gives the average error of each method. Every method was scored on the same 1,441 moments for each set of markers: 131 moments from each of the 11 people. The shaded cell marks the lowest average in each column.</p>
+  <p>The first three rows are the three camera models fitted in Melbourne. The camera-only ridge model multiplies each recent camera reading by a weight learned in Melbourne and adds up the results. The second model also receives the latest total force, and the third receives total force from one second earlier. The last row is a reference method that needs no fitting: it looks back for an earlier stretch of walking that resembles the present one and borrows the movement that followed it.</p>
   <table class="forecast">
     <caption>Average absolute error in millimetres</caption>
     <thead><tr><th scope="col">Method</th><th scope="col">All four markers</th><th scope="col">Rear pair</th></tr></thead>
@@ -45,28 +51,31 @@ details{margin:1rem 0}summary{font-weight:690;cursor:pointer}
   </table>
 </section>
 <section class="result" aria-labelledby="paired-comparisons">
-  <h2 id="paired-comparisons">What did the latest force add?</h2>
-  <p>A negative change means a smaller error with the latest force. Each comparison uses the same forecasts and people.</p>
+  <h2 id="paired-comparisons">Change with the latest force</h2>
+  <p>Each change is the average miss with the latest force minus the average miss of the version it is compared with. A negative change means a smaller miss with the latest force. Each comparison uses the same forecasts and the same people.</p>
+  <p>Each change comes with a 95% interval, a range worked out by resampling the 11 people, as explained at the end of this page. If the whole range lies below zero, the latest force lowered the miss in this test. If the range includes zero, these data cannot tell whether the force helped or harmed.</p>
   <table class="paired">
     <caption>Change in average error, in millimetres</caption>
     <thead><tr><th scope="col">Marker target and comparison</th><th scope="col">Change</th><th scope="col">95% interval</th></tr></thead>
     <tbody><tr><th scope="row">All four markers · vs camera only</th><td>−0.30</td><td>−0.69 to +0.06</td></tr><tr><th scope="row">All four markers · vs shifted force</th><td>−0.20</td><td>−0.70 to +0.19</td></tr><tr><th scope="row">Rear pair · vs camera only</th><td>+0.12</td><td>−0.18 to +0.43</td></tr><tr><th scope="row">Rear pair · vs shifted force</th><td>+0.03</td><td>−0.35 to +0.36</td></tr></tbody>
   </table>
-  <p>The rule set before scoring required at least eight people and all four intervals below zero. Eleven people met the support requirement. The intervals spanned zero for both marker targets and both comparisons.</p>
+  <p>The rule for this test, set before the forecasts were scored, had two parts. At least eight people had to meet the support requirement, which asks for at least 105 matched forecasts per person for each set of markers. And all four ranges in the table had to lie wholly below zero. All eleven people met the support requirement, with 131 matched forecasts each. But all four ranges include zero, for both sets of markers and both comparisons, so the rule was not met. The 0.30 mm drop for all four markers is therefore not counted as a successful transfer.</p>
 </section>
-<h2>What carried over from Melbourne?</h2>
-<p>Melbourne put its two treadmill belts side by side. The Lee study put one belt in front of the other. We added the two calibrated vertical force readings to give the models one total load in either layout. The three fitted models used cameras alone, cameras plus the latest total force, or cameras plus total force from one second earlier. Replaying a similar stretch of earlier movement gave a fourth reference forecast. <a href="../">Melbourne treadmill force comparison</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13572550/">Lee recording methods</a>.</p>
-<h2>What was available before the forecast?</h2>
-<p>The Lee study filled gaps in its camera trajectories before export. A position stored at an earlier time can therefore carry information from later camera images. All 66,000 marker values in the tested segments were marked available, and all had a zero reconstruction residual. The file leaves open which of these positions the cameras saw before gap filling. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13572550/">Lee data preparation</a> · <a href="https://www.c3d.org/HTML/Documents/3dpointresiduals.htm">C3D reconstruction residuals</a>.</p>
-<p>The force readings were bounded on the stored clock. The latest force group ended before the last camera reading used for each forecast. The results describe a test on exported files. Forecasting from unfilled camera readings and measuring when data arrive in a live system are separate tests.</p>
+<h2>Models carried over from Melbourne</h2>
+<p>The two treadmills were built differently. In Melbourne the two belts ran side by side. In the Lee study one belt sat in front of the other. To give the models an input that means the same thing on both treadmills, the two plates’ calibrated readings of vertical force were added together into one total load.</p>
+<p>The three fitted models received the camera readings alone, the camera readings plus the latest total force, or the camera readings plus total force from one second earlier. The one-second-earlier version checks whether the timing of the force matters. Replaying a similar stretch of earlier movement gave a fourth forecast for reference. The numbers each model learned in Melbourne, called its weights, were not changed for the Lee recordings. <a href="../">Melbourne treadmill force comparison</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13572550/">Lee recording methods</a>.</p>
+<h2>Camera information available before each forecast</h2>
+<p>When a camera system loses sight of a marker for a moment, the missing stretch of its path can be filled in afterwards from the positions before and after it. The Lee study filled such gaps before releasing its files. A position stored for an earlier moment can therefore contain information from camera images taken later. A forecast is meant to use only the past, so this matters.</p>
+<p>All 66,000 marker values in the tested stretches of the recordings were marked as available. The camera files also keep a second number beside each position, called the reconstruction residual, and it was zero for every one of these values. The files do not say which positions the cameras actually saw and which were filled in. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13572550/">Lee data preparation</a> · <a href="https://www.c3d.org/HTML/Documents/3dpointresiduals.htm">C3D reconstruction residuals</a>.</p>
+<p>The force readings were limited using the clock stored in the files: the latest group of force readings always ended before the last camera reading that the forecast used. These results describe a test on the released files. Two other tests remain separate: forecasting from camera readings that were never gap-filled, and measuring when data arrive in a live system.</p>
 <details>
   <summary>How the forecasts and scores were calculated</summary>
-  <p>We set aside one recording to check the file and force calibration. All 11 planned test recordings contributed 131 matched forecasts per marker target. The walkers’ recorded task was treadmill walking at 4 km/h. We used a 15-second span starting 20 seconds into the recording. The first forecast waited for the history needed by the one-second control.</p>
-  <p>Each forecast used 80 camera readings through its last recorded frame at 100 frames per second. We added the two vertical loads at each force sample, then averaged groups of ten earlier samples. The target was the measured change in average marker height ten camera frames later.</p>
-  <p>We averaged absolute errors within each person, then gave every person equal weight. To estimate the intervals, we resampled people 5,000 times and kept each person’s paired comparisons together.</p>
-  <p>The summed-force model was developed on seven already-studied Melbourne walkers. In those reused development folds, mean error went from 2.54 to 2.07 mm for all four markers and from 2.72 to 2.28 mm for the rear pair. The Lee test used the frozen Melbourne weights.</p>
+  <p>One recording was set aside to check that the files were read correctly and that the force calibration was right. All 11 planned test recordings then contributed 131 matched forecasts for each set of markers. The walkers walked on the treadmill at 4 kilometres per hour. From each recording, a 15-second stretch starting 20 seconds in was used. The first forecast in each stretch waited until there was enough earlier history for the one-second-earlier version.</p>
+  <p>Each forecast looked at the last 80 camera readings, taken at 100 frames per second, so 0.8 seconds of walking. Each force plate stored 1,000 readings per second, ten for every camera frame. At each force reading the two plates’ vertical loads were added together, and then groups of ten earlier readings were averaged. The target was the measured change in the average marker height ten camera frames, or 100 milliseconds, later.</p>
+  <p>The errors were averaged for each person first, and then every person was given equal weight. Each 95% interval comes from resampling: a new group of 11 is drawn at random from the 11 people, with repeats allowed, and the change is worked out again. This was done 5,000 times, and the interval covers the middle 95% of the results. Each person’s two results in a comparison always stayed together.</p>
+  <p>The model that adds the two plates together was developed on the seven Melbourne walkers, who had already been studied. On those people, in the reused development test, the average error went from 2.54 mm with the cameras alone to 2.07 mm with the latest total force for all four markers, and from 2.72 mm to 2.28 mm for the rear pair. With force from one second earlier it was 2.56 mm and 2.75 mm. The Lee test used the Melbourne weights unchanged. The Melbourne page reports a different model, which received the two plates as separate inputs; its figures with the latest force (2.24 mm and 2.46 mm) belong to that model and are not the same as these.</p>
 </details>
-<p>Walking recordings by Chang June Lee and Jung Keun Lee. Their dataset is released under CC BY 4.0. The Melbourne recordings are by Tomislav Baček and colleagues.</p>
+<p>The walking recordings are by Chang June Lee and Jung Keun Lee, and their dataset is released under the CC BY 4.0 licence. The Melbourne recordings are by Tomislav Baček and colleagues.</p>
 <p><a href="results.json" download>Download aggregate results</a> · <a href="https://doi.org/10.5281/zenodo.19632046">Lee dataset</a> · <a href="https://doi.org/10.26188/24288265.v1">Melbourne dataset</a> · <a href="https://doi.org/10.1038/s41597-024-03444-4">Melbourne recording methods</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Dataset licence</a></p>
 </main></body>
 </html>
