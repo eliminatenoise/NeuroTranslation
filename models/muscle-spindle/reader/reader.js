@@ -94,6 +94,7 @@
   function stop(){
     if(timer!==null){clearInterval(timer);timer=null;}
     $('play').textContent='Play';
+    $('forecast-counts').setAttribute('aria-live','polite');
   }
   function set(i){$('cursor').value=String(Math.min(rows.length-1,Math.max(0,i)));render();}
   $('cursor').max=String(rows.length-1);$('cursor').value='0';
@@ -105,6 +106,7 @@
     if(timer!==null){stop();return;}
     if(+$('cursor').value>=rows.length-1)set(0);
     $('play').textContent='Pause';
+    $('forecast-counts').setAttribute('aria-live','off');
     timer=setInterval(()=>{set(+$('cursor').value+1);if(+$('cursor').value===rows.length-1)stop();},100);
   };
   document.querySelectorAll('input[name=mode]').forEach(el=>el.onchange=()=>{stop();mode=el.value;render();});
