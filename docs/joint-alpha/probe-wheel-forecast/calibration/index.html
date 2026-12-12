@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An experimental NeuroTranslation report on adjusting wheel-turn forecasts as completed trials become available.">
-  <title>Can a wheel forecast learn from its last guess? · NeuroTranslation</title>
+  <title>Wheel forecasts that learn from completed trials · Simple · NeuroTranslation</title>
   <style>
     :root { color-scheme: light; font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #203538; background: #f5f6f2; }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; }
     main { width: min(50rem, calc(100% - 2rem)); margin: 1.7rem auto 3rem; }
     nav { margin-bottom: 1rem; }
+    nav[aria-label="Study editions"] { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     a { color: #075d52; text-underline-offset: .2em; }
     :is(a, summary):focus-visible { outline: 3px solid #a43b12; outline-offset: 3px; }
     header { border-top: .35rem solid #1b4647; padding-top: 1rem; }
@@ -45,14 +46,17 @@
   <main>
     <nav aria-label="Parent page"><a href="../">Back to the wheel forecast</a></nav>
     <header>
-      <h1>Can a wheel forecast learn from its last guess?</h1>
-      <p class="lead">A mouse hears a beep and can turn a wheel. Fifty milliseconds later, we predict whether the wheel will turn at least 0.006 radians, about a third of a degree, in the next 100 milliseconds. As trials finish, can their results help the model give better chances for the next turn?</p>
-      <p class="result">Completed trials helped the model judge the next turn on quiet wheel histories. The lowest average error came from updating the linear model that used the wheel and cue.</p>
+      <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+      <h1>Wheel forecasts that learn from completed trials</h1>
+      <p>Simple</p>
+      <p class="lead">In this task a mouse hears a beep and can then turn a small wheel with its front paws. Fifty milliseconds later, a computer model gives the chance that the wheel will turn at least 0.006 radians, about a third of a degree, in the next 100 milliseconds. As a session goes on, trials finish and their results become known. This replay of stored recordings tested whether those finished results help the model give better chances for the next turn.</p>
+      <p class="result">Finished trials did help, on trials where the wheel had been still. The lowest average error came from the linear model that used the wheel and the screen cue, once its chances were updated with the finished results.</p>
     </header>
 
     <section aria-labelledby="clock">
       <h2 id="clock">A result has to arrive before it can help</h2>
-      <p>Imagine making a second forecast while the first is still waiting for its wheel reading. That reading belongs to the future. In this replay of archived recordings, a forecast could learn from an earlier trial only if that trial’s full 100-millisecond window had ended strictly before the new forecast. If the times were equal, the reading had to wait.</p>
+      <p>A forecast can only learn from a trial whose result is already known. When two forecasts are made close together, the first has to wait 100 milliseconds to find out whether the wheel crossed. If the second forecast is made before that wait is over, the first result still lies in the future and cannot be used.</p>
+      <p>In this replay of stored recordings, a forecast could learn from an earlier trial only if that trial’s whole 100-millisecond window had ended before the new forecast. If the two times were exactly equal, the result still had to wait. The replay checked 1,432 such feedback windows against this rule.</p>
       <figure>
         <svg class="timeline" viewBox="0 0 480 114" aria-hidden="true" focusable="false">
           <path d="M24 58 H451" fill="none" stroke="#5c7473" stroke-width="2"/>
@@ -73,14 +77,17 @@
         </svg>
         <figcaption>In this example, the forecast at 80 ms goes ahead without the first result. The forecast at 140 ms can use it.</figcaption>
       </figure>
-      <p>We called a history quiet when all the wheel’s recorded angles in the preceding 200 milliseconds matched the starting angle. With no new reading, we carried forward the last angle. This describes the wheel at its sensor’s resolution. The mouse’s paws and body can still move.</p>
+      <p>The figure shows the rule with one example. The first forecast is made at 0 milliseconds, so its window ends at 100 milliseconds. A second forecast at 80 milliseconds comes too early and goes ahead without the first result. A forecast at 140 milliseconds comes after the first window has ended, so it can use that result.</p>
+      <p>A history is called quiet when every wheel angle the sensor recorded in the 200 milliseconds before the forecast matched the starting angle. When the sensor wrote no new reading, the last angle it wrote was carried forward. Quiet only means that the sensor saw no change; the mouse’s paws and body could still move by amounts too small to register.</p>
     </section>
 
     <section aria-labelledby="results">
       <h2 id="results">Earlier results improved the wheel-and-cue forecast</h2>
-      <p>We tested six new mice across three labs that supplied no earlier forecast recordings. The main comparison used 396 quiet trials with a matching earlier spike record. The wheel crossed the mark in 104 of them.</p>
-      <p>We measured the squared error between the predicted chance and the observed outcome, where a crossing is 1 and no crossing is 0. The average is called the Brier score. We scored each mouse first and gave the six mice equal weight. A smaller score is better.</p>
-      <p>For the linear model using wheel and cue alone, that score fell from 0.200984 to 0.125558. The updated score was lower for all 6 mice. The simpler forecast based on the recent crossing rate scored 0.136152.</p>
+      <p>The test used six new mice from three labs. None of these labs had supplied recordings for fitting the models. The main comparison uses 396 quiet trials that had a matching earlier spike record, that is, a suitable earlier trial whose spikes could be borrowed as described further down. The wheel crossed the mark in 104 of them.</p>
+      <p>Each model gives a chance between 0% and 100% that the wheel will cross. The score is the Brier score: for each trial, take the gap between the chance given and what happened, counting 1 for a crossing and 0 for none, square it, and average over the trials. For example, a chance of 0.3 (30%) scores 0.49 if the wheel crosses, because (1 − 0.3) squared is 0.49, and 0.09 if it does not, because 0.3 squared is 0.09. Each mouse was scored first, and the six mice counted equally. A smaller score is better.</p>
+      <p>In the table, the Fixed column gives each model’s original chances and the Updated column the chances after learning from completed trials. The first row, event rate only, uses no model at all: its updated version is the recent crossing rate described further down.</p>
+      <p>The main result is in the second row. The linear model with the wheel and cue alone scored 0.200984 with its original chances and 0.125558 after updating. Updating lowered the score for every one of the 6 mice. The simple recent crossing rate scored 0.136152, so on average the updated linear model beat it too.</p>
+      <p>The labs differed a lot. In Lab A only 2 of the 143 quiet matched trials crossed, and there the updated linear model scored a little worse than the recent crossing rate. In Labs B and C it scored better. The last panel below gives the counts for each mouse.</p>
       <table>
         <caption>Quiet trials with an earlier match. Brier score.</caption>
         <thead><tr><th scope="col">Forecast</th><th scope="col">Fixed</th><th scope="col">Updated</th></tr></thead>
@@ -100,7 +107,8 @@
           <tr data-method="attention_wheel_cue_and_other_trial_spikes"><th scope="row">With earlier-trial spikes</th><td>0.215704</td><td>0.156469</td></tr>
         </tbody>
       </table>
-      <p>After updating, both models made larger errors with same-trial spikes than with wheel and cue alone on quiet trials. Both did better with same-trial spikes than with spikes borrowed from an earlier trial.</p>
+      <p>After updating, adding spikes did not help. Both models scored worse with same-trial spikes than with the wheel and cue alone: by 0.0100 for the linear model and 0.0075 for the attention model. Both scored better with same-trial spikes than with spikes borrowed from an earlier trial, by 0.0201 and 0.0102.</p>
+      <p>The three panels below give more detail. The first covers all matched trials, quiet or not. The second covers every trial that could be scored, including those without a suitable earlier trial to borrow spikes from. The third gives the number of quiet matched trials and crossings for each mouse.</p>
       <details>
         <summary>See all matched trials</summary>
         <p>Across quiet and other wheel histories, 517 of 1,188 matched trials crossed the mark.</p>
@@ -182,7 +190,8 @@
 
     <section aria-labelledby="warmup">
       <h2 id="warmup">Most scored forecasts had time to learn</h2>
-      <p>The main score mostly reflects forecasts made after at least eight completed outcomes. Only 6 matched quiet trials had one to seven earlier outcomes, and none had zero. How well the adjustment works in the first few trials is still open.</p>
+      <p>Updating needs finished trials to learn from. The table below sorts the quiet matched trials by how many completed outcomes were available when the forecast was made. None had zero. Only 6 had between one and seven, with 2 crossings. The other 390, with 102 crossings, had eight or more.</p>
+      <p>So the main score mostly describes forecasts that already had at least eight results to learn from. How well the adjustment works in the first few trials of a recording is still an open question.</p>
       <table>
         <caption>Quiet matched trials by earlier feedback</caption>
         <thead><tr><th scope="col">Completed outcomes</th><th scope="col">Trials</th><th scope="col">Crossings</th></tr></thead>
@@ -195,11 +204,19 @@
     </section>
 
     <section aria-labelledby="methods">
-      <h2 id="methods">Keep the model. Update the chance.</h2>
-      <p>We kept the fitted models from the wheel onset study. The linear model weights inputs directly. The attention model can give different time blocks different weight. Both read recent wheel movement and the screen pattern, with optional bursts of brain activity called spikes.</p>
-      <p>One version used spikes from the trial being forecast. Another borrowed the whole spike history from the most recent eligible trial in the same session. It had to come earlier in the source rows and on the forecast clock, with the same screen-pattern side and visibility, quiet status and similar time since the last wheel reading. The wheel and screen inputs always came from the trial being predicted.</p>
-      <p>For each forecast, we used up to the latest 32 original predictions paired with completed outcomes from that same version of the model and kind of wheel history. One fitted number moved the model’s chances up or down on the log-odds scale, which keeps each chance between 0% and 100%. With no completed outcome, we used the original chance. All updates started afresh for each recording.</p>
-      <p>A simpler forecast used the recent fraction of completed trials with a crossing, without the model’s prediction. It started with the training frequency weighted as 20 trials and used up to the latest 32 completed outcomes of the same quiet status. The spike inputs ended 20 milliseconds before the forecast on the archived clocks. Live delivery time and the effect of brain activity on movement would need separate measurements.</p>
+      <h2 id="methods">Fixed models with updated chances</h2>
+      <p>The models themselves were not retrained. The models fitted for the earlier wheel onset study were kept exactly as they were. Two kinds were used. The linear model adds up its inputs, each multiplied by a learned weight. The attention model looks back over the recent past in short blocks and learns how much weight to give each block. Both were given recent wheel movement and the screen pattern, and some versions were also given spikes, the bursts of brain activity recorded by the probe.</p>
+      <p>Each kind of model was run in three versions:</p>
+      <ul>
+        <li>Wheel and cue: no spikes.</li>
+        <li>Same-trial spikes: spikes from the trial being forecast.</li>
+        <li>Earlier-trial spikes: the whole spike history borrowed from the most recent suitable trial in the same session. That trial had to come earlier, both in the stored records and on the forecast clock. It also had to match: the same side and visibility of the screen pattern, the same quiet or not-quiet history, and a similar time since the last wheel reading.</li>
+      </ul>
+      <p>In every version, the wheel and screen information came from the trial being predicted.</p>
+      <p>What changed was only the final chance. For each new forecast, the method looked back at up to 32 of the most recent earlier forecasts whose outcomes were already known, from the same model version and the same kind of wheel history. It then fitted one number that shifts all the model’s chances up or down. The shift is made on the log-odds scale, a way of stretching chances so that no shift, however large, can push a chance below 0% or above 100%. The log-odds of a chance is the logarithm of the chance that the wheel crosses divided by the chance that it does not. The fit includes a penalty on the shift that discourages large shifts; the results file records this penalty as 4. When no outcome was known yet, the original chance was used unchanged. The updating started afresh for each recording.</p>
+      <p>The recent crossing rate is a simple competitor that ignores the model altogether. It is the fraction of recent completed trials with the same quiet or not-quiet history that had a crossing, using up to the latest 32 of them. It starts from the crossing rate seen in training, counted as if it were 20 earlier trials. As finished trials accumulate, up to 32 of them, they outweigh that starting value more and more.</p>
+      <p>Several checks protect the result. Outcomes were only used after their full windows had ended. An independent rerun recomputed the source data, the models, the feedback and the scores.</p>
+      <p>The method was not tested in live delivery. The spike inputs ended 20 milliseconds before the forecast on the stored clocks, and that gap does not show how fast signals would arrive live. How long live delivery would take, and how brain activity affects movement, would need separate measurements.</p>
     </section>
 
     <section aria-labelledby="sources">
