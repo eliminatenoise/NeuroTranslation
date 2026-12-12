@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An experimental NeuroTranslation follow-up on whether keeping brain locations separate helps forecast wheel movement.">
+  <title>Brain location in the wheel forecast · Technical · NeuroTranslation</title>
+  <style>
+    :root { color-scheme: light; font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #203538; background: #f5f6f2; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(50rem, calc(100% - 2rem)); margin: 1.7rem auto 3rem; }
+    nav { margin-bottom: 1rem; }
+    nav[aria-label="Study editions"] { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+    a { color: #075d52; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #a43b12; outline-offset: 3px; }
+    header { border-top: .35rem solid #1b4647; padding-top: 1rem; }
+    h1, h2 { color: #173d40; line-height: 1.12; letter-spacing: -.032em; }
+    h1 { margin: 0 0 .6rem; font-size: clamp(2.2rem, 6vw, 4rem); max-width: 21ch; }
+    h2 { margin: 0 0 .75rem; font-size: clamp(1.5rem, 4.5vw, 2rem); }
+    p { margin: 0 0 .8rem; max-width: 70ch; }
+    .lead { font-size: clamp(1.06rem, 2.2vw, 1.19rem); }
+    section { margin-top: 1.35rem; padding-top: 1.15rem; border-top: 1px solid #b9c7c4; }
+    .result { padding: .75rem .9rem; border-left: .27rem solid #1b6960; background: #e6eee8; }
+    table { width: 100%; border-collapse: collapse; font-size: clamp(.82rem, 2.5vw, 1rem); }
+    caption { text-align: left; font-weight: 650; margin-bottom: .35rem; }
+    th, td { border-bottom: 1px solid #b9c7c4; padding: .42rem .44rem; }
+    th { text-align: left; }
+    thead, .family { background: #e5eae4; }
+    thead th:not(:first-child), td { text-align: right; font-variant-numeric: tabular-nums; }
+    ul { margin: .6rem 0 1rem; padding-left: 1.1rem; }
+    li { margin: .32rem 0; }
+    .download { display: inline-block; padding: .5rem .72rem; border-radius: .2rem; background: #173d40; color: #fff; font-weight: 650; }
+    @media (max-width: 26rem) { th, td { padding-inline: .27rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Parent page"><a href="../">Back to the wheel forecast</a></nav>
+    <header>
+      <nav aria-label="Study editions"><span aria-current="page">Technical</span><a href="./">Simple</a></nav>
+      <h1>Brain location in the wheel forecast</h1>
+      <p>Technical</p>
+      <p class="lead">A mouse turns a wheel with its front paws to move a pattern on a screen while a probe records spikes, brief electrical signals from brain cells. A pooled count loses location: ten spikes from the outer brain add up the same as ten from deeper inside it. This follow-up kept separate counts for six broad brain divisions and tested whether their locations improved a forecast of the next change in wheel angle.</p>
+      <p class="result">Across 715 test trials, both models made larger errors with separate counts from the same trial than with pooled counts that marked the same recording locations, and than with all spike counts borrowed from another trial. For each model, 0 of the 3 test mice did better with separate same-trial counts than with both comparisons.</p>
+    </header>
+
+    <section aria-labelledby="measure">
+      <h2 id="measure">Forecast errors on new mice</h2>
+      <p>Six mice supplied 1,402 training trials. A separate validation group of 3 mice supplied 704 trials, and the final test used 715 trials from 3 more mice. Each mouse had equal weight when fitting the models and when averaging error within its group. All 3 validation mice and 2 of the 3 test mice had usable recordings from at least two of the six divisions. Validation and test forecasts were saved before the later wheel angles used to score them were read.</p>
+      <p>Ridge is a linear model whose penalty keeps each input weight small; attention learns how much to draw from each earlier time block. Each error is the absolute difference between the forecast and the recorded change in wheel angle. One radian is about 57.3 degrees, so the fitted errors below, 0.057 to 0.098 rad, are about 3.3 to 5.6 degrees.</p>
+      <table>
+        <caption>Average size of the angle error, in radians. Lower is better.</caption>
+        <thead><tr><th scope="col">What the model saw</th><th scope="col">Validation</th><th scope="col">Test</th></tr></thead>
+        <tbody>
+          <tr class="family"><th scope="rowgroup" colspan="3">Ridge</th></tr>
+          <tr data-method="ridge_wheel_cue"><th scope="row">Wheel and screen cue</th><td>0.057002</td><td>0.066870</td></tr>
+          <tr data-method="ridge_aligned_pool_coverage"><th scope="row">Pooled spikes and recorded regions</th><td>0.057227</td><td>0.070435</td></tr>
+          <tr data-method="ridge_aligned_regions"><th scope="row">Separate counts from the same trial</th><td>0.080396</td><td>0.073307</td></tr>
+          <tr data-method="ridge_donor_pool_and_regions"><th scope="row">All spike counts from another trial</th><td>0.078685</td><td>0.066348</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="family"><th scope="rowgroup" colspan="3">Attention</th></tr>
+          <tr data-method="attention_wheel_cue"><th scope="row">Wheel and screen cue</th><td>0.070159</td><td>0.084040</td></tr>
+          <tr data-method="attention_aligned_pool_coverage"><th scope="row">Pooled spikes and recorded regions</th><td>0.076366</td><td>0.090834</td></tr>
+          <tr data-method="attention_aligned_regions"><th scope="row">Separate counts from the same trial</th><td>0.093377</td><td>0.098200</td></tr>
+          <tr data-method="attention_donor_pool_and_regions"><th scope="row">All spike counts from another trial</th><td>0.093370</td><td>0.093309</td></tr>
+        </tbody>
+      </table>
+      <p>On test, separate same-trial counts raised the ridge error by 0.0029 rad over pooled counts with region markers and by 0.0070 rad over other-trial counts. For attention the rises were 0.0074 and 0.0049 rad.</p>
+      <p>The record also scores two forecasts that need no fitting: keeping the wheel still (0.159188 rad on validation, 0.153266 on test) and repeating the recent change (0.116227 and 0.142247). Every fitted row in the table is below both.</p>
+      <p>On validation, separate counts beat both comparisons for 1 of 3 mice with ridge and 2 of 3 with attention, but the group means were still higher with separate counts. For attention the margin over other-trial counts was 0.093377 against 0.093370 rad.</p>
+    </section>
+
+    <section aria-labelledby="comparison">
+      <h2 id="comparison">What each forecast received</h2>
+      <p>Every fitted model saw recent wheel readings and the screen cue, which gives the side and visibility of the pattern. The pooled version added the summed spike count and marked where the probe had usable recordings, because a recorded region with no spikes differs from a region the probe never sampled. The regional version kept those inputs and added a separate count for each recorded division: cerebral cortex, cerebral nuclei, interbrain, midbrain, hindbrain and cerebellum. A unit is one source of spikes that the recording software separates from the probe signal. Of 1,459 qualified units, 1,403 were placed in a division; the other 56 stayed in the pooled count only.</p>
+      <p>Every condition had the same number of inputs, 24. Each ridge condition had 241 learned parameters and each attention condition 9,697.</p>
+      <p>In the other-trial comparison, all spike counts came from one matched trial in the same recording, so the combined count and its regional parts stayed consistent. The forecast kept its own wheel history and screen cue. This control tests whether the counts had to come from the forecast trial.</p>
+      <p>A mixed diagnostic combined the pooled count from the forecast trial with regional counts from another trial. The two disagreed in 5,713 of 7,150 test time blocks, so the diagnostic stays outside the main comparison.</p>
+    </section>
+
+    <section aria-labelledby="clock">
+      <h2 id="clock">Timing of the inputs and the target</h2>
+      <p>Each forecast started 250 milliseconds after the recorded sound cue and looked 100 milliseconds ahead. Wheel history covered the 200 milliseconds up to the start. Spike history ran from 220 milliseconds to 20 milliseconds before the start. The score is the change between the last recorded wheel angle at or before each endpoint of the 100-millisecond window.</p>
+      <p>These offsets are timestamps within archived recordings. The separate pulse check measured electronics timing in a different recording. This follow-up tests forecasts on stored trials from new mice in familiar labs. Live delivery time and what causes the wheel to turn are separate questions.</p>
+      <p><a href="../../probe-wheel-clock/">Read the separate probe and wheel clock check</a></p>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Data and methods</h2>
+      <ul>
+        <li><a href="https://doi.org/10.1038/s41586-025-09235-0">International Brain Laboratory study</a> and <a href="https://registry.opendata.aws/ibl-brain-wide-map/">open Brain Wide Map data (CC BY 4.0)</a></li>
+        <li><a href="https://docs.internationalbrainlab.org/notebooks_external/atlas_mapping.html">IBL guide to locating brain recordings</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8152789/">the Allen mouse brain atlas</a></li>
+      </ul>
+      <p><a class="download" download="regional-wheel-results.json" href="results.json">Download all 18 forecast results per group (JSON)</a></p>
+    </section>
+  </main>
+</body>
+</html>

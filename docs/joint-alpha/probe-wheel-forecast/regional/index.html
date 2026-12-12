@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An experimental NeuroTranslation follow-up on whether keeping brain locations separate helps forecast wheel movement.">
-  <title>Did brain location help forecast the wheel? · NeuroTranslation</title>
+  <title>Brain location in the wheel forecast · Simple · NeuroTranslation</title>
   <style>
     :root { color-scheme: light; font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #203538; background: #f5f6f2; }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; }
     main { width: min(50rem, calc(100% - 2rem)); margin: 1.7rem auto 3rem; }
     nav { margin-bottom: 1rem; }
+    nav[aria-label="Study editions"] { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     a { color: #075d52; text-underline-offset: .2em; }
     a:focus-visible { outline: 3px solid #a43b12; outline-offset: 3px; }
     header { border-top: .35rem solid #1b4647; padding-top: 1rem; }
@@ -37,15 +38,26 @@
   <main>
     <nav aria-label="Parent page"><a href="../">Back to the wheel forecast</a></nav>
     <header>
-      <h1>Did brain location help forecast the wheel?</h1>
-      <p class="lead">A mouse turns a wheel with its paws while a probe records brief electrical signals from the brain, called spikes. Add up the spikes and ten from the outer brain can look like ten from deeper inside it. We kept those counts separate to see whether their locations helped predict the next change in wheel angle.</p>
-      <p class="result">Across 715 test trials, both models made larger errors with separate counts from the same trial than with pooled counts that marked the same recording locations or with all the spike counts borrowed from another trial. For each model, zero of the three test mice did better with separate same-trial counts than with both comparisons.</p>
+      <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+      <h1>Brain location in the wheel forecast</h1>
+      <p>Simple</p>
+      <p class="lead">In this task a mouse looks at a screen and turns a small wheel with its front paws to move a pattern. A thin probe in its brain records spikes, the brief electrical signals that brain cells give off. If all the spikes are simply added up, the total no longer says where they came from: ten spikes from the outer brain look the same as ten from deep inside it. This follow-up kept the counts from different parts of the brain apart, to see whether knowing where the spikes came from helped a computer forecast how the wheel would turn next.</p>
+      <p class="result">Keeping the locations apart did not help. On the 715 test trials, both kinds of model missed by more when they were given separate counts for each brain area than when they were given the pooled count with markers for the same recording areas, or all the spike counts borrowed from another trial. For each kind of model, none of the three test mice (0 of 3) did better with the separate counts than with both of those comparisons.</p>
     </header>
 
     <section aria-labelledby="measure">
-      <h2 id="measure">How much did the wheel turn?</h2>
-      <p>Six mice supplied 1,402 trials for training. The separate validation group supplied 704 trials from three mice. The final test used 715 trials from three more. Each mouse had equal weight when fitting the models and when averaging error in its group. Two test mice had usable recordings from at least two of the six broad brain divisions.</p>
-      <p>We saved the validation and test forecasts before reading the later wheel angles used to score them.</p>
+      <h2 id="measure">Forecast errors on new mice</h2>
+      <p>The mice were split into three groups, and no mouse was in more than one group:</p>
+      <ul>
+        <li>Training group: six mice supplied 1,402 trials. The models learned from these.</li>
+        <li>Validation group: three other mice supplied 704 trials. They were used for a check before the final test. Here “validation” is only the name of this group.</li>
+        <li>Test group: three more mice supplied 715 trials for the final test. The models had never learned from these mice.</li>
+      </ul>
+      <p>Some mice did more trials than others. So that no single mouse dominated, each mouse counted equally when the models were fitted and when the errors were averaged within its group.</p>
+      <p>The probe does not reach every part of the brain in every mouse. A difference between brain areas can only show up in a mouse with recordings from at least two of them. All three validation mice and two of the three test mice had usable recordings from at least two of the six broad areas.</p>
+      <p>The forecasts for the validation and test groups were saved first. Only then were the later wheel angles read and used to score them, so the scoring could not shape the forecasts.</p>
+      <p>Two kinds of model made the forecasts. Ridge is a linear model: it learns one weight for each input, and a penalty keeps the weights small so that no single input takes over. Attention looks back over the recent time blocks and learns how much to draw from each one. Each kind was run with four sets of inputs, one per table row; the next section explains them.</p>
+      <p>The wheel’s position is an angle, measured in radians. One radian is about 57.3 degrees. For each forecast the miss is the gap between the forecast change and the recorded change in angle, whichever way it points. The table gives the average miss. The fitted models missed by 0.057 to 0.098 radians on average, which is about 3.3 to 5.6 degrees of wheel turn. Smaller numbers mean better forecasts.</p>
       <table>
         <caption>Average size of the angle error, in radians. Lower is better.</caption>
         <thead><tr><th scope="col">What the model saw</th><th scope="col">Validation</th><th scope="col">Test</th></tr></thead>
@@ -64,18 +76,32 @@
           <tr data-method="attention_donor_pool_and_regions"><th scope="row">All spike counts from another trial</th><td>0.093370</td><td>0.093309</td></tr>
         </tbody>
       </table>
+      <p>To read the table, compare rows within one kind of model. For ridge on the test mice, the separate counts (0.073307) missed by more than the pooled counts with region markers (0.070435) and by more than the borrowed counts (0.066348). The gaps are 0.0029 and 0.0070 radians. For attention, the separate counts (0.098200) also missed by more than both, by 0.0074 and 0.0049 radians.</p>
+      <p>The download also scores two plain guesses that need no learning. One guesses that the wheel stays still: it missed by 0.159188 radians in validation and 0.153266 in the test. The other guesses that the wheel repeats its most recent change: it missed by 0.116227 and 0.142247. Every model in the table beat both guesses. The question here is only whether brain location added anything to what the models already used.</p>
+      <p>Mouse by mouse, the validation group gives a slightly different picture. There the separate counts beat both comparisons for one of the three mice with ridge and for two of the three with attention. On the group average they still did worse. For attention the average gap to the borrowed counts was tiny: 0.093377 against 0.093370 radians. On the test mice the separate counts beat both comparisons for none of the three mice, with either kind of model.</p>
     </section>
 
     <section aria-labelledby="comparison">
-      <h2 id="comparison">What changed between forecasts?</h2>
-      <p>Every fitted model saw recent wheel readings and the screen cue, which gives the side and visibility of the pattern. The pooled version added all spike counts together and marked where the probe had usable recordings. A region with a working recording and no spikes is different from a region the probe never sampled. The regional version kept those inputs and added separate counts for each recorded division. We could place 1,403 of the 1,459 qualified units into those divisions. The other 56 stayed in the pooled counts.</p>
-      <p>In the other-trial comparison, all spike counts came from one matched trial in the same recording. That kept the combined counts and their regional parts together. The forecast kept its own wheel history and screen cue. We also tried mixing the combined count from the forecast trial with separate counts from another trial. Those counts disagreed in 5,713 of 7,150 test time blocks, so that diagnostic stays outside the main comparison.</p>
+      <h2 id="comparison">What each forecast received</h2>
+      <p>Every model was given the recent wheel readings and the screen cue. The screen cue says which side the pattern appeared on and how visible it was. The four rows of each model differ in what they add:</p>
+      <ul>
+        <li>Wheel and screen cue: nothing else.</li>
+        <li>Pooled spikes and recorded regions: also the total number of spikes, added up across the probe, and a marker for each brain area where the probe had a usable recording. The marker matters because an area that was recorded but produced no spikes is different from an area the probe never reached.</li>
+        <li>Separate counts from the same trial: the same inputs again, plus a separate spike count for each recorded area, all from the trial being forecast.</li>
+        <li>All spike counts from another trial: the total and the separate counts both come from one other, matched trial in the same recording, so they still fit together. The wheel history and the screen cue still come from the trial being forecast. This checks whether the spikes had to come from the moment being forecast: if they carried useful information about that moment, same-trial counts should beat borrowed ones.</li>
+      </ul>
+      <p>The six broad areas are called divisions: the cerebral cortex, the cerebral nuclei, the interbrain, the midbrain, the hindbrain and the cerebellum. A unit is one source of spikes that the recording software picks out of the probe signal. Of the 1,459 units that qualified, 1,403 could be placed in one of the six divisions. The other 56 could not be placed, so they counted only toward the total.</p>
+      <p>Every version had the same number of inputs, 24. Each ridge version had 241 numbers to learn, and each attention version had 9,697.</p>
+      <p>One more version was tried and set aside. It mixed the total count from the trial being forecast with separate counts from another trial. The two did not fit together: they disagreed in 5,713 of 7,150 test time blocks. Because its inputs contradicted each other, this mixed version stays outside the main comparison.</p>
     </section>
 
     <section aria-labelledby="clock">
-      <h2 id="clock">What time did the models know?</h2>
-      <p>The forecast started 250 milliseconds after the recorded sound cue and looked 100 milliseconds ahead. Wheel history ran up to the start. The spike history ran from 220 milliseconds before the start to 20 milliseconds before it. We scored the change between the last recorded wheel angle at or before each endpoint.</p>
-      <p>These gaps describe timestamps within archived recordings. The separate pulse check measured electronics timing in a different recording. This follow-up tests forecasts on stored trials from new mice in familiar labs. Live delivery time and what causes the wheel to turn are separate questions.</p>
+      <h2 id="clock">Timing of the inputs and the target</h2>
+      <p>Each trial has a recorded sound cue that tells the mouse it can respond. Every forecast starts 250 milliseconds (a quarter of a second) after that sound and forecasts the next 100 milliseconds (a tenth of a second).</p>
+      <p>The models saw the wheel readings from the 200 milliseconds before the start, right up to the start itself. They saw spikes from 220 milliseconds before the start until 20 milliseconds before it, so the most recent 20 milliseconds of spikes were left out.</p>
+      <p>The score is the change in wheel angle across the 100 milliseconds. For each end of that window, the last wheel reading recorded at or before that moment is used, and the first is subtracted from the second.</p>
+      <p>All these times are timestamps inside recordings that were stored after the experiment. They describe how the inputs were chosen from the files. They do not show how long a signal would take to arrive if the forecast ran live. A separate pulse check measured the timing of the electronics, but in a different recording.</p>
+      <p>This test used stored trials from new mice, recorded in labs the models already knew. How fast the forecast could work live, and what makes the wheel turn, are separate questions that this test does not answer.</p>
       <p><a href="../../probe-wheel-clock/">Read the separate probe and wheel clock check</a></p>
     </section>
 
