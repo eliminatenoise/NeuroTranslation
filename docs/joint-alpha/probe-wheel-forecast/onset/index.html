@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An experimental NeuroTranslation report on whether brain activity helps predict the start of a measurable wheel turn.">
-  <title>Will the wheel start turning? · NeuroTranslation</title>
+  <title>Predicting the start of a wheel turn · Simple · NeuroTranslation</title>
   <style>
     :root { color-scheme: light; font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #203538; background: #f5f6f2; }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; }
     main { width: min(50rem, calc(100% - 2rem)); margin: 1.7rem auto 3rem; }
     nav { margin-bottom: 1rem; }
+    nav[aria-label="Study editions"] { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     a { color: #075d52; text-underline-offset: .2em; }
     :is(a, summary):focus-visible { outline: 3px solid #a43b12; outline-offset: 3px; }
     header { border-top: .35rem solid #1b4647; padding-top: 1rem; }
@@ -45,15 +46,17 @@
   <main>
     <nav aria-label="Parent page"><a href="../">Back to the wheel forecast</a></nav>
     <header>
-      <h1>Will the wheel start turning?</h1>
-      <p class="lead">A mouse hears a beep and can turn a wheel with its paws to move a pattern on a screen. Fifty milliseconds after the beep, we predicted whether the wheel would turn by at least 0.006 radians, about a third of a degree, in the next 100 milliseconds. Could earlier bursts of brain activity, called spikes, help?</p>
-      <p class="result">The first test covered one mouse. We added a second test mouse after checking its archived spike times and ran the original fitted models on the new recording.</p>
+      <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+      <h1>Predicting the start of a wheel turn</h1>
+      <p>Simple</p>
+      <p class="lead">In this task a mouse hears a beep. It may then turn a small wheel with its front paws to move a pattern on a screen. Fifty milliseconds after the beep, a computer model gives the chance that the wheel will start to turn within the next 100 milliseconds, a tenth of a second. A turn counts when the wheel moves at least 0.006 radians, about a third of a degree. A probe in the mouse’s brain records spikes, the short bursts of electrical activity that brain cells give off. This pilot tested whether spikes from just before the forecast make that chance more accurate.</p>
+      <p class="result">The first test had only one mouse. Later a second test mouse was added: its stored spike times were checked first, and then the same trained models were run on its recording. In both test labs, on trials where the wheel had been still, adding spikes from the same trial made both models’ chances less accurate than using the wheel and screen alone.</p>
       <p><a href="#second-lab">Read the second-lab follow-up</a></p>
     </header>
 
     <section aria-labelledby="measurement">
       <h2 id="measurement">A turn can count even if the wheel comes back</h2>
-      <p>At the forecast, we took the last angle on record as our starting point. Then we looked for the first new reading to reach 0.006 radians from that point in either direction. A crossing counted even if the wheel returned to its starting angle before the 100 milliseconds were up. We also measured how far and in which direction the wheel had moved at the end.</p>
+      <p>At the moment of the forecast, the starting point is the last angle the wheel sensor wrote down. From then on, the first new reading that is at least 0.006 radians away from that starting point, in either direction, marks a turn. If that happens within the 100 milliseconds, the trial counts as a crossing, even if the wheel then swings back to where it began. The angle change at the end of the 100 milliseconds was also measured, together with its direction.</p>
       <figure>
         <svg class="crossing" viewBox="0 0 474 142" aria-hidden="true" focusable="false">
           <path d="M27 104 H445" fill="none" stroke="#5c7473"/>
@@ -67,15 +70,23 @@
         </svg>
         <figcaption>In this example, the wheel crosses the dashed line and returns. The crossing counts and the angle change at the end is zero.</figcaption>
       </figure>
-      <p>Our main comparison used trials where the stored wheel angle stayed the same for the 200 milliseconds through the forecast. We checked every recorded reading, so a turn that went out and back within that window still broke the quiet history. This is quiet at the wheel sensor’s resolution. The mouse’s paws and body can still move.</p>
+      <p>The figure shows one example. Time runs from the forecast on the left to 100 milliseconds later on the right. The thick line is the wheel angle, the thin line marks the starting angle, and the dashed line lies 0.006 radians away from it. The wheel rises, passes the dashed line, and comes back down to its starting angle; the first dot marks the crossing and the second marks the angle at the end. This trial counts as a turn, even though the angle change at the end is zero. Looking only at the end angle would miss this turn; the crossing records it.</p>
+      <p>The main comparison uses quiet trials. A trial is quiet when the stored wheel angle stayed exactly the same for the 200 milliseconds up to the forecast. Every reading in that window was checked, so a quick turn out and back again still breaks the quiet. Quiet only means that the sensor saw no change. The mouse’s paws and body could still be moving by amounts too small for the sensor.</p>
       <p><a href="https://docs.internationalbrainlab.org/notebooks_external/docs_wheel_moves.html">How the International Brain Laboratory recorded wheel angles</a></p>
     </section>
 
     <section aria-labelledby="results">
       <h2 id="results">Initial one-lab pilot</h2>
-      <p>There were three crossings in 116 quiet test trials. For this mouse, same-trial spikes raised the prediction error of both models on quiet trials.</p>
-      <p>We fit the models on 1,407 trials from six mice. Three other mice supplied 701 matched trials for a separate check, called validation. Their 120 quiet trials included 75 crossings. The test used 236 matched trials from one mouse in a lab outside training and validation. Across all its matched trials there were 25 crossings.</p>
-      <p>We squared the gap between the chance the model gave and what happened, using 1 for a crossing and 0 otherwise. The average is called a Brier score. Each mouse counted equally within its group. A smaller score is better.</p>
+      <p>In the first test there were only 3 crossings in 116 quiet test trials. For this mouse, adding spikes from the same trial made both models less accurate on quiet trials.</p>
+      <p>The mice were split into three groups, and no mouse was in more than one:</p>
+      <ul>
+        <li>Training group: six mice supplied 1,407 trials, 550 of them quiet and 541 with a crossing. The models learned from these.</li>
+        <li>Validation group: three other mice supplied 701 matched trials. Their 120 quiet trials included 75 crossings. Here “validation” is only the name of this group.</li>
+        <li>Test group: one mouse from a lab that supplied no training or validation mice. It gave 236 matched trials with 25 crossings in all.</li>
+      </ul>
+      <p>The groups differed sharply. Counting each mouse equally, the wheel crossed in 67% of the quiet validation trials but in only about 3% of the quiet test trials. A forecast built only from the training mice gives a chance of 27% for a quiet trial. Because the test mouse crossed so rarely, its quiet scores rest on just 3 crossings.</p>
+      <p>Each model gives a chance between 0 and 1 that the wheel will cross. The score used here is the Brier score. For each trial, take the gap between the chance the model gave and what happened, counting 1 if the wheel crossed and 0 if it did not, and square it. Then average over the trials. Each mouse counts equally within its group, and a smaller score is better. For example, a model that gives a chance of 0.2 scores 0.64 on a trial where the wheel crosses, because (1 − 0.2) squared is 0.64, and 0.04 on a trial where it does not, because 0.2 squared is 0.04.</p>
+      <p>In the table, each row is one forecast and the columns are the validation and test groups. The first row is the plain training crossing rate. Then come three linear models and three attention models, each with the wheel and screen only, with same-trial spikes, or with borrowed spikes.</p>
       <table>
         <caption>Quiet trials. Average probability error (Brier score).</caption>
         <thead><tr><th scope="col">Forecast</th><th scope="col">Validation</th><th scope="col">Test</th></tr></thead>
@@ -96,7 +107,7 @@
           <tr data-method="attention_wheel_cue_and_other_trial_spikes"><th scope="row">With other-trial spikes</th><td>0.381113</td><td>0.074806</td></tr>
         </tbody>
       </table>
-      <p>Same-trial spikes lowered the average error against both comparisons for both models in the quiet validation trials. They raised it against both comparisons in the quiet test trials. Crossings were scarce in that test mouse’s quiet trials, at about 3%. The training-only chance for a quiet trial was 27%, with each training mouse given equal weight.</p>
+      <p>In the quiet validation trials, adding same-trial spikes lowered the score of both models compared with both of the other versions. In the quiet test trials it did the opposite: same-trial spikes raised the score of both models compared with both other versions.</p>
       <details>
         <summary>See all matched crossing results</summary>
         <table>
@@ -119,7 +130,7 @@
           <tr data-method="attention_wheel_cue_and_other_trial_spikes"><th scope="row">With other-trial spikes</th><td>0.282122</td><td>0.133300</td></tr>
         </tbody>
       </table>
-        <p>Across all matched test trials, both models had lower Brier scores with borrowed spikes than with same-trial spikes.</p>
+        <p>This table uses all matched trials, quiet or not. On the test mouse, both models had lower Brier scores with borrowed spikes than with same-trial spikes.</p>
       </details>
       <details>
         <summary>See the test errors for angle change</summary>
@@ -144,18 +155,19 @@
           <tr data-method="attention_wheel_cue_and_other_trial_spikes"><th scope="row">With other-trial spikes</th><td>0.007094</td><td>0.009000</td></tr>
         </tbody>
       </table>
-        <p>Guessing zero change gave the smallest average angle error across all matched test trials and tied with repeating the recent change on quiet trials.</p>
+        <p>This table scores the second answer each model gave: the angle change at the end of the 100 milliseconds, in radians (one radian is about 57.3 degrees). Smaller is better. A plain guess of zero change gave the smallest average error across all matched test trials. On quiet trials it tied with the guess that repeats the recent change, because on a quiet trial the recent change was zero.</p>
       </details>
     </section>
 
     <section aria-labelledby="second-lab">
       <h2 id="second-lab">The second test lab</h2>
-      <p>The released clock files for the second mouse disagreed. We checked its spike times directly by dividing each original sample number by the recorded rate of 30,000 samples per second. All 3,169,567 retained timestamps matched exactly, including the rows just outside the selected window.</p>
-      <p>That verifies the time values in the archive. Measuring the physical timing between the probe and wheel would require a separate test.</p>
-      <p>We kept the original fitted models. The second mouse supplied 234 matched trials with 78 crossings, including 129 quiet trials with 11 crossings. All 129 quiet histories carried an earlier wheel angle because the sensor logged no new reading in that window.</p>
+      <p>The clock files released with the second test mouse’s recording disagreed with each other, so it was not clear which spike times were right. The spike times were therefore checked directly. The probe records 30,000 samples per second, and each spike is stored with the number of the sample at which it happened. Dividing that sample number by 30,000 gives its time in seconds. All 3,169,567 stored timestamps matched this calculation exactly, including the rows just outside the time window that was used.</p>
+      <p>This shows that the time values stored in the archive agree with the original sample numbers. It does not measure the real, physical timing between the probe and the wheel during the experiment; that would need a separate test.</p>
+      <p>The models trained for the first test were used without any change. The second mouse supplied 234 matched trials with 78 crossings. Of these, 129 were quiet trials, with 11 crossings. In all 129 quiet trials the sensor wrote no new reading in the 200 milliseconds before the forecast, so each forecast started from an earlier reading.</p>
 
       <h3>Two labs, with each mouse counted equally</h3>
-      <p>Together the two mice supplied 470 matched trials with 103 crossings. The main comparison uses 245 quiet trials with 14 crossings. We scored each mouse first, then averaged the two scores so that each mouse counted equally.</p>
+      <p>Together the two test mice supplied 470 matched trials with 103 crossings. The main comparison uses their 245 quiet trials, which held 14 crossings. Each mouse was scored on its own first, and the two scores were then averaged, so that the mouse with more trials did not count for more.</p>
+      <p>In this table, the first column is the second test mouse alone and the second column is the average of both test mice.</p>
       <table>
         <caption>Quiet trials. Brier score.</caption>
         <thead><tr><th scope="col">Forecast</th><th scope="col">Second lab</th><th scope="col">Both labs</th></tr></thead>
@@ -176,7 +188,7 @@
           <tr data-method="attention_wheel_cue_and_other_trial_spikes"><th scope="row">With other-trial spikes</th><td>0.126673</td><td>0.100740</td></tr>
         </tbody>
       </table>
-      <p>On quiet trials, both models scored worse with same-trial spikes than with wheel and cue alone in each lab. Borrowed spikes scored lower than same-trial spikes on average. At the second lab alone, same-trial spikes scored lower than borrowed spikes in both models.</p>
+      <p>On quiet trials, both models did worse with same-trial spikes than with the wheel and screen alone, and this held in each lab. Averaged over both labs, borrowed spikes scored lower than same-trial spikes. At the second lab alone the order between those two was reversed: same-trial spikes scored lower than borrowed spikes in both models. Neither kind of spike beat the wheel and screen alone there.</p>
       <details>
         <summary>See the two-lab scores for all matched trials</summary>
         <table>
@@ -199,7 +211,7 @@
           <tr data-method="attention_wheel_cue_and_other_trial_spikes"><th scope="row">With other-trial spikes</th><td>0.126616</td><td>0.129958</td></tr>
         </tbody>
       </table>
-        <p>Across all trials, adding same-trial spikes gave attention a slightly lower error than wheel and cue. Borrowed spikes gave a lower average error for both models.</p>
+        <p>Over all matched trials of both mice, quiet or not, adding same-trial spikes gave the attention model a slightly lower score than the wheel and screen alone: 0.131941 against 0.132392. Borrowed spikes gave the lowest average score of the three versions for both models.</p>
       </details>
       <details>
         <summary>See the two-lab errors for angle change</summary>
@@ -224,22 +236,29 @@
           <tr data-method="attention_wheel_cue_and_other_trial_spikes"><th scope="row">With other-trial spikes</th><td>0.010338</td><td>0.031147</td></tr>
         </tbody>
       </table>
-        <p>On quiet trials, two simple forecasts tied for the smallest angle error. Across all matched trials, the linear model with wheel and cue had the smallest angle error.</p>
+        <p>For the angle change at the end, the two plain guesses tied for the smallest error on quiet trials. Across all matched trials, the linear model with the wheel and screen alone had the smallest error.</p>
       </details>
     </section>
 
     <section aria-labelledby="methods">
-      <h2 id="methods">Give the model the same wheel and a different spike history</h2>
-      <p>Every model saw the recent wheel readings and the pattern’s side and visibility. A linear model combines inputs with fixed weights. The attention model can give different time blocks different weight. Each model gave a chance of crossing and a guess for the change in angle at the end.</p>
-      <p>We ran each model with wheel and screen alone, with spikes from the same trial, and with spikes borrowed from another trial of the same mouse and session. The borrowed trial had the same kind of screen pattern, the same quiet or moving history, and a similar time since the last wheel reading. All forecasts kept the wheel and screen inputs from the trial being predicted. The spike history covered 200 milliseconds and stopped 20 milliseconds before the forecast on the stored clocks.</p>
-      <p>A simple chance estimate used only how often crossings occurred in the training mice. Two simple wheel-angle guesses assumed either zero change or a repeat of the previous 100 milliseconds of change.</p>
-      <p>All 116 quiet test forecasts used an earlier angle because the wheel sensor logged no new reading in their 200-millisecond history. One crossing in the full test set returned to its starting angle by the end.</p>
-      <p>We saved the validation and test forecasts before scoring them with the later wheel readings. Initially, only one of the three planned test labs could be scored.</p>
+      <h2 id="methods">What the models received</h2>
+      <p>Every model was given the recent wheel readings and which side of the screen the pattern was on and how visible it was. Two kinds of model were trained. The linear model adds up its inputs, each multiplied by a fixed learned weight. The attention model looks back over the recent past in short time blocks and learns how much weight to give each block; it has 9,154 numbers to learn. Each model gave two answers: the chance of a crossing, and an estimate of the angle change at the end of the window.</p>
+      <p>Each model was run in three versions:</p>
+      <ul>
+        <li>Wheel and screen alone.</li>
+        <li>Same-trial spikes: also the spikes recorded over 200 milliseconds that ended 20 milliseconds before the forecast, on the stored clocks.</li>
+        <li>Borrowed spikes: the same kind of spike history, but taken from another trial of the same mouse in the same session. That trial had the same kind of screen pattern, the same quiet or moving wheel history, and a similar time since the last wheel reading.</li>
+      </ul>
+      <p>In every version, the wheel and screen information came from the trial being predicted. The borrowed version is a check: if the spikes carried information about this particular moment, the same-trial version should beat it.</p>
+      <p>Plain forecasts that need no training act as yardsticks. For the chance of a crossing, one simply uses how often crossings happened in the training mice. For the angle change, one guesses zero change and another repeats the change of the previous 100 milliseconds.</p>
+      <p>A few details of the test trials. All 116 quiet test forecasts started from an earlier reading, because the sensor wrote no new reading in their 200-millisecond history. In 123 of the 236 test trials, one and the same reading gave both the starting angle and the end angle. One crossing in the test set went back to its starting angle by the end, like the example in the figure.</p>
+      <p>Several checks protect the result. The validation and test forecasts were saved before they were scored with the later wheel readings. The results of the validation and test mice were not used to choose the models. A separate, independent rerun recomputed the outcomes and the model outputs.</p>
+      <p>The pilot was planned with three test labs, but at first only one could be scored. The other two were held back for these reasons:</p>
       <ul>
         <li>Revised wheel positions lacked a source-verified timestamp partner.</li>
         <li>Published probe clock maps disagreed, leaving the exact spike clock unresolved.</li>
       </ul>
-      <p>The follow-up resolved the probe clock hold for the second lab. The remaining lab still lacks verified timestamps for its revised wheel angles.</p>
+      <p>In plain terms, the first reason means that the revised wheel positions had no trusted timestamps to pair with, and the second that the published maps from probe time to experiment time did not agree. The follow-up described above resolved the probe clock problem for the second lab. The remaining lab still has no verified timestamps for its revised wheel angles, so it stays out.</p>
     </section>
 
     <section aria-labelledby="sources">
