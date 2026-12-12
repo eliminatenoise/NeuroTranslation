@@ -118,6 +118,7 @@ export const CUE_APART = Object.freeze({ on: true, ringWeight: 4, wordsWeight: 8
 export const CUE_MOVED_PX = 8;
 
 // Compact portrait captions use either side of the motor ring to stay close to it.
+const LANDSCAPE_MOTOR_WORDS = Object.freeze({ ...CUE_WORDS, topPx: 6 });
 const PORTRAIT_MOTOR_WORDS = Object.freeze({ ...CUE_WORDS, topPx: 4, gapPx: 4, maxGapPx: 29,
   stepXPx: 2, stepYPx: 2, sameHalf: false });
 
@@ -197,9 +198,16 @@ function marker(layer, name) {
       keep.dy = -ringHalfY - wordsH / 2;
       placement.keep = keep;
     }
-    const b = placeCueWords(placement);
-    const coveredByControls = place.keepOut.boxes.some(box => (box.touchPanel || box.activeHand) && (!b ||
-      (b.x0 < box.x1 && b.x1 > box.x0 && b.y0 < box.y1 && b.y1 > box.y0)));
+    let b = placeCueWords(placement);
+    const covers = rect => place.keepOut.boxes.some(box => (box.touchPanel || box.activeHand) && (!rect ||
+      (rect.x0 < box.x1 && rect.x1 > box.x0 && rect.y0 < box.y1 && rect.y1 > box.y0)));
+    // A raised hand can leave room for the name only above the ring.
+    // Keep the same label, side and pick. Use the spare row only if clear.
+    if (name === 'motor' && place.width > place.height && place.height <= 520 && covers(b)) {
+      const high = placeCueWords({ ...placement, rules: LANDSCAPE_MOTOR_WORDS, keep: null, out: {} });
+      if (high?.clear) b = Object.assign(placed, high);
+    }
+    const coveredByControls = covers(b);
     const hidden = coveredByControls || (compactMotor && !b?.clear);
     const visibility = hidden ? 'hidden' : '';
     if (label.style.visibility !== visibility) label.style.visibility = visibility;

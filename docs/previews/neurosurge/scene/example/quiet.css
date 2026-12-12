@@ -1254,3 +1254,206 @@ html[data-ns-short-tray] { container: ns-short-viewport / inline-size; }
     right: max(8px, env(safe-area-inset-right));
   }
 }
+
+/* Leave the middle open for reaching and tapping. The two lower groups
+   share one row even at a larger text size. */
+@media (orientation: landscape) and (min-width: 540px) and (max-width: 960px) and (min-height: 310px) and (max-height: 520px) {
+  body:has(#ns-device-touch:not([hidden])) #ns-game-links.preview-note {
+    display: grid;
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+    width: min(47vw, max(208px, 13rem));
+    max-width: calc(50vw - 20px - env(safe-area-inset-left));
+    align-items: stretch;
+    gap: 4px;
+  }
+  #ns-game-links #ns-game-menu > summary,
+  #ns-game-links #ns-device-toggle {
+    box-sizing: border-box;
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 44px;
+    min-width: 0;
+    text-align: center;
+    line-height: 1.05;
+    padding: 3px;
+    overflow-wrap: anywhere;
+  }
+  #ns-game-links #ns-game-menu > summary { list-style: none; }
+  #ns-game-links #ns-game-menu > summary::-webkit-details-marker { display:none; }
+}
+
+@media (orientation: portrait) and (max-width: 440px) {
+  #ns-app[data-ns-compact-touch][data-ns-read="read"] .ns-prompt:not([data-ns-gesture]) .ns-prompt-words {
+    font-size: .875rem;
+    line-height: 1.12;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+    box-sizing: content-box;
+    max-height: clamp(64px, 18dvh - 38px, 114px);
+    max-height: round(down, clamp(64px, 18dvh - 38px, 114px), 1lh);
+  }
+}
+@media (orientation: landscape) and (min-width: 540px) and (max-width: 700px) and (min-height: 310px) and (max-height: 380px) {
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="read"] .ns-limbs.ns-limbs-first {
+    position: absolute;
+    inset: auto max(6px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) auto;
+    transform: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+    gap: 3px;
+    box-sizing: border-box;
+    width: min(277px, calc(50% - 28px - env(safe-area-inset-right)));
+    padding: 3px;
+  }
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="read"] .ns-limbs.ns-limbs-first .ns-limbs-chip {
+    min-height: 44px;
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px 0;
+    line-height: 1.1;
+  }
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="read"] .ns-limbs.ns-limbs-first .ns-limbs-name {
+    white-space: normal;
+  }
+}
+
+/* Park the feedback under Follow. Keep its title visible during a hold. */
+@media (orientation: landscape) and (min-width: 701px) and (max-width: 960px) and (min-height: 330px) and (max-height: 520px) {
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="read"] {
+    --ns-short-motion-width: clamp(132px, calc(50vw - 50dvh), 214px);
+    --ns-short-motion-floor: max(calc(52px + env(safe-area-inset-bottom)), var(--ns-preview-tools-bottom, 0px));
+  }
+  #ns-app[data-ns-read="read"] .ns-device-touch .ns-device-motion {
+    bottom: var(--ns-short-motion-floor);
+  }
+  #ns-app[data-ns-read="read"] .ns-device-touch .ns-device-actions {
+    top: max(68px, calc(env(safe-area-inset-top) + 64px));
+    bottom: auto;
+  }
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="read"] .ns-infopanel[data-mode="region"] {
+    top: auto;
+    bottom: max(6px, env(safe-area-inset-bottom));
+    max-height: min(90px, calc(100% - 272px - env(safe-area-inset-bottom) - env(safe-area-inset-top))) !important;
+    overflow-y: auto;
+  }
+}
+@media (orientation: landscape) and (min-width: 540px) and (max-width: 960px) and (min-height: 310px) and (max-height: 520px) {
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="read"] .ns-prompt:not([data-ns-gesture]) {
+    box-sizing: border-box;
+    top: max(4px, env(safe-area-inset-top));
+    left: max(6px, env(safe-area-inset-left));
+    width: var(--ns-short-motion-width, 126px);
+    --ns-step-height: calc(100dvh - var(--ns-step-inset) - var(--ns-pad-space, 146px) - max(4px, env(safe-area-inset-top)));
+    max-height: var(--ns-step-height);
+    --ns-step-inset: var(--ns-short-motion-floor, 100px);
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto minmax(0,1fr);
+    column-gap: 0;
+    border-radius: 9px;
+  }
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="read"] .ns-prompt:not([data-ns-gesture]) .ns-prompt-words {
+    grid-area: 2 / 1 / 3 / 3;
+    font-size: .875rem;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+    margin: 0;
+    min-height: 0;
+    padding: 2px 5px;
+    line-height: 1.04;
+    box-sizing: content-box;
+    max-height: none;
+    max-height: round(down, calc(var(--ns-step-height) - 35px), 1lh);
+    align-self: start;
+    border: 0;
+    border-top: 1px solid #e1b55c66;
+  }
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="read"] .ns-prompt:not([data-ns-gesture]) .ns-prompt-skip {
+    grid-area: 1 / 2;
+    padding: 2px 3px;
+    margin: 0 3px;
+  }
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="read"] .ns-prompt:not([data-ns-gesture]) .ns-prompt-count {
+    grid-row: 1;
+    justify-content: center;
+    padding: 1px 3px;
+    border: none;
+  }
+  #ns-app:has(#ns-device-touch:not([hidden])) .ns-guide-mark-motor .ns-guide-mark-name { box-sizing: border-box; }
+}
+
+/* Keep dark keys legible across the lamp, the specimen and the mirror. */
+#ns-device-touch :is(.ns-device-motion,.ns-device-actions) button,
+#ns-game-links :is(summary,#ns-device-toggle) {
+  border-radius: 8px;
+  color: #edf6f6;
+  background: linear-gradient(#1c3037f5, #101c23fa);
+  border: 1px solid #56727c;
+  box-shadow: inset 0 1px #ffffff12, 0 1px 2px #0004;
+}
+#ns-device-touch .ns-device-motion button { border-color:#728889; }
+#ns-device-touch :is(.ns-device-motion,.ns-device-actions) button:is([data-hold="grip"],[data-control="activate"],[data-look-pad]) {
+  color: #ffedc7;
+  border-color: #bf985d;
+  background: linear-gradient(#473827fa,#2a221afa);
+}
+#ns-device-touch button:is(:active,[aria-pressed="true"],[aria-expanded="true"]):not(:disabled) {
+  color: #201911;
+  background: #ffdb8c;
+  border-color: #fff1cf;
+  box-shadow: inset 0 1px 3px #5b321b8c;
+}
+#ns-device-touch button:focus-visible { outline: 2px solid #fff7d5; outline-offset: -3px; }
+
+@media (orientation: landscape) and (min-width: 540px) and (max-width: 700px) and (min-height: 310px) and (max-height: 318px) {
+  #ns-app[data-ns-read="read"] { --ns-pad-space: 138px; }
+  #ns-app[data-ns-read="read"] #ns-device-touch .ns-device-motion { row-gap: 2px; }
+}
+.ns-prompt-words[data-ns-info] {
+  touch-action: pan-y;
+  scrollbar-color: #fcd88f #17242b;
+  scrollbar-width: thin;
+}
+.ns-prompt-words[data-ns-info]:focus-visible {
+  outline: 2px solid #fff1bd;
+  outline-offset: -2px;
+}
+
+/* When feedback is open, only the words should scroll. Skip stays in the
+   left column alongside the next instruction. */
+@media (orientation: portrait) and (max-width: 440px) {
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has(.ns-infopanel[data-mode="region"]:not([hidden]))
+    .ns-prompt:not([data-ns-gesture]):has(.ns-prompt-skip:not([hidden])) {
+    grid-template-columns: auto minmax(0,1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    --ns-step-height: clamp(72px, 13dvh, 108px);
+    max-height: var(--ns-step-height);
+  }
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has(.ns-infopanel[data-mode="region"]:not([hidden]))
+    .ns-prompt:not([data-ns-gesture]) .ns-prompt-count {
+    grid-area: 1 / 1;
+    justify-content: center;
+    border: none;
+    padding: 2px;
+  }
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has(.ns-infopanel[data-mode="region"]:not([hidden]))
+    .ns-prompt:not([data-ns-gesture]) .ns-prompt-skip {
+    grid-area: 2 / 1;
+    margin: 0 3px 2px;
+    padding: 2px;
+    justify-self: center;
+  }
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has(.ns-infopanel[data-mode="region"]:not([hidden]))
+    .ns-prompt:not([data-ns-gesture]):has(.ns-prompt-skip:not([hidden])) .ns-prompt-words {
+    grid-area: 1 / 2 / 3 / 3;
+    max-height: calc(var(--ns-step-height) - 9px);
+    max-height: round(down, calc(var(--ns-step-height) - 9px), 1lh);
+    border-left: 1px solid #f6d99288;
+    padding: 3px 7px;
+  }
+}

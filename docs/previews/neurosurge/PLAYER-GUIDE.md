@@ -208,13 +208,13 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-turn-ring-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-turn-ring-20261212/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-hand-in-view-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-hand-in-view-20261212/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
-1. Open either edition and move the pointer over the game. The camera turns above your body at a constant scale. At the start, the enlarged brain and reflected body are straight ahead. Tap a coloured brain area or a muscle in the mirror and watch the body move.
+1. Open either edition and move the pointer over the game. The view turns from one spot above your body. At the start, the enlarged brain and reflected body are straight ahead. Tap a coloured brain area or a muscle in the mirror and watch the body move.
 2. Look at a coloured piece of the brain. The coloured pieces show the **motor strip**, a region of the brain that helps control movement. A label near the middle of the screen names the part the game will move. For example, a shoulder area moves the shoulder. Click the area to move that body part. Click it again to repeat the movement. Press **Left Arrow** or **Right Arrow** to aim at the next area in that direction.
-3. Watch your body and the mirror body. Both make the same movement. Press **E** to see the body from outside. Press it again for the opening view. Each view holds the same size as you play.
+3. Watch your body and the mirror body. Both make the same movement. Press **E** to see the body from outside. Press it again to return to first person. In first person your hand looks larger as it comes closer. The outside view draws the body with parallel lines, so distance alone does not change the size of the hand.
 4. Press **Escape** to open the controls. Open **View tutorial** to follow the steps. The tutorial can mark a visible motor area and the part of the body it controls. You can resume or restart the tutorial in the same menu.
 
 The **Resume** button keeps the pointer free. Choose **Capture mouse** if you prefer browser pointer lock. Press **Escape** to release it and open the controls again. If capture is unavailable, keep playing with the free pointer.
@@ -229,7 +229,9 @@ Click a coloured motor area to start its movement. When the tutorial marks a lim
 
 During play, press **1** for the left arm, **2** for the left leg, **3** for the right leg or **4** for the right arm. Imagine a line from the shoulder to the wrist, or from the hip to the ankle. **W** reaches out along that line. **S** folds the elbow or knee to draw the wrist or ankle back in. **A** and **D** swing the limb sideways and can be combined with either key.
 
-Move the pointer up or down to raise or lower the selected limb at its shoulder or hip. Keep moving to reach the end of its available range. The elbow or knee can bend deeply where the other joints leave it room. Both camera views stay fixed and the limb keeps the same scale as it moves.
+Move the pointer up or down to raise or lower the selected limb at its shoulder or hip. From the starting pose, look down with the left arm selected. The hand stays closer to the shoulder as the arm swings down. Try W and S, or Out and In on a phone. The wrist can stop near the edge of the picture before the elbow is straight.
+
+Both views use the same point above your body to guide the left wrist. Imagine a line from that point to your wrist. The game tries to keep that line clear of the shoulder. It allows up to 15.5 cm around the shoulder, less if the line starts closer. This helps you see the hand. Curled fingers can still hide one another.
 
 Hold S to bring your hand or foot in for a deep bend. The elbows can bend up to 150° and the knees up to 140° from straight. If your knee stops sooner, raise that thigh slightly and try again.
 
@@ -241,7 +243,7 @@ Press and drag on a limb to move the joint you pressed on. Press **Space** to gr
 
 **Touchscreen.** Tap a limb chip to choose which part you move. Use Out and In to change its reach. Use Left and Right to swing the limb. Drag **Aim** or swipe across an empty part of the scene to steer the limb. Tap a coloured area on the brain to activate it. Aim a hand up in first person. The view tilts farther up as you move the pointer, so you can see the raised fingers. Bring the pointer back down to lower your view. On a narrow phone held upright, look for the ring on the brain in the first two touch lessons. Its label names the body part. Tap inside the ring and lift your finger. If it says Left toes, the left big toe curls. Tap the ring again when the next card asks you to repeat the movement. To use the keyboard, press Tab until the ring has focus, then press Enter or Space. After these two steps the ring disappears. You can also use **Previous motor area** and **Next motor area** to find the one you want, then tap **Activate**. Hold **Grip** to take hold and lift your finger to let go. **View** switches the way you look at the scene. Use **Touch controls** to hide or show the buttons.
 
-On the second card, tap the same brain area again or choose another one that moves a body part. When the game asks you to switch limbs, tap a different limb name.
+On the second card, tap the same brain area again or choose another one that moves a body part. When the game asks you to switch limbs, tap a different limb name. If the words on a lesson card take up more room than the screen allows, swipe the words to read the rest. You can also press Tab until the words have a focus outline, then scroll with the arrow keys.
 
 In first person, slide up or down on Aim or on an empty part of the scene. Move the wrist at least 2.5 cm relative to the shoulder. For a leg, the game checks the ankle against the hip. The game checks the distance as you aim and for up to 0.35 seconds of game time after your last aiming movement.
 

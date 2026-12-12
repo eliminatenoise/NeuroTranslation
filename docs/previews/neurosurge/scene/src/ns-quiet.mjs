@@ -120,9 +120,12 @@ export function tipTeachNow(presses) {
 /** The prompt's words for a guide view (ns-guide guideView) and the short lines (ns-text GUIDE.short), or '' (pure). */
 export function quietPromptText(guide, short) {
   if (!guide || guide.visible !== true || !short || typeof short !== 'object') return '';
-  if (guide.finished) return str(guide.touchPrompt) || str(short.finished);
+  // Each new touch instruction has its own step number. Keep the words
+  // in place as the brief success animation ends.
+  if (guide.touchPrompt) return str(guide.touchPrompt);
+  if (guide.finished) return str(short.finished);
   const partial = guide.text && short.byText && typeof short.byText === 'object' ? str(short.byText[guide.text]) : '';
-  const words = str(guide.touchPrompt) || partial || str(short[guide.goalId]);
+  const words = partial || str(short[guide.goalId]);
   if (!words) return '';
   return guide.nice ? `${str(short.nice)} ${words}`.trim() : words;
 }
@@ -377,6 +380,21 @@ export function createQuietUi({ doc, root, onSkip }) {
   promptCount.hidden = true;
   const promptWords = el('span', 'ns-prompt-words', prompt);
   promptWords.setAttribute('role', 'status');
+  // Reuse the reading panel's key handling only when the step needs scrolling.
+  // Observer callbacks run after layout, including when the font size changes.
+  const syncWords = () => {
+    const scrolls = promptWords.clientHeight > 0 && promptWords.scrollHeight > promptWords.clientHeight + 1;
+    if (scrolls) {
+      promptWords.setAttribute('tabindex', '0');
+      promptWords.setAttribute('data-ns-info', '');
+    } else {
+      promptWords.removeAttribute('tabindex');
+      promptWords.removeAttribute('data-ns-info');
+    }
+  };
+  const wordSize = typeof doc.defaultView?.ResizeObserver === 'function' ?
+    new doc.defaultView.ResizeObserver(syncWords) : null;
+  wordSize?.observe(promptWords);
   const promptSkip = el(onSkip ? 'button' : 'span', 'ns-prompt-skip', prompt);
   if (onSkip) {
     promptSkip.type = 'button';
@@ -496,6 +514,11 @@ export function createQuietUi({ doc, root, onSkip }) {
       // A reader may have scrolled to the end of the previous instruction.
       promptWords.scrollTop = 0;
       prompt.hidden = w === '';
+      if (wordSize) {
+        // A different instruction can fill the same height.
+        wordSize.unobserve(promptWords);
+        wordSize.observe(promptWords);
+      }
     }
     const c = w === '' ? '' : str(count), k = w === '' ? '' : str(skip);
     if (c !== countText) { countText = c; promptCount.textContent = c; promptCount.hidden = c === ''; }
@@ -507,5 +530,5 @@ export function createQuietUi({ doc, root, onSkip }) {
   /** (hunt of update 78, finding 9) Whether the tip as last placed lies on one of the boxes it keeps off: no place was
    * clear of them, or they were read before they moved (the caller then reads them again sooner). */
   const tipCovers = () => Boolean(kept) && covering && !tip.hidden;
-  return { update, hideTip, tipCovers, dispose() { try { layer.remove(); } catch { /* gone */ } } };
+  return { update, hideTip, tipCovers, dispose() { wordSize?.disconnect(); try { layer.remove(); } catch { /* gone */ } } };
 }

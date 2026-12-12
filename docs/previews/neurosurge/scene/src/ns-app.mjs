@@ -8490,7 +8490,11 @@ export function start(params = {}) {
     // Keyboard navigation can reach and activate the ring shown to a touch player.
     const activatesRing = event.target?.classList?.contains('ns-guide-ring-button') &&
       ['Enter', 'NumpadEnter', 'Space'].includes(event.code);
-    if (activatesRing || (event.code === 'Tab' && touchTutorial && guideCues?.motorAction())) return;
+    // A player reading a magnified instruction must be able to scroll
+    // it without aiming the arm or changing the instruction to keyboard text.
+    if (event.target?.closest?.('.ns-prompt-words[data-ns-info]')) return;
+    if (activatesRing || (event.code === 'Tab' && touchTutorial &&
+        (guideCues?.motorAction() || doc.querySelector('.ns-prompt-words[data-ns-info]')))) return;
     setGuideTouch(false);
   }, { capture: true, passive: true });
   const activityDialog = doc.getElementById?.('ns-activity-map');
@@ -10014,11 +10018,11 @@ export function start(params = {}) {
         // so reserve the visible controls themselves and leave their gaps free.
         const controls = touchPanel.hasAttribute('data-compact-tray')
           ? doc.querySelectorAll('#ns-device-touch .ns-device-motion button, #ns-device-touch .ns-device-actions button, #ns-touch-more, #ns-touch-options, #ns-game-links, #ns-app .ns-limbs')
-          : touchPanel.querySelectorAll('.ns-device-motion, .ns-device-actions');
+          : doc.querySelectorAll('#ns-device-touch .ns-device-motion, #ns-device-touch .ns-device-actions, #ns-game-links, #ns-app .ns-limbs, .ns-prompt');
         for (const e of controls) {
           const b = e.getBoundingClientRect();
           if (!(b.width > 0 && b.height > 0)) continue;
-          const box = { x0: b.left - origin.left, y0: b.top - origin.top, x1: b.right - origin.left, y1: b.bottom - origin.top, weight: 12, touchPanel: true };
+          const box = { x0: b.left - origin.left, y0: b.top - origin.top, x1: b.right - origin.left, y1: b.bottom - origin.top, weight: e.classList.contains('ns-prompt') ? 36 : 12, touchPanel: true };
           boxes.push(box);
           for (const v of [box.x0, box.y0, box.x1, box.y1]) key = (key * 31 + Math.round(v)) % 2147483629;
         }
@@ -10029,7 +10033,7 @@ export function start(params = {}) {
       const coveredGuideLabels = new Set();
       function checkTouchLabels(goal, width, height) {
         // The tray stays visible when the player swaps from touch to keys.
-        const narrow = goal && width >= 540 && width <= 700 && height <= 380;
+        const narrow = goal && width >= 540 && width <= 960 && height <= 520;
         const short = narrow || (touchTutorial && width > height && height <= 520 &&
           (goal === 'orbit' || goal === 'thirdPerson'));
         const panel = short && doc.getElementById('ns-device-touch');
@@ -10853,6 +10857,26 @@ export function start(params = {}) {
         return from + (goal - from) * hi;
       }
 
+      // Stop at the first edge along the actual key step. This keeps a
+      // radial move collinear even beside a corner of the picture.
+      function handStepInView(from, to) {
+        const eye = NC.playerCameraPose(NC.syncView(cam, 'first'), playerCamera, cs);
+        const aspect = holdAspect(), fov = NC.firstPersonFov(aspect);
+        const slope = Math.tan(fov * DEG / 2);
+        function sides(point) {
+          const { x, y, depth } = viewFrameOf(eye, point, fov, aspect);
+          if (!(depth > 0)) return [depth - .14];
+          const h = depth * slope, w = h * aspect;
+          return [depth - .14, w * (.8+x), w * (.8-x), h * (.8+y), h * (.8-y)];
+        }
+        const a = sides(from), b = sides(to);
+        let t = 1;
+        for (let i = 0; i < Math.min(a.length,b.length); i++) {
+          if (b[i] < 0 && b[i] < a[i]) t = Math.min(t, Math.max(0,a[i])/(a[i]-b[i]));
+        }
+        return t === 1 ? to : from.map((v,i) => v + t * (to[i]-v));
+      }
+
       function updateJointAim(axes) {
         const limb = chosenLimb();
         if (!playerCamera || holdBusy() || cameraControlsLimb(limb)) {
@@ -10888,7 +10912,10 @@ export function start(params = {}) {
         // Cursor aiming must keep the chosen hand or foot on screen. Check the
         // requested joint arc against the fixed view; keys and recorded poses
         // can still use the full anatomical joint ranges.
-        const eye = firstPersonNow() ? NC.playerCameraPose(cam, playerCamera, cs, cs, { reachReference: true }) : null;
+        // A change of viewpoint should not change where the same hand motion ends.
+        // Evaluate cursor reach from the fixed eye in both views.
+        const reachView = firstPersonNow() ? cam : jointAim.joint ? null : NC.syncView(cam, 'first');
+        const eye = reachView && NC.playerCameraPose(reachView, playerCamera, cs, cs, { reachReference: true });
         function visiblePart(sample) {
           if (!eye) return 1;
           const visible = fraction => {
@@ -10923,18 +10950,25 @@ export function start(params = {}) {
             if (ceiling !== null) jointAim.bodyEvent.rightShoulderReturnCeiling = ceiling;
           }
         } else {
-          const root = limbEnds(limb)?.root, attachment = current.out?.attachment;
-          if (!root || !attachment?.bodyToCamera) return;
+          const attachment = current.out?.attachment;
+          if (!attachment?.bodyToCamera || !attachment.cameraToWorld) return;
+          // fitHandAt stores the wrist relative to the resting shoulder. Using
+          // the visible joint here adds the blade's shift twice after a reach.
+          const shift = transformDirection(attachment.bodyToCamera, attachment.girdleShiftM);
+          const restCam = attachment.shoulderCam.map((v,i) => v - shift[i]);
+          const root = transformPoint(attachment.cameraToWorld, restCam);
           // As the player aims away from the opening, rejoin the existing arm
           // trajectory. Both end poses come from the same anatomical rig.
-          const t = Math.min(1, Math.hypot(change, yawDelta) / (10 * DEG));
+          const t = Math.min(1, Math.max(0, change) / (10 * DEG));
           const share = t * t * (3 - 2*t);
           const opening = jointAim.opening;
           const [x, y, z] = opening ? jointAim.handPose.map((v,i) =>
             v + share * (opening.extended[i] - opening.near[i])) : jointAim.handPose;
           const sagittal = Math.atan2(-z, -y) / DEG;
           const short = Math.min(-35, sagittal), high = Math.max(175, sagittal);
-          const target = aimJointDegrees(sagittal, short, high, change);
+          // Share the downward travel across the available arc. The hand starts
+          // closer than the extended pose and clears the shoulder with less turn.
+          const target = aimJointDegrees(sagittal, short, high, opening && change < 0 ? change / 3 : change);
           const reach = Math.hypot(y, z);
           const wrist = t => {
             const lift = (sagittal + t * (target - sagittal)) * DEG;
@@ -10943,7 +10977,71 @@ export function start(params = {}) {
               transformDirection(attachment.bodyToCamera, [cosine*x+sine*z0, -reach*Math.cos(lift), -sine*x+cosine*z0]));
             return handKeepOut(root.map((v, i) => v + offset[i]));
           };
-          jointAim.hand = wrist(visiblePart(wrist));
+          // Choose a ray within the image on the same side of the shoulder as
+          // the starting wrist. The sphere about the shoulder fixes the reach.
+          function aimWrist() {
+            const want = wrist(opening ? visiblePart(wrist) : 1);
+            const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+            const s = root.map((v,i) => v - eye.position[i]);
+            const d = Math.hypot(...s);
+            if (d < 1e-6) return want;
+            const seed = transformDirection(attachment.cameraToWorld,
+              transformDirection(attachment.bodyToCamera, jointAim.handPose));
+            const unit = s.map(v => v / d), length = dot(seed, unit);
+            const side = seed.map((v,i) => v - length * unit[i]), span = Math.hypot(...side);
+            if (span < 1e-6) return want;
+            // A hand placed manually may already be close to the shoulder in
+            // the picture. The first cursor step must not snap it to a new pose.
+            const aspect = holdAspect(), width = Math.tan(NC.firstPersonFov(aspect) * DEG / 2);
+            const k = Math.min(.155/d, span / Math.hypot(span,d+length));
+            const normal = side.map((v,i) => Math.sqrt(1-k*k)*v/span - k*unit[i]);
+            const right = [Math.cos(eye.yaw), 0, -Math.sin(eye.yaw)];
+            const up = [Math.sin(eye.yaw)*Math.sin(eye.pitch), Math.cos(eye.pitch), Math.cos(eye.yaw)*Math.sin(eye.pitch)];
+            const direction = want.map((v,i) => v-eye.position[i]);
+            const depth = Math.max(.14, dot(eye.direction,direction));
+            const x = dot(right,direction)/depth, y = dot(up,direction)/depth;
+            const a = dot(right,normal), b = dot(up,normal), c = dot(eye.direction,normal);
+            const by = width * .80, bx = by*aspect;
+            let sx = clamp(x,-bx,bx), sy = clamp(y,-by,by);
+            // The tangent plane cuts the view in a straight line. The closest
+            // permitted point is on the line or where it enters the frame.
+            if (a*sx+b*sy+c < 0 && Math.abs(a)*bx+Math.abs(b)*by+c >= 0) {
+              const t = -(a*x+b*y+c)/(a*a+b*b);
+              if (!a || !b) {
+                sx = clamp(x+t*a,-bx,bx);
+                sy = clamp(y+t*b,-by,by);
+              } else if (Math.abs(x+t*a) > bx) {
+                sx = clamp(x+t*a,-bx,bx);
+                sy = clamp(-(a*sx+c)/b,-by,by);
+                sx = clamp(-(b*sy+c)/a,-bx,bx);
+              } else {
+                sy = clamp(y+t*b,-by,by);
+                sx = clamp(-(b*sy+c)/a,-bx,bx);
+              }
+            }
+            if (sx===x && sy===y && dot(eye.direction,direction)>=.14) return want;
+            const ray = eye.direction.map((v,i) => v + right[i]*sx + up[i]*sy);
+            const arm = want.map((v,i) => v-root[i]);
+            const offset = dot(ray,s), distance2 = offset*offset + dot(ray,ray)*(dot(arm,arm)-d*d);
+            if (distance2 < 0) return want;
+            const scale = (offset + Math.sign(dot(arm,direction))*Math.sqrt(distance2))/dot(ray,ray);
+            if (scale < .14) return want;
+            const bounded = eye.position.map((v,i) => v + scale*ray[i]);
+            // A manually placed wrist can start beyond a constraint. Return
+            // toward the image at most as fast as the commanded arc.
+            if (!opening) {
+              const travel = Math.hypot(...arm.map((v,i) => v - seed[i]));
+              const correction = Math.hypot(...bounded.map((v,i) => v - want[i]));
+              if (correction > 2*travel) {
+                const projected = arm.map((v,i) => v + (bounded[i]-want[i])*2*travel/correction);
+                const r = Math.hypot(...arm), size = Math.hypot(...projected);
+                if (size < 1e-6) return want;
+                return handKeepOut(root.map((v,i) => v + r*projected[i]/size));
+              }
+            }
+            return handKeepOut(bounded);
+          }
+          jointAim.hand = aimWrist();
         }
         jointAim.active = true;
         return true;
@@ -11115,6 +11213,7 @@ export function start(params = {}) {
           // the keys' way (within keyOffDeg): W unfolds the arm over the chest. A step straight into the body still moves
           // nothing (the hand stops at the body), and a refused frame puts the place on the hand itself, so the keys'
           // line starts from where the hand is.
+          if (playerCamera && h.limb === 'leftArm') K = handStepInView(from, K);
           if (!arm || keepOutDepth(K) <= keepOutDepth(from) + 5e-4) T = K;
           else {
             const Ks = playerCamera && !ax ? null : keepOutSlide(from, K, handKeepOut(K), HOLD.keyOffDeg);
@@ -15458,6 +15557,10 @@ export function start(params = {}) {
         const armAvoid = out.fit ? armAvoidShapes(out.fit, {
           aspect, fovYDeg: out.fovYDeg, ...(out.fit.solution && Array.isArray(out.fit.solution.shoulderCam) ? { shoulderCam: out.fit.solution.shoulderCam } : {})
         }) : null;
+        // Read the active hand once, using the same camera as the drawn bones.
+        // The first two lessons and the motor labels also share this space.
+        const guideHand = live && playerCamera && firstPersonNow() && sceneFn('handTipBounds')
+          ? callScene('handTipBounds', chosenLimb()) : null;
         let quietArgs = null; // (hunt of update 78, finding 9: what the tip was placed with, for a second placement below)
         if (quietUi) {
           if (!quietRoot) quietRoot = infoRoot();
@@ -15602,12 +15705,11 @@ export function start(params = {}) {
           // 22 November 2026 (SEEMOVE, section 189): the tip keeps off your own left hand's box on the screen (the same box
           // the region labels keep off, armAvoidShapes), so it no longer covers the palm and thumb at the hand's areas
           const handR = armAvoid ? armAvoid.rects[0] : null;
-          const onCompactPortrait = size.width <= 440 && size.width < size.height;
+          // Carry instructions must leave both hands visible.
           const carryHands = tipModel?.mobileCarry && playerCamera && firstPersonNow() && sceneFn('handTipBounds');
-          if (carryHands) tipModel.hands = ['leftArm', 'rightArm'].map(limb => callScene('handTipBounds', limb)).filter(Boolean);
-          const selectedHandBox = !carryHands && tipModel && playerCamera && firstPersonNow() &&
-            (onCompactPortrait || cs.pitch > playerCamera.initialLook.pitch) && sceneFn('handTipBounds')
-            ? callScene('handTipBounds', chosenLimb()) : null;
+          if (carryHands) tipModel.hands = ['leftArm', 'rightArm'].map(limb =>
+            limb === chosenLimb() ? guideHand : callScene('handTipBounds', limb)).filter(Boolean);
+          const selectedHandBox = !carryHands && tipModel ? guideHand : null;
           const handBox = selectedHandBox || (handR ? { x0: handR.x0 * size.width, y0: handR.y0 * size.height, x1: handR.x1 * size.width, y1: handR.y1 * size.height } : null);
           quietUi.update(quietArgs = { avoid: handBox, cards: tipModel ? tipCards(now, tipModel, typeof quietUi.tipCovers === 'function' && quietUi.tipCovers(), guideNow && guideNow.visible && !guideNow.finished ? guideNow.goalId : null) : null, show: quietOn || lostOnly, tip: tipModel, side: tipArea && tipArea.hemisphere === (BRAIN_FRONT_DOWN ? 'right' : 'left') ? 'left' : null, prompt: quietOn ? quietPromptText(guideNow, NT.GUIDE.short) : '',
             count: quietOn ? quietPromptCount(guideNow) : '', skip: quietOn && guideNow && guideNow.visible && !guideNow.finished && guide.tutorial === true ? (touchTutorial ? NT.GUIDE.touchGoals.skip : NT.GUIDE.short.skip) : '',
@@ -15617,7 +15719,6 @@ export function start(params = {}) {
             x: tipAtPointer ? free.x : size.width / 2, y: tipAtPointer ? free.y : tipCentre && size.width < size.height ? size.height * PORTRAIT_HINT.lostTipAt : size.height / 2,
             width: size.width, height: size.height });
         }
-        let guideHand = null;
         if (guideCues) {
           if (!live) guideCues.update(null);
           // (25 November 2026: with the cards hidden the card's keys are still drawn as keys, ns-guide-cues keysOnly)
@@ -15655,8 +15756,8 @@ export function start(params = {}) {
             let cueKeep = (motor || limb || brainStep || showJointAim) && sceneFn('guideCueKeepOut') ? callScene('guideCueKeepOut') : null;
             // The square belongs on the hand. Its optional caption belongs
             // beside the projected fingers, including after a change in grip.
-            if (((limbKeysStep && limb) || brainStep || step === 'thirdPerson' || step === 'readInfo') && playerCamera && firstPersonNow() && sceneFn('handTipBounds')) {
-              const hand = guideHand = callScene('handTipBounds', selectedLimb);
+            if (motor || (limbKeysStep && limb) || brainStep || step === 'thirdPerson' || step === 'readInfo') {
+              const hand = guideHand;
               if (hand) {
                 let key = cueKeep?.key || 0;
                 for (const edge of [hand.x0, hand.x1, hand.y0, hand.y1]) {
@@ -15689,7 +15790,10 @@ export function start(params = {}) {
               try { const bb = sceneFn('bodyScreenBoxes') ? callScene('bodyScreenBoxes') : null; if (bb && bb.own) brainCueBusy.push(bb.own); if (bb && bb.mirror) brainCueBusy.push(bb.mirror); } catch { /* no boxes: every place is tried by its distance */ }
               if (showJointAim) { const jy = ((1 - LIMB_AIM_Y_NDC) / 2) * size.height; brainCueJoint.x0 = size.width / 2 - 64; brainCueJoint.x1 = size.width / 2 + 64; brainCueJoint.y0 = jy - 36; brainCueJoint.y1 = jy + 36; brainCueKeep.push(brainCueJoint); }
               const at = brainCue.step({ frame: frames, width: size.width, height: size.height, view: camPose.firstPerson ? 'eye' : 'outside',
-                touchStep: touchTutorial && size.width <= 500 && size.width < size.height ? step : null,
+                // The fingers can leave only a narrow patch of exposed brain after
+                // a carry in landscape. Use the phone grid for the turn as well.
+                touchStep: touchTutorial && ((size.width <= 500 && size.width < size.height) ||
+                  (step === 'orbit' && size.width > size.height && size.height <= 520)) ? step : null,
                 anchor: (() => { const c = guidePoint(out.brainTransform.pivotWorld, ''); return c ? { x: c.x * size.width, y: c.y * size.height } : null; })(),
                 pick: (x, y) => { const T = targetsAt(x, y), f = T && !T.arrow ? T.front : null; return f && f.item === 'brain' && (f.kind === 'glass' || f.kind === 'outline') && Array.isArray(f.point) ? { brain: true, point: f.point, plain: !f.part } : null; },
                 maybe: sceneFn('brainCoversRect') ? (x, y) => callScene('brainCoversRect', { x0: x - 1, y0: y - 1, x1: x + 1, y1: y + 1 }) === true : null,
