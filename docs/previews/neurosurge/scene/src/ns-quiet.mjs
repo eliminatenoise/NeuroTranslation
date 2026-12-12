@@ -304,7 +304,7 @@ export const TIP_KEEP_OFF = Object.freeze({
 
 /** The boxes of TIP_KEEP_OFF as drawn, in CSS px from `origin` (the canvas's client box): { x0, y0, x1, y1, weight }.
  * A hidden element, or one drawn at no size (a hidden cue or label), is left out. */
-export function tipKeepOffBoxes(doc, origin) {
+export function tipKeepOffBoxes(doc, origin, carry = false) {
   const out = [];
   if (!doc || !origin) return out;
   const ox = Number(origin.left) || 0, oy = Number(origin.top) || 0;
@@ -316,10 +316,40 @@ export function tipKeepOffBoxes(doc, origin) {
   const W = TIP_KEEP_OFF.weight;
   if (typeof doc.querySelector === 'function') for (const sel of TIP_KEEP_OFF.cards) add(doc.querySelector(sel), W.card);
   if (typeof doc.querySelectorAll === 'function') {
+    // Compact rows have display: contents groups. Reserve the tray as well as the menu.
+    if (carry) for (const e of doc.querySelectorAll('#ns-game-links, #ns-touch-options, #ns-device-touch[data-compact-tray]')) add(e, W.card);
     for (const e of doc.querySelectorAll(TIP_KEEP_OFF.marks)) add(e, W.mark);
     for (const e of doc.querySelectorAll(TIP_KEEP_OFF.labels)) add(e, W.label);
   }
   return out;
+}
+
+// Prefer the lowest free row for a held object. Try the middle first, then
+// the nearest free edge of a panel. Return the same offsets as tipSides.
+function carryPlace(x, y, width, height, tipW, tipH, boxes, gap = 4) {
+  const middle = Math.round((width - tipW) / 2);
+  const rows = [height - tipH - gap], columns = [middle, gap, width - tipW - gap];
+  for (const b of boxes) {
+    rows.push(Math.floor(b.y0) - gap - tipH);
+    columns.push(Math.ceil(b.x1) + gap, Math.floor(b.x0) - gap - tipW);
+  }
+  columns.sort((a,b) => Math.abs(a - middle) - Math.abs(b - middle));
+  for (const top of rows.sort((a,b) => b - a)) {
+    if (top < gap || top + tipH > height - gap) continue;
+    for (const left of columns) {
+      if (left < gap || left + tipW > width - gap) continue;
+      if (boxes.some(b => left < b.x1 + gap && left + tipW > b.x0 - gap && top < b.y1 + gap && top + tipH > b.y0 - gap)) continue;
+      return { right: false, low: false, dx: left - x - 22, dy: top - y - 18 };
+    }
+  }
+  // A very large type setting can leave no completely blank row. Keep the
+  // full notice in the view and off the controls before giving up a label.
+  if (gap > 1) return carryPlace(x, y, width, height, tipW, tipH, boxes, 1);
+  const fixed = boxes.filter(b => b.weight >= TIP_KEEP_OFF.weight.card);
+  if (fixed.length < boxes.length) return carryPlace(x, y, width, height, tipW, tipH, fixed, gap);
+  const floor = boxes.reduce((bottom, b) => b.y0 > height / 2 && !b.raisedHand &&
+    middle < b.x1 && middle + tipW > b.x0 ? Math.min(bottom, b.y0) : bottom, height);
+  return { right: false, low: false, dx: middle - x - 22, dy: Math.max(0, floor - tipH - gap) - y - 18 };
 }
 
 export function createQuietUi({ doc, root, onSkip }) {
@@ -378,6 +408,8 @@ export function createQuietUi({ doc, root, onSkip }) {
       tip.hidden = !model;
       if (model) {
         tip.setAttribute('data-kind', model.kind);
+        if (model.mobileCarry) tip.setAttribute('data-grasp-notice', '');
+        else tip.removeAttribute('data-grasp-notice');
         tipTitle.textContent = model.title;
         // 18 November (MAP): the area's colour on the tip (a dot and a rim), the same as its key and its muscles
         if (str(model.color)) { tip.style.setProperty('--ns-tip-color', model.color); tip.setAttribute('data-colored', 'true'); }
@@ -424,14 +456,18 @@ export function createQuietUi({ doc, root, onSkip }) {
         tipW = tipSize.w; tipH = tipSize.h;
       }
       const hard = [card, ...(Array.isArray(cards) ? cards : [])].filter(Boolean);
-      if (avoid?.raisedHand) hard.push(avoid);
+      if (model.mobileCarry) {
+        hard.push(...(model.hands || []));
+        avoid = null;
+      } else if (avoid?.raisedHand) hard.push(avoid);
       const kx = Math.round(x), ky = Math.round(y);
       // (a review: and off your own hand's box, `avoid`, when the place was clear of it as chosen; a place chosen on it, where
       // no side was clear, stays there)
       const stays = Boolean(kept) && kept.x === kx && kept.y === ky && kept.key === tipKey && kept.w === tipW && kept.h === tipH && kept.width === width && kept.height === height &&
         tipStays({ x, y, width, height, tipW, tipH, card: hard, place: kept.place, avoid: kept.handClear ? avoid : null });
       if (!stays) {
-        const place = tipSides({ x, y, width, height, side, tipW, tipH, avoid, card: hard });
+        const dock = model.mobileCarry && carryPlace(x, y, width, height, tipW, tipH, hard);
+        const place = dock || tipSides({ x, y, width, height, side, tipW, tipH, avoid, card: hard });
         kept = { x: kx, y: ky, key: tipKey, w: tipW, h: tipH, width, height, place, handClear: tipStays({ x, y, width, height, tipW, tipH, place, avoid }) };
         covering = !tipStays({ x, y, width, height, tipW, tipH, card: hard, place: kept.place });
       } else covering = false;

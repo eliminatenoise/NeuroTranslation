@@ -10001,7 +10001,12 @@ export function start(params = {}) {
         touchPanelStamp = nowMs; touchPanelWidth = w; touchPanelHeight = h;
         const origin = canvas.getBoundingClientRect(), boxes = [];
         let key = 1;
-        for (const e of touchPanel.querySelectorAll('.ns-device-motion, .ns-device-actions')) {
+        // The compact tray uses display: contents. Its groups have no box,
+        // so reserve the visible controls themselves and leave their gaps free.
+        const controls = touchPanel.hasAttribute('data-compact-tray')
+          ? doc.querySelectorAll('#ns-device-touch .ns-device-motion button, #ns-device-touch .ns-device-actions button, #ns-touch-more, #ns-touch-options, #ns-game-links, #ns-app .ns-limbs')
+          : touchPanel.querySelectorAll('.ns-device-motion, .ns-device-actions');
+        for (const e of controls) {
           const b = e.getBoundingClientRect();
           if (!(b.width > 0 && b.height > 0)) continue;
           const box = { x0: b.left - origin.left, y0: b.top - origin.top, x1: b.right - origin.left, y1: b.bottom - origin.top, weight: 12, touchPanel: true };
@@ -10046,7 +10051,8 @@ export function start(params = {}) {
           }
         }
       }
-      function tipCards(nowMs, tipKey = null, soon = false, step = null) {
+      function tipCards(nowMs, tip = null, soon = false, step = null) {
+        const tipKey = tip?.key;
         const cue = guideCues && typeof guideCues.moves === 'function' ? guideCues.moves() : 0;
         if (step !== tipCardsStep) { tipCardsStep = step; tipCardsStepAt = nowMs; }
         const every = soon || nowMs - tipCardsStepAt < 400 ? 30 : 120;
@@ -10057,7 +10063,7 @@ export function start(params = {}) {
         // moves with the pointer; the tip gives way to them. Hunt of update 78, finding 9: and the marks' rings, the aim
         // mark and the region labels, ns-quiet TIP_KEEP_OFF.)
         try {
-          tipCardsNow = tipKeepOffBoxes(doc, canvas.getBoundingClientRect());
+          tipCardsNow = tipKeepOffBoxes(doc, canvas.getBoundingClientRect(), tip?.mobileCarry);
           const panel = touchPanelBounds(nowMs);
           if (panel) tipCardsNow.push(...panel.boxes);
         } catch { tipCardsNow = []; }
@@ -15469,7 +15475,14 @@ export function start(params = {}) {
             const carryHere = held && holdingNow && FREE_AIM.on && carryTipNow && carryTipNow.model ? carryTipNow : null;
             if (carryHere && carryTipSeen.ready) carryTip = carryHere;
             holdClick = carryHere && !carryTipSeen.ready && carryHere.click ? carryHere : null;
-            if (held) tipModel = carryTip ? carryTip.model : quietTipModel({ held, teach: holdClick ? holdClick.click : '' });
+            if (held) {
+              tipModel = carryTip ? carryTip.model : quietTipModel({ held, teach: holdClick ? holdClick.click : '' });
+              // A grip is a continuing status. Only the actual click target belongs beside the pointer.
+              if (!carryTip && tipModel && (touchTutorial || tutorialPanel?.hidden === false)) {
+                tipModel.mobileCarry = true;
+                tipModel.key += '|carry';
+              }
+            }
             else if (!onArea && areaFeedback && areaNote?.key === 'areaUnreachable') tipModel = quietTipModel({ pick: { name: areaFeedback, kind: 'area-note' } });
             // (25 November 2026, section 217: an arrow key at the end of the strip said so only in the full cards; at the
             // short level press after press did nothing with no sign. The area's own tip gives way to the short note.)
@@ -15530,11 +15543,13 @@ export function start(params = {}) {
           // the region labels keep off, armAvoidShapes), so it no longer covers the palm and thumb at the hand's areas
           const handR = armAvoid ? armAvoid.rects[0] : null;
           const onCompactPortrait = size.width <= 440 && size.width < size.height;
-          const selectedHandBox = tipModel && playerCamera && firstPersonNow() &&
+          const carryHands = tipModel?.mobileCarry && playerCamera && firstPersonNow() && sceneFn('handTipBounds');
+          if (carryHands) tipModel.hands = ['leftArm', 'rightArm'].map(limb => callScene('handTipBounds', limb)).filter(Boolean);
+          const selectedHandBox = !carryHands && tipModel && playerCamera && firstPersonNow() &&
             (onCompactPortrait || cs.pitch > playerCamera.initialLook.pitch) && sceneFn('handTipBounds')
             ? callScene('handTipBounds', chosenLimb()) : null;
           const handBox = selectedHandBox || (handR ? { x0: handR.x0 * size.width, y0: handR.y0 * size.height, x1: handR.x1 * size.width, y1: handR.y1 * size.height } : null);
-          quietUi.update(quietArgs = { avoid: handBox, cards: tipModel ? tipCards(now, tipModel.key, typeof quietUi.tipCovers === 'function' && quietUi.tipCovers(), guideNow && guideNow.visible && !guideNow.finished ? guideNow.goalId : null) : null, show: quietOn || lostOnly, tip: tipModel, side: tipArea && tipArea.hemisphere === (BRAIN_FRONT_DOWN ? 'right' : 'left') ? 'left' : null, prompt: quietOn ? quietPromptText(guideNow, NT.GUIDE.short) : '',
+          quietUi.update(quietArgs = { avoid: handBox, cards: tipModel ? tipCards(now, tipModel, typeof quietUi.tipCovers === 'function' && quietUi.tipCovers(), guideNow && guideNow.visible && !guideNow.finished ? guideNow.goalId : null) : null, show: quietOn || lostOnly, tip: tipModel, side: tipArea && tipArea.hemisphere === (BRAIN_FRONT_DOWN ? 'right' : 'left') ? 'left' : null, prompt: quietOn ? quietPromptText(guideNow, NT.GUIDE.short) : '',
             count: quietOn ? quietPromptCount(guideNow) : '', skip: quietOn && guideNow && guideNow.visible && !guideNow.finished && guide.tutorial === true ? (touchTutorial ? NT.GUIDE.touchGoals.skip : NT.GUIDE.short.skip) : '',
             // (24 November 2026, FREE_AIM: beside the aim; a free pointer that is not the aim has only the Space line there)
             // (25 November 2026, section 217: in a window taller than wide the words of a lost view stand a third of the
@@ -15623,7 +15638,7 @@ export function start(params = {}) {
             // this frame: a step's words that moved onto the tip at the step's end lay under it for a frame)
             // (a review: with the tutorial's step, as in the placement above: without it tipCards took the step for null, and
             // the next frame's real step for a step change, so each move of a mark's words restarted the 0.4 s of 30 ms reads)
-            if (quietArgs && quietArgs.tip && quietArgs.show && guideCues.moves() !== tipCardsCue) { quietArgs.cards = tipCards(now, quietArgs.tip.key, true, step); quietUi.update(quietArgs); }
+            if (quietArgs && quietArgs.tip && quietArgs.show && guideCues.moves() !== tipCardsCue) { quietArgs.cards = tipCards(now, quietArgs.tip, true, step); quietUi.update(quietArgs); }
           }
         }
         // (25 November 2026, FIX76, ns-rows-place ROWS_OUTSIDE: in the outside view the hint and the limb buttons stand beside

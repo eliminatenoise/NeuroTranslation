@@ -171,6 +171,29 @@ body:has(.ns-keys.ns-ctl) .ns-shell-root .ns-shell-toast { opacity: 0; }
 .ns-tip-teach[hidden] { display: none; }
 .ns-tip-teach::before { content: ""; flex: none; }
 .ns-tip-hint { margin-top: 9px; }
+.ns-tip[data-grasp-notice]:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 8px;
+  max-width: min(26rem, 100% - 12px);
+  padding: 2px 5px;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.ns-tip[data-grasp-notice] .ns-tip-hint { margin-top: 0; }
+@media (max-width: 359px) and (orientation: portrait) {
+  .ns-tip[data-grasp-notice]:not([hidden]) { line-height: 1; padding-block: 1px; }
+}
+@media (orientation: landscape) {
+  .ns-tip[data-grasp-notice]:not([hidden]) { max-width: min(26rem, 68vw); }
+}
+@media (orientation: landscape) and (max-width: 640px) {
+  .ns-tip[data-grasp-notice]:not([hidden]) { flex-direction: column; align-items: center; }
+}
 
 /*
 
@@ -985,5 +1008,45 @@ html[data-ns-short-tray] { container: ns-short-viewport / inline-size; }
   #ns-device-touch button[data-ns-next-control], #ns-game-links #ns-device-toggle[data-ns-next-control] {
     outline: 2px solid Highlight;
     outline-offset: -5px;
+  }
+}
+
+/* On narrow phones keep space between the two thumbs for the returning hand. */
+@media (min-width: 312px) and (max-width: 359px) and (min-height: 540px) {
+  @container ns-short-viewport (min-width: 17.01rem) {
+    html[data-ns-short-tray] #ns-app[data-ns-compact-touch] .ns-limbs {
+      bottom: calc(max(2px, env(safe-area-inset-bottom)) + 92px) !important;
+    }
+    #ns-device-touch[data-compact-tray]:not([hidden]) {
+      grid-template-columns: 44px 44px minmax(0, 1fr) 58px 48px;
+      grid-template-rows: repeat(2, 44px);
+      row-gap: 2px;
+    }
+    /* Three rows leave the arm labels above the open menu. Give the
+       last two controls room for the longer words at this text size. */
+    #ns-touch-options:not([hidden]) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    #ns-device-touch #ns-touch-options button:is([data-control="command"], [data-control="camera"]) {
+      grid-column: span 2;
+    }
+    #ns-device-touch[data-compact-tray] .ns-device-motion [data-look-pad] {
+      grid-area: 2 / 1;
+    }
+    #ns-device-touch[data-compact-tray] .ns-device-motion [data-hold="forward"] {
+      grid-area: 2 / 2;
+    }
+    #ns-device-touch[data-compact-tray] .ns-device-motion [data-hold="back"] {
+      grid-area: 2 / 4;
+    }
+    #ns-device-touch[data-compact-tray] .ns-device-actions [data-hold="grip"] {
+      grid-area: 2 / 5;
+    }
+    #ns-device-touch[data-compact-tray] .ns-device-actions [data-control="activate"] {
+      grid-area: 1 / 4;
+    }
+    #ns-device-touch[data-compact-tray] #ns-touch-more {
+      grid-area: 1 / 5;
+    }
   }
 }
