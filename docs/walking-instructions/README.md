@@ -1,6 +1,6 @@
-# Does the walking instruction help?
+# Walking instructions and a 100 ms gait forecast
 
-Extract the entire ZIP. Open `index.html` in a browser, or choose the launcher for Windows, macOS or Linux. Keep the files together. The forecast runs on the device without an internet connection, server or package install. Links to the paper, recorded gait and shared-model controls open online.
+Extract the entire ZIP. Open `index.html` in a browser, or choose the launcher for Windows, macOS or Linux. `index.html` is the Simple edition of the page and `technical.html` is the Technical edition; each has a link to the other. Keep the files together. The forecast runs on the device without an internet connection, server or package install. Links to the paper, recorded gait and shared-model controls open online.
 
 Select either walking instruction or withhold it. The table gives the pelvis and right heel’s signed forward, left and up displacement 100 ms after cutoff. Change the chart axis to see the same forecast beside the preceding 200 ms of invented movement. Adjust the assumed pelvis speed, heel lift or strike timing to generate a different invented history. The example has no observed future.
 
