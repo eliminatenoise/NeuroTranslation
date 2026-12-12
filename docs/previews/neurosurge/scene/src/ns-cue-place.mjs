@@ -481,6 +481,25 @@ export function createBrainCue(rules = BRAIN_CUE) {
         if (take(input, e.c, false)) return true;
       }
     }
+    // On a phone the open hand can leave a narrow strip of brain
+    // between columns. Only after the regular candidates have failed,
+    // reuse the grid once with centres staggered by half a column.
+    // Keep the centre, all eight perimeter picks and the original padding.
+    if (!Q.staggered && input.touchStep === 'orbit' && input.keepOut?.some(b => b.activeHand)) {
+      Q.staggered = true;
+      const step = Math.max(portrait.gridMinPx, Math.round(Math.min(input.width, input.height) * portrait.gridFrac));
+      const dx = Math.round(step / 2);
+      let n = 0;
+      for (const c of Q.list) {
+        c.x += dx;
+        if (inside(c, input.width, input.height)) Q.list[n++] = c;
+      }
+      Q.list.length = n;
+      Q.i = Q.stage = Q.pass = 0;
+      Q.spare.length = 0;
+      Q.spareAt = -1;
+      return runSearch(input);
+    }
     search = null; stats.none++; waitUntil = input.frame + rules.retryFrames;
     return false;
   }
