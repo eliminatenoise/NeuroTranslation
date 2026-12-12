@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Compare four ways to predict pelvis movement on original 100 Hz camera recordings from Kuopio.">
-<title>Can an earlier stride predict movement in a second lab? · NeuroTranslation</title>
+<title>Kuopio jogging comparison · Simple · NeuroTranslation</title>
 <style>
 :root{color-scheme:light;color:#18362d;background:#f8faf5;font:17px/1.6 system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}
@@ -24,6 +24,7 @@ thead th{border-bottom:2px solid #829589;text-align:right}thead th:first-child{t
 tbody th{font-weight:540}td{text-align:right}tbody tr:nth-child(even){background:#edf3ec}td.lowest{background:#dbeadd;color:#173b2e;font-weight:760}
 .gaps{font-size:.88rem}.interval{white-space:normal}details{margin:1rem 0}summary{font-weight:690;cursor:pointer}
 @media(max-width:31rem){main{padding:1.1rem .72rem 3rem}table{font-size:.86rem}.gaps{font-size:.71rem}th,td{padding:.43rem .17rem}.gaps th:last-child{max-width:5rem}.gaps td:last-child .interval{display:block}}
+nav[aria-label="Study editions"]{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 </style>
 </head>
 <body><main>
@@ -33,9 +34,15 @@ tbody th{font-weight:540}td{text-align:right}tbody tr:nth-child(even){background
   <a href="../melbourne-walking/">Melbourne walking comparison</a>
   <a href="../../../papers/movement-forecast-evidence/">Movement forecast paper supplement</a>
 </nav>
-<h1>Can an earlier stride predict movement in a second lab?</h1>
-<p class="intro">In Kuopio, the earlier-stride forecast came within about <strong>6 mm</strong> of the four-marker measurement on average. Extending the last bit of camera speed missed by about <strong>33 mm</strong>. The learned correction had an uncertain effect on average error.</p>
-<p>The cameras tracked two markers over the front of the pelvis and two at the back. We used the last 80 readings to forecast how far their average height would rise or fall 100 milliseconds later. Each method faced the same recorded movements.</p>
+<nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+<h1>Kuopio jogging comparison</h1>
+<p>Simple</p>
+<p class="intro">This page tests a way of forecasting hip movement in a second lab, in Kuopio, with different people and equipment from the earlier tests at the University of Bath. The method, replaying an earlier stride, came within about <strong>6 mm</strong> (5.90 mm) of the measured movement of four pelvis markers on average. A simpler rule that carries on at the most recent camera speed missed by about <strong>33 mm</strong> (32.96 mm). Adding a learned correction to the replay had an uncertain effect on the average error.</p>
+<p>The recordings come from a lab in Kuopio: camera files from 12 people, labelled as jogging. Cameras tracked small reflective markers on the pelvis, the ring of bone at the hips: two markers over the front and two at the back. The cameras took 100 readings per second. Each forecast looked at the last 80 readings, which cover 800 milliseconds, and said how far the average height of the markers would rise or fall 100 milliseconds later. Every method was scored on the same recorded movements, so their errors can be compared directly.</p>
+<p>Four methods are compared. “Predict zero movement” assumes the hips stay where they are. “Continue recent camera speed” assumes they keep moving at the speed seen over the last 50 milliseconds. “Replay an earlier stride” looks back for an earlier moment in the run that resembles the latest readings, and assumes the next 100 milliseconds will repeat what happened after it. “Replay plus learned correction” adds a small adjustment from an attention model, a kind of neural network. That model learned its correction earlier from other runners and was not changed for this test.</p>
+<p>Each table gives two numbers for every method, both in millimetres. “Average” is the typical size of a miss: the distance between forecast and measurement is averaged within each person and then across people, so that each person counts equally. “90th percentile” describes the larger misses: nine in ten scored forecasts missed by less than this, and one in ten by more. It is worked out from all scored forecasts, pooled across people. Smaller is better in both columns. The lowest average in each table is highlighted.</p>
+<p>Below each table, the change in average error after adding the correction is given with a 95% interval in brackets. The interval shows how much that change could shift with a different draw of people (the calculation is explained at the end of the page). When the interval includes zero, these recordings cannot tell whether the correction helps or harms on average.</p>
+<p>Use the menu to choose which markers the forecast is about: all four pelvis markers, or the two rear markers only. If the menu does not appear, both sets of results are shown one after the other.</p>
 <label id="pick" for="marker-target" hidden>Markers in the forecast
   <select id="marker-target">
     <option value="four_marker">All four pelvis markers</option>
@@ -51,16 +58,16 @@ tbody th{font-weight:540}td{text-align:right}tbody tr:nth-child(even){background
     <thead><tr><th scope="col">Method</th><th scope="col">Average</th><th scope="col">90th percentile</th></tr></thead>
     <tbody><tr><th scope="row">Predict zero movement</th><td>26.78</td><td>60.68</td></tr><tr><th scope="row">Continue recent camera speed</th><td>32.96</td><td>74.83</td></tr><tr><th scope="row">Replay an earlier stride</th><td class="lowest">5.90</td><td>14.23</td></tr><tr><th scope="row">Replay plus learned correction</th><td>5.95</td><td>13.80</td></tr></tbody>
   </table>
-  <p class="difference">Change in average error after adding the correction <strong>+0.05 mm <span class="interval">(−0.42 to +0.53 mm)</span></strong>. The 95% interval includes zero.</p>
+  <p class="difference">Adding the correction changed the average error by <strong>+0.05 mm <span class="interval">(−0.42 to +0.53 mm)</span></strong>. The range in brackets is the 95% interval. It includes zero, so these recordings cannot tell whether the correction made the average error larger or smaller.</p>
   <details>
     <summary>See what the cameras missed</summary>
-    <p>These groups describe missing readings anywhere in the 80 input frames. A forecast still needs the required markers at the last and later frames to earn a score. A dash marks fewer than six people with a score.</p>
+    <p>Here the forecasts are split by which camera readings were missing anywhere in the 80 readings that a forecast started from. Even with an earlier gap, a forecast is scored only if the markers it needs were seen in the last reading and in the reading 100 milliseconds later. A dash means that fewer than six people had a scored forecast in that group, too few to report an error.</p>
     <table class="gaps">
       <caption>Original gaps in the history</caption>
       <thead><tr><th scope="col">What was missing</th><th scope="col">Made</th><th scope="col">Scored</th>
       <th scope="col">People scored</th><th scope="col">Change in error</th></tr></thead><tbody><tr><th scope="row">All markers present</th><td>4,365</td><td>4,325</td><td>12</td><td>+1.30 mm <span class="interval">(+0.72 to +1.82 mm)</span></td></tr><tr><th scope="row">Gaps in front only</th><td>8,361</td><td>5,289</td><td>12</td><td>−0.62 mm <span class="interval">(−1.11 to −0.10 mm)</span></td></tr><tr><th scope="row">Gaps at the rear only</th><td>127</td><td>0</td><td>0</td><td>—</td></tr><tr><th scope="row">Gaps at the front and rear</th><td>330</td><td>84</td><td>2</td><td>—</td></tr></tbody>
     </table>
-    <p>The last column gives the change after adding the correction, with its 95% interval. These smaller groups describe this set of recordings.</p>
+    <p>The last column shows how much adding the correction changed the average error in each group, with its 95% interval. These smaller groups describe this set of recordings only, and their results are exploratory. In them, the correction made the error larger when every marker was present and smaller when only the front markers had gaps. In both of those groups the interval stays on one side of zero, but the intervals were not adjusted for the number of comparisons (see the end of the page).</p>
   </details>
 </section>
 
@@ -72,27 +79,28 @@ tbody th{font-weight:540}td{text-align:right}tbody tr:nth-child(even){background
     <thead><tr><th scope="col">Method</th><th scope="col">Average</th><th scope="col">90th percentile</th></tr></thead>
     <tbody><tr><th scope="row">Predict zero movement</th><td>34.96</td><td>70.22</td></tr><tr><th scope="row">Continue recent camera speed</th><td>42.42</td><td>85.17</td></tr><tr><th scope="row">Replay an earlier stride</th><td>7.13</td><td>16.50</td></tr><tr><th scope="row">Replay plus learned correction</th><td class="lowest">6.72</td><td>15.42</td></tr></tbody>
   </table>
-  <p class="difference">Change in average error after adding the correction <strong>−0.42 mm <span class="interval">(−0.83 to +0.04 mm)</span></strong>. The 95% interval includes zero.</p>
+  <p class="difference">Adding the correction changed the average error by <strong>−0.42 mm <span class="interval">(−0.83 to +0.04 mm)</span></strong>. The range in brackets is the 95% interval. It includes zero, so these recordings cannot tell whether the correction made the average error larger or smaller.</p>
   <details>
     <summary>See what the cameras missed</summary>
-    <p>These groups describe missing readings anywhere in the 80 input frames. A forecast still needs the required markers at the last and later frames to earn a score. A dash marks fewer than six people with a score.</p>
+    <p>Here the forecasts are split by which camera readings were missing anywhere in the 80 readings that a forecast started from. Even with an earlier gap, a forecast is scored only if the markers it needs were seen in the last reading and in the reading 100 milliseconds later. A dash means that fewer than six people had a scored forecast in that group, too few to report an error.</p>
     <table class="gaps">
       <caption>Original gaps in the history</caption>
       <thead><tr><th scope="col">What was missing</th><th scope="col">Made</th><th scope="col">Scored</th>
       <th scope="col">People scored</th><th scope="col">Change in error</th></tr></thead><tbody><tr><th scope="row">All markers present</th><td>4,365</td><td>4,365</td><td>12</td><td>+1.21 mm <span class="interval">(+0.60 to +1.78 mm)</span></td></tr><tr><th scope="row">Gaps in front only</th><td>8,361</td><td>8,357</td><td>12</td><td>−0.85 mm <span class="interval">(−1.38 to −0.27 mm)</span></td></tr><tr><th scope="row">Gaps at the rear only</th><td>127</td><td>0</td><td>0</td><td>—</td></tr><tr><th scope="row">Gaps at the front and rear</th><td>330</td><td>167</td><td>2</td><td>—</td></tr></tbody>
     </table>
-    <p>The last column gives the change after adding the correction, with its 95% interval. These smaller groups describe this set of recordings.</p>
+    <p>The last column shows how much adding the correction changed the average error in each group, with its 95% interval. These smaller groups describe this set of recordings only, and their results are exploratory. In them, the correction made the error larger when every marker was present and smaller when only the front markers had gaps. In both of those groups the interval stays on one side of zero, but the intervals were not adjusted for the number of comparisons (see the end of the page).</p>
   </details>
 </section>
-<h2>What the cameras could tell us</h2>
-<p>The archive labels the 12 camera files as jogging. The authors describe a 60-second task, and the full captures run from 85 to 162 seconds. We could verify the capture boundaries. The start and end of active jogging remained unknown, so the comparison uses the full files.</p>
-<p>We checked marker availability before this evaluation. The jogging recordings were new to this fitted stride model. Separate work used other tasks from the same people. The people, equipment and recording protocol also changed between Bath and Kuopio, so this test cannot isolate the effect of camera rate.</p>
-<p>When the cameras lose a rear marker, the loss can also take away the reading we need to check the forecast. The rear-only histories here yielded no usable comparisons. Histories with gaps at the front and rear supplied usable comparisons from two people.</p>
+<h2>What the recordings can show</h2>
+<p>The archive labels the 12 camera files as jogging. The study authors describe a 60-second task, but the full recordings run from 85 to 162 seconds. The start and end of each recording could be checked; the start and end of the jogging inside it could not. The comparison therefore uses the whole of each file, which may include moments before or after the jogging.</p>
+<p>Which markers were visible was checked before this test. The stride model had never been given these jogging recordings, although other work used other tasks recorded from the same people. Between the earlier Bath recordings and Kuopio, the people, the equipment, the recording method and the camera rate all changed. A difference between the two labs’ results could come from any of these, so this test cannot show the effect of the camera rate alone.</p>
+<p>When the cameras lose sight of a rear marker, the same loss can remove the reading needed to check the forecast. All 127 forecasts with gaps only at the rear lacked that reading, so none of them could be scored. Forecasts with gaps at both the front and the rear produced scored comparisons from two people.</p>
 <details>
   <summary>How the forecasts and errors were calculated</summary>
-  <p>The cameras stored 100 frames a second. We made a forecast every ten frames from native frame offset 80, using 80 consecutive input frames and checking the recorded displacement ten frames later. The last input needed at least two usable markers. Each checked displacement needed all the selected markers at both endpoints, with finite coordinates and a positive reconstruction quality value. The original missing-reading flag defined a camera gap. A quality value of zero could also exclude a reading.</p>
-  <p>The replay method finds a similar part of an earlier stride and borrows the movement that followed it. When no earlier stride fits, it forecasts zero. The camera-speed method projects the previous 50 milliseconds forward using markers observed at both times. It estimates zero if it has no usable pair of readings. The attention model applies a correction learned from earlier Fukuchi recordings. We kept the fitted weights fixed and saved the Kuopio forecasts before calculating the later displacements.</p>
-  <p>We averaged absolute errors within each person and gave every person the same weight in the average column. The 90th percentile pools the scored forecasts and gives the error at the edge of the largest tenth. For each interval we resampled the people 5,000 times, keeping each person’s two errors together. We made no adjustment for multiple comparisons.</p>
+  <p>The cameras stored 100 frames, or readings, per second. Starting at frame 80, a forecast was made every ten frames, that is, every tenth of a second. Each forecast used the 80 frames before it and was checked against the movement recorded ten frames, or 100 milliseconds, later.</p>
+  <p>A forecast was made only if the last input frame had at least two usable markers. It was scored only if every chosen marker was present at both ends of the checked movement, with real coordinate values and a positive reconstruction quality. Reconstruction quality is the camera system’s own record of how well it worked out a marker’s position. A gap is a reading that the original recording flags as missing; a reading with a quality value of zero could also be left out. Forecasts without a measurable endpoint were not scored: 3,485 of the 13,183 four-marker forecasts and 294 of the rear-pair forecasts.</p>
+  <p>When the replay method finds no earlier stride that fits, it forecasts zero movement. The camera-speed method uses markers seen at both ends of the last 50 milliseconds, and forecasts zero when it has no such pair. Neither fallback happened in any scored forecast. The attention model’s correction was learned earlier from running recordings by Fukuchi and colleagues. Its settings were then fixed, and every Kuopio forecast was saved before the later movements were calculated, so no forecast could be adjusted to fit the answer.</p>
+  <p>For the Average column, each person’s errors were averaged first, and then the personal averages were averaged with equal weight. For the 90th percentile, all scored forecasts were pooled. The 95% intervals come from a method called the bootstrap: a new group of the same size is drawn at random from the 12 people, with repeats allowed, and the change in error is worked out again. This was done 5,000 times. Each person’s two errors, with and without the correction, stayed together in every draw, so each person is compared with themselves. The intervals were not adjusted for the number of comparisons on the page, and with many groups an interval can miss zero by chance.</p>
 </details>
 <p>Camera recordings by Alexander K. Beattie, Matti J. Kortelainen, Paavo Vartiainen and Pasi A. Karjalainen. The Kuopio Full-Body Dataset v1.2.1 is released under CC BY 4.0. The attention model’s correction was learned earlier from running recordings that Reginaldo Fukuchi, Claudiane Fukuchi and Marcos Duarte released under CC BY 4.0.</p>
 <p><a href="results.json" download>Download aggregate results</a> · <a href="https://doi.org/10.5281/zenodo.24194741">Source dataset</a> · <a href="https://doi.org/10.1038/s41597-026-08550-z">Recording methods</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Source licence</a></p>
