@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>HYGRIP voltage forecast · NeuroTranslation</title>
+  <title>HYGRIP voltage forecast · Simple · NeuroTranslation</title>
   <link rel="stylesheet" href="screen.css">
   <script defer src="train-coefficients.js"></script>
   <script defer src="forecast-browser.js"></script>
@@ -17,8 +17,11 @@
   <main>
     <header>
       <p class="scope">NeuroTranslation · HYGRIP</p>
-      <h1>What will the grip sensor read 120 ms from now?</h1>
-      <p>Give the model 20 voltage readings from a cued right-hand grip. It forecasts the sensor’s reading six ticks later. Add a window of scalp EEG to see how the second forecast changes.</p>
+      <nav aria-label="Editions"><a href="index.html" aria-current="page">Simple</a> · <a href="technical.html">Technical</a></nav>
+      <h1>HYGRIP voltage forecast</h1>
+      <p>Simple</p>
+      <p>A grip transducer is a sensor that turns a squeeze into an electrical voltage: as the hand squeezes harder, the voltage changes. This page forecasts the voltage the sensor will show 120 milliseconds (ms) ahead. It uses the last 20 readings from a right-hand grip and the timing of the on-screen cue that told the person when to squeeze. A second forecast also uses brain activity recorded from the scalp. Both forecasts are voltages; neither is converted into a force in newtons.</p>
+      <p>The sensor was read 50 times a second, so a new reading, called a tick, arrives every 20 ms, and six ticks make 120 ms. Voltages here are small, so the results use millivolts (mV): one mV is a thousandth of a volt (V). The moment a forecast is made is called the cutoff. The model sees readings up to the cutoff and nothing after it.</p>
     </header>
     <section class="analysis" aria-labelledby="predictions-title">
       <div class="section-head">
@@ -28,6 +31,10 @@
         </div>
         <button type="button" id="example" disabled>Run example</button>
       </div>
+      <p>When the page opens it runs an invented example. Its readings were made up to show how the page works; they do not come from a person. The list shows five forecasts for the same window, each in volts:</p>
+      <ul><li><em>Cue timing</em> uses only the clock: the time since the Go signal and where the cue is in its schedule. After Go, each trial lasted 21 seconds and ran ten cycles, with the cue on for 1.55 s and off for 0.55 s.</li><li><em>Force history</em> also uses the 20 readings and how fast they were rising or falling over the last 80 ms and the last 200 ms.</li><li><em>Force history + EEG</em> also uses electroencephalography (EEG): small voltages from the brain picked up by 24 electrodes on the scalp. The model takes the last 400 samples from each electrode, recorded 1,000 times a second, so they cover 400 ms and end 20 ms before the cutoff. It reduces each electrode’s samples to four summary numbers: the average level, the typical size of the swings, and the strength of two ranges of rhythm, after first subtracting the average of all 24 electrodes.</li><li><em>Last force reading</em> repeats the newest reading.</li><li><em>Recent force slope</em> takes the change over the last 80 ms and continues it for another 120 ms.</li></ul>
+      <p>The first three forecasts are fitted models: each multiplies its inputs by weights learned from training recordings and adds them up, with a penalty that keeps the weights small (a method called ridge regression). The last two are fixed rules that need no training. They show how well a forecast can do without a model.</p>
+      <p>Under the list, a line gives the number of the sensor sample being forecast and, when EEG is used, the number of the last EEG sample. The plot draws the 20 readings as a line and the chosen forecast as a diamond six ticks to the right. Use <em>Plot a forecast</em> to switch between forecasts. Open <em>Read the 20 sensor values</em> for the exact numbers: the time of each reading before the cutoff, in ms, and its voltage.</p>
       <dl class="readings" id="readings" aria-live="polite"></dl>
       <p id="detail">Starting forecast…</p>
       <div id="window-plot" hidden></div>
@@ -36,6 +43,7 @@
         <input id="input-window" type="file" accept="application/json,.json" disabled>
         <button type="button" id="download" disabled>Save example JSON</button>
       </div>
+      <p>You can also forecast a window of your own. <em>Save example JSON</em> downloads the invented window as a file. JSON is a plain-text format for data, so the file shows which fields a window needs. <em>Open a window JSON file</em> then reads a window of up to 1 MiB (about one million bytes). The page works on your device and sends nothing over the network. The <a href="README.md">Instructions</a> list the fields and the clock checks a recorded window has to pass.</p>
       <p id="error" role="alert"></p>
     </section>
     <section class="analysis replay" aria-labelledby="trial-title">
@@ -43,11 +51,16 @@
         <h2 id="trial-title">Replay a grip trial</h2>
         <button type="button" id="trial-demo" disabled>Load invented trial</button>
       </div>
-      <p>Choose a moment in a right-hand grip. Compare the forecast at that moment with the voltage the sensor records 120 ms later.</p>
+      <p>Here you can step through a whole grip trial. Pick a moment, the cutoff, and compare each forecast with what the sensor actually recorded 120 ms later. To try the controls first, press <em>Load invented trial</em>. It loads a made-up trial with grip readings only and no EEG.</p>
       <div class="inputs"><label for="trial-file">Open a trial JSON file</label>
         <input id="trial-file" type="file" accept=".json,application/json" disabled>
       </div>
       <p><a href="prepare_trial.py" download>Download the local HYGRIP converter</a> · <a href="README.md">Instructions</a></p>
+      <p>To replay a real recording you need the original data file and a small converter that runs on your own computer:</p>
+      <ol><li>Download <code>hygrip.h5</code> from the data deposit linked at the bottom of this page.</li><li>Download the converter with the link above and keep it in the same folder.</li><li>Install Python 3 with its <code>h5py</code> and <code>numpy</code> packages.</li><li>In that folder, run <code>python prepare_trial.py hygrip.h5 --participant GROUP_LETTER --right-trial 1 --output private-trial.json</code>. Replace GROUP_LETTER with the participant’s group letter in the archive, and 1 with the number of the right-hand trial, counting from one.</li><li>Choose the new file with <em>Open a trial JSON file</em>. It can be up to 24 MiB.</li></ol>
+      <p>Before it writes the trial, the converter checks the complete original file and the clocks of both devices. Keep the trial file private. The file and the forecasts stay on your device.</p>
+      <p>Once a trial is loaded, the slider <em>Forecast time after the cue</em> moves the cutoff in steps of 100 ms. At each cutoff the models see the last 20 grip readings and, if the file includes EEG, the last 400 samples from each of the 24 scalp electrodes. Tick <em>Reveal the later reading and forecast errors</em> to see the reading the sensor recorded six ticks, or 120 ms, later. For each of the three fitted forecasts the page then shows its error: the forecast minus the recorded reading, in volts. A positive error means the forecast was too high. The plot adds the recorded reading as an open circle.</p>
+      <p>A recording you replay may come from one of the people whose data trained the models. The models have then seen that person before, so a close match on the replay does not show how well they would forecast for someone new.</p>
       <p id="trial-status" role="status">Loading the trial controls…</p>
       <div id="trial-inspect" hidden>
         <label for="cutoff">Forecast time after the cue</label>
@@ -61,13 +74,16 @@
     </section>
     <section class="evidence" aria-labelledby="result-title">
       <h2 id="result-title">Recent voltage gave the smaller error</h2>
-      <p>Across three development participants, recent voltage and cue timing gave a mean error of 0.360 mV. Adding aligned scalp EEG raised it to 0.461 mV. Error increased for each participant. With three people, the descriptive interval for that change includes zero. The final cohort remains reserved.</p>
-      <p>The browser runs the models fitted on seven training participants. Force history also gave the lower average error when each training participant took a turn as the test case.</p>
-      <p>A secondary analysis added forearm EMG for those same three development participants. The mean error fell, but shifting the muscle signal in time gave a smaller error still. <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/6fcd4d79894f7844ece20108cdd3bc728f193f74/benchmarks/hygrip-force/forearm-results">Read the timing controls and results</a>.</p>
-      <p>The forecast uses recorded transducer voltage on the released timeline. The study archive supplies no verified calibration in newtons or physical synchronization for live use.</p>
+      <p>The models were trained and tested on separate groups of people from the HYGRIP study. Seven training participants supplied the recordings the models learned from. Three development participants were kept out of training and used only to check the trained models. A final group has not been used and remains reserved for a later test.</p>
+      <p>Accuracy is given as root-mean-square error (RMSE). For each forecast the miss is squared, the squares are averaged, and the square root is taken. Squaring makes large misses count for more than small ones. The RMSE is worked out separately for each participant and then averaged, so each participant counts equally.</p>
+      <p>On 19 November 2026 the trained models were scored on the three development participants: 39 right-hand trials, with 7,995 forecast times that every model shared. Recent voltage and cue timing together missed by 0.360 mV. Adding the scalp EEG made the miss larger, 0.461 mV. Cue timing on its own missed by 0.890 mV.</p>
+      <p>Adding EEG raised the error by 0.101 mV on average, and it raised it for each of the three people. Three people are too few to be sure of that direction. A sign test, which only counts how many people got worse, gives p = 0.25: all three going the same way by chance alone happens one time in four. The benchmark also gives a descriptive 95% interval for the change. It is worked out from the average change and from how much the three people’s changes differ from one another (a Student t interval). It runs from −0.277 to +0.479 mV. The range includes zero, so these results are also consistent with EEG making no difference.</p>
+      <p>The models in the browser were fitted on all seven training participants: 16,195 forecast times from 79 right-hand trials. One of the eight participants assigned to training was left out because their recording failed the clock check. Before the development test, the models were also compared in rotation. Each training participant in turn was left out, the models were fitted on the other six, and the left-out person was scored. The same rotation chose the size of the penalty. Force history gave the smaller error there too: 0.394 mV, against 0.418 mV with EEG.</p>
+      <p>A secondary analysis added forearm electromyography (EMG) for the same three development participants. EMG measures the electrical activity of muscles through electrodes on the skin; it records muscle, not nerve. Adding it lowered the average error. When the muscle signal was shifted in time, the error fell further still. <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/6fcd4d79894f7844ece20108cdd3bc728f193f74/benchmarks/hygrip-force/forearm-results">Read the timing controls and results</a>.</p>
+      <p>The forecast is the transducer’s recorded voltage on the timeline of the released files. The study archive gives no verified conversion of that voltage into newtons, and no verified evidence that the devices’ clocks were physically in step, which live use would need. The 120 ms is how far ahead the forecast looks; it is not a measured delay of a live system. The 20 ms gap between the end of the EEG window and the cutoff was chosen when this forecast benchmark was designed.</p>
     </section>
     <footer>
-      <p>Source cohort by Pablo Ortega, Tong Zhao and A. Aldo Faisal. <a href="https://doi.org/10.3389/fnins.2020.00919">Study</a> · <a href="https://doi.org/10.6084/m9.figshare.12383639.v1">Data deposit</a></p>
+      <p>The HYGRIP study is by Pablo Ortega, Tong Zhao and A. Aldo Faisal. Their article is published under a Creative Commons Attribution licence (CC BY). The HYGRIP data deposit on Figshare, version 1, is released under the MIT licence. <a href="https://doi.org/10.3389/fnins.2020.00919">Study</a> · <a href="https://doi.org/10.6084/m9.figshare.12383639.v1">Data deposit</a></p>
     </footer>
   </main>
   <template id="voltage-plot">
