@@ -1457,3 +1457,92 @@ html[data-ns-short-tray] { container: ns-short-viewport / inline-size; }
     padding: 3px 7px;
   }
 }
+
+/* During the turn, keep the instruction and Skip on a single strip.
+   Larger text gets two lines by borrowing space from the scrollable
+   feedback above. Keep the current movement title visible. */
+@media (orientation: portrait) and (max-width: 440px) {
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has([data-ns-guide-goal="orbit"]):has(.ns-infopanel[data-mode="region"]:not([hidden])) {
+    --ns-portrait-feedback-top: max(2px, env(safe-area-inset-top));
+    --ns-portrait-feedback-height: clamp(22px, calc(14.5dvh - 1.8rem - 4px), 42px);
+  }
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has([data-ns-guide-goal="orbit"]):has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-infopanel[data-mode="region"] {
+    padding: 0 5px;
+    border-radius: 9px;
+    overscroll-behavior: contain;
+  }
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has([data-ns-guide-goal="orbit"]):has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-infopanel[data-ns-card="key"] .ns-infopanel-title {
+    float: left;
+    line-height: 18px;
+    padding-right: 2px;
+    letter-spacing: -0.25px;
+  }
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has([data-ns-guide-goal="orbit"]):has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-infopanel[data-ns-card="key"] .ns-infopanel-rows:not([hidden]) {
+    display: block;
+    margin: 0;
+    line-height: 20px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has([data-ns-guide-goal="orbit"]):has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-infopanel[data-ns-card="key"] .ns-infopanel-rows :is(dt,dd):not([hidden]) {
+    display: inline;
+    padding-left: 3px;
+  }
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has([data-ns-guide-goal="orbit"]):has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-infopanel[data-ns-card="key"] .ns-infopanel-rows > dt:nth-of-type(n+2)::before {
+    content: "\A";
+    white-space: pre;
+  }
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has([data-ns-guide-goal="orbit"]):has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-prompt:not([hidden],[data-ns-gesture]):has(.ns-prompt-skip:not([hidden])) {
+    top: calc(var(--ns-portrait-feedback-top) + var(--ns-portrait-feedback-height) + 2px);
+    container: ns-turn / inline-size;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    width: calc(100% - 16px);
+    max-width: calc(100% - 16px);
+    box-sizing: border-box;
+    border-radius: 10px;
+    padding: 0;
+  }
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has([data-ns-guide-goal="orbit"]):has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-prompt:not([hidden],[data-ns-gesture]):has(.ns-prompt-skip:not([hidden])) .ns-prompt-count {
+    grid-area: 1 / 1;
+    padding: 2px 4px;
+  }
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has([data-ns-guide-goal="orbit"]):has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-prompt:not([hidden],[data-ns-gesture]):has(.ns-prompt-skip:not([hidden])) .ns-prompt-words {
+    grid-area: 1 / 2;
+    padding: 0 4px 1px;
+    align-self: center;
+    line-height: max(15px, 1em);
+  }
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has([data-ns-guide-goal="orbit"]):has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-prompt:not([hidden],[data-ns-gesture]):has(.ns-prompt-skip:not([hidden])) .ns-prompt-skip {
+    grid-area: 1 / 3;
+    margin: 0 3px;
+    min-height: 34px;
+  }
+  #ns-app[data-ns-compact-touch][data-ns-read="read"]:has([data-ns-guide-goal="orbit"]):has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-tip:is([data-kind="muscle"],[data-kind="bone"],[data-kind="part"]) {
+    max-width: calc(100vw - 20px);
+    padding: 3px 6px;
+    border-radius: 8px;
+    line-height: 1.16;
+  }
+  /* When the full hint would wrap to three lines, stack the progress
+     and skip controls together so the words have the remaining width. */
+  @container ns-turn (max-width: 12rem) {
+    #ns-app[data-ns-compact-touch][data-ns-read="read"]:has([data-ns-guide-goal="orbit"]):has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-prompt:not([hidden],[data-ns-gesture]):has(.ns-prompt-skip:not([hidden])) .ns-prompt-count {
+      grid-area: 1 / 3;
+      border: 0;
+      justify-content: center;
+      padding: 1px 2px;
+    }
+    #ns-app[data-ns-compact-touch][data-ns-read="read"]:has([data-ns-guide-goal="orbit"]):has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-prompt:not([hidden],[data-ns-gesture]):has(.ns-prompt-skip:not([hidden])) .ns-prompt-skip {
+      grid-area: 2 / 3;
+      justify-self: center;
+      min-height: 30px;
+    }
+    #ns-app[data-ns-compact-touch][data-ns-read="read"]:has([data-ns-guide-goal="orbit"]):has(.ns-infopanel[data-mode="region"]:not([hidden])) .ns-prompt:not([hidden],[data-ns-gesture]):has(.ns-prompt-skip:not([hidden])) .ns-prompt-words {
+      grid-area: 1 / 1 / 3 / 3;
+      padding-inline: 5px;
+      border-left: 0;
+      border-right: 1px solid rgba(255, 214, 102, .5);
+    }
+  }
+}

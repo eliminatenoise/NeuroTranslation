@@ -214,7 +214,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-finger-reach-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-finger-reach-20261212/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-turn-labels-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-turn-labels-20261212/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
@@ -263,7 +263,7 @@ Drag Aim until the + rests on the brain. Hold Grip with one finger. With another
 
 You can let go once you have carried the brain a total of 20 cm in the game. You can also keep Grip down and drag Aim with a second finger. Let go when the direction has changed by at least 0.12 radians, about 7 degrees, from where you took hold. Both moves count on release. On the next card, drag the brain itself to turn it.
 
-After you release Grip, your hand can hide the ring on a phone held upright. If the game cannot place the ring, it can light up Aim after a wait of at least 400 milliseconds. Slide a finger down a short way on Aim, then lift it. Aim turns your view from the same spot. When the ring appears, touch inside it and drag to turn the brain.
+After you release Grip, look for the ring on the brain. If you see it, start your drag inside it to turn the brain. Your hand can hide the ring on a phone held upright. If the game cannot place the ring, it can light up Aim after a wait of at least 400 milliseconds. Slide a finger down a short way on Aim, then lift it. Your view turns from the same spot. When the ring appears, drag inside it. If you enlarge the text, 8/10 can sit above Skip step on the right.
 
 Your fingertips can reach the edge of the picture while your wrist is still well inside it. With camera tracking off for the left arm, try the W, A, S and D keys or the direction buttons. When you move the left hand, the game checks all four edges of the first-person view, even in the outside view. It allows 6 mm for soft tissue around the hand and finger bones. The hand can stop sooner along the same line. Press the opposite direction to move back. A turn can still hide a finger.
 

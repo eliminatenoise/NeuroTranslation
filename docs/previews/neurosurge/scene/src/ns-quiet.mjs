@@ -383,6 +383,9 @@ export function createQuietUi({ doc, root, onSkip }) {
   // Reuse the reading panel's key handling only when the step needs scrolling.
   // Observer callbacks run after layout, including when the font size changes.
   const syncWords = () => {
+    // A reader can enlarge the type without changing the viewport.
+    promptRectKey = '';
+    tipSize = null;
     const scrolls = promptWords.clientHeight > 0 && promptWords.scrollHeight > promptWords.clientHeight + 1;
     if (scrolls) {
       promptWords.setAttribute('tabindex', '0');
@@ -392,6 +395,7 @@ export function createQuietUi({ doc, root, onSkip }) {
       promptWords.removeAttribute('data-ns-info');
     }
   };
+  let tipSize = null, promptRect = null, promptRectKey = '';
   const wordSize = typeof doc.defaultView?.ResizeObserver === 'function' ?
     new doc.defaultView.ResizeObserver(syncWords) : null;
   wordSize?.observe(promptWords);
@@ -407,9 +411,7 @@ export function createQuietUi({ doc, root, onSkip }) {
   // 22 November 2026 (LOOK2 second pass; a check's profile: reading the tip's offsetWidth / offsetHeight on every frame
   // while it avoids your hand forced a style and layout pass each frame, about 0.8 ms): the tip's size is measured once
   // per content (tipKey) and per window size, and kept
-  let tipSize = null;
   // 24 November 2026 (section 207): the tutorial card's box in the layer's own CSS px, for the tip to keep off it
-  let promptRect = null, promptRectKey = '';
   function promptBox(width, height) {
     // (25 November 2026, section 213: and the step's hand picture, ns-guide-cues GESTURES, which the card grows for)
     const k = prompt.hidden ? '' : `${promptText}|${countText}|${skipText}|${Math.round(width)}x${Math.round(height)}|${(prompt.dataset && prompt.dataset.nsGesture) || ''}`;
@@ -490,7 +492,17 @@ export function createQuietUi({ doc, root, onSkip }) {
         tipStays({ x, y, width, height, tipW, tipH, card: hard, place: kept.place, avoid: kept.handClear ? avoid : null });
       if (!stays) {
         const dock = model.mobileCarry && carryPlace(x, y, width, height, tipW, tipH, hard);
-        const place = dock || tipSides({ x, y, width, height, side, tipW, tipH, avoid, card: hard });
+        let place = dock || tipSides({ x, y, width, height, side, tipW, tipH, avoid, card: hard });
+        // A raised hand can fill every corner next to the aiming mark.
+        // Only move the name if the new row clears the hand, the aiming
+        // mark, lesson rings, labels and all open controls.
+        if (!dock && avoid?.raisedHand && width <= 440 && width < height &&
+            (model.kind === 'muscle' || model.kind === 'bone' || model.kind === 'part') &&
+            hard.some(b => b.touchPanel) && !tipStays({ x, y, width, height, tipW, tipH, place, avoid })) {
+          const keep = [...hard, { x0: x - 15, y0: y - 15, x1: x + 15, y1: y + 15, weight: 4 }];
+          const free = carryPlace(x, y, width, height, tipW, tipH, keep);
+          if (tipStays({ x, y, width, height, tipW, tipH, place: free, card: keep })) place = free;
+        }
         kept = { x: kx, y: ky, key: tipKey, w: tipW, h: tipH, width, height, place, handClear: tipStays({ x, y, width, height, tipW, tipH, place, avoid }) };
         covering = !tipStays({ x, y, width, height, tipW, tipH, card: hard, place: kept.place });
       } else covering = false;

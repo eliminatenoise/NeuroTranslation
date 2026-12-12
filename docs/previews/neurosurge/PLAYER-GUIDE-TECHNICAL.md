@@ -190,7 +190,7 @@ The operating theatre has tiled walls, round observation windows, a surgical lam
 
 Press **E** to switch between first person and the outside view. Each view has its own fixed camera position. Bringing the hand closer increases its apparent size in first person. In the outside view, depth alone does not change the projected size. The information cards and limb buttons use the space available on the screen.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-finger-reach-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-finger-reach-20261212/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-turn-labels-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-turn-labels-20261212/NeuroSurge-Full.zip)
 
 ## Input and movement
 
@@ -224,7 +224,7 @@ Drag Aim to put the + on the brain. Hold Grip with one finger and hold In or Out
 
 Alternatively, hold Grip and drag Aim with a second finger. At release, the combined change in yaw and pitch from the start of the hold must reach 0.12 radians, about 7 degrees. The game combines those two angle changes by taking the square root of the sum of their squares. On the next card, drag the released brain itself to turn it.
 
-On a narrow portrait screen, your hand can hide the turn ring after you release Grip. If the hand overlaps the brain, the tutorial can highlight Aim at least 400 milliseconds after an unsuccessful search for a place to draw the ring. Drag Aim down slightly and lift your finger. This turns the view from a fixed position. When the ring appears, drag inside it to turn the brain.
+After you release Grip, the tutorial looks for a place to draw the turn ring. On a narrow portrait screen, the hand can cover the target. If the hand overlaps the brain, the tutorial can highlight Aim at least 400 milliseconds after an unsuccessful search. Drag Aim down slightly and lift your finger. The view turns about a fixed eye position. When the ring appears, drag inside it to rotate the brain. With enlarged text, the card can stack 8/10 above Skip step to the right of the instruction.
 
 With camera tracking off for the left arm, use the W, A, S and D keys or the direction buttons to move the left hand. The game checks the wrist and points on the outlines of the hand and finger bones against all four edges of the first-person view, even in the outside view. It allows 6 mm for soft tissue and can shorten the step along its original line. Press the opposite direction to move back. The check uses the current pose. Bending or rotating a finger can still carry it out of view.
 

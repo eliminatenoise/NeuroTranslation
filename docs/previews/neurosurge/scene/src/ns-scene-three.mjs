@@ -3310,6 +3310,26 @@ export function declutterLabels(items, { width, height, topPx = 0, obstacles = [
         }
       }
     }
+    // In a narrow turn the two arm names can share a row but collide
+    // with each other. Try the smallest mirrored shift on that row.
+    // Keep both anchors, the midline and every word and hand exclusion.
+    if (!pick && required && bestDry && twinY0 !== null) {
+      const [a, b] = bestDry.boxes;
+      if (a.y === b.y && overlap(a.b, b.b) > 0) {
+        const first = items[a.i], second = items[b.i];
+        const gap = (first.w + second.w) / 2 + g + 2;
+        const left = s0 === -1 ? first : second, right = s0 === -1 ? second : first;
+        const ox = Math.max((gap - right.x + left.x) / 2,
+          left.w / 2 + m + gap - right.x, left.x + gap - width + right.w / 2 + m);
+        const c = placeAt(ox, a.y - twinY0, twinY0, twinH0);
+        if (c && c.bad <= bestDry.bad && !overlap(c.boxes[0].b, c.boxes[1].b) &&
+            !c.boxes.some(q => onOtherArea(q.i, q.x, q.y) ||
+              obstacles.some(o => o?.words && overlap(q.b, o) > 0))) {
+          bestDry = c;
+          if (c.bad === 0) pick = c.boxes;
+        }
+      }
+    }
     let forced = false;
     if (!pick && required && (bestDry || bestBad)) { pick = (bestDry || bestBad).boxes; forced = true; }
     // The layout separates labels and identifiable structures.
@@ -12679,6 +12699,7 @@ export function createScene({
   // fitted arm's camera-space rectangle uses a different frame in this view.
   const handTipMeshes = { leftArm: null, rightArm: null };
   const tipProjection = new THREE.Matrix4(), tipPoint = new THREE.Vector3();
+  const tipWorld = new THREE.Matrix4();
   function handTipBounds(limb) {
     if (limb !== 'leftArm' && limb !== 'rightArm') return null;
     const records = limb === 'leftArm' ? bones : body;
@@ -12700,8 +12721,14 @@ export function createScene({
       x0 = Math.min(x0, pixelX); x1 = Math.max(x1, pixelX);
       y0 = Math.min(y0, pixelY); y1 = Math.max(y1, pixelY);
     };
+    // The left hand has its new local pose before the renderer propagates
+    // the change to matrixWorld. Read that pose without changing the bones.
+    if (limb === 'leftArm') group.updateWorldMatrix(true, false);
     for (const mesh of list.meshes) {
-      if (mesh.visible) mirrorMeshCorners(mesh, mesh.matrixWorld, add);
+      if (!mesh.visible) continue;
+      const matrix = limb === 'leftArm' && mesh.parent === group
+        ? tipWorld.multiplyMatrices(group.matrixWorld, mesh.matrix) : mesh.matrixWorld;
+      mirrorMeshCorners(mesh, matrix, add);
     }
     if (!(x0 <= x1 && y0 <= y1)) return null;
     // A small border leaves the tissue over the dorsal and palmar surfaces visible.
