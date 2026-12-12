@@ -373,7 +373,7 @@ In the palm data the reserve was named for the first, two-person trial (study 6)
 
 Wrist studies 1 to 3 and 28 set aside the same six people. Row 29 also excluded them.
 
-[Study 26](daily-sports-arm/#later-use-of-the-walking-recordings) used data from four walkers to fit the arm forecast and from two others to test it. The remaining two took no part. Row 27 used only the four walkers in the fitting group. The original forecast errors still describe the two walkers in the test group.
+[Study 26](daily-sports-arm/README.md#later-use-of-the-walking-recordings) used data from four walkers to fit the arm forecast and from two others to test it. The remaining two took no part. Row 27 used only the four walkers in the fitting group. The original forecast errors still describe the two walkers in the test group.
 
 A later study compared methods for recognising activities in four people from this dataset. The group included two who supplied fitting data, one from the test group and one whom study 26 had set aside. The team withdrew the result from model selection. That result influenced the choice of sensor features in later methods. The team can no longer use the reserved walker’s recordings to choose a model or to run a first independent test.
 

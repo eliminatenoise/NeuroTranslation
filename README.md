@@ -325,7 +325,7 @@ Neither dataset met the rule set in advance for a real gain ([its results](model
 
 The original plans set aside 24 people across 8 datasets. A separate study set aside four recordings from one macaque. The table gives the original counts. The number of people still available for a first independent test is unknown.
 
-[Study 26](benchmarks/daily-sports-arm/#later-use-of-the-walking-recordings) set aside two walkers. A later study compared methods for recognising activities in four people, including one of those walkers. The team withdrew the result from model selection. That result influenced the choice of sensor features in later methods. The team can no longer use the reserved walker’s recordings to choose a model or to run a first independent test.
+[Study 26](benchmarks/daily-sports-arm/README.md#later-use-of-the-walking-recordings) set aside two walkers. A later study compared methods for recognising activities in four people, including one of those walkers. The team withdrew the result from model selection. That result influenced the choice of sensor features in later methods. The team can no longer use the reserved walker’s recordings to choose a model or to run a first independent test.
 
 The team repeated the activity comparison with one walker from the original test group who took part in both tests. The repeat describes that person alone.
 

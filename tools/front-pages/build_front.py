@@ -1160,7 +1160,7 @@ def walking_use(full=False):
     if study_text.count(marker) != 1 or hashlib.sha256(section.encode()).hexdigest() != 'f30d0b856626d1a0a3caf155d2746f0500f093100633cf9d0652e684bb7d89cd':
         raise ValueError('Recheck the study 26 correction paragraph and its source link')
 
-    link = ('' if full else 'benchmarks/') + 'daily-sports-arm/#later-use-of-the-walking-recordings'
+    link = ('' if full else 'benchmarks/') + 'daily-sports-arm/README.md#later-use-of-the-walking-recordings'
     start = f'[Study {study}]({link}) '
     if full:
         i = LEDGER['studies'].index(S(27).s)
