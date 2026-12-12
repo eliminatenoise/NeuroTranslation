@@ -123,5 +123,28 @@ function results(){
  for(const v of [label,m.methods[k].heel_error_mm.toFixed(2),m.methods[k].force_error_n.toFixed(1)]){const c=document.createElement('td');c.textContent=v;row.append(c);}return row;}));
  $('finding').textContent='Compressing the output missed the prespecified accuracy requirement. A second comparison tested muscle signals on '+r.same_phase_donor_support.windows+' observations with another recording at the same stage of the step. The correct signal did not meet the requirement for improving both forecasts.';
 }
-['method','phase','travel','muscle'].forEach(id=>$(id).addEventListener('input',update));$('cohort').addEventListener('change',results);window.addEventListener('resize',update);results();update();
+// Form controls can be restored silently, after the initial drawing.
+const plotControls = ["method", "phase", "travel", "muscle"].map(id => $(id));
+const reportControl = $('cohort');
+let displayedPlot, displayedReport;
+function drawFromControls() {
+  update();
+  displayedPlot = plotControls.map(field => field.value);
+}
+function showReport() {
+  results();
+  displayedReport = reportControl.value;
+}
+plotControls.forEach(field => field.addEventListener('input', drawFromControls));
+reportControl.addEventListener('change', showReport);
+window.addEventListener('resize', drawFromControls);
+drawFromControls();
+showReport();
+window.addEventListener('pageshow', event => {
+  if (event.persisted) return;
+  requestAnimationFrame(() => {
+    if (plotControls.some((field, i) => field.value !== displayedPlot[i])) drawFromControls();
+    if (reportControl.value !== displayedReport) showReport();
+  });
+}, { once:true });
 </script></html>

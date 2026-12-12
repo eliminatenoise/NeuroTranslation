@@ -132,5 +132,28 @@ function draw(r){
 }
 function update(){const r=example(),v=estimate($('method').value,r);$('eyesV').textContent=$('eyes').value+' µV';$('pickupV').textContent=Math.round(100*$('pickup').value)+'%';$('separateV').textContent=$('separate').value+' µV';$('sacrum').textContent=v.slice(0,3).map(x=>x.toFixed(2)).join(', ')+' mm';$('head').textContent=v.slice(3).map(x=>x.toFixed(2)).join(', ')+' mm';draw(r);}
 function results(){const q=pack[$('sample').value];$('scope').textContent=q.events+' rotations from '+q.people+' people had a different, same-direction comparison event. Each person contributes equal weight.';const methods=['shared_full','shared_nuisance','shared_full_wrong_cycle','shared_residual','linear_full','linear_nuisance','motion_eyes','motion_neck','motion_legs','linear_motion','velocity'];$('scores').replaceChildren(...methods.map(k=>{const tr=document.createElement('tr');for(const val of [labels[k]||'Same encoder, other event’s scalp voltage',...q.methods[k].map(n=>n.toFixed(2))]){const td=document.createElement('td');td.textContent=val;tr.append(td);}return tr;}));const m=q.test.passes_sacrum_head.map((v,i)=>v?['sacrum','head'][i]:null).filter(Boolean);$('finding').textContent=m.length?'The planned scalp comparison passed for the '+m.join(' and ')+'.':'The correctly paired scalp signal did not pass both planned comparisons for either marker.';}
-['eyes','pickup','separate','availability','direction','method'].forEach(id=>$(id).addEventListener('input',update));$('sample').addEventListener('change',results);window.addEventListener('resize',update);update();results();
+// Form controls can be restored silently, after the initial drawing.
+const plotControls = ["eyes", "pickup", "separate", "availability", "direction", "method"].map(id => $(id));
+const reportControl = $('sample');
+let displayedPlot, displayedReport;
+function drawFromControls() {
+  update();
+  displayedPlot = plotControls.map(field => field.value);
+}
+function showReport() {
+  results();
+  displayedReport = reportControl.value;
+}
+plotControls.forEach(field => field.addEventListener('input', drawFromControls));
+reportControl.addEventListener('change', showReport);
+window.addEventListener('resize', drawFromControls);
+drawFromControls();
+showReport();
+window.addEventListener('pageshow', event => {
+  if (event.persisted) return;
+  requestAnimationFrame(() => {
+    if (plotControls.some((field, i) => field.value !== displayedPlot[i])) drawFromControls();
+    if (reportControl.value !== displayedReport) showReport();
+  });
+}, { once:true });
 </script></body></html>

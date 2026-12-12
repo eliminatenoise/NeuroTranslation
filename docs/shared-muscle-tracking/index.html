@@ -108,8 +108,30 @@ function calculate(){clear();try{const l=read('lengths',true),a=read('angles',fa
  if(results.some(([,v])=>!Number.isFinite(v)||!Number.isFinite(v+l[20])))throw Error('These numbers exceed the model range.');plot(l,a);
  for(const [name,v] of results)cells($('forecast'),name,[v.toFixed(3),(l[20]+v).toFixed(3)]);$('status').textContent='Forecasts for the values you entered.';}catch(e){clear();$('status').textContent=e.message;}}
 function reset(){const e=store.example;$('lengths').value=e.length_mm.join(', ');$('angles').value=e.angle_deg.join(', ');calculate();}
-for(const id of ['lengths','angles'])$(id).addEventListener('input',()=>{clear();$('status').textContent='Values changed. Calculate the new forecasts.';});
-$('reset').addEventListener('click',reset);$('go').addEventListener('click',calculate);
+function pending(message='Values changed. Calculate the new forecasts.'){
+ clear();
+ if($('status').textContent!==message)$('status').textContent=message;
+}
+// A recovered field cannot tell us whether its last edit was submitted.
+let interacted=false;
+function localAction(fn){return ()=>{interacted=true;fn();};}
+for(const id of ['lengths','angles'])$(id).addEventListener('input',localAction(pending));
+$('reset').addEventListener('click',localAction(reset));$('go').addEventListener('click',localAction(calculate));
+function checkRestored(){
+ if(interacted)return;
+ const e=store.example;
+ if($('lengths').value===e.length_mm.join(', ') && $('angles').value===e.angle_deg.join(', ')){
+  if(!$('forecast').children.length)calculate();
+  return;
+ }
+ try{read('lengths',true);read('angles',false);pending();}catch(error){pending(error.message);}
+}
+window.addEventListener('pageshow',event=>{
+ if(event.persisted)return;
+ checkRestored();
+ requestAnimationFrame(checkRestored);
+},{once:true});
 for(const [k,label] of Object.entries(store.labels))cells($('scores'),label,[store.dev.scores[k].mae_mm.toFixed(3),store.held.scores[k].mae_mm.toFixed(3)]);
-$('scope').textContent=store.scope;$('finding').textContent=store.finding;reset();
+$('scope').textContent=store.scope;$('finding').textContent=store.finding;
+if($('lengths').value || $('angles').value)checkRestored();else reset();
 </script></main></html>

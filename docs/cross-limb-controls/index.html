@@ -74,6 +74,14 @@ function showPoint(){
  const offsets=path[point].map((value,axis)=>['X','Y','Z'][axis]+' '+value.toFixed(2)+' mm');
  $('xyz').textContent='Point '+step+' of '+path.length+' · '+offsets.join(' · ')+' from the last observation';
  draw(history,path,point);
+ renderedPoint=control.value;
+}
+const chartControls=['method','source','gain','turn','mask'];
+let renderedChart,renderedSource,renderedSample,renderedPoint;
+function refreshStudy(){
+ table();
+ renderedSource=$('source').value;
+ renderedSample=$('sample').value;
 }
 function refresh(){const r=fixture(),arm=r.study==='grasp_lift',v=estimate($('method').value,r);
  // The typical path comes from stored averages in the original axes.
@@ -85,7 +93,10 @@ function refresh(){const r=fixture(),arm=r.study==='grasp_lift',v=estimate($('me
  $('explain').textContent='The gain control multiplies the observed voltage for the '+r.channel_names[0]+'. It illustrates a scale change on this invented history.';
  $('marker').textContent=arm?'Right wrist path':'Sacrum path';showPoint();
  $('vals').replaceChildren(...v.rms.map((x,i)=>{const box=document.createElement('div'),n=document.createElement('span'),val=document.createElement('span');n.textContent=r.channel_names[i];val.textContent=x.toFixed(arm?4:2);box.append(n,val);return box;}));
- $('units').textContent=arm?'Values use the original grasp-and-lift recording’s amplitude scale. A missing arm channel has no forecast in this example.':'Values are predicted RMS voltages in microvolts (µV) from eight lower-leg surface electrodes.';table();}
+ $('units').textContent=arm?'Values use the original grasp-and-lift recording’s amplitude scale. A missing arm channel has no forecast in this example.':'Values are predicted RMS voltages in microvolts (µV) from eight lower-leg surface electrodes.';
+ refreshStudy();
+ renderedChart=chartControls.map(id=>$(id).value);
+}
 function table(){
  const arm=$('source').value==='grasp_lift',q=pack[$('sample').value][arm?'grasp_lift':'balance'],target=arm?'arm':'leg',source=arm?'leg':'arm';
  const rows=['pooled',target,source,target+'_limited',source+'_to_'+target,'hold_repeat','hold_velocity'];
@@ -94,5 +105,13 @@ function table(){
  $('scores').replaceChildren(...rows.map(k=>{const tr=document.createElement('tr');for(const val of [labels[k],q.errors[k][0].toFixed(arm?5:2),q.errors[k][1].toFixed(2),q.errors[k][2].toFixed(2)]){const td=document.createElement('td');td.textContent=val;tr.append(td);}return tr;}));
  const passed=q.transfer_pass.map((v,i)=>v?['muscle amplitude','marker path'][i]:null).filter(Boolean);
  $('verdict').textContent=passed.length?'The calibrated foreign-study fit met the adjusted comparison against limited target-only training here for '+passed.join(' and ')+'.':'Starting with the other study’s coefficients did not establish an improvement over the matched limited target-only fit for either outcome here.';}
-['method','source','gain','turn','mask'].forEach(k=>$(k).addEventListener('input',refresh));$('point').addEventListener('input',showPoint);$('sample').addEventListener('change',table);window.addEventListener('resize',showPoint);refresh();
+chartControls.forEach(k=>$(k).addEventListener('input',refresh));$('point').addEventListener('input',showPoint);$('sample').addEventListener('change',refreshStudy);window.addEventListener('resize',showPoint);refresh();
+// Compare restored controls with the values used for the most recent drawing.
+window.addEventListener('pageshow',event=>{
+ if(!event.persisted)requestAnimationFrame(()=>{
+  if(chartControls.some((id,i)=>$(id).value!==renderedChart[i]))return refresh();
+  if($('point').value!==renderedPoint)showPoint();
+  if($('source').value!==renderedSource||$('sample').value!==renderedSample)refreshStudy();
+ });
+},{once:true});
 </script></body></html>

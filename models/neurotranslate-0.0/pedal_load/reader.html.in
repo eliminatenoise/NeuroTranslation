@@ -51,10 +51,29 @@ function show(l,e,origin){clear();const predictions=Object.keys(data.labels).fil
  if(predictions.some(([,v])=>!Number.isFinite(v)||!Number.isFinite(v+l[200]))){$('status').textContent='These values exceed the model range.';return;}
  trace(l,e);for(const [m,v] of predictions)row($('values'),data.labels[m],[v.toFixed(4),(l[200]+v).toFixed(4)]);
  $('status').textContent=origin==='custom'?'Forecasts from the 201 entered pairs.':'Forecasts from the invented example.';}
-function invented(){const strength=Number($('strength').value),trend=$('trend').value,b=$('burst').value==='early'?62:154;
+function invented(restoring=false){const strength=Number($('strength').value),trend=$('trend').value,b=$('burst').value==='early'?62:154;
  const l=[],e=[];for(let i=0;i<=200;i++){let v=.38+(trend==='steady'?0:(trend==='rising'?1:-1)*.0019*i);v+=.012*Math.sin(i*.058);l.push(v);e.push(strength*(.055+.75*Math.exp(-((i-b)**2)/620))*Math.sin(i*.51));}
- $('strength-out').textContent=strength.toFixed(1)+' ×';$('pairs').value=l.map((v,i)=>v.toFixed(8)+', '+e[i].toFixed(8)).join('\n');show(l,e,'invented');}
-function custom(){clear();try{const pairs=$('pairs').value.trim().split(/\r?\n/).map(s=>s.split(',').map(v=>v.trim()?Number(v):NaN));if(pairs.length!==201||pairs.some(x=>x.length!==2||!x.every(Number.isFinite)))throw Error('Enter exactly 201 rows with two finite numbers on every line.');show(pairs.map(x=>x[0]),pairs.map(x=>x[1]),'custom');}catch(e){$('status').textContent=e.message;}}
+ $('strength-out').textContent=strength.toFixed(1)+' ×';
+ const text=l.map((v,i)=>v.toFixed(8)+', '+e[i].toFixed(8)).join('\n');
+ // Browser-restored text alone cannot attest that a custom forecast was requested.
+ if(restoring && $('pairs').value!==text){
+  try{readPairs();pending();}catch(error){pending(error.message);}
+  return;
+ }
+ if(!restoring)$('pairs').value=text;
+ mode='invented';show(l,e,'invented');
+}
+function readPairs(){const pairs=$('pairs').value.trim().split(/\r?\n/).map(s=>s.split(',').map(v=>v.trim()?Number(v):NaN));if(pairs.length!==201||pairs.some(x=>x.length!==2||!x.every(Number.isFinite)))throw Error('Enter exactly 201 rows with two finite numbers on every line.');return pairs;}
+function pending(message='Values changed. Calculate the entered readings.'){
+ mode='pending';clear();$('status').textContent=message;
+}
+function custom(){
+ try{
+  const pairs=readPairs();
+  show(pairs.map(x=>x[0]),pairs.map(x=>x[1]),'custom');
+  mode=$('values').children.length?'custom':'pending';
+ }catch(error){pending(error.message);}
+}
 function score(){
  const [id,mode]=$('group').value.split(':'),g=data.test.groups[id],selected=g.scores[mode],devMode=id==='other_angle5'?'angle5':id==='other_angle0'?'angle0':mode;
  $('scores').replaceChildren();
@@ -62,10 +81,31 @@ function score(){
  const count=mode==='balanced'?g.windows:g.windows_by_setting[mode];
  $('selection').textContent=count+' eligible forecasts. '+(g.has_wrong_trial?'Another trial at the same setting supplies the comparison signal.':'This recording has no qualified partner for the wrong-trial comparison.');
 }
-let editing=false;
-for(const id of ['trend','strength','burst'])$(id).addEventListener('input',()=>{if(editing){$('strength-out').textContent=Number($('strength').value).toFixed(1)+' ×';$('status').textContent='Your entered readings are kept. These controls change only the invented example: choose Restore invented example to go back to it.';return;}invented();});
-$('setting').addEventListener('input',()=>{if(editing)custom();else invented();});
-$('pairs').addEventListener('input',()=>{editing=true;clear();$('status').textContent='Values changed. Calculate the entered readings.';});
-$('apply').addEventListener('click',()=>{editing=true;custom();});$('restore').addEventListener('click',()=>{editing=false;$('strength').value=1;$('trend').value='rising';$('burst').value='early';invented();});$('group').addEventListener('change',score);
-$('scope').textContent=data.scope;$('finding').textContent=data.finding;invented();score();
+let mode='invented',interacted=false;
+function action(fn){return ()=>{interacted=true;fn();};}
+for(const id of ['trend','strength','burst'])$(id).addEventListener('input',action(()=>{
+ if(mode==='invented'){invented();return;}
+ $('strength-out').textContent=Number($('strength').value).toFixed(1)+' ×';
+ if(mode==='custom')$('status').textContent='Your entered readings are kept. These controls change only the invented example: choose Restore invented example to go back to it.';
+}));
+$('setting').addEventListener('input',action(()=>{
+ if(mode==='custom')custom();
+ else if(mode==='invented')invented();
+}));
+$('pairs').addEventListener('input',action(pending));
+$('apply').addEventListener('click',action(custom));
+$('restore').addEventListener('click',action(()=>{
+ $('strength').value=1;$('trend').value='rising';$('burst').value='early';invented();
+}));
+$('group').addEventListener('change',score);
+$('scope').textContent=data.scope;$('finding').textContent=data.finding;
+invented($('pairs').value!=='');score();
+window.addEventListener('pageshow',event=>{
+ if(event.persisted)return;
+ // Native form restoration can finish after pageshow. Never undo a newer local action.
+ requestAnimationFrame(()=>{
+  if(!interacted)invented(true);
+  score();
+ });
+},{once:true});
 </script></main></html>

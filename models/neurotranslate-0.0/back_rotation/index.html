@@ -88,22 +88,54 @@ function estimate(mode,raw,anchor,task){
   return Math.expm1(Math.max(0,Math.min(Math.log1p(180),Math.log1p(anchor)+adjust)));
 }
 function row(t,label,values){const tr=document.createElement("tr"),th=document.createElement("th");th.scope="row";th.textContent=label;tr.append(th);for(const value of values){const td=document.createElement("td");td.textContent=value;tr.append(td);}t.append(tr);}
-function run(){
- $("values").replaceChildren();
- try{
+function readHistory(){
   const a=Number($("recent").value), task=$("task").value;if(!$("recent").value.trim()||!Number.isFinite(a)||a<0||a>180)throw Error("Enter a recent turn between 0 and 180 degrees.");
   const grid=$("matrix").value.trim().split(/\r?\n/).map(r=>r.split(",").map(x=>x.trim()===""?NaN:Number(x)));
   if(grid.length!==4||grid.some(r=>r.length!==6||r.some(x=>!Number.isFinite(x)||x<0)||r[0]>180||r[1]>9000.0001))throw Error("Supply four rows of six finite, nonnegative readings with valid angles.");
+  return {a,task,grid};
+}
+function run(){
+ $("values").replaceChildren();
+ try{
+  const {a,task,grid}=readHistory();
   for(const [m,label] of Object.entries(data.labels)){if(m!=="wrong_full")row($("values"),label,[estimate(m,grid,a,task).toFixed(3)]);}
   $("status").textContent="Forecasts for the entered history.";
  }catch(e){$("status").textContent=e.message;}
 }
 function reset(){const ex=data.example;$("task").value=ex.task;$("recent").value=ex.recent_angle_deg;$("matrix").value=ex.bins.map(r=>r.join(", ")).join("\n");run();}
+let shownStratum;
 function scores(){
  const t=$("stratum").value;$("scores").replaceChildren();const group=s=>t==="balanced"?s.balanced:s.tasks[t];
  for(const [m,label] of Object.entries(data.labels))row($("scores"),label,[group(data.dev)[m].mae_deg.toFixed(3),group(data.test)[m].mae_deg.toFixed(3)]);
- $("finding").textContent=data.finding;
+ $("finding").textContent=data.finding;shownStratum=t;
 }
-for(const id of ["recent","matrix","task"])$(id).addEventListener("input",()=>{$("values").replaceChildren();$("status").textContent="Readings changed. Calculate the new forecasts.";});
-$("run").addEventListener("click",run);$("reset").addEventListener("click",reset);$("stratum").addEventListener("change",scores);reset();scores();
+function pending(message="Readings changed. Calculate the new forecasts."){
+ $("values").replaceChildren();
+ if($("status").textContent!==message)$("status").textContent=message;
+}
+let interacted=false;
+function localAction(fn){return ()=>{interacted=true;fn();};}
+for(const id of ["recent","matrix","task"])$(id).addEventListener("input",localAction(pending));
+$("run").addEventListener("click",localAction(run));
+$("reset").addEventListener("click",localAction(reset));
+$("stratum").addEventListener("change",scores);
+function checkRestored(){
+ // The study filter is independent of the example and its Calculate button.
+ if(shownStratum!==$("stratum").value)scores();
+ if(interacted)return;
+ const ex=data.example;
+ if($("task").value===ex.task && $("recent").value===String(ex.recent_angle_deg) &&
+    $("matrix").value===ex.bins.map(r=>r.join(", ")).join("\n")){
+  if(!$("values").children.length)run();
+  return;
+ }
+ try{readHistory();pending();}catch(e){pending(e.message);}
+}
+window.addEventListener("pageshow",event=>{
+ if(event.persisted)return;
+ checkRestored();
+ requestAnimationFrame(checkRestored);
+},{once:true});
+if(!$("recent").value && !$("matrix").value && $("task").value===data.example.task)reset();
+checkRestored();
 </script></main></html>
