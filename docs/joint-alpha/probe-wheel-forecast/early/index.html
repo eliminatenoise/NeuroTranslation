@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An experimental NeuroTranslation report on forecasting wheel movement shortly after a mouse hears the go cue.">
-  <title>Can brain activity help forecast a quiet wheel? · NeuroTranslation</title>
+  <title>Forecasting a quiet wheel 50 milliseconds after the beep · Simple · NeuroTranslation</title>
   <style>
     :root { color-scheme: light; font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #203538; background: #f5f6f2; }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; }
     main { width: min(50rem, calc(100% - 2rem)); margin: 1.7rem auto 3rem; }
     nav { margin-bottom: 1rem; }
+    nav[aria-label="Study editions"] { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     a { color: #075d52; text-underline-offset: .2em; }
     :is(a, summary):focus-visible { outline: 3px solid #a43b12; outline-offset: 3px; }
     header { border-top: .35rem solid #1b4647; padding-top: 1rem; }
@@ -47,14 +48,16 @@
   <main>
     <nav aria-label="Parent page"><a href="../">Back to the wheel forecast</a></nav>
     <header>
-      <h1>Can brain activity help forecast a quiet wheel?</h1>
-      <p class="lead">A mouse turns a wheel with its paws to move a pattern on a screen. A beep signals that the mouse can respond. We made a forecast 50 milliseconds after the beep. Could recorded bursts of brain activity, called spikes, help predict how far the wheel would turn over the next 100 milliseconds?</p>
-      <p class="result">When the wheel’s recent readings were quiet, adding spikes from the same trial lowered the attention model’s average test error by a small amount compared with borrowing spikes. Guessing zero change still gave a smaller error.</p>
+      <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+      <h1>Forecasting a quiet wheel 50 milliseconds after the beep</h1>
+      <p>Simple</p>
+      <p class="lead">In this task a mouse sits in front of a screen and turns a small wheel with its front paws to move a pattern. A beep tells the mouse that it may respond. Fifty milliseconds after the beep, a computer model forecasts how far the wheel will turn during the next 100 milliseconds, a tenth of a second. Meanwhile a probe in the mouse’s brain records spikes, the short bursts of electrical activity that brain cells give off. This experiment tested whether the spikes make that forecast better, and looked closely at trials in which the wheel had been still.</p>
+      <p class="result">When the wheel’s recent readings showed no movement, adding spikes from the same trial made the attention model’s average test error a little smaller than adding spikes borrowed from another trial. The edge was tiny, and a plain guess of no change at all still had a smaller error than either.</p>
     </header>
 
     <section aria-labelledby="clock">
-      <h2 id="clock">What was known at the time?</h2>
-      <p>The wheel sensor logs a reading when its angle changes enough to register. At each cutoff we used the latest recorded angle at or before that time. The forecast predicted the difference between that starting angle and the angle 100 milliseconds later.</p>
+      <h2 id="clock">What the forecast could use</h2>
+      <p>The wheel sensor does not report the angle all the time. It writes down a new reading only when the wheel has turned far enough for it to notice. So for any moment, the model takes the most recent reading written at or before that moment as the wheel’s angle. The forecast is the change between that starting angle and the angle 100 milliseconds later.</p>
       <figure>
         <figcaption>Time relative to the forecast</figcaption>
         <svg class="timeline" viewBox="0 0 380 149" aria-hidden="true" focusable="false">
@@ -79,14 +82,23 @@
           </tbody>
         </table>
       </figure>
-      <p>We looked at all wheel readings in the 200 milliseconds through the forecast, including any turn that reversed within a short block. We called it a quiet history when every reading agreed with the starting angle. This describes the wheel at the sensor’s resolution. The mouse’s paws and body could still move.</p>
+      <p>The figure shows time running from left to right, with zero at the moment of the forecast. The beep came 50 milliseconds before zero. The top bar is the stretch of spikes the model could use, from 220 to 20 milliseconds before the forecast; the last 20 milliseconds are left out. The middle bar is the stretch of wheel readings, from 200 milliseconds before the forecast up to the forecast itself. The bottom bar is the 100 milliseconds after the forecast: the wheel change the model had to predict. The table under the figure gives the same times.</p>
+      <p>A trial counts as quiet when every wheel reading in the 200 milliseconds up to the forecast matched the starting angle. A small turn that went out and came back within one short block of time still breaks the quiet, because its readings differ from the start. Quiet only means that the sensor saw no change. The mouse could still be moving its paws or body in ways too small for the sensor to register.</p>
       <p><a href="https://docs.internationalbrainlab.org/notebooks_external/docs_wheel_moves.html">How the International Brain Laboratory recorded wheel angles</a></p>
     </section>
 
     <section aria-labelledby="results">
-      <h2 id="results">How close were the forecasts?</h2>
-      <p>We fit the models on 1,395 trials from six mice. A separate group of three mice supplied 685 trials for validation, including 75 quiet trials. Three more mice supplied 687 test trials, including 221 quiet trials. Each mouse counted equally within its group. Forecasts for validation and test were saved before we read the later angles used to score them.</p>
-      <p>We measured how far each forecast was from the recorded angle change, in radians. Smaller errors are better.</p>
+      <h2 id="results">Forecast errors</h2>
+      <p>The mice were split into three groups, and no mouse was in more than one:</p>
+      <ul>
+        <li>Training group: six mice supplied 1,395 trials. The models learned from these.</li>
+        <li>Validation group: three other mice supplied 685 trials, 75 of them quiet. They gave a first check. Here “validation” is only the name of this group.</li>
+        <li>Test group: three more mice supplied 687 trials, 221 of them quiet, for the final test.</li>
+      </ul>
+      <p>At most 240 trials from each mouse were considered. Some mice did more trials than others, so each mouse counted equally within its group. The forecasts for the validation and test mice were saved before the later wheel angles were read, so the scoring could not shape the forecasts.</p>
+      <p>Each forecast is scored by how far it was from the recorded change in angle, in whichever direction. Angles are measured in radians; one radian is about 57.3 degrees. The tables give the average miss, and smaller is better. In the quiet test column of the first table, every average miss is below 0.01 radians, about 0.6 degrees.</p>
+      <p>On a quiet trial the plainest guess is that the wheel will not move at all. That guess is hard to beat, because a wheel that has been still often stays still: in 122 of the 221 quiet test trials the angle had not changed by the end of the 100 milliseconds.</p>
+      <p>In each table below, a row is one forecast and the columns are the validation and test groups. The first two rows are plain guesses that need no training. The next three are ridge models and the last three attention models, each with the wheel and cue only, with same-trial spikes, or with borrowed spikes.</p>
       <table>
         <caption>Quiet trials. Mean absolute angle error in radians.</caption>
         <thead><tr><th scope="col">Forecast</th><th scope="col">Validation</th><th scope="col">Test</th></tr></thead>
@@ -108,7 +120,8 @@
           <tr data-method="attention_wheel_cue_and_other_trial_spikes"><th scope="row">With other-trial spikes</th><td>0.022520</td><td>0.006892</td></tr>
         </tbody>
       </table>
-      <p>On quiet test trials the attention model with same-trial spikes beat both of its learned comparisons in 2 of 3 mice. Its average edge over other-trial spikes was about 0.000062 radians. Ridge with same-trial spikes had a larger average error than ridge with just wheel and cue. Comparing against wheel and cue on the quiet validation trials, both models had larger errors with same-trial spikes.</p>
+      <p>On the quiet test trials, the attention model with same-trial spikes (0.006829) did slightly better than with borrowed spikes (0.006892). The difference is about 0.000062 radians, roughly 0.004 degrees. This version beat both of its trained comparisons in 2 of the 3 test mice. It also beat attention with the wheel and cue alone (0.009833), by 0.0030 radians. Even so, the ridge model with only the wheel and cue (0.006814) was slightly better still, and the plain guess of no change (0.004803) beat every trained model.</p>
+      <p>Ridge behaved differently. With same-trial spikes (0.008199) it did worse on average than with the wheel and cue alone, and it beat both of its comparisons in only 1 of the 3 test mice. On the quiet validation trials, both kinds of model did worse with same-trial spikes than with the wheel and cue alone.</p>
       <table>
         <caption>All matched trials. Mean absolute angle error in radians.</caption>
         <thead><tr><th scope="col">Forecast</th><th scope="col">Validation</th><th scope="col">Test</th></tr></thead>
@@ -130,8 +143,9 @@
           <tr data-method="attention_wheel_cue_and_other_trial_spikes"><th scope="row">With other-trial spikes</th><td>0.032389</td><td>0.014530</td></tr>
         </tbody>
       </table>
-      <p>Across all matched test trials, attention had its smallest average error with other-trial spikes.</p>
+      <p>The second table uses all matched trials, quiet or not. Here the attention model had its smallest average test error with borrowed spikes, not with same-trial spikes.</p>
       <h3>Results for each test mouse</h3>
+      <p>The three panels below show the same eight forecasts for each test mouse. Each panel first says how many quiet trials the mouse had and how many matched trials in all, and in how many of them the recorded angle did not change. The table columns are that mouse’s quiet trials and all its matched trials. Open a panel to see it.</p>
       <details>
         <summary>Test mouse 1</summary>
         <p>123 quiet trials, with zero recorded change in 71. Across all 235 matched trials, 133 had zero recorded change.</p>
@@ -210,12 +224,20 @@
     </section>
 
     <section aria-labelledby="method">
-      <h2 id="method">What did the models see?</h2>
-      <p>Every fitted model saw recent wheel changes, the time since the last reading, and the side and visibility of the screen pattern. We used ridge, a weighted sum that keeps its weights small, and attention, a model that can give different time blocks different weight. Both read the last 200 milliseconds in blocks of 20.</p>
-      <p>Each model ran three ways. One read just the wheel and screen cue. One also counted that trial’s earlier spikes and tracked how many recorded neurons fired. The third borrowed a whole spike history from a different trial of the same mouse and session, matched on screen side, contrast, time since the last wheel reading and quiet status. The wheel and cue always came from the trial being forecast.</p>
-      <p>The fitted models had two simple benchmarks. One guessed zero change. The other guessed the wheel would repeat its change from the previous 100 milliseconds.</p>
-      <p>All 221 quiet test trials used an earlier angle because the sensor logged no new reading in their 200-millisecond history. In 122 of those trials, the angle was still the same at the forecast endpoint. Across all 687 matched test trials, 274 ended at the same angle. On 252 trials the same reading supplied both endpoints. On 22 trials the sensor gave new readings and returned to the same angle at the end.</p>
-      <p>Every test endpoint had a usable reading and fell within its recorded trial. These comparisons describe three test mice and the timestamps saved in their recordings. Live prediction and what causes the wheel to move would require different experiments.</p>
+      <h2 id="method">What the models received</h2>
+      <p>Every trained model was given how the wheel had recently changed, how long ago the last wheel reading was written, and which side of the screen the pattern was on and how visible it was.</p>
+      <p>Two kinds of model were trained. Ridge adds up its inputs, each multiplied by a learned weight, and a penalty keeps the weights small so that no single input takes over. Attention looks back over the recent past in short blocks and learns how much weight to give each block; it has 9,121 numbers to learn. Both looked at the last 200 milliseconds, cut into blocks of 20 milliseconds.</p>
+      <p>Each kind of model was run in three versions:</p>
+      <ul>
+        <li>Wheel and cue: only the wheel and screen information above.</li>
+        <li>Same-trial spikes: also the spikes recorded earlier in the same trial, together with how many of the recorded neurons fired.</li>
+        <li>Borrowed spikes: instead of this trial’s spikes, a whole spike history taken from another trial of the same mouse in the same session. That trial was chosen to match: the same screen side and contrast, a similar time since the last wheel reading, and the same quiet or not-quiet history.</li>
+      </ul>
+      <p>In all three versions the wheel and screen information came from the trial being forecast. The borrowed version is a check on timing: if the spikes carried information about this particular moment, the same-trial version should beat the borrowed one.</p>
+      <p>Two plain guesses, needing no training, act as yardsticks. One guesses no change. The other guesses that the wheel will repeat whatever change it made in the previous 100 milliseconds. On a quiet trial that earlier change was zero, so the two guesses give the same answer, which is why their quiet rows match.</p>
+      <p>All 221 quiet test trials started from an earlier reading, because the sensor wrote no new reading in their 200-millisecond history. In 122 of them the angle was still the same at the end of the forecast window. Across all 687 matched test trials, 274 ended at the same angle as they started: in 252 the same single reading covered both the start and the end, and in 22 the sensor wrote new readings but the wheel came back to the same angle.</p>
+      <p>Several checks protect the result. The models were not picked by looking at how they did on the validation or test mice. A separate, independent rerun recomputed the inputs, the scores and the model outputs. Every test endpoint had a usable reading and fell inside its recorded trial.</p>
+      <p>These comparisons describe three test mice and the timestamps saved in their recordings. They do not show how the forecast would work live, with signals arriving in real time, and they do not show what causes the wheel to move. Those questions need different experiments.</p>
     </section>
 
     <section aria-labelledby="sources">
