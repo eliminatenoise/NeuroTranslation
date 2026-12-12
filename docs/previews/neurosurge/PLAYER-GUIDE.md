@@ -214,7 +214,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-turn-labels-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-turn-labels-20261212/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-shoulder-drag-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-shoulder-drag-20261212/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
@@ -257,7 +257,9 @@ Hold In to bring the limb closer, or Out to reach away. Lift your finger. Hold L
 
 In the first-person lesson with the left arm, you get a slow start on each move you still need to make. Hold one direction button on its own. The game moves the target at 10 cm per second for the first 0.6 seconds. It then speeds up to 60 cm per second by the end of the first second. Combining controls ends the slow start. A joint at its limit can stop the hand short of the target.
 
-Drag an arm or leg. If you see a square, start in its centre. The game adds up the bend and turn you ask for in one drag. It counts 12 degrees even if a joint limit stops the limb sooner. Tap View if you need another angle.
+Drag an arm or leg. If you see a square, start in the centre. The game checks that a touch there can select the limb. The bend and turn you ask for in one drag must add up to at least 12 degrees. A joint can stop sooner.
+
+Try this in first person with camera tracking off for your left arm and hand. Drag up on your left upper arm to raise your hand. As the shoulder turns, the game checks where the hand and finger bones would appear. It allows 6 mm for soft tissue. A fingertip near the edge of the picture can stop the turn while your wrist is still in view. Drag down to bring the hand back. Tap View for another angle.
 
 Drag Aim until the + rests on the brain. Hold Grip with one finger. With another, hold In to bring the brain closer or Out to move it away. Lift your finger from Grip when the card tells you to.
 

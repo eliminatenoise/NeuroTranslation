@@ -813,22 +813,11 @@ export function viewFramePoint(pose, place, fovYDeg, aspect) {
   return [pose.position[0] + dx * k, pose.position[1] + dy * k, pose.position[2] + dz * k];
 }
 
-// Keep directional keys on their commanded line. Each edge of the fixed
-// view is a plane through the eye. Translate the current hand silhouette
-// along this step, then take the first intersection with any of the four
-// planes. The next frame uses the newly posed fingers.
-export function handStepFraction(eye, slope, aspect, from, to, hull, bones, parent) {
-  if (!hull || !bones || !parent) return 1;
+function handPlaneGaps(eye, slope, aspect, hull, bones, parent) {
   const sy = Math.sin(eye.yaw), cy = Math.cos(eye.yaw);
   const sp = Math.sin(eye.pitch), cp = Math.cos(eye.pitch);
   const wide = slope * aspect, [ox, oy, oz] = eye.position;
-  const dx = to[0] - from[0], dy = to[1] - from[1], dz = to[2] - from[2];
-  const advance = -sy*cp*dx + sp*dy - cy*cp*dz;
-  const side = cy*dx - sy*dz, rise = sy*sp*dx + cp*dy + cy*sp*dz;
-  const left = -side - advance*wide, right = side - advance*wide;
-  const bottom = -rise - advance*slope, top = rise - advance*slope;
-  if (Math.max(left, right, bottom, top) <= 0) return 1;
-  let l = Infinity, r = Infinity, b = Infinity, t = Infinity;
+  let l = Infinity, r = Infinity, b = Infinity, t = Infinity, nearest = Infinity;
   for (const segment of HAND_SEGMENTS) {
     const points = hull[segment], pose = bones.get(segment);
     if (!points || !pose) continue;
@@ -840,12 +829,86 @@ export function handStepFraction(eye, slope, aspect, from, to, hull, bones, pare
       const k = w[2]*x + w[6]*y + w[10]*z + w[14] - oz;
       const depth = -sy*cp*u + sp*v - cy*cp*k;
       const across = cy*u - sy*k, up = sy*sp*u + cp*v + cy*sp*k;
+      nearest = Math.min(nearest, depth);
       l = Math.min(l, depth*wide + across);
       r = Math.min(r, depth*wide - across);
       b = Math.min(b, depth*slope + up);
       t = Math.min(t, depth*slope - up);
     }
   }
+  return [l,r,b,t,nearest-(eye.nearM ?? NC.FIRST_PERSON.nearM)];
+}
+
+// The fingertip can leave the picture well before the wrist does.
+// Test the posed hand along the requested arc about the shoulder.
+// The hand keeps its lateral placement and distance from the shoulder.
+function frameShoulderTurn(start, want, first, solve, eye, aspect, hull, parent, travel) {
+  const slope = Math.tan(NC.firstPersonFov(aspect)*DEG/2);
+  const pad = HAND_SOFT_TISSUE_MM / 1000;
+  const room = p => Math.min(...handPlaneGaps(eye, slope, aspect, hull, p.fit.solution.matrices, parent));
+  const a = Math.atan2(start[1], -start[2]), b = Math.atan2(want[1], -want[2]);
+  const angle = travel ?? Math.atan2(Math.sin(b-a), Math.cos(b-a));
+  if (Math.abs(angle) < 1e-8) return first;
+  const radius = Math.hypot(want[1],want[2]);
+  const sample = d => solve([want[0], radius*Math.sin(a+d), -radius*Math.cos(a+d)]);
+
+  // A single pointer update may cross more than half a turn. Check the
+  // path in the direction of the drag, including the intermediate poses.
+  const span = clamp(angle, -2*Math.PI, 2*Math.PI);
+  // Halve long arcs so all earlier midpoint samples stay on the grid.
+  let parts = 1;
+  while (Math.abs(span) > parts*Math.PI/4) parts *= 2;
+  let previous, loAngle = 0, hiAngle, candidate, end;
+  for (let i=1; i<=parts; i++) {
+    hiAngle = span*(i/parts);
+    candidate = hiAngle===angle ? first : sample(hiAngle);
+    end = room(candidate);
+    if (end < pad) break;
+    if (i === parts) return candidate;
+    previous = candidate;
+    loAngle = hiAngle;
+  }
+  // The fingers can unfold past a boundary while the wrist is still.
+  // When the starting pose no longer fits, allow the way back into view.
+  let best = previous || sample(0);
+  let inside = room(best), outside = end;
+  if (inside < pad) return outside >= inside ? candidate : best;
+  let lo = 0, hi = 128;
+  for (let pass=0; hi-lo>1; pass++) {
+    // Interpolate clearance first. A midpoint search finishes on the
+    // same grid even where curvature makes the estimate unreliable.
+    const share = pass < 4 ? (inside-pad)/(inside-outside) : .5;
+    const k = lo + clamp(Math.round((hi-lo)*share), 1, hi-lo-1);
+    const trial = sample(loAngle + k/128*(hiAngle-loAngle));
+    const clearance = room(trial);
+    if (clearance >= pad) {
+      best = trial;
+      lo = k;
+      inside = clearance;
+    } else {
+      hi = k;
+      outside = clearance;
+    }
+  }
+  return best;
+}
+
+// Keep directional keys on their commanded line. Each edge of the fixed
+// view is a plane through the eye. Translate the current hand silhouette
+// along this step, then take the first intersection with any of the four
+// planes. The next frame uses the newly posed fingers.
+export function handStepFraction(eye, slope, aspect, from, to, hull, bones, parent) {
+  if (!hull || !bones || !parent) return 1;
+  const sy = Math.sin(eye.yaw), cy = Math.cos(eye.yaw);
+  const sp = Math.sin(eye.pitch), cp = Math.cos(eye.pitch);
+  const wide = slope * aspect;
+  const dx = to[0] - from[0], dy = to[1] - from[1], dz = to[2] - from[2];
+  const advance = -sy*cp*dx + sp*dy - cy*cp*dz;
+  const side = cy*dx - sy*dz, rise = sy*sp*dx + cp*dy + cy*sp*dz;
+  const left = -side - advance*wide, right = side - advance*wide;
+  const bottom = -rise - advance*slope, top = rise - advance*slope;
+  if (Math.max(left, right, bottom, top) <= 0) return 1;
+  const [l,r,b,t] = handPlaneGaps(eye,slope,aspect,hull,bones,parent);
   // A hand can start outside after a turn. Let it come back immediately.
   const pad = HAND_SOFT_TISSUE_MM / 1000;
   const share = (gap, travel) => travel > 0 ? Math.max(0, gap - pad) / travel : 1;
@@ -4567,13 +4630,23 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
       const handAsk = ride && ride.lagging ? ride.askBodyM : handAsk0;
       // The elbow's side: the place's own (ns-arm freeHandPole), across the shoulder -> hand line, swung toward at a
       // limited rate from the side it had, so the elbow never snaps round as the hand passes under the shoulder.
-      const hLen = Math.hypot(handAsk[0], handAsk[1], handAsk[2]) || 1, hd = handAsk.map(v => v / hLen);
-      const across = v => { const d = v[0] * hd[0] + v[1] * hd[1] + v[2] * hd[2]; const q = [v[0] - d * hd[0], v[1] - d * hd[1], v[2] - d * hd[2]], n = Math.hypot(q[0], q[1], q[2]); return n > 0.12 ? q.map(x => x / n) : null; };
-      const prevSide = hand0.side ? across(hand0.side) : null;
-      const wantSide = (freeIn.cameraArm && across(freeIn.cameraArm.upper)) || across(freeHandPole(handAsk)) || prevSide || across([0, -1, 0]) || across([-1, 0, 0]);
-      const side = prevSide ? turnToward(prevSide, wantSide, FREE_HAND.swivelDegPerS * DEG * h) : wantSide;
       const targetWrist = freeIn.targetWrist === true && !freeIn.cameraArm;
-      fit = fitHandAt(rig, boxes, { handBodyM: handAsk, targetWrist, joints: pose.joints, rotation: rotationReq, reachRotationValue: a.rotation?.axialAnchor, elbowDeltaDeg: pose.elbowDeltaDeg, elbowFlexDeg: freeIn.cameraArm?.elbowDeg, elbowSideBodyM: side, stayBodyM: targetWrist ? hand0.wristRel : swing ? swing.turn(hand0.rel) : hand0.rel }, viewport, armOpts);
+      const solve = point => {
+        const hLen = Math.hypot(point[0], point[1], point[2]) || 1, hd = point.map(v => v / hLen);
+        const across = v => { const d = v[0] * hd[0] + v[1] * hd[1] + v[2] * hd[2]; const q = [v[0] - d * hd[0], v[1] - d * hd[1], v[2] - d * hd[2]], n = Math.hypot(q[0], q[1], q[2]); return n > 0.12 ? q.map(x => x / n) : null; };
+        const prevSide = hand0.side ? across(hand0.side) : null;
+        const wantSide = (freeIn.cameraArm && across(freeIn.cameraArm.upper)) || across(freeHandPole(point)) || prevSide || across([0, -1, 0]) || across([-1, 0, 0]);
+        const side = prevSide ? turnToward(prevSide, wantSide, FREE_HAND.swivelDegPerS * DEG * h) : wantSide;
+        const fit = fitHandAt(rig, boxes, { handBodyM: point, targetWrist, joints: pose.joints, rotation: rotationReq, reachRotationValue: a.rotation?.axialAnchor, elbowDeltaDeg: pose.elbowDeltaDeg, elbowFlexDeg: freeIn.cameraArm?.elbowDeg, elbowSideBodyM: side, stayBodyM: targetWrist ? hand0.wristRel : swing ? swing.turn(hand0.rel) : hand0.rel }, viewport, armOpts);
+        return { fit, side, point };
+      };
+      const raw = solve(handAsk);
+      const manualTurn = freeIn.turnEye && hand0.arcStart && !targetWrist && !freeIn.moveWorld &&
+        manualWrist && !swing && !ride?.lagging && !keyed && rig.silhouette;
+      const chosen = manualTurn ? frameShoulderTurn(hand0.arcStart, handAsk, raw, solve,
+        freeIn.turnEye, aspect, rig.silhouette, displayedAttachment.cameraToWorld, hand0.arcTravel) : raw;
+      fit = chosen.fit;
+      const side = chosen.side;
       if (fit.elbow) {
         const baseRad = fit.elbow.baseRad, wanted = freeIn.cameraArm ? freeIn.cameraArm.elbowDeg * DEG : baseRad + pose.elbowDeltaDeg * DEG, actualRad = fit.solution.elbowFlexRad;
         elbow = { commandDeg: (wanted - baseRad) / DEG, baseDeg: baseRad / DEG, targetDeg: fit.elbow.targetRad / DEG, actualDeg: actualRad / DEG, achievedDeg: (actualRad - baseRad) / DEG,
@@ -4584,9 +4657,10 @@ export function createSimulation({ rig, boxes, strip, binding, armOptions = {}, 
       // (20 November 2026, night, R3 / a shoulder movement never moves the kept place: freeHandKeptPlace)
       // (TRUNK_RIDE: while the hand is drawn behind its place the kept place is the place asked, not where it is drawn)
       // Camera tracking prescribes the elbow angle as well as the bearing. Resume from the hand position that fit produced.
-      const rel = targetWrist || freeIn.cameraArm ? fit.handBodyM : ride && ride.lagging ? (handWant.every((v, i) => v === hand0.rel[i]) ? hand0.rel : freeHandInRange(handWant, fit.reachM).handBodyM) : freeHandKeptPlace(fit, hand0.rel, handWant, swing);
+      const rel = targetWrist || freeIn.cameraArm ? fit.handBodyM : ride && ride.lagging ? (handWant.every((v, i) => v === hand0.rel[i]) ? hand0.rel : freeHandInRange(handWant, fit.reachM).handBodyM) : freeHandKeptPlace(fit, hand0.rel, manualTurn ? chosen.point : handWant, swing);
       handMoved = rel.map((v, i) => v - hand0.rel[i]);
       handNext = { rel, side, wristRel: fit.wristBodyM, ...(ride ? { ride: ride.state } : {}) };
+      if (manualTurn) handNext.arcStart = hand0.arcStart;
       // Record the customary reaching wrist in this rig's own coordinates.
       // A measured camera arm and a grasped or keyed hand keep their own targets.
       let openingWrist = hand0.openingWrist;
@@ -12519,15 +12593,23 @@ export function start(params = {}) {
             // (the hand swings about the line through both shoulders, up = forward and up); anywhere below it the hand
             // comes in toward the shoulder (up: the elbow bends) or goes out (down), through the elbow's whole range.
             const r = hd.rel, d = Math.hypot(r[0], r[1], r[2]) || 1e-6;
-            let next;
+            let next, arcStart, arcTravel;
             if (segment === 'upperarm' || segment === 'l_upperarm') {
               const a = up * LIMB_DRAG.flexDegPerPx * DEG, c = Math.cos(a), sn = Math.sin(a);
               next = [r[0], r[1] * c - r[2] * sn, r[2] * c + r[1] * sn]; // about the chest's left-right axis
+              if (playerCamera && !cameraControlsLimb(limb)) {
+                // This turn is requested after the solve. Let the next solve
+                // take it up before holding the wrist at the fitted position.
+                if (limbHold?.limb === limb) limbHold = null;
+                arcStart = hd.arcStart || r;
+                const delta = Math.atan2(r[1], -r[2]) - Math.atan2(arcStart[1], -arcStart[2]);
+                arcTravel = (hd.arcTravel ?? Math.atan2(Math.sin(delta), Math.cos(delta))) + a;
+              }
             } else {
               const k = Math.max(0.12, d - up * LIMB_DRAG.reachMPerPx) / d;
               next = [r[0] * k, r[1] * k, r[2] * k];
             }
-            simState = { ...simState, hand: { ...hd, rel: next } };
+            simState = { ...simState, hand: { ...hd, rel: next, arcStart, arcTravel } };
             return;
           }
           const r = simState && simState.reach;
@@ -14434,6 +14516,8 @@ export function start(params = {}) {
           // (23 November 2026, round r32, LIMBS5, ns-limb-pace TRUNK_RIDE: a left hand the view does not hold follows the
           // place the trunk carries it to: ride)
           ...(LIMB_KEYS.on && HOLD.hold && !wholeArmOption ? { hand: { free: true, cameraArm, cameraHand, ...(holdHand ? { targetWorld: holdHand, targetWrist: Boolean(playerCamera) } : limbPush.handMove ? { moveWorld: limbPush.handMove } : {}),
+            ...(playerCamera && simState.hand?.arcStart && !cameraArm && !cameraHand && !holdHand && chosenLimb() === 'leftArm'
+              ? {turnEye:NC.playerCameraPose(NC.syncView(cam, 'first'), playerCamera, cs)} : {}),
             // (LIMBS5 pass 2: also on a frame drawn while paused, which has no time: the hand stays where it was drawn)
             ...(NsPace.TRUNK_RIDE.on && !cameraArm && !holdHand && !holdBusy() && !(cs.drag && cs.drag.binding && cs.drag.binding.limb === 'leftArm') ? { ride: { carry: trunkRideCarry } } : {}) } } : {}),
           // 19 November 2026: the left hand's fingers close as the look goes down and open as it goes up (GRIP_FEET.look,

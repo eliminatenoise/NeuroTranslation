@@ -190,7 +190,7 @@ The operating theatre has tiled walls, round observation windows, a surgical lam
 
 Press **E** to switch between first person and the outside view. Each view has its own fixed camera position. Bringing the hand closer increases its apparent size in first person. In the outside view, depth alone does not change the projected size. The information cards and limb buttons use the space available on the screen.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-turn-labels-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-turn-labels-20261212/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-shoulder-drag-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-shoulder-drag-20261212/NeuroSurge-Full.zip)
 
 ## Input and movement
 
@@ -218,7 +218,9 @@ Hold In or Out to change reach. Release it, then hold Left or Right to swing the
 
 For the left arm in first-person practice, a single touch on a direction button starts slowly on an axis you have yet to complete. The target speed stays at 0.1 metres per second for 0.6 seconds of game time, then rises linearly to 0.6 metres per second at one second. Combining controls ends the slowdown. Joint limits can restrict actual travel.
 
-Drag an exposed arm or leg. The threshold is 12 degrees of requested motion, summed over the bend and turn inputs in one drag. Joint limits can reduce the visible movement. Start at the centre of the square if one appears. The game checks that a touch there can select the indicated limb. Use View to change the angle.
+Drag an arm or leg. If a square appears, start at its centre. The game checks that a touch there can select the indicated limb. The lesson counts the requested bend and turn in one drag. Their sum must reach at least 12 degrees. Joint limits can reduce the visible movement.
+
+In first person, leave camera tracking off for the left arm and hand. Drag up on the left upper arm to raise the hand at the shoulder. The game checks the projected outlines of the hand and finger bones along the shoulder arc, allowing 6 mm for soft tissue. It can shorten the turn when a fingertip approaches the edge, even while the wrist remains in view. Drag down to bring the hand back. Use View to change the angle.
 
 Drag Aim to put the + on the brain. Hold Grip with one finger and hold In or Out with another. Release Grip at the prompt. This step counts on release after at least 0.2 metres of accumulated carry in the simulation.
 
