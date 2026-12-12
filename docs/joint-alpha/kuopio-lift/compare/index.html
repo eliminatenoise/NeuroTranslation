@@ -8,7 +8,7 @@
   <meta name="glossary-revision" content="41">
   <meta name="glossary-sha256" content="9e4ec98a663545e66052e63a4ca50bd54edf09c31dfb2bf96dadb3ebaf91a9cc">
   <link rel="icon" href="data:,">
-  <title>How close was the wrist forecast? · NeuroTranslation</title>
+  <title>Wrist forecast errors during a box lift · Simple · NeuroTranslation</title>
   <style>
     :root {
       color-scheme: light;
@@ -25,6 +25,7 @@
     main { max-width: 66rem; margin: 0 auto; padding: clamp(.85rem, 3.4vw, 2rem) clamp(.85rem, 3.4vw, 2.3rem) 2.4rem; }
     [hidden] { display: none !important; }
     header { border-top: .32rem solid var(--accent); padding-top: clamp(.9rem, 2.8vw, 1.7rem); }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-bottom: .6rem; }
     h1, h2, h3, p { margin: 0; }
     h1, h2, h3 { line-height: 1.16; text-wrap: balance; }
     h1 { font-size: clamp(2.05rem, 5.2vw, 3.6rem); font-weight: 720; letter-spacing: -.055em; }
@@ -32,6 +33,7 @@
     header p { max-width: 65ch; margin-top: .7rem; font-size: clamp(1rem, 1.9vw, 1.12rem); }
     a { color: var(--accent); text-underline-offset: .19em; }
     :where(a, input, select, summary):focus-visible { outline: 3px solid #a33d11; outline-offset: 3px; }
+    #interactive > p:first-child { max-width: 65ch; margin-top: 1rem; }
     .controls { display: grid; grid-template-columns: max-content minmax(10rem, 1fr); gap: .8rem 2rem; align-items: end; padding: 1rem 0 1.2rem; margin-top: 1rem; border-block: 1px solid var(--line); }
     fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
     legend, .choice-title { display: block; padding: 0; margin-bottom: .36rem; font-weight: 660; font-size: .94rem; }
@@ -107,11 +109,15 @@
 <body>
 <main>
   <header>
-    <h1>How close was the wrist forecast?</h1>
-    <p>As people lifted a 12 kg box, cameras tracked both wrists. Each fitted model saw 240 milliseconds of wrist motion and forecast where the right wrist would be 100 milliseconds later.</p>
+    <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+    <h1>Wrist forecast errors during a box lift</h1>
+    <p>Simple</p>
+    <p>This page compares forecasts of where a person’s right wrist will be 100 milliseconds, a tenth of a second, ahead while they lift a box. People lifted a 12 kg box from a crouch, again and again, while cameras tracked both wrists. Each fitted model was given the last 240 milliseconds of wrist movement. Some were also given readings of muscle activity, of the forces under the feet, or both. From these, each model forecast where the right wrist would be next.</p>
+    <p>The closest forecasts came from wrist positions alone. In each of the four comparisons that add muscle readings, two for each method, the mean error was larger with them. In the main test, adding current muscle readings to the attention model made its error smaller for two of the six people tested and larger for the other four. On average its error rose by 0.79 mm. With only six people, a split of two against four is common by chance, as the main test below explains.</p>
   </header>
 
   <section id="interactive" aria-label="Compare recorded forecast errors" hidden>
+    <p>Use this comparison to set two forecasts side by side. First choose a forecast method: the linear model or the attention model, both explained under “How the forecasts were measured”. Then choose two sets of readings to compare, for example wrist positions and floor forces, with and without muscle readings. The bars show how far each forecast was from the recorded wrist, next to two simple motion rules. The panel beside them gives the change in mean error between the two forecasts and a sentence on what the result covers.</p>
     <div class="controls">
       <fieldset>
         <legend>Forecast method</legend>
@@ -163,7 +169,8 @@
 
   <details id="all-errors" open>
     <summary>All 14 forecast errors</summary>
-    <p>The closest of the 14 forecasts used wrist positions alone. Its linear model missed by 10.33 mm on average. The tables give the published distances at full precision.</p>
+    <p>These tables list all 14 forecasts. Each number is a mean error in millimetres: the straight-line distance between the forecast and the measured wrist position, averaged for each person and then across the six people. A smaller number means a closer forecast.</p>
+    <p>The closest of the 14 forecasts used wrist positions alone. Its linear model missed by 10.33 mm on average, about a centimetre. The simple rule that continues the last 50 milliseconds of motion missed by 11.96 mm. That rule was closer than all six attention forecasts and three of the six linear forecasts. The tables give the published distances at full precision, with every decimal place.</p>
     <table class="scores"><caption>Linear model (ridge)</caption>
 <thead><tr><th scope="col">Recorded inputs</th><th scope="col">Mean error (mm)</th></tr></thead><tbody>
 <tr data-score="ridge/motion"><th scope="row">Wrist positions</th><td>10.329639813376618</td></tr>
@@ -190,11 +197,14 @@
   </details>
   <details id="study">
     <summary>How the forecasts were measured</summary>
-    <p>Each person contributed one recording of repeated crouch lifts. Cameras followed marks on the skin of both wrists, plates underfoot measured floor forces, and six muscle recordings picked up electrical activity from the shoulders and upper back.</p>
-    <p>Both methods learned from 2,316 windows of movement from seven people. The linear model (ridge) learned fixed weights for the readings. The attention model learned how to give different readings different weight. In each window, the positions of both wrists were recorded 25 times over 240 milliseconds.</p>
-    <p>The test used six other people. Of 2,402 scheduled windows, 17 lacked a usable history. In the remaining 2,385, every forecast could be compared with the right wrist’s measured position 100 milliseconds later. The study measured the straight-line distance in three dimensions, averaged the misses for each person, then gave all six people equal weight.</p>
-    <p>The study tested whether adding current muscle readings to wrist positions and floor forces consistently helped the attention model. Error fell for two people, rose for four and tied for none. The exact two-sided sign test gave <i>p</i> = 0.6875. The other comparisons describe the same recorded task.</p>
-    <p>Using muscle readings from one second earlier also changes which part of a lift they can come from. This checks timing. The comparisons alone cannot say whether muscle activity caused a change in the wrist’s path.</p>
+    <p><b>The recordings.</b> Each person contributed one recording of repeated crouch lifts. Cameras followed small marks on the skin of both wrists and recorded their positions 100 times a second. Plates under the feet measured the forces against the floor. Six muscle recordings picked up electrical activity of the shoulder and upper-back muscles through sensors on the skin. These recordings, called EMG, measure muscle activity; they are not recordings of signals in nerves. The muscle and floor recordings are stored at 2,400 samples a second.</p>
+    <p><b>The two methods.</b> A window is the stretch of recording that one forecast is made from. Here each window is 240 milliseconds long, and in that time the positions of both wrists were recorded 25 times. The linear model, called ridge, multiplies each reading by a fixed weight and adds up the results. A penalty of 0.1 on the size of the weights keeps any one weight from growing too large. The attention model instead learns how much weight to give the different readings. It has 9,859 adjustable numbers, called parameters. It was trained by going over the fitting windows 40 times, adjusting its numbers each time in small steps set by a learning rate of 0.001.</p>
+    <p>Both methods learned from 2,316 windows from seven people. The results file lists three seeds for fitting, 17, 29 and 41. A seed is a starting number for the random parts of training.</p>
+    <p><b>The test.</b> Six other people were used for testing, and none of them was used for fitting. The test plan scheduled 2,402 windows. Seventeen of them lacked a usable stretch of history, which left 2,385. For each of these, every forecast was compared with the right wrist’s measured position 100 milliseconds later. The error is the straight-line distance between the two points in three dimensions. The errors were averaged for each person first. Then the six people counted equally, so a person with more windows did not outweigh the others.</p>
+    <p><b>The two motion rules.</b> These rules need no training and serve as reference forecasts. One continues the last 50 milliseconds of motion at the same speed and direction. The other assumes the wrist stays at its last position. Comparing with them shows how much a fitted model adds beyond carrying on the recent motion.</p>
+    <p><b>The main test.</b> The study’s main test asked one question: did adding current muscle readings to wrist positions and floor forces consistently help the attention model? Error fell for two people and rose for four, with no ties. A sign test asks how often a split like this would happen if the muscle readings made no difference, so that each person’s error was as likely to go up as down. With only six people, a split of two against four is common by chance. The exact two-sided sign test gave <i>p</i> = 0.6875: splits at least this uneven would happen in about 69 of every 100 such tests by chance alone. This gives little evidence of a consistent change.</p>
+    <p>On average the error rose by 0.787 mm when the muscle readings were added, and the median change was a rise of 1.121 mm. In some windows, a whole block of a muscle signal was completely flat (zero). Repeating the summary without those windows left 2,339 windows and gave almost the same rise, 0.788 mm. The other comparisons describe the same recorded task.</p>
+    <p><b>Timing and cause.</b> Two comparisons move readings in time. One uses muscle readings from one second earlier. The other uses floor forces and muscle readings from earlier in the recording. Moving the readings in time also changes which part of the lift they can come from, so these two comparisons check timing. The comparisons alone cannot say whether muscle activity caused a change in the wrist’s path. They show which readings went with closer forecasts in these recordings, not why.</p>
   </details>
   <footer>
     <p>Alexander K. Beattie, Matti J. Kortelainen, Paavo Vartiainen and Pasi A. Karjalainen recorded the Kuopio Full-Body Dataset (v1.2.1, CC BY 4.0). The NeuroTranslation study computed these errors from its crouch lifts.</p>
