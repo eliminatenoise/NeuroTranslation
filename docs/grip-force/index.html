@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Grip-force forecast · NeuroTranslation</title>
+  <title>Grip-force forecast · Simple · NeuroTranslation</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="study.js"></script>
   <script defer src="forecast.js"></script>
@@ -21,8 +21,15 @@
   </header>
   <main class="wrap">
     <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">How hard will the<br class="desktop-break"> fingers squeeze?</h1>
-      <p>Take the last 400 ms of a pinch lift. Forecast the force 120 ms ahead, then see how the forecast changes when you add scalp or muscle signals.</p>
+      <nav aria-label="Editions"><a href="index.html" aria-current="page">Simple</a> · <a href="technical.html">Technical</a></nav>
+      <h1 id="page-title">Grip-force forecast</h1>
+      <p>Simple</p>
+      <p>In this study, people picked up a small object between the thumb and index finger and lifted it, a movement called a pinch lift. Plates under the fingertips measured how hard the fingers squeezed. That squeeze is the grip force, measured in newtons (N). For example, an object with a mass of 100 grams, such as a small apple, weighs about 1 newton.</p>
+      <p>This page takes the last 400 milliseconds (0.4 seconds) of a lift and forecasts the grip force 120 milliseconds later, a little more than a tenth of a second. The grip force here is the average squeeze measured at the thumb and the index finger.</p>
+      <p>Four computer models make the forecast. All four use the force on the fingers and the movement of the hand and the object. Three of them also use other signals. One adds scalp EEG, the electrical activity of the brain picked up by sensors on the scalp. One adds surface EMG, the electrical activity of muscles picked up by sensors on the skin over the muscles. The last adds both. EMG is muscle activity recorded at the skin; it is not a recording from nerves. Comparing the four forecasts shows how each extra signal changes the result.</p>
+      <p>Each model is a straight-line model: every input is multiplied by a weight and the results are added up. While the weights were fitted, a penalty kept them small. The weights were fitted on recordings from six people and then frozen, and only after that were three other people used to score them.</p>
+      <p>The page opens with synthetic input: invented signals made in your browser, with no file sent to a server. The slider sets the cutoff, the moment of the forecast, counted from the go cue that told the person to start. It runs from 240 to 1,360 milliseconds after the go cue in steps of 40 and starts at 840. The plot shows the grip force before the cutoff and the four forecasts 120 milliseconds later.</p>
+      <p>The button <strong>Replay an invented lift</strong> lets you move through a whole made-up lift. During a replay, a reveal button shows the grip 120 milliseconds after the cutoff and a table of each forecast minus that later grip; a positive value means the model forecast too much force. <strong>Open local JSON</strong> runs the same calculation on a window prepared from your own compatible recording, and the file stays in your browser.</p>
     </section>
 
     <section class="workspace" aria-label="Grip-force forecaster">
@@ -104,14 +111,20 @@
         <canvas id="signal-plot" role="img" aria-label="Past sensor samples up to the cutoff." aria-describedby="signal-description">Past sensor samples up to the cutoff.</canvas>
         <p id="signal-description" class="visually-hidden"></p>
       </div>
-      <p class="input-foot">All four models use the cue, trial schedule, grip and load forces, and motion. The other inputs are scalp electrical activity (EEG) and surface muscle electrical activity (EMG).</p>
+      <p class="input-foot">The viewer above shows the 400 milliseconds before the cutoff for one input at a time. Choose load force, motion, scalp EEG or surface EMG; for EEG and EMG you can also choose the channel. Load force is the force along the lifting direction, with a sign for its direction, sampled 500 times a second (500 Hz); it is the default view. All four models use the go cue, the trial schedule, the grip and load forces, and the motion. The extra inputs are scalp EEG, the brain’s electrical activity, and surface EMG, the muscles’ electrical activity recorded at the skin over the muscles. EMG is not a nerve recording.</p>
     </section>
 
     <section class="evidence" aria-labelledby="evidence-title">
       <div>
-        <h2 id="evidence-title">Did scalp EEG help?</h2>
+        <h2 id="evidence-title">Scalp EEG in the development test</h2>
         <p id="dev-verdict" class="verdict"></p>
         <p id="dev-explanation"></p>
+        <p>This section reports how well the four models did on real lifts, not on the invented example. The models were frozen first and then scored on 3 people who were not used for fitting: 25,578 predictions from 882 lifts. Each person counted equally.</p>
+        <p>The score is the root-mean-square error (RMSE): square each miss, average the squares, and take the square root. Squaring makes large misses count for more than small ones. For example, two misses of 0.1 N and 0.5 N give an RMSE of about 0.36 N, while their plain average is 0.3 N. Lower is better.</p>
+        <p>The results, in newtons: force and motion alone 0.444181; with scalp EEG 0.440183; with surface EMG 0.457144; with EEG and EMG 0.454626. Adding surface EMG raised the RMSE. On the plain average miss (the mean absolute error), surface EMG did slightly better: 0.264594 N against 0.271851 N for force and motion alone. Two simple rules did worse than all four models: repeating the last measured grip scored 0.787831, and carrying the recent change forward scored 0.673026.</p>
+        <p>Adding EEG lowered the error a little, but a check found no sign that this small gain depended on the EEG coming from the right lift. In the check, the EEG fit was given EEG from a different lift, the next trial, taken at the same time after the go cue. If the brain signal carried information about this particular lift, the wrong lift’s EEG should have done worse. Instead it did slightly better: 0.438801.</p>
+        <p>The registered test is a rule written down before any scores were seen. It required the right EEG to beat three things: force and motion alone, the best other fit, and EEG from another lift. The first two held and the third did not, so the test did not support an EEG advantage.</p>
+        <p>The small gain also disappeared when there was real force to forecast. On the 5,140 predictions where the measured force was above 0.5 N, force and motion alone scored 0.774960 N and the EEG fit 0.775800 N.</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -124,26 +137,35 @@
     </section>
     <details class="instructions">
       <summary>Replay a recorded WAY lift</summary>
-      <p>Open a local trial to move through 29 cutoffs in one lift. At each cutoff the models see the preceding 400 ms. Reveal the separate plate measurement to check their forecasts 120 ms later.</p>
-      <p>With Python 3, NumPy and SciPy installed, save the converter beside an extracted windowed-series file from the <a href="https://doi.org/10.6084/m9.figshare.c.988376.v2">WAY-EEG-GAL recording</a>. Choose a trial by its position in that series. For example, run <code>python convert_lift.py WS_file.mat --trial 1 --out lift.json</code>, replacing <code>WS_file.mat</code> with your file name. Then choose <strong>Open local JSON</strong>. The converter runs on your computer and includes sensor samples for the selected lift in the new file.</p>
+      <p>You can also step through a real lift from the recording. Opening a prepared trial file lets you move through 29 cutoffs in one lift. At each cutoff the models see the 400 milliseconds before it. You can then reveal the separate plate measurement taken 120 milliseconds later and compare it with the four forecasts.</p>
+      <p>To prepare a trial file:</p>
+      <ol>
+        <li>Install Python 3 with the NumPy and SciPy packages.</li>
+        <li>Download a windowed-series file from the <a href="https://doi.org/10.6084/m9.figshare.c.988376.v2">WAY-EEG-GAL recording</a> and extract it.</li>
+        <li>Save the trial converter (the button below) in the same folder.</li>
+        <li>Choose a trial by its position in that series. For example, run <code>python convert_lift.py WS_file.mat --trial 1 --out lift.json</code>, replacing <code>WS_file.mat</code> with your file name and 1 with the position of your trial.</li>
+        <li>On this page, choose <strong>Open local JSON</strong> and pick the new file, lift.json.</li>
+      </ol>
+      <p>The converter runs on your own computer. The new file contains the sensor samples of the lift you chose, and it stays in your browser.</p>
       <p><a class="download" href="convert_lift.py" download>Save the local trial converter</a></p>
     </details>
     <details class="instructions">
       <summary>Prepare a compatible window</summary>
-      <p>Download the current synthetic window to see the exact JSON fields and channel layout. Each file holds one issue time. Supply synchronized histories from your own compatible recording in the original source scales.</p>
+      <p>You can also run the models on a window from your own recording, if it has the same kinds of signals. The easiest start is to download the current synthetic window and look inside it: it shows the exact JSON fields and the channel layout. Each file holds the history for one forecast moment, called the issue time. Supply histories that are synchronized, meaning that all the signals share one clock, and keep them in the original source scales.</p>
       <p><a class="download" download="way-grip-synthetic-window.json" id="example" href="#">Download synthetic window (JSON)</a></p>
       <ul>
-        <li><code>grip_n</code> and <code>load_n</code> each hold 200 samples at 500 Hz. Grip is the average normal force across the two plates, positive under compression. Load is the signed lift-axis force.</li>
-        <li><code>position</code> holds 200 sets of coordinates for the object, index finger, thumb and wrist, in that order. Keep XYZ in the source scale.</li>
-        <li><code>eeg</code> holds 200 rows of 32 channels. <code>emg</code> holds 1,600 rows of five channels at 4 kHz. Use the released voltage scales and channel order shown below.</li>
-        <li><code>time_from_cutoff_s</code> holds the two clocks in seconds relative to cutoff. Keep samples oldest first. End the 500 Hz clock at zero and end EMG at its latest sample at or before zero.</li>
-        <li><code>issue_offset</code> counts 500 Hz samples after the go cue and takes values 120, 140, …, 680. Use the observed <code>trial_number</code> within the <code>series_type</code> of <code>weight</code>, <code>friction</code> or <code>mixed</code>. The source schedule has 34 trials per weight or friction series and 28 per mixed series.</li>
+        <li><code>grip_n</code> and <code>load_n</code> hold 200 samples each, taken 500 times a second (500 Hz), which covers the 400 milliseconds. Grip is the average force pressing straight onto the two finger plates, positive when they are squeezed. Load is the force along the lifting direction, with a sign for its direction.</li>
+        <li><code>position</code> holds 200 sets of coordinates for the object, the index finger, the thumb and the wrist, in that order. Keep the three coordinates, X, Y and Z, in the source scale.</li>
+        <li><code>eeg</code> holds 200 rows, one per sample, of 32 scalp channels. <code>emg</code> holds 1,600 rows of five muscle channels, because EMG was sampled 4,000 times a second (4 kHz). Use the released voltage scales and the channel order given below.</li>
+        <li><code>time_from_cutoff_s</code> holds the times of the samples on the two clocks, in seconds relative to the cutoff, oldest first. The 500 Hz clock ends at zero. The EMG clock ends at its latest sample at or before zero.</li>
+        <li><code>issue_offset</code> gives the cutoff as a count of 500 Hz samples after the go cue. One sample lasts 2 milliseconds, and the allowed values are 120, 140, …, 680; for example, 420 is the 840-millisecond starting cutoff.</li>
+        <li><code>trial_number</code> and <code>series_type</code> say which trial this is, counted within its series, and the kind of series: <code>weight</code>, <code>friction</code> or <code>mixed</code>. The source schedule has 34 trials in each weight or friction series and 28 in each mixed series.</li>
       </ul>
       <p id="channel-order"></p>
-      <p>New devices, tasks and cohorts need their own validation. The browser checks the supplied shape and clocks. The file preparer supplies sensor order, scaling and real synchronization.</p>
+      <p>New devices, tasks and groups of people need their own evaluation before these models are used on them. The browser only checks that the file has the right shape and clocks. Whoever prepares the file is responsible for the sensor order, the scaling and the real synchronization of the signals.</p>
     </details>
     <footer>
-      <p>The original study recorded instrumented pinch lifts by healthy volunteers. Filter delay and clock drift limit what 120 ms on the recording clock says about live timing. The three final-test participants remain reserved.</p>
+      <p>The original study recorded pinch lifts by healthy volunteers, using an instrumented object. The 120 milliseconds are counted on the recording’s clock. Signal filters add delay and separate clocks can drift apart, so this does not show how fast a live system would be. The three people set aside for a final test have not been scored and remain reserved.</p>
       <p>Recordings by Matthew D. Luciw, Ewa Jarocka and Benoni B. Edin. The WAY project (FP7-ICT-288551) supported the original recordings. This page includes aggregate model parameters and generates its example signals locally. <a href="https://doi.org/10.1038/sdata.2014.47">Study methods</a> · <a href="https://doi.org/10.6084/m9.figshare.c.988376.v2">Dataset and attribution</a></p>
     </footer>
   </main>
