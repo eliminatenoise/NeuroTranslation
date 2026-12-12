@@ -351,6 +351,24 @@ Reginaldo Fukuchi, Claudiane Fukuchi and Marcos Duarte released *A public data s
 
 Amarins N. Heeringa released *Single-unit auditory nerve fibre responses of young-adult and aging gerbils* on Dryad and, converted to NWB files, on the DANDI Archive, under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The Dryad record gives the citation Heeringa (2025), and the DANDI record Heeringa (2024), version 0.241205.0959. The touch transfer page forecasts spike counts in 19 of the recorded gerbils and publishes aggregate losses. [Dryad deposit](https://doi.org/10.5061/dryad.qv9s4mwn4) · [DANDI version](https://doi.org/10.48324/dandi.001262/0.241205.0959) · [Data descriptor](https://doi.org/10.1038/s41597-024-03259-3) · [Page](touch-feedback/transfer/#auditory-transfer)
 
+## Four more sources, behind the wrist, rotated-frame reach, membrane, heel and outdoor insole pages
+
+### Reach-to-grasp recordings (the wrist forecast and rotated-frame reach pages)
+
+Mariusz P. Furmanek, Madhur Mangalam, Mathew Yarossi, Kyle Lockwood and Eugene Tunik released *A kinematic and EMG dataset of online adjustment of reach-to-grasp movements to visual perturbations*, version 2, on Figshare under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The wrist forecast page fits its forecasts to planar wrist coordinates from the distance-perturbation recordings and publishes fitted coefficients and aggregate tables; its illustrated paths are invented. The rotated-frame reach page publishes aggregate errors from the same recordings. [Version 2](https://doi.org/10.6084/m9.figshare.13377506.v2) · [Data descriptor](https://doi.org/10.1038/s41597-021-01107-2) · [Wrist forecast page](wrist-range/credits.html) · [Rotated-frame reach page](area2-handle-dynamics/frames/credits.html)
+
+### Silicone membrane forces and their simulation (the membrane force page)
+
+Gregory M. Campbell, Gentian Muhaxheri, Leonardo Ferreira Guilhoto, Christian D. Santangelo, Paris Perdikaris, James Pikul and Mark Yim measured the membrane forces and supplied the simulation for *Active Learning Design: Modeling Force Output for Axisymmetric Soft Pneumatic Actuators*. Their Dryad measurements, version 7, are under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Their compact characterization and simulated force arrays in the SPA_Design repository, at commit 46cbdb0, are under the MIT licence, copyright 2025 Gregory M. Campbell and Leonardo Ferreira Guilhoto; the page's folder keeps that notice in AUTHORS-MIT-LICENSE.txt. The page carries the retained force readings, the simulation interpolated to the recorded states and fitted coefficients, with its own drawing made from the design dimensions. [Dryad measurements](https://doi.org/10.5061/dryad.jsxksn0mt) · [Code and compact files](https://github.com/gmcampbell/SPA_Design/tree/46cbdb0bfc33fc95aeff633f1d3ac36f57d8fc69) · [Published study](https://doi.org/10.1109/LRA.2025.3605089) · [Page](membrane-force/)
+
+### Heel motion on a treadmill of adjustable stiffness (the heel forecast page)
+
+Charikleia Angelidou, Vaughn Chambers, Bradley Hobbs, Chrysostomos Karakasis and Panagiotis Artemiadis released their optical walking recordings, version 1, on Figshare under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The page adapts selected gait cycles: it keeps the heel marker positions, expresses time relative to each cycle and averages the three markers on each belt to obtain its height. It publishes fitted weights and development scores. [Source recordings](https://doi.org/10.6084/m9.figshare.27180288.v1) · [Study methods](https://doi.org/10.1038/s41597-025-04433-x) · [Page](heel-forecast/)
+
+### NEWBEE outdoor walking insoles (the outdoor insole pressure page)
+
+Viktor Losing and Martina Hasenjäger released the NEWBEE recordings, version 1, on Figshare under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The page shows the first minute of one outdoor walk, as the authors aligned it after recording; the benchmark publishes recorded excerpts, forecast errors and the tested weights. [Source recordings](https://doi.org/10.6084/m9.figshare.19834324.v1) · [Original study](https://doi.org/10.1038/s41597-022-01580-3) · [Page](outdoor-insole-pressure/) · [Benchmark](../benchmarks/outdoor-insole-pressure/)
+
 ## One published model, behind the grip force timing page
 
 ### Qwen4-35B-A3B (the grip force timing page)
