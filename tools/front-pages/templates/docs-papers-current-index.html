@@ -150,6 +150,7 @@ footer{border-top:1px solid var(--edge);margin-top:4rem;color:var(--soft)}
   .toc{position:relative;top:auto;padding:.18rem 0;border-bottom:1px solid var(--edge)}
   .toc nav{max-height:52dvh}
   .toc summary{padding:.65rem 0}
+  .toc > summary:focus-visible{outline-offset:0}
   article>header h1{max-width:none}
   article>header{padding:1.65rem 0 1.25rem}
   .tools,.actions{font-size:.9rem}
@@ -256,11 +257,26 @@ footer{border-top:1px solid var(--edge);margin-top:4rem;color:var(--soft)}
   })),{once:true});
   // Re-evaluate before link activation, including Enter and opening in a new tab.
   for(const event of ['focus','pointerdown','contextmenu','click'])pair.addEventListener(event,update);
-  let active,scheduled;
+  let active,scheduled,quote,quoteY;
   function update(){
     scheduled=false;
     let y=Math.max(0,mast.getBoundingClientRect().bottom)+Math.max(45,2*parseFloat(getComputedStyle(document.documentElement).fontSize)+2),index=0;
     for(let i=1;i<targets.length;i++){if(targets[i].getBoundingClientRect().top>y)break;index=i;}
+    // A text fragment can center the cited paragraph below the tracking line.
+    // Follow its section at that landing only. Scrolling keeps the usual rule.
+    const match=document.querySelector('article :target:not([id])');
+    if(match!==quote){quote=match;quoteY=null;}
+    if(match){
+      const i=links.findIndex(a=>a.hash===location.hash);
+      if(i>index && (targets[i].compareDocumentPosition(match)&Node.DOCUMENT_POSITION_FOLLOWING) &&
+          (!targets[i+1] || (targets[i+1].compareDocumentPosition(match)&Node.DOCUMENT_POSITION_PRECEDING))){
+        const rect=match.getBoundingClientRect();
+        if(quoteY===null && rect.top<=innerHeight/2+1 && rect.bottom>=innerHeight/2-1)quoteY=scrollY;
+        // Resize can put the quote outside the window without changing scrollY.
+        const visible=rect.top<innerHeight && rect.bottom>Math.max(0,mast.getBoundingClientRect().bottom);
+        if(quoteY===scrollY && visible)index=i;
+      }
+    }
     pairLink(index,y);
     const link=links[index];
     if(active!==link){

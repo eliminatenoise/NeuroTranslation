@@ -80,7 +80,7 @@
     "papers": {
       "latest_rendered": "papers/current",
       "manifest": "papers/current/manifest.json",
-      "manifest_sha256": "908bc6776018fa197a28bb76a01c7213bdf9db5ef8e4f68f4318f8e486dde365",
+      "manifest_sha256": "ea8fe03b51658cc07178ffda99c3187a0450d99c5352820a589dba112d7483ac",
       "scope": "Read both papers in HTML or PDF. NeuroTranslation tests forecasts against later measurements and proposes guided practice and transfer. Brain2Body separates the movement a device supplies from what a learner can do afterwards. Both papers are working drafts.",
       "build_provenance": "Four PDFs built offline with the Tectonic 0.17 TeX engine; a rebuild from the source ZIP gives the same bytes.",
       "historical_erratum": "",
@@ -89,8 +89,8 @@
       "publication_scope": "This block identifies the files of the current edition.",
       "download_bundle": {
         "path": "downloads/NeuroTranslation-Brain2Body-Papers.zip",
-        "bytes": 1821910,
-        "sha256": "f00a62c69bfd7e57e8d33ea5bc7577291b3dd2f016e9a0cd77a88412585868a8",
+        "bytes": 1823617,
+        "sha256": "106300ca8109d047f832ab216c003c632229f2b357fc223c3f1514c7400e5db0",
         "checksum": "downloads/NeuroTranslation-Brain2Body-Papers.zip.sha256",
         "members": 33,
         "extraction_folder": "NeuroTranslation-Brain2Body-Papers"
@@ -100,8 +100,8 @@
         "directory": "papers/current",
         "archive": {
           "path": "downloads/NeuroTranslation-Brain2Body-Papers.zip",
-          "bytes": 1821910,
-          "sha256": "f00a62c69bfd7e57e8d33ea5bc7577291b3dd2f016e9a0cd77a88412585868a8",
+          "bytes": 1823617,
+          "sha256": "106300ca8109d047f832ab216c003c632229f2b357fc223c3f1514c7400e5db0",
           "members": 33
         },
         "reading_aid": null,
@@ -109,8 +109,8 @@
         "scope": "Read both papers in HTML or PDF. NeuroTranslation tests forecasts against later measurements and proposes guided practice and transfer. Brain2Body separates the movement a device supplies from what a learner can do afterwards. Both papers are working drafts.",
         "selected_manuscript_source": {
           "path": "downloads/NeuroTranslation-Brain2Body-Papers-Source.zip",
-          "bytes": 2692590,
-          "sha256": "50f9fb9bb1b2b5c65ca9e1d1c3f678dc60892d4467067dd3a392089567412f20",
+          "bytes": 2692962,
+          "sha256": "ee1ad6e9c224c738842ccb1020035866f349a5957508faf84a5c548b6634e6b1",
           "members": 132,
           "scope": "Editable source files for all four paper editions (101 files under source/), the results used for printed numbers, and the reproducible build script. The engine and its offline dependencies are listed separately."
         }

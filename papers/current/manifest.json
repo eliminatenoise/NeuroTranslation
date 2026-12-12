@@ -2,7 +2,7 @@
   "schema": "paper-edition-v6",
   "version": "2026-12-12",
   "status": "Working drafts",
-  "previous_paper_release": "21b6894c235757cf34dd7c778d98f17a57100a63",
+  "previous_paper_release": "ba87c2fcce4bba0bac5c1b0643d349b2a4d09292",
   "grip_benchmark_commit": "3af280cdb164a35e35c50cded35dcbdc199f6a19",
   "grip_aggregate_sha256": "1f831ffa7cfe943b100487e7fdddeb980628d9827b5d4c05fbf54dc2931e7021",
   "glossary": {
@@ -320,7 +320,7 @@
     }
   ],
   "named_destinations_note": "Open index.html and choose an edition. The HTML articles use #name for links to study rows. PDF alternatives use #nameddest=name and the listed pages. NeuroTranslation appendix A gives the macaque study, and appendix B lists the studies. Brain2Body section 6 covers the proposed marsupial study.",
-  "source_manifest_sha256": "c7164e4d022c2ca2b96e9352cb373bce5c028698bb68b29166775b85d4c0905c",
+  "source_manifest_sha256": "5e66eed92e2678f7ed7b898cc84957c42f8d34863f4783541df3712b403c11cb",
   "evidence_revision_date": "2026-12-12",
   "build": "Four PDFs built offline with the Tectonic 0.17 TeX engine, SOURCE_DATE_EPOCH 1795219200 (21 November 2026, 00:00 UTC). The source ZIP holds everything but the engine and its package files; built from it, the four PDFs come out byte for byte the same.",
   "files_excluding_this_manifest": [
@@ -336,8 +336,8 @@
     },
     {
       "path": "brain2body-simple.html",
-      "sha256": "9d0e686df2814134a0a1df7e59e3fa5c2f62e01504fffb36554d732b3a80c806",
-      "bytes": 180861
+      "sha256": "8012e39ce5e5cb67493e22475ff982278e89903cc1069f87529d841d840b42fa",
+      "bytes": 181884
     },
     {
       "path": "brain2body-simple.pdf",
@@ -346,8 +346,8 @@
     },
     {
       "path": "brain2body-technical.html",
-      "sha256": "b5c924e4ab05add6447aac68087b382f628d0309425e90dacb7fe61f03086cc4",
-      "bytes": 164472
+      "sha256": "71929b6438ecb056ff160cc37d68581fdb813ff719ae233988971c2042c38092",
+      "bytes": 165495
     },
     {
       "path": "brain2body-technical.pdf",
@@ -361,13 +361,13 @@
     },
     {
       "path": "index.html",
-      "sha256": "65c10391526b1a11a2e083af7b811d4008acc0768e714572faa771110f48213c",
-      "bytes": 19819
+      "sha256": "10ad5f66fce15337b57d5089d66ef4a640b85613dd8e76063d51d8f165b65214",
+      "bytes": 20842
     },
     {
       "path": "neurotranslation-simple.html",
-      "sha256": "95f42ce8a359bbaf84a85a4a819e7c3c704c99b4ebf9685ee04baec9b00a37f5",
-      "bytes": 675779
+      "sha256": "ae2544393b7c2ed9253e6ad618818fbbd47eb9f91aaa51d7ba3c1c5097df5feb",
+      "bytes": 676802
     },
     {
       "path": "neurotranslation-simple.pdf",
@@ -376,8 +376,8 @@
     },
     {
       "path": "neurotranslation-technical.html",
-      "sha256": "18b96d0ea855396077c1e20cc422b2d85c3716a04f2936835263f326e76620fa",
-      "bytes": 646868
+      "sha256": "ece70c5df40b9ef7d74697c4e793677a8f877e2f785c044cf0ceba4df43b569c",
+      "bytes": 647891
     },
     {
       "path": "neurotranslation-technical.pdf",
@@ -664,7 +664,7 @@
   "edition_naming_revision": "2026-11-29",
   "brain2body_revision": "2026-12-12",
   "neurotranslation_revision": "2026-12-12",
-  "previous_canonical_paper_commit": "ab4749dac56f31dc127d5b001c64267f89320311",
+  "previous_canonical_paper_commit": "dabca23e87ab39e354246bd4310f4a71dd1d424f",
   "grip_sensor_gap_evidence": {
     "file": "results/grip-sensor-gap.json",
     "sha256": "484bffd67d948cad36680220a7a1b7c64949dc9dba0fe9e5ca72e0a5a6bcd722",
@@ -747,32 +747,32 @@
       "filename": "brain2body-simple.html",
       "title": "Brain2Body: The Next Generation In Body-Brain Interfacing.",
       "edition": "Simple",
-      "sha256": "9d0e686df2814134a0a1df7e59e3fa5c2f62e01504fffb36554d732b3a80c806",
-      "bytes": 180861,
+      "sha256": "8012e39ce5e5cb67493e22475ff982278e89903cc1069f87529d841d840b42fa",
+      "bytes": 181884,
       "pdf": "brain2body-simple.pdf"
     },
     {
       "filename": "brain2body-technical.html",
       "title": "Brain2Body: The Next Generation In Body-Brain Interfacing.",
       "edition": "Technical",
-      "sha256": "b5c924e4ab05add6447aac68087b382f628d0309425e90dacb7fe61f03086cc4",
-      "bytes": 164472,
+      "sha256": "71929b6438ecb056ff160cc37d68581fdb813ff719ae233988971c2042c38092",
+      "bytes": 165495,
       "pdf": "brain2body-technical.pdf"
     },
     {
       "filename": "neurotranslation-simple.html",
       "title": "NeuroTranslation: A New Paradigm In Brain-Body Mapping.",
       "edition": "Simple",
-      "sha256": "95f42ce8a359bbaf84a85a4a819e7c3c704c99b4ebf9685ee04baec9b00a37f5",
-      "bytes": 675779,
+      "sha256": "ae2544393b7c2ed9253e6ad618818fbbd47eb9f91aaa51d7ba3c1c5097df5feb",
+      "bytes": 676802,
       "pdf": "neurotranslation-simple.pdf"
     },
     {
       "filename": "neurotranslation-technical.html",
       "title": "NeuroTranslation: A New Paradigm In Brain-Body Mapping.",
       "edition": "Technical",
-      "sha256": "18b96d0ea855396077c1e20cc422b2d85c3716a04f2936835263f326e76620fa",
-      "bytes": 646868,
+      "sha256": "ece70c5df40b9ef7d74697c4e793677a8f877e2f785c044cf0ceba4df43b569c",
+      "bytes": 647891,
       "pdf": "neurotranslation-technical.pdf"
     }
   ],
