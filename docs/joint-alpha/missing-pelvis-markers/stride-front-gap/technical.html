@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forecast with a front marker missing · Technical · NeuroTranslation</title>
+<style>
+:root{font:17px/1.56 system-ui,sans-serif;color:#18362d;background:#f9faf4}
+body{margin:0}main{max-width:57rem;margin:auto;padding:2rem 1rem 4rem}
+h1{font-size:clamp(2.3rem,7vw,3.8rem);line-height:1.04;letter-spacing:-.04em;margin:1rem 0;max-width:19ch}
+h2{font-size:1.35rem;margin-top:1.6rem}p{max-width:72ch}
+a{color:#194b3d;text-underline-offset:.18em}a:focus-visible,summary:focus-visible{outline:3px solid #146451;outline-offset:3px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;margin-bottom:.6rem}th,td{padding:.45rem .5rem;border-bottom:1px solid #c3d0c6;text-align:left}
+td{text-align:right}thead th{border-bottom:2px solid #728b7f}tbody th{font-weight:500}
+tbody tr:first-child{background:#dceadd}tbody tr:nth-child(even){background:#edf2e9}
+summary{cursor:pointer;font-weight:650}details{margin-top:1.35rem}
+@media(max-width:31rem){main{padding:1.15rem .85rem 3rem}th,td{padding:.4rem .25rem}table{font-size:.88rem}}
+nav[aria-label="Study editions"]{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+</style></head>
+<body><main>
+<nav aria-label="Related studies"><a href="../running-stride/">Stride forecast study</a></nav>
+<nav aria-label="Study editions"><span aria-current="page">Technical</span><a href="./">Simple</a></nav>
+<h1>Forecast with a front marker missing</h1>
+<p>Technical</p>
+<p>When a camera loses a marker during running, an earlier part of the run can still inform the forecast. The tested model reuses the movement that followed a similar part of the previous stride and adds a learned correction. Each forecast estimates how far the average height of the selected pelvis markers will rise or fall in the next 100 milliseconds. This test scores forecasts made while at least one front marker was missing from the camera history.</p>
+<p>In <strong>11 held-out runners</strong>, whose records were excluded from fitting, the correction reduced the average error from <strong>8.62 to 6.29 mm</strong> for all four pelvis markers and from <strong>9.11 to 6.66 mm</strong> for the rear pair. It lowered the error for ten of the eleven people on the four-marker target and for all eleven on the rear pair.</p>
+<p><a href="../stride-demo/">Try the stride forecast with invented readings</a></p>
+<h2>Compare the forecasts</h2>
+<p>Values are person-weighted mean absolute errors in millimetres at a running speed of 3.5 m/s: absolute errors averaged within each person, then across people, so each person counts equally. Smaller is better. The shaded first row is the tested model; Replay the earlier stride is the same estimate without the correction. Predict zero displacement assumes no movement, and Continue recent camera speed extends the most recent camera speed. The two chair-trained rows are the pelvis study’s attention models, trained on standing up, sitting down and starting to walk; one forecasts directly and one corrects the recent camera speed.</p>
+<table><caption>Front-marker gaps at 3.5 m/s. 1,570 four-marker and 2,200 rear-pair forecasts.</caption>
+<thead><tr><th scope="col">Forecast method</th><th scope="col">Four markers (mm)</th><th scope="col">Rear pair (mm)</th></tr></thead>
+<tbody><tr><th scope='row'>Earlier stride with learned correction</th><td>6.29</td><td>6.66</td></tr><tr><th scope='row'>Replay the earlier stride</th><td>8.62</td><td>9.11</td></tr><tr><th scope='row'>Predict zero displacement</th><td>43.94</td><td>49.29</td></tr><tr><th scope='row'>Chair-trained attention</th><td>53.12</td><td>57.24</td></tr><tr><th scope='row'>Chair-trained attention correcting recent speed</th><td>56.34</td><td>64.02</td></tr><tr><th scope='row'>Continue recent camera speed</th><td>59.51</td><td>65.22</td></tr></tbody></table>
+<h2>Which gaps were tested</h2>
+<p>In every scored window, the camera lost at least one front marker during the previous 800 milliseconds, while both rear markers remained available over that history. The gaps are in the original recordings; none was introduced for this test. To score either target, its markers had to be available in the last input reading and in the reading 100 milliseconds later. Some windows therefore had a usable rear-pair target and no four-marker target, so the table has fewer four-marker forecasts.</p>
+<p>The runners appear in a later release from the lab that supplied the training data, and their records were excluded from fitting. Rear-marker gaps and the two other running speeds had too few participants for the same comparison.</p>
+<details><summary>How the test was run</summary>
+<p>The forecasts used the authors’ unfilled camera coordinates at 150 frames per second. The source flags show which readings are missing. The available readings carry no per-point reconstruction quality or camera counts. For each scored window, every model was scored against the same outcome reference. All forecasts were fixed before the numerical outcomes were read.</p>
+</details>
+<p>Reginaldo Fukuchi, Claudiane Fukuchi and Marcos Duarte released the running recordings, version 5, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This page gives aggregate scores calculated from them.</p>
+<p><a href="results.json">Download aggregate results</a> · <a href="https://doi.org/10.6084/m9.figshare.4543435.v5">Fukuchi running dataset</a> · <a href="https://doi.org/10.7717/peerj.3298">Study methods</a></p>
+</main></body></html>

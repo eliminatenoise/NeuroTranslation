@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forecast with a front marker missing · NeuroTranslation</title>
+<title>Forecast with a front marker missing · Simple · NeuroTranslation</title>
 <style>
 :root{font:17px/1.56 system-ui,sans-serif;color:#18362d;background:#f9faf4}
 body{margin:0}main{max-width:57rem;margin:auto;padding:2rem 1rem 4rem}
@@ -14,23 +14,31 @@ td{text-align:right}thead th{border-bottom:2px solid #728b7f}tbody th{font-weigh
 tbody tr:first-child{background:#dceadd}tbody tr:nth-child(even){background:#edf2e9}
 summary{cursor:pointer;font-weight:650}details{margin-top:1.35rem}
 @media(max-width:31rem){main{padding:1.15rem .85rem 3rem}th,td{padding:.4rem .25rem}table{font-size:.88rem}}
+nav[aria-label="Study editions"]{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 </style></head>
 <body><main>
 <nav aria-label="Related studies"><a href="../running-stride/">Stride forecast study</a></nav>
+<nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
 <h1>Forecast with a front marker missing</h1>
-<p>When a camera loses a marker, an earlier part of the run may still help. We tested a model that reuses movement from a similar part of the previous stride and adds a learned correction.</p>
-<p>In <strong>11 held-out runners</strong>, the correction reduced average error from <strong>8.62 to 6.29 mm</strong> for all four pelvis markers. The rear-pair error fell from <strong>9.11 to 6.66 mm</strong>. The correction helped ten people on the first target and all eleven on the second.</p>
+<p>Simple</p>
+<p>Cameras that track movement sometimes lose sight of a marker for a moment. This page tests a way to forecast hip movement during running when that happens. Running repeats itself, stride after stride, so an earlier part of the same run can stand in for a missing reading.</p>
+<p>The runners wore four small reflective markers over the pelvis, the ring of bone at the hips: two at the front and two at the back. A forecast says how far the average height of the markers will rise or fall in the next 100 milliseconds, one tenth of a second. Two targets are scored: the average height of all four markers, and the average height of the two rear markers, called the rear pair.</p>
+<p>The tested model works in two steps. First, it looks back over the previous stride for the moment that best matches the latest readings, and assumes the hips will move the way they moved just after that moment. This step is called replaying the earlier stride. Second, a small attention model, a kind of neural network, adds a correction that it learned from other runners’ recordings. This page scores only forecasts made while at least one of the two front markers was missing from the recent camera readings.</p>
+<p>The test used <strong>11 runners</strong> whose recordings were held out: they were left out when the model was fitted, so the model had never been given their data. For these runners, the correction lowered the average error for all four markers from <strong>8.62 mm</strong> with the replayed stride alone to <strong>6.29 mm</strong>. For the rear pair, it fell from <strong>9.11 mm</strong> to <strong>6.66 mm</strong>. The correction lowered the error for ten of the eleven runners on the four-marker target and for all eleven on the rear pair.</p>
 <p><a href="../stride-demo/">Try the stride forecast with invented readings</a></p>
+<p>The demo lets you try the method by hand. Its camera readings are invented, not recorded.</p>
 <h2>Compare the forecasts</h2>
-<p>Each forecast estimates how far the average marker height will rise or fall in the next 100 milliseconds. Each person counts equally. Smaller errors are better.</p>
+<p>The table compares six ways of forecasting, for runners at a speed of 3.5 metres per second, about 12.6 km per hour. The numbers are errors in millimetres. The error of one forecast is the distance between the forecast and the height change the camera later measured, whether the forecast was too high or too low. The errors are averaged first for each runner and then across runners, so each runner counts equally. A smaller error is better.</p>
+<p>The shaded first row is the tested model, the replayed stride with the learned correction. The second row is the replayed stride alone. “Predict zero displacement” assumes the hips will not move at all in the next 100 milliseconds. “Continue recent camera speed” assumes the hips keep moving at the speed the camera most recently showed. The two chair-trained rows are attention models from the wider pelvis study. They were trained on people standing up, sitting down and starting to walk. One forecasts the movement directly; the other corrects the recent camera speed. The table heading gives the number of forecasts scored: 1,570 for all four markers and 2,200 for the rear pair.</p>
 <table><caption>Front-marker gaps at 3.5 m/s. 1,570 four-marker and 2,200 rear-pair forecasts.</caption>
 <thead><tr><th scope="col">Forecast method</th><th scope="col">Four markers (mm)</th><th scope="col">Rear pair (mm)</th></tr></thead>
 <tbody><tr><th scope='row'>Earlier stride with learned correction</th><td>6.29</td><td>6.66</td></tr><tr><th scope='row'>Replay the earlier stride</th><td>8.62</td><td>9.11</td></tr><tr><th scope='row'>Predict zero displacement</th><td>43.94</td><td>49.29</td></tr><tr><th scope='row'>Chair-trained attention</th><td>53.12</td><td>57.24</td></tr><tr><th scope='row'>Chair-trained attention correcting recent speed</th><td>56.34</td><td>64.02</td></tr><tr><th scope='row'>Continue recent camera speed</th><td>59.51</td><td>65.22</td></tr></tbody></table>
-<h2>What the gaps allow us to test</h2>
-<p>The camera lost at least one front marker during the previous 800 milliseconds. Both rear markers remained available over that history. To score either target, its markers had to be available in both the last input reading and the reading 100 milliseconds later. This left some windows with a usable rear target and no four-marker target.</p>
-<p>These runners appear in a later release from the lab that supplied the training data. Their records were excluded from fitting. Rear-marker gaps and the two other running speeds had too few participants for the same comparison.</p>
+<h2>Which gaps were tested</h2>
+<p>Each scored forecast comes from a moment at which the camera had lost at least one front marker at some point during the previous 800 milliseconds, while both rear markers stayed available over that whole time. These gaps are in the original recordings; none was made on purpose.</p>
+<p>A forecast can be checked only where the camera measured the markers it is about. A forecast for a target was therefore scored only if that target’s markers were available in the last reading the model was given and in the reading 100 milliseconds later. When a front marker was missing at one of those two moments, the rear pair could be scored and the four-marker average could not. That is why the table has fewer four-marker forecasts (1,570) than rear-pair forecasts (2,200).</p>
+<p>The 11 runners appear in a later release of recordings from the same lab that supplied the model’s training data. Their recordings were left out when the model was fitted. Gaps in the rear markers, and runs at the two other speeds in the collection, involved too few runners for the same comparison, so they are not reported here.</p>
 <details><summary>How the test was run</summary>
-<p>We used the authors’ unfilled camera coordinates at 150 frames per second. The source flags show which readings are missing. The available readings lack per-point reconstruction quality and camera counts. Each model used the same outcome reference for each scored window. All forecasts were fixed before numerical outcomes were read.</p>
+<p>The forecasts used the camera positions as the original authors released them, recorded at 150 frames per second, with the gaps left unfilled. Flags in the source files show which readings are missing. The files do not report how well each point was reconstructed from the camera views, or how many cameras saw it. Every model was checked against the same measured movement for each scored moment. All forecasts were fixed before the measured movements were read, so no forecast could be adjusted to fit the answer.</p>
 </details>
 <p>Reginaldo Fukuchi, Claudiane Fukuchi and Marcos Duarte released the running recordings, version 5, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This page gives aggregate scores calculated from them.</p>
 <p><a href="results.json">Download aggregate results</a> · <a href="https://doi.org/10.6084/m9.figshare.4543435.v5">Fukuchi running dataset</a> · <a href="https://doi.org/10.7717/peerj.3298">Study methods</a></p>
