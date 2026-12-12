@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Can one model learn both forecasts? · NeuroTranslation</title>
+  <title>Training both grasp forecasts in one model · Simple · NeuroTranslation</title>
   <style>
     :root { font: 100%/1.62 system-ui, sans-serif; color: #203538; background: #f5f6f2; }
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { width: min(45rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
     header { border-top: .35rem solid #1b4647; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     h1, h2 { line-height: 1.15; letter-spacing: -.035em; }
     h1 { font-size: clamp(2.3rem, 7vw, 4rem); margin: .35em 0; }
     a { color: #075d52; text-underline-offset: .2em; }
@@ -32,27 +33,48 @@
 <main>
   <header>
     <p><a href="../">Twenty milliseconds of a grasp</a></p>
-    <h1>Can one model learn both forecasts?</h1>
-    <p>As a macaque grasps and pulls a sliding object, sensors track its travel and respond to contact and load. Electrodes record brief electrical pulses called spikes. We gave a model the last tenth of a second from both sets of instruments. Then we asked it to forecast the next 20 milliseconds.</p>
+    <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+    <h1>Training both grasp forecasts in one model</h1>
+    <p>Simple</p>
+    <p>This page reports a test on one recording of a macaque monkey. The monkey grasped an object and pulled it along a short sliding path. Sensors measured the object, and electrodes in the brain recorded spikes, the short electrical pulses that brain cells give off. A model was given the last 100 milliseconds, one tenth of a second, from both sets of instruments. It was then asked to forecast the next 20 milliseconds.</p>
+    <p>The test asks whether one model that learns both forecasts at once does better than a model that learns only one of them. Here, it did not: each forecast was more accurate when it was trained on its own.</p>
   </header>
   <section>
+    <h2>Two forecasts from one grasp</h2>
+    <p>The first forecast is how much one sensor’s reading will change. This sensor follows how far the object has travelled along its path. The results file calls it a Hall sensor, a sensor that responds to a magnetic field. The recording has five other sensors: four grip sensors and one pull sensor, which respond to contact and load. The tables on this page use only the travel sensor.</p>
+    <p>Each sensor reports a whole number that rises and falls in steps called counts. A count is one step of the recording device’s digital reading. The recording gives no checked way to turn counts into millimetres, so the sensor errors stay in counts.</p>
+    <p>The second forecast is how many spikes each source in the brain will give off in the next 20 milliseconds. After the recording was made, the original authors sorted the electrode signals into separate sources of spikes. Each of these sources is called a sorted unit. This recording has 93 of them.</p>
+  </section>
+  <section>
+    <h2>How the versions were trained</h2>
+    <p>All versions were built on the original NeuroTranslate Transformer, which had already been trained on seven tasks. A Transformer is a kind of model that learns how much weight to give each earlier reading. Its layers were kept fixed, which means this training did not change them.</p>
+    <p>New layers were added on top, and only these were trained. In every version they started from the same initial values, so no version had a head start. The last new layer is the readout: the part that turns the model’s internal numbers into a forecast. One version had a readout for the sensor change. One had a readout for the spike counts. The third, the joint model, trained both readouts together.</p>
+    <p>Every version was given the same inputs: the past sensor readings, the past spikes and the task cues. The cues told the monkey which grip to use and how much resistance to expect when pulling.</p>
+    <p>Each version was trained twice, giving a first fit and a second fit. The two fits used different training seeds, 431 and 827. A seed is a starting number for the random parts of training, so two fits show how much a result depends on chance during training.</p>
+  </section>
+  <section>
     <h2>Training one task at a time gave lower error</h2>
-    <p>With two forecasts trained together, the object sensor error rose by 0.56 counts in the first fit and 6.19 in the second. The model trained on spike counts alone also scored better in both fits. Lower numbers are better in both tables.</p>
+    <p>When the model was trained on both forecasts together, its sensor forecast got worse. Compared with the model trained only on the sensor, its error rose by 0.56 counts in the first fit, a difference too small to be sure of, and by 6.19 counts in the second. The spike forecast also got worse with joint training. The model trained only on spike counts scored better in both fits. In both tables a lower number is better.</p>
+    <p>The first table shows the sensor forecasts. Each number is an average error: how far, in counts, a forecast was from the change that was actually recorded. “Train on the sensor” learned only this forecast. “Train on the sensor and spikes” is the joint model. “Joint model with spikes from an earlier trial” is the swap test explained below. The last two rows are simple rules that need no training, so they give the same number in both fits. “Continue at recent velocity” assumes the object keeps moving at the speed it had just before. “Keep the last reading” assumes the reading will not change.</p>
     <table data-target="sensor"><caption>Object sensor forecast error in sensor counts</caption>
 <thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead>
 <tbody><tr data-method="sensor_single"><th scope="row">Train on the sensor</th><td>119.35</td><td>109.76</td></tr><tr data-method="sensor_joint"><th scope="row">Train on the sensor and spikes</th><td>119.91</td><td>115.95</td></tr><tr data-method="sensor_joint_substituted"><th scope="row">Joint model with spikes from an earlier trial</th><td>137.29</td><td>138.28</td></tr><tr data-method="velocity"><th scope="row">Continue at recent velocity</th><td>118.18</td><td>118.18</td></tr><tr data-method="persist"><th scope="row">Keep the last reading</th><td>150.16</td><td>150.16</td></tr></tbody></table>
-    <p>A sensor count is one step in the recording device's digital reading. These are readings from the sensor that follows the object’s travel. Its conversion to millimetres remains unverified for this recording.</p>
+    <p>In the first fit, the simple rule “Continue at recent velocity” (118.18) had a lower error than both trained versions. In the second fit, both trained versions had a lower error than that rule.</p>
+    <p>The second table shows the spike forecasts. Here the score is a penalty. The model does not forecast one exact number of spikes. Instead it gives a probability to each possible count. The penalty is small when the model gave a high probability to the count that was actually recorded, and large when it gave that count a low probability. The penalty is measured in nats, a unit for this kind of probability score, for each sorted unit and each 20 milliseconds. The score averages all 93 sorted units. “Use each unit’s average count” and “Use recent counts adjusted towards the average” are simple rules that need no training.</p>
     <table data-target="count"><caption>Spike-count forecast penalty in nats per unit</caption>
 <thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead>
 <tbody><tr data-method="count_single"><th scope="row">Train on spike counts</th><td>0.6894</td><td>0.6886</td></tr><tr data-method="count_joint"><th scope="row">Train on spike counts and the sensor</th><td>0.6934</td><td>0.6926</td></tr><tr data-method="count_joint_substituted"><th scope="row">Joint model with spikes from an earlier trial</th><td>0.7234</td><td>0.7237</td></tr><tr data-method="count_mean"><th scope="row">Use each unit’s average count</th><td>0.7582</td><td>0.7582</td></tr><tr data-method="count_recent"><th scope="row">Use recent counts adjusted towards the average</th><td>0.8523</td><td>0.8523</td></tr></tbody></table>
-    <p>The spike-count penalty is lower when the model gives the recorded counts a higher probability. The score averages all 93 sorted units. We also swapped in the spike history from an earlier trial at the same point in the task and with the same cues. The joint model did worse on both forecasts with the swap. It was sensitive to which trial supplied the spikes.</p>
+    <p>With joint training, the spike penalty rose by 0.0040 in both fits.</p>
+    <p>To judge how firm each difference is, the trials were drawn again at random 4,000 times, keeping each trial whole, and the difference was worked out each time. The middle 95% of those results gives a range of plausible differences. For the sensor, the rise in error had a range of −2.85 to 3.97 counts in the first fit. That range includes zero, so the first fit cannot tell the two versions apart. In the second fit the range was 2.71 to 9.83 counts, all above zero, so joint training was worse there. For the spike penalty, the ranges were 0.0033 to 0.0048 and 0.0031 to 0.0050. Both lie above zero, so the model trained only on spike counts was better in both fits.</p>
+    <p>The swap test checks whether the joint model used the spikes of the trial it was forecasting. The spike history was replaced with the history from an earlier trial at the same point in the task and with the same cues. With the swapped spikes, the joint model did worse on both forecasts. It was sensitive to which trial supplied the spikes.</p>
+    <p>The results file sets the rule for counting joint training as an improvement. On both forecasts and in both fits, the joint model had to beat the model trained on that forecast alone, with the whole range above zero, and it also had to beat both simple rules. It met the rule on neither forecast in either fit. Training both forecasts in one model did not beat training each forecast alone.</p>
   </section>
   <section>
-    <h2>The same starting weights</h2>
-    <p>All fits kept the original seven-task NeuroTranslate Transformer fixed. They trained new layers from the same initial values. One version learned to forecast sensor changes. One learned spike counts. The third trained both readouts together. Every version received the same past physical readings, spikes and task cues.</p>
-    <p>We scored 1,465 windows from 20 original trials. Those trials came from the earlier study’s fit set. The two fits used the same evaluation trials, and each trial had equal weight. The authors sorted spikes after recording. Live decoding and performance on another animal remain untested.</p>
+    <h2>What the scores cover</h2>
+    <p>The scores come from 1,465 windows, short stretches of the recording, taken from 20 original trials. These trials were part of the set used to fit the model in the earlier study, so this is not a test on trials the model had never met. Both fits were scored on the same trials. The windows were averaged within each trial first, and then every trial counted equally, so a trial with many windows did not outweigh a trial with few.</p>
+    <p>The original authors sorted the spikes after the recording was made. Two questions remain untested: how the model would do while a recording is still running (live decoding), and how it would do on another animal.</p>
     <p><a href="results.json">Download all six sensor scores and paired uncertainty ranges</a></p>
-    <p><a href="balance/">See what changed when the training updates were balanced</a>. This follow-up checks the update strengths and compares both forecasts on a separate split from the earlier fit trials.</p>
+    <p><a href="balance/">See what changed when the training updates were balanced</a>. During training, each forecast pushes the shared layers in its own direction, and the follow-up measures how strong each push was. It also compares both forecasts on a separate split of trials, again drawn from trials previously used for fitting.</p>
     <p>Recording by Thomas Brochier and colleagues at INT and INM-6. <a href="https://doi.gin.g-node.org/10.12751/g-node.f83565/">Recording and attribution</a> · <a href="https://doi.org/10.1038/sdata.2018.55">Study methods</a></p>
   </section>
 </main>

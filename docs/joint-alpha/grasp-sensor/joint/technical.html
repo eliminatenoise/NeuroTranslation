@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Training both grasp forecasts in one model · Technical · NeuroTranslation</title>
+  <style>
+    :root { font: 100%/1.62 system-ui, sans-serif; color: #203538; background: #f5f6f2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(45rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
+    header { border-top: .35rem solid #1b4647; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+    h1, h2 { line-height: 1.15; letter-spacing: -.035em; }
+    h1 { font-size: clamp(2.3rem, 7vw, 4rem); margin: .35em 0; }
+    a { color: #075d52; text-underline-offset: .2em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #c44c14; outline-offset: 3px; }
+    section { margin-top: 2rem; border-top: 1px solid #b9c7c4; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    caption, th, td { text-align: left; }
+    caption { font-weight: 650; margin-bottom: .35rem; }
+    th, td { padding: .36rem .4rem; border-bottom: 1px solid #bdc9c6; vertical-align: top; }
+    details { border-bottom: 1px solid #bdc9c6; }
+    details table { margin-bottom: .8rem; }
+    summary { padding: .55em .2em; cursor: pointer; font-weight: 650; }
+    @media (forced-colors: active) {
+      a:focus-visible, summary:focus-visible { outline-color: Highlight; }
+      th, td, details { border-color: CanvasText; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p><a href="../">Twenty milliseconds of a grasp</a></p>
+    <nav aria-label="Study editions"><span aria-current="page">Technical</span><a href="./">Simple</a></nav>
+    <h1>Training both grasp forecasts in one model</h1>
+    <p>Technical</p>
+    <p>The test uses one macaque recording. As the animal grasps and pulls an object along a short sliding path, a Hall sensor (a magnetic-field sensor) follows the object’s travel and four grip sensors and a pull sensor respond to contact and load. Electrodes record spikes. The model receives the last 100 ms of sensor readings, spikes and task cues and forecasts the next 20 ms. The test asks whether one model trained on both forecasts, the object sensor’s change and the spike counts, scores better than a model trained on each forecast alone.</p>
+  </header>
+  <section>
+    <h2>Training one task at a time gave lower error</h2>
+    <p>Trained together, the object sensor error rose by 0.56 counts in the first fit and 6.19 in the second. The paired 95% range of that rise was −2.85 to 3.97 counts in the first fit, which includes zero, and 2.71 to 9.83 counts in the second. The model trained on spike counts alone also scored better in both fits: joint training raised the spike-count penalty by 0.0040 in each fit (ranges 0.0033 to 0.0048 and 0.0031 to 0.0050). Lower numbers are better in both tables.</p>
+    <table data-target="sensor"><caption>Object sensor forecast error in sensor counts</caption>
+<thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead>
+<tbody><tr data-method="sensor_single"><th scope="row">Train on the sensor</th><td>119.35</td><td>109.76</td></tr><tr data-method="sensor_joint"><th scope="row">Train on the sensor and spikes</th><td>119.91</td><td>115.95</td></tr><tr data-method="sensor_joint_substituted"><th scope="row">Joint model with spikes from an earlier trial</th><td>137.29</td><td>138.28</td></tr><tr data-method="velocity"><th scope="row">Continue at recent velocity</th><td>118.18</td><td>118.18</td></tr><tr data-method="persist"><th scope="row">Keep the last reading</th><td>150.16</td><td>150.16</td></tr></tbody></table>
+    <p>The error is the mean absolute difference between the forecast and the recorded 20 ms change, in sensor counts, for the Hall sensor that follows the object’s travel. A sensor count is one step of the recording device’s digital reading; its conversion to millimetres remains unverified for this recording. In the first fit, continuing at recent velocity (118.18) was lower than both trained versions. In the second fit, both trained versions were lower than that rule.</p>
+    <table data-target="count"><caption>Spike-count forecast penalty in nats per unit</caption>
+<thead><tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr></thead>
+<tbody><tr data-method="count_single"><th scope="row">Train on spike counts</th><td>0.6894</td><td>0.6886</td></tr><tr data-method="count_joint"><th scope="row">Train on spike counts and the sensor</th><td>0.6934</td><td>0.6926</td></tr><tr data-method="count_joint_substituted"><th scope="row">Joint model with spikes from an earlier trial</th><td>0.7234</td><td>0.7237</td></tr><tr data-method="count_mean"><th scope="row">Use each unit’s average count</th><td>0.7582</td><td>0.7582</td></tr><tr data-method="count_recent"><th scope="row">Use recent counts adjusted towards the average</th><td>0.8523</td><td>0.8523</td></tr></tbody></table>
+    <p>The spike-count penalty is the negative log probability that the forecast Poisson distribution gives the recorded count, in nats per sorted unit per 20 ms. It is lower when the model gives the recorded counts a higher probability. The score averages all 93 sorted units.</p>
+    <p>In the swap test, the spike history was replaced with the history from an earlier trial at the same point in the task and with the same cues. The joint model did worse on both forecasts with the swap. It was sensitive to which trial supplied the spikes.</p>
+    <p>The results file sets the rule for an improvement: on both forecasts and in both fits, the joint model had to score better than training that forecast alone, with the lower end of the paired range above zero, and better than both simple rules. It met the rule on neither forecast in either fit.</p>
+  </section>
+  <section>
+    <h2>The same starting weights</h2>
+    <p>Every fit kept the original seven-task NeuroTranslate Transformer fixed. A Transformer is a model that learns how much weight to give each earlier reading. Training changed only new layers, which started from the same initial values in every version. One version learned a readout, an output layer, for the sensor changes; one learned a readout for spike counts; the third trained both readouts together. Every version received the same past physical readings, spikes and task cues (which grip to use and how much resistance to expect). The first and second fit used training seeds 431 and 827.</p>
+    <p>We scored 1,465 windows from 20 original trials. Those trials came from the earlier study’s fit set, so this is not a test on unseen trials. Both fits used the same evaluation trials. Windows were averaged within each trial, and each trial had equal weight. The paired 95% ranges come from 4,000 draws of whole trials. The authors sorted spikes after recording. Live decoding and performance on another animal remain untested.</p>
+    <p><a href="results.json">Download all six sensor scores and paired uncertainty ranges</a></p>
+    <p><a href="balance/">See what changed when the training updates were balanced</a>. This follow-up checks the update strengths and compares both forecasts on a separate split, also drawn from trials previously used for fitting.</p>
+    <p>Recording by Thomas Brochier and colleagues at INT and INM-6. <a href="https://doi.gin.g-node.org/10.12751/g-node.f83565/">Recording and attribution</a> · <a href="https://doi.org/10.1038/sdata.2018.55">Study methods</a></p>
+  </section>
+</main>
+</body>
+</html>
