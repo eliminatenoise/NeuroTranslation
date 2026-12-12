@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can the stride forecast handle a different pace? · NeuroTranslation</title>
+<title>The stride forecast at three pace settings · Simple · NeuroTranslation</title>
 <meta name="description" content="Compare pelvis movement forecasts for the same people running at three pace settings.">
 <style>
 :root{color-scheme:light;font:17px/1.55 system-ui,sans-serif;color:#18362d;background:#f9faf4}
@@ -22,16 +22,26 @@ thead th{border-bottom:2px solid #829487}tbody th{font-weight:500}tbody td{text-
 tbody tr:nth-child(even){background:#edf2e9}td.best{background:#dceadd;color:#123a2e;font-weight:750}
 details{margin:1.07rem 0}summary{font-weight:680;cursor:pointer}
 @media(max-width:28rem){main{padding:1.15rem .75rem 3rem}table{font-size:.88rem}th,td{padding:.4rem .22rem}}
+nav[aria-label="Study editions"]{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 </style>
 <script defer src="report.js"></script>
 </head>
 <body><main>
 <nav aria-label="Related study"><a href="../running-incline/">Earlier comparison on three slopes</a></nav>
-<h1>Can the stride forecast handle a different pace?</h1>
-<p class="intro">We gave the model three runs from each person. The treadmill grade stayed at +1%. The pace settings were slower than usual, usual and faster than usual for that runner.</p>
-<p>Across <strong>40 matched runners</strong>, the learned forecast’s average error was <strong>5.20 mm</strong> at 90% of usual pace, <strong>5.43 mm</strong> at 100%, and <strong>5.79 mm</strong> at 110% for all four markers.</p>
+<nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+<h1>The stride forecast at three pace settings</h1>
+<p>Simple</p>
+<p class="intro">This page tests whether a forecast of hip movement during running keeps working when the runner changes pace. Each runner in a collection recorded at the University of Bath ran three times on a treadmill: slower than usual, at their usual pace, and faster than usual.</p>
+<p>The pace settings were 90%, 100% and 110% of each runner’s usual pace. For example, a runner whose usual pace is 10 km per hour would run at 9, 10 and 11 km per hour. For all three runs the treadmill was tilted to a +1% grade, a slight uphill slope that rises 1 metre for every 100 metres of horizontal distance.</p>
+<p>Cameras followed four small reflective markers fixed over the pelvis, the ring of bone at the hips: two at the front and two at the back. A forecast says how far the average height of the markers will rise or fall 100 milliseconds, one tenth of a second, after the last camera reading the model was given.</p>
+<p>Across <strong>40 runners</strong> with usable runs at all three paces, the forecast with the learned correction missed the average height of all four markers by <strong>5.20 mm</strong> at 90% of usual pace, <strong>5.43 mm</strong> at 100% and <strong>5.79 mm</strong> at 110%. Compared with the usual pace, its error changed by −0.23 mm at the slower pace (95% interval −0.56 to +0.13 mm) and by +0.36 mm at the faster pace (95% interval +0.06 to +0.67 mm). The interval for the slower pace includes zero, so these runs cannot tell whether the slower pace changed the error. The interval for the faster pace lies above zero: there, the error was slightly larger, by about a third of a millimetre.</p>
+<p>The learned correction helped at every pace. Compared with replaying the earlier stride alone, it lowered the four-marker error by 1.82 mm at 90%, 1.89 mm at 100% and 2.30 mm at 110%. It lowered the error for 39 of the 40 runners at the slower pace and for all 40 at the other two.</p>
 <h2>Compare the three pace settings</h2>
-<p>The models forecast how far the average height of the selected pelvis markers rises or falls 100 milliseconds after the last reading. The three columns use the same runners and times from trial start for each marker selection. Each person counts equally.</p>
+<p>Six ways of forecasting are compared. The main method is called the stride forecast. Running repeats itself, so the latest stretch of camera readings usually looks like an earlier moment in the same run. The stride forecast searches the 800 milliseconds of earlier readings it is given for the moment that matches best, and assumes the hips will move the way they moved just after it. This step is “Replay the earlier stride”. In “Earlier stride with learned correction”, a small attention model, a kind of neural network, then adds a correction to the replayed estimate. The correction was learned before these Bath runs were scored. Its settings, called weights, were then frozen, so nothing in it changed during the test.</p>
+<p>The other four rows give points of comparison. “Predict zero displacement” assumes the hips will not move at all in the next 100 milliseconds. “Continue recent camera speed” assumes the hips keep moving at the speed the camera most recently showed. The two chair-trained rows are attention models from the wider pelvis study. They were trained on people standing up, sitting down and starting to walk. One of them forecasts the movement directly; the other corrects the recent camera speed.</p>
+<p>The tables give errors in millimetres. The error of one forecast is the distance between the forecast and the height change the camera later measured, whether the forecast was too high or too low. The errors are averaged first for each runner and then across runners, so each runner counts equally. A smaller error is better, and the smallest value in each column is shown in bold. The three columns are the three pace settings. For each target they use the same 40 runners and the same moments, counted from the start of each run, so the columns can be compared directly.</p>
+<p>The menu “Markers in the average” chooses the target: the average height of all four pelvis markers, or of the two rear markers. The line above the table gives the number of runners and forecasts.</p>
+<p>Below the table, “Compare the larger errors and the learned correction” opens more results: a table of larger misses, explained there; the change in error from adding the learned correction at each pace; and the change in the learned forecast’s error at 90% and 110% compared with the usual pace. Each change has a 95% interval in brackets. The interval shows how much the change could shift if a different set of runners had been tested. It was worked out by resampling: the calculation was repeated many times, each time on a random draw from the tested runners, with each runner’s pair of errors kept together. When the whole interval lies on one side of zero, the change held up in this test. When it includes zero, these runs cannot tell whether there was a change.</p>
 <label id="controls" for="target" hidden>Markers in the average
   <select id="target">
     <option value="four_marker">All four pelvis markers</option>
@@ -48,7 +58,7 @@ details{margin:1.07rem 0}summary{font-weight:680;cursor:pointer}
   </table>
   <details>
     <summary>Compare the larger errors and the learned correction</summary>
-    <p>The 90th percentile shows how large errors get near the worst tenth of all forecasts.</p>
+    <p>This table describes the larger misses. Put the errors of all scored forecasts in order from smallest to largest, with every runner’s forecasts pooled. The 90th-percentile error is the value that nine forecasts in ten stay under; one forecast in ten missed by more.</p>
     <table id="tail">
       <caption>90th-percentile error in millimetres</caption>
       <thead><tr><th scope="col">Forecast</th><th scope="col">90%</th><th scope="col">100%</th><th scope="col">110%</th></tr></thead>
@@ -60,14 +70,15 @@ details{margin:1.07rem 0}summary{font-weight:680;cursor:pointer}
 </section>
 <p><a href="../kuopio-jogging/">Test the same forecast in Kuopio</a> using cameras that stored 100 frames per second.</p>
 <h2>What the comparison covers</h2>
-<p>We used the first ten seconds of each run. These separate trials came from the same Bath collection as the incline comparison. The authors give pace settings. Actual belt speed and trial order remain unverified.</p>
-<p>We checked 147 recordings from 49 candidate runners. Twenty recordings lacked the required markers or a usable usual-pace recording to check their pelvis geometry. The final comparison uses runners with usable results at all three settings.</p>
-<p>We did not measure fatigue or treadmill acclimation. The results describe the three trial settings in this group. A causal effect of speed and performance on new runners or at other sites remain untested.</p>
-<p>For each target, the scored times required all its markers at the last reading and 100 milliseconds later in all three runs. A camera gap elsewhere in the history could still leave a scoreable forecast. The data file gives the missing-reading counts separately.</p>
+<p>Only the first ten seconds of each run were used. These runs are separate trials from the same Bath collection as the incline comparison, which changed the slope instead of the pace.</p>
+<p>The pace settings are the ones the original authors give. The files do not confirm the actual speed of the treadmill belt, or the order in which each runner did the three runs. Both matter when reading the results. If a belt ran a little faster or slower than its setting, the pace labels would be slightly off. If, for example, the faster run often came last, tiredness could add to its error. Tiredness (fatigue) and getting used to running on the treadmill (acclimation) were not measured.</p>
+<p>The selection started from 147 recordings, three from each of 49 runners. Twenty recordings were left out because they lacked the markers the forecast needs, or because the runner had no usable usual-pace recording, which is needed to check the geometry of the runner’s pelvis markers. That left usable runs for 42 runners at 90%, 44 at 100% and 41 at 110%. The comparison uses the 40 runners with usable results at all three settings.</p>
+<p>The results describe these three trial settings in this group of runners. Two questions remain open. The first is whether running speed itself causes the differences, since the three trials could also differ in other ways. The second is how well the forecast works for new runners or in other labs.</p>
+<p>A moment was scored only if the camera saw all of the target’s markers at the last reading and again 100 milliseconds later, in all three runs. A camera gap earlier in the history could still leave a moment that can be scored. The data file lists the missing readings separately.</p>
 <details>
   <summary>How the test was run</summary>
-  <p>The cameras stored 250 readings per second. The stride forecast used 800 milliseconds of earlier readings and predicted 25 frames ahead. The same earlier-stride method and frozen learned correction ran in all three conditions. The archived camera markers supplied the later positions. We sealed the forecasts before computing the later displacements.</p>
-  <p>We estimated 95% intervals by resampling people and keeping each person’s paired errors together. This applies to the comparison with the earlier-stride estimate and to the changes from usual pace. The download includes those changes for all six methods. Each interval describes one comparison and has no adjustment for multiple comparisons. The larger-error table describes all scored windows.</p>
+  <p>The cameras stored 250 readings per second, so 25 frames cover 100 milliseconds. The stride forecast was given 800 milliseconds of earlier readings and forecast 25 frames ahead. The same stride method and the same frozen correction ran at all three pace settings. The later marker positions used for checking came from the archived camera recordings. Every forecast was sealed, that is saved and fixed, before the later movements were worked out, so no forecast could be adjusted to fit the answer.</p>
+  <p>The 95% intervals come from resampling runners, with each runner’s paired errors kept together, as described above. They are given for the comparison with replaying the earlier stride and for the changes from the usual pace. The download includes the pace changes for all six methods. Each interval describes one comparison on its own. When many comparisons are made, some can look like real differences by chance, and these intervals are not adjusted for that. The larger-error table pools every scored forecast.</p>
 </details>
 <p>Josh Carter, Xi Chen, Dario Cazzola, Grant Trewartha and Ezio Preatoni released the Bath running recordings, version 1, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This page gives aggregate scores calculated from them.</p>
 <p><a href="results.json">Download aggregate results</a> · <a href="https://doi.org/10.15125/BATH-01341">Bath running archive</a> · <a href="https://doi.org/10.7717/peerj.17896">Published protocol</a></p>
