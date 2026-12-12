@@ -26,3 +26,4 @@ details { margin:1.18rem 0; }
 summary { font-weight:680; cursor:pointer; }
 @media(max-width:38rem) { .controls { grid-template-columns:minmax(0,1fr); gap:.63rem; } }
 @media(max-width:28rem) { main { padding:1.15rem .75rem 3rem; } table { font-size:.89rem; } th,td { padding:.4rem .26rem; } }
+nav[aria-label="Study editions"]{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
