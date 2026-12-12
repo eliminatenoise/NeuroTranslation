@@ -40,10 +40,11 @@ export function bindMovementView(
     group.append(button);
     return button;
   }
-  const pan = action('Pan', () => {
-    panMode = !panMode;
+  const pan = action('Pan', () => setPan(!panMode));
+  function setPan(active) {
+    panMode = active;
     pan.setAttribute('aria-pressed', String(panMode));
-  });
+  }
   pan.setAttribute('aria-pressed', 'false');
   const out = doc.createElement('output');
   out.setAttribute('aria-label', 'View magnification');
@@ -75,8 +76,7 @@ export function bindMovementView(
     state.zoom = 1;
     state.panX = 0;
     state.panY = 0;
-    panMode = false;
-    pan.setAttribute('aria-pressed', 'false');
+    setPan(false);
     out.textContent = '100%';
     pointers.clear();
   }
@@ -218,12 +218,13 @@ export function bindMovementView(
     },
     { once: true }
   );
-  function frameImage(zoom, panX, panY) {
+  function frameImage(zoom, panX, panY, panActive = false) {
     resetOffsets();
     magnify(zoom);
     state.panX = panX;
     state.panY = panY;
+    setPan(panActive);
     draw();
   }
-  return { state, resetOffsets, frameImage, cancel: () => pointers.clear() };
+  return { state, get panMode() { return panMode; }, resetOffsets, frameImage, cancel: () => pointers.clear() };
 }

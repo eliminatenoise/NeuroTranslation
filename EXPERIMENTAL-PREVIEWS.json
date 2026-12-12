@@ -23,8 +23,8 @@
     },
     {
       "path": "LAUNCHERS.md",
-      "bytes": 30725,
-      "sha256": "135e450001b3d9734101064688d47c561210bfdf0b2f71e985ccb57c5f1a61d8"
+      "bytes": 30728,
+      "sha256": "633d8a1920b799bbf6d229b0d3a93cb22e7e3a1af3f84cdd1672be8d44f1b7ec"
     },
     {
       "path": "LICENSE",
@@ -38,8 +38,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "c65d545a749f96ccfcd7f8db3df48df6c17414763783210dd20391db37dd3f05",
-      "bytes": 151512
+      "sha256": "33e27ddca148fd3c2dcbdba121585c53e1a31bf91061909db97d377ddfa950f9",
+      "bytes": 151515
     },
     {
       "path": "benchmarks/README.md",
@@ -4998,8 +4998,8 @@
     },
     {
       "path": "docs/camera-motion/demo.mjs",
-      "sha256": "dfe8dfbbc99bd2d86673c3329ec0ca1963e6d358a07f8fc98493d6bff03e9888",
-      "bytes": 9680
+      "sha256": "f413982e98d10cdb16a5cdbf3b193a94c204f6b4bdd45c67fa637880aa29a879",
+      "bytes": 11998
     },
     {
       "path": "docs/camera-motion/examples.json",
@@ -5033,8 +5033,8 @@
     },
     {
       "path": "docs/camera-motion/simple.html",
-      "sha256": "a39473272e69f6c8d82def5368b094533337696cf5361302f0ce41e27405f5c8",
-      "bytes": 14738
+      "sha256": "ce7b72e357174a86054cfde8b022d94b64d73f5701900f6f9ca461030c076456",
+      "bytes": 14741
     },
     {
       "path": "docs/camera-motion/study.css",
@@ -5043,13 +5043,13 @@
     },
     {
       "path": "docs/camera-motion/technical.html",
-      "sha256": "9f1bb9541cb0effa189226200a7da06ebb73a4dcc108dea257c52d29d6d0b6ee",
-      "bytes": 10435
+      "sha256": "904951132fb1804d3110e4a2792f05aa154a99bb44e3b67989fcc009d05cd394",
+      "bytes": 10438
     },
     {
       "path": "docs/camera-motion/view-controls.mjs",
-      "bytes": 7859,
-      "sha256": "b0754d4258f0740667be28785cfe7818d563c924e2816fe096e90a5be6286bb7"
+      "bytes": 7928,
+      "sha256": "d33142767855bf63d2fa77964de51be91059e8fa2474b0de4bc2a24d629c123c"
     },
     {
       "path": "docs/cemhsey-arrays/LOCAL-USE.md",
@@ -17208,8 +17208,8 @@
     },
     {
       "path": "models/README.md",
-      "bytes": 43940,
-      "sha256": "7a01a749d067dd411bf8835cc3f5904db405e1bdf1e0f1f6b37582fd3d11879d"
+      "bytes": 43943,
+      "sha256": "43ad6c02dffee8c3b4964dfffe300456b175e5e36833c540257497a0c5d8fbe8"
     },
     {
       "path": "models/arm-transfer-model.zip",
@@ -18088,18 +18088,18 @@
     },
     {
       "path": "models/camera-motion/README.md",
-      "sha256": "05a681f447a7740ec080488ee09b5649fc6722bae1f54227f748436b300ba8b7",
-      "bytes": 2661
+      "sha256": "a689600f14d90de6ca4fdb19b871a252ab68ed5df03e1916d78a4459f4d741a7",
+      "bytes": 2664
     },
     {
       "path": "models/camera-motion/SIMPLE.md",
-      "sha256": "71843a0f89bbe448f52a17e97b9a5e55fe6c4f6ceaa14ef076eec889c2e9c059",
-      "bytes": 13459
+      "sha256": "22fe2d943e4a3b2b8ebfef7a29085fb947399a903d577fe6dae2e69d5b6c75e9",
+      "bytes": 13462
     },
     {
       "path": "models/camera-motion/TECHNICAL.md",
-      "sha256": "b8afa671e8d834e7a6f0d4c344d84c96a7ad744b062a3b2ba0e5700f129f30e7",
-      "bytes": 9346
+      "sha256": "a2919953fee6aaf047479ffe4635753269529e83bd34fa891eddf0e943e3090e",
+      "bytes": 9349
     },
     {
       "path": "models/camera-motion/camera-motion.safetensors",
@@ -34148,13 +34148,13 @@
     },
     {
       "path": "tools/front-pages/templates/LAUNCHERS.md",
-      "bytes": 30423,
-      "sha256": "81b3cf5168c664053fd1987348e0abc25fa46135cf8ac23265b3f11ffa17f714"
+      "bytes": 30426,
+      "sha256": "91ac19cd1e8298473cb79c4e9d15a7f9ce5c679f21a81ec2a3afb3a8799da5fe"
     },
     {
       "path": "tools/front-pages/templates/README.md",
-      "bytes": 174311,
-      "sha256": "3dcd62fade274fe5688a7a2809ecad043c41f24667b2b5bfdaae22ae35db7117"
+      "bytes": 174314,
+      "sha256": "32425478e74283b90402e9fdd81880ce9faf0e390154217c51dbbfd889e2e148"
     },
     {
       "path": "tools/front-pages/templates/benchmarks-README.md",
@@ -34353,29 +34353,39 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "ba9f0bafb0590b9a9f9a7bc47131607c31533472",
+  "previous_public_commit": "1c2f1de682fc23e26349fbd76fd60d7c75ea3ba4",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
     "refreshed_paths": [
-      "docs/README.md",
-      "docs/START.html",
-      "tools/front-pages/build_front.py",
-      "tools/front-pages/templates/README.md",
-      "tools/front-pages/templates/benchmarks-README.md",
-      "tools/front-pages/templates/docs-README.md",
-      "tools/front-pages/templates/docs-START.html"
+      "LAUNCHERS.md",
+      "README.md",
+      "docs/camera-motion/demo.mjs",
+      "docs/camera-motion/simple.html",
+      "docs/camera-motion/technical.html",
+      "docs/camera-motion/view-controls.mjs",
+      "models/README.md",
+      "models/camera-motion/README.md",
+      "models/camera-motion/SIMPLE.md",
+      "models/camera-motion/TECHNICAL.md",
+      "tools/front-pages/templates/LAUNCHERS.md",
+      "tools/front-pages/templates/README.md"
     ],
     "preserved_other_rows": true,
     "latest_change_paths": [
       "EXPERIMENTAL-PREVIEWS.json",
-      "docs/README.md",
-      "docs/START.html",
-      "tools/front-pages/build_front.py",
-      "tools/front-pages/templates/README.md",
-      "tools/front-pages/templates/benchmarks-README.md",
-      "tools/front-pages/templates/docs-README.md",
-      "tools/front-pages/templates/docs-START.html"
+      "LAUNCHERS.md",
+      "README.md",
+      "docs/camera-motion/demo.mjs",
+      "docs/camera-motion/simple.html",
+      "docs/camera-motion/technical.html",
+      "docs/camera-motion/view-controls.mjs",
+      "models/README.md",
+      "models/camera-motion/README.md",
+      "models/camera-motion/SIMPLE.md",
+      "models/camera-motion/TECHNICAL.md",
+      "tools/front-pages/templates/LAUNCHERS.md",
+      "tools/front-pages/templates/README.md"
     ]
   },
   "paper_content": {
@@ -35763,11 +35773,11 @@
     "assets": [
       {
         "file": "NeuroTranslate-Camera-Motion.zip",
-        "sha256": "f8379844db83a368f33116da0748ed77c0db883a68c7664f8246744887efc2bc",
-        "bytes": 321572,
+        "sha256": "aaca4e409028a3d0f52040cc5a656b80e97a07c205e84844981b26a3ae79cd2f",
+        "bytes": 322499,
         "entries": 32,
-        "tag": "camera-motion-viewer-20261212",
-        "url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-viewer-20261212/NeuroTranslate-Camera-Motion.zip"
+        "tag": "camera-motion-viewer-20261212-r2",
+        "url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-viewer-20261212-r2/NeuroTranslate-Camera-Motion.zip"
       },
       {
         "file": "NeuroTranslate-Camera-Research.zip",
@@ -35788,9 +35798,9 @@
     ],
     "scope": "The 12 December 2026 viewer compares the compact model from 29 November with a forecast that keeps the marker at its last position. The Research Edition and NeuroSurge Lite downloads listed here are the original 29 November editions.",
     "model_version": "camera-motion-2026-11-29",
-    "viewer_version": "camera-motion-viewer-20261212",
-    "viewer_checksums": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-viewer-20261212/SHA256SUMS",
-    "viewer_checksums_sha256": "f1f02bd8c796ea3bb7eab32f0763293dc291156c23c95be8628b0b8dd25b67d7"
+    "viewer_version": "camera-motion-viewer-20261212-r2",
+    "viewer_checksums": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-viewer-20261212-r2/SHA256SUMS",
+    "viewer_checksums_sha256": "56c7a22982fe1954eb52e582955346e3b3dd58b2ef6e6dbfedaec386fc7404ea"
   },
   "spatial_motion": {
     "version": "recorded-viewer-controls-20261203",

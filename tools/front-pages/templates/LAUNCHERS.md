@@ -8,7 +8,7 @@ A desktop shortcut opens the hosted page and needs internet access. An offline Z
 
 ## Compare a wrist forecast with recorded movement
 
-[Open the marker viewer](https://eliminatenoise.github.io/NeuroTranslation/camera-motion/) or [download the viewer and compact model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-viewer-20261212/NeuroTranslate-Camera-Motion.zip). The download needs Node.js 18 or later.
+[Open the marker viewer](https://eliminatenoise.github.io/NeuroTranslation/camera-motion/) or [download the viewer and compact model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-viewer-20261212-r2/NeuroTranslate-Camera-Motion.zip). The download needs Node.js 18 or later.
 
 Extract the ZIP and run the launcher for your system. Its name begins with **Open camera motion on** and ends with **Windows**, **macOS** or **Linux**. Keep the launcher window open. If the browser does not open, copy the local address from that window into your browser.
 

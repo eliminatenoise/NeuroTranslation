@@ -5,7 +5,7 @@ import {drawBody,drawDetail,fitImage} from './plot.mjs';
 const get=id=>document.getElementById(id);
 const det=[11,12,13,14,15,16,23,24,25,26,27,28];
 const names=['Left shoulder','Right shoulder','Left elbow','Right elbow','Left wrist','Right wrist','Left hip','Right hip','Left knee','Right knee','Left ankle','Right ankle'];
-const canvas=get('body'),frame=get('frame'),site=get('point'),method=get('method');
+const canvas=get('body'),frame=get('frame'),site=get('point'),method=get('method'),clip=get('clip');
 let source=null,revision=0,angle=-.35,reveal=false,timer=null;
 let markerPixels=[],reading=null,peak=null;
 const startTilt=Math.atan2(.18,.98)*180/Math.PI,tiltScale=Math.hypot(.98,.18);
@@ -76,9 +76,7 @@ function calculate(){
   get('detail').setAttribute('aria-label',label+(observed?' Later '+fmt(observed)+'. '+get('observed').textContent+'.':''));
   draw();
 }
-function findLargest(){
-  if(!source||!reveal)return;
-  stop();
+function compareFrames(){
   if(!peak){
     const joint=Number(site.value);
     // Compare only the current recording, point, projection and forecasting rule.
@@ -87,6 +85,11 @@ function findLargest(){
       if(!peak||error>peak.error)peak={error,f};
     }
   }
+}
+function findLargest(){
+  if(!source||!reveal)return;
+  stop();
+  compareFrames();
   frame.value=peak.f;
   calculate();
 }
@@ -144,26 +147,64 @@ function clearReading(){
     el.setAttribute('aria-label','Waiting for a recording');
   }
 }
-async function choose(){
+// A guide and the viewer have separate history entries. Keep only the choices
+// on this entry, so a fresh visit never inherits another visit's comparison.
+function remember(){
+  stop();
+  const {zoom,panX,panY}=controls.state;
+  const width=canvas.getBoundingClientRect().width||previousWidth;
+  const cameraMotion=source&&reading?{
+    file:clip.value,recording:source.source_sha256,site:site.value,method:method.value,
+    frame:Number(frame.value),reveal,compared:!!peak,angle,tilt,
+    zoom,panX,panY,width,panMode:controls.panMode
+  }:null;
+  try{history.replaceState({...history.state,cameraMotion},'');}
+  catch{/* The guide still opens if the browser disallows history changes. */}
+}
+function returningView(examples){
+  if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return null;
+  const v=history.state?.cameraMotion;
+  if(!v)return null;
+  const example=examples.find(c=>c.file===v.file);
+  if(!example||!Number.isInteger(v.frame)||v.frame<4||v.frame>=example.frames||
+     ![...site.options].some(o=>o.value===v.site)||![...method.options].some(o=>o.value===v.method)||
+     ![v.reveal,v.compared,v.panMode].every(x=>typeof x==='boolean')||
+     ![v.angle,v.tilt,v.zoom,v.panX,v.panY,v.width].every(Number.isFinite)||
+     Math.abs(v.tilt)>89||v.zoom<.4||v.zoom>6||v.width<=0)return null;
+  clip.value=v.file;site.value=v.site;method.value=v.method;
+  return v;
+}
+async function choose(saved=null){
   stop();
   const rev=++revision;source=null;clearReading();showChoices();
   get('status').textContent='Loading recorded markers…';
   try{
-    const r=await json(get('clip').value);
+    const file=clip.value;
+    const r=await json(file);
     if(rev!==revision)return;
+    if(file!==r.id+'.json')throw Error();
     source=r;showChoices();controls.resetOffsets();
     frame.disabled=get('play').disabled=get('reveal').disabled=false;
     frame.max=source.time_s.length-1;frame.value=4;
     get('source').href=source.source_url;
     get('status').textContent='';
-    resetProjection();
+    if(saved&&saved.recording===r.source_sha256&&saved.frame<r.time_s.length&&
+       site.value===saved.site&&method.value===saved.method){
+      angle=saved.angle;setTilt(saved.tilt);
+      frame.value=saved.frame;reveal=saved.reveal;
+      // A reader can step away from the largest error while keeping its summary.
+      if(reveal&&saved.compared)compareFrames();
+      const scale=(canvas.getBoundingClientRect().width||previousWidth)/saved.width;
+      controls.frameImage(saved.zoom,saved.panX*scale,saved.panY*scale,saved.panMode);
+      calculate();
+    }else resetProjection();
   }catch(e){
     if(rev===revision){source=null;clearReading();get('status').textContent='Could not open this recording. Choose another recording or reload the page.';}
   }
 }
 for(const [j,n] of names.entries())site.add(new Option(n,String(j)));
 site.value='5';
-get('clip').onchange=choose;site.onchange=method.onchange=changeTask;
+clip.onchange=()=>choose();site.onchange=method.onchange=changeTask;
 get('left').onclick=()=>turn(-.20,0);
 get('right').onclick=()=>turn(.20,0);
 get('recover').onclick=get('fit').onclick=()=>{if(source)fitImage(canvas,controls,source.xyz_mm.flatMap(row=>row.map(project)));};
@@ -190,6 +231,9 @@ const controls=bindMovementView(canvas,{
 });
 const tools=document.querySelector('.tools');
 tools.prepend(document.querySelector('.camera [role=group]'));
+for(const link of document.querySelectorAll('nav a'))link.addEventListener('click',event=>{
+  if(!event.defaultPrevented&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)remember();
+});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 let previousWidth=canvas.getBoundingClientRect().width;
 const observer=new ResizeObserver(()=>{
@@ -204,6 +248,6 @@ const observer=new ResizeObserver(()=>{
 observer.observe(canvas);observer.observe(get('detail'));
 try{
   const meta=await json('examples.json');
-  for(const c of meta.examples)get('clip').add(new Option('CMU '+c.id,c.file));
-  await choose();
+  for(const c of meta.examples)clip.add(new Option('CMU '+c.id,c.file));
+  await choose(returningView(meta.examples));
 }catch(e){get('status').textContent='Could not open the recording list. Reload the page to try again.';}
