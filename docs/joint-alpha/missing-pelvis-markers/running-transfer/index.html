@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can the pelvis model predict running? · NeuroTranslation</title>
+<title>Running transfer test · Simple · NeuroTranslation</title>
 <style>
 :root{font:17px/1.57 system-ui,sans-serif;color:#18362d;background:#f9faf4}
 body{margin:0}main{max-width:56rem;margin:auto;padding:2rem 1rem 4rem}
@@ -14,28 +14,37 @@ caption{text-align:left;margin-bottom:.6rem}th,td{padding:.5rem;border-bottom:1p
 td{text-align:right}thead th{border-bottom:2px solid #728b7f}tbody th{font-weight:500}
 tbody tr:nth-child(even){background:#edf2e9}summary{cursor:pointer;font-weight:650}details{margin-top:1.4rem}
 @media(max-width:31rem){main{padding:1.15rem .85rem 3rem}th,td{padding:.4rem .26rem}table{font-size:.88rem}}
+nav[aria-label="Study editions"]{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 </style></head>
 <body><main>
 <nav aria-label="Related studies"><a href="../">Pelvis marker studies</a></nav>
-<h1>Can the pelvis model predict running?</h1>
-<p>During a run the hips rise and fall with each step. We gave a model trained on standing up, sitting down and starting to walk five camera readings and asked how far the pelvis would rise or fall in the next 100 milliseconds.</p>
-<p>Predicting <strong>zero displacement</strong> had lower error than either attention model. When a front marker was missing, predicting zero averaged <strong>42.82 mm</strong> of error for the four-marker target. The best attention model averaged <strong>52.59 mm</strong>. Zero also gave the lowest error when all earlier camera readings were present.</p>
-<p>The two targets average the heights of either all four markers or just the two at the back of the pelvis. Smaller errors are better. Each person counts equally.</p>
+<nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+<h1>Running transfer test</h1>
+<p>Simple</p>
+<p>This test asks whether forecasting models trained on one kind of movement still work on another. The models come from the wider pelvis study, where cameras followed small reflective markers on the pelvis, the ring of bone at the hips. They were trained on people standing up, sitting down and starting to walk. Here they were given treadmill running instead, where the hips rise and fall with each step. From five camera readings, each model forecast how far the pelvis would rise or fall in the next 100 milliseconds, one tenth of a second. Neither model was fitted again on any running data.</p>
+<p>The simplest possible forecast did better than both models. That forecast says the pelvis will not move at all, and it is called predicting <strong>zero displacement</strong>. When a front-marker reading was missing, predicting zero missed the average height of the four markers by <strong>42.82 mm</strong> on average. The better of the two models missed by <strong>52.59 mm</strong>. Predicting zero also had the smallest error when every earlier camera reading was present.</p>
+<p>Predicting zero is a baseline: a simple reference that needs no model at all. A forecasting model has to beat it to be worth using. Losing to it means that the models trained on chair and walking movements did not carry over to running.</p>
+<p>There are two targets. One is the average height of all four pelvis markers. The other uses only the two markers at the back of the pelvis, called the rear pair. Each number in the tables is an error in millimetres: the distance between the forecast and the height that the camera later measured, whether the forecast was too high or too low. Errors are averaged first for each runner and then across runners, so each person counts equally. Smaller numbers are better, and the lowest in each column is in bold.</p>
+<p>The tables compare five forecasts. “Predict zero displacement” is the baseline. “Direct attention” is an attention model, a kind of neural network, that forecasts the movement itself. “Attention corrects recent speed” starts from the speed the camera most recently showed and lets an attention model correct it. “Continue recent speed” simply carries on at that speed, with no model. It appears twice. With nominal intervals, it assumes the five camera readings were taken exactly 50 milliseconds apart. With actual camera intervals, it uses the true times of the readings, which differ slightly because of the camera’s frame rate (explained at the end of the page).</p>
 <h2>An earlier front-marker reading is missing</h2>
+<p>In these forecasts, the original recording was missing a reading for a front marker at some point in the history the forecast started from.</p>
 <table>
 <caption>13 people. 647 four-marker and 924 rear-marker forecasts.</caption>
 <thead><tr><th scope="col">Forecast method</th><th scope="col">Four markers (mm)</th><th scope="col">Rear pair (mm)</th></tr></thead>
-<tbody><tr><th scope='row'>Predict zero displacement</th><td><strong>42.82</strong></td><td><strong>48.66</strong></td></tr><tr><th scope='row'>Direct attention</th><td>54.72</td><td>62.64</td></tr><tr><th scope='row'>Attention corrects recent speed</th><td>52.59</td><td>66.75</td></tr><tr><th scope='row'>Continue recent speed (nominal intervals)</th><td>61.20</td><td>73.59</td></tr><tr><th scope='row'>Continue recent speed (actual camera intervals)</th><td>58.93</td><td>71.13</td></tr></tbody></table><h2>All earlier readings are present</h2>
+<tbody><tr><th scope='row'>Predict zero displacement</th><td><strong>42.82</strong></td><td><strong>48.66</strong></td></tr><tr><th scope='row'>Direct attention</th><td>54.72</td><td>62.64</td></tr><tr><th scope='row'>Attention corrects recent speed</th><td>52.59</td><td>66.75</td></tr><tr><th scope='row'>Continue recent speed (nominal intervals)</th><td>61.20</td><td>73.59</td></tr><tr><th scope='row'>Continue recent speed (actual camera intervals)</th><td>58.93</td><td>71.13</td></tr></tbody></table>
+<h2>All earlier readings are present</h2>
+<p>In these forecasts, every camera reading in the history was present.</p>
 <table>
 <caption>27 people. 22,807 four-marker and 22,975 rear-marker forecasts.</caption>
 <thead><tr><th scope="col">Forecast method</th><th scope="col">Four markers (mm)</th><th scope="col">Rear pair (mm)</th></tr></thead>
 <tbody><tr><th scope='row'>Predict zero displacement</th><td><strong>43.43</strong></td><td><strong>47.88</strong></td></tr><tr><th scope='row'>Direct attention</th><td>53.45</td><td>56.54</td></tr><tr><th scope='row'>Attention corrects recent speed</th><td>57.38</td><td>63.54</td></tr><tr><th scope='row'>Continue recent speed (nominal intervals)</th><td>60.92</td><td>66.76</td></tr><tr><th scope='row'>Continue recent speed (actual camera intervals)</th><td>58.71</td><td>64.35</td></tr></tbody></table>
 <h2>What the recordings could test</h2>
-<p>We checked 81 recordings from 27 runners at three speeds. Thirteen runners had enough measurements to score forecasts with an original front-marker gap. A gap can occur earlier in a history and be resolved by the forecast time. To score a target we required its own markers both at issue and 100 milliseconds later.</p>
-<p>Only one person contributed scoreable rear-only gaps. Only one person contributed scoreable histories with gaps at both ends. Those counts are in the data file. A wider test needs more people with those gaps and a model trained to recognize the rhythm of a run.</p>
+<p>The test checked 81 recordings from 27 runners, each running at three speeds. Only 13 runners, in 29 trials, had enough measurements to score forecasts that started with an original front-marker gap, a moment where the recording has no position for a front marker. Such a gap can appear early in the history and be over by the time the forecast is made. A forecast was scored only if the markers of its own target were present both when it was made and 100 milliseconds later.</p>
+<p>Other kinds of gap were rare. One runner supplied all the scoreable histories with a gap only at the rear: 126 histories, of which 87 could be scored for each target. One runner supplied a single history with gaps at both the front and the rear. A wider test would need more people with those gaps, and a model trained to recognise the rhythm of a run.</p>
 <details><summary>How the test was run</summary>
-<p>We used the authors’ unfilled camera export. Its point flags distinguish the missing coordinates in these files. The available coordinates carry no positive reconstruction residual or camera count. The forecasts were compared with those published coordinates.</p>
-<p>The models used five slots from 200 milliseconds before the forecast through the issue time. The camera captured 150 frames per second, so two slots were 3⅓ milliseconds early. Using the actual camera interval helped the speed reference. It still had higher error than predicting zero. The same archived windows and later measurements were used for every method, with no fitting on the running set.</p>
+<p>The camera data are the authors’ own unfilled export. Missing positions were left empty rather than filled in by estimation, and a flag on each point marks the missing ones. The positions that are present come without a positive reconstruction residual or a count of the cameras that saw them; camera systems often use these to show how reliable a position is. The forecasts were compared with those published positions.</p>
+<p>Each forecast used five moments in time, from 200 milliseconds before the forecast up to the moment it was made, nominally 50 milliseconds apart. The camera took 150 frames per second, so a new frame came every 6⅔ milliseconds, and not every nominal time falls on a frame. The five moments used the frames 30, 23, 15 and 8 frames before the forecast, and the current frame. Two of them therefore fell 3⅓ milliseconds earlier than their nominal times. Using the true times between frames improved the speed rule, but it still had higher error than predicting zero.</p>
+<p>Every method was scored on the same archived stretches of recording and the same later measurements. Nothing was fitted on the running data.</p>
 </details>
 <p>Reginaldo Fukuchi, Claudiane Fukuchi and Marcos Duarte released the running recordings, version 1, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This page gives aggregate scores calculated from them.</p>
 <p><a href="results.json">Download aggregate results</a> · <a href="https://doi.org/10.7717/peerj.3298">Fukuchi and colleagues’ study</a> · <a href="https://doi.org/10.6084/m9.figshare.4543435.v1">Running data release</a></p>
