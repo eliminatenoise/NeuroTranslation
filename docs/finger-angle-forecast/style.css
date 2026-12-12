@@ -61,3 +61,4 @@ summary { cursor: pointer; font-weight: 600; }
   td, th { padding-inline: 3px; }
   td { font-size: .86rem; }
 }
+nav[aria-label="Editions"] { justify-content: flex-start; gap: 0 8px; padding-block: 0 8px; }

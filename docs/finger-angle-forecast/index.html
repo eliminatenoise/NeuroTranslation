@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Run an experimental forecast of four finger angles and compare the earlier study errors.">
-  <title>Finger-angle forecast | NeuroTranslate</title>
+  <title>Finger-angle forecast · Simple · NeuroTranslation</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script src="model-data.js" defer></script>
@@ -26,8 +26,11 @@
     </nav>
   </header>
   <main class="frame">
+    <nav aria-label="Editions"><a href="index.html" aria-current="page">Simple</a> · <a href="technical.html">Technical</a></nav>
     <h1>Finger-angle forecast</h1>
-    <p class="intro">Estimate how much each finger bends at its base 320 milliseconds after the last reading.</p>
+    <p>Simple</p>
+    <p class="intro">This page forecasts how much four fingers will bend a moment from now. For the index, middle, ring and pinky finger, it estimates the angle at the base of the finger 320 milliseconds after the last reading. A millisecond is a thousandth of a second, so 320 milliseconds is about a third of a second.</p>
+    <p>The starting example is invented: its angles and ultrasound values were made up to show how the page works, and no person produced them. Choose a finger and move the slider to change that finger’s last angle; the forecasts update straight away. The errors further down come from real recordings and are a separate result.</p>
     <noscript><p>Enable JavaScript to run the models in this browser.</p></noscript>
     <div class="workbench">
       <section class="card" aria-labelledby="inputs-title">
@@ -66,24 +69,35 @@
         </table>
       </section>
     </div>
+    <section class="directions" aria-labelledby="methods-title">
+      <h2 id="methods-title">How the forecasts work</h2>
+      <p>Each forecast reads a short history of ten readings, oldest first, taken every 40 milliseconds. The history therefore covers the 360 milliseconds before the last reading. Each reading holds the four finger angles in degrees, and it can also hold sixteen numbers taken from an ultrasound image. The forecast is the change in each angle eight readings later, which is 320 milliseconds after the last reading. The table shows that change and the angle it would give when added to the last reading. The chart shows the history of the chosen finger as a solid line and the chosen forecast as a dashed line that ends in a dot.</p>
+      <p>An ultrasound scanner sends pulses of sound into the body and builds a picture from the echoes. The study scanned the forearm, which holds the muscles that bend the fingers, so parts of the picture change as the fingers move. The page does not use the whole picture. It divides each picture into a grid of four rows and four columns, sixteen equal tiles, and keeps one number for each tile: the average brightness of its pixels, passed through the natural logarithm of one plus that average. The logarithm shrinks large values much more than small ones, so the numbers for bright and dim tiles end up closer together. These numbers describe a picture. They are not an electrical recording of nerves or muscles.</p>
+      <p>Two simple rules give a starting point. Keep latest angle assumes that the finger will not move. Continue recent trend draws the straight line that best fits the last five angles, in the least-squares sense, and follows it for another 320 milliseconds.</p>
+      <p>The other forecasts were fitted to recordings. A linear model multiplies each input number by a learned weight and adds the results. Its weights were fitted by ridge regression, which adds a small penalty (0.01) that stops the weights from growing large. A recurrent model reads the ten readings one after another and carries 24 internal numbers from each step to the next, a kind of running memory, before it makes its forecast. Each recurrent model was trained twice, from two fixed random starting points, and the page averages the two forecasts.</p>
+      <p>The method names say what each model reads. Angles means the four finger angles only. Ultrasound means the sixteen tile values only. Angles + ultrasound means both. Ultrasound change means that each tile is measured from its first value in the history: the browser subtracts that first value from every later value of the same tile. This removes the tile’s starting level and keeps only how the tile changed during the history.</p>
+    </section>
     <section class="card results" aria-labelledby="errors-title">
       <h2 id="errors-title">Study errors on recorded movements</h2>
-      <p>Four people repeated a medium-speed index-finger bend. For each person, the study fitted models on the other three people’s recordings. Each method made 5,532 forecasts per finger across the four people. The table gives the average size of the error in degrees, with each person counting equally.</p>
+      <p>These errors come from real recordings, not from the invented example. Four people each repeated one movement: bending the index finger on its own at medium speed. To test the models on people they had not seen, the study fitted them four times. Each time it left one person out, fitted the models on the other three people’s recordings and then forecast the person left out. This is called a leave-one-person-out test. Each method made 5,532 forecasts per finger across the four people.</p>
       <table>
         <caption id="recorded-finger">Error for the selected finger</caption>
         <thead><tr><th scope="col">Method</th><th scope="col">Angles only</th><th scope="col">Angles + ultrasound</th><th scope="col">Angles + ultrasound change</th></tr></thead>
         <tbody id="recorded-errors"></tbody>
       </table>
-      <p>The forecasts above use a model fitted on all four people. The table comes from the separate person-by-person tests. The ultrasound-change comparison reused those same scored recordings. Two additional people are reserved for final evaluation.</p>
+      <p>The numbers are mean absolute errors in degrees: how far, on average, each forecast landed from the measured angle, whether it was too high or too low. The errors were averaged for each person first, and then the four averages were averaged, so each person counts equally however many forecasts they had. For the index finger, the linear model using angles alone averaged 20.78 degrees of error. Adding the ultrasound values as they were raised the error to 44.38 degrees. Using the ultrasound change instead brought the combined error down to 23.45 degrees.</p>
+      <p>The forecasts at the top of the page come from a model fitted on all four people, so that you can run it. The table comes from the separate leave-one-person-out tests. The ultrasound-change comparison reused the same scored recordings rather than new ones. Two more people’s recordings are kept aside for a final evaluation and were not used here.</p>
     </section>
     <section class="directions" aria-labelledby="directions-title">
       <h2 id="directions-title">Readings for your own forecast</h2>
-      <p>Use ten rows in <code>history</code>, starting with the oldest. The recordings had one reading every 40 milliseconds. Give four angles in degrees in the order index, middle, ring and pinky. To include ultrasound, give four angles followed by sixteen values from the ultrasound image in each row.</p>
+      <p>You can forecast from your own readings. Save them as a JSON file, a plain-text data format; the Example file shows the layout. Put ten rows under the name <code>history</code>, starting with the oldest. The recordings had one reading every 40 milliseconds, so keep that spacing. Each row starts with four angles in degrees, in the order index, middle, ring, pinky. To include ultrasound, add sixteen ultrasound values after the four angles, so that each row has twenty numbers. Then use Open a local JSON file.</p>
+      <p>The page checks the file before forecasting. It needs exactly ten rows, the same number of values in every row (four or twenty) and ordinary finite numbers. If something is wrong, the status line under the buttons says what to fix. Restore example brings back the invented example.</p>
       <details>
         <summary>Prepare the ultrasound values</summary>
-        <p>Use the same measurement setup as the study. Restore the archive’s amplitude scale and divide each image into four rows and four columns of equal tiles. For each tile, average its pixel amplitudes and take the natural logarithm of one plus that average. List the tiles left to right, starting at the top. The browser subtracts the first value for each tile when it runs the ultrasound-change method.</p>
+        <p>The ultrasound values only work if they are prepared the way the study prepared them. Use the same measurement setup as the study, which the Study link at the top describes. Restore the archive’s amplitude scale, so that pixel values mean what they meant in the recordings. Divide each image into four rows and four columns of equal tiles. For each tile, average the amplitudes of its pixels and take the natural logarithm of one plus that average. List the sixteen tiles from left to right, starting with the top row. You do not need to subtract anything yourself: the browser subtracts each tile’s first value when it runs the ultrasound-change methods.</p>
       </details>
-      <p>Files stay on your device. The page uses stored readings and keeps the camera off. The archive provides paired frames for the study and leaves live sensor delivery time unmeasured.</p>
+      <p>Your files stay on your device; the page does not send them anywhere. It uses stored readings only and keeps the camera off. The study archive provides ultrasound frames already paired with finger angles. The time a live sensor would take to deliver each reading was not measured.</p>
+      <p>Data credit: Keshav Bimbraw published the original forearm ultrasound and finger-angle recordings under the CC BY 4.0 licence (<a href="https://doi.org/10.5281/zenodo.21825018">source recordings</a>, <a href="https://doi.org/10.1109/TMRB.2023.3237774">recording methods</a>). NeuroTranslation fitted the forecasts and measured their errors.</p>
     </section>
   </main>
 </body>

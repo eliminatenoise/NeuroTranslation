@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Run an experimental forecast of four finger angles and compare the earlier study errors.">
+  <title>Finger-angle forecast · Technical · NeuroTranslation</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="model-data.js" defer></script>
+  <script src="forecast.js" defer></script>
+  <script src="study-data.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Project links" class="frame">
+      <a class="project" href="https://github.com/eliminatenoise/NeuroTranslation">NeuroTranslation</a>
+      <div class="links">
+        <a href="gesture-replay/index.html">Pinch and hook forecasts</a>
+        <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/forearm-ultrasound-finger-forecast">Study</a>
+        <a href="https://eliminatenoise.github.io/NeuroTranslation/reaching-ultrasound-300ms/change/">Arm muscle forecast</a>
+        <a href="https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/docs/finger-angle-forecast-offline.zip">Offline download</a>
+      </div>
+    </nav>
+  </header>
+  <main class="frame">
+    <nav aria-label="Editions"><a href="index.html">Simple</a> · <a href="technical.html" aria-current="page">Technical</a></nav>
+    <h1>Finger-angle forecast</h1>
+    <p>Technical</p>
+    <p class="intro">The models forecast the signed change in the angle at the base of the index, middle, ring and pinky fingers 320 milliseconds after the last reading: eight readings ahead at the recordings’ rate of one reading every 40 milliseconds.</p>
+    <noscript><p>Enable JavaScript to run the models in this browser.</p></noscript>
+    <div class="workbench">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title">Inputs</h2>
+        <p id="source" class="source">Invented example</p>
+        <label for="finger">Finger</label>
+        <select id="finger">
+          <option value="0">Index</option><option value="1">Middle</option>
+          <option value="2">Ring</option><option value="3">Pinky</option>
+        </select>
+        <div id="example-editor">
+          <label for="angle">Change the last angle <output id="angle-value" for="angle"></output></label>
+          <input id="angle" type="range" min="0" max="110" step="1" value="45">
+        </div>
+        <label class="check"><input id="ultrasound" type="checkbox"> Include ultrasound forecasts</label>
+        <p class="hint" id="ultrasound-help">The example includes invented ultrasound measurements. Turn them on to compare how each model uses them.</p>
+        <label for="history-file">Open a local JSON file</label>
+        <input id="history-file" type="file" accept=".json,application/json">
+        <div class="links actions">
+          <button id="reset" type="button">Restore example</button>
+          <a href="example.json" download>Example file</a>
+        </div>
+        <p id="input-status" class="hint" role="status"></p>
+      </section>
+      <section class="card forecast" aria-labelledby="forecast-title">
+        <h2 id="forecast-title">Forecast 320 ms ahead</h2>
+        <div class="chart-controls">
+          <label for="chart-method">Forecast to plot</label>
+          <select id="chart-method"></select>
+        </div>
+        <canvas id="chart" role="img" aria-label="Earlier finger angles and the selected forecast"></canvas>
+        <p id="chart-caption" class="hint"></p>
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col">Change</th><th scope="col">Later angle</th></tr></thead>
+          <tbody id="predictions"></tbody>
+        </table>
+      </section>
+    </div>
+    <section class="directions" aria-labelledby="methods-title">
+      <h2 id="methods-title">Methods</h2>
+      <p>Each forecast reads ten readings, oldest first, 40 milliseconds apart, so the history spans 360 milliseconds. A reading holds the four angles in degrees and, optionally, sixteen ultrasound tile values. The output is the change in each angle at +320 milliseconds; the table adds that change to the last angle to give the later angle. The chart plots the history and the selected forecast for one finger.</p>
+      <p>Keep latest angle forecasts no change. Continue recent trend extends the least-squares straight line through the last five angles. The linear methods are ridge regressions with penalty 0.01. The recurrent methods carry 24 internal values through the ten readings; their fits use two fixed seeds and average the two predictions. Method names state the inputs: angles, the sixteen ultrasound values, or both. The change versions express each ultrasound tile relative to its first value in the history.</p>
+      <p>The ultrasound values summarize forearm ultrasound images: mean image amplitude per tile on a 4 × 4 grid, transformed by the natural logarithm of one plus the mean. They describe image brightness, not an electrical recording of nerve or muscle.</p>
+    </section>
+    <section class="card results" aria-labelledby="errors-title">
+      <h2 id="errors-title">Study errors on recorded movements</h2>
+      <p>Four people repeated an isolated, medium-speed bend of the index finger. Each person’s recording was forecast by models fitted on the other three people’s recordings (leave one person out). Each method made 5,532 forecasts per finger across the four people. The table gives the mean absolute error in degrees, averaged within each person and then across people with equal weight.</p>
+      <table>
+        <caption id="recorded-finger">Error for the selected finger</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">Angles only</th><th scope="col">Angles + ultrasound</th><th scope="col">Angles + ultrasound change</th></tr></thead>
+        <tbody id="recorded-errors"></tbody>
+      </table>
+      <p>For the index finger, the linear angle-only forecast averaged 20.78° of error, adding ultrasound raised it to 44.38°, and the ultrasound change lowered the combined error to 23.45°. The forecasts above use a model fitted on all four people; the table comes from the separate person-by-person tests. The ultrasound-change comparison reused the same scored recordings. Two more people are reserved for final evaluation and were not used.</p>
+    </section>
+    <section class="directions" aria-labelledby="directions-title">
+      <h2 id="directions-title">Readings for your own forecast</h2>
+      <p>Put ten rows in <code>history</code>, oldest first, 40 milliseconds apart as in the recordings. Each row holds four angles in degrees in the order index, middle, ring, pinky; to include ultrasound, each row holds those four angles followed by sixteen ultrasound values. The page requires ten rows, the same number of fields in every row and finite numbers, and reports any problem in the status line.</p>
+      <details>
+        <summary>Prepare the ultrasound values</summary>
+        <p>Use the same measurement setup as the study. Restore the archive’s amplitude scale and divide each image into four rows and four columns of equal tiles. For each tile, average its pixel amplitudes and take the natural logarithm of one plus that average. List the tiles left to right, starting at the top. The browser subtracts the first value for each tile when it runs the ultrasound-change methods.</p>
+      </details>
+      <p>Files stay on your device. The page uses stored readings and keeps the camera off. The archive provides paired ultrasound frames and angles for the study; the time a live sensor would take to deliver a reading was not measured.</p>
+      <p>Data: Keshav Bimbraw published the original forearm ultrasound and finger-angle recordings under CC BY 4.0 (<a href="https://doi.org/10.5281/zenodo.21825018">source recordings</a>, <a href="https://doi.org/10.1109/TMRB.2023.3237774">recording methods</a>). NeuroTranslation fitted and scored the forecasts.</p>
+    </section>
+  </main>
+</body>
+</html>
