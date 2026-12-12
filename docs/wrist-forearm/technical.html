@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Forecast a wrist turn · Technical · NeuroTranslation</title>
+  <link rel="stylesheet" href="forearm.css">
+  <script defer src="forearm-model.js"></script>
+  <script defer src="archive-worker.js"></script>
+  <script defer src="forearm.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <nav aria-label="Breadcrumb"><a href="https://eliminatenoise.github.io/NeuroTranslation/">NeuroTranslation</a> / Wrist studies</nav>
+    <nav aria-label="Editions"><a href="index.html">Simple</a> · <a href="technical.html" aria-current="page">Technical</a></nav>
+    <h1>Forecast a wrist turn</h1>
+    <p>Technical</p>
+    <p>During a pointing movement, three fitted models forecast the wrist angle 250 ms ahead on the stored clock, at six times after the cue. All three receive the same earlier wrist angles. The third also receives electromyography (EMG): the electrical activity of the forearm muscles, recorded at the skin, which is a muscle recording and not a nerve recording. The comparison measures what the forearm signal adds once the wrist’s earlier path is known.</p>
+    <p>Frozen motion averages the forecasts of three small learned networks from an earlier wrist-pointing study; each reads the wrist’s recent path and the time since the cue, and their weights stay fixed. Motion correction adds a new final step, a weighted sum fitted afterwards, that reads the networks’ internal activity, the last two measured angles and the time since the cue. Motion + EMG also gives that step four bipolar forearm EMG amplitudes, each measured between a pair of skin electrodes. Axes: flexion/extension (bending towards the palm or the back of the hand) and radial/ulnar deviation (tilting towards the thumb or the little finger).</p>
+  </header>
+  <div class="workspace">
+    <section class="source" aria-labelledby="source-title">
+      <h2 id="source-title">Choose an input</h2>
+      <div class="input-group">
+        <label for="example">Invented examples</label>
+        <select id="example" disabled><option value="none" disabled>Choose an example</option><option value="0" selected>Window set 1</option><option value="1">Window set 2</option></select>
+      </div>
+      <div class="input-group archive">
+        <label for="archive">Original study ZIP</label>
+        <p>Open a development recording from your device and keep the downloaded file zipped. The page checks its fingerprint locally before reading a trial; it allows no network connection, so nothing is sent anywhere.</p>
+        <input type="file" id="archive" accept=".zip,application/zip" disabled aria-describedby="source-status">
+        <a href="https://ndownloader.figshare.com/files/62570998">Get an original ZIP from Figshare (38 MB)</a>
+      </div>
+      <div class="selectors" id="trial-controls" hidden>
+        <label>Block<select id="block" disabled></select></label>
+        <label>Trial<select id="trial" disabled></select></label>
+      </div>
+      <p id="source-status" role="status" data-state="starting">Loading the local models…</p>
+      <button type="button" id="clear" hidden>Clear recording</button>
+      <a href="#figure-title" id="jump" hidden>View these forecasts</a>
+      <noscript>Enable JavaScript to run a forecast, or use the downloadable recorded-trial runner below.</noscript>
+    </section>
+    <section class="figure" aria-labelledby="figure-title">
+      <h2 id="figure-title" tabindex="-1">Forecasts</h2>
+      <p id="figure-note">Choose an example or open a recording to compare the three models.</p>
+      <div class="selectors" id="plot-controls" hidden>
+        <label>Wrist axis<select id="axis"><option value="extension">Flexion / extension</option><option value="radial_deviation">Radial / ulnar deviation</option></select></label>
+        <label>Show<select id="quantity"><option value="angle">Wrist angle</option><option value="error" disabled>Forecast error</option></select></label>
+      </div>
+      <div id="results" hidden>
+        <ul class="legend" aria-label="Chart legend">
+          <li><i class="original"></i>Frozen motion</li><li><i class="motion"></i>Motion correction</li><li><i class="emg"></i>Motion + EMG</li><li id="measured-key"><i class="measured"></i><span>Measured</span></li>
+        </ul>
+        <canvas id="plot" role="img" aria-label="Wrist angles at six target times. Exact values appear in the table below."></canvas>
+        <details id="details"><summary>Read the six values for each series</summary>
+          <table><caption id="caption">Angles in degrees</caption><thead><tr>
+            <th scope="col">After cue</th><th scope="col">Frozen motion</th><th scope="col">Motion correction</th><th scope="col">Motion + EMG</th><th scope="col" id="measured-head">Measured</th>
+          </tr></thead><tbody id="values"></tbody></table>
+        </details>
+        <p>Angles are in degrees. Positive values lie towards extension or towards the thumb; a forecast error is the forecast minus the measured angle.</p>
+      </div>
+    </section>
+  </div>
+  <section class="study" aria-labelledby="study-title">
+    <h2 id="study-title">Errors for three development participants</h2>
+    <p>The frozen motion models had a two-axis error of <strong>4.053°</strong>. Correcting their forecasts from earlier wrist motion brought the error to <strong>3.957°</strong>, and adding the paired forearm signal brought it to <strong>3.853°</strong>. Giving the same correction the forearm activity of the next trial instead raised it to <strong>4.140°</strong>. That control keeps the fitted weights, the earlier wrist angles and the target time and takes only the forearm signal from the next pointing trial of the same person and block, at the same time after the cue. The rise shows that the gain needs the forearm signal recorded with the same movement.</p>
+    <p>Six people supplied the training movements. Three previously evaluated development participants supplied 960 trials, and each person contributes equally to these root mean square errors. Six reserved test participants have not been examined. The forecasts look 250 ms ahead on the stored clock; the instruments’ physical delay remains unmeasured. Only invented example data are included in this page.</p>
+    <p><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/wrist-forearm-transfer">Study, trained models and desktop runner</a> · <a href="https://doi.org/10.6084/m9.figshare.29666735.v3">EEG-EMG-WristMotion v3, Perez Blanco and Anteliz Ortiz</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+  </section>
+</main>
+</body>
+</html>

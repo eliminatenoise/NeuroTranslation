@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
-  <title>Forecast a wrist turn · NeuroTranslation</title>
+  <title>Forecast a wrist turn · Simple · NeuroTranslation</title>
   <link rel="stylesheet" href="forearm.css">
   <script defer src="forearm-model.js"></script>
   <script defer src="archive-worker.js"></script>
@@ -14,8 +14,12 @@
 <main>
   <header>
     <nav aria-label="Breadcrumb"><a href="https://eliminatenoise.github.io/NeuroTranslation/">NeuroTranslation</a> / Wrist studies</nav>
+    <nav aria-label="Editions"><a href="index.html" aria-current="page">Simple</a> · <a href="technical.html">Technical</a></nav>
     <h1>Forecast a wrist turn</h1>
-    <p>How much does the forearm tell us once we know where the wrist has been? Compare three fitted models at six times during a pointing movement. Each model gets the same earlier wrist angles. The last also gets electrical activity from the forearm muscles.</p>
+    <p>Simple</p>
+    <p>While a person makes a pointing movement, three fitted models forecast how their wrist will be angled a quarter of a second (250 milliseconds, or ms) later. The forecasts are made at six moments after the signal to move, called the cue. All three models are given the same earlier wrist angles. The third is also given EMG (electromyography): the electrical activity of the forearm muscles, picked up by sensors on the skin. EMG records muscle activity; it is not a recording from nerves. The comparison shows how much the muscle signal adds once the wrist’s earlier path is already known. It adds a little: the results are at the bottom of the page.</p>
+    <p>The wrist moves in two main ways, and the page shows each one separately. Flexion and extension bend the hand down towards the palm side and back up. Radial and ulnar deviation tilt the hand sideways, towards the thumb (radial) or towards the little finger (ulnar). Angles are in degrees.</p>
+    <p>The three models build on each other. Frozen motion is a set of three small neural networks, trained in an earlier study on the wrist’s recent path and the time since the cue, then left unchanged (frozen); their forecasts are averaged. Motion correction adds a new last step, fitted afterwards, that adjusts the frozen forecast. This step is a weighted sum: it reads the networks’ internal values, the last two measured wrist angles and the time since the cue. Motion + EMG is the same kind of correction, also given the EMG from four pairs of sensors on the forearm.</p>
   </header>
   <div class="workspace">
     <section class="source" aria-labelledby="source-title">
@@ -26,10 +30,11 @@
       </div>
       <div class="input-group archive">
         <label for="archive">Original study ZIP</label>
-        <p>Open a development recording directly from your device. Keep the downloaded file zipped.</p>
+        <p>To compare the forecasts with measured angles, download one of the study’s original recording files from Figshare, where the dataset is stored, and open it here without unzipping it. The page checks the file’s fingerprint on your own computer to make sure it is the unmodified original, and then lets you choose a block (a run of recording) and a trial (one pointing movement). Nothing is uploaded: the page is set up so that it cannot open any network connection.</p>
         <input type="file" id="archive" accept=".zip,application/zip" disabled aria-describedby="source-status">
         <a href="https://ndownloader.figshare.com/files/62570998">Get an original ZIP from Figshare (38 MB)</a>
       </div>
+      <p>The invented examples are two sets of six windows with made-up wrist and muscle inputs. The points they show are model forecasts; there are no measured angles for them. If your browser cannot run the local reader, the desktop runner linked at the bottom of the page does the same job on your computer.</p>
       <div class="selectors" id="trial-controls" hidden>
         <label>Block<select id="block" disabled></select></label>
         <label>Trial<select id="trial" disabled></select></label>
@@ -56,13 +61,17 @@
             <th scope="col">After cue</th><th scope="col">Frozen motion</th><th scope="col">Motion correction</th><th scope="col">Motion + EMG</th><th scope="col" id="measured-head">Measured</th>
           </tr></thead><tbody id="values"></tbody></table>
         </details>
+        <p>How to read the chart. Wrist angle shows the three forecasts at six times after the cue and, for a recording, the measured angle as diamonds. Forecast error, available for a recording, shows each forecast minus the measured angle: zero means the forecast landed exactly on the measured angle. On both axes, positive values lie towards extension or towards the thumb. The table gives the exact numbers in degrees.</p>
       </div>
     </section>
   </div>
   <section class="study" aria-labelledby="study-title">
-    <h2 id="study-title">What changed across the study?</h2>
-    <p>The frozen motion models had a two-axis error of <strong>4.053°</strong>. Correcting their forecasts using earlier wrist motion brought the error to <strong>3.957°</strong>. Adding the paired forearm signal brought it to <strong>3.853°</strong>. Giving the same correction forearm activity from the next trial instead raised it to <strong>4.140°</strong>.</p>
-    <p>Six people supplied the training movements. Three previously evaluated development participants supplied 960 trials. Each person contributes equally to these root mean square errors. The forecasts look 250 ms ahead on the stored clock. The instruments’ physical delay remains unmeasured.</p>
+    <h2 id="study-title">Errors for three development participants</h2>
+    <p>Each number below is a root mean square error (RMSE) taken over both wrist axes together. To compute it, each miss is squared, the squares are averaged and the square root is taken, so large misses count for more than small ones. Each person counts equally. Lower is better.</p>
+    <p>The frozen motion models had an error of <strong>4.053°</strong>. Correcting their forecasts from the earlier wrist motion brought it down to <strong>3.957°</strong>. Adding the matching forearm signal brought it down a little further, to <strong>3.853°</strong>.</p>
+    <p>The last comparison is a control. The correction was given the forearm activity from the next pointing trial of the same person, in the same block and at the same time after the cue, instead of the matching one. Everything else stayed the same: the fitted weights, the earlier wrist angles and the target time. If the gain came from something general about that person’s muscles, the mismatched signal would help as much. Instead the error rose to <strong>4.140°</strong>, so the gain needs the forearm signal recorded with the same movement.</p>
+    <p>Who was tested. Six people supplied the movements used for training. The scores come from three other people, called development participants, who supplied 960 trials. Their data were used while the method was being developed and had been scored in earlier studies, so these numbers are not a final test. Six more people were set aside as a final test group and have not been examined.</p>
+    <p>The 250 ms is counted on the clock of the stored recording. The real delay of the measuring instruments was not measured, so this is a forecast along a stored recording, not a live forecast. The page itself contains only the invented example data. The recordings are the EEG-EMG-WristMotion dataset, version 3, by Perez Blanco and Anteliz Ortiz, shared under the CC BY 4.0 licence.</p>
     <p><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/wrist-forearm-transfer">Study, trained models and desktop runner</a> · <a href="https://doi.org/10.6084/m9.figshare.29666735.v3">EEG-EMG-WristMotion v3, Perez Blanco and Anteliz Ortiz</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
   </section>
 </main>
