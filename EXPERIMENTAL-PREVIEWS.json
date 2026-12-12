@@ -3203,8 +3203,8 @@
     },
     {
       "path": "benchmarks/uji-wrist-emg/SOURCE.json",
-      "bytes": 5414,
-      "sha256": "688d19632bde2ecd378e2b8eb5ea288845a6db6632a92f741784e2cb952c02be"
+      "bytes": 5591,
+      "sha256": "fe6f98a32436ee670b598ec180689a0936beec2334e1569c8f7d7c5a4201ba6a"
     },
     {
       "path": "benchmarks/uji-wrist-emg/UJI-Daily-Wrist-Browser.zip",
@@ -3583,8 +3583,8 @@
     },
     {
       "path": "benchmarks/wrist-forearm-transfer/SOURCE.json",
-      "bytes": 4742,
-      "sha256": "544343c266de7a3d7e0482332120528852df2a1635ad11c701acfb322b020075"
+      "bytes": 4920,
+      "sha256": "1250ee7aacfb80d14fa11c16bb0fd22fc926136f472767c67ab250ab22e51446"
     },
     {
       "path": "benchmarks/wrist-forearm-transfer/WristMotion-Forearm-Browser.zip",
@@ -5863,8 +5863,8 @@
     },
     {
       "path": "docs/cortical-reach/SHA256SUMS",
-      "bytes": 1018,
-      "sha256": "f8567e5940a7cb83d213eb5db5ff02650581ceebd5d13180189e6b1760557ad3"
+      "bytes": 1099,
+      "sha256": "66f7a6e8fb69861e25bc7f556f88c6c6b72a6ba1f3018f296b99ada573cc1895"
     },
     {
       "path": "docs/cortical-reach/example.js",
@@ -5873,8 +5873,8 @@
     },
     {
       "path": "docs/cortical-reach/index.html",
-      "bytes": 6460,
-      "sha256": "d1fe49f2bad8f05405f8061dd1984806660a39d31b7476520282aea291f89de3"
+      "bytes": 12920,
+      "sha256": "55dccebe533d31c0533b46f8f27fb22b9ddfb7188b8107a0f9b5217ac921314d"
     },
     {
       "path": "docs/cortical-reach/predict.js",
@@ -5895,6 +5895,11 @@
       "path": "docs/cortical-reach/style.css",
       "bytes": 3568,
       "sha256": "0a24563f3b8672f9ee188acb2ca6f51a5d1fd708ccff0bed7c02a14d6b3e8b73"
+    },
+    {
+      "path": "docs/cortical-reach/technical.html",
+      "bytes": 8325,
+      "sha256": "5d5b8ed1159f4fb327e5ad23e095c4949bb2a25ef53c56c1e7d6e3347ab6e384"
     },
     {
       "path": "docs/cortical-reach/weights.js",
@@ -6188,8 +6193,13 @@
     },
     {
       "path": "docs/daily-wrist/index.html",
-      "bytes": 6964,
-      "sha256": "d3cad9d223e6fdccbc70dc71b5b69a645bbac200a544ca3503d45eb6fbc3dbda"
+      "bytes": 11486,
+      "sha256": "306520b73cb667af74d5aefe0683c717993c9c592dd6e06f3ccd20ad2b795377"
+    },
+    {
+      "path": "docs/daily-wrist/technical.html",
+      "bytes": 8946,
+      "sha256": "b39f879aa43b46e0944c8840d393c70c14473da08b285f3525e83d0f91896d87"
     },
     {
       "path": "docs/daily-wrist/uji-engine.js",
@@ -7973,8 +7983,8 @@
     },
     {
       "path": "docs/joint-alpha/grasp-sensor/joint/balance/index.html",
-      "bytes": 6105,
-      "sha256": "e5282db7c148f0a29dcdd0dd299c071da2b43a83785a1192590a1add097eabfe"
+      "bytes": 10834,
+      "sha256": "974c56a58715966310d9ba9cc49abd03c794a7e1c1bc055920001b5c869a247f"
     },
     {
       "path": "docs/joint-alpha/grasp-sensor/joint/balance/results.json",
@@ -7982,14 +7992,24 @@
       "sha256": "9ed8ac44a292927b1a8946bf182982a1fe7a4359e450739c1690166fd546a3ce"
     },
     {
+      "path": "docs/joint-alpha/grasp-sensor/joint/balance/technical.html",
+      "bytes": 7721,
+      "sha256": "17f42f294cfb4863f01f92e220f3ad462d3f29ba05f9ea051f63af16288e4e1c"
+    },
+    {
       "path": "docs/joint-alpha/grasp-sensor/joint/index.html",
-      "bytes": 5778,
-      "sha256": "c787c4fdcc3707f5fbfe615d0278bdfc9a854f6e1085eeea052229901c4b4d20"
+      "bytes": 11375,
+      "sha256": "555212ce5e054b93938dfe0c2f0e7ca70c0a6a2a70896933d05bc3e31496208d"
     },
     {
       "path": "docs/joint-alpha/grasp-sensor/joint/results.json",
       "bytes": 47333,
       "sha256": "946109d77fc58a61778810db3f3672ea4de9ee54385fabc4af8e12c80e0abe38"
+    },
+    {
+      "path": "docs/joint-alpha/grasp-sensor/joint/technical.html",
+      "bytes": 7669,
+      "sha256": "1160f1d92b189cce3b271c221e202cea013439ca11459684935188af048d66c3"
     },
     {
       "path": "docs/joint-alpha/grasp-sensor/results.json",
@@ -8023,8 +8043,13 @@
     },
     {
       "path": "docs/joint-alpha/kuopio-lift/compare/index.html",
-      "bytes": 24985,
-      "sha256": "e3c2f4765e5ea6261a219d6ef145af7ce46619c07848f489098d5f0a8e531942"
+      "bytes": 29504,
+      "sha256": "ad6ee28867f154ab969b729f1e43cc7097ea46c09813dfe01375fa6566dd33c9"
+    },
+    {
+      "path": "docs/joint-alpha/kuopio-lift/compare/technical.html",
+      "bytes": 26831,
+      "sha256": "13fba1bbbad9925444f4e1059f3736973d81daa3da57cafba0d26b25a7de1729"
     },
     {
       "path": "docs/joint-alpha/kuopio-lift/index.html",
@@ -8518,8 +8543,8 @@
     },
     {
       "path": "docs/joint-alpha/shared-tasks/trajectory/index.html",
-      "bytes": 5118,
-      "sha256": "295e5439d8ceee89bb333774663714f48334522638c8926710b521c8d966f9d3"
+      "bytes": 8147,
+      "sha256": "8e609e2869278eb8c84cf30083c0b78cddeea1ba3d2bcfc0344713081a798705"
     },
     {
       "path": "docs/joint-alpha/shared-tasks/trajectory/reach/density/index.html",
@@ -8752,14 +8777,24 @@
       "sha256": "d8e98424c33eab63cec8e260903a6aca16201ac4058ed8877b75d53dd465e10e"
     },
     {
+      "path": "docs/joint-alpha/shared-tasks/trajectory/technical.html",
+      "bytes": 6017,
+      "sha256": "b031ddeb040490d0074d7a01b5dab27ab73335955bf898f876c9123ae40a1b79"
+    },
+    {
       "path": "docs/joint-alpha/shared-tasks/warm-start/index.html",
-      "bytes": 4702,
-      "sha256": "8858903b406747c81549a79941b3d8fea1914c8eb2a778c756721d58afaba3f2"
+      "bytes": 9611,
+      "sha256": "f61dc24721fcb05054e51df401335bed6163e51fd33e0712b0bd9d821cc5f2b0"
     },
     {
       "path": "docs/joint-alpha/shared-tasks/warm-start/results.json",
       "bytes": 151063,
       "sha256": "04c217b8f73b3727281a7de1b352802d50e4f92ab5b17a952dee0b2e91c822a9"
+    },
+    {
+      "path": "docs/joint-alpha/shared-tasks/warm-start/technical.html",
+      "bytes": 6335,
+      "sha256": "865bf46c737778878efbec122fe373c082420844319c20c111f4ee505d05807c"
     },
     {
       "path": "docs/joint-alpha/sit-to-walk/index.html",
@@ -9478,13 +9513,13 @@
     },
     {
       "path": "docs/muscle-spindle/SHA256SUMS",
-      "bytes": 944,
-      "sha256": "b39acccf1374ec1128850456569e1d10eed5c6ead71878e23dc7c907550a2309"
+      "bytes": 1025,
+      "sha256": "9e6f0943c6c5a6ceb4e041beac442dfa09a107bd4f231ed713fec2296abd03ef"
     },
     {
       "path": "docs/muscle-spindle/index.html",
-      "bytes": 6954,
-      "sha256": "48ab8d81ef33f1f3d75c245643d5479ffcf8f573df8f571294050c279e601d9e"
+      "bytes": 11764,
+      "sha256": "833fa9c8a3f166251617a1a303554f5fd5d2785741a3876f782077876e10834c"
     },
     {
       "path": "docs/muscle-spindle/models.js",
@@ -9510,6 +9545,11 @@
       "path": "docs/muscle-spindle/style.css",
       "bytes": 3911,
       "sha256": "594003579f23506150ed8bfb1c9c1d96b8dde90bfb117bb9b20e143c44d384c6"
+    },
+    {
+      "path": "docs/muscle-spindle/technical.html",
+      "bytes": 8502,
+      "sha256": "b8cb3fec83779b5deba3623a6c1ee4b50b5603a976c2a26784311c9bdd8718e4"
     },
     {
       "path": "docs/muscle-tracking-offline.zip",
@@ -15118,13 +15158,13 @@
     },
     {
       "path": "docs/reach-feedback/README.md",
-      "bytes": 2211,
-      "sha256": "93e8bdef2e5ba7b929f5177e7042713632c354dbee24906a9d33553b5710761a"
+      "bytes": 2223,
+      "sha256": "be7c80a1567066d9b4c88209dc3da7b38dd497df5cc4b418711a6ec21b908bff"
     },
     {
       "path": "docs/reach-feedback/SHA256SUMS",
-      "bytes": 1026,
-      "sha256": "9d3423e2e97173bee07b045fbde5c79358c4177ac6d31c3e28f1b9aee79fcc6d"
+      "bytes": 1107,
+      "sha256": "dc7bf0108064d02c6fef1ed176008a1214303667896bde4633ae15c192df8a91"
     },
     {
       "path": "docs/reach-feedback/examples.js",
@@ -15133,8 +15173,8 @@
     },
     {
       "path": "docs/reach-feedback/index.html",
-      "bytes": 10184,
-      "sha256": "8bbdbd1ef56404a6b71c5c5dd2941f7cea90c6caecbb51411053c3a56e1e9bb0"
+      "bytes": 14137,
+      "sha256": "0dcf9fde35bc439d26a07a255f225812d109ccbc10c5ad3829034dc07336e781"
     },
     {
       "path": "docs/reach-feedback/inference.js",
@@ -15178,8 +15218,8 @@
     },
     {
       "path": "docs/reach-feedback/one-week/SHA256SUMS",
-      "bytes": 1613,
-      "sha256": "dbb4759d85fcdf62abead02c4c43c15df6a02100442662b29a9fb95a565c9170"
+      "bytes": 1694,
+      "sha256": "e45767640d8b64d20c42b9da3258d833798fece348783d23ccac10f29a97c1de"
     },
     {
       "path": "docs/reach-feedback/one-week/examples.js",
@@ -15188,8 +15228,8 @@
     },
     {
       "path": "docs/reach-feedback/one-week/index.html",
-      "bytes": 7852,
-      "sha256": "6d26595f1382695db44d61ff005b47f5e8b746d4cbfc3616f1e665490ed8ba6a"
+      "bytes": 14604,
+      "sha256": "2385b7f34f80ff488cfcb603b35b920c9c5c598af5272f7da2d0e74bcffcd1ed"
     },
     {
       "path": "docs/reach-feedback/one-week/inference.js",
@@ -15252,6 +15292,11 @@
       "sha256": "977a2831a7ba74aa080ced0ed55f69d03e8f9d3c10777fe73747fe76e578ccd1"
     },
     {
+      "path": "docs/reach-feedback/one-week/technical.html",
+      "bytes": 9991,
+      "sha256": "5284aa10c86eb2e020a7db7ec0b7f08a13fd7217cbeeda84337883c7c9373b1a"
+    },
+    {
       "path": "docs/reach-feedback/reader.css",
       "bytes": 6506,
       "sha256": "ded3d958dd9b314e5ab2492772e67c814f7d35191afaa22ecd12104d8bbb7a36"
@@ -15265,6 +15310,11 @@
       "path": "docs/reach-feedback/results.json",
       "bytes": 11243,
       "sha256": "54016e3c71d6c5749dad31ff4d331729bc21da022d5cd9b82bb3b01b05dc4ac4"
+    },
+    {
+      "path": "docs/reach-feedback/technical.html",
+      "bytes": 11381,
+      "sha256": "469ab859a4bd08476aed02c5ed90ec727473460977a92d91da81b775e5682717"
     },
     {
       "path": "docs/reach-feedback/weights.js",
@@ -16923,8 +16973,13 @@
     },
     {
       "path": "docs/wrist-forearm/index.html",
-      "bytes": 5229,
-      "sha256": "3ef5565a0cd14289219f4440ff812df48570e9589e822768ad56a5499697b09d"
+      "bytes": 9043,
+      "sha256": "11013a1eb00f808e540219086755fafb15283833c5c6b691c46911ba6d339152"
+    },
+    {
+      "path": "docs/wrist-forearm/technical.html",
+      "bytes": 6957,
+      "sha256": "764e81e1f930fb9c993d52a6891737adbd40af8cae9876fe9f4ddd5344627bca"
     },
     {
       "path": "docs/wrist-lab-forecasts/LICENSE",
@@ -19573,8 +19628,8 @@
     },
     {
       "path": "models/cortical-reach/SHA256SUMS",
-      "bytes": 7006,
-      "sha256": "13bbf2c2c5bc8fdab8ded8716d88fecd8a5792d3c90e96dd8c162ec10174b2f0"
+      "bytes": 7094,
+      "sha256": "d4c95b4b561325a28d2282227535ce6aa26e2cdfb60a8f905851a485f3ef2944"
     },
     {
       "path": "models/cortical-reach/fit/PROTOCOL.md",
@@ -19773,8 +19828,8 @@
     },
     {
       "path": "models/cortical-reach/reader/SHA256SUMS",
-      "bytes": 1018,
-      "sha256": "9b7054e2d4cd6c61a8ea77ebeb5e7e158d65b5f9203eca3dc785e797058cf325"
+      "bytes": 1099,
+      "sha256": "beece4bc50eb44b32a215fd26b3ffb302fc96527fdd52eabfc8156e94c6edb4c"
     },
     {
       "path": "models/cortical-reach/reader/example.js",
@@ -19783,8 +19838,8 @@
     },
     {
       "path": "models/cortical-reach/reader/index.html",
-      "bytes": 6507,
-      "sha256": "2bfff5188728b79ec109c2a080fc8789bd472b001eb14b426d2c0a06cf05c3c8"
+      "bytes": 12967,
+      "sha256": "ca05d2f989d65f3e2a0506e79a293c228f39f0de62b3595edfa480e873c6299b"
     },
     {
       "path": "models/cortical-reach/reader/predict.js",
@@ -19805,6 +19860,11 @@
       "path": "models/cortical-reach/reader/style.css",
       "bytes": 3568,
       "sha256": "0a24563f3b8672f9ee188acb2ca6f51a5d1fd708ccff0bed7c02a14d6b3e8b73"
+    },
+    {
+      "path": "models/cortical-reach/reader/technical.html",
+      "bytes": 8372,
+      "sha256": "39cd69ff25cac4eb665903a32f7032f57257213575ead4a6f75bde1cbe1bbe8c"
     },
     {
       "path": "models/cortical-reach/reader/weights.js",
@@ -23788,8 +23848,8 @@
     },
     {
       "path": "models/muscle-spindle/SHA256SUMS",
-      "bytes": 12384,
-      "sha256": "897112a7f7d8e09b09c6b11918585094f36bd1f9605fb4d929327b57a9dc4bd3"
+      "bytes": 12472,
+      "sha256": "2f7f157118c97580865eb89668aec111207dfa6ec0b07aa000aca84dce38022d"
     },
     {
       "path": "models/muscle-spindle/fit/AFFERENT-FALLBACK.md",
@@ -24158,13 +24218,13 @@
     },
     {
       "path": "models/muscle-spindle/reader/SHA256SUMS",
-      "bytes": 944,
-      "sha256": "eb8d9ed719e894bd51af471cdcfb54a5d89c2736cee962e7fef1e1d3f7aeaf37"
+      "bytes": 1025,
+      "sha256": "300e54297e10d0e4c2ebe77fde50d016c39d95fec22fdc84d59ba0460e759e0e"
     },
     {
       "path": "models/muscle-spindle/reader/index.html",
-      "bytes": 6942,
-      "sha256": "f760b7d2513c75f3ceaea72a662803863e061f33c813ea0ec78db9dce7ae77b7"
+      "bytes": 11811,
+      "sha256": "9c53e47611a74520f4ca588f1eff9798bd1d18c2ba70faa46bf67e671d6083ab"
     },
     {
       "path": "models/muscle-spindle/reader/models.js",
@@ -24178,8 +24238,8 @@
     },
     {
       "path": "models/muscle-spindle/reader/reader.js",
-      "bytes": 7643,
-      "sha256": "063e677c2485f001416c5cab1dafc8fa360b32b16fafefa06e15577fbba329c3"
+      "bytes": 7762,
+      "sha256": "baa12e8cadecc8af35cad6e01c0418cbf3c76840d3421703a3560c617ee33af7"
     },
     {
       "path": "models/muscle-spindle/reader/recording.js",
@@ -24190,6 +24250,11 @@
       "path": "models/muscle-spindle/reader/style.css",
       "bytes": 3911,
       "sha256": "594003579f23506150ed8bfb1c9c1d96b8dde90bfb117bb9b20e143c44d384c6"
+    },
+    {
+      "path": "models/muscle-spindle/reader/technical.html",
+      "bytes": 8549,
+      "sha256": "7544573103367655b505ffbe649b01fe170cfe4437673e9ffa4703ae78252801"
     },
     {
       "path": "models/muscle-spindle/score/AUXILIARY.md",
@@ -29908,8 +29973,8 @@
     },
     {
       "path": "models/reach-feedback-week/SHA256SUMS",
-      "bytes": 9250,
-      "sha256": "38fa8c96b46d150ade11dbff98d6da64f0ca18e06f5405985f022b4bdee98434"
+      "bytes": 9338,
+      "sha256": "917474f9dc906cb45eff51cbf7f993128ab27c9e96900c83035ba9bf0c5c31e9"
     },
     {
       "path": "models/reach-feedback-week/cases/case-1.npz",
@@ -30293,8 +30358,8 @@
     },
     {
       "path": "models/reach-feedback-week/reader/SHA256SUMS",
-      "bytes": 1613,
-      "sha256": "c9425381013b52e1d9b3ff37102ff434dfa15bbdac5925b4a8d56e3e213de486"
+      "bytes": 1694,
+      "sha256": "e45767640d8b64d20c42b9da3258d833798fece348783d23ccac10f29a97c1de"
     },
     {
       "path": "models/reach-feedback-week/reader/examples.js",
@@ -30303,8 +30368,8 @@
     },
     {
       "path": "models/reach-feedback-week/reader/index.html",
-      "bytes": 7796,
-      "sha256": "1adef847fe37b0050ce2ce11565b575227b8bd05fc5f588f004f69680671023f"
+      "bytes": 14604,
+      "sha256": "2385b7f34f80ff488cfcb603b35b920c9c5c598af5272f7da2d0e74bcffcd1ed"
     },
     {
       "path": "models/reach-feedback-week/reader/inference.js",
@@ -30365,6 +30430,11 @@
       "path": "models/reach-feedback-week/reader/scores.js",
       "bytes": 4389,
       "sha256": "977a2831a7ba74aa080ced0ed55f69d03e8f9d3c10777fe73747fe76e578ccd1"
+    },
+    {
+      "path": "models/reach-feedback-week/reader/technical.html",
+      "bytes": 9991,
+      "sha256": "5284aa10c86eb2e020a7db7ec0b7f08a13fd7217cbeeda84337883c7c9373b1a"
     },
     {
       "path": "models/reach-feedback-week/reference-digests.json",
@@ -30448,8 +30518,8 @@
     },
     {
       "path": "models/reach-feedback/SHA256SUMS",
-      "bytes": 12745,
-      "sha256": "c51ee4ff342be72a2d0ebb1970bd12a8b4482bd01db00181f95daf8e8e2dcd2a"
+      "bytes": 12833,
+      "sha256": "0c575884ea979e3660b3ce547ef88b264a0b6403a835d24f2d43e3c653c3c61d"
     },
     {
       "path": "models/reach-feedback/check_examples.py",
@@ -30953,13 +31023,13 @@
     },
     {
       "path": "models/reach-feedback/reader/README.md",
-      "bytes": 2211,
-      "sha256": "93e8bdef2e5ba7b929f5177e7042713632c354dbee24906a9d33553b5710761a"
+      "bytes": 2223,
+      "sha256": "be7c80a1567066d9b4c88209dc3da7b38dd497df5cc4b418711a6ec21b908bff"
     },
     {
       "path": "models/reach-feedback/reader/SHA256SUMS",
-      "bytes": 1026,
-      "sha256": "0e0dd732375e7e9fe0a76d8e41f855225ac2cf0e84859279ff8fae7a90c93b0d"
+      "bytes": 1107,
+      "sha256": "dc7bf0108064d02c6fef1ed176008a1214303667896bde4633ae15c192df8a91"
     },
     {
       "path": "models/reach-feedback/reader/examples.js",
@@ -30968,8 +31038,8 @@
     },
     {
       "path": "models/reach-feedback/reader/index.html",
-      "bytes": 10123,
-      "sha256": "be5f3ccf23d0197f07246e3b24752d9958d270d39e891b9a3b8fe5b1f9ba8028"
+      "bytes": 14137,
+      "sha256": "0dcf9fde35bc439d26a07a255f225812d109ccbc10c5ad3829034dc07336e781"
     },
     {
       "path": "models/reach-feedback/reader/inference.js",
@@ -30979,7 +31049,7 @@
     {
       "path": "models/reach-feedback/reader/reader.css",
       "bytes": 6506,
-      "sha256": "a64c3a0ec3b42ef6ea9cef58312f0f77a8a1cba6bb98099af403b7939ff942b7"
+      "sha256": "ded3d958dd9b314e5ab2492772e67c814f7d35191afaa22ecd12104d8bbb7a36"
     },
     {
       "path": "models/reach-feedback/reader/reader.js",
@@ -30990,6 +31060,11 @@
       "path": "models/reach-feedback/reader/results.json",
       "bytes": 11243,
       "sha256": "54016e3c71d6c5749dad31ff4d331729bc21da022d5cd9b82bb3b01b05dc4ac4"
+    },
+    {
+      "path": "models/reach-feedback/reader/technical.html",
+      "bytes": 11381,
+      "sha256": "469ab859a4bd08476aed02c5ed90ec727473460977a92d91da81b775e5682717"
     },
     {
       "path": "models/reach-feedback/reader/weights.js",
@@ -34468,19 +34543,63 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "4c893bbcf23d833f70c980a928f10ad2a1d693d3",
+  "previous_public_commit": "eb1f2c164eb595fc88e3e27192c2d570f2c42be6",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
     "refreshed_paths": [
-      "docs/projects/index.html",
-      "docs/projects/technical.html"
+      "benchmarks/uji-wrist-emg/SOURCE.json",
+      "benchmarks/wrist-forearm-transfer/SOURCE.json",
+      "docs/cortical-reach/SHA256SUMS",
+      "docs/cortical-reach/index.html",
+      "docs/cortical-reach/technical.html",
+      "docs/daily-wrist/index.html",
+      "docs/daily-wrist/technical.html",
+      "docs/joint-alpha/grasp-sensor/joint/balance/index.html",
+      "docs/joint-alpha/grasp-sensor/joint/balance/technical.html",
+      "docs/joint-alpha/grasp-sensor/joint/index.html",
+      "docs/joint-alpha/grasp-sensor/joint/technical.html",
+      "docs/joint-alpha/kuopio-lift/compare/index.html",
+      "docs/joint-alpha/kuopio-lift/compare/technical.html",
+      "docs/joint-alpha/shared-tasks/trajectory/index.html",
+      "docs/joint-alpha/shared-tasks/trajectory/technical.html",
+      "docs/joint-alpha/shared-tasks/warm-start/index.html",
+      "docs/joint-alpha/shared-tasks/warm-start/technical.html",
+      "docs/muscle-spindle/SHA256SUMS",
+      "docs/muscle-spindle/index.html",
+      "docs/muscle-spindle/technical.html",
+      "docs/reach-feedback/README.md",
+      "docs/reach-feedback/SHA256SUMS",
+      "docs/reach-feedback/index.html",
+      "docs/reach-feedback/one-week/SHA256SUMS",
+      "docs/reach-feedback/one-week/index.html",
+      "docs/reach-feedback/one-week/technical.html",
+      "docs/reach-feedback/technical.html",
+      "docs/wrist-forearm/index.html",
+      "docs/wrist-forearm/technical.html",
+      "models/cortical-reach/SHA256SUMS",
+      "models/cortical-reach/reader/SHA256SUMS",
+      "models/cortical-reach/reader/index.html",
+      "models/cortical-reach/reader/technical.html",
+      "models/muscle-spindle/SHA256SUMS",
+      "models/muscle-spindle/reader/SHA256SUMS",
+      "models/muscle-spindle/reader/index.html",
+      "models/muscle-spindle/reader/reader.js",
+      "models/muscle-spindle/reader/technical.html",
+      "models/reach-feedback-week/SHA256SUMS",
+      "models/reach-feedback-week/reader/SHA256SUMS",
+      "models/reach-feedback-week/reader/index.html",
+      "models/reach-feedback-week/reader/technical.html",
+      "models/reach-feedback/SHA256SUMS",
+      "models/reach-feedback/reader/README.md",
+      "models/reach-feedback/reader/SHA256SUMS",
+      "models/reach-feedback/reader/index.html",
+      "models/reach-feedback/reader/reader.css",
+      "models/reach-feedback/reader/technical.html"
     ],
     "preserved_other_rows": true,
     "latest_change_paths": [
-      "EXPERIMENTAL-PREVIEWS.json",
-      "docs/projects/index.html",
-      "docs/projects/technical.html"
+      "EXPERIMENTAL-PREVIEWS.json"
     ]
   },
   "paper_content": {
