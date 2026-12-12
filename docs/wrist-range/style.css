@@ -20,3 +20,38 @@ h1,h2,dt,dd,summary,header{overflow-wrap:anywhere} select{max-width:100%}
 @container (max-width:34rem){.ranges li{grid-template-columns:1fr auto;gap:.25rem .6rem}.rail{grid-area:2/1/3/3;margin:.8rem .4rem}.rail:before{height:1.65rem}}
 @container (max-width:18rem){.ranges li{display:block}.rail{display:block;margin:1rem .5rem}.reading{text-align:left}.reading small{display:inline;margin-inline-start:.6rem}}
 @media(forced-colors:active){.rail,.rail i,.rail:after{forced-color-adjust:none;background:CanvasText}.rail:before{border-color:LinkText}}
+
+/* Let long names wrap. The browser still handles the entire select and menu. */
+.wrist-choice {display:contents}
+@supports selector(select:has(option:checked)) {
+  .controls {container-type:inline-size}
+  @container (max-width:21rem) {
+    .wrist-choice:has(option:checked) {
+      display:grid; grid-template-columns:minmax(0,1fr); margin-bottom:.65rem;
+    }
+    .wrist-choice:has(option:checked) select {
+      grid-area:1/1; margin:0; height:100%; min-width:0;
+    }
+    .wrist-choice:has(option:checked) .choice-label {
+      grid-area:1/1; z-index:1; pointer-events:none; user-select:none;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:.45em; padding:.5em .55em; min-height:2.75rem;
+      line-height:1.3; overflow-wrap:anywhere;
+      background:#fffef8; border:1px solid #788e80; border-radius:3px;
+    }
+    .choice-label::after {
+      content:""; flex:none; width:.4em; height:.4em; margin:0 .12em .16em;
+      border:solid currentColor; border-width:0 .1em .1em 0; transform:rotate(45deg);
+    }
+    .wrist-choice select:disabled + .choice-label {color:GrayText}
+    .choice-label > span {display:none}
+    select:has(option[value="reach"]:checked) + .choice-label [data-choice="reach"],
+    select:has(option[value="turn"]:checked) + .choice-label [data-choice="turn"],
+    select:has(option[value="slow"]:checked) + .choice-label [data-choice="slow"],
+    select:has(option[value="custom"]:checked) + .choice-label [data-choice="custom"],
+    select:has(option[value="motion"]:checked) + .choice-label [data-choice="motion"],
+    select:has(option[value="constant"]:checked) + .choice-label [data-choice="constant"],
+    select:has(option[value="speed"]:checked) + .choice-label [data-choice="speed"],
+    select:has(option[value="dense_motion"]:checked) + .choice-label [data-choice="dense_motion"] {display:block}
+  }
+}

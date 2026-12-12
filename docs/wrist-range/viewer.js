@@ -13,9 +13,10 @@ function draw() {
   const canvas = byId("plot"), ctx = canvas.getContext("2d");
   if (!ctx) return;
   const {width:w,height:h} = canvas.getBoundingClientRect();
-  if (!w || !h) return;
   const dpr=window.devicePixelRatio || 1;
   canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+  // Resizing clears the previous plot. Wait for space inside the chart margins.
+  if (w<=48 || h<=50) return;
   ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
   // Keep both axes at the same physical scale. Use every circle method for the
   // bounds so a method switch never appears to move the plotted wrist.
@@ -42,29 +43,82 @@ function draw() {
 }
 function update() {
   estimate=wristModel.forecast(path,byId("estimate").value);
-  byId("position").textContent=estimate.endpoint.map(x=>x.toFixed(2)).join(", ")+" mm";
+  byId("position").textContent=estimate.endpoint.map(x=>x.toFixed(2).replace(/^-0\.00$/,"0.00")).join(", ")+" mm";
   byId("radius").textContent=estimate.radius.toFixed(2)+" mm";
   const select=byId("path");
   byId("plot-title").textContent=select.selectedOptions[0].textContent;
-  byId("sample").textContent=select.value==="custom"?"Entered path":"Invented path";
   for (const row of document.querySelectorAll("#observed [data-method]")) {
     const hide = row.dataset.method !== byId("estimate").value;
     if (row.hidden !== hide) row.hidden = hide;
   }
   draw();
 }
-function populate(){byId("coordinates").value=path.map(p=>p.join(", ")).join("\n");}
-byId("path").addEventListener("change",e=>{path=e.target.value==="custom"?customPath:examples[e.target.value];populate();byId("message").textContent="";update();});
+const coordinates=byId("coordinates"), message=byId("message"), sample=byId("sample");
+coordinates.setAttribute("aria-describedby","message");
+byId("plot").setAttribute("aria-describedby","plot-title sample legend numbers");
+let plottedText;
+function feedback(error="") {
+  const entered=byId("path").value==="custom", edited=coordinates.value!==plottedText;
+  const source=entered?"Entered path":"Invented path";
+  const label=source+(error?" · Invalid edits not plotted":edited?" · Edits not plotted":"");
+  const note=error?error+" The plot still uses the previous positions.":
+    edited?"Choose “Plot these positions” to apply your edits.":
+    entered?"Showing the entered positions.":"";
+  if (sample.textContent!==label) sample.textContent=label;
+  if (message.textContent!==note) message.textContent=note;
+  if (error) coordinates.setAttribute("aria-invalid","true");
+  else coordinates.removeAttribute("aria-invalid");
+}
+function populate(keepText=false){
+  plottedText=path.map(p=>p.join(", ")).join("\n");
+  if (!keepText) coordinates.value=plottedText;
+  else if (coordinates.value!==plottedText) byId("editor").open=true;
+  feedback();
+}
+coordinates.addEventListener("input",()=>feedback());
+byId("path").addEventListener("change",e=>{path=e.target.value==="custom"?customPath:examples[e.target.value];populate();update();});
 byId("estimate").addEventListener("change",update);
 byId("apply").addEventListener("click",()=>{
+  const candidate=coordinates.value.trim().split(/\r?\n/).map(line=>line.trim().split(/\s*,\s*|\s+/).map(cell=>cell.length?Number(cell):NaN));
   try {
-    const candidate=byId("coordinates").value.trim().split(/\r?\n/).map(line=>line.trim().split(/\s*,\s*|\s+/).map(cell=>cell.length?Number(cell):NaN));
     for(const method of wristModel.methods)wristModel.forecast(candidate,method);
-    customPath=candidate;path=customPath;byId("path").querySelector('[value="custom"]').hidden=false;byId("path").value="custom";
-    update();byId("message").textContent="Showing the entered positions.";
-  } catch(error) {byId("message").textContent=error.message;}
+  } catch(error) {
+    feedback(error.message);
+    // Reveal a clipped response once, leaving room for the Plot button's focus ring.
+    const view=window.visualViewport, height=view?.height ?? window.innerHeight;
+    if (height>0) {
+      const top=view?.offsetTop ?? 0;
+      const hidden=message.getBoundingClientRect().bottom-top-height;
+      const room=Math.floor(byId("apply").getBoundingClientRect().top-top-8);
+      if (hidden>0 && room>0) window.scrollBy({top:Math.min(Math.ceil(hidden)+8,room),behavior:"instant"});
+    }
+    return;
+  }
+  customPath=candidate;path=customPath;byId("path").querySelector('[value="custom"]').hidden=false;byId("path").value="custom";
+  plottedText=coordinates.value;
+  update();feedback();
 });
-populate();update();if(typeof ResizeObserver==="function")new ResizeObserver(draw).observe(byId("plot"));else window.addEventListener("resize",draw);
+// A new document can recover form values without recovering the accepted path.
+// A restored draft still needs Plot. Leave a cached, live document alone.
+function restoreControls(first=false){
+  const choice=byId("path");
+  if (!examples[choice.value]) choice.value="reach";
+  path=examples[choice.value];
+  populate(!first || coordinates.value!=="");
+  update();
+}
+restoreControls(true);
+const initialMethod=byId("estimate").value;
+window.addEventListener("pageshow",event=>{
+  if (event.persisted) return;
+  // Native form restoration can finish later in the history traversal.
+  requestAnimationFrame(()=>{
+    if (customPath || coordinates.hasAttribute("aria-invalid")) return;
+    if (path!==examples[byId("path").value] || initialMethod!==byId("estimate").value ||
+        coordinates.value!==plottedText) restoreControls();
+  });
+},{once:true});
+if(typeof ResizeObserver==="function")new ResizeObserver(draw).observe(byId("plot"));else window.addEventListener("resize",draw);
 
 }
 try {

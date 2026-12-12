@@ -9532,6 +9532,91 @@
       "sha256": "1182d99f78489fba4263e60f2f5555b370fc7b14a44955fc39add09cb9f99325"
     },
     {
+      "path": "docs/wrist-range/LICENSE",
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "docs/wrist-range/NeuroTranslate-wrist-range.zip",
+      "bytes": 60240,
+      "sha256": "ad50cf0ceb3b0ff55829ecddca1b2c3530d14a3b846f8a287fbc56ec25dd14d4"
+    },
+    {
+      "path": "docs/wrist-range/NeuroTranslate-wrist-range.zip.sha256",
+      "bytes": 97,
+      "sha256": "abfc7cc5ce31329a20b11011c280b237d4d0a11c7bce140b91c6733489cebe67"
+    },
+    {
+      "path": "docs/wrist-range/Open on Linux.sh",
+      "bytes": 228,
+      "sha256": "4cb0cb5198ccfae59f866e9105b675a46fd0c77dca4c73e78505727ebfefcba9"
+    },
+    {
+      "path": "docs/wrist-range/Open on Windows.cmd",
+      "bytes": 39,
+      "sha256": "0edbd8f5b22789c3f11971244871f1b36e23f9e710fdc8b25ca6429165ec81be"
+    },
+    {
+      "path": "docs/wrist-range/Open on macOS.command",
+      "bytes": 107,
+      "sha256": "e610b27f33bdc728bb7dc48e1483cebc5fce2dc54a81f79f6845375b944ef012"
+    },
+    {
+      "path": "docs/wrist-range/START.txt",
+      "bytes": 1013,
+      "sha256": "5aaffa4f9378f1f41ce691a6ea9eaa3de4855ea4abd6708ae7f1e3497fb1d6af"
+    },
+    {
+      "path": "docs/wrist-range/agent-resources.json",
+      "bytes": 1295,
+      "sha256": "4bdcaadc4bae057a07725fa68c1fe943a2dbd8c41475af13c95b57517e958d64"
+    },
+    {
+      "path": "docs/wrist-range/credits.html",
+      "bytes": 2111,
+      "sha256": "64f921983193cb291fbdd950920c5060f7a6c498b34213b0a7f91592d95c5bc5"
+    },
+    {
+      "path": "docs/wrist-range/index.html",
+      "bytes": 9172,
+      "sha256": "277c82b7dfe87aa0357d4baa75f9d30c9d9969e25857d0a2ad4869db938b97c7"
+    },
+    {
+      "path": "docs/wrist-range/results.json",
+      "bytes": 247498,
+      "sha256": "f3a2271899ef138f938f6a1f4c2411d1ed6d02bbadd4e97ec9c2d3e9539e4651"
+    },
+    {
+      "path": "docs/wrist-range/simple.html",
+      "bytes": 9404,
+      "sha256": "aeefeeebacf6246d3b9a19f28a51304ac19616bb32411585defd05e3317c6318"
+    },
+    {
+      "path": "docs/wrist-range/style.css",
+      "bytes": 8003,
+      "sha256": "7b66b8c4c1b1f0bbafb76398fee523d508708d19aa917701f591623da22d9c59"
+    },
+    {
+      "path": "docs/wrist-range/technical.html",
+      "bytes": 11079,
+      "sha256": "852e2503ee19784c761caf3ac19a260404a4a5375aa75f64c38b49c68d46f6b9"
+    },
+    {
+      "path": "docs/wrist-range/viewer.js",
+      "bytes": 7200,
+      "sha256": "c555da646c206cb4fea64b960e15c89b62950a6645b611364feb28a2a180d674"
+    },
+    {
+      "path": "docs/wrist-range/wrist-forecast.js",
+      "bytes": 2306,
+      "sha256": "725ef2fa3fd1a5961d7ebd1e553e9f40f54aa6a4f098d3487801b72d5081550c"
+    },
+    {
+      "path": "docs/wrist-range/wrist-weights.js",
+      "bytes": 4764,
+      "sha256": "d5f29fa0d131f31cacdc403a610cb42cee1240cb4d28a211fd208629c65d2da5"
+    },
+    {
       "path": "docs/wrist-replay/index.html",
       "bytes": 6044,
       "sha256": "870be7bbe20f1935b0e479d22c46bf59c936e38d5e1e9648396b9f7c08f34e04"
@@ -22483,7 +22568,7 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "9c8d4c9641b7b8d9d4c37aa34b09e7955c265f42",
+  "previous_public_commit": "c9c203b4b07494d120e1c6d752ad676a10fe03d5",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
@@ -22664,21 +22749,11 @@
     "preserved_other_rows": true,
     "latest_change_paths": [
       "EXPERIMENTAL-PREVIEWS.json",
-      "LAUNCHERS.md",
-      "README.md",
-      "docs/camera-motion/demo.mjs",
-      "docs/camera-motion/index.html",
-      "docs/camera-motion/motion.css",
-      "docs/camera-motion/plot.mjs",
-      "docs/camera-motion/simple.html",
-      "docs/camera-motion/technical.html",
-      "docs/camera-motion/view-controls.mjs",
-      "models/README.md",
-      "models/camera-motion/README.md",
-      "models/camera-motion/SIMPLE.md",
-      "models/camera-motion/TECHNICAL.md",
-      "tools/front-pages/templates/LAUNCHERS.md",
-      "tools/front-pages/templates/README.md"
+      "docs/wrist-range/NeuroTranslate-wrist-range.zip",
+      "docs/wrist-range/NeuroTranslate-wrist-range.zip.sha256",
+      "docs/wrist-range/index.html",
+      "docs/wrist-range/style.css",
+      "docs/wrist-range/viewer.js"
     ]
   },
   "paper_content": {

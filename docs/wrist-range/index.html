@@ -26,9 +26,9 @@
 </section>
 <section class="controls" aria-label="Forecast controls">
 <label for="path">Wrist path</label>
-<select disabled id="path"><option value="reach">Reaching straight ahead</option><option value="turn">Turning during a reach</option><option value="slow">Slowing to a stop</option><option value="custom" hidden>Entered positions</option></select>
+<div class="wrist-choice"><select disabled id="path"><option value="reach">Reaching straight ahead</option><option value="turn">Turning during a reach</option><option value="slow">Slowing to a stop</option><option value="custom" hidden>Entered positions</option></select><span class="choice-label" aria-hidden="true" hidden><span data-choice="reach">Reaching straight ahead</span><span data-choice="turn">Turning during a reach</span><span data-choice="slow">Slowing to a stop</span><span data-choice="custom">Entered positions</span></span></div>
 <label for="estimate">Estimate the radius using</label>
-<select disabled id="estimate"><option value="motion">Ten earlier positions</option><option value="constant">One fixed radius</option><option value="speed">Last 20 ms of travel</option><option value="dense_motion">Positions, trained on more examples</option></select>
+<div class="wrist-choice"><select disabled id="estimate"><option value="motion">Ten earlier positions</option><option value="constant">One fixed radius</option><option value="speed">Last 20 ms of travel</option><option value="dense_motion">Positions, trained on more examples</option></select><span class="choice-label" aria-hidden="true" hidden><span data-choice="motion">Ten earlier positions</span><span data-choice="constant">One fixed radius</span><span data-choice="speed">Last 20 ms of travel</span><span data-choice="dense_motion">Positions, trained on more examples</span></span></div>
 <p>The circle aims to contain the measured wrist position at 80% of forecast times. Changing the radius method keeps the predicted position fixed.</p>
 <details id="editor"><summary>Enter your own positions</summary>
 <label for="coordinates">Eleven X, Y pairs in millimetres, one per line, 20 ms apart. End with the current position.</label>
