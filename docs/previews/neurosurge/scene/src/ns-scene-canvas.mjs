@@ -646,6 +646,18 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
     }
     rgba.set(cachedBackground.data);
   }
+  // The player and reflection share geometry, but can use different
+  // triangle budgets. Remember the surface drawn for each arm mesh.
+  const armDraws = mobile ? new WeakMap() : null;
+  function armTriangles(mesh) {
+    const draw = armDraws.get(mesh);
+    if (!draw || draw.geometry !== mesh.geometry) return null;
+    const top = draw.top;
+    // Return indices into the live position buffer, so a flexed muscle
+    // still uses the current pose. Cache indices only, never positions.
+    if (!top.sourceIndices) top.sourceIndices = top.triangles.map(i => top.vertices[i]);
+    return top.sourceIndices;
+  }
   function drawRange(mesh, g, mat, start, count, tint, pxSize) {
     corticalPass =
       mesh.name === 'brain glass (every piece, one draw)' ||
@@ -708,6 +720,10 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
       rc.count = count;
       rc.cells = cells;
       rc.top = top;
+    }
+    if (armDraws && mesh.userData.nsArmSurface) {
+      const prev = armDraws.get(mesh);
+      if (!prev || prev.top !== top || prev.geometry !== g) armDraws.set(mesh, {geometry:g, top});
     }
     reserve(top.vertices.length);
     projectVertices(mesh, g, top.vertices, deformed);
@@ -1148,6 +1164,7 @@ export function createCanvasSceneRenderer({ THREE, canvas }) {
   }
   const api = {
     isCanvasSceneRenderer: true,
+    armTriangles: mobile ? armTriangles : null,
     domElement: screen,
     capabilities,
     info,

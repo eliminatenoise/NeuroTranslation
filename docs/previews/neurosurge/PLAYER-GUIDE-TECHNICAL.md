@@ -190,7 +190,7 @@ The operating theatre has tiled walls, round observation windows, a surgical lam
 
 Press **E** to switch between first person and the outside view. Each view has its own fixed camera position. Bringing the hand closer increases its apparent size in first person. In the outside view, depth alone does not change the projected size. The information cards and limb buttons use the space available on the screen.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-hand-in-view-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-hand-in-view-20261212/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-touch-surface-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-touch-surface-20261212/NeuroSurge-Full.zip)
 
 ## Input and movement
 
@@ -231,6 +231,12 @@ On the compact touch layout, swipe up in the status panel near the top of the sc
 To skip the current lesson, tap Skip step on the card, or open Pause, choose View tutorial, then tap Skip step.
 
 Vertical aim raises or lowers the selected limb at the shoulder or hip, within its available joint range. Press E to switch between first person and the outside view. A click on your own named muscle selects its limb and issues one mapped action. A click on a motor area or a mirror muscle issues the action while preserving the selected limb. The linked sites show the simulated movement.
+
+An ordinary tap on your own hand selects the arm. A tap on a muscle also triggers its mapped contraction. The game uses the first point of contact. Where two fingers overlap, the nearer surface takes the tap. Rotate the hand to expose the other finger.
+
+The game sums the lengths of the movements during a press. A total of 5 CSS pixels starts a drag. Release below that threshold to tap. The threshold uses page coordinates, so it stays at 5 CSS pixels when the device draws more than one physical pixel per CSS pixel.
+
+On a phone or tablet using software graphics, the game tests the simplified triangles it draws for the left arm and its reflection. The two views can use different levels of detail.
 
 Manual elbow flexion is limited to 150° and knee flexion to 140° in both editions. Angles are measured from straight. The available bend depends on the pose, including the hip angle. Camera tracking uses its own limits. [CDC joint range of motion study](https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index_1704899060.html)
 

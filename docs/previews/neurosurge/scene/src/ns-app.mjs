@@ -10598,7 +10598,7 @@ export function start(params = {}) {
         // (a hand or foot has few muscles of its own: the forearm or shank, where its movers lie, lights with it)
         if (keyed) glows.push({ limb: chosenLimb(), part: 'end', level: G.keys }, { limb: chosenLimb(), part: 'lower', level: G.keys * G.lowerShare });
         if (simState.activity && simState.activity.graspHold === true) glows.push(...spaceGripGlows(1, G));
-        if (cs.drag && cs.drag.target === 'limb' && cs.drag.binding && cs.drag.binding.limb) glows.push({ limb: cs.drag.binding.limb, part: 'all', level: G.drag });
+        if (limbTurning() && cs.drag.binding?.limb) glows.push({ limb: cs.drag.binding.limb, part: 'all', level: G.drag });
         const key = glows.map(g => `${g.limb}:${g.part}:${Math.round(g.level * 24)}`).join('|');
         if (key !== controlGlowKey) { controlGlowKey = key; try { callScene('setPartGlows', glows); } catch { /* a mark only */ } }
       }
@@ -10690,8 +10690,11 @@ export function start(params = {}) {
       };
       /** Nothing is carried or moved by the hold while Space holds the brain or the mirror body or a press-and-drag is
        * under way (the keys then move the held thing; the drag turns what was pressed). */
+      // A limb is a possible drag target from pointer-down. Until the
+      // controls commit a turn, keep its wrist and joint aim anchored.
+      const limbTurning = () => cs.drag?.target === 'limb' && cs.drag.turning === true;
       const holdBusy = () => Boolean((simState.objectCarry && simState.objectCarry.held) || (simState.activity && simState.activity.brainGrab && simState.activity.brainGrab.active)
-        || (cs.drag && cs.drag.target !== null && cs.drag.target !== undefined));
+        || (cs.drag?.target === 'limb' ? limbTurning() : cs.drag?.target != null));
       /** The chosen limb's points in the world (m): end (the point the solve moves: the hand's middle, the ankle), frame
        * (the point the view keeps in place: the wrist, the ankle), root (the shoulder or hip joint), and for a body limb
        * endMm (drawn mm). o: the frame's output to read the left arm from (default: the last drawn one). null: not ready. */
@@ -11351,7 +11354,7 @@ export function start(params = {}) {
         let J = out && out.bodyJointTargets; // (LIMBS5 pass 3: read again after HOLD_BODY keyCarry's keeping of the end)
         // Taken up afresh: a new limb, a drag on it, or its joints changed by anything but the hold (a movement switched
         // on from the brain, the limb turn, Reset body): the hold then starts from where the limb's end is now.
-        const dragged = Boolean(cs.drag && cs.drag.target === 'limb' && cs.drag.binding && cs.drag.binding.limb === limb);
+        const dragged = Boolean(limbTurning() && cs.drag.binding?.limb === limb);
         const others = Boolean(c && limbHold && limbHold.joints && J && c.joints.some(id => Math.abs((Number.isFinite(J[id]) ? J[id] : 0) - limbHold.joints[id]) > 0.02));
         // (update 66, HOLD_BODY: an arm newly chosen while your trunk is not at rest is taken up when the trunk is at rest:
         // its shoulder rides on the trunk, and until then it rides with your body, as an arm not chosen does)
@@ -12384,7 +12387,7 @@ export function start(params = {}) {
         const look = { yaw: cs.yaw, pitch: cs.pitch };
         const keys = controlsApi.axes(cs), keyed = Boolean(keys && (keys.x || keys.z));
         const busy = Boolean(limbGrasp || (simState.objectCarry && simState.objectCarry.held) || (simState.activity && simState.activity.brainGrab && simState.activity.brainGrab.active));
-        const dragged = Boolean(cs.drag && cs.drag.target === 'limb' && cs.drag.binding && cs.drag.binding.limb === limbLatch);
+        const dragged = Boolean(limbTurning() && cs.drag.binding?.limb === limbLatch);
         if (keyed || dragged || busy || !latchLook) latchLook = look; // moved now (or waiting behind a Space hold): counted from here
         else if (!LIMB_KEYS.on) { setLimbLatch(NsGrasp.limbLatchAfter(limbLatch, { type: 'look', awayDeg: NsGrasp.lookAwayDeg(latchLook, look) })); if (!limbLatch) return; }
         if (!keyed || busy || !canSolveLimbs()) { latchKeys = null; return; }
@@ -14625,7 +14628,7 @@ export function start(params = {}) {
         }
 
         // a held or turned own limb moves (its pose is checked with the rest of the body's below).
-        let turningLimb = cs.drag?.binding?.limb || null;
+        let turningLimb = limbTurning() ? cs.drag.binding?.limb || null : null;
         if (live) {
           guardMirror(now);
           guardBrain(prevSim, out, now);

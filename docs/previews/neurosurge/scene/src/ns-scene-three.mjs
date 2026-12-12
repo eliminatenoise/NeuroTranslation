@@ -6116,8 +6116,10 @@ export function createScene({
         if (Number.isFinite(pad) && rawRay.intersectsBox(rawLiveBox) === false) return undefined;
       }
     }
-    const P = pos.array, index = geometry.index, I = index ? index.array : null, drawRange = geometry.drawRange;
-    const start = Math.max(0, drawRange.start), end = Math.min(index ? index.count : pos.count, drawRange.start + drawRange.count);
+    const display = renderer.armTriangles && this.userData.nsArmSurface ? renderer.armTriangles(this) : null;
+    const P = pos.array, index = geometry.index, I = display ?? index?.array, drawRange = geometry.drawRange;
+    const start = display ? 0 : Math.max(0, drawRange.start);
+    const end = display ? display.length : Math.min(index ? index.count : pos.count, drawRange.start + drawRange.count);
     const back = material.side === THREE.BackSide, cull = back || material.side === THREE.FrontSide;
     const ox = rawRay.origin.x, oy = rawRay.origin.y, oz = rawRay.origin.z, dx = rawRay.direction.x, dy = rawRay.direction.y, dz = rawRay.direction.z;
     const rayOriginW = raycasterIn.ray.origin, near = raycasterIn.near, far = raycasterIn.far;
@@ -6152,6 +6154,9 @@ export function createScene({
     return undefined;
   }
   function treeRaycast(raycasterIn, intersects) {
+    // The acceleration tree describes the original mesh. In the phone
+    // software renderer the arm bones use the smaller drawn index instead.
+    if (renderer.armTriangles && this.userData.nsArmSurface) return rawRaycast.call(this, raycasterIn, intersects);
     const geometry = this.geometry, material = this.material;
     if (pickStale.size > 0) {
       const live = geometry && geometry.attributes && geometry.attributes.position;
@@ -7889,6 +7894,7 @@ export function createScene({
       tw.name = `mirror image: ${mesh.name}`;
       tw.matrixAutoUpdate = false;
       mirrorArmGroup.add(tw);
+      mesh.userData.nsArmSurface = tw.userData.nsArmSurface = true;
       mesh.userData.nsMirrorTwin = tw;
       fastPick(mesh); fastPick(tw); // R558: arm bones are rigid (the skinned arm muscles are not, and keep Three's test)
       { const g = outlineGroupForArmSegment(b.segment); outline.register(mesh, { group: g }); outline.register(tw, { group: g, mirror: true }); }
@@ -7941,6 +7947,7 @@ export function createScene({
       tw.matrixAutoUpdate = false;
       mesh.raycast = rawRaycast; tw.raycast = rawRaycast; // R558 (P2): Three's test in a typed loop (vertices move)
       mirrorArmGroup.add(tw);
+      mesh.userData.nsArmSurface = tw.userData.nsArmSurface = true;
       mesh.userData.nsMirrorTwin = tw;
 
       // outlineGroupForShares: a forearm muscle with long finger tendons stays forearm).

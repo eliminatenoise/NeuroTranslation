@@ -48,6 +48,12 @@ Press C to open the motion recorder. For live movement, choose Start camera and 
 
 Play starts in first person, with the backs of the hands and the tops of the feet visible. Move the pointer to look around from the same spot above your body. Press **E** for the outside view and again to return. Click one of your muscles to select its limb and activate that muscle. Clicking the mirror body or motor strip activates the movement and keeps your limb selection.
 
+Tap a bone on your own hand to select that arm. Tap a muscle there to select the arm and make the muscle contract. For an ordinary tap, the game uses the spot you first touched. Turn your hand if one finger hides another.
+
+The game adds up how far your finger moves across the screen. At 5 CSS pixels of travel, the tap becomes a drag. Lift before then to tap. CSS pixels measure distance on the page. A phone can draw several tiny dots in one CSS pixel.
+
+If your phone or tablet uses software graphics, the game draws a simpler left arm. It checks your tap against the shapes you see, both on that arm and in its reflection.
+
 Press Space to close both hands and both sets of toes. A short tap keeps your grip. Press again and release to let go. If you hold the first press, you let go when you release it. Tap twice to turn all four limbs once. Hold the second press to keep them turning at half speed, then release to stop where they are. On touch, hold Grip to grasp and release it to let go. Tap Turn once for a single turn, or hold Turn to keep turning.
 
 When the camera loses sight of one knee, that knee stays still on the avatar. The other knee can keep moving. If the camera sees your knee again in under six tenths of a second, the avatar follows it on the first clear picture. If the gap lasts six tenths of a second or more, bring your knee back straight or bent. The first clear picture shows **Checking knee position**. Keep the knee in view. On the second clear picture in a row, the label changes to **Following** and the avatar moves its knee. In the Movement mirror or any other live knee choice, show the starting bend again for two pictures in a row after a gap of six tenths of a second or more.
@@ -208,7 +214,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-hand-in-view-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-hand-in-view-20261212/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-touch-surface-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-touch-surface-20261212/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
