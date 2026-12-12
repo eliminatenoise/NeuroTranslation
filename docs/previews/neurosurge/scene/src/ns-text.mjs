@@ -1710,6 +1710,7 @@ export const GUIDE = deepFreeze({
     moveHandNeedZ: 'Hold In to draw the limb toward you or Out to reach away.',
     dragLimb: 'Drag a limb. If you see a square, start in its centre.',
     aimAtBrain: 'Drag Aim to put the + on the brain.',
+    seekTurnRing: 'Drag Aim down a little.',
     dragBrain: 'Hold Grip. Press In with a second finger.',
     moveHeldBrain: 'Use a second finger on In or Out.',
     keepMovingBrain: 'Keep moving it.',

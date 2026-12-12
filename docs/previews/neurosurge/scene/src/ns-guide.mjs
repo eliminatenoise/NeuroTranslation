@@ -440,6 +440,10 @@ export function guideView(state, now = 0, opts = GUIDE_OPTIONS) {
       touchTarget = s.axes.z ? 'side' : s.axes.x ? 'depth' : 'in';
       if (touchTarget === 'in') touchPrompt = GUIDE.touchGoals.moveFirst;
     }
+    if (id === 'orbit' && o.seekTurnRing) {
+      touchTarget = 'aim';
+      touchPrompt = GUIDE.touchGoals.seekTurnRing;
+    }
     if (id === 'thirdPerson') touchTarget = 'view';
     if (id === 'readInfo') touchTarget = 'info';
     if (id === 'dragBrain') {

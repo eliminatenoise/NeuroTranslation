@@ -84,7 +84,7 @@ import { loadCerebralArteries, loadBodyVessels, bindBodyVessels, BODY_VESSEL_SKI
 import {
   ARM_DEFAULTS, REACH_STATE_MAX_DEPTH, ELBOW_MAX_DEG, FOREARM_SUPPORT_KEY, fitHand, stepReach, reachStart, depthForElbow,
   armAnatomy, armAttachment, bodyYawForLook, pronationStart, pronationTarget, stepPronation, carryReachRamp, wasdWristDeg,
-  handViewLimitsNdc, fitHandAt, FREE_HAND, freeHandPole, freeHandInRange
+  handViewLimitsNdc, fitHandAt, FREE_HAND, freeHandPole, freeHandInRange, HAND_SOFT_TISSUE_MM
 } from './ns-arm.mjs';
 import { PLACEHOLDER_LABEL, buildPlaceholderArm } from './ns-placeholder.mjs';
 import { bindMovementMap, composePose, lookHandPose, observedFingerRest, muscleDrives, createActivity, eventOffset, ACTION_IDS, reachMuscleShow, REACH_MUSCLES } from './ns-actions.mjs';
@@ -811,6 +811,45 @@ export function viewFramePoint(pose, place, fovYDeg, aspect) {
   const t = Math.tan((fovYDeg * DEG) / 2), a = place.x * t * aspect, b = place.y * t;
   const dx = -sy * cp + cy * a + sy * sp * b, dy = sp + cp * b, dz = -cy * cp - sy * a + cy * sp * b, n = Math.hypot(dx, dy, dz) || 1, k = place.dist / n;
   return [pose.position[0] + dx * k, pose.position[1] + dy * k, pose.position[2] + dz * k];
+}
+
+// Keep directional keys on their commanded line. Each edge of the fixed
+// view is a plane through the eye. Translate the current hand silhouette
+// along this step, then take the first intersection with any of the four
+// planes. The next frame uses the newly posed fingers.
+export function handStepFraction(eye, slope, aspect, from, to, hull, bones, parent) {
+  if (!hull || !bones || !parent) return 1;
+  const sy = Math.sin(eye.yaw), cy = Math.cos(eye.yaw);
+  const sp = Math.sin(eye.pitch), cp = Math.cos(eye.pitch);
+  const wide = slope * aspect, [ox, oy, oz] = eye.position;
+  const dx = to[0] - from[0], dy = to[1] - from[1], dz = to[2] - from[2];
+  const advance = -sy*cp*dx + sp*dy - cy*cp*dz;
+  const side = cy*dx - sy*dz, rise = sy*sp*dx + cp*dy + cy*sp*dz;
+  const left = -side - advance*wide, right = side - advance*wide;
+  const bottom = -rise - advance*slope, top = rise - advance*slope;
+  if (Math.max(left, right, bottom, top) <= 0) return 1;
+  let l = Infinity, r = Infinity, b = Infinity, t = Infinity;
+  for (const segment of HAND_SEGMENTS) {
+    const points = hull[segment], pose = bones.get(segment);
+    if (!points || !pose) continue;
+    const w = NsCollide.mul(parent, pose);
+    for (let i = 0; i < points.length; i += 3) {
+      const x = points[i], y = points[i + 1], z = points[i + 2];
+      const u = w[0]*x + w[4]*y + w[8]*z + w[12] - ox;
+      const v = w[1]*x + w[5]*y + w[9]*z + w[13] - oy;
+      const k = w[2]*x + w[6]*y + w[10]*z + w[14] - oz;
+      const depth = -sy*cp*u + sp*v - cy*cp*k;
+      const across = cy*u - sy*k, up = sy*sp*u + cp*v + cy*sp*k;
+      l = Math.min(l, depth*wide + across);
+      r = Math.min(r, depth*wide - across);
+      b = Math.min(b, depth*slope + up);
+      t = Math.min(t, depth*slope - up);
+    }
+  }
+  // A hand can start outside after a turn. Let it come back immediately.
+  const pad = HAND_SOFT_TISSUE_MM / 1000;
+  const share = (gap, travel) => travel > 0 ? Math.max(0, gap - pad) / travel : 1;
+  return Math.min(1, share(l, left), share(r, right), share(b, bottom), share(t, top));
 }
 
 const LIMB_AIM_Y_NDC = 0.5;
@@ -8417,11 +8456,11 @@ export function start(params = {}) {
     carry: '[data-hold="grip"], [data-hold="back"], [data-hold="forward"]',
     view: '[data-control="view"]', info: '[data-control="info"]', pause: '[data-control="pause"]'
   };
-  let aimBeforeGrip = false, carryCue = null;
+  let aimBeforeGrip = false, carryCue = null, hiddenTurnAt = null, seekTurnRing = false;
   function tutorialOptions() {
     if (!touchTutorial || !tutorialPanel) return { touch: touchTutorial };
     const folded = tutorialMore && !tutorialMore.hidden && tutorialMore.getAttribute('aria-expanded') !== 'true';
-    return { touch: true, aimBeforeGrip, carryCue, touchLayout: tutorialPanel.hidden ? 'closed' : folded ? 'compact' : 'open' };
+    return { touch: true, aimBeforeGrip, carryCue, seekTurnRing, touchLayout: tutorialPanel.hidden ? 'closed' : folded ? 'compact' : 'open' };
   }
   let markedAction = '', markedButtons = [];
   function guideButtons(key = '') {
@@ -10876,6 +10915,11 @@ export function start(params = {}) {
         let t = 1;
         for (let i = 0; i < Math.min(a.length,b.length); i++) {
           if (b[i] < 0 && b[i] < a[i]) t = Math.min(t, Math.max(0,a[i])/(a[i]-b[i]));
+        }
+        if (t > 0 && !cameraControlsLimb('leftArm')) {
+          const out = current.out;
+          t = Math.min(t, handStepFraction(eye, slope, aspect, from, to, data.rig?.silhouette,
+            out?.fit?.solution?.matrices, out?.attachment?.cameraToWorld));
         }
         return t === 1 ? to : from.map((v,i) => v + t * (to[i]-v));
       }
@@ -15722,6 +15766,10 @@ export function start(params = {}) {
             x: tipAtPointer ? free.x : size.width / 2, y: tipAtPointer ? free.y : tipCentre && size.width < size.height ? size.height * PORTRAIT_HINT.lostTipAt : size.height / 2,
             width: size.width, height: size.height });
         }
+        if (!live || !guideCues || guideNow?.goalId !== 'orbit' || infoReadState() === 'off') {
+          hiddenTurnAt = null;
+          seekTurnRing = false;
+        }
         if (guideCues) {
           if (!live) guideCues.update(null);
           // (25 November 2026: with the cards hidden the card's keys are still drawn as keys, ns-guide-cues keysOnly)
@@ -15810,6 +15858,26 @@ export function start(params = {}) {
               if (at) brain = { x: at.x / size.width, y: at.y / size.height, visible: true, label: 'Brain' };
             }
             brainCueShown = brainStep && brainCue ? { ...brainCue.state(), at: brain ? [Math.round(brain.x * size.width), Math.round(brain.y * size.height)] : null } : null;
+            // A close hand can leave too little exposed brain for a turn
+            // marker. Wait for a failed search in this pose. The player
+            // moves Aim. Do not turn the camera or change what a tap hits.
+            const obscuredTurn = step === 'orbit' && touchTutorial && guide.tutorial &&
+              size.width <= 500 && size.width < size.height && guideHand && !brain && brainCueShown &&
+              !holdingNow && !cs.button?.down && !camPose.moving && !cameraControlsLimb(chosenLimb()) &&
+              sceneFn('brainCoversRect') && callScene('brainCoversRect', guideHand);
+            if (!obscuredTurn) {
+              hiddenTurnAt = null;
+              seekTurnRing = false;
+            } else if (!brainCueShown.searching && brainCueShown.none > 0) {
+              hiddenTurnAt ??= now;
+              if (now - hiddenTurnAt >= 400) {
+                // Suppress downward advice at the end of the view's travel.
+                const lower = NC.playerCameraPose(cam, playerCamera, {
+                  yaw: cs.yaw, pitch: cs.pitch - 4 * DEG
+                });
+                seekTurnRing = lower.pitch < camPose.pitch - .001;
+              }
+            }
             // The ring can share the aiming cross. Keep its words off the cross after the pick is final.
             if (panel?.boxes.length && size.width <= 440 && size.width < size.height &&
                 (brainStep || step === 'thirdPerson') && (brain || showJointAim) && !model.crosshairAway) {
