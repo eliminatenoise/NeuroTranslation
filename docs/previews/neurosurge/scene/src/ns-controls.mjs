@@ -1289,7 +1289,7 @@ export function bindDom(target, controls, getState, setState, options = {}) {
   let locked = isLocked();
   // MouseEvent.button orders middle before secondary. MouseEvent.buttons puts secondary before middle.
   const mouseButtonMasks = [1, 4, 2, 8, 16];
-  let mouseButton = null;
+  let mouseButton = null, mouseContact = null;
   let lockFallback = false;   // the lock was refused: unlocked presses count as clicks
   let lockPending = false;    // a request is outstanding (dedupes pointerlockerror + promise rejection)
   let lockRequestedAt = NaN;  // handler time of that request (ms); an answerless request expires after LOCK_PENDING_MS
@@ -1305,6 +1305,7 @@ export function bindDom(target, controls, getState, setState, options = {}) {
   function clearPointerFlags() {
     finger = null;
     mouseButton = null;
+    mouseContact = null;
     dragging = false;
     arrowPress = false;
     lockAfterArrow = false;
@@ -1545,7 +1546,21 @@ export function bindDom(target, controls, getState, setState, options = {}) {
   function mouseFromTouch(e) {
     return finger !== null || e.sourceCapabilities?.firesTouchEvents === true;
   }
+  function noteMouseContact(e) {
+    if (finger || mouseButton !== null || e.isPrimary === false || !Number.isInteger(e.pointerId) ||
+        (e.pointerType !== 'mouse' && e.pointerType !== 'pen')) return;
+    // A button added while another is down is reported as pointermove, then mousedown.
+    if (e.type === 'pointermove') {
+      const mask = mouseButtonMasks[e.button];
+      if (!mask || !(e.buttons & mask) || !(e.buttons & ~mask)) return;
+    }
+    mouseContact = { id: e.pointerId, type: e.pointerType, button: e.button ?? 0 };
+  }
+  const matchesMouse = e => mouseContact !== null && e.pointerId === mouseContact.id &&
+    e.pointerType === mouseContact.type;
+  on(target, 'pointermove', noteMouseContact);
   on(target, 'pointerdown', e => {
+    noteMouseContact(e);
     if (e.pointerType !== 'touch' || finger || mouseButton !== null || isLocked() ||
         arrowPress || pressDrag || dragging) return;
     const point = localPoint(e);
@@ -1576,11 +1591,12 @@ export function bindDom(target, controls, getState, setState, options = {}) {
   }
   on(view, 'pointermove', moveTouch);
   on(view, 'pointerup', e => {
+    if (matchesMouse(e)) mouseContact = null;
     if (!touchMatches(e)) return;
     const at = eventTime(e);
     const end = localPoint(e);
     if (!end || end.x < 0 || end.y < 0 || end.x > end.w || end.y > end.h) {
-      cancelTouch(e);
+      cancelContact(e);
       return;
     }
     // A browser may deliver the last displacement only with the release.
@@ -1600,17 +1616,22 @@ export function bindDom(target, controls, getState, setState, options = {}) {
     if (hasButtons) apply(s => controls.buttonUp(s, at));
     clearPointerFlags();
   });
-  function cancelTouch(e) {
-    if (!touchMatches(e)) return;
+  function cancelContact(e) {
+    if (e.type === 'pointercancel' && matchesMouse(e)) {
+      // A cancelled pointerdown may have produced no compatibility mousedown.
+      mouseContact = null;
+      if (mouseButton === null) return;
+    } else if (!touchMatches(e)) return;
     cancelPointerGesture(eventTime(e));
     if (hasPointer) apply(s => controls.pointerLeave(s));
   }
-  on(view, 'pointercancel', cancelTouch);
-  on(target, 'lostpointercapture', cancelTouch);
+  on(view, 'pointercancel', cancelContact);
+  on(target, 'lostpointercapture', cancelContact);
   on(target, 'mousedown', e => {
     if (mouseFromTouch(e) || mouseButton !== null) return;
     const at = eventTime(e);
     mouseButton = e.button ?? 0;
+    if (mouseContact?.button !== mouseButton) mouseContact = null;
 
     // drag and its button state are marked; an arrow tip under the press is passed through to what is behind it).
     const behind = reachOf(e);

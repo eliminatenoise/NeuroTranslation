@@ -8173,7 +8173,8 @@ export function start(params = {}) {
     }
   }
   function nativeEscapeDown(e) {
-    if (!e || e.code !== 'Escape' || e.repeat === true) return;
+    // Leave Escape to the Command box, including text composition.
+    if (!e || e.code !== 'Escape' || e.repeat === true || chatDialog?.open) return;
     cameraOpenAfterUnlock = null;
     dialogResumeAfterUnlock = null;
     // Untrusted dispatches retain the old guarded behavior; they cannot manufacture native key-release evidence.
@@ -8680,6 +8681,7 @@ export function start(params = {}) {
   const isDisplayButton = target => target?.closest?.('#ns-device-toggle, [data-control="view"], [data-control="info"], .ns-prompt-skip');
   listen(view, 'keydown', event => {
     if (displayAndFocusKeys.has(event.code)) return;
+    if (event.repeat && event.key === 'Enter') return;
     if ((event.key === 'Enter' || event.key === ' ') && isDisplayButton(event.target)) return;
     manualOverride();
   }, true);
@@ -10019,8 +10021,10 @@ export function start(params = {}) {
       // so the next placement and the brain hit test see the same geometry.
       const coveredGuideLabels = new Set();
       function checkTouchLabels(goal, width, height) {
-        const short = touchTutorial && width > height && height <= 520 &&
-          (goal === 'orbit' || goal === 'thirdPerson');
+        // The tray stays visible when the player swaps from touch to keys.
+        const narrow = goal && width >= 540 && width <= 700 && height <= 380;
+        const short = narrow || (touchTutorial && width > height && height <= 520 &&
+          (goal === 'orbit' || goal === 'thirdPerson'));
         const panel = short && doc.getElementById('ns-device-touch');
         if (!panel || panel.hidden) {
           for (const label of coveredGuideLabels) label.removeAttribute('data-ns-guide-covered');
@@ -10029,15 +10033,25 @@ export function start(params = {}) {
         }
         const controls = [...panel.querySelectorAll('button'),
           ...doc.querySelectorAll('#ns-device-toggle, .ns-limbs-chip, .ns-prompt, .ns-infopanel')];
-        const marks = doc.querySelectorAll('.ns-guide-cues .ns-guide-mark, .ns-guide-cues .ns-guide-mark-name');
+        const marks = doc.querySelectorAll('.ns-guide-cues .ns-guide-mark');
         const boxes = [...controls, ...marks].map(el => el.getBoundingClientRect()).filter(b => b.width && b.height);
         const next = new Set();
-        const candidates = goal === 'orbit' ? '.ns-tip, .ns-region-label' : '.ns-region-label';
-        for (const label of doc.querySelectorAll(candidates)) {
+        function reserve(label, optional, keep = narrow) {
           const r = label.getBoundingClientRect();
-          if (r.width && r.height && boxes.some(b =>
+          if (!r.width || !r.height) return;
+          if (optional && boxes.some(b =>
             r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top)) next.add(label);
+          else if (keep) boxes.push(r);
         }
+        // The first action and the release instruction take priority over
+        // duplicate hints and optional anatomical labels. Keep their boxes
+        // intact so a hidden caption can return as soon as space opens up.
+        for (const caption of doc.querySelectorAll('.ns-guide-cues .ns-guide-mark-name')) {
+          reserve(caption, narrow && !caption.closest('.ns-guide-mark-motor'), true);
+        }
+        const tip = doc.querySelector('.ns-tip');
+        if (tip && (narrow || goal === 'orbit')) reserve(tip, !narrow || !tip.hasAttribute('data-grasp-notice'));
+        for (const label of doc.querySelectorAll('.ns-region-label')) reserve(label, true);
         for (const label of coveredGuideLabels) {
           if (!next.has(label)) {
             label.removeAttribute('data-ns-guide-covered');

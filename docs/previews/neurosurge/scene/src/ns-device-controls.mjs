@@ -417,7 +417,17 @@ export function bindCompactTouchLayout(view, panel, listen) {
     if (button && (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter')) held.set(event.code, button);
   });
   listen(view, 'keyup', event => released(event.code), true);
-  listen(view, 'blur', () => { held.clear(); moreTouches.clear(); moreTouchRelease = null; expand(false); arrange(); });
+  // A hidden page can lose the release event without first losing window focus.
+  function cancelContacts() {
+    held.clear();
+    moreTouches.clear();
+    moreTouchRelease = null;
+    expand(false);
+    arrange();
+  }
+  listen(view, 'blur', cancelContacts);
+  listen(view, 'pagehide', cancelContacts);
+  listen(panel.ownerDocument, 'visibilitychange', () => { if (panel.ownerDocument.hidden) cancelContacts(); });
   // A second finger can finish a tap without producing a compatibility click.
   // Keep ordinary single-touch, mouse and keyboard activation on the native button.
   listen(more, 'pointerdown', event => {

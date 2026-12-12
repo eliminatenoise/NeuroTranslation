@@ -333,7 +333,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
   }
 
   function shortcut(event) {
-    if (event.isComposing) return;
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
     if (dialog.open) {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -820,7 +820,7 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
   on(close, 'click', () => dismiss());
   on(form, 'submit', submit);
   if (field.tagName === 'TEXTAREA') on(field, 'keydown', event => {
-    if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+    if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
     event.preventDefault();
     if (!event.repeat) form.querySelector('button[type=submit]').click();
   });
@@ -862,7 +862,13 @@ export function bindActionChat({ dialog, trigger, canvas, canOpen, pause, resume
     const button = event.target.closest('button[data-clip-id]');
     if (button && results.contains(button)) openRecording(button.dataset.clipId);
   });
-  on(dialog, 'cancel', e => { e.preventDefault(); dismiss(); });
+  // The browser can send a native dialog cancel even when Escape belongs
+  // to the input method. Let the editor finish or cancel the composition first.
+  let composingText = false;
+  on(field, 'compositionstart', () => { composingText = true; });
+  on(field, 'compositionend', () => { composingText = false; });
+  on(field, 'blur', () => { composingText = false; });
+  on(dialog, 'cancel', e => { e.preventDefault(); if (!composingText) dismiss(); });
   // Editing keys keep their ordinary browser behavior and never reach game handlers on window.
   for (const type of ['keydown', 'keyup']) on(dialog, type, e => e.stopPropagation());
   function clearSession() {

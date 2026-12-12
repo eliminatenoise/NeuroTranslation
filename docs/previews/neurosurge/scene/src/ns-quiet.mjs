@@ -347,6 +347,11 @@ function carryPlace(x, y, width, height, tipW, tipH, boxes, gap = 4) {
   if (gap > 1) return carryPlace(x, y, width, height, tipW, tipH, boxes, 1);
   const fixed = boxes.filter(b => b.weight >= TIP_KEEP_OFF.weight.card);
   if (fixed.length < boxes.length) return carryPlace(x, y, width, height, tipW, tipH, fixed, gap);
+  // The last resort below already lets the notice cover a hand. Before
+  // centring it across a thumb pad, try the gap between the pads once more.
+  if (width >= 540 && width <= 700 && height <= 380 && boxes.some(b => b.raisedHand)) {
+    return carryPlace(x, y, width, height, tipW, tipH, boxes.filter(b => !b.raisedHand), gap);
+  }
   const floor = boxes.reduce((bottom, b) => b.y0 > height / 2 && !b.raisedHand &&
     middle < b.x1 && middle + tipW > b.x0 ? Math.min(bottom, b.y0) : bottom, height);
   return { right: false, low: false, dx: middle - x - 22, dy: Math.max(0, floor - tipH - gap) - y - 18 };
@@ -485,7 +490,13 @@ export function createQuietUi({ doc, root, onSkip }) {
       }
     }
     const w = str(words);
-    if (w !== promptText) { promptText = w; promptWords.textContent = w; prompt.hidden = w === ''; }
+    if (w !== promptText) {
+      promptText = w;
+      promptWords.textContent = w;
+      // A reader may have scrolled to the end of the previous instruction.
+      promptWords.scrollTop = 0;
+      prompt.hidden = w === '';
+    }
     const c = w === '' ? '' : str(count), k = w === '' ? '' : str(skip);
     if (c !== countText) { countText = c; promptCount.textContent = c; promptCount.hidden = c === ''; }
     if (k !== skipText) { skipText = k; promptSkip.textContent = k; promptSkip.hidden = k === ''; }
