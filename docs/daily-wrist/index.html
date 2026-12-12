@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
-  <title>Wrist angles during daily activities · NeuroTranslation</title>
+  <title>Wrist angles during daily activities · Simple · NeuroTranslation</title>
   <link rel="stylesheet" href="daily.css">
   <script defer src="uji-engine.js"></script>
   <script defer src="axis-blend.js"></script>
@@ -14,12 +14,19 @@
 <main>
   <header>
     <nav aria-label="Breadcrumb"><a href="https://eliminatenoise.github.io/NeuroTranslation/">NeuroTranslation</a> / Daily activities</nav>
-    <h1>What does the forearm add?</h1>
-    <p>Turning a key and folding a sheet of paper put different demands on the wrist. One model knows the activity and the time within it. The other also receives half a second of surface electromyography (EMG) from seven forearm electrodes. Both estimate the wrist angle a quarter of a second later on the recording clock.</p>
+    <nav aria-label="Editions"><a href="index.html" aria-current="page">Simple</a> · <a href="technical.html">Technical</a></nav>
+    <h1>Wrist angles during daily activities</h1>
+    <p>Simple</p>
+    <p>Everyday tasks such as turning a key or folding a sheet of paper make the wrist move in different ways. In the KIN-MUS UJI study, people did 26 such tasks. A glove with sensors measured the angles of their wrist, and seven sensors on the skin of the forearm recorded the electrical activity of the muscles underneath. That activity is called surface electromyography, or EMG. It is a recording from muscles, not from nerves.</p>
+    <p>This page runs two computer models that estimate the wrist angle a quarter of a second (250 milliseconds, or ms) after the last muscle signal they are allowed to use. The time is counted on the clock of the stored recording. The first model is told only which task the person is doing and how long the movement has been going. The second model is told the same and also gets the half-second of EMG just before that point. A third row, the weighted combination, mixes the two.</p>
+    <p>The wrist moves in two main ways, and the page treats each one separately. Flexion and extension bend the hand down towards the palm side and back up. Radial and ulnar deviation tilt the hand sideways, towards the thumb (radial) or towards the little finger (ulnar). Angles are in degrees.</p>
+    <p>Both models are straight-line models: each input is multiplied by a weight and the results are added up. While the weights were fitted, a penalty kept them small, which makes the models less likely to fit noise; this method is called ridge regression. The weights were fitted on recordings from 14 people, each person counting equally. The page runs the released version of the two models, which keeps only the inputs that were active in at least seven of those 14 people.</p>
   </header>
   <div class="workbench">
     <section class="inputs" aria-labelledby="inputs-title">
       <h2 id="inputs-title">Input window</h2>
+      <p>There are two ways to give the models an input. You can make one up with the controls below, or open a file that holds a real or prepared half-second of muscle signals.</p>
+      <p>The invented inputs need no file. Muscle activity chooses a patterned signal or a zero signal. Recorded task label chooses one of the 26 tasks. The next box sets how many seconds have passed from the start of the stored movement to the last muscle input, from 0.5 to 30 (the model treats any longer time as 30 s). The slider scales the invented signal from 0 to 200%. These values are made up; they are run through the real fitted models.</p>
       <fieldset id="synthetic-controls" disabled>
         <legend>Invented inputs</legend>
         <label for="example">Muscle activity</label>
@@ -32,7 +39,7 @@
       </fieldset>
       <div class="file">
         <label for="window-file">Open a compatible window</label>
-        <p>Use the UJI JSON format with 16 sets of seven muscle amplitudes, or the original seven-channel samples from a half-second window. The model expects the UJI source scale and spot order. Your file stays in this tab.</p>
+        <p>To use your own input, open a JSON file in the UJI format. It can hold 16 sets of seven muscle amplitudes (one set for each 31.25-ms slice of the half-second), or the original raw samples from the seven channels for a half-second window. The numbers must use the same scale as the UJI recordings and keep the seven sensor spots in their original order. The file may be up to 256 KiB. It is read only inside this browser tab and is not sent anywhere. The task, the time and the amplitude convention are taken from the file.</p>
         <input id="window-file" type="file" accept=".json,application/json" disabled aria-describedby="file-status">
         <p id="file-status" role="status" data-state="loading">Loading the fitted models…</p>
         <button type="button" id="clear" hidden>Return to invented inputs</button>
@@ -49,9 +56,10 @@
           <tbody><tr><th scope="row">Task and time</th><td></td><td></td></tr><tr><th scope="row">Task, time and EMG</th><td></td><td></td></tr><tr class="difference"><th scope="row">Change with EMG</th><td></td><td></td></tr><tr class="blend" hidden><th scope="row">Weighted combination</th><td></td><td></td></tr></tbody>
         </table>
         <p class="units" id="blend-note" hidden></p>
-        <p class="units">Positive angles point towards extension or the thumb. Negative angles point towards flexion or the little finger. These are estimated angles from the fitted models.</p>
+        <p class="units">How to read the table. Task and time is the first model and Task, time and EMG is the second. Change with EMG is the second minus the first, so it shows what the muscle signal changes. The weighted combination keeps only part of that change: 73.73% for flexion–extension and 73.76% for radial–ulnar deviation. Positive angles point towards extension or the thumb. Negative angles point towards flexion or the little finger. All of these are estimates made by the models, not measured angles.</p>
         <div class="signal">
           <h3>The half-second the model receives</h3>
+          <p>This picture shows the muscle input the second model receives: one row for each of the seven electrodes and one column for each 31.25-ms slice of the half-second. Root mean square (RMS) amplitude measures the size of a signal that swings above and below zero: each reading is squared, the squares are averaged and the square root is taken. Darker cells mean a larger RMS amplitude, on the numerical scale of the source recordings. The note below gives the top of the colour scale.</p>
           <p id="signal-note">Each row is an electrode, each column a 31.25 ms interval. Darker cells indicate greater root mean square amplitude on the source’s numerical scale.</p>
           <canvas id="activity" role="img" aria-label="Seven electrodes by sixteen time bins. Exact amplitudes are available below."></canvas>
           <details><summary>Inspect the numerical input</summary>
@@ -65,10 +73,12 @@
     </section>
   </div>
   <section class="evidence" aria-labelledby="evidence-title">
-    <h2 id="evidence-title">How close were the estimates?</h2>
-    <p>Fourteen people supplied training movements in the KIN-MUS UJI study. Across 104 trials of 26 activities from four different people, these released models had a two-axis error of <strong>36.165°</strong> from task and time alone and <strong>34.700°</strong> with forearm EMG. Flexion–extension error fell, while side-to-side error rose. Four final test participants remain unevaluated.</p>
-    <p>The weighted combination was then learned using only the 14 training people. On the same four development participants, it scored <strong>34.971°</strong>. Relative to using the full EMG adjustment, side-to-side error fell by 0.312° and flexion–extension error rose by 0.512°.</p>
-    <p>The glove angles used for scoring were filtered forwards and backwards before release. Both models therefore exclude earlier glove angles from their inputs. The 250 ms interval refers to stored timestamps.</p>
+    <h2 id="evidence-title">Errors for four development participants</h2>
+    <p>How the models were tested. Fourteen people supplied the movements used to fit the models. The models were then scored on 104 trials of the 26 tasks from four other people. Each score is a root mean square error in degrees: each miss is squared, the squares are averaged and the square root is taken, so large misses count more than small ones. Both wrist axes and all four people count equally. Lower is better.</p>
+    <p>From the task and the time alone, the released models missed by <strong>36.165°</strong>. With the forearm EMG added, they missed by <strong>34.700°</strong>. The muscle signal helped with bending (flexion–extension), where the error fell, but the sideways tilt (side-to-side) error rose.</p>
+    <p>The weighted combination was added later. For each axis it learned how much of the EMG model’s change to keep. It learned this from the 14 training people only, using predictions made with each of them left out in turn, so the people it was tested on played no part in it. On the same four people it scored <strong>34.971°</strong>, slightly worse than the full EMG model. Compared with the full EMG change, the sideways error fell by 0.312° and the bending error rose by 0.512°.</p>
+    <p>Development and final test participants. The four scored people had already been scored once before the weighted combination was designed, so they are called development participants rather than a final test group. Four more people were set aside as a final test group, and their recordings have not been evaluated.</p>
+    <p>Earlier wrist angles are left out. Before the glove data were released, the angles were smoothed forwards and backwards in time. After that kind of smoothing, an angle labelled as earlier already contains some information from later movement. Giving it to the models would let them peek at the answer, so both models leave all earlier glove angles out. What they estimate is a later stored angle. The 250 ms is counted on the stored timestamps; the glove’s real delay, and how accurately it measures these two wrist axes, are not known.</p>
     <p>KIN-MUS UJI, version 1.0, is by Néstor J. Jarque-Bou, Margarita Vergara, Joaquín L. Sancho-Bru, Verónica Gracia-Ibáñez and Alba Roda-Sales, under CC BY 4.0. Changed here: the forearm EMG was reduced to amplitude features, two models were fitted (task and timing alone, and with the EMG added), and their errors were averaged with each person counted equally. <a href="https://github.com/eliminatenoise/NeuroTranslation/blob/main/docs/daily-wrist/NOTICE.md">Credits and licences</a></p>
     <p><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/uji-wrist-emg">Study and comparison with time-shifted EMG</a> · <a href="https://doi.org/10.5281/zenodo.3469380">KIN-MUS UJI recordings, Jarque-Bou and colleagues</a> · <a href="https://doi.org/10.1038/s41597-019-0285-1">Activity labels and source methods</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
   </section>
