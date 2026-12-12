@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Replay a recorded macaque reach. Change the recent hand path or spike history and run two fitted cortical forecasts in your browser.">
-  <title>What follows a reach? · NeuroTranslation</title>
+  <title>Movement and spikes after a reach · Simple · NeuroTranslation</title>
   <link rel="stylesheet" href="reader.css">
   <script defer src="examples.js"></script>
   <script defer src="weights.js"></script>
   <script defer src="inference.js"></script>
   <script defer src="reader.js"></script>
+  <style>.intro .lead+p{margin-top:14px;max-width:690px}.instrument>p{padding:12px 24px;font-size:.92rem;max-width:82ch}.findings>p+p{margin-top:14px}@media(max-width:670px){.instrument>p{padding:10px 15px}}</style>
 </head>
 <body>
 <a class="skip" href="#reader">Skip to the reader</a>
@@ -22,9 +23,11 @@
 </nav></header>
 <main class="wrap">
   <section class="intro" aria-labelledby="title">
-    <div><p class="byline">Area 2 of sensory cortex <span>·</span> Macaque C <span>·</span> 7 September 2017</p>
-    <h1 id="title">What follows a reach?</h1>
-    <p class="lead">A macaque moves a handle toward a target. Take the last fifth of a second before the forecast. Can you tell where the hand goes next? Does that predicted movement help you tell how many spikes will follow in sensory cortex?</p></div>
+    <div><nav aria-label="Editions"><a href="index.html" aria-current="page">Simple</a> · <a href="technical.html">Technical</a></nav><p class="byline">Area 2 of sensory cortex <span>·</span> Macaque C <span>·</span> 7 September 2017</p>
+    <h1 id="title">Movement and spikes after a reach</h1>
+    <p>Simple</p>
+    <p class="lead">A macaque, a kind of monkey, moves a robot handle toward a target. One model looks at the last fifth of a second (200 milliseconds, or ms) and forecasts how the hand, a point near the elbow and the handle move in the next 100 ms. Two more models then estimate how many spikes 23 sorted units in the brain will give in the 100 ms after that. One of them also gets the movement forecast; the other does not. The test asked whether the movement forecast makes the spike estimate better. It did not give a reliable gain.</p>
+    <p>Terms used on this page. The recordings come from area 2, part of the sensory cortex: the outer layer of the brain that receives information from the body, such as touch and the position of the arm. An electrode is a sensor in the brain that picks up spikes, the brief electrical pulses that nerve cells send. Spikes of a similar shape on one electrode are grouped together by a process called sorting; each group is a sorted unit, also called a sort. A go cue is the signal that tells the animal to start a reach. The reaches happened in two workspaces, two different areas where the targets were placed.</p></div>
     <ol class="clock" aria-label="Stages on the recording clock">
       <li><b>−200–0 ms</b><span>Read the earlier movement, spikes and go cues.</span></li>
       <li><b>0–100 ms</b><span>Forecast the hand, elbow marker and handle.</span></li>
@@ -39,6 +42,7 @@
       </select></label></div>
     <noscript>Enable JavaScript in your browser to run the fitted models. The group results below are available as text.</noscript>
     <div class="state" aria-live="polite" id="state">Loading the recorded history…</div>
+    <p>Choose a recording first. Workspace 1 · later test and Workspace 2 · transfer test are reaches that the models never saw during training; the transfer test also comes from the other work area. Workspace 1 · validation comes from the check set used while the models were being developed. Workspace 1 · training warm-up comes from the first training block: the movement model saw this reach during training, and no spike estimate is made for it. The models are Transformers, a type of neural network that reads a sequence of inputs in order. The reader uses the versions trained with seed 17; a seed is the number that sets the random starting point of training.</p>
     <div class="plots">
       <article class="plot">
         <div class="plothead"><div><div class="timing">0–100 ms</div><h3>Where the hand goes</h3></div>
@@ -49,7 +53,7 @@
         <p class="caption" id="path-caption"></p>
       </article>
       <article class="plot">
-        <div class="plothead"><div><div class="timing">100–200 ms</div><h3>How many spikes follow?</h3></div>
+        <div class="plothead"><div><div class="timing">100–200 ms</div><h3>Spike counts in the following 100 ms</h3></div>
         <label>Electrode · sort<select id="unit"></select></label></div>
         <svg id="counts" class="chart" viewBox="0 0 420 264" role="img" aria-label="Later spike counts"></svg>
         <ul class="legend"><li class="key full forecast-key">History + path</li><li class="key direct forecast-key">History only</li><li class="key bar observation">Measured</li></ul>
@@ -58,14 +62,14 @@
     </div>
     <div class="drawers">
       <details id="editor"><summary>Change the earlier measurements</summary>
-        <p>Shift the hand along its measured X axis with a gradual bend over the final five history samples, or add spikes to one sorted unit in the last 10-ms bin. The models rerun on your edit. A hypothetical reach has no recorded outcome.</p>
+        <p>You can change the earlier measurements and see how the models respond. Final hand shift on X moves the end of the hand’s path along its X direction by up to 15 mm either way; the change grows gradually over the last five samples, so the path bends rather than jumps. Added spikes gives one sorted unit up to five extra spikes in the last 10-ms bin. The models then run again on the edited history. An edited reach is hypothetical: it never happened, so there is no recorded outcome to compare with. Restore recording brings back the original measurements.</p>
         <div class="edits"><label>Final hand shift on X <output id="shift-value" for="shift">0 mm</output><input id="shift" type="range" aria-label="Final hand shift on X" min="-15" max="15" step="1" value="0"></label>
           <label>Edited electrode · sort<select id="edit-unit"></select></label>
           <label>Added spikes <output id="extra-value" for="extra">0</output><input id="extra" type="range" aria-label="Added spikes" min="0" max="5" step="1" value="0"></label>
           <button id="restore" type="button">Restore recording</button></div>
       </details>
       <details><summary>Read the numerical forecasts</summary>
-        <p>Displacements give the hand’s three coordinates in millimetres from the last known position. The final sample is 100 ms after that position. The spike table sums the following ten 10-ms bins for each electrode and its sorted unit.</p>
+        <p>The hand table gives the forecast movement of the hand in its three coordinates, in millimetres from its last known position, up to 100 ms after that position. Where a recording exists, the measured movement is shown beside it. The spike table adds up the following ten 10-ms bins (100 ms in total) for each electrode and its sorted unit.</p>
         <div class="tables"><div><h4>Hand displacement</h4><table id="path-table"></table></div><div><h4>Spikes over 100 ms</h4><table id="count-table"></table></div></div>
       </details>
     </div>
@@ -73,21 +77,23 @@
   <section class="findings" aria-labelledby="findings-title">
     <p class="byline">Across the two test workspaces</p>
     <h2 id="findings-title">The predicted path added no reliable gain.</h2>
-    <p>Both count models saw the same earlier positions, spikes and go cues. One also saw the movement forecast. In later workspace-1 reaches its average error barely changed. In the second workspace the added forecast raised the error.</p>
+    <p>Both spike models saw the same earlier positions, spikes and go cues. One of them also saw the movement forecast. On later reaches in workspace 1 its average error barely changed. In workspace 2 the movement forecast made the error larger.</p>
     <div class="results-grid">
       <article><h3>Later in workspace 1</h3><p class="support">113 matched reaches · 42 sequences</p><dl><div><dt>History only</dt><dd>1.05780</dd></div><div><dt>History + path</dt><dd>1.06127</dd></div><div><dt>Difference</dt><dd>+0.00347</dd></div></dl><p class="ci">95% interval −0.02320 to +0.02774</p></article>
       <article><h3>Transfer to workspace 2</h3><p class="support">822 matched reaches · 315 sequences</p><dl><div><dt>History only</dt><dd>1.18340</dd></div><div><dt>History + path</dt><dd>1.19342</dd></div><div><dt>Difference</dt><dd>+0.01002</dd></div></dl><p class="ci">95% interval +0.00113 to +0.01846</p></article>
     </div>
-    <p>Lower error is better. The score is Poisson deviance per sorted unit for the whole 100-ms count. We averaged errors from three independently initialized fits and gave each original sequence equal weight. The intervals come from 5,000 resamples of blocks of eight consecutive sequences.</p>
-    <details><summary>What did the other comparisons show?</summary>
-    <p>Each matched reach had an earlier reach in the same workspace and block at the same go-cue number. Swapping in that reach’s forecast increased error in workspace 1. The correct path minus the borrowed path gave −0.01940 (95% interval −0.03747 to −0.00476). Workspace 2 gave −0.00329 (−0.00802 to +0.00241). The planned test required the correct path to beat both borrowed motion and direct history in both workspaces. It fell short.</p>
-    <p>Adding earlier spikes to the movement model helped forecast the hand endpoint in workspace 2 by 0.964 mm on average. Elbow-marker error rose by 0.305 mm. The test required improvement at both markers. The matched count comparisons used 113 of 116 eligible workspace-1 windows and 822 of 825 in workspace 2. Their full rosters contained 43 and 321 original sequences respectively.</p></details>
+    <p>How to read these numbers. The score is Poisson deviance, a measure made for counts: it grows as the estimated count moves further from the measured count, and lower is better. It is calculated per sorted unit for the whole 100-ms count. Each model was trained three times from different random starting points, and the three scores were averaged. Each original reach sequence counted equally. The difference is history + path minus history only, so a positive difference means adding the path made the estimate worse.</p>
+    <p>The 95% interval shows how much the difference could change with a different sample of reaches. The sequences were resampled 5,000 times in blocks of eight consecutive sequences, keeping neighbouring reaches together, and the difference was recomputed each time. The interval holds the middle 95% of those results. In workspace 1 it runs from below zero to above zero, so there is no clear effect. In workspace 2 it lies entirely above zero: adding the path made the estimate slightly worse there.</p>
+    <details><summary>Other comparisons</summary>
+    <p>A second check swapped in the wrong movement. For each matched reach, the models were given the movement forecast of an earlier reach in the same workspace and block with the same go-cue number (the same position in the sequence of go cues). In workspace 1 the borrowed path increased the error: the correct path minus the borrowed path was −0.01940 (95% interval −0.03747 to −0.00476). In workspace 2 the difference was −0.00329 (−0.00802 to +0.00241), which is not clear either way. The planned test required the correct path to beat both the borrowed path and the history-only model in both workspaces. It fell short.</p>
+    <p>A third check gave the movement model the earlier spikes as well. In workspace 2 this improved the forecast of the hand’s end point by 0.964 mm on average, but the error at the elbow marker rose by 0.305 mm. The test required an improvement at both markers, so it did not pass. The matched spike comparisons used 113 of the 116 eligible windows in workspace 1 and 822 of 825 in workspace 2. The full lists held 43 and 321 original reach sequences.</p></details>
   </section>
   <section class="method" aria-labelledby="method-title"><h2 id="method-title">What the instruments recorded</h2>
-    <p>Researchers tracked a hand marker and a marker near the elbow in three dimensions relative to the shoulder. A robot encoder tracked the handle in its own plane. Electrodes recorded activity in area 2 of the primary somatosensory cortex. A “sort” distinguishes spike waveforms grouped as a unit on a given electrode. An average forecast of 0.3 spikes can make sense across repeats even though one measured bin contains a whole number of spikes.</p>
-    <p>Each recording here is the first eligible example in its split. Seed 17 identifies the fitted Transformers used in the reader. The motor model takes 20 earlier samples. The count models read those samples either directly or alongside ten forecast displacements. Their training used movement forecasts made from earlier training sequences. The first training block supplied that initial history and has no count-model prediction in this study.</p>
-    <p>The task controller marked go cues. Its exported data omit the random target coordinates. Both workspaces were visited on the same day by the same animal, and the trials interleave in time. Prior smoothing, interpolation, bidirectional handle filtering and offline spike sorting limit claims about live timing. These comparisons test whether one forecast helps another. Establishing that movement caused the later firing would take a different experiment.</p>
-    <p>To see where the three instruments sit, visit the 3D atlas. It plays the recorded hand, near-elbow marker and handle alongside the movement forecast. The stage guide places this recording among the other measured examples. <a href="https://eliminatenoise.github.io/Interoceptomics/reach-feedback/">Visit the reach atlas</a> · <a href="https://eliminatenoise.github.io/Interoceptomics/stages/">Open the stage guide</a></p>
+    <p>Three instruments supplied the measurements. A camera system tracked a marker on the hand and a marker near the elbow in three dimensions, measured from the shoulder. The robot’s encoder, a sensor in the robot, tracked the handle in the flat plane the handle moves in, with its own starting point and scale. Electrodes recorded spikes in area 2 of the primary somatosensory cortex, the main region of the cortex that receives touch and body-position signals. A sort labels the spike shapes on one electrode that are grouped together as one unit.</p>
+    <p>An estimate such as 0.3 spikes is an average expectation. In any single 10-ms bin the measured count is a whole number, such as 0 or 1, but over many similar moments an average of 0.3 spikes per bin makes sense.</p>
+    <p>How the models were set up. Each recording shown is the first eligible example in its part of the data. The movement model reads the 20 earlier samples (200 ms). The spike models read those same samples, and one of them also reads the ten forecast steps of the movement model. During training, the history + path model learned from movement forecasts made by a movement model trained only on earlier training reaches. The first training block was used only to supply that starting history, so it has no spike estimate in this study.</p>
+    <p>Limits of this test. The task computer marked the go cues, and its exported data do not include where each random target was. Both workspaces were recorded on the same day in the same animal, with their trials mixed in time. The positions were smoothed and gaps were filled in, the handle signal was filtered forwards and backwards, and the spikes were sorted after the experiment. This limits what the test can say about timing in a live setting. These comparisons ask whether one forecast helps another. Showing that the movement caused the later firing would take a different experiment.</p>
+    <p>The 3D atlas plays the recorded hand, near-elbow marker and handle beside the movement forecast, so you can see where each instrument was. The stage guide places this recording among the other measured examples. <a href="https://eliminatenoise.github.io/Interoceptomics/reach-feedback/">Visit the reach atlas</a> · <a href="https://eliminatenoise.github.io/Interoceptomics/stages/">Open the stage guide</a></p>
     <p class="links"><a href="https://doi.org/10.5061/dryad.nk98sf7q7">Chowdhury, Glaser &amp; Miller · CC0 data ↗</a><a href="https://doi.org/10.7554/eLife.48198">Original area 2 article ↗</a><a href="NOTICE.md">Data and licence</a><a href="results.json">Group results (JSON)</a></p>
   </section>
 </main>

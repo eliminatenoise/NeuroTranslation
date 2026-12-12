@@ -1,4 +1,4 @@
-# What follows a reach?
+# Movement and spikes after a reach
 
 Extract the entire ZIP into one folder. On Windows double-click **Open on Windows.cmd**. On macOS open **Open on macOS.command**. On Linux run **Open on Linux.sh**. Opening **index.html** directly also works on all three. The reader runs in a browser with JavaScript enabled, including with the network disconnected.
 
