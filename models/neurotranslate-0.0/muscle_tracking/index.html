@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f3;color:#172e2b;font:16px/1.6 system-ui,Arial,sans-serif}main{max-width:1050px;margin:auto;padding:28px clamp(16px,4vw,60px) 50px}header{padding:12px 0 20px}a{color:#175b4d;text-underline-offset:.2em}nav,.controls{display:flex;gap:8px 20px;flex-wrap:wrap}h1,h2,h3{line-height:1.14;letter-spacing:-.035em}h1{font-size:clamp(2.45rem,7vw,4.5rem);max-width:17ch;margin:.55em 0 .3em}h2{font-size:1.65rem}section{border-top:1px solid #a8b9ae;padding:14px 0 20px}p{max-width:76ch}.lead{font-size:1.18rem}label{font-weight:650}input,button,textarea,select{font:inherit}textarea{width:100%;max-width:700px;display:block;line-height:1.6;padding:.6em;border:1px solid #729185;color:inherit;background:#fff;border-radius:3px}input,select{max-width:100%;padding:5px 7px;border:1px solid #839b8d;border-radius:4px;background:#fff}button{border:1px solid #225848;border-radius:4px;background:#225848;color:white;padding:8px 15px;font-weight:650;cursor:pointer}button.secondary{background:none;color:#225848}fieldset{margin:12px 0 16px;border:0;padding:0}legend{font-weight:650}.table{overflow-x:auto}table{border-collapse:collapse;width:100%;max-width:850px;font-variant-numeric:tabular-nums}th,td{padding:.45em .4em;border-bottom:1px solid #c4d2c8;text-align:right}th:first-child,td:first-child{text-align:left}output{display:block;font-weight:650;min-height:1.7em;margin:.7em 0}.detail{color:#38534a}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #cf7c19;outline-offset:2px}details{margin:.7em 0}summary{cursor:pointer;font-weight:650}@media(max-width:500px){.lead{font-size:1.02rem}th,td{font-size:.9rem}.controls label{display:block}}
 
-fieldset{min-width:0;margin:1em 0}textarea{min-height:3em}.result{font-size:1.25rem;font-weight:650}.figure{background:#edf3ed;padding:14px;border-radius:5px;max-width:750px}canvas{width:100%;max-width:700px;height:155px;display:block}figcaption{color:#254a3f}.table th,.table td{vertical-align:top}nav{align-items:baseline}.num{font-variant-numeric:tabular-nums}.rowlabels{font-weight:650;color:#215542}
+fieldset{min-width:0;margin:1em 0}textarea{min-height:3em}.result{font-size:1.25rem;font-weight:650}.figure{margin-inline:0;background:#edf3ed;padding:14px;border-radius:5px;max-width:750px}canvas{width:100%;max-width:700px;height:155px;display:block}figcaption{color:#254a3f}.table th,.table td{vertical-align:top}nav{align-items:baseline}.num{font-variant-numeric:tabular-nums}.rowlabels{font-weight:650;color:#215542}
 </style><main>
 <nav aria-label="Related studies"><a href="https://eliminatenoise.github.io/NeuroTranslation/">NeuroTranslation</a><a href="https://eliminatenoise.github.io/NeuroTranslation/muscle-tracking/">Try the separately trained Transformer</a><a href="https://eliminatenoise.github.io/Interoceptomics/muscle-tracking/">Explore the anatomy</a></nav>
 <header><h1>Will this muscle bundle shorten?</h1>
@@ -13,7 +13,7 @@ fieldset{min-width:0;margin:1em 0}textarea{min-height:3em}.result{font-size:1.25
 <label for="lengths">Bundle length (21 values in millimetres)</label><textarea id="lengths" rows="2" spellcheck="false"></textarea>
 <label for="angles">Bundle angle (21 values in degrees)</label><textarea id="angles" rows="2" spellcheck="false"></textarea>
 <div class="controls"><button id="go" type="button">Calculate forecasts</button><button id="reset" type="button" class="secondary">Restore invented recording</button></div>
-<output id="status" aria-live="polite"></output><figure class="figure"><canvas id="sketch" width="700" height="155" aria-label="Drawing of the entered bundle and its geometric forecast"></canvas><figcaption id="geometry"></figcaption></figure>
+<output id="status" aria-live="polite"></output><figure class="figure"><canvas id="sketch" width="700" height="155" role="img" aria-hidden="true"></canvas><figcaption id="geometry"></figcaption></figure>
 <div class="table"><table><thead><tr><th scope="col">Model or comparison</th><th scope="col">Change (mm)</th><th scope="col">Later length (mm)</th></tr></thead><tbody id="forecast"></tbody></table></div>
 <details><summary>How the geometry estimate works</summary><p>Picture the bundle as the sloping side of a right triangle in the ultrasound image. Its length and angle give a span along the reference tissue and a span across it. We hold the transverse span fixed and continue the longitudinal span by the same change as over the previous ten steps. The new sloping side gives a length. A real muscle can change shape in other ways. This estimate does not measure tissue thickness or muscle force.</p></details></section>
 <section><h2>How close were the forecasts?</h2><p id="scope"></p><p>Error here is the mean absolute difference in millimetres between the forecast length change and the later change in the tracking file. A smaller error is closer to the measured track. A forecast of zero holds the last observed length. Each trial contributes equally within each person, and each person contributes equally to the group.</p>
@@ -91,22 +91,62 @@ function estimate(mode,l,a){
  return Math.max(-last,anchor+inpt.reduce((acc,v,i)=>acc+(v-f.mean[i])/f.sd[i]*f.coef[i],f.intercept));
 }
 function cells(body,name,values){const row=document.createElement('tr');const h=document.createElement('th');h.scope='row';h.textContent=name;row.append(h);for(const x of values){const v=document.createElement('td');v.textContent=x;row.append(v);}body.append(row);}
+let bundleSketch;
+function drawSketch(){
+ const can=$('sketch');
+ if(!bundleSketch || !$('geometry').textContent)return;
+ const {width:w,height}=can.getBoundingClientRect();
+ if(!(w>0 && height>0) || (bundleSketch.width===w && bundleSketch.height===height))return;
+ const {x,h,next}=bundleSketch,ct=can.getContext('2d');
+ ct.clearRect(0,0,can.width,can.height);
+ ct.save();
+ try{
+  // Work in displayed pixels. The bitmap is still 700 by 155.
+  ct.scale(can.width/w,can.height/height);
+  const pad=Math.min(12,w/10),room=w-2*pad;
+  const first='Entered bundle',second='Dashed: geometry forecast';
+  ct.font='17px sans-serif';
+  const stacked=ct.measureText(first).width+ct.measureText(second).width+24>room;
+  const bottom=height-11,top=stacked?bottom-23:bottom;
+  const area=top-32;
+  // Use one scale for both spans, even for negative angles or a forecast crossing the origin.
+  const lo=Math.min(0,x,next),hi=Math.max(0,x,next);
+  const scale=Math.min(room/Math.max(1,hi-lo),area/Math.max(1,Math.abs(h)));
+  const px=t=>w/2+(t-(lo+hi)/2)*scale;
+  const base=10+(area+h*scale)/2,tip=base-h*scale;
+  function line(x1,y1,x2,y2,color,dash=[]){ct.beginPath();ct.strokeStyle=color;ct.lineWidth=3;ct.setLineDash(dash);ct.moveTo(x1,y1);ct.lineTo(x2,y2);ct.stroke();}
+  line(px(0),base,px(x),tip,'#176451');
+  line(px(0),base,px(next),tip,'#a34d17',[8,6]);
+  line(px(lo),base,px(hi),base,'#839689',[2,4]);
+  ct.fillStyle='#18543f';ct.fillText(first,pad,top,room);
+  ct.fillStyle='#91451d';ct.fillText(second,stacked?pad:pad+ct.measureText(first).width+24,bottom,room);
+ }finally{ct.restore();}
+ bundleSketch.width=w;
+ bundleSketch.height=height;
+}
+if(typeof ResizeObserver==='function')new ResizeObserver(drawSketch).observe($('sketch'));
+else window.addEventListener('resize',drawSketch);
 function plot(l,a){
- const can=$('sketch'),ct=can.getContext('2d');ct.clearRect(0,0,can.width,can.height);
  const x=project(l[20],a[20]), h=l[20]*Math.sin(rad(a[20])), next=2*x-project(l[10],a[10]);
- const origin=48,base=82,scale=Math.min(590/Math.max(1,Math.abs(x),Math.abs(next)),55/Math.max(1,Math.abs(h)));
- const minX=Math.min(0,x,next),maxX=Math.max(0,x,next);const sx=Math.min(scale,590/Math.max(1,maxX-minX));
- const px=t=>origin+(t-minX)*sx,py=v=>base-v*sx;
- function line(x1,y1,x2,y2,color,dash=[]){ct.beginPath();ct.strokeStyle=color;ct.lineWidth=3;ct.setLineDash(dash);ct.moveTo(x1,y1);ct.lineTo(x2,y2);ct.stroke();}
- line(px(0),py(0),px(x),py(h),'#176451');line(px(0),py(0),px(next),py(h),'#a34d17',[8,6]);line(px(minX),py(0),px(maxX),py(0),'#839689',[2,4]);
- ct.setLineDash([]);ct.fillStyle='#18543f';ct.font='17px sans-serif';ct.fillText('Entered bundle',12,144);ct.fillStyle='#91451d';ct.fillText('Dashed: geometry forecast',200,144);
+ bundleSketch={x,h,next};
  $('geometry').textContent='The entered length is '+l[20].toFixed(2)+' mm. Holding the transverse span at '+Math.abs(h).toFixed(2)+' mm gives a later length of '+triangular(l,a).toFixed(2)+' mm.';
+ drawSketch();
 }
 function read(id,positive){const raw=$(id).value.split(',');const v=raw.map(t=>t.trim()===''?NaN:Number(t));if(v.length!==21||v.some(x=>!Number.isFinite(x)||(positive&&x<=0)))throw Error('Enter 21 finite '+(positive?'positive lengths':'angles')+', separated by commas.');return v;}
-function clear(){ $('forecast').replaceChildren();$('sketch').getContext('2d').clearRect(0,0,700,155);$('geometry').textContent='';}
+function clear(){
+ const canvas=$('sketch');
+ canvas.setAttribute('aria-hidden','true');
+ canvas.removeAttribute('aria-label');
+ $('forecast').replaceChildren();
+ canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
+ $('geometry').textContent='';
+}
 function calculate(){clear();try{const l=read('lengths',true),a=read('angles',false);const results=Object.entries(store.labels).filter(([m])=>m!=='wrong_both').map(([m,label])=>[label,estimate(m,l,a)]);
  if(results.some(([,v])=>!Number.isFinite(v)||!Number.isFinite(v+l[20])))throw Error('These numbers exceed the model range.');plot(l,a);
- for(const [name,v] of results)cells($('forecast'),name,[v.toFixed(3),(l[20]+v).toFixed(3)]);$('status').textContent='Forecasts for the values you entered.';}catch(e){clear();$('status').textContent=e.message;}}
+ for(const [name,v] of results)cells($('forecast'),name,[v.toFixed(3),(l[20]+v).toFixed(3)]);
+ $('sketch').setAttribute('aria-label','Drawing of the entered bundle and its geometric forecast');
+ $('sketch').removeAttribute('aria-hidden');
+ $('status').textContent='Forecasts for the values you entered.';}catch(e){clear();$('status').textContent=e.message;}}
 function reset(){const e=store.example;$('lengths').value=e.length_mm.join(', ');$('angles').value=e.angle_deg.join(', ');calculate();}
 function pending(message='Values changed. Calculate the new forecasts.'){
  clear();
