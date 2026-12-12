@@ -8596,10 +8596,46 @@ export function start(params = {}) {
   for (const type of ['pointermove','pointerdown','pointerup','mousemove','mousedown','mouseup','click']) {
     listen(view, type, discardTouchMouse, { capture: true, passive: false });
   }
-  const tutorialPointer = event => setGuideTouch(event.pointerType === 'touch');
+  // A WebKit tap on a button can be followed by a mouse press carrying the
+  // original touch time and position. Keep the touch instructions for this
+  // press. The browser still delivers the click that operates the button.
+  let tutorialTap = null;
+  const tutorialButton = target => target?.closest?.('.ns-limbs-chip, #ns-device-toggle, #ns-device-touch button, .ns-prompt-skip, .ns-guide-ring-button');
+  const tutorialPointer = event => {
+    if (event.pointerType === 'touch') {
+      if (event.type === 'pointerdown' && event.isPrimary) {
+        const button = tutorialButton(event.target);
+        tutorialTap = button && event.isTrusted
+          ? { button, id: event.pointerId, start: event.timeStamp, x: event.clientX, y: event.clientY }
+          : null;
+      }
+      setGuideTouch(true);
+      return;
+    }
+    const tap = tutorialTap;
+    if (tap && tap.ended && event.pointerType === 'mouse' && event.isTrusted &&
+        event.sourceCapabilities?.firesTouchEvents !== false && event.timeStamp === tap.start &&
+        event.clientX === tap.x && event.clientY === tap.y && tutorialButton(event.target) === tap.button) {
+      if (event.type === 'pointerdown') tutorialTap = null;
+      return;
+    }
+    tutorialTap = null;
+    setGuideTouch(false);
+  };
+  listen(view, 'pointerup', event => {
+    const tap = tutorialTap;
+    if (!tap || event.pointerId !== tap.id || event.pointerType !== 'touch') return;
+    if (tutorialButton(event.target) === tap.button) tap.ended = true;
+    else tutorialTap = null;
+  }, { capture: true, passive: true });
+  const clearTutorialTap = () => { tutorialTap = null; };
+  listen(view, 'pointercancel', clearTutorialTap, { capture: true, passive: true });
+  listen(view, 'blur', clearTutorialTap);
+  listen(doc, 'visibilitychange', clearTutorialTap);
   listen(view, 'pointerdown', tutorialPointer, { capture: true, passive: true });
   listen(view, 'pointermove', tutorialPointer, { capture: true, passive: true });
   listen(view, 'keydown', event => {
+    clearTutorialTap();
     // Keyboard navigation can reach and activate the ring shown to a touch player.
     const activatesRing = event.target?.classList?.contains('ns-guide-ring-button') &&
       ['Enter', 'NumpadEnter', 'Space'].includes(event.code);
@@ -15799,7 +15835,7 @@ export function start(params = {}) {
             // stood in the middle of the empty picture in place of "You have turned away from the brain")
             else if (!lostView && limbLatch && NT.TIP.limbTaken && !arrowTip && ((!tipModel && !aimNow.pointer) || (tipModel && tipModel.kind !== 'area' && tipModel.kind !== 'arrow' && crossLimb === limbLatch)))
               {
-                tipModel = quietTipModel({ held: NT.TIP.limbTaken(limbLatch, touchTutorial) });
+                tipModel = quietTipModel({ held: NT.TIP.limbTaken(limbLatch, touchTutorial, tutorialPanel?.hidden === false) });
                 if (touchTutorial && tipModel) tipModel.selectedLimbHint = true;
               }
             // 22 November 2026 (browser hunt of update 64, H9): the brain carried behind you and let go is in neither view;

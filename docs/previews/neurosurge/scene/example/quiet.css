@@ -1546,3 +1546,35 @@ html[data-ns-short-tray] { container: ns-short-viewport / inline-size; }
     }
   }
 }
+
+/* Keep the four shortcuts level when one of the names needs two lines. */
+#ns-app[data-ns-compact-touch] .ns-limbs-chip {
+  container: limb-button / inline-size;
+  flex-direction: column;
+  padding-block: 0;
+}
+#ns-app[data-ns-compact-touch] .ns-limbs-name {
+  width: min-content;
+  text-align: center;
+}
+@container limb-button (min-width: 5.25em) {
+  #ns-app[data-ns-compact-touch] .ns-limbs-name { width: auto; }
+}
+#ns-app[data-ns-compact-touch] .ns-limbs-chip:not([data-on="true"]) {
+  color: #d3e1ea;
+  background: rgb(20 32 43 / .72);
+  border-color: #465866;
+}
+#ns-app[data-ns-compact-touch] .ns-limbs-chip:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+@media (any-hover: hover) {
+  #ns-app[data-ns-compact-touch] .ns-limbs-chip:not([data-on="true"]):hover {
+    color: white;
+    border-color: #ffc96a;
+  }
+}
+#ns-app[data-ns-compact-touch] .ns-limbs-chip:active {
+  box-shadow: inset 0 0 0 2px currentColor;
+}

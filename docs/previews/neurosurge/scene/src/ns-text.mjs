@@ -1912,7 +1912,7 @@ export const TIP = deepFreeze({
 
 
 
-  limbTaken: (limb, touch = false) => ({ title: ({ rightArm: 'Right arm', rightLeg: 'Right leg', leftLeg: 'Left leg' })[limb] || 'Limb', hint: touch ? 'Use the movement buttons or Look' : 'W A S D and your look move it' }),
+  limbTaken: (limb, touch = false, controlsOpen = true) => ({ title: ({ rightArm: 'Right arm', rightLeg: 'Right leg', leftLeg: 'Left leg' })[limb] || 'Limb', hint: touch ? (controlsOpen ? 'Drag Aim up or down.' : 'Tap Touch controls, then drag Aim.') : 'W A S D and your look move it' }),
   /** 22 November 2026 (browser hunt of update 64, H9): the tip by the crosshair while the brain is behind you (carried
    * there and let go; ns-reference-graph brainBehind) and nothing else is under the crosshair: where it is and the two
    * ways back. */
