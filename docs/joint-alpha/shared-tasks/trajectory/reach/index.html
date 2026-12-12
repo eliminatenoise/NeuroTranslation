@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Two moving points in a reach · NeuroTranslation</title>
+  <title>Two moving points in a reach · Simple · NeuroTranslation</title>
   <style>:root { font: 100%/1.62 system-ui, sans-serif; color: #203538; background: #f5f6f2; }
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { width: min(45rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
     header { border-top: .35rem solid #1b4647; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     h1, h2 { line-height: 1.15; letter-spacing: -.035em; }
     h1 { font-size: clamp(2.3rem, 7vw, 4rem); margin: .35em 0; }
     a { color: #075d52; text-underline-offset: .2em; }
@@ -31,25 +32,42 @@
 </head><body><main>
   <header>
     <p><a href="../">The next 125 milliseconds of balance</a></p>
+    <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
     <h1>Two moving points in a reach</h1>
-    <p>Cameras tracked the hand and elbow during a macaque reach. The same recording captured the moving handle and spike counts from 37 brain-recording channels. We asked what the earlier readings in the archive could tell a model about the two markers over the next tenth of a second.</p>
+    <p>Simple</p>
+    <p>A macaque monkey reached out and moved a handle while cameras followed two points on its arm: one on the hand and one near the elbow. The same recording stored where the handle moved and spike counts from 37 channels that recorded brain activity. A spike count is the number of brief electrical signals that brain cells near one recording channel gave off in a short stretch of time. This comparison asks what those earlier readings could tell a computer model about where the two points would go during the next 100 milliseconds, a tenth of a second.</p>
     <p><a href="explore/">Rotate three measured reaches and their forecasts</a> · <a href="macaque-reach-paths.zip" download>Download the offline reader</a></p>
   </header>
   <section>
     <h2>Autoregression led the neural fits</h2>
-    <p>The linear forecast with sampled fitting errors scored 2.170 mm on the full set of possible paths. Autoregression scored 2.848 mm and diffusion 3.354 mm. In the earlier balance study, diffusion led the neural fits. The linear distribution had the lowest path-distribution score in both experiments.</p>
+    <p>A forecast here is a path: where each of the two points will be at four moments ahead, at 20, 50, 70 and 100 milliseconds. Some methods give one path. Others give a set of 32 possible paths for each moment they forecast from. A set of paths shows more than the most likely route. Its spread shows how unsure the method is: paths that fan out widely mean that many outcomes look possible, and paths that bunch together mean that few do.</p>
+    <p>Six forecasts were compared, one per row of the table:</p>
+    <ul>
+      <li>Two simple rules carry on the recent velocity, meaning the speed and direction of movement. One measures the velocity over the last 100 milliseconds, the other over the last 20 milliseconds.</li>
+      <li>The linear forecast is a single path from a linear model, which adds up the earlier readings with learned weights.</li>
+      <li>The linear paths with sampled fitting errors take that same path and add errors that the linear model made on other trials, which turns one path into a set of paths.</li>
+      <li>Two neural networks, autoregression and diffusion, start from the linear path and learn how to adjust it. They also give a set of paths. The next section explains them.</li>
+    </ul>
+    <p>Three scores are used, all in millimetres; lower is better. The path-distribution score looks at the whole set of paths: it rewards paths that come close to the measured motion and takes into account how much they spread out. The average-path error treats the mean of the set as one path and measures its distance from the measured path, averaged over the four times. The last-point error does the same at the final time, 100 milliseconds ahead.</p>
+    <p>The linear paths with sampled fitting errors scored best on the path-distribution score, 2.170 mm. Of the two neural networks, autoregression scored 2.848 mm and diffusion 3.354 mm, so autoregression led. In the earlier balance study the two networks came in the other order: diffusion led there. In both studies the linear set of paths had the lowest path-distribution score.</p>
     <table><caption>Errors in millimetres. Lower is better.</caption>
     <thead><tr><th scope="col">Forecast</th><th scope="col">Path distribution</th><th scope="col">Average path</th><th scope="col">Last point</th></tr></thead>
     <tbody><tr data-method="velocity100"><th scope="row">Continue the last 100 ms of velocity</th><td>6.605</td><td>5.128</td><td>9.276</td></tr><tr data-method="velocity20"><th scope="row">Continue the last 20 ms of velocity</th><td>4.701</td><td>3.539</td><td>6.891</td></tr><tr data-method="ridge_point"><th scope="row">Linear forecast</th><td>2.950</td><td>2.289</td><td>4.148</td></tr><tr data-method="ridge_residual"><th scope="row">Linear paths with sampled fitting errors</th><td>2.170</td><td>2.330</td><td>4.225</td></tr><tr data-method="ar_ridge"><th scope="row">Autoregressive paths around the linear forecast</th><td>2.848</td><td>2.863</td><td>5.402</td></tr><tr data-method="diff_ridge"><th scope="row">Diffusion paths around the linear forecast</th><td>3.354</td><td>3.183</td><td>5.887</td></tr></tbody></table>
-    <p>The distribution score accounts for how close the sampled paths come to the measured motion and how much they spread out. Average path and last-point errors score the mean forecast. The direct linear forecast had the smallest mean-path error.</p>
+    <p>Reading the table: the two velocity rules have the largest errors in every column. The direct linear forecast, a single path, had the smallest average-path error (2.289 mm) and the smallest last-point error (4.148 mm). Adding sampled errors made the set of paths better on the distribution score, from 2.950 to 2.170 mm, while leaving its mean path almost unchanged: its average-path error moved only from 2.289 to 2.330 mm.</p>
+    <p>Each of the 30 trials gives its own score, so two methods can also be compared trial by trial. A 95% range gives the spread of plausible values for such a difference; a range that includes zero means that the data cannot tell which method is better. Diffusion’s distribution score was 0.505 mm worse than autoregression’s on average (95% range 0.252 to 0.751 mm), and it was worse in 24 of the 30 trials. Autoregression was 0.679 mm worse than the linear paths with sampled fitting errors (range 0.501 to 0.842 mm), and worse in 27 of the 30 trials.</p>
+    <p>Against the single linear forecast, autoregression was 0.101 mm better on average, but its range of −0.337 to 0.119 mm includes zero, so that small edge is not clear. Diffusion was 0.404 mm worse than the single linear forecast (range 0.129 to 0.678 mm).</p>
+    <p>A neural network starts its training from random numbers, set by a number called a seed, so two training runs can turn out differently. The table averages two runs, with seeds 1117 and 2971. On the distribution score, autoregression scored 2.776 and 2.920 mm in the two runs, and diffusion 3.034 and 3.674 mm.</p>
   </section>
   <section>
-    <h2>Give both neural models the same path to improve</h2>
-    <p>A linear model uses earlier marker positions and their recent changes to predict a path through four measured times. Both neural fits receive that path along with the earlier motion and spike counts. Autoregression adds one correction at a time. Diffusion revises all four time points together.</p>
-    <p>The linear distribution copies fitting errors from original trials omitted when making their reference forecasts. The two neural fits instead learn a distribution of corrections. With 32 paths per window on the measured CPU setup, the autoregressive version processed about 1,939 windows per second and the diffusion version about 370.</p>
-    <p>There were 79 comparison windows from 30 original trials. These came from one macaque session and from previously used training archives. The trials that supplied the comparison values were held apart from this fit. Each trial counts equally. The two seeds used those same trials, and the result applies to this recording and prediction horizon.</p>
-    <p>The released camera tracks use neighboring frames to smooth positions and fill gaps. The handle readings were filtered on both sides of each sample. The 100 ms here counts time in those processed records. A live forecast would need to use only readings available at the time.</p>
-    <p><a href="density/">What changes when we train between the cues?</a></p>
+    <h2>Both neural models refine the same linear path</h2>
+    <p>All the trained methods start from the same linear model. It takes the earlier positions of the two points and how they had recently changed, and predicts a path through the four future times. Both neural networks receive that path, together with the earlier motion and the spike counts, and learn to correct it.</p>
+    <p>The two networks correct the path in different ways. Autoregression builds the correction one step at a time, each step using the ones before it. Diffusion works on all four time points at once and revises the whole correction together. The autoregressive network has 30,683 numbers to learn and the diffusion network 29,990.</p>
+    <p>The linear set of paths is built differently. It takes the errors that the linear model made on original trials that were left out when their reference forecasts were made, and adds copies of those errors to the new forecast. The neural networks instead learn a spread of corrections from the data.</p>
+    <p>Speed was measured as well. On the processor (CPU) setup used for the measurement, producing 32 paths per window, autoregression handled about 1,939 windows per second and diffusion about 370. These speeds belong to that setup.</p>
+    <p>There were 79 comparison windows, taken from 30 original trials. A window is one moment from which a forecast is made, with its history before it and its future after it. All of them come from a single recording session of one macaque. That recording had already been used to train earlier models, so this is an internal comparison, in time order, inside reused training data, and not a test on a new recording. Within it, the trials that supplied the comparison values were kept out of this fit, so the models did not learn from them.</p>
+    <p>Each trial counts equally, however many windows it supplied, and both seeds used the same trials. The result therefore applies to this one recording and to forecasts 100 milliseconds ahead.</p>
+    <p>The recordings were also cleaned before release, and the cleaning used later moments. The camera tracks were smoothed using neighboring video frames, which also filled gaps where a point was briefly lost; neighboring frames include later ones. The handle readings were filtered on both sides of each sample, so each value also reflects readings that came after it. The 100 milliseconds here are counted in those processed records. A live forecast could only use readings already available at the time, so these results do not show how a live forecast would do.</p>
+    <p><a href="density/">Training on more moments between the reach cues</a></p>
     <p><a href="results.json">Download the per-marker scores, paired ranges and run measurements</a></p>
     <p>Recording by Chowdhury, Glaser and Miller. <a href="https://doi.org/10.5061/dryad.nk98sf7q7">Recording archive</a> · <a href="https://doi.org/10.7554/eLife.48198">Study methods</a></p>
   </section>
