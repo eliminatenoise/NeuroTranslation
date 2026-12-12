@@ -4,26 +4,26 @@
     {
       "filename": "neurotranslation-technical.pdf",
       "edition": "Technical",
-      "sha256": "d539a45a0e676e66f6a7dfcb10cbd00dc25313ecf75770c746354930f41900c7",
-      "bytes": 326647
+      "sha256": "d44ce8925f863497e48554cb3fe4dd7cdcadfdea7213187e96d26049eb9128be",
+      "bytes": 343744
     },
     {
       "filename": "neurotranslation-simple.pdf",
       "edition": "Simple",
-      "sha256": "02e0bd69d4a1d2df780c228f9b6027eba97a2dab4cdbba926eb8cbb2d7206788",
-      "bytes": 346368
+      "sha256": "5cd0fb0f8f857f592e5a56140bc6624ac0d36ebf777798757f86adc4fe04c608",
+      "bytes": 367839
     },
     {
       "filename": "brain2body-technical.pdf",
       "edition": "Technical",
-      "sha256": "89744e4f77c4c49470f16dbccb81f533836fa682c59e95bd3d0f515ed922047b",
-      "bytes": 154482
+      "sha256": "3c912cb0928596369a5df36d6e72a78baf67e9f35867cad63740713803513aa8",
+      "bytes": 153395
     },
     {
       "filename": "brain2body-simple.pdf",
       "edition": "Simple",
-      "sha256": "2ecf132988ef480101b85093f9468b09585c26b18e4012a8bcf09c295b7068f5",
-      "bytes": 165717
+      "sha256": "9ce46a46d7c1ee1710afe7a72e0ccf6c0444a6afbb638487ecfc9942f83a7a11",
+      "bytes": 168003
     }
   ],
   "font_families": [
@@ -64,7 +64,7 @@
   "limits": [
     "The PDFs embed subsets of the seven font files listed under source_font_files, which are published in the source download with their SHA-256. Which upstream release each file was taken from has not been traced; the licence texts were copied from the commits named under primary_sources.",
     "The retained Fira copyright is 2018--2020. Primary v0.3 says 2018 and current main says 2018--2023; the remaining license text is byte-identical. The selected-source notice is preserved unchanged.",
-    "Fira Math is embedded only in the two NeuroTranslation editions, which set mathematics; the two Brain2Body editions embed Noto Sans and Noto Sans Mono only.",
+    "All four PDFs embed Fira Math for the arrows in the paradigms. NeuroTranslation also uses it for mathematical notation.",
     "No DejaVu font is embedded in this edition (the previous edition carried DejaVu Sans in its figures).",
     "These notices cover the fonts. Dataset credits and licences are in NOTICE.md."
   ],
@@ -91,12 +91,6 @@
         "unicode": "yes"
       },
       {
-        "name": "NotoSans-Italic",
-        "embedded": "yes",
-        "subsetted": "yes",
-        "unicode": "yes"
-      },
-      {
         "name": "NotoSans-Bold",
         "embedded": "yes",
         "subsetted": "yes",
@@ -110,6 +104,12 @@
       },
       {
         "name": "NotoSans-Regular",
+        "embedded": "yes",
+        "subsetted": "yes",
+        "unicode": "yes"
+      },
+      {
+        "name": "NotoSans-Italic",
         "embedded": "yes",
         "subsetted": "yes",
         "unicode": "yes"
@@ -135,6 +135,12 @@
         "unicode": "yes"
       },
       {
+        "name": "FiraMath-Regular-Identity-H",
+        "embedded": "yes",
+        "subsetted": "yes",
+        "unicode": "yes"
+      },
+      {
         "name": "NotoSans-Italic",
         "embedded": "yes",
         "subsetted": "yes",
@@ -159,12 +165,6 @@
         "unicode": "yes"
       },
       {
-        "name": "FiraMath-Regular-Identity-H",
-        "embedded": "yes",
-        "subsetted": "yes",
-        "unicode": "yes"
-      },
-      {
         "name": "NotoSansMono-Regular",
         "embedded": "yes",
         "subsetted": "yes",
@@ -180,6 +180,12 @@
       },
       {
         "name": "NotoSans-Regular",
+        "embedded": "yes",
+        "subsetted": "yes",
+        "unicode": "yes"
+      },
+      {
+        "name": "FiraMath-Regular-Identity-H",
         "embedded": "yes",
         "subsetted": "yes",
         "unicode": "yes"
@@ -206,6 +212,12 @@
       },
       {
         "name": "NotoSans-Regular",
+        "embedded": "yes",
+        "subsetted": "yes",
+        "unicode": "yes"
+      },
+      {
+        "name": "FiraMath-Regular-Identity-H",
         "embedded": "yes",
         "subsetted": "yes",
         "unicode": "yes"

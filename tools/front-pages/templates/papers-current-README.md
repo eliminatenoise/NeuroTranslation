@@ -10,7 +10,7 @@ NeuroTranslation tests how much brain and muscle recordings add to forecasts tha
 
 *Brain2Body: The Next Generation In Body-Brain Interfacing.* proposes testing what a person retains after a machine stops guiding their hand through a skill. The paper reports no experiment on skill retention.
 
-Start with Simple for a step-by-step explanation. Technical gives the methods and results in a more compact form.
+A wrist position forecast can have a useful centre and an unreliable estimate of uncertainty. In two previously studied participants, widening the circle around the same predicted positions raised coverage from 78.7% to 87.8%. The scoring rule also penalised excess width. Mean loss increased by 0.467 mm. [Simple explanation](neurotranslation-simple.html#human-wrist-coverage) · [Technical results](neurotranslation-technical.html#human-wrist-coverage)
 
 | | Technical | Simple |
 | --- | --- | --- |

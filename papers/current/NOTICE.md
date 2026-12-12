@@ -23,6 +23,13 @@ These papers contain no recordings. For each dataset below, this work selected t
 - Licence: CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/>
 - Used for: The four wrist-pointing studies (the fourth holds the wrist fits of NeuroTranslate 0.0, the general model) and one correction analysis among the fitting people: scalp EEG and forearm EMG added to a forecast of wrist angle. Pointing trials were selected; encoder angles were decoded; motion, EEG and EMG features were derived.
 
+### A kinematic and EMG dataset of online adjustment of reach-to-grasp movements to visual perturbations (N)
+
+- Mariusz P. Furmanek, Madhur Mangalam, Mathew Yarossi, Kyle Lockwood and Eugene Tunik
+- [Figshare, version 2](https://doi.org/10.6084/m9.figshare.13377506.v2) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- [Study article](https://doi.org/10.1038/s41597-021-01107-2) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- We used optical wrist positions from the distance task to predict the wrist position 100 ms later and check how often the forecast circle enclosed it.
+
 ### KIN-MUS UJI (N)
 
 - Made by: Néstor J. Jarque-Bou, Margarita Vergara, Joaquín L. Sancho-Bru, Verónica Gracia-Ibáñez and Alba Roda-Sales
@@ -180,22 +187,21 @@ These papers contain no recordings. For each dataset below, this work selected t
 - Licence: SIL Open Font License 1.1
 - Used for: The text of all four papers.
 
-### Fira Math (N)
+### Fira Math (N, B)
 
 - Made by: The Fira Math authors
 - Version and where: <https://github.com/firamath/firamath>
 - Licence: SIL Open Font License 1.1
-- Used for: The mathematics of the two NeuroTranslation editions.
+- Used for: The arrows in the paradigms in both papers and the equations in NeuroTranslation.
 
 ## Fonts embedded in the PDFs
 
 | Family | Licence | Licence text | Source | Embedded in |
 | --- | --- | --- | --- | --- |
 | Noto Sans and Noto Sans Mono | SIL Open Font License 1.1 | [Noto-OFL.txt](third-party-notices/Noto-OFL.txt) | <https://github.com/notofonts/latin-greek-cyrillic> ([the licence as copied](https://github.com/notofonts/latin-greek-cyrillic/blob/ffaec0a756877220dbf718ce08b8479a0be82479/OFL.txt)) | all four papers |
-| Fira Math | SIL Open Font License 1.1 | [FiraMath-LICENSE.txt](third-party-notices/FiraMath-LICENSE.txt) | <https://github.com/firamath/firamath> ([the licence as copied](https://github.com/firamath/firamath/blob/8f1423fbfcc659c44772d2523be82073eb26ad3a/LICENSE)) | the two NeuroTranslation editions (mathematics) |
+| Fira Math | SIL Open Font License 1.1 | [FiraMath-LICENSE.txt](third-party-notices/FiraMath-LICENSE.txt) | <https://github.com/firamath/firamath> ([the licence as copied](https://github.com/firamath/firamath/blob/8f1423fbfcc659c44772d2523be82073eb26ad3a/LICENSE)) | all four editions |
 
-No other typeface is embedded: every PDF of this edition was checked to carry only Noto Sans, Noto Sans Mono
-and Fira Math, all embedded. The seven font files themselves are in the source download, beside these two
+Each PDF embeds Noto Sans, Noto Sans Mono and Fira Math. The seven font files themselves are in the source download, beside these two
 licence texts.
 
 ## The papers' own text
