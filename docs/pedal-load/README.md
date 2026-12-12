@@ -1,6 +1,6 @@
 # Pedal load · NeuroTranslation
 
-Extract the full archive and keep its files together. Open the launcher named for Windows, macOS or Linux. You can also double-click **index.html** in a browser that supports JavaScript. The model and its results work offline without installing a runtime or starting a server. Links to the online companions and source archive require a connection.
+Extract the full archive and keep its files together. Open the launcher named for Windows, macOS or Linux. You can also double-click **index.html** in a browser that supports JavaScript. **index.html** is the Simple edition of the page and **technical.html** is the Technical edition; each links to the other. The model and its results work offline without installing a runtime or starting a server. Links to the online companions and source archive require a connection.
 
 Choose an invented load history, pedal setting and forecast method. Enter a multiplier to change the original muscle signal’s amplitude, or edit the 201 individual readings in each trace. The alternate trace lets you try the retrospective comparison while keeping the original pedal load and setting fixed. Apply edited readings to calculate the forecast. The plot ends at one predicted reading 100 samples beyond the cutoff. The example supplies no measured value for that future point.
 
