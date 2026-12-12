@@ -38,13 +38,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "02345453dc3922863be588306aad761da58fb6721bebec07cb2a85dbcd5f460a",
-      "bytes": 151513
+      "bytes": 152251,
+      "sha256": "d413bee2b06fff16d7df472f180405c8315544e0f403e04dc517834abfc77423"
     },
     {
       "path": "benchmarks/README.md",
-      "bytes": 143098,
-      "sha256": "52e1c767b7211ff54f0dea40205c60caf8a9f46ae6c88ac5a048e7ce4c8746a9"
+      "bytes": 144062,
+      "sha256": "10b83c409b85e9f92b15f5c5e213b7f54a9145d96843d530ad28c2d617c69cc4"
     },
     {
       "path": "benchmarks/area2-hand-force/README.md",
@@ -688,13 +688,18 @@
     },
     {
       "path": "benchmarks/daily-sports-arm/README.md",
-      "bytes": 7234,
-      "sha256": "f958befdf61bae29bfee3bd22fa98ae6cca51bfa82ac6d1f9cfb2bd2701711da"
+      "bytes": 7835,
+      "sha256": "11661cc7a6f891780d36b01fe6838ee6b688bf5bd06d885af57d2ba8851f9d19"
     },
     {
       "path": "benchmarks/daily-sports-arm/SHA256SUMS",
-      "bytes": 790,
-      "sha256": "9eef24b806f7f29f52d06a40b74eb914ad56e6e23c9d20fa94a7015ffd86f3d1"
+      "bytes": 881,
+      "sha256": "d31f7992b18a399efb912458718972f8ce0d140171e006a071de214ba098cf15"
+    },
+    {
+      "path": "benchmarks/daily-sports-arm/activity-correction.json",
+      "bytes": 807,
+      "sha256": "99277e54043c1e72255a5fc91917c2fed0c9f6f380d6ac22e8929d513c00e1bc"
     },
     {
       "path": "benchmarks/daily-sports-arm/architecture/.gitattributes",
@@ -723,8 +728,8 @@
     },
     {
       "path": "benchmarks/daily-sports-arm/architecture/README.md",
-      "bytes": 11044,
-      "sha256": "2e63a651d957e2140ff565e666cf78d3cd9e6e3652e9f86da6e4158e95efdacb"
+      "bytes": 11262,
+      "sha256": "847cf451276edd0ae4347e44f1362fc5b1b570e5c0cfcde2f4610d48ea400ca8"
     },
     {
       "path": "benchmarks/daily-sports-arm/architecture/REPRODUCE.md",
@@ -734,7 +739,7 @@
     {
       "path": "benchmarks/daily-sports-arm/architecture/SHA256SUMS",
       "bytes": 1554,
-      "sha256": "56a7d9ced38f886914358b5f047e451cd274e4d3a9eb27e8929367d9c3c7bf4a"
+      "sha256": "943d5ec63b259b4c68d9a3351b58c444ad3bcaa6863b5d7427d7ab7d29a12c84"
     },
     {
       "path": "benchmarks/daily-sports-arm/architecture/bolt_runner.py",
@@ -34128,13 +34133,13 @@
     },
     {
       "path": "tools/front-pages/README.md",
-      "bytes": 10249,
-      "sha256": "b0c32ad0750eda789272e07dc9b20456a6667f54f9c57f1ae2945c62b0f36dfb"
+      "bytes": 10957,
+      "sha256": "00607692f11081c29b846a0cf3de8ad1e5b8e56c178c7b311191b93d9c24dd2a"
     },
     {
       "path": "tools/front-pages/build_front.py",
-      "bytes": 310331,
-      "sha256": "7143dd645b4c2e0ec7453c284d6fe884bb862c580118c2fd492551b2fe26d1a5"
+      "bytes": 316702,
+      "sha256": "c0ddd434614cff82b3e5bc68025ce94cc4628995ba03d8fbd8265df6ed4d8dd7"
     },
     {
       "path": "tools/front-pages/later_studies.py",
@@ -34153,13 +34158,13 @@
     },
     {
       "path": "tools/front-pages/templates/README.md",
-      "bytes": 174312,
-      "sha256": "b000e4ab2216f1c66406403ff7a6f6eb9628bbafd332683ad9f62dd990c6d9fe"
+      "bytes": 174340,
+      "sha256": "a6ce68b4ba2a92621f6d07ad11633cc7acc3521143076b9f83e04bd829dae476"
     },
     {
       "path": "tools/front-pages/templates/benchmarks-README.md",
-      "bytes": 135417,
-      "sha256": "3f237f31b91900c77aed9129efe9b207f3dacfb034b9eb9cf9aeed1ff6b14d0a"
+      "bytes": 135443,
+      "sha256": "95b08892d572c6574140b6b66c0c25c9d93ed20ac8cafae4d2a7a2dd98ba751c"
     },
     {
       "path": "tools/front-pages/templates/demo-README.md",
@@ -34353,25 +34358,37 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "38e5e0e3348fb4f0af2616caf919dff81ef0d741",
+  "previous_public_commit": "03c088df942d0372ed906045198518192a17d482",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
     "refreshed_paths": [
-      "docs/shared-muscle-tracking/index.html",
-      "models/neurotranslate-0.0.zip",
-      "models/neurotranslate-0.0/SHA256SUMS",
-      "models/neurotranslate-0.0/muscle_tracking/index.html",
-      "models/neurotranslate-0.0/muscle_tracking/reader.html.in"
+      "README.md",
+      "benchmarks/README.md",
+      "benchmarks/daily-sports-arm/README.md",
+      "benchmarks/daily-sports-arm/SHA256SUMS",
+      "benchmarks/daily-sports-arm/activity-correction.json",
+      "benchmarks/daily-sports-arm/architecture/README.md",
+      "benchmarks/daily-sports-arm/architecture/SHA256SUMS",
+      "tools/front-pages/README.md",
+      "tools/front-pages/build_front.py",
+      "tools/front-pages/templates/README.md",
+      "tools/front-pages/templates/benchmarks-README.md"
     ],
     "preserved_other_rows": true,
     "latest_change_paths": [
       "EXPERIMENTAL-PREVIEWS.json",
-      "docs/shared-muscle-tracking/index.html",
-      "models/neurotranslate-0.0.zip",
-      "models/neurotranslate-0.0/SHA256SUMS",
-      "models/neurotranslate-0.0/muscle_tracking/index.html",
-      "models/neurotranslate-0.0/muscle_tracking/reader.html.in"
+      "README.md",
+      "benchmarks/README.md",
+      "benchmarks/daily-sports-arm/README.md",
+      "benchmarks/daily-sports-arm/SHA256SUMS",
+      "benchmarks/daily-sports-arm/activity-correction.json",
+      "benchmarks/daily-sports-arm/architecture/README.md",
+      "benchmarks/daily-sports-arm/architecture/SHA256SUMS",
+      "tools/front-pages/README.md",
+      "tools/front-pages/build_front.py",
+      "tools/front-pages/templates/README.md",
+      "tools/front-pages/templates/benchmarks-README.md"
     ]
   },
   "paper_content": {

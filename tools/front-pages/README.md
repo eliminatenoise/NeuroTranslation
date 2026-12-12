@@ -1,6 +1,8 @@
-# The front pages are built from the result files, not typed
+<a name="the-front-pages-are-built-from-the-result-files-not-typed"></a>
 
-Fifteen pages of this repository are written by a program: the README you land on, the studies page, the website's start page, the papers page, the list of launchers, the rights page and nine smaller ones. Each page has a template in [`templates/`](templates/).
+# Building the front pages from the study results
+
+The builder generates fifteen pages, including the main README, the list of studies and the website’s start page. Each page has a template in [`templates/`](templates/).
 
 Where a page prints a score or an error, its template holds a short call that names a results file and the field the number sits in. [`build_front.py`](build_front.py) opens that file, reads the value, rounds it and writes it into the page. No score on these pages is typed by hand, so none can drift away from the result it reports. What the templates hold as plain text is written by hand: names, licences, links, and each study's settings, such as how far ahead it forecast.
 
@@ -92,10 +94,14 @@ Each list only shrinks. A name must still be true of the page (the folder still 
 
 [`ledger.json`](ledger.json) holds one row per study of the numbered table on the [studies page](../../benchmarks/README.md): each number with the file and field it was read from and its value there, and the tallies the pages print. Rows 1 to 25 were read from the repository at commit `6ff1c2b` and checked row by row against the result files on 20 November 2026; rows 26 to 29 were added from later commits the same day, each of their files pinned to the checksum its study published. The papers' source download holds the same rows and tallies in its own `ledger.json`.
 
+Rows 26 and 27 describe who took part in the original walking studies. The ledger preserves the assignments made on 20 November. A later activity comparison used recordings from one of the two people set aside. See [the correction to study 26](../../benchmarks/daily-sports-arm/README.md#later-use-of-the-walking-recordings) for the consequences.
+
+The builder checks the [group counts and correction](../../benchmarks/daily-sports-arm/activity-correction.json) against the original protocols and the reviewed account of later use. In the table from `--facts`, a blank entry in the `printed` column marks a value the builder checked but left out of that paragraph.
+
 ## Files here
 
 - [`build_front.py`](build_front.py): the builder. Its `TARGETS` table says which template makes which page.
 - [`later_studies.py`](later_studies.py): finds the folders under `benchmarks/` that no row of the ledger names.
-- [`ledger.json`](ledger.json): the numbered table's numbers, each with its source.
+- [`ledger.json`](ledger.json) records the original studies and their sources. [Later use of the walking recordings](#the-ledger) is recorded separately.
 - [`templates/`](templates/): one template per page.
 - `.gitignore`: keeps the builder's cache and Python's compiled files out of git.

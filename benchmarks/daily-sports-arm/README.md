@@ -2,7 +2,7 @@
 
 # A straight-line fit beat a small transformer at forecasting an arm sensor 120 ms ahead
 
-A sensor strapped to a walker’s right arm records how its speed changes along three directions, X, Y and Z (an accelerometer). Take its last 16 readings: what will it read three samples, 120 milliseconds, later? For the two people it was tested on, a small transformer, a network that learns which of the earlier readings matter most, missed by **0.855** on average. A straight-line fit on the same 16 readings missed by **0.781**, and was lower for both people. Both beat the simplest forecast, repeating the last value. The rule set before the assessment asked the transformer to beat both, so it failed. Motion only: no brain or muscle signal.
+A sensor on each walker's right arm recorded acceleration along three axes, X, Y and Z. Each method used the last 16 readings to predict the values three samples, or 120 milliseconds, ahead. For the two walkers in the test group, a straight-line fit missed by **0.781** on average. A small transformer, a network that learns which earlier readings matter most, missed by **0.855**. Both beat repeating the last reading. The forecasts used motion alone.
 
 | History in time order | Windows | Repeat the last value | Straight-line fit | Transformer |
 |---|---:|---:|---:|---:|
@@ -38,11 +38,19 @@ python -B test_predict.py
 
 ## Where the numbers came from
 
-The UCI dataset records 19 activities with sensors on the body. This study selects two walking conditions and the three right-arm accelerometer columns. The four people the models were fitted on supplied 3,360 windows. The two other people they were tested on supplied 1,680. Each window lies inside one five-second clip. At 25 Hz the 16 readings span 0.60 seconds from the first to the last timestamp. The target follows the last reading by 0.12 seconds. Two more people were set aside and never opened. [Exact protocol of 20 November 2026](protocol.json)
+The UCI dataset records 19 activities with sensors on the body. This study selects two walking conditions and the three right-arm accelerometer columns. The four people the models were fitted on supplied 3,360 windows. The two other people they were tested on supplied 1,680. Each window lies inside one five-second clip. At 25 Hz the 16 readings span 0.60 seconds from the first to the last timestamp. The target follows the last reading by 0.12 seconds. The other two walkers took no part in this study. [Exact protocol of 20 November 2026](protocol.json)
 
 The 17,891-parameter transformer starts by repeating the final XYZ measurement. Fitting teaches it a correction. The straight-line fit (ridge regression) learns a correction from the same 16 readings laid end to end. Both rescale their inputs with averages and spreads taken only from the people they were fitted on. The plan fixed in advance that the transformer after its twelfth pass through the fitting data would be the one assessed. Independent checking matched all 1,680 target rows and recomputed the scores. On the selected checkpoint spot checks, a second implementation of the attention calculation agreed within 0.000002 stored units.
 
 These measurements describe acceleration in the sensor frame, with gravity retained. They do not identify joint angles, a person’s intent, or a neural signal. Only two people were tested, each in two walking conditions. Repeated windows from a five-minute activity bout share a movement pattern. Treating the windows as independent people would overstate the evidence. This is a standalone motion benchmark. Two later comparisons scored the same two people again, so neither is a fresh test: the project’s general model fitted to this sensor alone, and a comparison of how far ahead to forecast. Both are in [architecture/](architecture/README.md) and on [the studies page](../README.md).
+
+## Later use of the walking recordings
+
+A later study compared methods for recognising activities in four people from this dataset. Two had supplied recordings for fitting the arm forecast. One had been in the test group. The fourth was one of the two people set aside.
+
+The team withdrew the four-person result from model selection. That result influenced the choice of sensor features in later methods. The team can no longer use the reserved walker’s recordings to choose a model or to run a first independent test.
+
+The team repeated the activity comparison with just the walker who had taken part in both tests. The repeat describes that person alone. The original arm forecast errors still describe both walkers in the test group. [Group counts and correction](activity-correction.json)
 
 ## Reproduce the study
 

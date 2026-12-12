@@ -1,0 +1,28 @@
+{
+  "study": 26,
+  "dataset": "Daily and Sports Activities",
+  "doi": "10.24432/C5C59F",
+  "original_protocol_sha256": "3f538b53440c54fcc37b2f160be5e1ebfb5b62e97b896a95d0b231b5f8863014",
+  "original": {
+    "fitting": 4,
+    "assessment": 2,
+    "set_aside": 2
+  },
+  "activity": {
+    "people": 4,
+    "from_fitting": 2,
+    "from_assessment": 1,
+    "from_set_aside": 1,
+    "withdrawn_from_model_selection": true,
+    "informed_later_feature_choices": true,
+    "exposed_available_for_model_selection": false,
+    "exposed_available_for_first_test": false
+  },
+  "repeat": {
+    "people": 1,
+    "original_group": "assessment",
+    "same_participant_as_activity_comparison": true,
+    "descriptive_only": true
+  },
+  "archive_sha256": "f42ad7744ecf14151c9fa3a86dfb5b24de9d7cb7ffe956ef5de242983459c77e"
+}

@@ -318,9 +318,15 @@ The project's working presumption is that more data, and more varied data, makes
 
 Neither dataset met the rule set in advance for a real gain ([its results](models/shared-motion/shared-motion-model/README.md)).{{ sharing_checks() }} The shared fit was scored on recordings it had not been fitted on, but the rat is the same one it was fitted on, and the six wrist recording groups, already used in an earlier study, are not known to be people it had never seen. So this comparison does not test the presumption on people the model has never seen. One test on such people varied how many people a final step learned from, inside one dataset, though not the shared part, which was left as it was: in [the general model's arm task](models/neurotranslate-0.0/arm-transfer/), straight-line readouts on top of the unchanged shared part, fitted on {{ spell(N(GA, 'training/eligible_people')) }} people's recordings instead of one person's, did better on {{ spell(N(GA, 'assessment/eligible_people')) }} new people ({{ N(GA, 'unseen_person/models/shared_cue_motion/standardized_mae', 3) }} against {{ N(GA, 'unseen_person/models/s1_shared_cue_motion/standardized_mae', 3) }}), but the fitting group's median change for each cue did better still ({{ N(GA, 'unseen_person/models/cue_median/standardized_mae', 3) }}). So it does not test whether the shared part gains from more data.{{ arm_more_data_check() }}
 
-## {{ spell(held_people(), True) }} people were set aside and never scored
+<a name="twenty-four-people-were-set-aside-and-never-scored"></a>
 
-When each dataset was split, some people were set aside and their recordings left unopened: {{ held_people() }} people in {{ held_datasets() }} datasets, and four recordings of the macaque. None of them has been opened, so no number on this page comes from them. The general model's tests on new people, above, used other people; each study says their recordings were opened only after its test was fixed.
+## {{ HELD_HEADING }}
+
+The original plans set aside {{ held_people() }} people across {{ held_datasets() }} datasets. A separate study set aside four recordings from one macaque. The table gives the original counts. The number of people still available for a first independent test is unknown.
+
+{{ walking_use() }}
+
+For the timing of the separate assessments, see [the general model’s tests on new people]({{ gh_anchor(GENERAL_HEADING) }}).
 
 {{ held_table() }}
 

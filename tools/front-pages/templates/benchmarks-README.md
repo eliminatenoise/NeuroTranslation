@@ -10,7 +10,7 @@ How to use this page:
 
 - [Every study](#every-study) is the table: one row per study, its scores, and a link to the study's own folder, which holds its plan and its results file.
 - [What it adds up to](#what-it-adds-up-to) works out the counts behind the README's findings, one statement at a time, each with the rows it counts.
-- [The groups set aside]({{ gh_anchor(spell(held_people(), True) + ' people and four recordings were set aside and are still unopened') }}) lists the test groups that nobody has opened yet.
+- [The table of original study groups]({{ gh_anchor(HELD_HEADING) }}) shows which recordings the studies set aside and how the walking recordings were used later.
 - [Newer studies]({{ gh_anchor('After the table: brain and muscle signals still made most forecasts worse, and words helped one forecast a little') }}), published after the table, are at the end, grouped by the question they ask and outside every count.
 
 [The README](../README.md) has the short version.
@@ -142,17 +142,19 @@ The test groups are small, between 1 and {{ max_tested() }} people. And the {{ n
 
 Every result comes from stored recordings scored after the fact. None is a live forecast. Every "120 ms" or "250 ms" is a distance along the stored clock.
 
-## {{ spell(held_people(), True) }} people and four recordings were set aside and are still unopened
+<a name="twenty-four-people-and-four-recordings-were-set-aside-and-are-still-unopened"></a>
 
-When each dataset was split, some people were set aside and their recordings never opened. Until one of these groups is opened, every number on this page describes data the project has already looked at.
+## {{ HELD_HEADING }}
+
+The original plans set aside {{ held_people() }} people across {{ held_datasets() }} datasets. A separate study set aside four recordings from one macaque. The table gives the original counts. The number of people still available for a first independent test is unknown.
 
 {{ held_table() }}
 
 In the palm data the reserve was named for the first, two-person trial (study 6) and only its description was read. Studies 7 and 8 name no reserve.
 
-In the wrist data, studies 1 to 3 and 28 keep the same six people aside, and row 29 kept them out of its study as well.
+Wrist studies 1 to 3 and 28 set aside the same six people. Row 29 also excluded them.
 
-In the walking data, study 26 set aside two people. The general model's fit in row 27 opened none of the four people outside its fitting group; two of them are study 26's test people, already scored, and the other two are the pair set aside.
+{{ walking_use(full=True) }}
 
 The pinch studies (18 to 23) set nobody aside. Each fixed its test group in advance and scored it once, and the first plan says there is no further group. Later pinch studies reuse people from earlier ones on new days, and say so.
 
@@ -220,15 +222,21 @@ Each of these asks the table's question of a new signal: does it help a forecast
 
 - **[A week later, does seeing the arm help predict the spikes that follow in the brain's touch area?](../models/reach-feedback-week/)** The macaque of the reach-feedback study came back to the same task on 14 September 2017. Every weight, scale and rule was fixed on the 7 September recording before the later day's numbers were opened. That day held {{ RWN('total_originals') }} sequences in two recording blocks, each restarting its clock and its numbering; {{ RWN('total_windows') }} reaches, after the second or third go cue of a sequence, passed the checks, and {{ RWN('workspaces/1/populations/primary/prespecified/matched/windows') }} reaches from {{ RWN('workspaces/1/populations/primary/prespecified/matched/originals') }} sequences in the first region and {{ RWN('workspaces/2/populations/primary/prespecified/matched/windows') }} from {{ RWN('workspaces/2/populations/primary/prespecified/matched/originals') }} in the second had an earlier reach in the same block and region, after the same go cue, to lend its movement. Fifty milliseconds after the go cue, a movement model, three small transformers given the positions and cues, each with a small correcting network given the spike counts, forecast the next ten positions of the hand, the elbow point and the handle from the last 200 milliseconds. When those 100 milliseconds had passed, a Poisson regression for each contact predicted its spikes over the next 100 milliseconds from the last position, the recent velocity, the spike counts of the last 200 milliseconds and the cues; a second one was also given how far the measured movement had departed from its recent course, and a control gave it another reach's departure. The test set in advance asked the measured movement to beat both the model without it and another reach's movement, in both regions. On all the spikes at 37 contacts, it lowered the count error in the first region by {{ RWD('1') }} (a count deviance per contact, lower is better; a range clear of zero) and raised it in the second by {{ RWD('2') }} (a range clear of zero), so the test failed; another reach's movement did worse than both, in both regions. Predicting each contact's training average every time scored {{ RWC('1', 'train_mean') }} and {{ RWC('2', 'train_mean') }}, better than both models in the second region ({{ RWC('2', 'update') }} with the movement, {{ RWC('2', 'base') }} without). A separate model that also knew the spikes of the 100 milliseconds in between, on the 17 contacts with sorted units on both days, did not gain from the movement: it was {{ RWL('1') }} worse in the first region, too little to tell from none, and {{ RWL('2') }} worse in the second. Adding the spike counts to the forecast of the arm put the hand further off in both regions (by {{ RWM('1', 'hand_mm') }} and {{ RWM('2', 'hand_mm') }} mm, averaged over the ten positions) and the elbow further off in the first and closer in the second, so that test failed too. From the forecast arm, a ridge regression predicted how much each of 39 muscle–tendon paths would lengthen or shorten, paths that the original researchers calculated with the OpenSim arm model from the tracked arm, not measured: it missed by {{ RWP('1', 'full') }} and {{ RWP('2', 'full') }} mm at the end of the 100 milliseconds, and forecasting no change by {{ RWP('1', 'stationary') }} and {{ RWP('2', 'stationary') }} mm, the closest of all. The electrodes' labels let the same contacts be compared across the two days, not the same cells.{{ rw_checks() }} [Count results](../models/reach-feedback-week/counts/RESULTS.md) · [Movement](../models/reach-feedback-week/motor/RESULTS.md) · [Muscle–tendon paths](../models/reach-feedback-week/muscles/README.md) · [Run the comparison](https://eliminatenoise.github.io/NeuroTranslation/reach-feedback/one-week/) · [Read the study](https://eliminatenoise.github.io/NeuroTranslation/papers/reach-feedback/one-week/)
 
-### How soon can a model forecast an unfamiliar body?
+<a name="how-soon-can-a-model-forecast-an-unfamiliar-body"></a>
+
+### Forecasting movement from the first frames of an unfamiliar body
 
 A camera sees points change position. At the first frame the model can only hold them where they are. As more frames arrive it uses each point’s recent motion and the motion of its neighbours. At the shorter forecast time, the mammal-trained model had a mean error of {{ N(BODY_COMPARISON, '0/recording_mean/0', 4, 1) }} observed body radii across {{ N(BODY_COMPARISON, '0/recordings', 0, 1) }} recordings. Adding fly and worm examples raised the error to {{ N(BODY_COMPARISON, '12/recording_mean/0', 4, 1) }} on those same recordings. The extra examples improved the slower locust forecast. Camera geometry, movement and species vary together in these optical recordings. They measure movement on the image plane. A test of neural transfer across vertebrate clades and classes requires wider neural recordings.{{ first_use_checks() }} [Paper and results](https://eliminatenoise.github.io/NeuroTranslation/papers/first-use-body/) · [Weights and evaluation](../models/first-use-body/) · [Try a moving figure](https://eliminatenoise.github.io/NeuroTranslation/first-use-body/).
 
-### Which recorded neuron produces the next observed spike?
+<a name="which-recorded-neuron-produces-the-next-observed-spike"></a>
+
+### Predicting the next recorded spike in a second rat
 
 A model learned from one rat’s sorted spikes and ran on a second rat with a different set of recorded units. It updated the forecast for each unit after each occupied millisecond. On {{ N(SECOND_RAT, 'methods/shared_model/pooled/rows', 0, 1) }} resolved targets in the second rat, its first choice was right {{ N(SECOND_RAT, 'methods/shared_model/pooled/top1', 2, 100) }}% of the time. A rule that favoured recent spikes scored {{ N(SECOND_RAT, 'methods/recency/pooled/top1', 2, 100) }}%. The model gave the observed unit better probabilities overall. An interval containing several spikes can update the history even when it gives no single next identity.{{ next_neuron_checks() }} [Results, correction and scoring method](https://eliminatenoise.github.io/NeuroTranslation/papers/next-neuron-prediction/) · [Weights and scoring code](../models/next-neuron-prediction/) · [Try a spike history](https://eliminatenoise.github.io/NeuroTranslation/next-neuron-prediction/).
 
-### What travels from one person’s right-wrist reaches to another’s left?
+<a name="what-travels-from-one-persons-right-wrist-reaches-to-anothers-left"></a>
+
+### Testing a right-wrist forecast on another person’s left wrist
 
 A model learned from {{ N(CROSS_WRIST, 'width/training/count') }} right-wrist reaches by one person. For each of {{ N(CROSS_WRIST, 'selected') }} annotated left-wrist reaches by another, it saw only the camera tracks from the preceding half-second. The shoulders supplied a common direction and scale. Eight frames ahead, the regression missed the annotated left wrist by {{ N(CROSS_WRIST, 'primary/contralateral_8/means/pixels/ridge', 2) }} detector pixels on average. Continuing a fraction of its earlier speed missed by {{ N(CROSS_WRIST, 'primary/contralateral_8/means/pixels/damped_velocity', 2) }}. At fifteen frames the misses were {{ N(CROSS_WRIST, 'primary/contralateral_15/means/pixels/ridge', 2) }} and {{ N(CROSS_WRIST, 'primary/contralateral_15/means/pixels/damped_velocity', 2) }} pixels. The reach annotations came from the archive. Both wrists were scored. A single person supplied every test reach.{{ cross_wrist_checks() }} [Results for each wrist and the two-arm Transformer](https://eliminatenoise.github.io/NeuroTranslation/papers/cross-person-wrist/) · [Try an invented example](https://eliminatenoise.github.io/NeuroTranslation/cross-person-wrist/) · [How to test a model on unfamiliar bodies](../docs/body-adaptation.md).
 

@@ -319,11 +319,19 @@ The project's working presumption is that more data, and more varied data, makes
 
 Neither dataset met the rule set in advance for a real gain ([its results](models/shared-motion/shared-motion-model/README.md)). The shared fit was scored on recordings it had not been fitted on, but the rat is the same one it was fitted on, and the six wrist recording groups, already used in an earlier study, are not known to be people it had never seen. So this comparison does not test the presumption on people the model has never seen. One test on such people varied how many people a final step learned from, inside one dataset, though not the shared part, which was left as it was: in [the general model's arm task](models/neurotranslate-0.0/arm-transfer/), straight-line readouts on top of the unchanged shared part, fitted on seven people's recordings instead of one person's, did better on five new people (0.505 against 0.793), but the fitting group's median change for each cue did better still (0.435). So it does not test whether the shared part gains from more data.
 
-## Twenty-four people were set aside and never scored
+<a name="twenty-four-people-were-set-aside-and-never-scored"></a>
 
-When each dataset was split, some people were set aside and their recordings left unopened: 24 people in 8 datasets, and four recordings of the macaque. None of them has been opened, so no number on this page comes from them. The general model's tests on new people, above, used other people; each study says their recordings were opened only after its test was fixed.
+## Groups set aside in the original studies
 
-| Recordings | Studies | Set aside, never opened |
+The original plans set aside 24 people across 8 datasets. A separate study set aside four recordings from one macaque. The table gives the original counts. The number of people still available for a first independent test is unknown.
+
+[Study 26](benchmarks/daily-sports-arm/#later-use-of-the-walking-recordings) set aside two walkers. A later study compared methods for recognising activities in four people, including one of those walkers. The team withdrew the result from model selection. That result influenced the choice of sensor features in later methods. The team can no longer use the reserved walker’s recordings to choose a model or to run a first independent test.
+
+The team repeated the activity comparison with one walker from the original test group who took part in both tests. The repeat describes that person alone.
+
+For the timing of the separate assessments, see [the general model’s tests on new people](#the-general-model-has-had-its-first-runs-and-in-five-tests-on-new-people-simpler-forecasts-matched-or-beat-it-every-time).
+
+| Recordings | Studies | Originally set aside |
 | --- | --- | --- |
 | Wrist pointing (EEG-EMG-WristMotion) | 1 to 3, 28 and 29, and the general model's wrist-angle task and its forearm correction | 6 people |
 | Everyday tasks (KIN-MUS UJI) | 4 | 4 people |

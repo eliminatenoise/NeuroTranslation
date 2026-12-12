@@ -1000,7 +1000,7 @@ def appendix_pages(letter):
 
 
 # ---------------------------------------------------------------------------------------------------
-# Counts of things in the repository, and the test groups that were set aside and never opened
+# Counts of things in the repository, and groups set aside by the original protocols. These counts do not track later use.
 # ---------------------------------------------------------------------------------------------------
 def n_rows():
     n = len(LEDGER['studies'])
@@ -1087,6 +1087,98 @@ HELD = [  # label, studies, how many, what, file, field, what the field must hol
 ]
 
 
+HELD_HEADING = 'Groups set aside in the original studies'
+ACTIVITY_CORRECTION = 'benchmarks/daily-sports-arm/activity-correction.json'
+
+
+def walking_use(full=False):
+    """Check the original study assignments and the later, separate activity comparison."""
+    import hashlib
+
+    rel = ACTIVITY_CORRECTION
+    raw = (REPO / rel).read_bytes()
+    record = json.loads(raw)
+    plan = 'benchmarks/daily-sports-arm/protocol.json'
+    arm, limbs = load(plan), load(LIMBS_PLAN)
+    train, test, reserve = (arm[k] for k in ('train', 'assessment', 'reserve_do_not_read'))
+    if (S(26).s['folder'] + 'protocol.json' != plan or S(27).s['folder'] + 'protocol.json' != LIMBS_PLAN
+            or S(26).s['n_tested'] != len(test) or S(27).s['not_a_test'] is not True
+            or limbs['train_people'] != train or limbs['excluded_people'] != test + reserve):
+        raise ValueError('Recheck the walking groups for rows 26 and 27')
+    if (limbs['source']['archive_sha256'] != 'f42ad7744ecf14151c9fa3a86dfb5b24de9d7cb7ffe956ef5de242983459c77e'
+            or 'DOI ' + limbs['source']['doi'] + ',' not in arm['source']
+            or limbs['source']['archive_url'] != arm['download_url']):
+        raise ValueError('Recheck the original walking dataset')
+
+    check_only = {'dataset', 'doi', 'original_protocol_sha256', 'archive_sha256'}
+    if not full:
+        check_only.update(('original/fitting', 'original/assessment', 'activity/from_fitting', 'activity/from_assessment'))
+
+    def checked(field, expected, printed=None):
+        value = walk(record, field)
+        if type(value) is not type(expected) or value != expected:
+            raise ValueError(f'{rel} {field} must be {expected!r}')
+        label = printed if printed is not None else spell(value)
+        if field in check_only:
+            log('', file=rel, field=field, full=value, note='Checked source for study 26. Value omitted from this paragraph.')
+        else:
+            log(label, file=rel, field=field, full=value, note='Walking study and later activity comparison')
+        return label
+
+    study = checked('study', 26, '26')
+    checked('dataset', limbs['source']['title'], 'Daily and Sports Activities')
+    checked('doi', limbs['source']['doi'], 'Daily and Sports Activities')
+    checked('original_protocol_sha256', hashlib.sha256((REPO / plan).read_bytes()).hexdigest(), 'Study 26')
+    checked('archive_sha256', limbs['source']['archive_sha256'], 'Daily and Sports Activities')
+    fit = checked('original/fitting', len(train))
+    assessed = checked('original/assessment', len(test))
+    aside = checked('original/set_aside', len(reserve))
+    total = checked('activity/people', 4)
+    overlap = checked('activity/from_fitting', 2)
+    from_test = checked('activity/from_assessment', 1)
+    used = checked('activity/from_set_aside', 1)
+    decision = checked('activity/withdrawn_from_model_selection', True, 'withdrew the result from model selection')
+    influence = checked('activity/informed_later_feature_choices', True, 'influenced the choice of sensor features in later methods')
+    restricted = checked('activity/exposed_available_for_model_selection', False, 'can no longer use the reserved walker’s recordings to choose a model')
+    first_test = checked('activity/exposed_available_for_first_test', False, 'or to run a first independent test')
+    repeat = checked('repeat/people', 1)
+    group = checked('repeat/original_group', 'assessment', 'original test group')
+    same = checked('repeat/same_participant_as_activity_comparison', True, 'who took part in both tests')
+    scope = checked('repeat/descriptive_only', True, 'describes that person alone')
+    # Pin the entire reviewed record, including the source identity and fields outside the printed text.
+    if hashlib.sha256(raw).hexdigest() != '99277e54043c1e72255a5fc91917c2fed0c9f6f380d6ac22e8929d513c00e1bc':
+        raise ValueError(f'Review the changed correction before rebuilding: {rel}')
+
+    # The walking study has its own README, outside the generated pages.
+    study_text = (REPO / S(26).s['folder'] / 'README.md').read_text(encoding='utf-8')
+    marker = '## Later use of the walking recordings\n'
+    section = ('\n' + study_text).partition('\n' + marker)[2].split('\n## ', 1)[0].strip()
+    study_hash = hashlib.sha256(study_text.encode()).hexdigest()
+    study_sums = (REPO / S(26).s['folder'] / 'SHA256SUMS').read_text(encoding='utf-8').splitlines()
+    if f'{study_hash}  README.md' not in study_sums or f'{hashlib.sha256(raw).hexdigest()}  activity-correction.json' not in study_sums:
+        raise ValueError('Recheck the study 26 README and its checksum')
+    if study_text.count(marker) != 1 or hashlib.sha256(section.encode()).hexdigest() != 'f30d0b856626d1a0a3caf155d2746f0500f093100633cf9d0652e684bb7d89cd':
+        raise ValueError('Recheck the study 26 correction paragraph and its source link')
+
+    link = ('' if full else 'benchmarks/') + 'daily-sports-arm/#later-use-of-the-walking-recordings'
+    start = f'[Study {study}]({link}) '
+    if full:
+        i = LEDGER['studies'].index(S(27).s)
+        log('27', file=LEDGER_FILE, field=f'studies/{i}/n', full=S(27).s['n'])
+        start += (f'used data from {fit} walkers to fit the arm forecast and from {assessed} others to test it. '
+                  f'The remaining {aside} took no part. Row 27 used only the {fit} walkers in the fitting group. '
+                  f'The original forecast errors still describe the {assessed} walkers in the test group.\n\n')
+        start += (f'A later study compared methods for recognising activities in {total} people from this dataset. '
+                  f'The group included {overlap} who supplied fitting data, {from_test} from the test group '
+                  f'and {used} whom study {study} had set aside. ')
+    else:
+        start += (f'set aside {aside} walkers. A later study compared methods for recognising activities in {total} people, '
+                  f'including {used} of those walkers. ')
+    return (start + f'The team {decision}. That result {influence}. '
+            f'The team {restricted} {first_test}.\n\n'
+            f'The team repeated the activity comparison with {repeat} walker from the {group} {same}. The repeat {scope}.')
+
+
 def _held_check():
     # study 28 keeps the same six aside (its plan: six reserved for confirmation), and row 29 keeps them outside its study
     assert walk(load('benchmarks/paired-wrist-forecast/protocol.json'), 'roles/confirmation_reserved') == 6
@@ -1107,12 +1199,13 @@ def held_people():
 
 
 def held_datasets():
+    log(str(len(HELD)), file='; '.join(h[4] for h in HELD), field='original groups in HELD', full=len(HELD))
     return str(len(HELD))
 
 
 def held_table():
     _held_check()
-    out = ['| Recordings | Studies | Set aside, never opened |', '| --- | --- | --- |']
+    out = ['| Recordings | Studies | Originally set aside |', '| --- | --- | --- |']
     for label, rows, n, what, rel, field, want in HELD:
         log(str(n), file=rel, field=field, full=None, note=f'field holds: {want!r}')
         out.append(f'| {label} | {rows} | {n} {what} |')
