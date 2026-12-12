@@ -27,9 +27,9 @@ export function stick(horizontal, vertical) {
 /** Device input feeds the same control reducer as the keyboard and mouse. */
 export function bindDeviceControls({view, panel, toggle, scope, perform, onGamepadInput}) {
   const listeners = [];
-  const listen = (target, type, fn) => {
-    target.addEventListener(type, fn);
-    listeners.push(() => target.removeEventListener(type, fn));
+  const listen = (target, type, fn, capture = false) => {
+    target.addEventListener(type, fn, capture);
+    listeners.push(() => target.removeEventListener(type, fn, capture));
   };
   const coarse = view.matchMedia?.('(pointer: coarse)');
   let touchShown = coarse?.matches === true;
@@ -37,6 +37,10 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
   const pointers = new Map();
   const activeTouchIds = new Set();
   let lookContact = null;
+  // A second input ends the solo gesture, even if it lifts between frames.
+  // Keep the actual directions and releases in their original owners.
+  let soloDirection = null;
+  function endSolo() { soloDirection = null; }
   let activateContact = null;
   const deliveredTouches = new Map();
   let legacyRelease = null;
@@ -70,7 +74,10 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
 
   function updateTouch(mode) {
     const visible = mode === 'game' && touchShown;
-    if (panel && panel.hidden === visible) panel.hidden = !visible;
+    if (panel && panel.hidden === visible) {
+      panel.hidden = !visible;
+      syncReadingColumn(view, panel.closest?.('.ns-app'));
+    }
     if (toggle && toggle.getAttribute('aria-expanded') !== String(visible)) toggle.setAttribute('aria-expanded', String(visible));
   }
 
@@ -117,6 +124,7 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
   }
 
   function clearTouchContacts() {
+    endSolo();
     pointers.clear();
     activeTouchIds.clear();
     lookContact = null;
@@ -134,6 +142,12 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
   }
 
   if (panel && toggle) {
+    listen(view, 'pointerdown', endSolo, true);
+    listen(view, 'keydown', endSolo, true);
+    // A key held before the touch can lift before the next simulation step.
+    listen(view, 'keyup', event => {
+      if (soloDirection && ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space'].includes(event.code)) endSolo();
+    }, true);
     listen(toggle, 'click', () => {
       touchShown = !touchShown;
       if (!touchShown) {
@@ -176,6 +190,10 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
         };
         return;
       }
+      if (trustedTouch && event.isPrimary && !overlap && !lookContact && !pointers.size &&
+          !grip && padAxes === REST && DIRECTIONS[key.dataset.hold]) {
+        soloDirection = { id: event.pointerId, axis: DIRECTIONS[key.dataset.hold][0] ? 'x' : 'z' };
+      }
       pointers.set(event.pointerId, { action: key.dataset.hold, source: event.pointerType || 'pointer' });
       perform('intent');
       updateTouchAxes();
@@ -186,7 +204,11 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
           Math.hypot(event.clientX - activateContact.x, event.clientY - activateContact.y) >= DRAG_CLICK_SLOP_PX) {
         activateContact.dragged = true;
       }
+      moveLook(event);
+    });
+    function moveLook(event) {
       if (lookContact?.id !== event.pointerId || scope() !== 'game') return;
+      if (!Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
       const landscape = view.innerWidth > view.innerHeight;
       const angle = view.screen?.orientation?.angle ?? view.orientation;
       const rotated = event.pointerType === 'touch' && (landscape !== lookContact.landscape || angle !== lookContact.angle);
@@ -198,13 +220,14 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
       // A retained touch is reported in the new screen axes after rotation.
       // Its first position re-anchors the drag. The next movement aims normally.
       if (!rotated && (dx || dy)) perform('look', [dx, dy]);
-    });
+    }
     const releasePointer = event => {
       activeTouchIds.delete(event.pointerId);
       if (event.type === 'pointercancel') {
         deliveredTouches.delete(event.pointerId);
         if (legacyRelease?.id === event.pointerId) legacyRelease = null;
       }
+      if (soloDirection?.id === event.pointerId) endSolo();
       const contact = activateContact;
       if (contact?.id === event.pointerId) {
         if (event.type === 'pointercancel' || (event.type === 'lostpointercapture' && contact.releasedAt === null)) {
@@ -230,7 +253,11 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
           }
         }
       }
-      if (lookContact?.id === event.pointerId) lookContact = null;
+      if (lookContact?.id === event.pointerId) {
+        // As on the canvas, a touch may deliver its last movement on release.
+        if (event.type === 'pointerup' && event.pointerType === 'touch') moveLook(event);
+        lookContact = null;
+      }
       if (!pointers.delete(event.pointerId)) return;
       updateTouchAxes();
       syncGrip();
@@ -270,6 +297,7 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
   }
 
   function performFromGamepad(action, value) {
+    endSolo();
     onGamepadInput?.();
     perform(action, value);
   }
@@ -331,6 +359,7 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
   return {
     poll,
     cancel,
+    soloDirection() { return soloDirection; },
     gripControls(canvasSpace) {
       if (!grip) return null;
       const held = [];
@@ -355,6 +384,25 @@ export function bindDeviceControls({view, panel, toggle, scope, perform, onGamep
       for (const remove of listeners.splice(0)) remove();
     }
   };
+}
+
+// A scrollable status strip owns its navigation keys just like the area card.
+export function syncReadingColumn(view, root) {
+  const column = root?.querySelector?.('.ns-hud-col');
+  if (!column) return;
+  const active = root.getAttribute('data-ns-read') === 'more' && (
+    (root.hasAttribute('data-ns-compact-touch') &&
+     view.matchMedia?.('(orientation: portrait) and (min-height: 540px) and (max-width: 440px)')?.matches) ||
+    (root.querySelector?.('#ns-device-touch:not([hidden])') &&
+     view.matchMedia?.('(orientation: landscape) and (min-width: 540px) and (max-width: 700px) and (min-height: 310px) and (max-height: 380px), (orientation: landscape) and (min-width: 700px) and (max-width: 960px) and (min-height: 360px) and (max-height: 460px)')?.matches));
+  if (active) {
+    column.setAttribute('data-ns-info', '');
+    column.setAttribute('role', 'region');
+    column.setAttribute('aria-label', 'Game status, area colours and sources');
+    column.setAttribute('tabindex', '0');
+  } else {
+    for (const k of ['tabindex','role','aria-label','data-ns-info']) column.removeAttribute(k);
+  }
 }
 
 /** Keep the five primary controls in place while short portrait phones show more actions. */
@@ -393,6 +441,7 @@ export function bindCompactTouchLayout(view, panel, listen) {
     compact = size.matches;
     panel.toggleAttribute('data-compact-tray', compact);
     panel.closest('.ns-app')?.toggleAttribute('data-ns-compact-touch', compact);
+    syncReadingColumn(view, panel.closest('.ns-app'));
     panel.ownerDocument.documentElement.toggleAttribute('data-ns-short-tray', compact);
     more.hidden = !compact;
     expand(false);
@@ -490,6 +539,7 @@ export function bindCompactTouchLayout(view, panel, listen) {
       more.focus({ preventScroll: true });
     }
   }, true);
+  listen(view, 'resize', () => syncReadingColumn(view, panel.closest('.ns-app')));
   listen(size, 'change', arrange);
   arrange();
   return () => {
@@ -502,6 +552,7 @@ export function bindCompactTouchLayout(view, panel, listen) {
     more.hidden = true;
     panel.removeAttribute('data-compact-tray');
     panel.closest('.ns-app')?.removeAttribute('data-ns-compact-touch');
+    syncReadingColumn(view, panel.closest('.ns-app'));
     panel.ownerDocument.documentElement.removeAttribute('data-ns-short-tray');
   };
 }

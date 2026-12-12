@@ -3190,7 +3190,7 @@ export function declutterLabels(items, { width, height, topPx = 0, obstacles = [
     const twinH0 = live.length === 2 ? Math.max(items[live[0]].h, items[live[1]].h) : null;
     let pick = null, bestBad = null, bestDry = null, levelFits = false;
     // the unit's boxes at one offset (ox, oy), twins level at twinY when given: { boxes, bad } or null (not allowed there)
-    const placeAt = (ox, oy, twinY, twinH) => {
+    const placeAt = (ox, oy, twinY, twinH, extraY = 0) => {
       const boxes = [];
       let bad = 0;
       for (let n = 0; n < live.length; n++) {
@@ -3200,7 +3200,7 @@ export function declutterLabels(items, { width, height, topPx = 0, obstacles = [
         const y = clampTo((twinY !== null ? twinY : it.y) + oy, topPx + 2 + hh / 2, Math.max(topPx + 2 + hh / 2, height - m - hh / 2));
         const b = { x0: x - it.w / 2 - g / 2, y0: y - it.h / 2 - g / 2, x1: x + it.w / 2 + g / 2, y1: y + it.h / 2 + g / 2 };
         // R4-fix (RP1): the clamped box must still be near its anchor and on its own side of the midline.
-        if (Math.abs(x - it.x) > rings * dx + 0.5 || Math.abs(y - it.y) > rings * dy + 0.5) return null;
+        if (Math.abs(x - it.x) > rings * dx + 0.5 || Math.abs(y - it.y) > rings * dy + extraY + 0.5) return null;
         const sd = it.side && [it.side.x0, it.side.y0, it.side.dxdy].every(Number.isFinite) && (it.side.sign === 1 || it.side.sign === -1) ? it.side : null;
         if (sd) {
           const mx0 = sd.x0 + (b.y0 - sd.y0) * sd.dxdy, mx1 = sd.x0 + (b.y1 - sd.y0) * sd.dxdy;
@@ -3213,7 +3213,11 @@ export function declutterLabels(items, { width, height, topPx = 0, obstacles = [
         if (ownArea && onOtherArea(live[n], x, y)) { if (!required) return null; own += Number.isFinite(rules.wrongAreaCost) ? rules.wrongAreaCost : 1e7; }
         // 20 November 2026 (package HUD): an obstacle may weigh more (`weight`: the HUD's cards and lines of words), so
         // a required label with no clear place lies on the picture rather than on words.
-        for (const o of obstacles) if (o) own += overlap(b, o) * (Number.isFinite(o.weight) ? o.weight : 1);
+        for (const o of obstacles) if (o) {
+          const area = overlap(b, o);
+          if (o.activeHand && area > 0) return null;
+          own += area * (Number.isFinite(o.weight) ? o.weight : 1);
+        }
         for (const p of placed) own += overlap(b, p);
         for (const q of boxes) own += overlap(b, q.b);
         bad += own;
@@ -3287,6 +3291,24 @@ export function declutterLabels(items, { width, height, topPx = 0, obstacles = [
         }
       }
       if (LABEL_RETRY_STATS) { LABEL_RETRY_STATS.tested += tested; if (pick) LABEL_RETRY_STATS.found++; }
+    }
+    // If the moving hand used the last clear row, try the first free row
+    // on either edge of the fingers. Keep the pair level on the correct sides.
+    if (!pick && !bestDry && required && twinY0 !== null) {
+      const hand = obstacles.find(o => o?.activeHand);
+      if (hand) {
+        const rows = [Math.floor(hand.y0 - twinH0 / 2 - g), Math.ceil(hand.y1 + twinH0 / 2 + g)];
+        rows.sort((a, b) => Math.abs(a - twinY0) - Math.abs(b - twinY0));
+        for (const row of rows) {
+          for (let j = 0; j <= steps; j++) {
+            const c = placeAt(j * sx, row - twinY0, twinY0, twinH0, dy);
+            if (!c || c.boxes.some(q => obstacles.some(o => o?.words && overlap(q.b, o) > 0))) continue;
+            if (!bestDry || c.bad < bestDry.bad) bestDry = c;
+            if (c.bad === 0) { pick = c.boxes; break; }
+          }
+          if (pick) break;
+        }
+      }
     }
     let forced = false;
     if (!pick && required && (bestDry || bestBad)) { pick = (bestDry || bestBad).boxes; forced = true; }
@@ -16402,6 +16424,12 @@ export function createScene({
       // the eye (labelAvoidPx), which since the camera stands behind the eye lie away from the arm; those are used only
       // while the bodies' boxes cannot be made.
       const bodyBoxes = bodyLabelBoxes();
+      // The general silhouettes are sampled sparsely. Add the live finger
+      // bounds through arm practice so the labels leave room to grab and turn.
+      if (bodyBoxes && labelAvoid) for (const r of labelAvoid.rects) {
+        if (r.activeHand) obst.push({ x0: r.x0 * cssW, y0: r.y0 * cssH,
+          x1: r.x1 * cssW, y1: r.y1 * cssH, activeHand: true });
+      }
       if (bodyBoxes) for (const r of bodyBoxes) obst.push(r);
       else for (const r of labelAvoidPx().boxes) obst.push(r);
       // R4-fix (F2): the small-area switched-on rings stay visible (labels keep clear of them).

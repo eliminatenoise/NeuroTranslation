@@ -1567,7 +1567,10 @@ export function bindDom(target, controls, getState, setState, options = {}) {
     if (!point) return;
     e.preventDefault(); // Suppress compatibility mouse events. The game already applies touch-action: none.
     const at = eventTime(e);
-    finger = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    finger = {
+      id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, reoriented: false,
+      landscape: view.innerWidth > view.innerHeight, angle: view.screen?.orientation?.angle ?? view.orientation,
+    };
     if (hasButtons) apply(s => controls.buttonDown(s, at, { via: 'pointer', x: point.x, y: point.y, touch: true }));
     arrowPress = onArrow(point);
     const item = arrowPress ? null : dragTarget(point);
@@ -1578,6 +1581,17 @@ export function bindDom(target, controls, getState, setState, options = {}) {
   function moveTouch(e) {
     if (!touchMatches(e) || arrowPress) return;
     if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
+    const landscape = view.innerWidth > view.innerHeight;
+    const angle = view.screen?.orientation?.angle ?? view.orientation;
+    if (landscape !== finger.landscape || angle !== finger.angle) {
+      // Keep the original drag target. The first point after rotation is a new origin.
+      finger.x = e.clientX;
+      finger.y = e.clientY;
+      finger.landscape = landscape;
+      finger.angle = angle;
+      finger.reoriented = true;
+      return;
+    }
     const dx = e.clientX - finger.x, dy = e.clientY - finger.y;
     if (!pressDrag && !finger.moved && Math.hypot(dx, dy) < DRAG_CLICK_SLOP_PX) return;
     finger.x = e.clientX;
@@ -1607,7 +1621,8 @@ export function bindDom(target, controls, getState, setState, options = {}) {
       clicked = result.click;
       return result.state;
     });
-    if (clicked) {
+    // A tap cannot select a target on a different layout.
+    if (clicked && finger && !finger.reoriented) {
       // Hover can drive a motor area on its own. Give tap aim to the game only on release.
       if (hasPointer) apply(s => controls.pointerAt(s, end.x, end.y, at));
       apply(s => controls.click(s, at, { touch: true }));
@@ -1699,6 +1714,11 @@ export function bindDom(target, controls, getState, setState, options = {}) {
       ? { x:e.clientX, y:e.clientY } : null;
     const previousHover = hoverClient;
     const freeHover = point && e.buttons === 0 && !isLocked() && options.freeCursorLook?.();
+    if (freeHover) {
+      // The cursor can stay on the canvas while the screen axes change.
+      point.landscape = view.innerWidth > view.innerHeight;
+      point.angle = view.screen?.orientation?.angle ?? view.orientation;
+    }
     hoverClient = freeHover ? point : null;
     syncReach(e);
     const at = eventTime(e);
@@ -1741,7 +1761,8 @@ export function bindDom(target, controls, getState, setState, options = {}) {
     if (!dragging && !carrying) {
       // A cursor entering the canvas establishes its starting point. Only further
       // movement turns the view. Keep the actual pointer coordinates for aiming.
-      if (freeHover && previousHover) {
+      if (freeHover && previousHover && point.landscape === previousHover.landscape &&
+          point.angle === previousHover.angle) {
         const dx=point.x-previousHover.x, dy=point.y-previousHover.y;
         if (dx || dy) apply(s => controls.pointerMove(s,dx,dy,at));
       }

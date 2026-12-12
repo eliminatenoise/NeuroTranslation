@@ -208,7 +208,7 @@ Press **Tab** until the information card has a focus outline. Use **Up Arrow** a
 
 In a small landscape window, the short card for a brain region sits near the bottom and its text scrolls. In a tall window, the drag hint fits below the tutorial when there is room above the aiming mark. If there is less room, the hint uses the lower part of the display.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-command-input-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-command-input-20261212/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-aim-and-info-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-aim-and-info-20261212/NeuroSurge-Full.zip)
 
 ## Move a body part from the brain
 
@@ -233,7 +233,7 @@ Move the pointer up or down to raise or lower the selected limb at its shoulder 
 
 Hold S to bring your hand or foot in for a deep bend. The elbows can bend up to 150° and the knees up to 140° from straight. If your knee stops sooner, raise that thigh slightly and try again.
 
-Step 4 checks this movement. Press **Up Arrow** or **Down Arrow**, or drag up or down on empty space on a touchscreen. The tutorial advances when the wrist or ankle moves at least 2.5 cm relative to its shoulder or hip within 0.35 seconds of game time.
+Step 4 checks this movement. Press **Up Arrow** or **Down Arrow**, or drag up or down on empty space on a touchscreen. The tutorial advances when the wrist or ankle moves at least 2.5 cm relative to its shoulder or hip. The game checks as you aim and for up to 0.35 seconds of game time after your last aiming movement.
 
 Press and drag on a limb to move the joint you pressed on. Press **Space** to grip. Aim at the brain or mirror body and hold Space to carry it, then release to put it down. You can drag the brain or mirror body to turn it. Hold **Shift** on the initial press to reach the item behind the one you would usually select.
 
@@ -241,9 +241,25 @@ Press and drag on a limb to move the joint you pressed on. Press **Space** to gr
 
 **Touchscreen.** Tap a limb chip to choose which part you move. Use Out and In to change its reach. Use Left and Right to swing the limb. Drag **Aim** or swipe across an empty part of the scene to steer the limb. Tap a coloured area on the brain to activate it. Aim a hand up in first person. The view tilts farther up as you move the pointer, so you can see the raised fingers. Bring the pointer back down to lower your view. On a narrow phone held upright, look for the ring on the brain in the first two touch lessons. Its label names the body part. Tap inside the ring and lift your finger. If it says Left toes, the left big toe curls. Tap the ring again when the next card asks you to repeat the movement. To use the keyboard, press Tab until the ring has focus, then press Enter or Space. After these two steps the ring disappears. You can also use **Previous motor area** and **Next motor area** to find the one you want, then tap **Activate**. Hold **Grip** to take hold and lift your finger to let go. **View** switches the way you look at the scene. Use **Touch controls** to hide or show the buttons.
 
-On the second card you can tap the same area to repeat its movement, or another area that moves a body part. Choose another limb by tapping its name below the game. Slide up or down on **Aim** to raise or lower the hand or foot. Hold In to draw the limb toward you, then Left or Right to swing it. Drag an exposed arm or leg to bend its joint. Start at the centre of the square if you see one. Use View for another angle.
+On the second card, tap the same brain area again or choose another one that moves a body part. When the game asks you to switch limbs, tap a different limb name.
 
-Point to the brain. Hold Grip with one finger and a movement button with another. Release Grip after you have carried the brain. Drag the brain to turn it. Tap View for the outside view, wait a second, and tap View again. Tap Info to change the information on screen. To pass a lesson, tap Skip step on its card. You can also open Pause, choose View tutorial, then tap Skip step.
+In first person, slide up or down on Aim or on an empty part of the scene. Move the wrist at least 2.5 cm relative to the shoulder. For a leg, the game checks the ankle against the hip. The game checks the distance as you aim and for up to 0.35 seconds of game time after your last aiming movement.
+
+Hold In to bring the limb closer, or Out to reach away. Lift your finger. Hold Left or Right to swing the limb sideways. Tap More if a button is hidden. For each of these two moves, take the hand or foot at least 3 cm from where it started.
+
+In the first-person lesson with the left arm, you get a slow start on each move you still need to make. Hold one direction button on its own. The game moves the target at 10 cm per second for the first 0.6 seconds. It then speeds up to 60 cm per second by the end of the first second. Combining controls ends the slow start. A joint at its limit can stop the hand short of the target.
+
+Drag an arm or leg. If you see a square, start in its centre. The game adds up the bend and turn you ask for in one drag. It counts 12 degrees even if a joint limit stops the limb sooner. Tap View if you need another angle.
+
+Drag Aim until the + rests on the brain. Hold Grip with one finger. With another, hold In to bring the brain closer or Out to move it away. Lift your finger from Grip when the card tells you to.
+
+You can let go once you have carried the brain a total of 20 cm in the game. You can also keep Grip down and drag Aim with a second finger. Let go when the direction has changed by at least 0.12 radians, about 7 degrees, from where you took hold. Both moves count on release. On the next card, drag the brain itself to turn it.
+
+Tap View to see your body from behind. Wait at least one second of game time and tap View again. On the last card, tap Info. Further taps hide the information, bring back the short version and expand it again.
+
+On the compact touch layout, swipe up inside the status panel near the top of the screen to find the colour key and sources. The body part details on the right scroll separately. With a keyboard, press Tab until the game view has focus, then press Tab once more. Use Up Arrow and Down Arrow to scroll the panel. Press Shift+Tab to return to the game.
+
+To skip a lesson, tap Skip step on its card. You can also open Pause, choose View tutorial, then tap Skip step.
 
 **Controller.** Connect a controller your browser recognises, press a button to wake it and release it before playing. The left stick moves the selected limb and the right stick steers its direction. The left and right bumpers choose a limb. The direction pad moves between motor areas or changes the vertical aim. Once the selected motor area appears, press A to activate it. If you move the aim or switch views, A follows the aiming mark again. Hold the right trigger to grip. Y switches views. X opens the Command box and the View or Back button opens the motion recorder. Start pauses or resumes. B closes an open panel or brings up the pause screen. The game ignores movement within the first fifth of either stick’s range from the centre. When you reconnect a controller or switch to another one, let both sticks spring back to the middle and take your fingers off the buttons. You can then move again. Do this after closing a panel or returning to the game too. If you unplug a controller while holding its trigger, the game releases that grip. If you are still holding Space or the touch Grip control, the game keeps holding. You can keep playing with the other controls.
 

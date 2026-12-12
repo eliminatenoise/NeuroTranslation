@@ -1103,6 +1103,8 @@ html[data-ns-short-tray] { container: ns-short-viewport / inline-size; }
        last two controls room for the longer words at this text size. */
     #ns-touch-options:not([hidden]) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding-block: 1px;
+      row-gap: 2px;
     }
     #ns-device-touch #ns-touch-options button:is([data-control="command"], [data-control="camera"]) {
       grid-column: span 2;
@@ -1125,5 +1127,130 @@ html[data-ns-short-tray] { container: ns-short-viewport / inline-size; }
     #ns-device-touch[data-compact-tray] #ns-touch-more {
       grid-area: 1 / 5;
     }
+  }
+}
+
+/* In the compact tray the reference cards share one scrolling column.
+   Leave the Pause control and the fingers beside the region detail visible. */
+@media (max-width: 440px) and (orientation: portrait) and (min-height: 540px),
+       (orientation: landscape) and (min-width: 540px) and (max-width: 700px) and (min-height: 310px) and (max-height: 380px), (orientation: landscape) and (min-width: 700px) and (max-width: 960px) and (min-height: 360px) and (max-height: 460px) {
+  #ns-app:is([data-ns-compact-touch], :has(#ns-device-touch:not([hidden])))[data-ns-read="more"] {
+    --ns-reference-top: max(56px, calc(env(safe-area-inset-top) + 54px));
+    --ns-reference-height: clamp(66px, 12dvh, 110px);
+  }
+  #ns-app:is([data-ns-compact-touch], :has(#ns-device-touch:not([hidden])))[data-ns-read="more"] .ns-hud-col {
+    inset: var(--ns-reference-top) 8px auto;
+    height: var(--ns-reference-height);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    pointer-events: auto !important;
+    background: #101923;
+    border: 1px solid #53606a;
+    border-radius: 8px;
+    scrollbar-width: thin;
+    box-sizing: border-box;
+  }
+  #ns-app:is([data-ns-compact-touch], :has(#ns-device-touch:not([hidden])))[data-ns-read="more"] .ns-hud-col .ns-panel {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-height: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    overflow: visible !important;
+    visibility: visible !important;
+    mask-image: none !important;
+    padding: 6px;
+  }
+  #ns-app:is([data-ns-compact-touch], :has(#ns-device-touch:not([hidden])))[data-ns-read="more"] .ns-slot-guide {
+    inset: auto !important;
+    position: static;
+    width: auto !important;
+  }
+  #ns-app:is([data-ns-compact-touch], :has(#ns-device-touch:not([hidden])))[data-ns-read="more"] .ns-infopanel {
+    inset: calc(var(--ns-reference-top) + var(--ns-reference-height) + 6px) 8px auto auto;
+    width: min(208px, calc(50% - 24px));
+    max-height: calc(100dvh - var(--ns-touch-feedback-floor, 306px) - var(--ns-reference-top) - var(--ns-reference-height) - 7px) !important;
+    mask-image: none;
+    background: #101923;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    transform: none;
+  }
+  #ns-app:is([data-ns-compact-touch], :has(#ns-device-touch:not([hidden])))[data-ns-read="more"][data-ns-compact-touch]:not(:has(#ns-touch-options:not([hidden]))) .ns-infopanel {
+    max-height: calc(100dvh - 170px - var(--ns-reference-top) - var(--ns-reference-height)) !important;
+  }
+  #ns-app:is([data-ns-compact-touch], :has(#ns-device-touch:not([hidden])))[data-ns-read="more"] :is(.ns-guide-mark-joint, .ns-region-label, .ns-orient) {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 440px) and (orientation: portrait) and (min-height: 540px),
+       (orientation: landscape) and (min-width: 540px) and (max-width: 700px) and (min-height: 310px) and (max-height: 380px), (orientation: landscape) and (min-width: 700px) and (max-width: 960px) and (min-height: 360px) and (max-height: 460px) {
+  #ns-app:is([data-ns-compact-touch], :has(#ns-device-touch:not([hidden])))[data-ns-read="more"] .ns-infopanel:has(.ns-infopanel-detail[open]) .ns-infopanel-title {
+    top: -6px;
+    margin-inline: -8px;
+    padding-inline: 8px;
+  }
+  #ns-app:is([data-ns-compact-touch], :has(#ns-device-touch:not([hidden])))[data-ns-read="more"] .ns-hud-col:focus-visible {
+    outline: 2px solid #ffe19a;
+    outline-offset: 1px;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 540px) and (max-width: 700px) and (min-height: 310px) and (max-height: 380px), (orientation: landscape) and (min-width: 700px) and (max-width: 960px) and (min-height: 360px) and (max-height: 460px) {
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="more"] .ns-hud {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: max(2px, env(safe-area-inset-top)) 0 0 max(8px, env(safe-area-inset-left));
+    box-sizing: border-box;
+    padding-bottom: calc(var(--ns-short-motion-floor) + 148px);
+  }
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="more"] .ns-essential {
+    order: -1;
+    flex: none;
+    position: static;
+    transform: none;
+    padding: 0 5px;
+    max-width: calc(100% - var(--ns-short-actions-width) - 20px);
+  }
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="more"] .ns-hud-col {
+    position: static;
+    width: clamp(128px, 24vw, 152px);
+    min-height: 0;
+    height: auto;
+    flex: 1 1 auto;
+    overflow-wrap: anywhere;
+  }
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="more"] .ns-infopanel {
+    inset: auto 8px max(8px, env(safe-area-inset-bottom)) auto;
+    width: min(190px, calc(50vw - 154px));
+    max-height: calc(var(--ns-short-actions-floor) - 16px - env(safe-area-inset-bottom)) !important;
+    padding: 6px 8px;
+  }
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="more"] .ns-legend-key {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="more"] .ns-legend-families {
+    flex-wrap: wrap;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 700px) and (max-width: 960px) and (min-height: 360px) and (max-height: 460px) {
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="more"] {
+    --ns-short-actions-width: calc(282px + max(8px, env(safe-area-inset-right)));
+    --ns-short-motion-floor: calc(104px + env(safe-area-inset-bottom));
+    --ns-short-actions-floor: calc(var(--ns-limbs-reserve, 102px) + 8px + env(safe-area-inset-bottom));
+  }
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="more"] #ns-device-touch .ns-device-motion {
+    bottom: var(--ns-short-motion-floor);
+  }
+  #ns-app:has(#ns-device-touch:not([hidden]))[data-ns-read="more"] .ns-infopanel {
+    right: max(8px, env(safe-area-inset-right));
   }
 }

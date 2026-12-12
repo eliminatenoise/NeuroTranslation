@@ -73,7 +73,7 @@ import { rightHandTargets } from './camera/hand-pose.mjs';
 import { isBodySelection } from './camera/limb-pose.mjs';
 import { createControls, bindDom, CONTROL_CODES, MOVE_CODES, moveKeyNumber, AREA_CODES, areaKeyDir, LOOK_CODES, VIEW_CODE, DETAIL_CODE, isPanelShortcut } from './ns-controls.mjs';
 import { bindTouchTurn } from './ns-touch-turn.mjs';
-import { bindCompactTouchLayout, bindDeviceControls } from './ns-device-controls.mjs';
+import { bindCompactTouchLayout, bindDeviceControls, syncReadingColumn } from './ns-device-controls.mjs';
 import { walkQuietStep, walkUiEvent, AREA_WALK_QUIET, bindFocusRing } from './ns-look-calm.mjs'; // 22 November 2026 (LOOK2)
 import {
   loadAssets, validateManifest, boneInputs, compartmentDirections, SEGMENT_OF, MUSCLE_OF, BRAIN, ATTRIBUTION,
@@ -8239,6 +8239,11 @@ export function start(params = {}) {
     const root = infoRoot();
     if (!root) return mode;
     root.setAttribute('data-ns-read', mode);
+    syncReadingColumn(view, root);
+    if (root.hasAttribute?.('data-ns-compact-touch') || root.querySelector?.('.ns-hud-col[data-ns-info]')) {
+      const surface = root.querySelector?.(mode === 'more' ? '.ns-hud-col' : '.ns-infopanel');
+      if (surface) surface.scrollTop = 0;
+    }
     // In landscape the short card and the folded colour key open with the "more" state (CSS, data-ns-unfold).
     root.setAttribute('data-ns-unfold', mode === 'more' ? 'true' : 'false');
     const d = infoDetailEl();
@@ -8408,13 +8413,15 @@ export function start(params = {}) {
     panel: '#ns-device-toggle', more: '#ns-touch-more', aim: '[data-look-pad]',
     in: '[data-hold="back"]', side: '[data-hold="left"], [data-hold="right"]',
     depth: '[data-hold="back"], [data-hold="forward"]',
+    releaseGrip: '[data-hold="grip"]',
     carry: '[data-hold="grip"], [data-hold="back"], [data-hold="forward"]',
     view: '[data-control="view"]', info: '[data-control="info"]', pause: '[data-control="pause"]'
   };
+  let aimBeforeGrip = false, carryCue = null;
   function tutorialOptions() {
     if (!touchTutorial || !tutorialPanel) return { touch: touchTutorial };
     const folded = tutorialMore && !tutorialMore.hidden && tutorialMore.getAttribute('aria-expanded') !== 'true';
-    return { touch: true, touchLayout: tutorialPanel.hidden ? 'closed' : folded ? 'compact' : 'open' };
+    return { touch: true, aimBeforeGrip, carryCue, touchLayout: tutorialPanel.hidden ? 'closed' : folded ? 'compact' : 'open' };
   }
   let markedAction = '', markedButtons = [];
   function guideButtons(key = '') {
@@ -10632,6 +10639,27 @@ export function start(params = {}) {
       const holdPoint = playerCamera ? 'frame' : 'end';
       const limbStep = (dt, ax, az) => HOLD.speedMps * Math.max(0, Math.min(dt,
         playerCamera && az && !ax ? .042 : MAX_FRAME_DT));
+      // Let the first solo touch on each practice axis start slowly. The
+      // same press keeps moving through the prompt change and gains speed.
+      let practicePress = null, practiceStart = null;
+      function practiceRate() {
+        const press = deviceInputs?.soloDirection();
+        const fresh = press !== practicePress;
+        practicePress = press;
+        if (!press || !playerCamera || !touchTutorial || !guide.tutorial || guide.hidden || guide.paused ||
+            !firstPersonNow() || chosenLimb() !== 'leftArm' || holdBusy() || gripSources.size ||
+            activeCanvasTouch || cs.button?.down || Object.values(cs.keys).some(Boolean) ||
+            trackedLeftArm || trackedLeftHand) {
+          practiceStart = null;
+          return 1;
+        }
+        const goal = NG.currentGoal(guide);
+        if (fresh) practiceStart = goal === 'moveHand' && !guide.axes[press.axis] ? simState.t : null;
+        if (goal !== 'moveHand' && goal !== 'dragLimb') practiceStart = null;
+        if (practiceStart === null) return 1;
+        const ramp = clamp((simState.t - practiceStart - .6) / .4, 0, 1);
+        return (1 + 5 * ramp) / 6;
+      }
       function heldEnds(limb, out, segments) {
         const points = limbEnds(limb, out, segments);
         return points && playerCamera ? { ...points, end: points.frame } : points;
@@ -11020,7 +11048,7 @@ export function start(params = {}) {
       /** The place asked of the chosen limb's end this frame (world m), from the hold: carried by the look when the
        * pointer turned it, then moved level by the keys (axes; W away along the view's heading, A / D across it).
        * Changes nothing (the frame's attempt may ask more than once). null: no hold yet. */
-      function holdTarget(pose, dt, axes) {
+      function holdTarget(pose, dt, axes, rate = 1) {
         const h = limbHold;
         if (!h || !pose) return null;
         const arm = h.limb === 'leftArm' || h.limb === 'rightArm';
@@ -11047,7 +11075,7 @@ export function start(params = {}) {
         const ax = axes ? Number(axes.x) || 0 : 0, az = axes ? Number(axes.z) || 0 : 0;
         if ((ax !== 0 || az !== 0) && !holdBusy()) {
           const yaw = pose.gazeLook && Number.isFinite(pose.gazeLook.yaw) ? pose.gazeLook.yaw : pose.yaw;
-          const sp = limbStep(dt, ax, az);
+          const sp = limbStep(dt, ax, az) * rate;
           const sy = Math.sin(yaw), cy = Math.cos(yaw);
           // (keys 'limb': along the limb's own line and round its root; otherwise level, by the view's heading)
           let K = null, from = T, endNow = null, carriedNow = false;
@@ -13626,6 +13654,7 @@ export function start(params = {}) {
         // A deliberate movement key takes the chosen limb away from the camera
         // for this frame. The other limb can keep following the same capture.
         const pressedAxes = live ? controlsApi.axes(cs) : { x: 0, z: 0 };
+        const practiceSpeed = live ? practiceRate() : 1;
         const manualLimb = (pressedAxes.x || pressedAxes.z) ? chosenLimb() : null;
         const heldCameraLimb = liveBodyBlend && (cs.drag?.binding?.limb || carriedLimb()?.limb);
         let cameraJoints = live ? pendingCameraPose?.joints : null;
@@ -14179,7 +14208,7 @@ export function start(params = {}) {
         }
         const leftHeld = chosenLimb() === 'leftArm' && limbHold && limbHold.limb === 'leftArm';
         if (live && HOLD_BODY.on && LIMB_KEYS.on && HOLD.hold && holdBusy() && (leftHeld || leftKept)) leftRejoin = true;
-        let holdHand = !(live && LIMB_KEYS.on && HOLD.hold) || holdBusy() ? null : leftHeld && (holdAxes.x || holdAxes.z) ? holdTarget(holdCamPose(), timing.dt, holdAxes) : jointAim?.hand || (leftHeld ? holdTarget(holdCamPose(), timing.dt, holdAxes) : leftKept ? leftKept.world.slice() : null);
+        let holdHand = !(live && LIMB_KEYS.on && HOLD.hold) || holdBusy() ? null : leftHeld && (holdAxes.x || holdAxes.z) ? holdTarget(holdCamPose(), timing.dt, holdAxes, practiceSpeed) : jointAim?.hand || (leftHeld ? holdTarget(holdCamPose(), timing.dt, holdAxes) : leftKept ? leftKept.world.slice() : null);
         if (holdHand && leftRejoin) {
           const le = heldEnds('leftArm'), rj = le ? holdRejoinStep(le.end, holdHand, timing.dt) : null;
           if (rj && !rj.done) { if (leftHeld) holdLeftGoal = holdHand; holdHand = rj.at; } else leftRejoin = false;
@@ -15327,7 +15356,8 @@ export function start(params = {}) {
         // arrow key or a look the crosshair is the aim although the pointer is free, and Space acts there, pressPoint)
         const freePointer = FREE_AIM.on ? aimNow.pointer === true : live && !lockedNow() && cs.pointer && Number.isFinite(cs.pointer.x) && Number.isFinite(cs.pointer.y);
         const hudT = FREE_AIM.on ? ctlFrame : freePointer ? targetsAt(cs.pointer.x, cs.pointer.y) : ctlFrame;
-        const targetsNote = live && !holdingNow ? controlTargetsLine(hudT, cs.reach === true) : '';
+        const targetText = live && !holdingNow ? controlTargetsLine(hudT, cs.reach === true) : '';
+        const targetsNote = touchTutorial ? targetText.replace(/^Space holds /, 'Grip holds ') : targetText;
         if (targetsNote) model.note = [targetsNote, model.note].filter(Boolean).join(' \u00b7 ');
         controlTargetsShown = live ? { line: targetsNote, at: freePointer ? 'pointer' : 'crosshair', front: hudT && hudT.front ? ctlKey(hudT.front) : null, behind: hudT && hudT.behind ? ctlKey(hudT.behind) : null, arrow: Boolean(hudT && hudT.arrow), reach: cs.reach === true } : null;
         // R4-integrator (D7 "never covers the brain, arrows or panel"): the brain is world-anchored and slides under the
@@ -15336,6 +15366,19 @@ export function start(params = {}) {
         // guideFloatSpot: off the brain and the drawn arrows; the usable view already excludes the information column /
         // band); with no clear spot it is not drawn. It goes back into the card GUIDE_COVER.clearFrames frames after
         // the brain has left its place (no flicker at the edge).
+        // A fixed drag can miss the brain on a taller phone. Only recommend
+        // Grip when the same targeting rule used for a press can take it.
+        aimBeforeGrip = Boolean(live && guide?.tutorial && touchTutorial &&
+          NG.currentGoal(guide) === 'dragBrain' && !holdingNow &&
+          (!hudT || itemFromTargets(hudT, cs.reach === true && !nothingBehind(hudT))?.target !== 'brain'));
+        carryCue = null;
+        if (live && guide?.tutorial && touchTutorial && NG.currentGoal(guide) === 'dragBrain' &&
+            !spaceLimb && simState.objectCarry?.held && simState.objectCarry.target === 'brain' &&
+            gripInput?.controls === 'Grip' && spaceGrasp !== 'kept') {
+          const grab = simState.activity?.brainGrab, pose = simState.activity?.brainPlacement;
+          const turn = grab?.active && pose ? Math.hypot(pose.yaw - grab.originYaw, pose.pitch - grab.originPitch) : 0;
+          carryCue = NG.brainCarryCue(guide.carryM, turn, gripInput.release);
+        }
         const guideNow = shellIsPlaying(shellState) ? NG.guideView(guide, simState.t, tutorialOptions()) : null;
         guideButtons(guideNow?.visible && touchTutorial ? guideNow.touchTarget : '');
         const guidePoint = (world, label, color) => {
@@ -15473,6 +15516,9 @@ export function start(params = {}) {
             if (reachBody && !arrowTip) tipModel = quietTipModel({ pick: reachBody.rec });
             const carried = simState.objectCarry;
             const held = NT.TIP.holding(spaceLimb || (carried?.held ? carried.target : null), spaceGrasp === 'kept', gripInput);
+            if (held && carryCue && (guideNow?.touchTarget === 'carry' || guideNow?.touchTarget === 'releaseGrip')) {
+              held.hint = carryCue.text;
+            }
             // (hunt of update 74, finding 8, a review: Shift with nothing behind reaches nothing, so Space takes what it takes
             // without it, nothingBehind, and the line says plain Space)
             const reachHere = cs.reach === true && !nothingBehind(hudT);
@@ -15571,6 +15617,7 @@ export function start(params = {}) {
             x: tipAtPointer ? free.x : size.width / 2, y: tipAtPointer ? free.y : tipCentre && size.width < size.height ? size.height * PORTRAIT_HINT.lostTipAt : size.height / 2,
             width: size.width, height: size.height });
         }
+        let guideHand = null;
         if (guideCues) {
           if (!live) guideCues.update(null);
           // (25 November 2026: with the cards hidden the card's keys are still drawn as keys, ns-guide-cues keysOnly)
@@ -15606,6 +15653,18 @@ export function start(params = {}) {
                 (limbControlPicked || step === 'chooseLimb' || step === 'aimJoint' || step === 'moveHand'));
             const brainStep = step === 'dragBrain' || step === 'orbit';
             let cueKeep = (motor || limb || brainStep || showJointAim) && sceneFn('guideCueKeepOut') ? callScene('guideCueKeepOut') : null;
+            // The square belongs on the hand. Its optional caption belongs
+            // beside the projected fingers, including after a change in grip.
+            if (((limbKeysStep && limb) || brainStep || step === 'thirdPerson' || step === 'readInfo') && playerCamera && firstPersonNow() && sceneFn('handTipBounds')) {
+              const hand = guideHand = callScene('handTipBounds', selectedLimb);
+              if (hand) {
+                let key = cueKeep?.key || 0;
+                for (const edge of [hand.x0, hand.x1, hand.y0, hand.y1]) {
+                  key = (key * 31 + Math.round(edge)) % 2147483629;
+                }
+                cueKeep = { key, boxes: [...(cueKeep?.boxes || []), { ...hand, weight: 12, activeHand: true }], half: cueKeep?.half || null };
+              }
+            }
             const panel = touchPanelBounds(now);
             if (panel?.boxes.length) {
               cueKeep = { key: ((cueKeep?.key || 0) * 31 + panel.key) % 2147483629,
@@ -15644,6 +15703,13 @@ export function start(params = {}) {
               if (at) brain = { x: at.x / size.width, y: at.y / size.height, visible: true, label: 'Brain' };
             }
             brainCueShown = brainStep && brainCue ? { ...brainCue.state(), at: brain ? [Math.round(brain.x * size.width), Math.round(brain.y * size.height)] : null } : null;
+            // The ring can share the aiming cross. Keep its words off the cross after the pick is final.
+            if (panel?.boxes.length && size.width <= 440 && size.width < size.height &&
+                (brainStep || step === 'thirdPerson') && (brain || showJointAim) && !model.crosshairAway) {
+              const x = aimNow.relative ? aimNow.x : size.width / 2, y = aimNow.relative ? aimNow.y : size.height / 2;
+              cueKeep.boxes.push({ x0: x - 14, y0: y - 14, x1: x + 14, y1: y + 14, weight: 12 });
+              cueKeep.key = (cueKeep.key * 31 + Math.round(x) * 7 + Math.round(y) * 13 + 1) % 2147483629;
+            }
             guideCues.update({ guide: guideNow, tutorial: guide.tutorial, motor, limb, brain, selectedLimb,
               keepOut: cueKeep, width: size.width, height: size.height,
               showJointAim,
@@ -15686,7 +15752,13 @@ export function start(params = {}) {
         });
         // Round-2 fixes V2 / V5 / V6: region labels keep clear of the player's arm; orientation labels keep clear of the
         // orbit arrows and hide (like the arrows) while the brain is out of view.
-        if (sceneFn('setLabelAvoid')) callScene('setLabelAvoid', avoid);
+        if (sceneFn('setLabelAvoid')) {
+          const areas = guideHand ? { ...avoid, rects: [...avoid.rects, {
+            activeHand: true, x0: guideHand.x0 / size.width, y0: guideHand.y0 / size.height,
+            x1: guideHand.x1 / size.width, y1: guideHand.y1 / size.height
+          }] } : avoid;
+          callScene('setLabelAvoid', areas);
+        }
         const obstacles = sceneFn('overlayObstacles') ? callScene('overlayObstacles') : null;
         // (22 November 2026, H9 second pass: the share of the brain in the picture, for the next frame's lost-brain tip)
         // (UI3: not known while the box round the brain's points in front of the camera still meets the picture,

@@ -145,6 +145,14 @@ export function guideGoalIds(features = null, goals = null) {
 // R558 (hunt 2): carryMinM 0.2: the held brain carried at least 20 cm by W/A/S/D also counts as moved (dragBrain).
 // 19 November (the tutorial): holdMinS 0.25: a number key held at least this long is a hold, not a tap (ns-actions
 // MOVE_HOLD.tapMs is 0.22 s). limbDragMinDeg 12: a limb dragged this far (turn plus bend) was really moved, not nudged.
+// Give both visible touch instructions the same next action. Only a release
+// event can advance the lesson, even after the player has moved far enough.
+export function brainCarryCue(distance, turn, release) {
+  const ready = distance >= GUIDE_OPTIONS.carryMinM || turn >= GUIDE_OPTIONS.dragMinRad;
+  const move = distance > 0 ? GUIDE.touchGoals.keepMovingBrain : GUIDE.touchGoals.moveHeldBrain;
+  return { ready, text: ready ? release : move };
+}
+
 export const GUIDE_OPTIONS = Object.freeze({ fistMinS: 0.3, dragMinRad: 0.12, carryMinM: 0.2, flashS: 1.5, finishS: 8, glowWindowS: 1.5, thirdMinS: 1.0, holdMinS: 0.25, limbDragMinDeg: 12, jointAimMinM: 0.025 });
 
 /** localStorage key suggested for guideToStorage (separate from the settings key, so old settings stay valid). */
@@ -434,7 +442,14 @@ export function guideView(state, now = 0, opts = GUIDE_OPTIONS) {
     }
     if (id === 'thirdPerson') touchTarget = 'view';
     if (id === 'readInfo') touchTarget = 'info';
-    if (id === 'dragBrain') touchTarget = 'carry';
+    if (id === 'dragBrain') {
+      touchTarget = o.aimBeforeGrip ? 'aim' : 'carry';
+      if (o.aimBeforeGrip) touchPrompt = GUIDE.touchGoals.aimAtBrain;
+      else if (o.carryCue) {
+        touchPrompt = o.carryCue.text;
+        if (o.carryCue.ready) touchTarget = 'releaseGrip';
+      }
+    }
     if (touchTarget && o.touchLayout === 'closed') {
       touchTarget = 'panel';
       touchPrompt = GUIDE.touchGoals.showPanel;

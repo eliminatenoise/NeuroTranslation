@@ -190,7 +190,7 @@ The operating theatre has tiled walls, round observation windows, a surgical lam
 
 Press **E** to switch between first person and the outside view. Both retain the same scale for a given viewport. The information cards and limb buttons use the space available on the screen.
 
-[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-command-input-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-command-input-20261212/NeuroSurge-Full.zip)
+[Play Full](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html) · [Play Lite](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/example/preview.html?edition=lite) · [Download Lite for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-aim-and-info-20261212/NeuroSurge-Lite.zip) · [Download Full for offline play](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-aim-and-info-20261212/NeuroSurge-Full.zip)
 
 ## Input and movement
 
@@ -202,7 +202,7 @@ Press **E** to switch between first person and the outside view. Both retain the
 - **E** selects a different fixed view at the same scale. A move can stop when a joint reaches its limit, or when the raised limb contacts another body part.
 - R changes the information shown. Activating a motor area or muscle highlights its mapped brain region and muscle. The visible connection illustrates the simulated movement mapping.
 - Press Escape and open **View tutorial** to review its steps or resume or restart the sequence. Markers identify game regions or joints in view.
-- Step 4 checks for at least 2.5 cm of wrist or ankle travel relative to the shoulder or hip within 0.35 seconds after a vertical aim input.
+- Step 4 checks for at least 2.5 cm of wrist or ankle displacement relative to the shoulder or hip. The check runs while you aim and for up to 0.35 seconds of game time after the last aiming movement.
 
 Use **Escape → Reset brain view** to restore the brain’s starting placement after moving it. A brain marker in the tutorial indicates where a Space press can take hold.
 
@@ -212,9 +212,23 @@ Extra sharing parameters leave the selected edition intact. An unrecognized edit
 
 Out and In control reach. Left and Right swing the selected limb along the same axes as WASD. The selected limb is shown in the limb chips. Drag **Aim** or an empty part of the canvas to steer the limb. Tap a motor area or use Prev or Next and **Activate**. The room places the brain and the reflected body ahead of the player. The reflection uses the avatar’s model scale. Taps on the brain and reflected muscles use the displayed positions. If the screen rotates while you hold Aim, the first new touch position sets the drag origin. Your next movement changes the aim. In first person, upward aim rotates the view farther around the same eye position. The lens and the wrist’s movement limits stay fixed. In portrait touch views up to 440 CSS pixels wide, the first two lessons show a ring on the named motor area. A tap that starts and ends inside the 44-pixel tutorial ring activates the cortical region at its centre. The diameter uses CSS pixels, so the physical size depends on the display. A drag or cancelled touch does not activate the ring. A tap outside the circle uses the surface under the finger. Use Tab to focus the ring and Enter or Space to activate the named region. The ordinary Activate control also counts toward these steps. Dragging across a motor area can move the body without advancing either lesson. Holding **Grip** takes hold at the aiming mark. Lifting the finger releases it. **View** changes the view mode and **Pause** opens the game menu.
 
-The second touch activation can use the first motor area or a different motor area that moves a body part. On touch, the limb-choice lesson advances when the player switches to a different named limb. A vertical drag on Aim or empty space must move the wrist or ankle at least 2.5 cm relative to the joint. Use the reach and swing controls to move the limb on both axes. Drag an exposed arm or leg through at least 12 degrees. The drag cue checks that a touch at the centre of the square can select the indicated limb.
+The second activation can use the same motor area or a different one that moves a body part. Switch to another named limb. In first person, drag vertically on Aim or empty space. The wrist or ankle must move at least 2.5 cm relative to the shoulder or hip. The game checks displacement during the drag and for up to 0.35 seconds of game time after the last aiming movement.
 
-Hold Grip, carry the brain at least 0.2 game metres using In or Out, or turn the held brain through at least 0.12 radians, then release. Drag the brain to turn it in the next lesson. Switch View for at least one second of game time and switch back. Info cycles the information display. To pass the current lesson, tap Skip step on the card, or open Pause, choose View tutorial, then tap Skip step.
+Hold In or Out to change reach. Release it, then hold Left or Right to swing the limb. Tap More to find hidden controls. Each axis counts once the hand or foot moves at least 3 cm from its starting position for that press.
+
+For the left arm in first-person practice, a single touch on a direction button starts slowly on an axis you have yet to complete. The target speed stays at 0.1 metres per second for 0.6 seconds of game time, then rises linearly to 0.6 metres per second at one second. Combining controls ends the slowdown. Joint limits can restrict actual travel.
+
+Drag an exposed arm or leg. The threshold is 12 degrees of requested motion, summed over the bend and turn inputs in one drag. Joint limits can reduce the visible movement. Start at the centre of the square if one appears. The game checks that a touch there can select the indicated limb. Use View to change the angle.
+
+Drag Aim to put the + on the brain. Hold Grip with one finger and hold In or Out with another. Release Grip at the prompt. This step counts on release after at least 0.2 metres of accumulated carry in the simulation.
+
+Alternatively, hold Grip and drag Aim with a second finger. At release, the combined change in yaw and pitch from the start of the hold must reach 0.12 radians, about 7 degrees. The game combines those two angle changes by taking the square root of the sum of their squares. On the next card, drag the released brain itself to turn it.
+
+Tap View for the outside view, wait at least one second of game time and switch back. On the last card, tap Info to expand the display. Subsequent taps hide it, restore the brief display and expand it again.
+
+On the compact touch layout, swipe up in the status panel near the top of the screen for the colour key and sources. The area details on the right scroll independently. Press Tab until the game view has focus, then Tab once more to focus the expanded status panel. Up Arrow and Down Arrow scroll it. Shift+Tab returns control to the game.
+
+To skip the current lesson, tap Skip step on the card, or open Pause, choose View tutorial, then tap Skip step.
 
 Vertical aim raises or lowers the selected limb at the shoulder or hip, within its available joint range. Press E to switch between first person and the outside view. A click on your own named muscle selects its limb and issues one mapped action. A click on a motor area or a mirror muscle issues the action while preserving the selected limb. The linked sites show the simulated movement.
 

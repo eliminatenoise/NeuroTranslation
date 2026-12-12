@@ -188,7 +188,9 @@ function marker(layer, name) {
       keepOut: place.keepOut.boxes, keep: Number.isFinite(keepDx) ? keep : null, half, out: placed, lagDx, lagDy,
       avoid: leftSide && placements <= avoidUntil ? leftSide : null };
     if (compactMotor) placement.rules = PORTRAIT_MOTOR_WORDS;
-    if (wideRing) {
+    const overhead = name === 'joint' && (step === 'orbit' || step === 'thirdPerson' || step === 'readInfo') &&
+      place.width < place.height && place.keepOut.boxes.some(box => box.activeHand);
+    if (wideRing || overhead) {
       // After the prompt settles, prefer the space above the ring. Keeping an
       // early side placement can displace both limb labels for the whole step.
       keep.dx = 0;
@@ -196,7 +198,7 @@ function marker(layer, name) {
       placement.keep = keep;
     }
     const b = placeCueWords(placement);
-    const coveredByControls = place.keepOut.boxes.some(box => box.touchPanel && (!b ||
+    const coveredByControls = place.keepOut.boxes.some(box => (box.touchPanel || box.activeHand) && (!b ||
       (b.x0 < box.x1 && b.x1 > box.x0 && b.y0 < box.y1 && b.y1 > box.y0)));
     const hidden = coveredByControls || (compactMotor && !b?.clear);
     const visibility = hidden ? 'hidden' : '';
