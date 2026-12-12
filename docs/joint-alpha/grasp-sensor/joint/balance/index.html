@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Balancing two forecasts · NeuroTranslation</title>
+  <title>Balancing two forecasts · Simple · NeuroTranslation</title>
   <style>
     :root { font: 100%/1.62 system-ui, sans-serif; color: #203538; background: #f5f6f2; }
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { width: min(45rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
     header { border-top: .35rem solid #1b4647; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     h1, h2 { line-height: 1.15; letter-spacing: -.035em; }
     h1 { font-size: clamp(2.3rem, 7vw, 4rem); margin: .35em 0; }
     a { color: #075d52; text-underline-offset: .2em; }
@@ -31,32 +32,52 @@
 <body>
 <main>
   <header>
-    <p><a href="../">Can one model learn both forecasts?</a></p>
+    <p><a href="../">Training both grasp forecasts in one model</a></p>
+    <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
     <h1>Balancing two forecasts</h1>
-    <p>A grasp gives us two things to predict. One is how a sensor reading changes as an object slides. The other is how many short electrical pulses nearby brain cells produce in the next 20 milliseconds. What happens when both tasks have the same influence on the layers they share?</p>
+    <p>Simple</p>
+    <p>One grasp gives a model two things to forecast for the next 20 milliseconds. The first is how a sensor reading changes as the object the monkey pulls slides along its path. The second is how many spikes, short electrical pulses, nearby brain cells give off. This page tests one way of training a single model on both: it gives the two tasks the same influence on the layers they share, and compares that with fixed equal weights.</p>
+    <p>Balancing improved the spike forecast compared with equal weights. It was not clearly better than training the spike forecast on its own, and it made the sensor forecast worse.</p>
   </header>
   <section>
-    <h2>Spike forecasts improved. Movement forecasts got worse.</h2>
-    <p>Against training both forecasts with fixed equal weights, balancing the updates reduced the spike-count penalty by about 0.0034 and 0.0047 in the two fits. The model trained only on spike counts was still close enough that the paired uncertainty ranges included zero.</p>
-    <table data-target="count"><caption>Spike-count penalty, nats per unit per 20 ms</caption><thead>
-<tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr>
-</thead><tbody><tr data-method="count_single"><th scope="row">Train this task alone</th><td>0.6890</td><td>0.6871</td></tr><tr data-method="count_equal"><th scope="row">Train both with equal weights</th><td>0.6918</td><td>0.6922</td></tr><tr data-method="count_balanced"><th scope="row">Train both with balanced updates</th><td>0.6884</td><td>0.6875</td></tr><tr data-method="count_mean"><th scope="row">Use each unit’s average</th><td>0.7552</td><td>0.7552</td></tr><tr data-method="count_recent"><th scope="row">Use recent counts adjusted towards average</th><td>0.8530</td><td>0.8530</td></tr></tbody></table>
-    <p>The error in the object sensor rose by 9.05 counts in the first fit and 5.63 in the second. Continuing at the recent velocity also beat the balanced model in both fits.</p>
-    <table data-target="sensor"><caption>Object sensor error in sensor counts</caption><thead>
-<tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr>
-</thead><tbody><tr data-method="sensor_single"><th scope="row">Train this task alone</th><td>115.06</td><td>112.26</td></tr><tr data-method="sensor_equal"><th scope="row">Train both with equal weights</th><td>118.01</td><td>119.17</td></tr><tr data-method="sensor_balanced"><th scope="row">Train both with balanced updates</th><td>127.06</td><td>124.81</td></tr><tr data-method="velocity"><th scope="row">Continue at recent velocity</th><td>104.74</td><td>104.74</td></tr><tr data-method="persist"><th scope="row">Keep the last reading</th><td>143.78</td><td>143.78</td></tr></tbody></table>
-    <p>Lower values are better in each table. A sensor count is one digital step in the recording. Conversion to millimetres remains unverified. The spike-count score is lower when the actual counts receive higher probability.</p>
+    <h2>Shared layers and updates</h2>
+    <p>The model has shared layers, which both forecasts use, and a separate readout for each forecast. A readout is the part that turns the model’s internal numbers into a forecast. The model learns in small steps called updates. At each step, each task works out how the shared layers should change to reduce its own error. The two suggested changes are then combined and applied.</p>
+    <p>The size of a suggested change matters. If one task always suggests much bigger changes, it pulls the shared layers mostly its own way, and the other task has little say. With fixed equal weights, both tasks count the same on paper, but their updates can still differ a lot in size.</p>
+    <p>Balancing rescales the two updates at every step so that they are the same size before they are combined. Each task then has the same influence on the shared layers.</p>
   </section>
   <section>
     <h2>Check that balancing changed the training</h2>
-    <p>The model uses the same fixed Transformer as the previous experiment. With equal weights, the task that predicts physical readings usually sends a larger update to the shared layers. In these fits the typical ratio was about three to one. We measured the size of each update before combining them. Balancing made their sizes equal at every step where both sent a measurable update, 599 steps per fit.</p>
-    <p>We scored 1,100 windows from 15 original trials in one macaque recording. The split comes from trials previously used for fitting. The two fits use the same evaluation trials, and the result for each trial has equal weight. Spikes were sorted after recording. A different animal and a live recording remain untested.</p>
+    <p>The model uses the same fixed Transformer as the page on training both forecasts in one model: its original layers stay unchanged and only the new layers learn. The size of each task’s update was measured before the two were combined.</p>
+    <p>With equal weights, the task that forecasts the physical sensor readings usually sent the larger update, typically about three times the size of the spike task’s update. Half of the steps had a ratio above 3.25 in the first fit and above 3.09 in the second. Four steps in five fell between 1.63 and 4.54 times in the first fit and between 1.53 and 4.40 times in the second.</p>
+    <p>With balancing, the two sizes were equal at every step where both tasks sent a measurable update: 599 steps in each fit. The results file also records one step per fit in which one or both updates were close to zero.</p>
+  </section>
+  <section>
+    <h2>Spike forecasts improved. Movement forecasts got worse.</h2>
+    <p>Each version was trained twice, with training seeds 431 and 827, giving the first fit and the second fit. A seed is a starting number for the random parts of training. In both tables a lower value is better. The rows compare three ways of training with two simple rules that need no training. The three ways are: training the task alone, training both tasks with equal weights, and training both tasks with balanced updates.</p>
+    <p>The first table shows the spike forecast. Its score is a penalty. The model gives a probability to every possible spike count, and the penalty is lower when the count that actually happened had received a higher probability. It is measured in nats, a unit for this kind of score, for each sorted unit and each 20 milliseconds. A sorted unit is one source of spikes that the original authors picked out of the electrode signals after the recording.</p>
+    <table data-target="count"><caption>Spike-count penalty, nats per unit per 20 ms</caption><thead>
+<tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr>
+</thead><tbody><tr data-method="count_single"><th scope="row">Train this task alone</th><td>0.6890</td><td>0.6871</td></tr><tr data-method="count_equal"><th scope="row">Train both with equal weights</th><td>0.6918</td><td>0.6922</td></tr><tr data-method="count_balanced"><th scope="row">Train both with balanced updates</th><td>0.6884</td><td>0.6875</td></tr><tr data-method="count_mean"><th scope="row">Use each unit’s average</th><td>0.7552</td><td>0.7552</td></tr><tr data-method="count_recent"><th scope="row">Use recent counts adjusted towards average</th><td>0.8530</td><td>0.8530</td></tr></tbody></table>
+    <p>Against equal weights, balancing reduced the spike penalty by about 0.0034 in the first fit and 0.0047 in the second. To check how firm these differences are, the trials were drawn again at random 4,000 times, keeping each trial whole, and the difference was worked out each time. The middle 95% of the results ran from 0.0028 to 0.0040 in the first fit and from 0.0040 to 0.0053 in the second. Both ranges lie above zero, so balancing beat equal weights on the spike forecast in both fits.</p>
+    <p>Training the spike forecast on its own came close. Balancing scored 0.0006 lower in the first fit and 0.0004 higher in the second. The ranges for these differences, −0.0014 to 0.0001 and −0.0005 to 0.0013, include zero. A range that includes zero means the test cannot tell the two apart: balancing was not clearly better or worse than training the spike forecast alone.</p>
+    <p>The second table shows the sensor that follows the object’s travel. Each number is the average error in counts, the steps of the recording device’s digital reading. The recording gives no checked way to turn counts into millimetres.</p>
+    <table data-target="sensor"><caption>Object sensor error in sensor counts</caption><thead>
+<tr><th scope="col">Forecast</th><th scope="col">First fit</th><th scope="col">Second fit</th></tr>
+</thead><tbody><tr data-method="sensor_single"><th scope="row">Train this task alone</th><td>115.06</td><td>112.26</td></tr><tr data-method="sensor_equal"><th scope="row">Train both with equal weights</th><td>118.01</td><td>119.17</td></tr><tr data-method="sensor_balanced"><th scope="row">Train both with balanced updates</th><td>127.06</td><td>124.81</td></tr><tr data-method="velocity"><th scope="row">Continue at recent velocity</th><td>104.74</td><td>104.74</td></tr><tr data-method="persist"><th scope="row">Keep the last reading</th><td>143.78</td><td>143.78</td></tr></tbody></table>
+    <p>For this forecast, balancing made things worse. Against equal weights, the error rose by 9.05 counts in the first fit and 5.63 in the second. The ranges, 4.51 to 13.45 and 1.41 to 9.70, both lie above zero. The simple rule “Continue at recent velocity”, which assumes the object keeps moving at its recent speed, beat the balanced model in both fits. When a rule with no training beats a trained model, the model has not learned to forecast this sensor better than that rule of thumb.</p>
+    <p>The results file sets the rule for counting balancing as an improvement. On both forecasts and in both fits, the balanced model had to beat equal weights, training each task alone and each simple rule. Its ranges against equal weights and against training alone also had to lie wholly above zero. It did not pass.</p>
+  </section>
+  <section>
+    <h2>What the scores cover</h2>
+    <p>The scores come from 1,100 windows, short stretches of recording, from 15 original trials in one macaque recording. These trials had been used for fitting before, so this is not a test on trials the model had never met. Both fits were scored on the same trials, and each trial counted equally, so a trial with many windows did not outweigh one with few.</p>
+    <p>The original authors sorted the spikes after the recording was made. How the model would do on a different animal, or while a recording is still running, remains untested.</p>
     <p><a href="results.json">Download all sensor scores, paired uncertainty ranges and training measurements</a></p>
     <p>Recording by Thomas Brochier and colleagues at INT and INM-6. <a href="https://doi.gin.g-node.org/10.12751/g-node.f83565/">Recording and attribution</a> · <a href="https://doi.org/10.1038/sdata.2018.55">Study methods</a></p>
   </section>
   <section>
     <h2>Try the two forecasts offline</h2>
-    <p>Run the included invented grasp to see how the two estimates are reported. The preview shows changes in all six sensor readings and expected counts for the 93 sorted units. It includes both joint fits and the two forecasts fitted separately, for comparison.</p>
+    <p>You can download the model and run it offline on your own computer. It comes with an invented grasp: made-up input, not a recording, included so that you can see how the two estimates are reported. Because the grasp is invented, the preview shows the format of the results, not how accurate they are.</p>
+    <p>The preview shows the change in all six sensor readings and the expected spike counts for the 93 sorted units. It shows both joint fits and, for comparison, the two forecasts fitted separately. To run it you need Python 3 with NumPy installed. The launcher instructions explain how to start it.</p>
     <p><a href="https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/models/paired-grasp/paired-grasp-model.zip">Download the offline grasp model</a> · <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/models/paired-grasp">Read the launcher instructions</a></p>
   </section>
 </main>
