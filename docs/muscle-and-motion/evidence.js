@@ -40,7 +40,7 @@
   const ci=(x,unit)=>signed(x[0])+' to '+signed(x[1])+' '+unit;
   area.append(node('p','Compared with the linear history model, the joint Transformer reduced mean voltage error by '+f(-l.mean_difference[0])+' µV and mean path error by '+f(-l.mean_difference[1])+' mm. All six people improved on both measures. The paired 95% intervals for joint minus linear were '+ci(l.ci95[0],'µV')+' and '+ci(l.ci95[1],'mm')+'.'));
   const sh=s.swapped_minus_correct_history;
-  area.append(detail('What happens with a different event’s muscle signal?',[
+  area.append(detail('Muscle signal from a different event',[
     node('p','For '+String(s.swapped_events.toLocaleString('en-US'))+' rotations, the model kept the original marker history and replaced the eight voltage channels together with readings from a different nonoverlapping rotation. The donor matched the person, posture, visual cue and third of the session.'),
     node('p','Swapping the voltages raised mean RMS forecast error by '+f(sh.muscle_mae_uv.mean)+' µV (95% interval '+ci(sh.muscle_mae_uv.ci95,'µV')+') and mean path error by '+f(sh.path_mean_distance_mm.mean)+' mm ('+ci(sh.path_mean_distance_mm.ci95,'mm')+'). This checks whether correctly paired electrical history carries predictive information under the study conditions.')
   ]));

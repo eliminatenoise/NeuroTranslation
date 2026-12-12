@@ -26,3 +26,7 @@
     white-space: nowrap;
   }
 }
+
+nav[aria-label="Editions"]{gap:8px;margin-bottom:10px}
+nav[aria-label="Editions"] a:not([aria-current]){text-decoration:underline}
+.intro h1+p{margin-bottom:10px}
