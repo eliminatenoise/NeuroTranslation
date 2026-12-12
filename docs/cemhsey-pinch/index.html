@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <title>Pinch force · NeuroTranslation</title>
+    <title>Forecast a pinch · Simple · NeuroTranslation</title>
     <link rel="stylesheet" href="screen.css" />
     <script defer src="weights.js"></script>
     <script defer src="predict.js"></script>
@@ -14,24 +14,20 @@
     <main>
       <header>
         <p class="brand">NeuroTranslation</p>
-        <h1>Forecast a pinch.</h1>
-        <p>
-          Two fingers press one dynamometer. See what the recent force, the task schedule and four
-          amplitude features from two short windows of forearm surface electromyography (EMG) can tell
-          you about the reading 24 ticks later. Force is expressed relative to the participant’s maximum
-          voluntary contraction for that day and grasp.
-        </p>
+        <nav aria-label="Editions"><a href="index.html" aria-current="page">Simple</a> · <a href="technical.html">Technical</a></nav>
+        <h1>Forecast a pinch</h1>
+        <p>Simple</p>
+        <p>In the CEMHSEY recordings used here, each person pinched a gauge between the pad of the thumb and the pad of the index finger, aiming for 30% of their hardest pinch. The gauge is a dynamometer, a device that measures force; this one is a P200 pinch gauge. This page forecasts what the gauge will read 120 milliseconds (ms) later. The forecast uses three kinds of information: the force readings so far, the stage of the on-screen instructions, and the electrical activity of the forearm muscles.</p>
+        <p>Force on this page is a fraction of the person’s maximum voluntary contraction (MVC): the hardest pinch they could make that day with that grasp. A value of 0.3 means 30% of the hardest pinch. Muscle activity comes from surface electromyography (EMG). Electrodes on the skin of the forearm pick up the electrical activity of the muscles underneath. EMG records muscle; it is not a nerve recording.</p>
       </header>
       <section aria-labelledby="model-title">
         <h2 id="model-title">Choose a model</h2>
         <p id="model-status" role="status">Opening the bundled model…</p>
+        <p>A model is the set of fitted numbers that turns the inputs into a forecast. When the page opens it uses the bundled model, a demonstration fitted on invented signals. It shows how the reader works; its forecasts and scores are not the study’s results.</p>
+        <p>If you have the original recordings, you can fit a model of your own on your computer and load it here with <em>Load a fitted model from this computer</em>. <em>Use bundled model</em> goes back to the demonstration. Switching models clears the revealed reading and the error table.</p>
         <details>
           <summary>Fit a model from your own recordings</summary>
-          <p>
-            In the offline reader’s <code>python</code> folder, list local MAT paths in a text file, one
-            per line. Include both repetitions for each person and selected day. Fit the model locally,
-            then choose the resulting JSON below.
-          </p>
+          <p>Fitting needs the offline reader and Python on your computer. In the offline reader’s <code>python</code> folder, make a text file that lists the paths of your local MAT files, one per line. Use original two-finger trials from the 30% target condition, and include both repetitions for each person on each selected day. Then run the command below. It writes your fitted model to <code>my-fit.json</code>, which you can load here.</p>
           <pre><code>python fit_local.py --trial-list trials.txt --timing-mode nominal_release_index --output "my-fit.json"</code></pre>
         </details>
         <div class="actions">
@@ -51,34 +47,18 @@
             <input id="file" type="file" accept=".json,application/json" disabled
           /></label>
         </div>
-        <p>
-          Use the local converter on one original CEMHSEY P200 two-finger trial from the 30% target
-          condition. Files stay in this browser.
-        </p>
+        <p>To see the reader work, press <em>Try an invented pinch</em>. It loads a made-up trial, not a recording. To look at a real trial, first convert one original recording on your own computer into a small file called a trial packet, then choose that file with <em>Or choose a local trial packet</em>. Use one original CEMHSEY P200 two-finger trial from the 30% target condition. The packet is read in this browser and is not sent anywhere.</p>
         <details id="converter">
           <summary>How to convert one original trial</summary>
-          <p>
-            Extract the
+          <p>Download and extract the
             <a
               href="https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/benchmarks/cemhsey-pinch/downloads/CEMHSEY-Pinch-Reader.zip"
               >offline reader ZIP</a
-            >. Open a terminal in its <code>python</code> folder. With Python and the listed dependencies
-            installed, run these commands with your own file paths.
-          </p>
+            >. Open a terminal, a window for typing commands, in its <code>python</code> folder. Install Python, then run these two commands with your own file names. The first installs the packages the converter needs. The second converts one trial.</p>
           <pre><code>python -m pip install -r requirements.txt
 python trial_io.py --input "trial.mat" --output "private-trial.json" --timing-mode nominal_release_index</code></pre>
-          <p>
-            Choose the new JSON file above. It contains sampled force readings and four forearm
-            summaries, and stays on your computer. Without
-            <code>--timing-mode nominal_release_index</code>, the converter makes a force-only packet.
-            Use a new file name for each output.
-          </p>
-          <p>
-            For a terminal forecast from the packet, use
-            <code>python score_packet.py private-trial.json --issue 1660</code>. Replace
-            <code>--issue 1660</code> with <code>--score</code> to see MAE and RMSE across all 592
-            cutoffs.
-          </p>
+          <p>Choose the new JSON file with the button above. For each forecast time it holds the force readings and four numbers that summarise the forearm muscle activity, and it stays on your computer. The option <code>--timing-mode nominal_release_index</code> places the muscle recording and the force recording on the trial’s planned schedule, on the assumption that both start at the same planned point. Without it the converter writes force readings only. Give each new packet its own file name.</p>
+          <p>You can also get forecasts in the terminal. <code>python score_packet.py private-trial.json --issue 1660</code> gives the forecasts for one moment; the number is a force-sample index between 60 and 5,970, in steps of ten. Replace <code>--issue 1660</code> with <code>--score</code> to get the errors over all 592 moments.</p>
         </details>
         <p id="status" role="status" aria-live="polite">Loading the shared fits…</p>
       </section>
@@ -87,18 +67,20 @@ python trial_io.py --input "trial.mat" --output "private-trial.json" --timing-mo
           <h2 id="forecast-title">At the cutoff</h2>
           <output id="time" for="cutoff"></output>
         </div>
+        <p>Every trial follows the same on-screen schedule in five phases, timed from the planned start of the trial: Initial rest (0 to 5 s), Ramp up (5 to 10 s), Hold (10 to 20 s), Ramp down (20 to 25 s) and Final rest (25 to 30 s). The gauge took 200 readings a second, so one reading, or tick, comes every 5 ms, and 24 ticks make 120 ms.</p>
+        <p>The slider chooses the cutoff: the moment of the forecast. The models may use readings up to the cutoff and nothing after it. There are 592 cutoffs spread through the trial. The time beside the heading shows the cutoff and, after the arrow, the moment being forecast, 120 ms later. The line under the slider names the phase.</p>
         <label for="cutoff">Time from the nominal start of the trial</label>
         <input id="cutoff" type="range" min="0" max="591" step="1" value="160" />
         <p id="phase" class="hint"></p>
         <figure>
           <canvas id="trace" role="img" aria-label="Recent measured force and the forecasts"></canvas>
-          <figcaption>
-            Earlier force readings are 50 ms apart on this plot. The green line and dot show force
-            through the cutoff. The orange dot is the model forecast; the outlined square appears when
-            you reveal the later reading. Values are in normalized force units.
-          </figcaption>
+          <figcaption>On this plot, earlier force readings are drawn 50 ms apart. The green line and dot show the force up to the cutoff. The orange dot is the model’s forecast. When you reveal the later reading, an outlined square shows the recorded value. Values are fractions of MVC.</figcaption>
         </figure>
         <p id="model-in-use" class="hint"></p>
+        <p>The table lists every forecast for this cutoff, so you can compare simple and fuller models:</p>
+        <ul><li><em>Last force reading</em> repeats the newest reading. It needs no model and gives a baseline.</li><li><em>Cue phase</em> uses only the phase of the schedule and how far into that phase the cutoff falls.</li><li><em>Force history</em> uses the newest reading and how much the force changed over the last 25, 50, 100 and 200 ms.</li><li><em>Force history and phase</em> uses both of the above.</li><li><em>Force, phase and forearm EMG</em> adds four numbers from the muscle recording. It appears only when the packet was made with the timing option and the model includes EMG.</li></ul>
+        <p>Apart from the first, these are straight-line fits: each multiplies its inputs by fitted weights and adds them up, with a penalty that keeps the weights small. Tick <em>Reveal the later reading</em> to see the reading 24 ticks after the cutoff. Open <em>Inspect the input readings</em> to see the numbers the models used.</p>
+        <p>The four muscle numbers come from two 100 ms windows of forearm EMG: from 300 to 200 ms and from 200 to 100 ms before the cutoff. The recording has 320 channels. For each window the reader takes each channel’s root-mean-square in millivolts, a measure of the typical size of its signal. It then takes the median of those 320 values, the middle one, and the 90th percentile, the value that only a tenth of the channels exceed. Each summary is compressed with log(1 + summary / 1 mV), which shrinks large values more than small ones.</p>
         <table class="predictions">
           <caption>
             Forecasts at this cutoff
@@ -118,7 +100,8 @@ python trial_io.py --input "trial.mat" --output "private-trial.json" --timing-mo
           <div id="input-values"></div>
         </details>
         <div class="score">
-          <h3>How large were the errors?</h3>
+          <h3>Errors across the whole trial</h3>
+          <p><em>Score this trial</em> compares every forecast with the recorded reading at all 592 cutoffs and reports two average errors, in fractions of MVC. MAE, the mean absolute error, is the average size of the misses, whether they were too high or too low. RMSE, the root-mean-square error, squares each miss before averaging and then takes the square root, so a few large misses raise it more than many small ones. Smaller is better for both. With the bundled model or the invented pinch, the scores only illustrate the reader.</p>
           <p id="score-help">
             Scoring reveals aggregate errors against all 592 later readings in this trial. Smaller errors
             are better. Moving the cutoff hides these scores again.
@@ -140,21 +123,22 @@ python trial_io.py --input "trial.mat" --output "private-trial.json" --timing-mo
           </table>
         </div>
       </section>
+      <section aria-labelledby="study-title">
+        <h2 id="study-title">Forearm EMG made no measurable difference to the study’s forecasts</h2>
+        <p>The study fitted its models on real recordings. The fit used three people on recording days 1 and 2, twelve trials in all. The models were then tested on four other people, whom the fit had never seen, on recording days 3 and 4: 16 trials, with 592 forecasts in each.</p>
+        <p>The study gives its errors as average misses (MAE) in per cent of MVC. The tables on this page use fractions of MVC, so multiply a value here by 100 to compare it. With force history and cue phase, the forecasts missed by 0.4634% of MVC on average. Adding the same trial’s forearm EMG changed that to 0.4632%. Repeating the last reading missed by 0.5464%. The force history and the cue carried the forecast, and the muscle signal added almost nothing.</p>
+        <p>To see how much this small difference depends on which people were tested, the study resampled the four people: it recalculated the difference for all 256 ways of drawing four people from the four, with repeats allowed. The middle 95% of those results ran from −0.0005% of MVC, a small rise in the miss, to +0.0007%, a small fall. The range includes zero, so the study could not tell the EMG effect apart from no effect. The four test people were all recorded on the later days, so the effect of a new person cannot be told apart from the effect of a new day. Four people also say little about how the forecasts would work for other people. The bundled model on this page was fitted on invented signals and does not reproduce these numbers. <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/cemhsey-pinch">Study methods and results</a></p>
+      </section>
       <footer>
         <h2>What the clock means</h2>
+        <p>The gauge took 200 readings a second, so one tick is 5 ms and 24 ticks make 120 ms. The forearm EMG was recorded by a separate device at 2,048 samples a second, on its own clock. The reader matches the two recordings by their sample numbers in the stored files, and the muscle windows end 100 ms before the cutoff on the planned schedule. Nobody measured how far apart the two clocks started, how much they drifted, or how quickly each signal would arrive in a live system. The gap before the muscle windows is therefore a count of stored samples, not a measured delay. The gauge gives one number for both fingers together, so it cannot say how hard each finger pressed.</p>
+        <p>The recordings are CEMHSEY GRASP, version 2, by Shutian Yang, Dongxuan Li, Chen Chen and Xiangyang Zhu, shared under the CC BY 4.0 licence.</p>
         <p>
-          The force sensor sampled at 200 Hz. Twenty-four force ticks span a nominal 120 ms. Surface EMG
-          used a separate 2,048 Hz sampling grid. The comparison uses the recorded sample indices. The
-          offset between devices and the live availability of each signal remain unverified.
-        </p>
-        <p>
-          <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/cemhsey-pinch"
-            >Study methods and results</a
-          >
+          <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/cemhsey-pinch">Study methods and results</a>
           · <a href="https://doi.org/10.1038/s41597-025-05733-y">Original acquisition study</a> ·
           <a href="https://doi.org/10.5281/zenodo.15077957">CEMHSEY GRASP I</a> ·
           <a href="https://doi.org/10.5281/zenodo.15070187">GRASP II</a> ·
-          <a href="https://creativecommons.org/licenses/by/4.0/">Data license</a>
+          <a href="https://creativecommons.org/licenses/by/4.0/">Data licence (CC BY 4.0)</a>
         </p>
       </footer>
     </main>

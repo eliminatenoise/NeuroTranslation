@@ -63,7 +63,7 @@
       !Array.isArray(trial.rows) ||
       trial.rows.length !== 592
     )
-      throw Error("Choose a trial packet from the converter for this edition (592 cutoffs).");
+      throw Error("Choose a trial packet from the converter for this reader (592 cutoffs).");
     for (let n = 0; n < trial.rows.length; n++) {
       const row = trial.rows[n];
       if (
