@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Predict the next part of a stride · Technical · NeuroTranslation</title>
+<style>
+:root{font:17px/1.57 system-ui,sans-serif;color:#18362d;background:#f9faf4}
+body{margin:0}main{max-width:56rem;margin:auto;padding:2rem 1rem 4rem}
+h1{font-size:clamp(2.3rem,7vw,3.85rem);line-height:1.04;letter-spacing:-.04em;margin:1rem 0;max-width:16ch}
+h2{font-size:1.35rem;margin-top:1.6rem}p{max-width:72ch}
+a{color:#194b3d;text-underline-offset:.18em}a:focus-visible,summary:focus-visible{outline:3px solid #146451;outline-offset:3px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;margin-bottom:.6rem}th,td{padding:.5rem;border-bottom:1px solid #c3d0c6;text-align:left}
+td{text-align:right}thead th{border-bottom:2px solid #728b7f}tbody th{font-weight:500}
+tbody tr:first-child{background:#dceadd;font-weight:700}tbody tr:nth-child(even){background:#edf2e9}
+summary{cursor:pointer;font-weight:650}details{margin-top:1.4rem}
+@media(max-width:31rem){main{padding:1.15rem .85rem 3rem}th,td{padding:.4rem .26rem}table{font-size:.88rem}}
+nav[aria-label="Study editions"]{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+</style>
+</head><body><main>
+<nav aria-label="Related studies"><a href="../">Pelvis marker studies</a></nav>
+<nav aria-label="Study editions"><span aria-current="page">Technical</span><a href="./">Simple</a></nav>
+<h1>Predict the next part of a stride</h1>
+<p>Technical</p>
+<p>During running, the pelvis rises and falls in a repeating pattern. The stride forecast finds an earlier part of the run that resembles the latest camera readings and estimates the next 100 milliseconds from the movement that followed that earlier point. A small attention model then adjusts the estimate. The adjustment was learned from a separate Brazilian running dataset (Fukuchi and colleagues) and frozen before the Bath recordings were scored, so the Bath runners are new to it.</p>
+<p>On recordings from 40 runners at the University of Bath, the learned adjustment reduced the average four-marker error from <strong>8.04 mm</strong> (replaying the earlier stride) to <strong>5.79 mm</strong>. For the rear pair, the error fell from 8.67 to 6.23 mm.</p>
+<p><a href="../stride-demo/">Try the stride forecast</a> with invented camera readings.</p>
+<p><a href="../stride-front-gap/">See how the model handles original front-marker gaps</a> in a separate group of runners.</p>
+<p><a href="../running-incline/">Compare the stride forecast on three Bath inclines</a> at each runner’s usual pace.</p>
+<h2>Compare the forecasts</h2>
+<p>Each forecast estimates how far the average height of the named markers will rise or fall in the next 100 milliseconds. Values are person-weighted mean absolute errors in millimetres: absolute errors averaged within each person, then across people, so each person counts equally. Smaller is better. The two chair-trained rows are the pelvis study’s attention models, trained on standing up, sitting down and starting to walk; one forecasts directly and one corrects the recent camera speed. The earlier transfer test scores them on another set of runners.</p>
+<table><caption>40 people. 3,636 four-marker and 3,640 rear-pair forecasts.</caption>
+<thead><tr><th scope="col">Forecast method</th><th scope="col">Four markers (mm)</th><th scope="col">Rear pair (mm)</th></tr></thead>
+<tbody><tr><th scope='row'>Stride forecast with learned correction</th><td>5.79</td><td>6.23</td></tr><tr><th scope='row'>Replay the earlier stride</th><td>8.04</td><td>8.67</td></tr><tr><th scope='row'>Predict zero displacement</th><td>47.68</td><td>51.62</td></tr><tr><th scope='row'>Chair-trained attention</th><td>55.71</td><td>58.55</td></tr><tr><th scope='row'>Chair-trained attention correcting recent speed</th><td>59.60</td><td>64.93</td></tr><tr><th scope='row'>Continue recent camera speed</th><td>62.57</td><td>67.50</td></tr></tbody></table>
+<h2>Where the result applies</h2>
+<p>The test used the first ten seconds of each fixed-speed treadmill trial, with forecasts issued from 0.8 to 9.8 seconds. The Bath sample supplied no histories with original camera gaps. During development, only four of the six held-out Brazilian development runners contributed scoreable histories with such gaps. A wider test needs more running conditions and more people with original gaps.</p>
+<details><summary>How the test was run</summary>
+<p>The running condition was 12 km/h at a 1% incline. The archive lists 46 exact recordings for that condition. One was reserved to verify the file format, and five lacked landmarks needed for an endpoint or to determine which way was up. The other 40 supplied the comparison.</p>
+<p>The camera stored 250 readings per second. Both stride methods used 800 milliseconds of earlier readings. A target was scored only when its markers had positive reconstruction quality when the forecast was issued and 100 milliseconds later. All methods were scored on the same forecasts and outcomes. The attention adjustment had 7,618 fitted parameters, frozen before the Bath recordings were scored.</p>
+</details>
+<p>Josh Carter, Xi Chen, Dario Cazzola, Grant Trewartha and Ezio Preatoni released the Bath running recordings, version 1. Reginaldo Fukuchi, Claudiane Fukuchi and Marcos Duarte released the Brazilian running recordings, version 1, from which the adjustment was learned. Both are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This page gives aggregate scores calculated from them.</p>
+<p><a href="results.json">Download aggregate results</a> · <a href="https://doi.org/10.15125/BATH-01341">Bath running dataset</a> · <a href="https://doi.org/10.6084/m9.figshare.4543435.v1">Fukuchi running dataset</a> · <a href="../running-transfer/">Earlier transfer test</a></p>
+<p><a href="../../../papers/movement-forecast-evidence/">Read the research supplement on the running and squat tests</a>.</p>
+</main></body></html>
