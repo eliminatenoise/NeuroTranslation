@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reuse the trained layers? · NeuroTranslation</title>
+  <title>Reusing trained layers for six forecasts · Simple · NeuroTranslation</title>
   <style>:root { font: 100%/1.62 system-ui, sans-serif; color: #203538; background: #f5f6f2; }
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { width: min(45rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
     header { border-top: .35rem solid #1b4647; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     h1, h2 { line-height: 1.15; letter-spacing: -.035em; }
     h1 { font-size: clamp(2.3rem, 7vw, 4rem); margin: .35em 0; }
     a { color: #075d52; text-underline-offset: .2em; }
@@ -32,21 +33,45 @@
 </head><body><main>
   <header>
     <p><a href="../">Six forecasts trained with one shared model</a></p>
-    <h1>Reuse the trained layers?</h1>
-    <p>NeuroTranslate already has a set of layers that read earlier measurements. We tested whether those weights help when fitting six forecasts across human balance, macaque reaching and macaque grasp.</p>
+    <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+    <h1>Reusing trained layers for six forecasts</h1>
+    <p>Simple</p>
+    <p>NeuroTranslate is a model that has already been trained on earlier recordings. This test asks whether part of that trained model, its middle layers, gives a useful head start when the model is fitted to six forecasts. The forecasts come from three experiments: people keeping their balance, a macaque monkey reaching and a macaque monkey grasping.</p>
+    <p>The head start helped one forecast slightly: the spike forecast during grasping. Starting fresh gave lower average errors on both balance forecasts and on the reaching movement.</p>
   </header>
   <section>
+    <h2>Layers, weights and three starting points</h2>
+    <p>A model like this is built in layers. An input layer takes in one experiment’s readings. The middle layers read the recent past and pass on what a forecast needs. A readout turns their result into the forecast itself. Each layer holds many adjustable numbers called weights. Training changes the weights in small steps called updates. At each update the forecasts are compared with the recordings, and the weights are nudged to reduce the error.</p>
+    <p>The test compares three ways to start. Fresh: every layer starts with new weights. Reuse and train: the middle layers start from the weights of an earlier training run, and every layer, the reused ones included, keeps learning. Keep fixed: the middle layers also start from the earlier weights, but they are kept fixed, so only the input layers and the readouts learn.</p>
+    <p>In all three, the input layers and the readouts start from the same new weights. Each fit received 480 new updates, so every starting point had the same amount of new training. The reused middle layers came from an earlier fit with 1,920 updates.</p>
+  </section>
+  <section>
+    <h2>Six forecasts from three experiments</h2>
+    <p>People keeping their balance. The first forecast is the signals of eight leg muscles. These signals are electrical activity of the leg muscles recorded with sensors on the skin (EMG). They are not recordings from nerves. The second forecast is the path of the pelvis: its position in three directions at four future times, 12 values in millimetres. The scores use 761 windows, short stretches of recording, from three people.</p>
+    <p>A macaque monkey reaching. One forecast is the movement of the arm and the handle it held: eight changes in the position of the hand, the elbow and the handle, in millimetres. The other is the number of spikes, the brief electrical pulses of brain cells, counted on 37 recording channels in each 100 milliseconds. The scores use 199 windows from 78 original trials.</p>
+    <p>A macaque monkey grasping. One forecast is the change in six sensors on the object the monkey pulled, measured in the steps of the device’s digital reading. The other is the spike count of 93 sorted units in each 20 milliseconds. A sorted unit is one source of spikes that the original authors picked out on an electrode. The scores use 733 windows from ten trials.</p>
+  </section>
+  <section>
     <h2>The grasp spike forecast gained slightly</h2>
-    <p>Continuing to train the reused layers reduced grasp spike-count loss from 0.70196 to 0.70095 nats per sorted unit per 20 milliseconds. Both fits favored reuse. Fresh weights gave lower average errors on both human balance tasks and on reaching movement. The two reaching movement fits differed in direction. Freezing the reused layers had higher average errors than starting fresh on five tasks.</p>
+    <p>The table gives the average score across the two fits for each forecast and each starting point. Lower values are better. Compare the three numbers in a row: the lowest one marks the best start for that forecast.</p>
     <table><caption>Average score across two fits. Lower values are better.</caption>
     <thead><tr><th scope="col">Forecast</th><th scope="col">Fresh</th><th scope="col">Reuse and train</th><th scope="col">Keep fixed</th></tr></thead>
     <tbody><tr data-task="human_leg_emg"><th scope="row">Human balance · Leg muscle signals</th><td>0.3851</td><td>0.3871</td><td>0.3896</td></tr><tr data-task="human_sacrum_path"><th scope="row">Human balance · Pelvis movement</th><td>0.4161</td><td>0.4222</td><td>0.4282</td></tr><tr data-task="macaque_cortex_to_motion"><th scope="row">Macaque reaching · Movement</th><td>0.5169</td><td>0.5314</td><td>0.5228</td></tr><tr data-task="macaque_motion_to_cortex"><th scope="row">Macaque reaching · Cortical counts</th><td>2.1085</td><td>2.1085</td><td>2.1078</td></tr><tr data-task="brochier_grasp_sensors"><th scope="row">Macaque grasp · Sensor readings</th><td>0.3752</td><td>0.3745</td><td>0.3760</td></tr><tr data-task="brochier_grasp_counts"><th scope="row">Macaque grasp · Cortical counts</th><td>0.7020</td><td>0.7009</td><td>0.7022</td></tr></tbody></table>
-    <p>Movement and muscle errors use the spread of values observed during training as their scale. Spike scores measure the penalty for how much probability the model assigned to the counts that followed.</p>
+    <p>Reuse and train helped the grasp spike forecast. Its score fell from 0.70196 with fresh weights to 0.70095; the table rounds these to 0.7020 and 0.7009. Both fits favoured reuse. The gain is small, 0.00101 nats. To judge how firm it is, the trials were drawn again at random many times, and the difference was worked out each time. The middle 95% of the results ran from 0.00067 to 0.00133. The whole range lies above zero, so the gain held across the redrawn trials, but it is slight.</p>
+    <p>Fresh weights gave lower average errors on both balance forecasts and on the reaching movement. For the reaching movement, the two fits pointed in different directions: one favoured the reused layers and the other favoured fresh weights. For the grasp sensor readings, reuse and train had the lower average, 0.3745 against 0.3752, but again the two fits pointed in different directions.</p>
+    <p>Keeping the reused layers fixed gave higher average errors than starting fresh on five of the six forecasts. The exception was the reaching spike counts, where keeping them fixed scored 2.1078 against 2.1085.</p>
   </section>
   <section>
-    <h2>Equal new training, different starting points</h2>
-    <p>The fresh model began with new weights throughout. In the two reuse conditions, the middle layers started from earlier training. The input and readout layers start from the same new weights in all three conditions. Reuse and train updates every layer. Keeping the middle layers fixed trains just the input and readout layers.</p>
-    <p>Each fit received 480 new updates. The reused layers came from an earlier 1,920-update fit. Both repetitions used the same internal comparison groups. The three human comparison participants and original macaque trials were weighted separately within their tasks. These samples came from archives used before, with external performance still untested.</p>
+    <h2>How to read the scores</h2>
+    <p>Muscle signals, positions and sensor readings come in different units. To put them on one scale, each average error is divided by how much that value normally varied in the data used for fitting, its standard deviation. A score of 0.5 means the forecast was off by half of the usual spread of that value.</p>
+    <p>Spike counts are scored with a penalty. The model gives a probability to each possible count. The penalty is low when the model gave a high probability to the count that was actually recorded, and high when it thought that count unlikely. It is measured in nats, a unit for this kind of probability score, for each recording channel and each counting interval.</p>
+    <p>Training has random parts, so two fits of the same model can come out differently. The two fits used different training seeds, 431 and 827. A seed is the starting number for the random parts of training. When the two fits point in different directions, this test cannot say which start is better for that forecast.</p>
+  </section>
+  <section>
+    <h2>What the comparison covers</h2>
+    <p>Both fits were scored on the same internal comparison groups. Within each task, every person or original trial counted equally, so a person with many windows did not outweigh one with few. The ranges come from redrawing those people or trials. The balance forecasts rest on only three people.</p>
+    <p>This is an internal comparison of earlier recordings, made after the fact. The samples came from archives that had been used before, so how the model would do on recordings from outside these archives is still untested.</p>
     <p><a href="results.json">Download the scores, physical errors and paired intervals</a></p>
+    <p>Source recordings. <a href="https://openneuro.org/datasets/ds003739/versions/1.0.3">Human balance</a> · <a href="https://doi.org/10.5061/dryad.nk98sf7q7">Macaque reaching</a> · <a href="https://doi.gin.g-node.org/10.12751/g-node.f83565/">Macaque grasp</a></p>
   </section>
 </main></body></html>
