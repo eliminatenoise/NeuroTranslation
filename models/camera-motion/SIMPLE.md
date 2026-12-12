@@ -1,12 +1,20 @@
-# Forecast a visible body point
+# Movement 120 ms ahead · Simple
 
 Choose a shoulder, elbow, wrist, hip, knee or ankle. The model predicts where that point will appear in the image 120 milliseconds later, about one eighth of a second. It can follow either side of the body. The forecast appears as a ring. A later reading lets you see how far it missed.
 
 ## Use a recorded example
 
-Open the marker viewer. Three short recordings come from Carnegie Mellon’s motion-capture lab. Small markers were attached to a person’s body and tracked in three dimensions. The viewer draws those recorded positions from a chosen angle. Each point represents a skin marker or the average of nearby markers. Select a body point and a recorded time, then choose **Reveal later position**. The cross marks where the projected point went. The distance between the ring and the cross is the error in pixels on the drawing.
+Open the marker viewer. Three short recordings come from Carnegie Mellon’s motion-capture lab. Small markers were attached to a person’s body and tracked in three dimensions. The viewer draws those recorded positions from a chosen angle. Each point represents a skin marker or the average of nearby markers. Select a body point and a recorded time, then choose **Reveal later position**. The cross marks where the projected point went. The distance between the centre of the ring and the cross is the error. The viewer measures it in pixels on the original 720 × 540 image.
 
 Use **Turn left** or **Turn right** to see the same movement from another angle. The view stays fixed while the recording plays. Choose **Stay at the last point** to see how well you would do by assuming the point stayed still. All three examples use projected optical recordings. The separate video study below checks what happens when a camera tracker also has to find the body.
+
+Start with **CMU 80_02**, **Right wrist** and **Human motion model**. Choose **Reset view**. If the later position is hidden, choose **Reveal later position**. Then select **Find largest error**. At 3.37 seconds the wrist moves up in the picture. The model expects it to move down. The forecast and the later point are 59.60 pixels apart. This is the largest miss for that wrist in this view of the recording. The table below reports averages from a separate study.
+
+Check the name of the marker above the close-up. You can read the full recording and method names there even if a menu cuts them short. The close-up follows the marker over five pictures. The solid line ends in a dot at the current position. A dashed line runs to the forecast ring. If you choose **Stay at the last point**, the ring surrounds the current dot. Compare the ring with the cross. The close-up changes scale to keep those marks in view. The scale gives the width of one grid square in pixels on the original image.
+
+Tap a marker to switch body points, or choose one from the menu. The first number beside each point says how far right it is from the left edge of the original picture. The second gives the distance down from the top. These distances can go past the edges of the picture. Choose **Fit recording** to bring all the markers into view. Pan or zoom to look closer. These controls leave the numbers alone. Drag up or down to tilt the view. Turning or tilting changes the picture the model uses.
+
+Use the arrow buttons beside the time slider to step through the recording one frame at a time. To find the largest miss, the viewer compares all 117 times you can select. It keeps the earliest time if more than one has the same error. Choose another marker, method or angle to try a different comparison. The model uses only the five pictures up to the chosen time. The later reading tells you how well it did.
 
 ## Try your own movements
 
@@ -53,7 +61,7 @@ We estimated uncertainty by resampling whole participants. For the change in lat
 
 The large model used the first 4,000-update camera version to read the five poses. A new input layer passed that information into a previously published NeuroTranslate walking model, reusing its recurrent block. The block processed each history three times. The first comparison kept its internal weights fixed and fitted the output. The second adjusted 28,733,204 selected numbers over 24 updates, using 192 draws from the fitting recordings. For numbers stored in the shorter BF16 format, the optimizer kept a more precise FP32 master copy and running averages.
 
-The full model was slower to run, so its separate test used 224 supported view forecasts from 77 people. On precisely those forecasts, the compact starting point, the larger model with fixed internal weights, and the larger model with adjusted weights missed the later position by 13.70, 15.37 and 16.79 pixels. Their errors in the amount of movement were 8.55, 10.27 and 11.74 pixels. Both larger versions had a higher average error than their starting model. The six numbers above describe this smaller comparison.
+The full model was slower to run, so its separate test used 224 supported view forecasts from 77 people. On precisely those forecasts, the compact starting point, the larger model with fixed internal weights, and the larger model with adjusted weights missed the later position by 13.70, 15.37 and 16.79 pixels. Their movement errors were 8.55, 10.27 and 11.74 pixels. Both larger versions had a higher average error than their starting model. These six errors apply to the smaller comparison.
 
 ## Run the downloaded models
 
@@ -63,6 +71,6 @@ For the offline small model, install Node.js 18 or later, extract the ZIP and op
 
 A computer can round a calculation slightly differently depending on how numbers are arranged in memory. The large model amplified those small differences. We recovered all 344 original forecasts from the saved experiment. The download now gives each five-frame example the same arrangement in memory and uses two CPU threads to read it, then four to run the large model. This changed 53 of the 344 forecasts by at least 0.002 pixels in one coordinate. The largest change was 3.09 pixels. We checked the corrected download after the reference measurements had been examined. On the same 224 supported views, its later-position error was 16.78 pixels and its movement error was 11.74 pixels. The compact starting model still did better.
 
-[Interactive marker viewer](https://eliminatenoise.github.io/NeuroTranslation/camera-motion/) · [Open NeuroSurge](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/) · [Download the small model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroTranslate-Camera-Motion.zip) · [Research Edition](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroTranslate-Camera-Research.zip)
+[Interactive marker viewer](https://eliminatenoise.github.io/NeuroTranslation/camera-motion/) · [Open NeuroSurge](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/) · [Download the small model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-viewer-20261212/NeuroTranslate-Camera-Motion.zip) · [Research Edition](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroTranslate-Camera-Research.zip)
 
 [Carnegie Mellon Graphics Lab](https://mocap.cs.cmu.edu/faqs.php) · [Georgia Tech](https://doi.org/10.35090/gatech/70296) · [Georgia licence](https://creativecommons.org/licenses/by/4.0/) · [MoVi paper](https://doi.org/10.1371/journal.pone.0253157) · [MoVi archive](https://doi.org/10.5683/SP2/JRHDRN)

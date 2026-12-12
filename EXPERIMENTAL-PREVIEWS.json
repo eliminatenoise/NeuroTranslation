@@ -9,7 +9,7 @@
     "sha256": "40b98695e6204bc9e305ecdea853756aec30f48a6ae67d29e92c8bb220b3e406"
   },
   "historical_sources": "The portable interface source keeps the wording of the draft it was written for; it is source only and contains no model weights. Earlier paper editions and source snapshots are in the repository history.",
-  "scope": "One row for every file in the repository except this record. The blocks after the rows repeat the main files of each study with their sizes and hashes.",
+  "scope": "This partial inventory lists files from several releases. Some older entries refer to files that have since changed or moved. The latest_change_paths list identifies the files updated in this release.",
   "files": [
     {
       "path": ".gitattributes",
@@ -18,8 +18,8 @@
     },
     {
       "path": "LAUNCHERS.md",
-      "bytes": 29556,
-      "sha256": "049276ca05f0def9188b411c915d2822d4f4a91d4c0e7edc4be69bb2f31f5a03"
+      "bytes": 30725,
+      "sha256": "135e450001b3d9734101064688d47c561210bfdf0b2f71e985ccb57c5f1a61d8"
     },
     {
       "path": "LICENSE",
@@ -33,8 +33,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "e93b8c09e594e2e36cb979f889dd8853f04151a6ac13591422383fef063abd7e",
-      "bytes": 151488
+      "sha256": "c65d545a749f96ccfcd7f8db3df48df6c17414763783210dd20391db37dd3f05",
+      "bytes": 151512
     },
     {
       "path": "benchmarks/README.md",
@@ -2993,8 +2993,8 @@
     },
     {
       "path": "docs/camera-motion/demo.mjs",
-      "sha256": "14b285ed6a62805aaee931b615a65617bb7f0d456e3d30927d66232ca53d6ae1",
-      "bytes": 5395
+      "sha256": "dfe8dfbbc99bd2d86673c3329ec0ca1963e6d358a07f8fc98493d6bff03e9888",
+      "bytes": 9680
     },
     {
       "path": "docs/camera-motion/examples.json",
@@ -3003,8 +3003,18 @@
     },
     {
       "path": "docs/camera-motion/index.html",
-      "bytes": 2757,
-      "sha256": "1ae8f1b73d8de01cddc0c21c82523c6edebea8537de1cd1f2c448017eb518e45"
+      "bytes": 5887,
+      "sha256": "a70d6dd55546405246327913c43c881e20bdf2509337843bc2a704478ec147ce"
+    },
+    {
+      "path": "docs/camera-motion/motion.css",
+      "sha256": "b4d82a66caac6067a93d6bf0ec100e5b82777bb3de0dcd4b7a437db7d33e3948",
+      "bytes": 9772
+    },
+    {
+      "path": "docs/camera-motion/plot.mjs",
+      "sha256": "bdc30f3b1cf0a5ded20a740cdd1d43aa90e5e995dc07720d3108c736cf353fd2",
+      "bytes": 7566
     },
     {
       "path": "docs/camera-motion/runtime/human-camera.mjs",
@@ -3018,8 +3028,8 @@
     },
     {
       "path": "docs/camera-motion/simple.html",
-      "sha256": "4e59d5f700b42233fc08743ea6928d73e43d84f89d4b2a94f4b386e9f3f911f7",
-      "bytes": 12631
+      "sha256": "a39473272e69f6c8d82def5368b094533337696cf5361302f0ce41e27405f5c8",
+      "bytes": 14738
     },
     {
       "path": "docs/camera-motion/study.css",
@@ -3028,13 +3038,13 @@
     },
     {
       "path": "docs/camera-motion/technical.html",
-      "sha256": "2c5b70e2b1b114e414b300b724fb20ab1fbca28f976b190f01646e4cbbfa143e",
-      "bytes": 8843
+      "sha256": "9f1bb9541cb0effa189226200a7da06ebb73a4dcc108dea257c52d29d6d0b6ee",
+      "bytes": 10435
     },
     {
       "path": "docs/camera-motion/view-controls.mjs",
-      "bytes": 6581,
-      "sha256": "9846ddaf0a7893208a4aaa880742b07009ca878dfd62c4a1e019fd638686135a"
+      "bytes": 7859,
+      "sha256": "b0754d4258f0740667be28785cfe7818d563c924e2816fe096e90a5be6286bb7"
     },
     {
       "path": "docs/cemhsey-arrays/LOCAL-USE.md",
@@ -9698,8 +9708,8 @@
     },
     {
       "path": "models/README.md",
-      "bytes": 43615,
-      "sha256": "629941667653a3388347cab07d8a6309d6e8728a31634d6f484889d38d2bd6fa"
+      "bytes": 43940,
+      "sha256": "7a01a749d067dd411bf8835cc3f5904db405e1bdf1e0f1f6b37582fd3d11879d"
     },
     {
       "path": "models/arm-transfer-model.zip",
@@ -10353,18 +10363,18 @@
     },
     {
       "path": "models/camera-motion/README.md",
-      "sha256": "8507994b5a02ed8b269c535accd94f31bca9f098e7fee7b686349395fc85fea5",
-      "bytes": 1576
+      "sha256": "05a681f447a7740ec080488ee09b5649fc6722bae1f54227f748436b300ba8b7",
+      "bytes": 2661
     },
     {
       "path": "models/camera-motion/SIMPLE.md",
-      "sha256": "74bf11b2053961cddbc7355883ef553f0cb6ead48950b6c23f3533118b586723",
-      "bytes": 11437
+      "sha256": "71843a0f89bbe448f52a17e97b9a5e55fe6c4f6ceaa14ef076eec889c2e9c059",
+      "bytes": 13459
     },
     {
       "path": "models/camera-motion/TECHNICAL.md",
-      "sha256": "78d17aab429b74474dc3ea0e7f2fa9d31bccf2d03dec204e569b4ccf0f6839e5",
-      "bytes": 7822
+      "sha256": "b8afa671e8d834e7a6f0d4c344d84c96a7ad744b062a3b2ba0e5700f129f30e7",
+      "bytes": 9346
     },
     {
       "path": "models/camera-motion/camera-motion.safetensors",
@@ -22318,13 +22328,13 @@
     },
     {
       "path": "tools/front-pages/templates/LAUNCHERS.md",
-      "bytes": 29254,
-      "sha256": "32bab029018d2075b2055912b8f689f509e4098fd52929267f88801ed108c779"
+      "bytes": 30423,
+      "sha256": "81b3cf5168c664053fd1987348e0abc25fa46135cf8ac23265b3f11ffa17f714"
     },
     {
       "path": "tools/front-pages/templates/README.md",
-      "bytes": 173947,
-      "sha256": "43c2ab2f6de0fae5682b390d61798c408af69c94a64b7206b8bebcb6be2e010c"
+      "bytes": 173971,
+      "sha256": "1f23395f35feaade656d9af9c68fce05d7bbdc72be633eeb390690bc3dee77a0"
     },
     {
       "path": "tools/front-pages/templates/benchmarks-README.md",
@@ -22473,7 +22483,7 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "9c18481269a017a683870810194d3a57cbade602",
+  "previous_public_commit": "9c8d4c9641b7b8d9d4c37aa34b09e7955c265f42",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
@@ -22654,8 +22664,21 @@
     "preserved_other_rows": true,
     "latest_change_paths": [
       "EXPERIMENTAL-PREVIEWS.json",
-      "docs/projects/index.html",
-      "docs/projects/technical.html"
+      "LAUNCHERS.md",
+      "README.md",
+      "docs/camera-motion/demo.mjs",
+      "docs/camera-motion/index.html",
+      "docs/camera-motion/motion.css",
+      "docs/camera-motion/plot.mjs",
+      "docs/camera-motion/simple.html",
+      "docs/camera-motion/technical.html",
+      "docs/camera-motion/view-controls.mjs",
+      "models/README.md",
+      "models/camera-motion/README.md",
+      "models/camera-motion/SIMPLE.md",
+      "models/camera-motion/TECHNICAL.md",
+      "tools/front-pages/templates/LAUNCHERS.md",
+      "tools/front-pages/templates/README.md"
     ]
   },
   "paper_content": {
@@ -24043,24 +24066,34 @@
     "assets": [
       {
         "file": "NeuroTranslate-Camera-Motion.zip",
-        "sha256": "029a3631cda10d008a479b9eb2b9dae419a82c981af9eae6e69a4287d884435c",
-        "bytes": 308550,
-        "entries": 29
+        "sha256": "f8379844db83a368f33116da0748ed77c0db883a68c7664f8246744887efc2bc",
+        "bytes": 321572,
+        "entries": 32,
+        "tag": "camera-motion-viewer-20261212",
+        "url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-viewer-20261212/NeuroTranslate-Camera-Motion.zip"
       },
       {
         "file": "NeuroTranslate-Camera-Research.zip",
         "sha256": "42ac5fca559a9f878e8df52982b6d1224bc4b172e85709e52ed0686433ca317d",
         "bytes": 153217690,
-        "entries": 43
+        "entries": 43,
+        "tag": "camera-motion-2026-11-29",
+        "url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroTranslate-Camera-Research.zip"
       },
       {
         "file": "NeuroSurge-Lite.zip",
         "sha256": "84d0f42c6f83d3e72cf673516f1e69b4d5cbde85de4559acc751dcc052ec5449",
         "bytes": 31151275,
-        "entries": 436
+        "entries": 436,
+        "tag": "camera-motion-2026-11-29",
+        "url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroSurge-Lite.zip"
       }
     ],
-    "scope": "Two optional human-camera forecasting choices. Earlier model selections and earlier release tags remain available."
+    "scope": "The 12 December 2026 viewer compares the compact model from 29 November with a forecast that keeps the marker at its last position. The Research Edition and NeuroSurge Lite downloads listed here are the original 29 November editions.",
+    "model_version": "camera-motion-2026-11-29",
+    "viewer_version": "camera-motion-viewer-20261212",
+    "viewer_checksums": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-viewer-20261212/SHA256SUMS",
+    "viewer_checksums_sha256": "f1f02bd8c796ea3bb7eab32f0763293dc291156c23c95be8628b0b8dd25b67d7"
   },
   "spatial_motion": {
     "version": "recorded-viewer-controls-20261203",

@@ -7,6 +7,14 @@ Choose **Touch study** in the same extracted folder to try the eight-task model.
 
 A desktop shortcut opens the hosted page and needs internet access. An offline ZIP contains the page itself. Most readers run in a browser. The five-sensor walking example for the general model and the wrist command from study 28 also need Python. The newer stride and rat viewers run without Python.
 
+## Compare a wrist forecast with recorded movement
+
+[Open the marker viewer](https://eliminatenoise.github.io/NeuroTranslation/camera-motion/) or [download the viewer and compact model](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-viewer-20261212/NeuroTranslate-Camera-Motion.zip). The download needs Node.js 18 or later.
+
+Extract the ZIP and run the launcher for your system. Its name begins with **Open camera motion on** and ends with **Windows**, **macOS** or **Linux**. Keep the launcher window open. If the browser does not open, copy the local address from that window into your browser.
+
+Choose **Right wrist** under **Body point**. Select **Reveal later position**. The cross shows the recorded marker’s projected position 120 milliseconds later. Select **Find largest error** to see where the forecast ring is farthest from the cross.
+
 ## A shortcut to NeuroTranslator, the app
 
 The shortcut opens the app in your browser, at the part that replays a recorded palm movement. It needs a network connection.

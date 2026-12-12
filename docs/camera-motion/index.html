@@ -1,15 +1,92 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forecast a body point · NeuroTranslate</title><link rel="stylesheet" href="study.css"></head>
-<body><main><nav><a href="../previews/neurosurge/scene/src/joint/spatial/">3D movement study</a><a href="simple.html">Simple guide</a><a href="technical.html">Technical guide</a><a href="https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/">Open NeuroSurge</a></nav>
-<h1>Forecast a body point</h1><p>Choose a point on a recorded human movement. The model uses five images’ worth of earlier positions to predict where the point will appear 120 milliseconds later.</p>
-<div class="choices"><label>CMU recording<select id="clip"></select></label><label>Body point<select id="point"></select></label><label>Forecast<select id="method"><option value="human">Human motion model</option><option value="zero">Stay at the last point</option></select></label></div>
-<div class="layout"><section class="plot"><canvas id="body" width="720" height="540" aria-label="Projected optical marker positions, selected point and predicted image position"></canvas>
-<p class="legend"><span>● Current position</span><span>◎ Forecast</span><span>× Later position when revealed</span></p>
-<div class="buttons"><button id="left" type="button">Turn left</button><button id="right" type="button">Turn right</button><button id="reset" type="button">Reset view</button></div></section>
-<section class="values"><h2>Image position</h2><p id="forecast" class="value" aria-live="polite"></p><button id="reveal" type="button" aria-pressed="false">Reveal later position</button><p id="observed" aria-live="polite"></p>
-<label>Recorded time <output id="time"></output><input type="range" id="frame" aria-label="Recorded time" min="4" value="4" step="1"></label><button id="play" type="button">Play recording</button>
-<p>These views are projections of optical markers recorded at Carnegie Mellon. Coordinates and errors are in pixels on this plot at 100% magnification. Turning or tilting the view changes the projection. Zooming and panning leave the values unchanged.</p><a id="source" href="https://mocap.cs.cmu.edu/">Original recording</a></section></div>
-<p id="status" role="status"></p>
-<section><h2>Use a camera or your own video</h2><p>In NeuroSurge, press <strong>C</strong> and choose <strong>Forecast a tracked point</strong>, or press <strong>F</strong> and type <strong>forecast a tracked point</strong>. Choose a body point and a forecast method. Start the camera when ready, or select a local video or timestamped images. The game computes the forecast on your device.</p></section>
-</main><script type="module" src="demo.mjs"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Movement 120 ms ahead · NeuroTranslate</title>
+  <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="motion.css">
+</head>
+<body class="motion">
+<main>
+  <nav aria-label="Study guides">
+    <span class="identity">NeuroTranslate</span>
+    <a href="simple.html">Simple</a>
+    <a href="technical.html">Technical</a>
+  </nav>
+  <header>
+    <h1>Movement 120 ms ahead</h1>
+    <p>Pick a marker. Compare its forecast with the recording 120 milliseconds later.</p>
+  </header>
+  <div class="choices">
+    <label>Recording<span class="choice"><select id="clip" aria-label="CMU recording"></select><span id="value-clip" class="choice-value" aria-hidden="true"></span></span></label>
+    <label>Body point<span class="choice"><select id="point"></select><span id="value-point" class="choice-value" aria-hidden="true"></span></span></label>
+    <label>Forecast method<span class="choice"><select id="method"><option value="human">Human motion model</option><option value="zero">Stay at the last point</option></select><span id="value-method" class="choice-value" aria-hidden="true"></span></span></label>
+  </div>
+  <p id="status" role="status"></p>
+  <div class="work">
+    <section class="stage" aria-label="Projected motion">
+      <div class="camera">
+        <canvas id="body" width="720" height="540" aria-label="Projected marker positions" aria-describedby="marker-key gestures"></canvas>
+        <span id="halo" hidden></span>
+      </div>
+      <div id="marker-key" class="marker-key">
+        <span><span class="symbol now" aria-hidden="true"></span>Now</span>
+        <span><span class="symbol predicted" aria-hidden="true"></span>Forecast</span>
+        <span id="key-later" hidden><span class="symbol later" aria-hidden="true"></span>Recorded later</span>
+      </div>
+      <div class="transport">
+        <button id="play" type="button">Play recording</button>
+        <output id="time" for="frame" aria-live="off"></output>
+        <div class="scrub">
+          <button type="button" id="previous" aria-label="Previous frame" title="Previous frame">‹</button>
+          <input type="range" id="frame" aria-label="Recorded time" min="4" step="1" value="4">
+          <button type="button" id="next" aria-label="Next frame" title="Next frame">›</button>
+        </div>
+      </div>
+    </section>
+    <section class="reading" aria-labelledby="site">
+      <div class="reading-head"><h2 id="site">Marker detail</h2><span id="scale"></span></div>
+      <p id="selection" hidden><span id="selected-clip"></span> <strong id="selected-method"></strong></p>
+      <canvas id="detail" width="500" height="200" aria-label="Five projected marker positions and forecast" aria-describedby="selection detail-help"></canvas>
+      <dl>
+        <div><dt><span class="symbol now"></span>Current</dt><dd id="current"></dd></div>
+        <div><dt><span class="symbol predicted"></span>Forecast</dt><dd id="forecast"></dd></div>
+        <div id="later" hidden><dt><span class="symbol later"></span>Later</dt><dd id="actual"></dd></div>
+      </dl>
+      <div class="compare">
+        <button type="button" id="reveal" aria-pressed="false">Reveal later position</button>
+        <p id="observed" aria-live="polite" hidden></p>
+      </div>
+      <button id="largest" type="button" hidden>Find largest error</button>
+      <p id="summary" role="status"></p>
+      <p id="outside" hidden>Some markers are outside the view. <button id="recover" type="button">Show all markers</button></p>
+      <p id="detail-help">The solid line follows the marker over five frames. The dashed line runs from the current position to the forecast ring. Reveal the later position to see it marked with a cross.</p>
+    </section>
+    <section class="tools" aria-label="Adjust the view">
+      <div class="buttons">
+        <button id="fit" type="button">Fit recording</button>
+        <button id="reset" type="button">Reset view</button>
+        <button id="left" type="button">Turn left</button>
+        <button id="right" type="button">Turn right</button>
+      </div>
+      <p id="gestures">Tap a marker to select it. Drag to turn or tilt the view. If a marker leaves the picture, choose <strong>Fit recording</strong>.</p>
+    </section>
+  </div>
+  <footer>
+    <section>
+      <h2>Reading the image</h2>
+      <p>Each point shows a skin marker or the average of nearby markers. Lines connect them to show the pose. Carnegie Mellon’s cameras recorded the positions in 3D.</p>
+      <p>All distances use pixels (px) in the original 720 × 540 image. Each pair gives the distance right and down from its top left. One image pixel can span several pixels on your screen. The close-up changes scale to keep the points in view. Turning or tilting the view changes the model’s input. Pan and zoom only change the display.</p>
+      <p><a id="source" href="https://mocap.cs.cmu.edu/">Original recording</a> · <a href="https://mocap.cs.cmu.edu/faqs.php">CMU terms</a> · <a href="https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/spatial/">3D movement study</a></p>
+    </section>
+    <section>
+      <h2>Try a camera or a saved video</h2>
+      <p>In <a href="https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/">NeuroSurge</a>, press <strong>C</strong> and choose <strong>Forecast a tracked point</strong>. You can also press <strong>F</strong> and type <strong>forecast a tracked point</strong>, then press Enter.</p>
+      <p>Choose a body point and a forecast method. Start the camera when ready, or select a local video or timestamped images. The game computes the forecast on your device.</p>
+    </section>
+  </footer>
+</main>
+<script type="module" src="demo.mjs"></script>
+</body>
+</html>

@@ -1,12 +1,13 @@
 // Each standalone download includes this module so its controls work offline.
 export function bindMovementView(
   canvas,
-  { orbit, draw, home, resetButton, enabled = () => true, signal }
+  { orbit, draw, home, resetButton, pick, enabled = () => true, signal }
 ) {
   const doc = canvas.ownerDocument;
   const state = { zoom: 1, panX: 0, panY: 0 };
   const pointers = new Map();
   let panMode = false;
+  let tap = null;
   const oldTouchAction = canvas.style.touchAction;
   const oldTabIndex = canvas.getAttribute('tabindex');
   canvas.tabIndex = 0;
@@ -70,6 +71,7 @@ export function bindMovementView(
     draw();
   });
   function resetOffsets() {
+    tap = null;
     state.zoom = 1;
     state.panX = 0;
     state.panY = 0;
@@ -108,6 +110,11 @@ export function bindMovementView(
     },
     { passive: false }
   );
+  // The canvas handles movement through pointer events. Without this guard a fast
+  // touch drag can suppress the next tap on a control in mobile Chromium.
+  listen(canvas, 'touchstart', (e) => {
+    if (enabled() && e.cancelable) e.preventDefault();
+  }, { passive: false });
   listen(canvas, 'pointerdown', (e) => {
     if (
       !enabled() ||
@@ -118,10 +125,16 @@ export function bindMovementView(
     e.preventDefault();
     canvas.focus({ preventScroll: true });
     canvas.setPointerCapture(e.pointerId);
+    // A small finger wobble must not change the camera when picking a point.
+    tap = pick && e.button === 0 && !e.shiftKey && !pointers.size
+      ? {id:e.pointerId, x:e.clientX, y:e.clientY, slop:e.pointerType === 'touch' ? 7 : 3}
+      : null;
+    // A finger remaining after a pinch still moves the view without changing the projection.
+    if (pointers.size) for (const p of pointers.values()) p.pan = true;
     pointers.set(e.pointerId, {
       x: e.clientX,
       y: e.clientY,
-      pan: e.button !== 0 || e.shiftKey || panMode
+      pan: pointers.size > 0 || e.button !== 0 || e.shiftKey || panMode
     });
   });
   listen(canvas, 'pointermove', (e) => {
@@ -130,6 +143,10 @@ export function bindMovementView(
     if (!enabled()) {
       pointers.clear();
       return;
+    }
+    if (tap && tap.id === e.pointerId) {
+      if (Math.hypot(e.clientX-tap.x, e.clientY-tap.y) <= tap.slop) return;
+      tap = null;
     }
     const next = { ...old, x: e.clientX, y: e.clientY };
     const dx = next.x - old.x,
@@ -155,6 +172,11 @@ export function bindMovementView(
       draw();
     } else orbit(dx * 0.5, dy * 0.35);
     pointers.set(e.pointerId, next);
+  });
+  listen(canvas, 'pointerup', (e) => {
+    if (!tap || e.pointerId !== tap.id || !pointers.has(e.pointerId)) return;
+    if (enabled() && Math.hypot(e.clientX-tap.x, e.clientY-tap.y) <= tap.slop) pick(e);
+    tap = null;
   });
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
     listen(canvas, type, (e) => pointers.delete(e.pointerId));
@@ -196,5 +218,12 @@ export function bindMovementView(
     },
     { once: true }
   );
-  return { state, resetOffsets, cancel: () => pointers.clear() };
+  function frameImage(zoom, panX, panY) {
+    resetOffsets();
+    magnify(zoom);
+    state.panX = panX;
+    state.panY = panY;
+    draw();
+  }
+  return { state, resetOffsets, frameImage, cancel: () => pointers.clear() };
 }
