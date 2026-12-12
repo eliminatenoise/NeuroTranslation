@@ -407,15 +407,20 @@ def study_link(n, base):
 def _link_page_check(n):
     """Rows 24 and 25 link to a named destination in the technical paper: confirm it exists and is the right place."""
     rel, name = PAPER_ONLY[n].split('#nameddest=')
-    page = pdf_dests(rel)[name]
-    out = subprocess.run(['pdftotext', '-f', str(page), '-l', str(page), '-layout', str(REPO / rel), '-'],
-                         check=True, capture_output=True, text=True).stdout
-    # in the words of the 23 November edition: appendix A's heading, the animal, and its four sessions still unopened; study 25's row
-    needles = {24: ('Macaque Study Methods and Scoring', 'Monkey N', 'Four other sessions remain unopened'),
-               25: ('A check during one long training run', 'Predict each signal’s later values from its own history',
-                    'with repeating its last value')}[n]
-    for needle in needles:
-        assert needle in re.sub(r'\s+', ' ', out), ('not on page %d of the technical paper' % page, needle)
+    assert rel == NEW_EDITION + NT[0][1]
+    page = dest(0, name)
+    # Appendix A starts near the foot of its named page. The recording details start on the next page.
+    checks = {
+        24: [('A Macaque Study Methods and Scoring', 'A forecast that carries across days'),
+             ('Recordings and session roles.', 'Monkey N, a rhesus macaque', 'Four other sessions remain unopened')],
+        25: [('A check during one long training run', 'Predict each signal’s later values from its own history',
+              'with repeating its last value')],
+    }
+    for number, needles in enumerate(checks[n], start=page):
+        out = subprocess.run(['pdftotext', '-f', str(number), '-l', str(number), '-layout', str(REPO / rel), '-'],
+                             check=True, capture_output=True, text=True).stdout
+        for needle in needles:
+            assert needle in ' '.join(out.split()), ('not on page %d of the technical paper' % number, needle)
 
 
 def LN(n, base=''):
@@ -1221,8 +1226,40 @@ SHARED_FIT_SAID = {   # each NeuroTranslation edition, section 7.4, in the 23 No
 }
 
 
-def _absent(t, needle):
-    """True while the needle is nowhere in the text t outside the passages LATER_ELSEWHERE allows for it."""
+# These passages concern spike-channel labels, handle motion, and Kim's walking study.
+# The earlier ankle study used the seated AnkleImage recordings. Check each passage
+# once in its own edition so that an additional occurrence still stops the build.
+OTHER_RESULTS = {
+    'neurotranslation-technical.pdf': {
+        '3.055': ('With known identities its mean loss on the same 58 trials was 3.0554.',),
+        '0.096': ('correction increased error over ridge by 0.096 mm on the 12 September test',),
+        '0.219': ('against 5.664 mm for ridge. The reduction was 0.219 mm',),
+        'tibialis': ('Kim and colleagues’ study [49]. Each forecast estimated tibialis anterior',),
+        'ultrasound': ('Recent ultrasound length readings beat both five-pass forecasts at all eleven walking',
+                       'Recent ultrasound length 1.002 0.958',
+                       'A multimodal gait dataset with ultrasound, EMG, and motion capture from young adults'),
+        '1.024': ('Five-pass decoder and recent length 1.031 1.024',),
+    },
+    'neurotranslation-simple.pdf': {
+        '3.055': ('With names known, the combination scored 3.055 on the final 58 trials',),
+        '0.219': ('motion-and-force forecast, an improvement of 0.219 mm.',),
+        'tibialis': ('the shin, over a muscle called the tibialis anterior [49].',),
+        'ultrasound': ('Recent ultrasound readings gave a better estimate of how long a bundle of shin-',
+                       'Kim and colleagues used an ultrasound probe on the front of the shin',
+                       'Recent ultrasound length 1.002 0.958',
+                       'A multimodal gait dataset with ultrasound, EMG, and motion capture from young adults'),
+        '1.024': ('Five-pass model and recent length 1.031 1.024',),
+    },
+}
+
+
+def _absent(t, needle, pdf=None):
+    """Exclude only the verified passages that refer to a different study or value."""
+    for passage in OTHER_RESULTS.get(pdf, {}).get(needle, ()):
+        t = ' '.join(t.split())
+        assert needle in passage and t.count(passage) == 1, (pdf, needle, passage)
+        t = t.replace(passage, ' ', 1)
+
     for passage in LATER_ELSEWHERE.get(needle, ()):
         t = re.sub(r'\s+'.join(map(re.escape, passage.split())), ' ', t)
     return needle not in t
@@ -1240,10 +1277,13 @@ def not_in_papers():
         seen |= {p for v in LATER_ELSEWHERE.values() for p in v if re.search(r'\s+'.join(map(re.escape, p.split())), t)}
         for k, needles in LATER_ABSENT.items():
             for needle in needles:
-                assert _absent(t, needle), (pdf, k, needle)
+                assert _absent(t, needle, pdf), (pdf, k, needle)
     assert seen == {p for v in LATER_ELSEWHERE.values() for p in v}, ('a passage of LATER_ELSEWHERE is in no PDF: drop it',
                                                                      sorted({p for v in LATER_ELSEWHERE.values() for p in v} - seen))
     assert set(LATER_ELSEWHERE) <= {n for v in LATER_ABSENT.values() for n in v}, sorted(LATER_ELSEWHERE)
+    assert set(OTHER_RESULTS) == {pdf for _, pdf, _ in NT}
+    for groups in OTHER_RESULTS.values():
+        assert set(groups) <= {n for v in LATER_ABSENT.values() for n in v}
     assert sorted(SHARED_FIT_SAID) == sorted(pdf for _, pdf, _ in NT)
     for i, pdf, _ in NT:
         t = re.sub(r'\s+', ' ', pdf_text(NEW_EDITION + pdf))
@@ -1255,6 +1295,7 @@ def not_in_papers():
         assert SHARED_FIT_SAID[pdf] in t, pdf
     log(', '.join(LATER_ABSENT), file=NEW_EDITION + '*.pdf', field='text of all four PDFs', full=None,
         note='published after the papers, none in them: ' + '; '.join(f'{k}: {", ".join(v)}' for k, v in LATER_ABSENT.items())
+        + '; other studies by edition: ' + json.dumps(OTHER_RESULTS, ensure_ascii=False)
         + '; the same characters as something else, allowed only in: ' + '; '.join(f'{k}: {" / ".join(v)}' for k, v in LATER_ELSEWHERE.items()))
     log(', '.join(map(str, sorted(IN_PAPERS))), file=NEW_EDITION + 'neurotranslation-technical.pdf and neurotranslation-simple.pdf', field='text', full=None,
         note='rows the previous edition lacked, now printed in both: ' + '; '.join(f'{k}: {", ".join(v)}' for k, v in IN_PAPERS.items()))
@@ -1997,6 +2038,7 @@ def later_heading():
 
 
 PAGE_ROWS = ('hand-search', 'shared-motion', 'whole-body', 'word-motion', 'stride', 'population-motion', 'knee-motion', 'gait-rhythm', 'knee-stride', 'finger-signals', 'finger-motion', 'finger-transfer', 'knee-moment', 'walking-force', 'walking-landmarks', 'elbow-cue', 'arm-transfer', 'scalp-forecast', 'cervical-forecast', 'neck-voltage', 'back-rotation', 'shared-back-rotation', 'muscle-tracking', 'shared-muscle-tracking', 'pedal-load', 'shared-pedal-load', 'heel-and-force', 'shared-heel-and-force', 'walking-instructions', 'walking-instruction-controls', 'cross-limb-movement', 'cross-limb-controls', 'muscle-and-motion', 'muscle-motion-controls', 'visual-balance', 'visual-balance-controls', 'muscle-spindle', 'cortical-reach', 'contact-forecast', 'target-reach', 'cylinder-rotation', 'reach-feedback', 'human-wrist', 'cross-person-wrist', 'first-use-body', 'next-neuron-prediction', 'vertebrate-neural-data', 'worm-to-vertebrate', 'neural-and-muscle-composites', 'joint-alpha')      # the site pages that are not study readers and have a row of their own
+PAGE_ROWS += ('wrist-range', 'area2-handle-dynamics', 'area2-next-spike', 'heel-forecast', 'membrane-force')
 
 
 def other_pages():
@@ -3501,6 +3543,21 @@ def xs_checks():
         field='studies/{balance,way}/primary; studies/*/central_minus/{reference,wrong_trial,velocity_exact_31_25ms}/{central,comparator}; all_four_pass', full=None,
         note='wrist 4.120 / 3.905 mm; sacrum 2.699 / 2.667 mm; legs 11.370 / 11.385 µV, hold 11.355; 18 + 6 development people, three seeds')
     return ''
+
+
+AREA2_SPIKES = 'benchmarks/area2-hand-force/next-spike/results.json'
+
+
+def area2_gain():
+    """The spike comparison gives each later trial the same weight."""
+    result = load(AREA2_SPIKES)
+    scores = result['development']['all']
+    paired = scores['paired_improvement']
+    assert paired['trials'] == scores['trials'] == result['roles']['development_trials']
+    assert 0 < paired['trials_improved'] <= paired['trials']
+    assert scores['neural_hand_force']['equal_trial_log_loss'] < scores['neural_only']['equal_trial_log_loss']
+    key = 'development/all/paired_improvement/'
+    return N(AREA2_SPIKES, key + 'trials_improved') + ' of ' + N(AREA2_SPIKES, key + 'trials')
 
 
 def start_links_all():

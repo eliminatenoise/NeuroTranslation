@@ -4333,8 +4333,8 @@
     },
     {
       "path": "docs/README.md",
-      "bytes": 37900,
-      "sha256": "cf589cbc36fe7db87c5aad6fd0f2c9f86845072d8055e992902b26ae6c32a854"
+      "bytes": 38927,
+      "sha256": "512753ca26c06c5caa615dd9505bf5582288a6957f82c8bff445ecc223234aa4"
     },
     {
       "path": "docs/RIGHTS.md",
@@ -4343,8 +4343,8 @@
     },
     {
       "path": "docs/START.html",
-      "bytes": 97676,
-      "sha256": "5ed51ba48a63f7fe06e8a6dd95cccc600f8aa0b597a66bfa87b9bb8414aecfc7"
+      "bytes": 100975,
+      "sha256": "c870998a01ded7d4de0ee88c5574e9bb9cadd0de52792811c6c983746eb4efa6"
     },
     {
       "path": "docs/agent-resources.json",
@@ -34133,8 +34133,8 @@
     },
     {
       "path": "tools/front-pages/build_front.py",
-      "bytes": 307075,
-      "sha256": "c03e73f0c0c1108710196560d3a39f6c2c125854213ec8e684278fb9f3310cb6"
+      "bytes": 310331,
+      "sha256": "7143dd645b4c2e0ec7453c284d6fe884bb862c580118c2fd492551b2fe26d1a5"
     },
     {
       "path": "tools/front-pages/later_studies.py",
@@ -34153,13 +34153,13 @@
     },
     {
       "path": "tools/front-pages/templates/README.md",
-      "bytes": 173971,
-      "sha256": "1f23395f35feaade656d9af9c68fce05d7bbdc72be633eeb390690bc3dee77a0"
+      "bytes": 174311,
+      "sha256": "3dcd62fade274fe5688a7a2809ecad043c41f24667b2b5bfdaae22ae35db7117"
     },
     {
       "path": "tools/front-pages/templates/benchmarks-README.md",
-      "bytes": 135129,
-      "sha256": "18cc36cd2a09f6b3ec43c52e3c4d2e6d0fb88ac033556cdf6cb003cd796b30ff"
+      "bytes": 135417,
+      "sha256": "3f237f31b91900c77aed9129efe9b207f3dacfb034b9eb9cf9aeed1ff6b14d0a"
     },
     {
       "path": "tools/front-pages/templates/demo-README.md",
@@ -34173,8 +34173,8 @@
     },
     {
       "path": "tools/front-pages/templates/docs-README.md",
-      "bytes": 37217,
-      "sha256": "992ed638df46e494000e2acd75ed9781cd3b56fff8aa97f98969d42be11e6dd8"
+      "bytes": 38244,
+      "sha256": "f0d10a7f41b5591eaade5d5dd61ed65a185463d313c588a8e8c01b61ba297236"
     },
     {
       "path": "tools/front-pages/templates/docs-RIGHTS.md",
@@ -34183,8 +34183,8 @@
     },
     {
       "path": "tools/front-pages/templates/docs-START.html",
-      "bytes": 101297,
-      "sha256": "ad182b19b6bf0ac94103128f0d729365f1caddab901ae994c39c08a5635b624e"
+      "bytes": 104705,
+      "sha256": "50e752761a1178a9384f45c4534bbb16e7bd93cfc336e3d91bf8f9e15e059783"
     },
     {
       "path": "tools/front-pages/templates/docs-papers-current-index.html",
@@ -34353,61 +34353,29 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "df06d70d96f4c640d73f2b5cc414b3f411510e55",
+  "previous_public_commit": "ba9f0bafb0590b9a9f9a7bc47131607c31533472",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
     "refreshed_paths": [
-      "docs/cross-limb-controls/index.html",
-      "docs/shared-back-rotation/index.html",
-      "docs/shared-heel-and-force/index.html",
-      "docs/shared-muscle-tracking/index.html",
-      "docs/shared-pedal-load/index.html",
-      "docs/visual-balance-controls/index.html",
-      "docs/walking-instruction-controls/index.html",
-      "models/neurotranslate-0.0.zip",
-      "models/neurotranslate-0.0/SHA256SUMS",
-      "models/neurotranslate-0.0/back_rotation/index.html",
-      "models/neurotranslate-0.0/back_rotation/reader.html.in",
-      "models/neurotranslate-0.0/cross_limb/index.html",
-      "models/neurotranslate-0.0/cross_limb/reader.html.in",
-      "models/neurotranslate-0.0/heel_force/index.html",
-      "models/neurotranslate-0.0/heel_force/reader.html.in",
-      "models/neurotranslate-0.0/muscle_tracking/index.html",
-      "models/neurotranslate-0.0/muscle_tracking/reader.html.in",
-      "models/neurotranslate-0.0/pedal_load/index.html",
-      "models/neurotranslate-0.0/pedal_load/reader.html.in",
-      "models/neurotranslate-0.0/visual_balance/index.html",
-      "models/neurotranslate-0.0/visual_balance/reader.html.in",
-      "models/neurotranslate-0.0/walking_cues/index.html",
-      "models/neurotranslate-0.0/walking_cues/reader.html.in"
+      "docs/README.md",
+      "docs/START.html",
+      "tools/front-pages/build_front.py",
+      "tools/front-pages/templates/README.md",
+      "tools/front-pages/templates/benchmarks-README.md",
+      "tools/front-pages/templates/docs-README.md",
+      "tools/front-pages/templates/docs-START.html"
     ],
     "preserved_other_rows": true,
     "latest_change_paths": [
       "EXPERIMENTAL-PREVIEWS.json",
-      "docs/cross-limb-controls/index.html",
-      "docs/shared-back-rotation/index.html",
-      "docs/shared-heel-and-force/index.html",
-      "docs/shared-muscle-tracking/index.html",
-      "docs/shared-pedal-load/index.html",
-      "docs/visual-balance-controls/index.html",
-      "docs/walking-instruction-controls/index.html",
-      "models/neurotranslate-0.0.zip",
-      "models/neurotranslate-0.0/SHA256SUMS",
-      "models/neurotranslate-0.0/back_rotation/index.html",
-      "models/neurotranslate-0.0/back_rotation/reader.html.in",
-      "models/neurotranslate-0.0/cross_limb/index.html",
-      "models/neurotranslate-0.0/cross_limb/reader.html.in",
-      "models/neurotranslate-0.0/heel_force/index.html",
-      "models/neurotranslate-0.0/heel_force/reader.html.in",
-      "models/neurotranslate-0.0/muscle_tracking/index.html",
-      "models/neurotranslate-0.0/muscle_tracking/reader.html.in",
-      "models/neurotranslate-0.0/pedal_load/index.html",
-      "models/neurotranslate-0.0/pedal_load/reader.html.in",
-      "models/neurotranslate-0.0/visual_balance/index.html",
-      "models/neurotranslate-0.0/visual_balance/reader.html.in",
-      "models/neurotranslate-0.0/walking_cues/index.html",
-      "models/neurotranslate-0.0/walking_cues/reader.html.in"
+      "docs/README.md",
+      "docs/START.html",
+      "tools/front-pages/build_front.py",
+      "tools/front-pages/templates/README.md",
+      "tools/front-pages/templates/benchmarks-README.md",
+      "tools/front-pages/templates/docs-README.md",
+      "tools/front-pages/templates/docs-START.html"
     ]
   },
   "paper_content": {
