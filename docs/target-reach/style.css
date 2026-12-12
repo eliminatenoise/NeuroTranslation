@@ -46,3 +46,4 @@ canvas{width:100%;display:block;height:clamp(220px,26vw,325px);flex:1 1 auto;min
   .chartTop .view select{max-width:108px}
 }
 @media(max-width:430px){#coordinates tr{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px}#coordinates td{font-size:.8rem}#coordinates td::before{font-size:.67rem}}
+.introText>p+p{margin-top:12px}
