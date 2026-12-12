@@ -694,6 +694,97 @@
         "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/scene/src/joint/pressure-pad/",
         "contentType": "text/html"
       }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#shared-back-rotation",
+      "identifier": "shared-back-rotation",
+      "name": "Forecast a back sensor’s turn",
+      "description": "In the invented example, choose Stand and enter 2.25 for Last 0.10-second turn (°). Select Calculate forecasts to compare the size of the sensor’s next turn in degrees over 100 ms.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/shared-back-rotation/index.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#shared-muscle-tracking",
+      "identifier": "shared-muscle-tracking",
+      "name": "Forecast a shin muscle bundle’s tracked length",
+      "description": "Change the last value under Bundle angle to 20 in the invented example. Select Calculate forecasts. The change in millimetres covers ten tracking steps. A negative value means shortening.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/shared-muscle-tracking/index.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#shared-pedal-load",
+      "identifier": "shared-pedal-load",
+      "name": "Forecast the next pedal reading from shin muscle activity",
+      "description": "Set Muscle signal size to zero in the invented example. Compare the predicted changes 100 samples ahead. The pedal readings use the load sensor’s own scale.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/shared-pedal-load/index.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#shared-heel-and-force",
+      "identifier": "shared-heel-and-force",
+      "name": "Forecast heel movement and force on the floor",
+      "description": "Choose Repeat recent travel · typical load and add 8 mm of forward travel to the invented step. Read the heel change in millimetres and the upward plate force in newtons 100 ms ahead.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/shared-heel-and-force/index.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#walking-instruction-controls",
+      "identifier": "walking-instruction-controls",
+      "name": "Test the effect of the walking instruction on a forecast",
+      "description": "Choose Fitted instruction and time alone. Switch between As usual and Fast but not running for the same invented walk. Compare pelvis and right heel movement in millimetres over the next 100 ms.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/walking-instruction-controls/index.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#visual-balance-controls",
+      "identifier": "visual-balance-controls",
+      "name": "Forecast walking balance with and without scalp voltage",
+      "description": "In the invented example, compare Linear model with scalp and Linear model without scalp. Read the predicted movement of the head and the base of the spine in millimetres over the next 125 ms.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/visual-balance-controls/index.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#cross-limb-controls",
+      "identifier": "cross-limb-controls",
+      "name": "Compare linear forecasts for the wrist and base of the spine",
+      "description": "Switch Recording type between Arm · grasp and lift and Leg · visual balance. Move Forecast point to read the offsets in millimetres along each 125 ms path. The two invented examples represent separate studies.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/NeuroTranslation/cross-limb-controls/index.html",
+        "contentType": "text/html"
+      }
     }
   ]
 }

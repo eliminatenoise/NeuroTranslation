@@ -4353,8 +4353,8 @@
     },
     {
       "path": "docs/agent-resources.json",
-      "bytes": 35735,
-      "sha256": "12a1fb6188f509274f7bd6992d5b02a8fbd98d96ff2797681d026048d0d46b7c"
+      "bytes": 40687,
+      "sha256": "9ef69f59e277d3c65593729e54d674cb497ad51d9dc02f4e47db8edda493c258"
     },
     {
       "path": "docs/app.434da1b46d930e1945c2814f0a55edd188630bb4cc6ecb3576ad56f7c7cdda54.mjs",
@@ -5748,8 +5748,8 @@
     },
     {
       "path": "docs/contact-forecast/SHA256SUMS",
-      "bytes": 1019,
-      "sha256": "dfa935de4904ae27c5cd761bb2d99e3bc12b6fa01d767eab9ec4d12eb94014cd"
+      "bytes": 1100,
+      "sha256": "e6e34b00c1ecedf50f57bb7238c1cdb90b5e8ef114e84148aa674d4563e266b1"
     },
     {
       "path": "docs/contact-forecast/cases.js",
@@ -5763,8 +5763,8 @@
     },
     {
       "path": "docs/contact-forecast/index.html",
-      "bytes": 6363,
-      "sha256": "ecf1c57b0e572cc7de6dcce664114a5e320471669a797a22541b6fce25e15580"
+      "bytes": 12330,
+      "sha256": "0d427af66295e6b10a4d89506520d2e42274dd0f646a3773b904755df6582a72"
     },
     {
       "path": "docs/contact-forecast/predict.js",
@@ -5778,8 +5778,13 @@
     },
     {
       "path": "docs/contact-forecast/style.css",
-      "bytes": 4584,
-      "sha256": "1b87df55e0bd7fdd271cb686713f5d2d4f072a0ad9df2c39195b7b3fe30a13be"
+      "bytes": 4833,
+      "sha256": "39f079bd08435a045a281d5d933263e50c07e2e498e4dadcf28c1d6549b239c3"
+    },
+    {
+      "path": "docs/contact-forecast/technical.html",
+      "bytes": 9069,
+      "sha256": "61e200dd26f3a714207eb1d0c391ef7457f60a957c380b46eda0b40adcb48fe3"
     },
     {
       "path": "docs/contact-forecast/weights.js",
@@ -10578,13 +10583,13 @@
     },
     {
       "path": "docs/pedal-load/README.md",
-      "bytes": 1837,
-      "sha256": "8bc18c1c5090fdaafc20119e27910e62634b068f33a24ff8d17a6614c1fea530"
+      "bytes": 1960,
+      "sha256": "40e2158c0ea86a4df6a3e7a3b67f7de00e9052143bbb235eb5a7a02be2fda188"
     },
     {
       "path": "docs/pedal-load/SHA256SUMS",
-      "bytes": 1105,
-      "sha256": "a69a1228215f1f9f425e9fb2239ecdac8a9f15b6622b2e0b30a8e9a7091a113e"
+      "bytes": 1186,
+      "sha256": "1b0aadecbddbd05e21f7ea0592e261a61562753a4ce6f8a8260373c52e858cf9"
     },
     {
       "path": "docs/pedal-load/example.js",
@@ -10593,8 +10598,8 @@
     },
     {
       "path": "docs/pedal-load/index.html",
-      "bytes": 21440,
-      "sha256": "0e887b5f30f781fff93d83cab800c335447c9ec2742a8e891bff503b992dd03d"
+      "bytes": 26194,
+      "sha256": "e8a2f1d9d75a63d079f951f8a82c08ca729b281297ee0c6644a4ca0a7132e73b"
     },
     {
       "path": "docs/pedal-load/inference.js",
@@ -10615,6 +10620,11 @@
       "path": "docs/pedal-load/results.json",
       "bytes": 7510,
       "sha256": "d1e9ec583bee5a174d2200595f780a7eae856bf8f5ff953a511a4a7deb2095ba"
+    },
+    {
+      "path": "docs/pedal-load/technical.html",
+      "bytes": 21576,
+      "sha256": "042281e26732cc1df2197b9dc7c48acc29f88c5203349cb95d8a6371096a3f9b"
     },
     {
       "path": "docs/pedal-load/weights.js",
@@ -16428,13 +16438,13 @@
     },
     {
       "path": "docs/walking-instructions/README.md",
-      "bytes": 1466,
-      "sha256": "acde6d00bd81813952c44b0333d5122e2c0454753104cbc255f69a8382f024c5"
+      "bytes": 1603,
+      "sha256": "7a1575730c0de606ff7121c228f112e52828091ec0c78dff8169fea3f3fd0a26"
     },
     {
       "path": "docs/walking-instructions/SHA256SUMS",
-      "bytes": 1104,
-      "sha256": "46cede2b5991647d7cd231cd963f9f36cc4d31ab12db4a60f3676a34cb3b7d3d"
+      "bytes": 1185,
+      "sha256": "4dc2d9bcd82312959c4ea3d1a8ea29c38a9fa010163966a73ef43b9e84468b07"
     },
     {
       "path": "docs/walking-instructions/examples.js",
@@ -16443,8 +16453,8 @@
     },
     {
       "path": "docs/walking-instructions/index.html",
-      "bytes": 18843,
-      "sha256": "dbb5494ba5c4f83f7e34e58f1542fd57675c6f334585c5347532b56eea5aa80f"
+      "bytes": 25694,
+      "sha256": "896e4dc546cd6d3d72cd74db7dd1db45d1bad35e45fe5a65c7934d7fd8d0297b"
     },
     {
       "path": "docs/walking-instructions/predict.js",
@@ -16465,6 +16475,11 @@
       "path": "docs/walking-instructions/results.json",
       "bytes": 42356,
       "sha256": "5f97277b057bd118fdc30b33ab2aeea65c93ab3f376c281989ffa829e6ade41c"
+    },
+    {
+      "path": "docs/walking-instructions/technical.html",
+      "bytes": 20189,
+      "sha256": "ffe12d1d108dab2c39ece1d2f48d3c4dc07ef84456c8522ad911c9677948d846"
     },
     {
       "path": "docs/walking-instructions/weights.js",
@@ -18358,8 +18373,8 @@
     },
     {
       "path": "models/contact-forecast/SHA256SUMS",
-      "bytes": 8148,
-      "sha256": "539670ec3de4442fe84e08de07d0ad3366e90c089dd5a7b54af6f388c855ece7"
+      "bytes": 8236,
+      "sha256": "9bb966582d6472914ba111a8ff1833b1511c2c21955817da683047bc48b46d01"
     },
     {
       "path": "models/contact-forecast/decomposition/README.md",
@@ -18618,8 +18633,8 @@
     },
     {
       "path": "models/contact-forecast/reader/SHA256SUMS",
-      "bytes": 1019,
-      "sha256": "9e239c58665b47e251c4f992f5654a1eeb9cfd5bf4bc53a9adc8d999dc768ddb"
+      "bytes": 1100,
+      "sha256": "35bdd932ec28d8017f370ecb57acfa8a898ecf09b96816d8afc4a4e2f0020b07"
     },
     {
       "path": "models/contact-forecast/reader/cases.js",
@@ -18633,8 +18648,8 @@
     },
     {
       "path": "models/contact-forecast/reader/index.html",
-      "bytes": 6410,
-      "sha256": "fe10db16e9a2d659be8b3025212ddede3e333fccbefca3315fc50594aef9e812"
+      "bytes": 12377,
+      "sha256": "b227ffe40cd26b779752fff4e4101534baaae6975495883b43983ed7c52a7d77"
     },
     {
       "path": "models/contact-forecast/reader/predict.js",
@@ -18648,8 +18663,13 @@
     },
     {
       "path": "models/contact-forecast/reader/style.css",
-      "bytes": 4584,
-      "sha256": "1b87df55e0bd7fdd271cb686713f5d2d4f072a0ad9df2c39195b7b3fe30a13be"
+      "bytes": 4833,
+      "sha256": "39f079bd08435a045a281d5d933263e50c07e2e498e4dadcf28c1d6549b239c3"
+    },
+    {
+      "path": "models/contact-forecast/reader/technical.html",
+      "bytes": 9116,
+      "sha256": "540c32f0a2bbce0bc10b46a7911fdb2d6d98e047e5fa9bf7ae225addc0344aba"
     },
     {
       "path": "models/contact-forecast/reader/weights.js",
@@ -34378,21 +34398,34 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "98332fdccae1ed5ae56b17aab832d39291ffd313",
+  "previous_public_commit": "ab72851e06278c2d8dcc0e663a57cfc0822886be",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
     "refreshed_paths": [
-      "docs/projects/browser.css",
-      "docs/projects/index.html",
-      "docs/projects/technical.html"
+      "docs/agent-resources.json",
+      "docs/contact-forecast/SHA256SUMS",
+      "docs/contact-forecast/index.html",
+      "docs/contact-forecast/style.css",
+      "docs/contact-forecast/technical.html",
+      "docs/pedal-load/README.md",
+      "docs/pedal-load/SHA256SUMS",
+      "docs/pedal-load/index.html",
+      "docs/pedal-load/technical.html",
+      "docs/walking-instructions/README.md",
+      "docs/walking-instructions/SHA256SUMS",
+      "docs/walking-instructions/index.html",
+      "docs/walking-instructions/technical.html",
+      "models/contact-forecast/SHA256SUMS",
+      "models/contact-forecast/reader/SHA256SUMS",
+      "models/contact-forecast/reader/index.html",
+      "models/contact-forecast/reader/style.css",
+      "models/contact-forecast/reader/technical.html"
     ],
     "preserved_other_rows": true,
     "latest_change_paths": [
       "EXPERIMENTAL-PREVIEWS.json",
-      "docs/projects/browser.css",
-      "docs/projects/index.html",
-      "docs/projects/technical.html"
+      "docs/agent-resources.json"
     ]
   },
   "paper_content": {
