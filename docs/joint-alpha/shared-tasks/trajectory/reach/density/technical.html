@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Training on more moments between the reach cues · Technical · NeuroTranslation</title>
+  <style>:root { font: 100%/1.62 system-ui, sans-serif; color: #203538; background: #f5f6f2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(45rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
+    header { border-top: .35rem solid #1b4647; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+    h1, h2 { line-height: 1.15; letter-spacing: -.035em; }
+    h1 { font-size: clamp(2.3rem, 7vw, 4rem); margin: .35em 0; }
+    a { color: #075d52; text-underline-offset: .2em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #c44c14; outline-offset: 3px; }
+    section { margin-top: 2rem; border-top: 1px solid #b9c7c4; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    caption, th, td { text-align: left; }
+    caption { font-weight: 650; margin-bottom: .35rem; }
+    th, td { padding: .36rem .4rem; border-bottom: 1px solid #bdc9c6; vertical-align: top; }
+    details { border-bottom: 1px solid #bdc9c6; }
+    details table { margin-bottom: .8rem; }
+    summary { padding: .55em .2em; cursor: pointer; font-weight: 650; }
+    @media (forced-colors: active) {
+      a:focus-visible, summary:focus-visible { outline-color: Highlight; }
+      th, td, details { border-color: CanvasText; }
+    }
+    table { table-layout: fixed; }
+    th:first-child { width: 39%; }
+    @media(max-width: 400px) {
+      th, td { padding: .32rem .2rem; overflow-wrap: anywhere; font-size: .87rem; }
+    }</style>
+</head><body><main>
+  <header>
+    <p><a href="../">Two moving points in a reach</a></p>
+    <nav aria-label="Study editions"><span aria-current="page">Technical</span><a href="./">Simple</a></nav>
+    <h1>Training on more moments between the reach cues</h1>
+    <p>Technical</p>
+    <p>A macaque moved a handle while cameras followed a mark on its hand and another near its elbow. This comparison tests whether a model forecasts the paths of the two marks better when it trains on more moments from the same training trials.</p>
+  </header>
+  <section>
+    <h2>Give each model more of the same trial</h2>
+    <p>The cue fit trained on 194 moments tied to the reach cues. The denser fit added a starting point every 100 milliseconds (ms) wherever the trial had enough history before it and enough readings after it, for 1,533 distinct moments in all from the same 72 training trials.</p>
+    <p>Each forecast used the last 200 ms of marker, handle and brain spike-count readings, on a 10 ms clock, to place both markers at four times ahead: 20, 50, 70 and 100 ms.</p>
+    <p>The autoregressive transformer builds each possible path step by step. The diffusion transformer revises the whole path at once. Each model had the same number of training updates under both schedules and drew 32 paths per forecast.</p>
+  </section>
+  <section>
+    <h2>All four learned forecasts improved with denser training</h2>
+    <p>On the 18 later trials, the diffusion transformer’s error fell by 1.629 mm (paired 95% interval for the reduction 1.444 to 1.808 mm). The autoregressive transformer’s error fell by 1.233 mm (1.083 to 1.364 mm). Both were lower on all 18 trials.</p>
+    <p>The two linear forecasts improved by less: 0.418 mm (0.337 to 0.500 mm) with sampled errors and 0.477 mm (0.372 to 0.576 mm) for one linear path, each also lower on all 18 trials. The two velocity rules learn nothing from training, so their scores did not change.</p>
+    <table><caption>Path distribution error in millimetres. Lower is better.</caption>
+      <thead><tr><th scope="col">Forecast</th><th scope="col">Cue fit</th><th scope="col">Denser fit</th><th scope="col">Change</th></tr></thead>
+      <tbody>
+      <tr data-estimator="ar_ridge"><th scope="row">Autoregressive transformer</th><td>4.281</td><td>3.049</td><td>-1.233</td></tr>
+      <tr data-estimator="diff_ridge"><th scope="row">Diffusion transformer</th><td>4.737</td><td>3.108</td><td>-1.629</td></tr>
+      <tr data-estimator="ridge_residual"><th scope="row">Linear forecast with sampled errors</th><td>3.520</td><td>3.102</td><td>-0.418</td></tr>
+      <tr data-estimator="ridge_point"><th scope="row">One linear path</th><td>4.627</td><td>4.150</td><td>-0.477</td></tr>
+      <tr data-estimator="velocity20"><th scope="row">Continue the last 20 ms of velocity</th><td>5.684</td><td>5.684</td><td>0.000</td></tr>
+      <tr data-estimator="velocity100"><th scope="row">Continue the last 100 ms of velocity</th><td>7.485</td><td>7.485</td><td>0.000</td></tr>
+      </tbody>
+    </table>
+    <p>The path distribution score measures how close the set of 32 paths comes to the recorded path while accounting for the spread of the set. After denser training the autoregressive transformer had the lowest error on this score. Scored on the average path alone, the single linear forecast had the smallest error.</p>
+    <p>Windows were averaged within each trial, and each trial has the same weight. The table covers 331 regularly spaced forecast windows. On 47 cue-timed windows from the same trials, the diffusion transformer’s error fell by 1.511 mm on average, lower on 18 of 18 trials, and the autoregressive transformer’s by 1.107 mm, lower on 17 of 18. On those cue windows the two linear forecasts fell by 0.142 mm (with sampled errors) and 0.157 mm (one linear path) on average, and both paired intervals included zero. Seven windows belong to both sets.</p>
+  </section>
+  <section>
+    <h2>One recording, compared offline</h2>
+    <p>Both fits and the 18 later trials come from one previously used recording, so this is an exploratory comparison inside that recording. The archive smooths and aligns the camera and handle readings using neighbouring readings, including later ones, and its clock supports an offline comparison, not live timing. A new recording, a new animal and a live camera each need their own test.</p>
+    <p>The next page fits both training schedules again on the same 72 training trials, using the hand, elbow and handle readings without spike counts, and tests them on a recording of the same macaque made on another day.</p>
+    <p><a href="second-day/">A reach on another day</a></p>
+    <p><a href="results.json">Download the scores, paired ranges and window counts</a></p>
+    <p>Recording by Chowdhury, Glaser and Miller. <a href="https://datadryad.org/dataset/doi:10.5061/dryad.nk98sf7q7">Recording archive</a> · <a href="https://elifesciences.org/articles/48198">Study methods</a></p>
+  </section>
+</main></body></html>
