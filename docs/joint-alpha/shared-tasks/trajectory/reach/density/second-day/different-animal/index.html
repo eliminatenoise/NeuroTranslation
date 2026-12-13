@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A different animal · NeuroTranslation</title>
+  <title>A reach from a different animal · Simple · NeuroTranslation</title>
   <style>:root { font: 100%/1.62 system-ui, sans-serif; color: #203538; background: #f5f6f2; }
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { width: min(45rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
     header { border-top: .35rem solid #1b4647; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     h1, h2 { line-height: 1.15; letter-spacing: -.035em; }
     h1 { font-size: clamp(2.3rem, 7vw, 4rem); margin: .35em 0; }
     a { color: #075d52; text-underline-offset: .2em; }
@@ -31,14 +32,28 @@
 </head><body><main>
   <header>
     <p><a href="../">A reach on another day</a></p>
+    <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
     <h1>A reach from a different animal</h1>
-    <p>Can a model that learned one macaque’s reach forecast a different macaque’s movement? We fitted on C’s recording from September 7 and tested on L’s recording from September 21. In both recordings a macaque moved a handle between targets while a camera tracked marks at the hand and elbow.</p>
+    <p>Simple</p>
+    <p>This page reports a test of whether computer models that learned how one monkey reaches can forecast the reaches of a different monkey. Both were macaque monkeys doing the same task: moving a handle between targets while a camera followed two marks on the arm, one on the hand and one near the elbow.</p>
+    <p>The models learned only from a monkey called C, recorded on 7 September 2017. They were then tested on a monkey called L, recorded on 21 September 2017. Each model was trained in two versions, and the version that learned from more moments of C’s reaching also forecast L’s reaching better, for both of the main models, by the score explained below.</p>
   </header>
   <section>
-    <h2>The added windows helped both transformers</h2>
-    <p>Each fit used the same 72 trials from C. One saw 194 windows tied to reach cues. The other added regular starting times and saw 1,533 windows. We used the existing weights, fitted scales and motion inputs. Training and calibration came from C’s recording.</p>
-    <p>We saved forecasts for 10,349 starts in 312 rewarded trials from L before reading the later marker positions. Each trial counted equally. The test combines the two preset random seeds and uses 32 draws per start for each method that gives multiple paths.</p>
-    <p>With denser training, the autoregressive model’s error fell by 0.388 mm. Its paired 95% interval for the reduction was 0.355 to 0.422 mm. Diffusion’s error fell by 2.774 mm, with an interval of 2.719 to 2.830 mm. Autoregression improved on 283 of 312 trials and diffusion improved on all 312.</p>
+    <h2>Learn from monkey C, forecast monkey L</h2>
+    <p>A trial is one reach. Both versions of each model learned from the same 72 trials of monkey C. They differ in how many moments of those trials they learned from. Each such moment is called a forecast window: the model sees the readings just before it and learns to forecast the movement just after it.</p>
+    <p>The cue fit learned from 194 windows, each tied to a reach cue, the signal that told the monkey when to move. The denser fit added windows at regular starting times through the trials, for 1,533 windows in total. Everything the models learned, including how they scale their inputs, came from monkey C.</p>
+    <p>The models were given movement only: earlier positions of the hand, of the elbow mark and of the handle, which moved on a flat surface.</p>
+    <p>Monkey L’s recording holds 789 trials. The test used the 312 rewarded trials, the reaches that earned the monkey its reward. Within them there were 11,253 possible starting points for a forecast. At 624 of them there was not enough earlier movement to feed the model, and at 280 there was not enough later movement to check the forecast, which left 10,349 forecasts. Each forecast placed both marks at four times ahead: 20, 50, 70 and 100 milliseconds (ms), where a millisecond is a thousandth of a second. Every forecast was saved before the true later positions were read, so no forecast could be adjusted to fit the answer.</p>
+    <p>Some trials gave more forecasts than others, so the scores were first averaged within each trial and then every trial was given the same weight. Training a model starts from random numbers, so each model was trained from two fixed starting points, called seeds and numbered 1117 and 2971, and the results of both are combined. Models that guess several possible paths drew 32 paths for each forecast.</p>
+    <p>A different animal is usually a harder test than a different day of the same animal. Two monkeys can differ in arm size, in where the marks sit on the arm and in how they move, so a model that learned only from C may meet movements unlike any it learned from.</p>
+  </section>
+  <section>
+    <h2>Training on more moments improved both transformers’ path score</h2>
+    <p>The two main models are transformers, a kind of model that weighs the earlier readings against each other to make its forecast. The autoregressive transformer builds a path one step at a time, each step using the steps before it. The diffusion transformer starts from a rough version of the whole path and refines all of it together. Both give many possible paths rather than one answer.</p>
+    <p>After training on more moments, the autoregressive transformer’s path distribution error fell by 0.388 millimetres (mm), and it did better on 283 of the 312 trials. The diffusion transformer’s error fell by 2.774 mm, and it did better on all 312.</p>
+    <p>Every trial was forecast by both versions, so each trial gives its own before-and-after difference: a paired comparison. To judge how precisely 312 trials pin down the average difference, the trials were resampled at random 4,000 times, using the same resampled trials for both versions and both seeds, and the difference was worked out again each time. The middle 95% of those results is the paired 95% interval. For the autoregressive transformer the fall in error lay between 0.355 and 0.422 mm, and for the diffusion transformer between 2.719 and 2.830 mm. The intervals are not corrected for comparing six forecasts at once, and they say nothing about how results vary between animals or recordings.</p>
+    <p>The improvement is in the path distribution score. A second way to judge a model takes the average of its guessed paths and measures how far that single path is from the real one. The average displacement error does this over all four forecast times, and the final displacement error at the last time, 100 ms. By these measures the autoregressive transformer’s average error fell by 0.703 mm (interval 0.666 to 0.740 mm), but its final error rose by 0.120 mm (interval 0.071 to 0.168 mm) and was worse on 189 of the 312 trials. So training on more moments brought its paths closer overall while its end point drifted slightly further off.</p>
+    <p>Two simpler forecasts use a linear calculation fitted to the training trials: each forecast is a weighted sum of the earlier readings. One draws a spread of paths by adding errors sampled from training trials to the linear forecast; the other gives one linear path. They improved by 1.842 mm (interval 1.795 to 1.892 mm) and 2.488 mm (interval 2.438 to 2.538 mm), each on all 312 trials. The last two rows keep the speed and direction of the last 20 ms or 100 ms of movement. They learn nothing from training, so their scores did not change.</p>
     <table><caption>Path distribution error in millimetres. Lower is better.</caption>
     <thead><tr><th scope="col">Forecast</th><th scope="col">Cue fit</th><th scope="col">Denser fit</th><th scope="col">Change</th></tr></thead>
     <tbody>
@@ -49,12 +64,14 @@
       <tr data-estimator="velocity20"><th scope="row">Continue the last 20 ms of velocity</th><td>2.801</td><td>2.801</td><td>0.000</td></tr>
       <tr data-estimator="velocity100"><th scope="row">Continue the last 100 ms of velocity</th><td>3.285</td><td>3.285</td><td>0.000</td></tr>
     </tbody></table>
+    <p>The table’s score, the path distribution error, treats a model’s guessed paths as a cloud of possible movements. It is the average distance between a guessed path and the path the marks really took, minus half the average distance between two different guessed paths, so it looks both at how close the guesses come and at how widely they spread. Each path is a list of 24 numbers covering both marks at the four forecast times, and the result is divided by the square root of 8, the number of mark-and-time pairs. A forecast that gives only one path is scored on its distance from the real path. All values are in millimetres, and lower is better.</p>
   </section>
   <section>
-    <h2>Simple forecasts still matter</h2>
-    <p>The best score for a set of possible paths was 2.529 mm. It came from a linear fit that added whole-path errors sampled from earlier training trials. If you need one path, extending the last 20 milliseconds of velocity gave the smallest average and final errors, 2.225 and 4.062 mm.</p>
-    <p>The earlier same-animal test put autoregression ahead of diffusion for path distributions. Diffusion scored lower than autoregression on this recording after denser training. Each comparison uses a single test recording. The test measures changes at 20, 50, 70 and 100 milliseconds on the processed archive clock, where nearby past and future observations can contribute to a reading.</p>
-    <p><a href="position-frame/">What if the model starts at the last position?</a></p>
+    <h2>Simple forecasts and the earlier test</h2>
+    <p>The simple forecasts held up well. The best path distribution error, 2.529 mm, came from the linear forecast with sampled errors. If a single path is needed, the plainest rule came closest: keeping the speed and direction of the last 20 ms missed by 2.225 mm on average over the four forecast times and by 4.062 mm at the last of them.</p>
+    <p>In the earlier test on a later day of the same monkey, C, the autoregressive transformer scored better than the diffusion transformer. On monkey L the order depended on the training: with the cue fit the autoregressive transformer was better (3.179 against 5.444 mm), and with the denser fit the diffusion transformer was better (2.670 against 2.791 mm). Each of these comparisons rests on a single test recording.</p>
+    <p>The camera and handle readings come from a processed archive. Before release, each reading was smoothed using nearby readings from both sides of its moment, including later ones. A live system would have earlier readings only. The forecast times follow the archive’s clock, so this is an offline comparison, not a measure of how the models would do live.</p>
+    <p><a href="position-frame/">Start at the last position</a></p>
     <p><a href="results.json">Download aggregate scores and trial counts</a> · <a href="../predict/">Try the fitted autoregressive model</a></p>
     <p>Dataset by Chowdhury, Glaser and Miller. <a href="https://datadryad.org/dataset/doi:10.5061/dryad.nk98sf7q7">Recording archive</a> · <a href="https://elifesciences.org/articles/48198">Study methods</a></p>
   </section>
