@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A reach on another day · NeuroTranslation</title>
+  <title>A reach on another day · Simple · NeuroTranslation</title>
   <style>:root { font: 100%/1.62 system-ui, sans-serif; color: #203538; background: #f5f6f2; }
     * { box-sizing: border-box; }
     body { margin: 0; }
     main { width: min(45rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
     header { border-top: .35rem solid #1b4647; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     h1, h2 { line-height: 1.15; letter-spacing: -.035em; }
     h1 { font-size: clamp(2.3rem, 7vw, 4rem); margin: .35em 0; }
     a { color: #075d52; text-underline-offset: .2em; }
@@ -30,19 +31,29 @@
     }</style>
 </head><body><main>
   <header>
-    <p><a href="../">What happens between the cues?</a></p>
+    <p><a href="../">Training on more moments between the reach cues</a></p>
+    <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
     <h1>A reach on another day</h1>
-    <p>Can a model learn from one day of reaching and forecast the same macaque’s hand and elbow on another day? We trained on September 7 and tested on September 15. The animal and task stayed the same.</p>
-    <p><a href="predict/">Compare the fitted models</a> · <a href="reach-forecast.zip" download>Download for offline use</a></p>
+    <p>Simple</p>
+    <p>A macaque monkey moved a handle while cameras followed two marks on its arm, one on the hand and one near the elbow. Computer models learned from one day of this reaching. They then forecast where the two marks would go on a different day, eight days later. The monkey, the task and the working area stayed the same.</p>
+    <p>Each model was trained in two versions: one learned from a few moments in each trial, tied to the reach cues, and one learned from many more moments of the same trials. The version trained on more moments also forecast better on the second day.</p>
+    <p><a href="predict/">Run two models trained on more moments in your browser</a> · <a href="reach-forecast.zip" download>Download for offline use</a></p>
   </header>
   <section>
-    <h2>Move the test eight days forward</h2>
-    <p>Both fits learned from the same 72 September 7 trials. One saw 194 forecast windows tied to reach cues. The other also saw windows spaced every 100 milliseconds, for 1,533 in total. Both models received earlier readings of the hand, elbow and handle. We used those motion readings throughout because the identity of each brain signal across days was still uncertain.</p>
-    <p>On September 15, we made a forecast every 100 milliseconds wherever a trial had enough readings on either side. We saved all forecasts before reading the future marker positions. We scored all 11,169 windows from all 304 eligible trials. Each trial counted equally.</p>
+    <h2>Train on one day, test eight days later</h2>
+    <p>All the training data came from 7 September 2017: 72 trials, where a trial is one reach. Both versions of each model learned from these same 72 trials. The difference between the versions is how many moments they learned from.</p>
+    <p>Each of these moments is called a forecast window. The model sees the readings from just before the moment and learns to forecast the movement that follows it. The cue fit used 194 windows, each tied to a reach cue, the signal that told the monkey when to move. The denser fit added a window every 100 milliseconds (ms) wherever the trial had enough readings before and after that point. A millisecond is a thousandth of a second. The denser fit had 1,533 windows in total.</p>
+    <p>Training starts from random numbers that the model then adjusts. So that a result does not rest on one lucky start, each fitted model was trained twice, from two fixed starting points called seeds, numbered 1117 and 2971.</p>
+    <p>The models were given movement only: earlier positions of the hand, of the elbow mark, and of the handle, which moved on a flat surface. Brain signals were left out, because it was uncertain which brain signal recorded on one day corresponded to which on the other day.</p>
+    <p>On 15 September 2017 the models made a forecast every 100 ms, wherever a trial had enough readings before and after that moment. Each forecast placed both marks at four times ahead: 20, 50, 70 and 100 ms. Every forecast was saved before the true later positions of the marks were read, so no forecast could be adjusted to fit the answer. In total 11,169 forecasts were scored, from all 304 trials that qualified. Some trials gave more forecasts than others, so the scores were first averaged within each trial, and then every trial was given the same weight.</p>
   </section>
   <section>
-    <h2>The extra windows helped on the second day</h2>
-    <p>The autoregressive model’s path distribution error fell by 0.726 mm, with a paired 95% interval of 0.667 to 0.798 mm for the reduction. Diffusion’s error fell by 1.290 mm, with an interval of 1.225 to 1.364 mm. Autoregression improved on 304 trials and diffusion on 303.</p>
+    <h2>Training on more moments also helped on the second day</h2>
+    <p>The main comparison is between two transformers, a kind of model that weighs the earlier readings against each other to make its forecast. The autoregressive transformer builds a path one step at a time, and each step uses the steps before it. The diffusion transformer starts from a rough version of the whole path and refines all of it together. Neither gives a single answer: for every forecast window, each draws 32 possible paths per seed.</p>
+    <p>After training on the denser windows, the autoregressive transformer’s error fell by 0.726 millimetres (mm) and the diffusion transformer’s by 1.290 mm. The autoregressive transformer did better on all 304 trials. The diffusion transformer did better on 303 trials and worse on 1.</p>
+    <p>Every trial was forecast by both versions, so each trial gives its own before-and-after difference. This is called a paired comparison. To judge how precisely 304 trials pin down the average difference, the trials were resampled at random 4,000 times, using the same resampled trials for both versions and both seeds, and the difference was worked out again each time. The range that holds the middle 95% of those results is the paired 95% interval. It ran from 0.667 to 0.798 mm for the autoregressive transformer and from 1.225 to 1.364 mm for the diffusion transformer. Neither range includes zero. The intervals are not corrected for comparing six forecasts at once, and they say nothing about how results vary between animals or between recording days.</p>
+    <p>Two simpler forecasts use a linear calculation fitted to the training trials: each forecast is a weighted sum of the earlier readings. One draws a spread of paths by adding sampled errors to the linear forecast; the other gives one linear path. They improved too, by 0.340 mm (interval 0.282 to 0.411 mm, better on 280 trials) and by 0.494 mm (interval 0.433 to 0.569 mm, better on 287 trials). The last two rows are rules that keep the speed and direction of the last 20 ms or the last 100 ms of movement. They learn nothing from training, so their scores did not change.</p>
+    <p>The table gives each forecast’s error after each version of training, and the change between them.</p>
     <table><caption>Path distribution error in millimetres. Lower is better.</caption>
     <thead><tr><th scope="col">Forecast</th><th scope="col">Cue fit</th><th scope="col">Denser fit</th><th scope="col">Change</th></tr></thead>
     <tbody>
@@ -53,11 +64,14 @@
       <tr data-estimator="velocity20"><th scope="row">Continue the last 20 ms of velocity</th><td>3.887</td><td>3.887</td><td>0.000</td></tr>
       <tr data-estimator="velocity100"><th scope="row">Continue the last 100 ms of velocity</th><td>4.615</td><td>4.615</td><td>0.000</td></tr>
     </tbody></table>
-    <p>The distribution score accounts for how close the models’ 32 possible paths come to the recorded path and how spread out they are. For one best-guess path, carrying forward the last 20 milliseconds of velocity did best. It missed by 2.889 mm on average and by 5.395 mm at the final point.</p>
+    <p>The table’s score is the path distribution error. Think of a model’s guessed paths as a cloud of possible movements. The score is the average distance between a guessed path and the path the marks really took, minus half the average distance between two different guessed paths. It therefore looks at both how close the guesses come and how widely they spread. Each path is a list of 24 numbers covering both marks at the four forecast times, and the result is divided by the square root of 8, the number of mark-and-time pairs. A forecast that gives only one path is scored on its distance from the real path. All values are in millimetres, and lower is better.</p>
+    <p>A second way to score a forecast uses one path only: for the models that guess many paths, their average path. By that measure the simplest rule came closest. Keeping the speed and direction of the last 20 ms missed by 2.889 mm on average over the four forecast times, and by 5.395 mm at the last of them.</p>
   </section>
   <section>
-    <p>Each forecast looks 20, 50, 70 and 100 milliseconds ahead on the archive’s clock. The published camera and handle signals were smoothed using surrounding readings. The test measures transfer across two days of one animal’s processed recording, with further animals and live inputs requiring separate tests.</p>
-    <p><a href="different-animal/">What happens with a different animal?</a></p>
+    <h2>What this test covers</h2>
+    <p>The camera and handle readings come from a processed archive. Before release, each reading was smoothed using nearby readings from both sides of its moment, including later ones. A live system would have earlier readings only. The forecast times follow the archive’s clock, so this is an offline comparison, not a measure of how the models would do live.</p>
+    <p>The test covers one monkey in one working area, over two days of processed recording. Within that scope, training on more moments of the first day also gave better forecasts on the second day. Other animals and live inputs need their own tests.</p>
+    <p><a href="different-animal/">A reach from a different animal</a></p>
     <p><a href="results.json">Download the aggregate scores and trial counts</a></p>
     <p>Dataset by Chowdhury, Glaser and Miller. <a href="https://datadryad.org/dataset/doi:10.5061/dryad.nk98sf7q7">Recording archive</a> · <a href="https://elifesciences.org/articles/48198">Study methods</a></p>
   </section>
