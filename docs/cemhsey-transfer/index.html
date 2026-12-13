@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Practice a different pinch · NeuroTranslation</title>
+  <title>Practice a different pinch · Simple · NeuroTranslation</title>
   <link rel="stylesheet" href="screen.css">
   <link rel="stylesheet" href="transfer.css">
   <script defer src="channel-map.js"></script>
@@ -23,8 +23,12 @@
 <main>
   <header>
     <p class="brand">NeuroTranslation</p>
+    <nav aria-label="Editions"><a href="index.html" aria-current="page">Simple</a> · <a href="technical.html">Technical</a></nav>
     <h1>Practice a different pinch</h1>
-    <p>Give a model that learned a 30% pinch a lighter or harder target. Move the cutoff to see what it predicts 120 nominal milliseconds later. Can one practice pinch help on the next repeat? Try it again with the correction the model learned on day 9.</p>
+    <p>Simple</p>
+    <p>This reader shows what happens when a forecasting model is asked to handle a pinch it was not trained on, and how one practice pinch can correct it. The model forecasts the force of a pinch between thumb and index finger 120 milliseconds (ms) ahead. A millisecond is a thousandth of a second. The model learned from pinches aimed at 30% of each person’s strongest pinch. Here it gets a lighter target, 10%, or a harder one, 50%.</p>
+    <p>Each person pinched twice at each target on each recording day. The first pinch, repeat 1, serves as practice: the reader fits a small correction to it. The second pinch, repeat 2, is the comparison: it shows whether the correction helps on a pinch the correction never saw. A correction fitted on one recording day, day 9, can also be kept and tried on a later day, day 10.</p>
+    <p>Start with the invented example below. Every score in this reader describes only the one repeat you opened.</p>
     <nav aria-label="Related resources"><a href="https://eliminatenoise.github.io/NeuroTranslation/cemhsey-transfer/results/">Single-day study</a>
       <a href="https://eliminatenoise.github.io/NeuroTranslation/cemhsey-carry/">Two-day measured study</a>
       <a href="https://eliminatenoise.github.io/NeuroTranslation/cemhsey-transfer/CEMHSEY-Pinch-Transfer.zip" download>Download offline reader</a></nav>
@@ -32,6 +36,7 @@
   <noscript><p>Enable JavaScript to open a recording and calculate forecasts.</p></noscript>
   <section aria-labelledby="open-title">
     <h2 id="open-title">Choose the pinch</h2>
+    <p>First choose where the pinches come from and which target to use. Force is measured as a fraction of the maximum voluntary contraction (MVC), the strongest pinch the person could make that day. A target of 50% means the person aimed for half of that strongest pinch. In the CEMHSEY GRASP recordings, Session 5 has three pinch tasks: Task 1 aims at 10%, Task 2 at 30% and Task 3 at 50%.</p>
     <div class="forecast-controls">
       <label>Trial source
         <select id="source" disabled><option value="invented">Invented example</option><option value="mat">Local CEMHSEY recordings</option></select>
@@ -47,9 +52,10 @@
     <label id="example-day-label">Invented recording day
       <select id="example-day"><option value="10">Day 10 · comparison</option><option value="9">Day 9 · earlier practice</option></select>
     </label>
+    <p>In the invented example, the force and the electrode signals are made up for this page, so its scores are only a demonstration. Choose the invented day 9 to make a practice fit on an earlier day, or day 10 for the comparison day.</p>
     <p id="source-note" class="hint"></p>
     <div id="mat-controls" hidden>
-      <p id="mat-help">Use original CEMHSEY GRASP Session 5 MAT files. Check the archive for each repeat and the chosen target. A matching archive name describes the expected source. The MAT contents do not establish participant, day, target or repeat.</p>
+      <p id="mat-help">To use real recordings, choose original CEMHSEY GRASP Session 5 files. They are MATLAB files, ending in .mat. Choose two files from the same person, day and target: repeat 1 goes in the practice slot and repeat 2 in the comparison slot. A MAT file holds the force and electrode readings, but nothing inside it shows whose recording it is or which day, target or repeat it comes from. Only the original archive and its file names describe that. So check each file against the archive for the chosen target and its repeat before you tick the box. A matching archive name describes the expected source; it does not confirm it.</p>
       <div class="file-pair">
         <div><label for="repeat1">Repeat 1 (.mat) · practice</label><input id="repeat1" type="file" accept=".mat" aria-describedby="mat-help repeat1-status" disabled>
           <p class="hint" id="repeat1-status"></p><button id="drop-repeat1" class="secondary" type="button">Remove repeat 1</button></div>
@@ -59,16 +65,17 @@
       <p id="pair-status" role="status"></p>
       <label id="confirm-label" class="check" hidden><input id="confirm-pair" type="checkbox"> <span id="confirm-copy">I checked the repeat roles, participant, day and selected Session 5 target against the originals.</span></label>
       <div id="source-identity" hidden>
-        <p>For a two-day comparison with renamed files, look up their participant number and indexed day in your source archive. These fields stay in this tab.</p>
+        <p>If you renamed the files and want to compare two days, the reader cannot tell from the names that the files belong together. Look up the person’s participant number and the indexed recording day in your source archive and enter them here. These fields are not saved; they stay in this tab.</p>
         <div class="forecast-controls"><label>Archive participant number <input id="archive-person" type="number" min="1" max="13" step="1" autocomplete="off"></label>
         <label>Indexed recording day <select id="archive-day"><option value="">Choose a day</option><option value="9">Day 9</option><option value="10">Day 10</option></select></label></div>
       </div>
     </div>
     <details>
       <summary>Choose a local forecast fit</summary>
-      <p>Open a compatible four-model JSON fit from the <a href="https://eliminatenoise.github.io/NeuroTranslation/cemhsey-arrays/fit/">30% array reader</a>. This reader uses its force-history and five-grid models. The selected file and fitted values stay on this device.</p>
+      <p>The reader comes with a set of model weights, the numbers the model learned when it was fitted. Instead, you can open a model you fitted yourself in the <a href="https://eliminatenoise.github.io/NeuroTranslation/cemhsey-arrays/fit/">30% array reader</a>. It must be a compatible JSON file with four models; this reader uses two of them, the force-history model and the five-grid model. The file and the numbers in it stay on your device.</p>
       <div class="actions"><label>Array reader fit (.json) <input id="model-file" type="file" accept=".json,application/json" disabled></label>
         <button id="reset-model" class="secondary" type="button" disabled>Use bundled weights</button></div>
+      <p>The bundled weights were fitted on invented signals, not on real recordings, and the status line says so.</p>
     </details>
     <p id="model-status" class="hint"></p>
     <div class="actions">
@@ -76,14 +83,15 @@
       <button id="clear-adapter" class="secondary" type="button" hidden>Clear practice fit</button>
     </div>
     <p id="adapter-status" class="hint"></p>
+    <p>Fit on repeat 1 uses the practice pinch to fit one correction for each of the two models. Clear practice fit removes it again.</p>
     <details id="carry-controls">
       <summary>Compare day 9 practice with day 10 practice</summary>
-      <p>Start on day 9 and fit repeat 1. Keep its two corrections here, then switch to day 10 and fit its first repeat. Both sets of corrections get the same test on repeat 2. With local recordings, the archive must identify the same participant, grasp and target on both days.</p>
+      <p>This part compares an old correction with a fresh one. Start on day 9 and fit repeat 1. Keep the two corrections from day 9 in this tab. Then switch to day 10 and fit that day’s repeat 1, which gives two fresh corrections. Both the day 9 and the day 10 corrections are then tested on the same pinch, day 10 repeat 2. With your own recordings, the archive must show the same person, grasp and target on both days. Tick the second box only after checking that the recordings used to train the original model did not include this person or these recordings; otherwise the test would not be fair.</p>
       <label id="training-check-label" class="check" hidden><input id="training-check" type="checkbox"> I checked the original parent training sources. They exclude this participant and these recordings.</label>
       <div class="actions"><button id="keep-prior" class="secondary" type="button" disabled>Keep day 9 fit in this tab</button>
         <button id="save-prior" class="secondary" type="button" disabled>Save private fit to file</button></div>
       <details id="file-options"><summary>Reopen a saved fit or view its private key</summary>
-        <p>To reopen a saved fit after closing the tab, keep its private key separately. The file contains two fitted coefficients and keyed checks for the participant and recording. Treat it as private.</p>
+        <p>To use a day 9 fit after closing the tab, save it to a file. The reader also makes a private key, a new random code, 128 bits (binary digits) long, each time you keep a day 9 fit; show it here and keep it somewhere apart from the file. The key is needed to reuse the fit. The file holds the two fitted numbers and coded checks that tie them to the person and the recording. It is not encrypted: anyone with the file can read the numbers, and someone with both the file and the key could test possible participant numbers against it. Keep both private. In a fresh tab, choose the same target, source type and exact parent model before reopening the fit.</p>
         <label>Day 9 practice fit (.json) <input id="profile-file" type="file" accept=".json,application/json" disabled></label>
         <label>Private key <input id="profile-key" type="password" maxlength="32" autocomplete="off" spellcheck="false"></label>
         <label class="check"><input id="show-key" type="checkbox"> Show private key</label>
@@ -105,6 +113,7 @@
     <label for="cutoff">Forecast cutoff within the trial</label>
     <input id="cutoff" type="range" min="0" max="591" step="1" value="117">
     <p id="phase" class="hint"></p>
+    <p>The cutoff is the moment the forecast is made: the model may use only readings up to the cutoff. The slider has 592 positions, numbered 0 to 591, and starts at position 117. The cutoffs come every 10 force ticks, from tick 60 to tick 5970. The force gauge stores 200 ticks a second, so 10 ticks are 50 ms and the 24 ticks of the forecast make the nominal 120 ms. The line under the slider names the part of the on-screen schedule: initial rest, ramp up, hold, ramp down or final rest.</p>
     <div class="forecast-controls"><label>Forecast to plot <select id="plot-arm"></select></label></div>
     <figure class="forecast-figure">
       <canvas id="forecast-plot" role="img" aria-label="Pinch force forecasts at their target times" aria-describedby="plot-caption comparison-values">The forecast and force readings are also available in the tables below.</canvas>
@@ -113,7 +122,7 @@
         <li><span class="key-cutoff"></span> Cutoff</li>
         <li id="observed-key" hidden><span class="key-observed"></span> Force readings</li>
       </ul>
-      <figcaption id="plot-caption">Each point uses readings available at its cutoff. The horizontal axis shows when its forecast is due. Use the reveal control to see the gauge through the selected target time.</figcaption>
+      <figcaption id="plot-caption">Each point is a forecast made from the readings available at its cutoff. It is drawn at the time the forecast is due, 120 ms after its cutoff. Tick the reveal box to show what the gauge actually read up to the selected target time.</figcaption>
     </figure>
     <label class="check"><input id="reveal" type="checkbox"> Reveal force readings through the selected target</label>
     <p id="observation" hidden></p>
@@ -122,7 +131,8 @@
     </table>
     <details class="scores">
       <summary>Errors over the whole comparison trial</summary>
-      <p>Select Score repeat 2 to compare with all 592 later readings. MAE is mean absolute error. RMSE is root mean squared error. Bias is forecast minus actual, averaged over the trial. Relative MAE divides MAE by the prescribed target. MVC is maximum voluntary contraction.</p>
+      <p>Score repeat 2 makes a forecast at all 592 cutoffs and compares each with the gauge reading 120 ms later. The table gives four numbers for each forecast, all describing this one repeat. MAE, the mean absolute error, is the average size of the miss. RMSE, the root mean squared error, squares the misses before averaging and then takes the square root, so large misses count more. Bias is the forecast minus the actual reading, averaged over the trial: a positive bias means the forecast expected too much force. Relative MAE divides MAE by the prescribed target, so errors at different targets can be compared. MAE, RMSE and bias are fractions of MVC, the maximum voluntary contraction.</p>
+      <p>Here is an example of how to read one row, with made-up numbers. At the 50% target, a row with MAE 0.010, RMSE 0.014, bias 0.002 and relative MAE 0.020 means: the forecast missed by 0.010 of the strongest pinch on average, or 1 percentage point; a few larger misses pushed RMSE higher; the forecast ran slightly too high overall; and the average miss was 2% of the target, because 0.010 divided by 0.50 is 0.020.</p>
       <div class="actions"><button id="score" type="button">Score repeat 2</button>
         <button id="cancel-score" class="secondary" type="button" hidden>Cancel scoring</button></div>
       <p id="score-wait" role="status"></p>
@@ -138,12 +148,15 @@
   </section>
   <section aria-labelledby="method-title">
     <h2 id="method-title">What practice can change</h2>
-    <p>The frozen models keep their 30% weights. The adjusted forecasts add the difference in target strength times the cue’s change over the next 120 nominal milliseconds. That adjustment is zero at 30%. The practice repeat gives each model one more coefficient on the same cue change. Fit each coefficient against all 592 cutoffs on the first repeat. You can keep the two day 9 coefficients and apply them unchanged to the day 10 comparison repeat. Each day’s gauge uses its own maximum force as the reference. The same fraction can represent a different physical force on the two days.</p>
-    <p>Each score describes this repeat alone. The study reports separate results across its evaluation panel. The gauge gives one normalized pinch force. The grids sample muscle electrical activity through the skin. Neither yields separate force for each digit. The 120 ms lead uses nominal release indices.</p>
+    <p>The original models keep the weights they learned at 30%. These are the frozen forecasts. The on-screen cue follows a fixed schedule: it rises, holds and falls. Because the schedule is known in advance, the reader knows how much the cue will change over the next 120 ms. The target-adjusted forecast adds that cue change, scaled by how far the new target is from 30%. At 30% the scale is zero, so nothing is added.</p>
+    <p>The practice pinch adds one more number to each model: a coefficient, a multiplier for the same cue change. The reader picks the coefficient that makes the forecasts fit repeat 1 best across all 592 cutoffs, by the least-squares method, which keeps the squared misses as small as possible. The adapted forecast is the target-adjusted forecast plus the coefficient times the cue change. The two day 9 coefficients can be kept and used unchanged on day 10, to see whether practice from an earlier day still helps.</p>
+    <p>One caution applies to comparing days. The gauge reading on each day is a fraction of that day’s strongest pinch. If the person was stronger on one day, the same fraction stands for a larger force in newtons. So equal fractions on day 9 and day 10 may mean different physical forces.</p>
+    <p>The forecast list holds three simple controls: the last force reading, the last force plus the scheduled change, and the scheduled cue at the target time. It also holds the two models, force history and cue and the five-grid model, each frozen and target-adjusted. A practice fit adds an adapted forecast for each model. In the two-day comparison the day 9 and day 10 practice forecasts appear beside the others, eleven in all.</p>
+    <p>Each score describes this one repeat. The measured studies, linked at the top, report results across their groups of people. The gauge gives one force for the whole pinch. The electrode grids record surface electromyography (EMG): the electrical activity of muscles, picked up through the skin. EMG is a muscle recording, not a nerve recording. Neither the gauge nor the grids can give a separate force for the thumb and the finger. The 120 ms lead is counted in stored samples, the nominal release indices, not on a checked clock.</p>
     <p>The recordings are CEMHSEY GRASP, version 2, by Shutian Yang, Dongxuan Li, Chen Chen and Xiangyang Zhu, shared under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> licence.</p>
     <p><a href="https://doi.org/10.1038/s41597-025-05733-y">CEMHSEY GRASP recording study and data access</a></p>
   </section>
-  <footer><p>Readings and fits stay in this tab unless you choose to save a private fit. Closing the tab clears its memory. Any files you saved stay on your device.</p></footer>
+  <footer><p>The readings and fits stay in this tab unless you choose to save a private fit. Closing the tab clears them from memory. Any files you saved stay on your device.</p></footer>
 </main>
 </body>
 </html>
