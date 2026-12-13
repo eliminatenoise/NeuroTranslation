@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>A practice pinch from an earlier day did as well as a fresh one · Technical · NeuroTranslation</title>
+  <link rel="stylesheet" href="study.css">
+  <script defer src="data.js"></script>
+  <script defer src="study.js"></script>
+</head>
+<body><main>
+<header>
+  <a class="brand" href="../START.html">NeuroTranslation</a>
+  <nav aria-label="Editions"><a href="index.html">Simple</a> · <a href="technical.html" aria-current="page">Technical</a></nav>
+  <h1>A practice pinch from an earlier day did as well as a fresh one</h1>
+  <p>Technical</p>
+  <p>Four adults followed the same pinch-force cue on two recording days. For each target, the correction fitted on the earlier day was kept, and another was fitted on the new day’s first pinch. All eleven forecasts faced the same second pinch.</p>
+  <p>The earlier day’s correction did as well as a fresh one: at every target the two corrections’ average misses differed by less than 0.001 percentage points of maximum voluntary contraction (MVC), with a largest gap of 0.00065. A simpler rule, the current force plus the change in the on-screen cue, beat both at 10% and 50% (misses of 0.38 and 0.58 points against 0.56 and 0.71 for the best fitted forecast); at 10% the current force alone (0.40) also beat every fitted forecast. At 30% the fitted forecasts did best (0.45 against 0.48).</p>
+</header>
+<section aria-labelledby="design-heading"><h2 id="design-heading">How the two days were compared</h2>
+  <p>The gauge records the pinch force between thumb and index finger as a fraction of that day’s MVC; an on-screen cue scheduled the target force. On the new day each person pinched twice at each target, 10%, 30% and 50% of MVC; the earlier day supplied one correction per person, target and model from its first pinch. The models forecast the gauge 24 force samples ahead, a nominal 120 milliseconds (ms) at 200 samples a second.</p>
+  <p>The eleven forecasts are three controls (current force; scheduled target; current force + cue change) and two models (force history; five grids), each as the original forecast, with the cue adjustment, with the earlier day’s practice correction and with fresh practice from the new day’s first pinch. Every score uses the new day’s second pinch; no score uses a practice pinch.</p>
+</section>
+<section aria-labelledby="compare-heading">
+  <h2 id="compare-heading">Paired gains by target and cue phase</h2>
+  <div class="choices">
+    <label>Target force<select id="target" disabled><option value="10">10% of maximum</option><option value="30">30% of maximum</option><option selected value="50">50% of maximum</option></select></label>
+    <label>Compare forecasts<select id="comparison" disabled></select></label>
+  </div>
+  <p id="units">Gain is the comparison forecast’s mean absolute error minus the selected forecast’s, in percentage points of maximum voluntary contraction (MVC). A positive gain favours the selected forecast.</p>
+  <p>The dot marks the four-person mean and the line spans the smallest to the largest individual gain. All rows share one scale. Choose a row to see its scores.</p>
+  <div id="chart" aria-label="Error gain by phase"></div>
+  <p id="range" role="status" aria-live="polite">Loading results…</p>
+</section>
+<section aria-labelledby="scores-heading">
+  <h2 id="scores-heading">Errors of the eleven forecasts</h2>
+  <div class="choices">
+    <label>Phase at forecast time<select id="phase" disabled></select></label>
+    <label>Order forecasts by<select id="order" disabled><option value="mae">Lowest mean absolute error</option><option value="protocol">Model and correction</option></select></label>
+  </div>
+  <p id="support"></p>
+  <div class="scroll" role="region" aria-label="Forecast errors, scroll sideways on narrow screens" tabindex="0">
+    <table><thead><tr><th scope="col">Forecast</th><th scope="col">Mean absolute error<br>(% MVC)</th><th scope="col">Root mean square error<br>(% MVC)</th><th scope="col">Mean signed error<br>(% MVC)</th><th scope="col">Absolute error<br>(% of target)</th></tr></thead><tbody id="scores"></tbody></table>
+  </div>
+</section>
+<section aria-labelledby="interpret"><h2 id="interpret">Reading the comparison</h2>
+  <p>The force gauge measured the squeeze between two digits. The forecasts use force history and the scheduled cue; the five-grid version also uses forearm surface electromyography (EMG), muscle electrical activity picked up at the skin, not a nerve recording. Each correction changes the forecast only when the cue changes over the next 24 force samples, a nominal 120 ms.</p>
+  <p>Each person contributes equally. Trials share a fixed order, and nearby cutoffs overlap. The gain range describes the four people who took part. Gauge readings use each day’s own maximum, so equal percentages on different days may stand for different absolute forces.</p>
+  <p>Signed error is forecast minus gauge; a positive value means the forecast predicted too much force on average. Target-relative error divides the absolute error by the prescribed target.</p>
+  <p>The recordings are CEMHSEY GRASP, version 2, by Shutian Yang, Dongxuan Li, Chen Chen and Xiangyang Zhu, shared under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> licence.</p>
+</section>
+<footer>
+  <a href="../cemhsey-transfer/">Compare your own two recording days</a>
+  <a href="../cemhsey-transfer/results/">Read the preceding same-day study</a>
+  <a href="metrics.csv" download>All error scores (CSV)</a>
+  <a href="contrasts.csv" download>All paired gains (CSV)</a>
+  <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/cemhsey-carry">Study report and protocol</a>
+  <a href="https://doi.org/10.1038/s41597-025-05733-y">Original recording study</a>
+</footer>
+<noscript><p>The study report and CSV downloads contain the complete measurements.</p></noscript>
+</main></body></html>

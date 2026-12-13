@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>A practice pinch from an earlier day did as well as a fresh one · NeuroTranslation</title>
+  <title>A practice pinch from an earlier day did as well as a fresh one · Simple · NeuroTranslation</title>
   <link rel="stylesheet" href="study.css">
   <script defer src="data.js"></script>
   <script defer src="study.js"></script>
@@ -13,36 +13,45 @@
 <body><main>
 <header>
   <a class="brand" href="../START.html">NeuroTranslation</a>
+  <nav aria-label="Editions"><a href="index.html" aria-current="page">Simple</a> · <a href="technical.html">Technical</a></nav>
   <h1>A practice pinch from an earlier day did as well as a fresh one</h1>
-  <p>Four adults followed the same pinch-force cue on two recording days. For each target, we kept the correction from the earlier day and fitted another from the new day’s first pinch. All eleven forecasts faced the same second pinch.</p>
-  <p>The earlier day’s practice did as well as a fresh one: at every target, the two corrections’ average misses differed by less than 0.001 percentage points of the hardest pinch (maximum voluntary contraction, MVC); the largest gap was 0.00065. A simpler rule beat both at 10% and 50% of the hardest pinch: there the current force plus the change in the on-screen cue missed by 0.38 and 0.58 points, against 0.56 and 0.71 for the best fitted forecast. At 30%, the fitted forecasts did best (0.45 against 0.48).</p>
+  <p>Simple</p>
+  <p>Four adults pinched a force gauge while following a cue on a screen, on two different recording days. A computer model forecast the pinch force a short time ahead, and a small correction, fitted on a practice pinch, adjusted its forecasts for each person. The study asked whether a correction from the earlier day still works on the new day, or whether a fresh practice pinch is needed.</p>
+  <p>The correction from the earlier day did just as well as a fresh one. At every target, the average misses of the two corrections differed by less than 0.001 percentage points of the person’s strongest pinch, and the largest gap was 0.00065 points. A much simpler rule did better than both at the 10% and 50% targets: take the current force and add the change the screen cue calls for. That rule missed by 0.38 and 0.58 points, against 0.56 and 0.71 for the best fitted forecast. At 10%, simply repeating the current force (0.40) also beat every fitted forecast. At the 30% target, the fitted forecasts did best, 0.45 against 0.48 for the simple rule.</p>
 </header>
+<section aria-labelledby="design-heading"><h2 id="design-heading">How the two days were compared</h2>
+  <p>The gauge sits between the thumb and the index finger and measures how hard they squeeze. Its readings are given as a fraction of the maximum voluntary contraction (MVC), the strongest pinch the person could make that day. A target of 50% means aiming for half of that strongest pinch. Errors on this page are in percentage points of MVC: a miss of 0.5 points means the forecast was off by half of one percent of the strongest pinch.</p>
+  <p>A cue on the screen showed the target force on a fixed schedule: rest, a rise to the target, a hold, a fall and rest again. On the new day, each person pinched twice at each of three targets, 10%, 30% and 50%. The earlier day had already supplied a correction from its first pinch at each target. The models forecast the gauge reading 24 force samples ahead. The gauge stores 200 samples a second, so this is a nominal 120 milliseconds (ms), counted in stored samples rather than on a checked clock.</p>
+  <p>A correction is one fitted number that changes a model’s forecast when the cue is about to change. On the new day it could be done two ways. The correction kept from the earlier day was reused without change. The fresh correction was fitted on the new day’s first pinch. Both were then tested on the new day’s second pinch, which neither had seen.</p>
+  <p>Eleven forecasts were scored. Three are simple controls: the current force, the scheduled target, and the current force plus the cue change. The other eight come from two models, one using force history and one adding five grids of forearm electrodes. Each model appears four ways: its original forecast, with an adjustment for the new target, with the earlier day’s correction, and with a fresh correction. No score uses a practice pinch.</p>
+</section>
 <section aria-labelledby="compare-heading">
-  <h2 id="compare-heading">Which forecast came closer to the gauge?</h2>
+  <h2 id="compare-heading">Paired gains by target and cue phase</h2>
   <div class="choices">
     <label>Target force<select id="target" disabled><option value="10">10% of maximum</option><option value="30">30% of maximum</option><option selected value="50">50% of maximum</option></select></label>
     <label>Compare forecasts<select id="comparison" disabled></select></label>
   </div>
-  <p id="units">Gain is the comparison forecast’s mean absolute error minus the selected forecast’s error, in percentage points of maximum voluntary contraction (MVC). Positive values favour the selected forecast.</p>
-  <p>The dot marks the four-person mean. The line spans the smallest to the largest individual gain. All rows share one scale. Choose a row to see its scores.</p>
+  <p id="units">Choose a target and a pair of forecasts to compare. For each person, the gain is the comparison forecast’s mean absolute error minus the selected forecast’s error, in percentage points of maximum voluntary contraction (MVC). Mean absolute error is the average size of the miss. Because both forecasts are scored on the same pinches, the gain is a paired difference. A positive gain means the selected forecast missed by less.</p>
+  <p>Each row of the chart is one part of the cue schedule, or the whole trial. The dot marks the mean gain of the four people. The line runs from the smallest to the largest gain of any one person, so it shows how much the four people differed; with only four people it says nothing about how other people would do. All rows use one scale. Choose a row to see its scores in the table below.</p>
   <div id="chart" aria-label="Error gain by phase"></div>
   <p id="range" role="status" aria-live="polite">Loading results…</p>
 </section>
 <section aria-labelledby="scores-heading">
-  <h2 id="scores-heading">What did the eleven forecasts miss?</h2>
+  <h2 id="scores-heading">Errors of the eleven forecasts</h2>
   <div class="choices">
     <label>Phase at forecast time<select id="phase" disabled></select></label>
     <label>Order forecasts by<select id="order" disabled><option value="mae">Lowest mean absolute error</option><option value="protocol">Model and correction</option></select></label>
   </div>
+  <p>Choose the part of the cue schedule at the moment of the forecast, or the whole trial, and how to order the rows. The table gives four errors for each forecast. Mean absolute error is the average size of the miss. Root mean square error squares the misses before averaging and then takes the square root, so large misses count more. Mean signed error keeps the sign of each miss, so it shows whether a forecast ran too high or too low on average. Absolute error as a percentage of the target divides the mean absolute error by the target, so the three targets can be compared.</p>
   <p id="support"></p>
   <div class="scroll" role="region" aria-label="Forecast errors, scroll sideways on narrow screens" tabindex="0">
     <table><thead><tr><th scope="col">Forecast</th><th scope="col">Mean absolute error<br>(% MVC)</th><th scope="col">Root mean square error<br>(% MVC)</th><th scope="col">Mean signed error<br>(% MVC)</th><th scope="col">Absolute error<br>(% of target)</th></tr></thead><tbody id="scores"></tbody></table>
   </div>
 </section>
 <section aria-labelledby="interpret"><h2 id="interpret">Reading the comparison</h2>
-  <p>The force gauge measured the squeeze between two digits. The forecast uses force history and the scheduled cue. The five-grid version also uses forearm surface EMG. Each correction changes the forecast when the cue changes over the next 24 force samples, a nominal 120 milliseconds.</p>
-  <p>Each person contributes equally. Trials share a fixed order, and nearby cutoffs overlap. The gain range describes the four people who took part. The gauge readings use each day’s own maximum, so equal percentages on different days may stand for different absolute forces.</p>
-  <p>Signed error is forecast minus gauge. A positive value means the model predicted too much force on average. Target-relative error uses the prescribed target as its denominator.</p>
+  <p>The force gauge measured the squeeze between two fingertips. The forecasts use the recent force readings and the scheduled cue. The five-grid version also uses forearm surface electromyography (EMG): electrodes on the skin pick up the electrical activity of the forearm muscles. EMG records muscle activity; it is not a nerve recording. A correction changes the forecast only when the cue is about to change in the next 24 force samples, a nominal 120 ms. While the cue stays flat, both corrections add nothing.</p>
+  <p>Each person counts equally in the averages. The pinches were recorded in a fixed order, and forecasts made close together in time share some of the same readings, so they are not independent. The range of gains describes only the four people who took part. The gauge readings on each day are fractions of that day’s strongest pinch. If a person was stronger on one day, the same percentage stands for a larger force, so equal percentages on the two days may be different forces.</p>
+  <p>Signed error is the forecast minus the gauge reading. A positive value means the forecast expected too much force on average, and a negative value too little. Target-relative error divides the absolute error by the prescribed target; for example, a miss of 0.5 points at the 50% target is 1% of the target.</p>
   <p>The recordings are CEMHSEY GRASP, version 2, by Shutian Yang, Dongxuan Li, Chen Chen and Xiangyang Zhu, shared under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> licence.</p>
 </section>
 <footer>
