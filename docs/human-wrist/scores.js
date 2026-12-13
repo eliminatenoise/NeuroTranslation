@@ -82,7 +82,7 @@ globalThis.WristScores = {
       "description": "The number in parentheses counts scored events for each wrist and horizon."
     },
     {
-      "title": "How much did the matching voltage change the error?",
+      "title": "Change in error from the matching voltage",
       "columns": [
         "Fit vs comparison",
         "Right +8",

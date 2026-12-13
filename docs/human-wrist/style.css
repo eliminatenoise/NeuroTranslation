@@ -13,3 +13,4 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:var(--pa
 section, article, figure, label, .tools > *, .clock-plots > * { min-width: 0; }
 input[type="file"], select { max-width: 100%; min-width: 0; box-sizing: border-box; }
 input[type="file"] { display: block; width: 100%; }
+.intro nav{width:auto;margin:0;min-height:0;justify-content:flex-start;padding:0 0 .6rem}
