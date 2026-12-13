@@ -7,7 +7,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 FILES = [
-    "index.html", "README.md", "NOTICE.md", "CC0.txt", "build.py",
+    "index.html", "technical.html", "README.md", "NOTICE.md", "CC0.txt", "build.py",
     "Open on Linux.sh", "Open on macOS.command", "Open on Windows.cmd",
     "src/style.css", "src/app.js", "src/study.js", "src/predict.js",
     "method/weights.json", "method/parity.json", "method/development.json", "method/measured.json",
