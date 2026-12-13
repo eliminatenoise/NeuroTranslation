@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light"><title>Forearm electrode grids · Technical · NeuroTranslation</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="screen.css"><link rel="stylesheet" href="fit/fit.css">
+  <script defer src="channel-map.js"></script><script defer src="weights.js"></script>
+  <script defer src="array-math.js"></script><script defer src="interval-math.js"></script>
+  <script defer src="interval-profile.js"></script><script defer src="forecast-plot.js"></script>
+  <script defer src="interval-ui.js"></script><script defer src="mat-import.js"></script>
+  <script defer src="fit/ridge.js"></script><script defer src="fit/fit.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body><main>
+  <header><p class="brand">NeuroTranslation</p>
+    <nav aria-label="Editions"><a href="index.html">Simple</a> · <a href="technical.html" aria-current="page">Technical</a></nav>
+    <h1>Forearm electrode grids</h1>
+    <p>Technical</p>
+    <p>Five electrode grids on the forearm record surface electromyography (EMG): muscle electrical activity picked up at the skin, not a nerve recording. Move the cutoff to see what two short windows of that activity say about the force between thumb and index finger 120 nominal milliseconds (ms) later. Every forecast and score on this page belongs to the one trial you open.</p>
+  </header>
+  <noscript><p>This offline reader needs JavaScript to open trials and calculate forecasts.</p></noscript>
+  <section aria-labelledby="open-title"><h2 id="open-title">Open a trial</h2>
+    <h3>Original CEMHSEY recording</h3>
+    <p id="mat-help">Choose the adult CEMHSEY GRASP two-finger pinch at a 30% target. Check in the original that the file is Session 5, Task 2, repeat 1 or 2, even if it carries a local participant label, then tick the confirmation. The file is read on your device.</p>
+    <label class="check archive-confirm"><input id="mat-confirm" type="checkbox" disabled> I checked that this is the Session 5, Task 2 recording</label>
+    <label for="mat-file">Choose the original MATLAB file (.mat)</label>
+    <input id="mat-file" type="file" accept=".mat" aria-describedby="mat-help" disabled>
+    <div class="actions"><button id="example" disabled>Try an invented pinch</button>
+      <label>Open an array packet (.json) <input id="file" type="file" accept=".json,application/json" disabled></label></div>
+    <p id="status" role="status">Opening the reader…</p>
+    <div id="import-progress" class="actions" hidden>
+      <progress id="mat-progress" aria-label="Import progress"></progress>
+      <button id="cancel-trial" type="button" class="secondary">Cancel import</button>
+    </div>
+    <button id="save-trial" type="button" class="secondary" hidden>Save a local array packet</button>
+    <details id="instructions"><summary>Offline reader and Python tools</summary>
+      <p>Extract the <a href="https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/benchmarks/cemhsey-arrays/downloads/CEMHSEY-Array-Reader.zip">offline reader ZIP</a> and open the launcher for your computer. The ZIP holds the browser reader, local instructions and a Python converter. A saved array packet contains the force readings and electrode summaries of one trial; keep packets with your private files.</p>
+    </details>
+    <details id="model-controls"><summary>Choose forecast weights</summary><p id="fit-status" role="status"></p>
+      <div class="actions"><label>Local fitted model <input id="model-file" type="file" accept=".json,application/json" disabled></label>
+      <button id="reset-model" class="secondary" disabled>Use bundled weights</button></div>
+      <p>The bundled weights are a demonstration model fitted on invented signals; the status line names the active weights. A local fitted model replaces them until you return to the bundled weights.</p></details>
+    <details id="fit-local"><summary>Fit your own model</summary>
+      <p>The fit uses exactly 12 original MATLAB recordings: both repeats on days 1 and 2 of Session 5, Task 2 for three people. It fits four forecasts of the force change over 120 nominal ms and makes the new weights available to this reader.</p>
+      <div id="embedded-fit"></div>
+      <p><a href="fit/index.html">Open the separate fit page</a></p>
+    </details>
+    <details id="profile-controls"><summary>Choose or make calibration bands</summary>
+      <p>A calibration profile holds band widths and the fingerprint of the exact weights that produced them. Bands are shown only for weights that match the profile.</p>
+      <div class="actions"><label>Local calibration profile <input id="profile-file" type="file" accept=".json,application/json" disabled></label>
+      <button id="reset-profile" class="secondary" disabled>Use bundled profile</button></div>
+      <p id="profile-status" class="hint" role="status"></p>
+      <details><summary>Calibrate on your own converted packets</summary>
+        <p>Choose complete array packets you are authorized to use; a packet can be saved after opening a MATLAB trial. Keep calibration trials separate from the recordings used to fit the model and from the trial you want to assess. The profile stores packet fingerprints, so the reader can flag reuse after reopening. Keep the profile private.</p>
+        <label>Calibration packets <input id="calibration-files" type="file" accept=".json,application/json" multiple disabled></label>
+        <label class="check"><input id="calibration-confirm" type="checkbox"> These trials are separate from my training and assessment trials</label>
+        <div class="actions"><button id="calibrate" class="secondary" disabled>Calculate local bands</button>
+          <button id="save-profile" class="secondary" disabled>Save local profile</button></div>
+        <p id="calibration-status" class="hint" role="status"></p>
+      </details>
+    </details>
+  </section>
+  <div id="trial" hidden>
+    <section aria-labelledby="time-title"><div class="section-head"><h2 id="time-title">Recording cutoff</h2><output id="time" for="cutoff"></output></div>
+      <label for="cutoff">Time from the nominal start of the trial</label>
+      <input id="cutoff" type="range" min="0" max="591" step="1" value="160">
+      <p id="phase" class="hint"></p>
+      <p class="hint">The 592 cutoffs lie every 10 force ticks (50 nominal ms), from tick 60 to tick 5970 of the nominal 200-tick-per-second force record; the slider opens at cutoff 161. The cue phases follow the fixed on-screen schedule: initial rest 0 to 5 s, ramp up 5 to 10 s, hold 10 to 20 s, ramp down 20 to 25 s, final rest 25 to 30 s.</p></section>
+    <section aria-labelledby="forecast-title">
+      <h2 id="forecast-title">Forecast range of the pinch force</h2>
+      <p>Five forecasts are available: the last force reading, force history and cue, and three versions that add, in turn, whole-forearm amplitude, the five grid contrasts and channel-rank similarity, each keeping the inputs of the one before. Bands are drawn for the three forecasts in the list. Each band is the forecast plus or minus a half-width: the k-th smallest of the n absolute forecast errors on the calibration cutoffs, with k = 0.9(n + 1) rounded up and at most n, from all calibration cutoffs or from those in the matching cue phase.</p>
+      <p id="origin" class="hint"></p>
+      <p id="training-status" class="hint" role="status"></p>
+      <div class="forecast-controls">
+        <label>Forecast <select id="band-model">
+          <option value="persistence">Last force reading</option>
+          <option value="history_phase">Force history and cue</option>
+          <option value="history_phase_paired_grid" selected>Add five grid contrasts</option>
+        </select></label>
+        <label>Band widths from <select id="band-scheme">
+          <option value="pooled">All calibration cutoffs</option>
+          <option value="by_issue_phase">Matching cue phase</option>
+        </select></label>
+      </div>
+      <p id="band-status" class="hint" role="status"></p>
+      <figure class="forecast-figure">
+        <canvas id="forecast-plot" role="img" aria-label="Pinch force forecasts at their target times"
+          aria-describedby="band-caption selected-values later">Use the cutoff slider and the forecast tables for the numerical values.</canvas>
+        <ul class="plot-key" aria-hidden="true">
+          <li><span class="key-line"></span> Forecast</li><li id="band-key" hidden><span class="key-band"></span> 90% calibration band</li>
+          <li><span class="key-cutoff"></span> Cutoff</li><li id="observed-key" hidden><span class="key-observed"></span> Force readings</li>
+        </ul>
+        <figcaption id="band-caption">Each forecast uses data through its cutoff. The 90% target comes from separate calibration trials and applies to individual readings; coverage can differ on another trial, and the band gives no guarantee for the whole curve.</figcaption>
+      </figure>
+      <table class="band-values"><caption>At the selected cutoff</caption><thead><tr><th scope="col">Value</th><th scope="col">Force (fraction of MVC)</th></tr></thead><tbody id="selected-values"></tbody></table>
+      <label class="check"><input id="reveal" type="checkbox"> Reveal force readings through the selected target</label><p id="later" hidden></p>
+      <details id="forecast-points"><summary>All five forecasts at this cutoff</summary>
+        <table><caption>Predicted normalized pinch force</caption><thead><tr><th scope="col">Forecast</th><th scope="col">Force</th></tr></thead><tbody id="predictions"></tbody></table>
+      </details>
+      <details class="scores"><summary>Score all 592 cutoffs</summary>
+        <p>Score the later reading at all 592 cutoffs of this trial. Nearby forecast windows overlap, so the result is a descriptive check of this trial.</p>
+        <button id="score">Score this trial</button><p id="score-status" role="status"></p>
+        <div id="interval-scores" hidden>
+          <p>Each reading outside the band adds 20 times its distance to the nearest band edge, the penalty for a 90% band (2 divided by the 10% allowed miss rate). The mean interval score is the mean width plus the mean penalty. Read it with the width and the fraction covered. Width, penalty and interval score are in fractions of MVC.</p>
+          <div class="wide-table" role="region" aria-label="Interval scores" tabindex="0">
+            <table id="band-score-table"><caption>90% bands · this trial</caption>
+              <thead><tr><th scope="col">Forecast</th><th scope="col">Width estimated from</th><th scope="col">Covered</th><th scope="col">Below / above</th><th scope="col">Mean width</th><th scope="col">Mean penalty</th><th scope="col">Mean score</th></tr></thead><tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <p>Point errors: MAE is the mean absolute difference between forecast and reading; RMSE is the square root of the mean squared difference, which weights large misses more.</p>
+        <table id="score-table" hidden><caption>Point forecast errors (fraction of MVC)</caption><thead><tr><th scope="col">Forecast</th><th scope="col"><abbr title="Mean absolute error">MAE</abbr></th><th scope="col"><abbr title="Root mean squared error">RMSE</abbr></th></tr></thead><tbody></tbody></table>
+      </details>
+    </section>
+    <section aria-labelledby="array-title">
+      <div class="section-head"><h2 id="array-title">Electrode activity</h2><label>Electrode grid <select id="grid"></select></label></div>
+      <p id="orientation"></p>
+      <div class="maps"><div><h3>Earlier window</h3><p class="window">300 to 200 ms before cutoff</p><div id="older-map" role="grid"></div></div>
+      <div><h3>Later window</h3><p class="window">200 to 100 ms before cutoff</p><div id="recent-map" role="grid"></div></div></div>
+      <div class="scale"><div><div class="ramp" aria-hidden="true"></div><span id="scale-text"></span></div>
+        <label class="check"><input id="lock" type="checkbox"> Lock the colour scale</label></div>
+      <p class="hint">Each grid has 64 electrodes, 320 in all. Colour shows root mean square (RMS) amplitude in millivolts (mV), on one scale across both windows and all five grids. The earlier window covers 300 to 200 ms and the later window 200 to 100 ms before the cutoff. Locking the scale keeps its current maximum while the cutoff moves; higher values then use the darkest colour. Select a cell or use the arrow keys to inspect an electrode.</p>
+      <p id="selection" role="status"></p>
+      <details id="values"><summary>Read all 64 electrode values for this grid</summary>
+        <div class="electrode-table-scroll" tabindex="0" role="region" aria-label="Electrode readings, scroll horizontally if needed"><table><caption>RMS amplitude in millivolts</caption><thead><tr><th>Stored channel</th><th>Earlier</th><th>Later</th><th>Change</th></tr></thead><tbody id="electrode-values"></tbody></table></div></details>
+    </section>
+    <section aria-labelledby="pattern-title"><h2 id="pattern-title">What the model sees</h2>
+      <p>For each grid and window, take the median channel RMS amplitude, transform it with log(1 + RMS in mV), and subtract the mean of the five transformed medians. A positive contrast places the grid above that window’s mean; the five contrasts of a window sum to zero, up to rounding. The five-grid forecast adds the ten contrasts of the two windows to the inputs of the whole-forearm amplitude forecast.</p>
+      <table><caption>Grid contrast in log amplitude</caption><thead><tr><th>Grid</th><th>Earlier</th><th>Later</th></tr></thead><tbody id="grid-contrasts"></tbody></table>
+      <p id="rank"></p></section>
+  </div>
+  <footer><h2>Source and timing</h2><p>Cell positions follow the numbering on each acquisition grid, and the maps show electrode positions within a grid. Naming an individual muscle or nerve under a cell requires separate evidence.</p>
+  <p>The force channel is one dynamometer reading in fractions of that day’s maximum voluntary contraction (MVC) for this grasp. Twenty-four force ticks span a nominal 120 ms. The timing between the force and EMG acquisition clocks was not verified: each record’s first released sample is treated as time zero. Band widths describe errors in offline forecasts of the gauge reading.</p>
+  <p>The recordings are CEMHSEY GRASP, version 2, by Shutian Yang, Dongxuan Li, Chen Chen and Xiangyang Zhu, shared under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> licence.</p>
+  <p><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/cemhsey-arrays">Study and local tools</a> · <a href="https://eliminatenoise.github.io/NeuroTranslation/cemhsey-intervals/">Interval study and results</a> · <a href="https://doi.org/10.1038/s41597-025-05733-y">Acquisition study</a> · <a href="https://doi.org/10.5281/zenodo.15070187">Source data and device code</a></p></footer>
+</main></body></html>
