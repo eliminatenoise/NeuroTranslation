@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A NeuroTranslation source check of wearable signals, measured foot loading, and timing in an open human walking dataset.">
-  <title>Can a wearable reading be matched to a foot load? · NeuroTranslation</title>
+  <title>Matching wearable leg readings to measured foot loads · Simple · NeuroTranslation</title>
   <style>
     :root { color-scheme: light; font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #203538; background: #f5f6f2; }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; }
     main { width: min(50rem, calc(100% - 2rem)); margin: 1.7rem auto 3rem; }
     nav { margin-bottom: 1rem; }
+    nav[aria-label="Study editions"] { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
     a { color: #075d52; text-underline-offset: .2em; }
     a:focus-visible { outline: 3px solid #a43b12; outline-offset: 3px; }
     header { border-top: .35rem solid #1b4647; padding-top: 1rem; }
@@ -44,27 +45,34 @@
   <main>
     <nav aria-label="Parent page"><a href="../">Back to wheel forecast calibration</a></nav>
     <header>
-      <h1>Can a wearable reading be matched to a foot load?</h1>
-      <p class="lead">A grid of electrodes on the right lower leg measures small voltage changes from active muscles. A separate platform in the walkway measures the force of a foot pressing down. To test a forecast, we need to know which wearable readings came before that load on the same walk.</p>
-      <p class="result">We could read both kinds of record from one person. The released files we checked leave the timing between them and the order of the walks unresolved. This source check stopped before fitting or testing a forecast.</p>
+      <nav aria-label="Study editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+      <h1>Matching wearable leg readings to measured foot loads</h1>
+      <p>Simple</p>
+      <p class="lead">This page checks whether two kinds of measurement from an open walking dataset can be lined up in time. The first comes from a wearable unit on the lower leg. The second comes from plates built into the floor of a walkway, which measure how hard each foot presses down. A forecast that uses the leg readings to predict the next foot load can only be tested if it is known which leg readings came just before each load on the same walk.</p>
+      <p class="result">Both kinds of record could be opened and read for one person. The files that were checked do not show how the two clocks line up, or in what order the walks were recorded. Because of that, the check stopped here. No forecast was fitted or tested.</p>
     </header>
 
     <section aria-labelledby="pair">
       <h2 id="pair">Two measurements need a shared clock</h2>
-      <p>Dimitrov, Bull and Farina describe a wired signal that linked the wearable unit and the motion-capture system during recording. We looked for the information needed to recover that link from their open files for slow, preferred-speed and fast walking on level ground.</p>
+      <p>The wearable unit carries a grid of small electrodes on the skin of the right lower leg. When a muscle works, its fibres produce tiny electrical changes, and electrodes on the skin above can pick these up. This is called surface electromyography, or EMG. It records muscles, not nerves: it is not a nerve recording. The same unit also holds a motion sensor, which measures how the leg turns and how its speed changes.</p>
+      <p>The floor plates are force platforms. Each one measures the force pressing down on it many times a second. Force is measured in newtons (N); one newton is roughly the weight of a 100-gram object, so 20 N is roughly the weight of 2 kilograms.</p>
+      <p>Each device keeps its own clock. To pair a leg reading with a foot load, both clocks have to be tied to one shared time. The authors of the dataset, Dimitrov, Bull and Farina, describe a wire that carried a timing signal between the wearable unit and their motion-capture system while they recorded. This check looked for what is needed to recover that shared time from their open files. It covered walking on level ground at a slow, a comfortable and a fast speed, for one person. No other person’s recordings were opened.</p>
+      <p>The figure below sums up the three parts.</p>
       <figure>
         <dl class="streams">
           <div><dt>On the lower leg</dt><dd>Muscle voltage and motion readings in one wearable table.</dd></div>
           <div><dt>Under the walkway</dt><dd>Separate force tables show how much each platform was loaded over time.</dd></div>
-          <div><dt>The time match</dt><dd>We need the wearable row that lines up with the time in each force table.</dd></div>
+          <div><dt>The time match</dt><dd>Each time in a force table needs its matching wearable row.</dd></div>
         </dl>
         <figcaption>The records answer different questions. Pairing them requires a way to tell which rows belong to the same walk and the same moment.</figcaption>
       </figure>
-      <p>The wearable table has broad activity labels. Its nominal rate is 2,000 samples a second. The table has no column for an explicit timestamp, trial ID or timing trigger.</p>
-      <p>Each force file came with a companion that identifies the file intended for analysis. Seven companions named the exact force file. Two pointed to a different file, so we set those force traces aside.</p>
+      <p>The wearable readings sit in one large table. Each row is one moment. The table holds 64 channels of muscle signals and 6 channels of motion readings; a channel is one stream of readings, such as the signal from one electrode. Rows also carry broad labels that name the activity. The unit is meant to record 2,000 rows a second. That figure is its nominal rate, the rate it is set to run at.</p>
+      <p>What the table lacks is any way to tie its rows to the force recordings. A timestamp column would give the clock time of each row. A trial ID column would say which walk a row belongs to. A trigger column would mark the moment a shared timing signal arrived. The table has none of these three columns.</p>
+      <p>The force recordings come as separate files, each recorded at 1,000 readings a second. Every force file comes with a small companion file that names the force file meant for analysis. For seven force files the companion named that exact file. For two, the companion named a different file, so it did not confirm that those force files were the ones meant for analysis. Their force traces were set aside.</p>
+      <p>The table lists what was counted for the one person.</p>
       <table>
         <caption>Records checked for one person</caption>
-        <thead><tr><th scope="col">What we counted</th><th scope="col">Count</th></tr></thead>
+        <thead><tr><th scope="col">What was counted</th><th scope="col">Count</th></tr></thead>
         <tbody>
           <tr><th scope="row">Rows in the wearable table</th><td>227,847</td></tr>
           <tr><th scope="row">Muscle signal channels</th><td>64</td></tr>
@@ -77,21 +85,25 @@
           <tr><th scope="row">Force windows with a loading event</th><td>70</td></tr>
         </tbody>
       </table>
-      <p>We counted a new load when the force on a plate rose to at least 20 newtons and stayed at or above that level for at least 20 milliseconds. First it had to be at or below 10 newtons for at least 20 milliseconds. We used the force clock alone for these counts. Identifying which foot loaded the plate requires separate evidence.</p>
-      <p>9 of 18 saved segments of a step cycle matched wearable samples exactly. Those matches located pieces of a step in the wearable table. The match to a whole force recording and the order in which the walks were recorded remain unresolved.</p>
+      <p>To count separate loads, a fixed rule was used. A plate first had to carry no more than 10 N for at least 20 milliseconds, which means it was close to empty. A new load began when the force then rose to at least 20 N and stayed there for at least 20 milliseconds. A millisecond (ms) is a thousandth of a second. These counts use only the force clock. The plates alone do not show whether the left or the right foot pressed down; that needs other evidence.</p>
+      <p>The table also counts 987 supported windows on the force clock, which are stretches of force recording that the released files support. Seventy of them contain a loading event. The record does not say more about how these windows were set.</p>
+      <p>The dataset also includes 18 saved segments of a step cycle, the repeating pattern of one step. In 9 of them, the saved values matched rows of the wearable table exactly. Those 9 matches show where pieces of a step sit in the wearable table. They do not show which whole force recording a piece belongs to, or in what order the walks were recorded. Both questions remain open.</p>
     </section>
 
     <section aria-labelledby="feedback">
       <h2 id="feedback">Why feedback waits for the whole walk</h2>
-      <p>The authors smoothed the force traces using readings from both before and after each point. A later force reading can therefore change the smoothed value reported earlier in that walk. In a replay, the result of one walk can update a later forecast only after the whole walk has ended.</p>
-      <p>That rule keeps readings from later in a walk out of earlier forecasts. It still takes an independently verified time match and a record of when each walk was taken to test whether earlier walks help forecast a later one.</p>
+      <p>The authors smoothed the force recordings before release with a filter, a calculation that removes fast jitter. It is a 20 Hz zero-lag low-pass filter. Low-pass means it keeps slow changes and removes changes faster than about 20 cycles a second. Zero-lag means that it avoids a delay by working out each smoothed value from readings both before and after that point. A smoothed value early in a walk can therefore depend on readings taken later in the same walk.</p>
+      <p>This matters for a fair forecast test. A forecast made partway through a walk must not use anything recorded after that moment. If smoothed force values were fed back to the forecast as the walk went on, later readings could slip into earlier forecasts. So in a replay, the result of a walk may be used to update a later forecast only after the whole walk has ended.</p>
+      <p>That rule keeps later readings out of earlier forecasts, but it is not enough on its own. Testing whether earlier walks help forecast a later walk still needs two things that were not found: a time match between the leg readings and the force readings that has been checked independently, and a record of when each walk was taken.</p>
     </section>
 
     <section aria-labelledby="sources">
       <h2 id="sources">Data and methods</h2>
+      <p>The dataset is open and shared under the CC BY 4.0 licence. The study that describes how it was recorded and the versioned copy of the dataset are linked below.</p>
       <ul>
         <li><a href="https://doi.org/10.1038/s41597-023-02679-x">Dimitrov, Bull and Farina’s original study</a> and <a href="https://doi.org/10.6084/m9.figshare.22227337.v2">the versioned walking dataset (CC BY 4.0)</a></li>
       </ul>
+      <p>The JSON file contains the counts in the table, the thresholds of the load rule, the sample rates, a description of the filter and the timing checks that are still open.</p>
       <p><a class="download" download="human-walking-source-check.json" href="results.json">Download the source-check figures (JSON)</a></p>
     </section>
   </main>

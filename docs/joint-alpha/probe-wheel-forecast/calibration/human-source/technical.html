@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A NeuroTranslation source check of wearable signals, measured foot loading, and timing in an open human walking dataset.">
+  <title>Matching wearable leg readings to measured foot loads · Technical · NeuroTranslation</title>
+  <style>
+    :root { color-scheme: light; font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #203538; background: #f5f6f2; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(50rem, calc(100% - 2rem)); margin: 1.7rem auto 3rem; }
+    nav { margin-bottom: 1rem; }
+    nav[aria-label="Study editions"] { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+    a { color: #075d52; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #a43b12; outline-offset: 3px; }
+    header { border-top: .35rem solid #1b4647; padding-top: 1rem; }
+    h1, h2 { color: #173d40; line-height: 1.12; letter-spacing: -.03em; }
+    h1 { margin: 0 0 .6rem; font-size: clamp(2.1rem, 6vw, 4rem); max-width: 24ch; }
+    h2 { margin: 0 0 .75rem; font-size: clamp(1.5rem, 4.5vw, 2rem); }
+    p { margin: 0 0 .8rem; max-width: 70ch; }
+    .lead { font-size: clamp(1.04rem, 2.2vw, 1.19rem); }
+    section { margin-top: 1.35rem; padding-top: 1.15rem; border-top: 1px solid #b9c7c4; }
+    .result { padding: .75rem .9rem; border-left: .27rem solid #1b6960; background: #e6eee8; }
+    figure { margin: 1rem 0; }
+    .streams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: 0; }
+    .streams > div { padding: .65rem .75rem; border-top: .2rem solid #2a685e; background: #e6eee8; }
+    .streams > div:last-child { grid-column: 1 / -1; border-top-color: #925026; background: #f0e9df; }
+    dt { color: #173d40; font-weight: 700; }
+    dd { margin: 0; }
+    figcaption { margin: .5rem 0 0; }
+    table { width: 100%; border-collapse: collapse; font-size: clamp(.84rem, 2.5vw, 1rem); margin-bottom: 1rem; }
+    caption { text-align: left; font-weight: 650; margin-bottom: .35rem; }
+    th, td { border-bottom: 1px solid #b9c7c4; padding: .42rem .44rem; }
+    th { text-align: left; }
+    thead { background: #e5eae4; }
+    thead th:last-child, td { text-align: right; font-variant-numeric: tabular-nums; }
+    ul { margin: .6rem 0 1rem; padding-left: 1.1rem; }
+    li { margin: .32rem 0; }
+    .download { display: inline-block; padding: .5rem .72rem; border-radius: .2rem; background: #173d40; color: #fff; font-weight: 650; }
+    @media (max-width: 32rem) { .streams { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Parent page"><a href="../">Back to wheel forecast calibration</a></nav>
+    <header>
+      <nav aria-label="Study editions"><span aria-current="page">Technical</span><a href="./">Simple</a></nav>
+      <h1>Matching wearable leg readings to measured foot loads</h1>
+      <p>Technical</p>
+      <p class="lead">An electrode grid on the right lower leg records surface electromyography (EMG): voltage changes from active muscles, picked up at the skin. It is a muscle recording, not a nerve recording. Force platforms in the walkway record how hard the foot presses down. A forecast test needs to know which wearable readings came before each load on the same walk.</p>
+      <p class="result">Both kinds of record could be read for one person. The released files that were checked leave the time offset between the two records and the order of the walks unresolved. The source check therefore stopped before any forecast was fitted or tested.</p>
+    </header>
+
+    <section aria-labelledby="pair">
+      <h2 id="pair">Two measurements need a shared clock</h2>
+      <p>Dimitrov, Bull and Farina describe a wired signal that linked the wearable unit and the motion-capture system during recording. The check looked for the information needed to recover that link from their open files for slow, preferred-speed and fast walking on level ground. Only one person’s recordings were opened.</p>
+      <figure>
+        <dl class="streams">
+          <div><dt>On the lower leg</dt><dd>Muscle voltage and motion readings in one wearable table.</dd></div>
+          <div><dt>Under the walkway</dt><dd>Separate force tables show how much each platform was loaded over time.</dd></div>
+          <div><dt>The time match</dt><dd>Each time in a force table needs its matching wearable row.</dd></div>
+        </dl>
+        <figcaption>The records answer different questions. Pairing them requires a way to tell which rows belong to the same walk and the same moment.</figcaption>
+      </figure>
+      <p>The wearable table holds 64 muscle signal channels and 6 motion sensor channels, with broad activity labels. Its nominal rate, the rate the unit is set to record at, is 2,000 samples a second. It has no column for an explicit timestamp, trial ID or timing trigger.</p>
+      <p>The force tables were sampled at 1,000 samples a second. Each force file came with a companion file that names the file intended for analysis. Seven companions named the exact force file. Two named a different file, and those two force traces were set aside.</p>
+      <table>
+        <caption>Records checked for one person</caption>
+        <thead><tr><th scope="col">What was counted</th><th scope="col">Count</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Rows in the wearable table</th><td>227,847</td></tr>
+          <tr><th scope="row">Muscle signal channels</th><td>64</td></tr>
+          <tr><th scope="row">Motion sensor channels</th><td>6</td></tr>
+          <tr><th scope="row">Filtered force files</th><td>9</td></tr>
+          <tr><th scope="row">Force files with an exact companion match</th><td>7</td></tr>
+          <tr><th scope="row">Force files with a conflicting companion</th><td>2</td></tr>
+          <tr><th scope="row">Plate loading events in the matched files</th><td>14</td></tr>
+          <tr><th scope="row">Supported windows on the force clock</th><td>987</td></tr>
+          <tr><th scope="row">Force windows with a loading event</th><td>70</td></tr>
+        </tbody>
+      </table>
+      <p>The record does not define how the supported windows on the force clock were set.</p>
+      <p>A new load was counted when the force on a plate rose to at least 20 newtons (N) and stayed at or above that level for at least 20 milliseconds (ms), after at least 20 ms at or below 10 N. These counts use the force clock alone. Which foot loaded the plate needs separate evidence.</p>
+      <p>Nine of 18 saved step-cycle segments matched wearable samples exactly. These matches locate pieces of a step in the wearable table. They do not establish the match to a whole force recording or the order in which the walks were recorded; both remain unresolved.</p>
+    </section>
+
+    <section aria-labelledby="feedback">
+      <h2 id="feedback">Why feedback waits for the whole walk</h2>
+      <p>The study filtered the released force traces with a 20 Hz zero-lag low-pass filter, which removes changes faster than about 20 cycles a second. A zero-lag filter uses readings both before and after each point, so a later force reading can change a smoothed value reported earlier in the same walk. In a replay, the result of a walk may therefore update a later forecast only after the whole walk has ended.</p>
+      <p>That rule keeps readings from later in a walk out of earlier forecasts. Testing whether earlier walks help forecast a later one still requires an independently verified time match and a record of when each walk was taken.</p>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Data and methods</h2>
+      <ul>
+        <li><a href="https://doi.org/10.1038/s41597-023-02679-x">Dimitrov, Bull and Farina’s original study</a> and <a href="https://doi.org/10.6084/m9.figshare.22227337.v2">the versioned walking dataset (CC BY 4.0)</a></li>
+      </ul>
+      <p>The JSON file holds the counts in the table, the load-event thresholds, the sample rates, the filter description and the open timing checks.</p>
+      <p><a class="download" download="human-walking-source-check.json" href="results.json">Download the source-check figures (JSON)</a></p>
+    </section>
+  </main>
+</body>
+</html>
