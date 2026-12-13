@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Separate corrections for the rise and the release · Technical · NeuroTranslation</title>
+<link rel="stylesheet" href="study.css"><script defer src="data.js"></script><script defer src="study.js"></script>
+</head><body><main>
+<header><a class="brand" href="../index.html#study-readers">NeuroTranslation</a>
+<nav aria-label="Editions"><a href="index.html">Simple</a> · <a href="technical.html" aria-current="page">Technical</a></nav>
+<h1>Separate corrections for the rise and the release</h1>
+<p>Technical</p>
+<p>Corrections for the scheduled change in the on-screen cue were fitted on two pinches from each of three adults and tested on two pinches from each of three other adults, all at 50% of that person’s maximum voluntary contraction (MVC) on one indexed day. The test recordings were opened once, after the nine coefficients were fixed, so no test person supplied a practice pinch.</p>
+</header>
+<section><h2>Main result</h2>
+<p>For the simple forecast, one shared correction lowered whole-trial mean absolute error from 0.70007 to 0.69507 percentage points of MVC, and separate corrections for the rise and the release gave 0.69509: both helped all three test people, and the split added nothing. For the two fitted models one correction raised the error for all three people, and separate corrections lowered the average error and lowered it for two of the three people; every corrected fitted forecast still had a higher error than the corrected simple forecast for all three people. The current gauge reading alone scored 0.81104 and the scheduled target alone 2.10117, so every fitted forecast, corrected or not, had a higher average error than the current reading alone.</p>
+</section>
+<section aria-labelledby="families"><h2 id="families">Error with no, one or two corrections</h2>
+<p>Each group of three bars starts from one parent forecast: original, one coefficient, and separate coefficients for a rising and a falling cue. Choose the phase in which forecasts were issued and the error measure; all bars share a scale starting at zero, and shorter bars mean smaller error.</p>
+<div class="controls"><label>Phase when forecast issued<select id="phase" disabled></select></label><label>Error measure<select id="metric" disabled><option value="mae">Mean absolute error</option><option value="rmse">Root mean square error</option><option value="target_relative_mae">Mean absolute error relative to target</option></select></label></div>
+<p id="scale" class="explain"></p><div id="groups" aria-label="Error scores for three forecast families"></div>
+<p id="support"></p>
+</section>
+<section aria-labelledby="pairs"><h2 id="pairs">Paired gains for the three test people</h2>
+<p>A smaller average error can coexist with a worse forecast for one or two people. Each comparison scores two forecasts on the same test cutoffs. The gain is the comparator’s mean absolute error (MAE) minus the selected forecast’s, so a positive gain means the selected forecast had the lower error.</p>
+<label>Forecast comparison<select id="pair" disabled></select></label>
+<p id="summary" role="status" aria-live="polite">The study report and the CSV downloads below contain the complete results.</p>
+<div class="scroll" role="region" aria-label="Paired gain by phase" tabindex="0"><table>
+<thead><tr><th scope="col">Phase</th><th scope="col">Mean gain</th><th scope="col">Enclosing range</th><th scope="col">Lower</th><th scope="col">Equal</th><th scope="col">Higher</th></tr></thead>
+<tbody id="gains"></tbody></table></div>
+<p>Mean gains are in percentage points of same-day MVC. The range encloses all three gains with its ends rounded outward to 0.05 percentage points, which keeps individual results private; this rule was fixed after the fitting and before any test recording was opened. It describes these three people and is not a confidence interval. If all three tied exactly, both ends are zero. When the lowest or highest of the three gains is an exact tie, the rounding allowance still moves that end to −0.05 or +0.05 although nobody did worse or better (the Hold row of the first comparison is an example): the Lower, Equal and Higher columns count people. Select a phase in the table to show its forecasts above and below.</p>
+</section>
+<section aria-labelledby="all"><h2 id="all">All eleven forecasts</h2>
+<p>The two controls are the current gauge reading alone and the scheduled target alone. The other nine are the three parent forecasts, each original, with one coefficient and with separate rise and fall coefficients.</p>
+<p id="table-phase"></p>
+<div class="scroll" role="region" aria-label="Error scores, scroll sideways on a narrow display" tabindex="0"><table>
+<thead><tr><th scope="col">Forecast</th><th scope="col">Mean absolute error<br>(% MVC)</th><th scope="col">Root mean square error<br>(% MVC)</th><th scope="col">Mean signed error<br>(% MVC)</th><th scope="col">Absolute error<br>(% of target)</th></tr></thead>
+<tbody id="scores"></tbody></table></div></section>
+<section aria-labelledby="read"><h2 id="read">Measurements, corrections and scoring</h2>
+<p>The gauge measured force between the pads of the thumb and index finger as a fraction of that person’s MVC for this grasp on the same day. The unit cue is zero through force sample 1,000, rises linearly to one at 2,000, holds through 4,000, falls linearly to zero at 5,000 and stays there; the target was 0.50 times the unit cue. A forecast is issued every 10 samples, 592 per repeat, for the reading 24 samples later: 120 milliseconds on the nominal recording clock.</p>
+<p>Let <i>u</i> be the unit cue’s scheduled change over those 24 samples. The simple forecast is the current gauge reading plus 0.50 × <i>u</i>. The force-history model (recent force and cue phase) and the five-grid model (adding summaries of forearm surface EMG, muscle electrical activity recorded through the skin and not a nerve recording) are the unchanged models fitted at a 30% target, with 0.20 × <i>u</i> added for the higher target.</p>
+<p>A correction adds <i>b</i> × <i>u</i>. One coefficient uses the same <i>b</i> throughout; the split version uses one coefficient where <i>u</i> &gt; 0 and another where <i>u</i> &lt; 0. Each is the least-squares ratio Σ<i>u</i>(<i>y</i> − <i>p</i>)/Σ<i>u</i>² over all six fit recordings, with no intercept, shrinkage or refit: nine coefficients in all. With a flat cue, <i>u</i> = 0 and both corrections leave the parent forecast unchanged.</p>
+<p>Each person’s errors pool both test repeats, and the three people are then averaged with equal weight. Signed error is forecast minus gauge; error relative to target divides MAE by 0.50. The 3,552 test cutoffs overlap within six recordings, and the test people’s other recordings had been used earlier in the project for other models. The study covers one target, one indexed day and one grasp.</p>
+<p>The recordings are CEMHSEY GRASP, version 2, by Shutian Yang, Dongxuan Li, Chen Chen and Xiangyang Zhu, shared under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> licence.</p></section>
+<footer><a href="reader/">Fit the correction from local recordings</a><a href="metrics.csv" download>All error scores (CSV)</a><a href="contrasts.csv" download>All paired gains (CSV)</a><a href="https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/cemhsey-phase">Study report and protocol</a><a href="../cemhsey-carry/">Earlier next-day study</a><a href="https://doi.org/10.1038/s41597-025-05733-y">Acquisition study</a></footer>
+
+</main></body></html>
