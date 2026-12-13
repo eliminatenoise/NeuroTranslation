@@ -1,0 +1,104 @@
+/* Only the game reached through the live motion entry uses this sheet. */
+#ns-motion-camera {
+  --edge: #729793;
+  --ice: #a5f6da;
+  box-sizing: border-box;
+  color-scheme: dark;
+  color: #f3f7f3 !important;
+  background: linear-gradient(162deg,#163134 0,#0c1a1e 47%,#0c161b 100%) !important;
+  border: 1px solid #628787 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 9px 38px #0007,inset 0 1px #ffffff24;
+  width: min(337px,calc(100vw - 24px)) !important;
+  max-height: calc(100dvh - 24px) !important;
+  padding: 14px !important;
+  line-height: 1.4 !important;
+  font-size: 14px !important;
+  overscroll-behavior: contain;
+  scrollbar-color: #557b7c #101e21;
+  scroll-padding-block: 8px;
+  outline-offset: -3px;
+  overflow-wrap: anywhere;
+}
+#ns-motion-camera :is(button,select,input) {
+  box-sizing: border-box;
+  font: 550 14px/1.18 system-ui,sans-serif;
+  color: #eef5f4;
+  border: 1px solid #577476;
+  border-radius: 9px;
+  background: #1c3237;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 10px;
+}
+#ns-motion-camera :is(button,select) {
+  min-height: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#ns-motion-camera label { color: #c7dedc; }
+#ns-motion-camera button { margin-block: 3px !important; }
+#ns-motion-camera small { color: #b5cfcd; display: block; line-height: 1.3; font-size: 13px; margin-block: 6px; }
+#ns-motion-camera :is(label:has(select),.camera-line) {
+  display: grid !important;
+  align-items: center;
+  grid-template-columns: 4.2em minmax(0,1fr);
+  gap: 7px;
+  margin-bottom: 5px;
+}
+#ns-motion-camera select { width: 100%; padding-right: 3px; font-size: 16px; }
+#ns-motion-camera :disabled { opacity: .6; cursor: default; }
+#ns-motion-camera :is(button,select):enabled:hover { border-color: #b5f9e0; }
+#ns-motion-camera button:enabled:active { box-shadow: inset 0 2px 6px #02151588; }
+#ns-motion-camera :is(button,select,input,summary,a):focus-visible {
+  outline: 2px solid #ffe0a3;
+  outline-offset: 1px;
+}
+#ns-motion-camera-feedback > button:first-child:enabled,
+#ns-motion-camera button[data-collect] {
+  background: #a5f6da;
+  border-color: #b9f7e2;
+  color: #062d29;
+}
+#ns-motion-camera-feedback > button:first-child,
+#ns-motion-camera-feedback > button:nth-child(2) { width: calc(50% - 4px); }
+#ns-motion-camera-feedback > button:first-child { margin-right: 8px; }
+#ns-motion-camera-feedback > button[hidden]:first-child + button,
+#ns-motion-camera > button:nth-of-type(2) { background: #472426; color: #ffe1d5; border-color: #d48069; }
+#ns-motion-camera-feedback > button[hidden]:first-child + button { width: 100%; }
+#ns-motion-camera-feedback > [role=status],
+#ns-motion-camera-feedback > .take-controls > [role=status]:not(:empty) {
+  padding-block: 10px;
+  color: #d1ece6;
+  font-variant-numeric: tabular-nums;
+}
+#ns-motion-camera-feedback > .take-controls[data-empty] { display: none; }
+#ns-motion-camera-feedback > .take-controls:not([data-empty]):not([hidden]) { margin-block-start: 7px; }
+#ns-motion-camera-feedback > .take-controls button { flex: 1 0 7.4rem; }
+#ns-motion-camera-feedback > .take-controls:first-of-type > div:first-child {
+  margin-block: 3px 6px;
+}
+#ns-motion-camera-feedback > .take-controls p { margin: 5px 0; color: #ffdb9c; }
+#ns-motion-camera video { background: #040908; border-radius: 9px; }
+#ns-motion-camera[data-compact] { padding: 8px !important; width: min(215px,65vw) !important; }
+#ns-motion-camera[data-compact] > button { padding-inline: 6px; }
+#ns-motion-camera[data-compact] > div:has(video) { margin-inline: auto; }
+#ns-motion-camera [hidden] { display: none !important; }
+@media (max-width: 660px) and (orientation: portrait) {
+  #ns-motion-camera:not([data-compact]) {
+    top: auto !important;
+    bottom: max(8px,env(safe-area-inset-bottom)) !important;
+    right: 8px !important;
+    width: calc(100vw - 16px) !important;
+    padding: 12px !important;
+    max-height: min(55dvh,440px) !important;
+    border-radius: 18px 18px 13px 13px !important;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #ns-motion-camera:not([data-compact]) { width: min(330px,51vw) !important; padding: 10px !important; }
+}
+@media (forced-colors:active) {
+  #ns-motion-camera :is(button,select,input) { border-color: ButtonText; }
+  #ns-motion-camera :focus-visible { outline-color: Highlight !important; }
+}

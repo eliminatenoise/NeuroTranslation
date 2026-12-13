@@ -9207,6 +9207,26 @@
       "sha256": "e704903dfbaa5321cf637c9ffdd8ed7fdcb4beeb87c87df6e482dbb3fa87ad03"
     },
     {
+      "path": "docs/live-motion/index.html",
+      "sha256": "39ed443bae388baadcb8b88c71dd366d7b577a80420a5be68e88ebe5ab28bf56",
+      "bytes": 891
+    },
+    {
+      "path": "docs/live-motion/recorder.css",
+      "sha256": "b1c6bd3dcd740c815b05d5ab6077ce7ac626af266c99d1ae87e7c58fd8333c36",
+      "bytes": 4318
+    },
+    {
+      "path": "docs/live-motion/setup.css",
+      "sha256": "c2a8bdde6936701c44ea89acfac26b0200b4f186caf5c6c2db9b149f8f57cad4",
+      "bytes": 848
+    },
+    {
+      "path": "docs/live-motion/setup.js",
+      "sha256": "df5facd5e054ca0fb39dbe0ba9ca96376facfcd8b91e6b6caa5fb0f2cedda109",
+      "bytes": 6797
+    },
+    {
       "path": "docs/membrane-force-offline.zip",
       "bytes": 2810286,
       "sha256": "4efd424c0628040fa26640a29d3eacd5605535b43fb9300b8bacbe6821fd11d5"
@@ -14993,8 +15013,8 @@
     },
     {
       "path": "docs/projects/index.html",
-      "bytes": 20966,
-      "sha256": "8ef7b99a21049c444eb386dccf80682e9b6f07769f0bc437f17fac1f8a65a896"
+      "sha256": "f8c74ade4d14766ad97a1961bd2acb8d6d087f4db769510a9c42e0d90dd8bbb3",
+      "bytes": 21853
     },
     {
       "path": "docs/projects/media/NOTICE.txt",
@@ -15013,8 +15033,8 @@
     },
     {
       "path": "docs/projects/technical.html",
-      "bytes": 16322,
-      "sha256": "d6d6da0c08787e7b82fb27c83aa4deb3bfad05659762847815986378cc83b597"
+      "sha256": "9645e007c8139cd5f897dfa815643e248db5a5a270f39b02990715091bfb4da5",
+      "bytes": 16903
     },
     {
       "path": "docs/r2-calibration-state.434da1b46d930e1945c2814f0a55edd188630bb4cc6ecb3576ad56f7c7cdda54.json",
@@ -34573,17 +34593,25 @@
     }
   ],
   "desktop_launchers": "docs/START.html",
-  "previous_public_commit": "0b5377fc7a1ebebce3c3004aec5baf679193b9bb",
+  "previous_public_commit": "e8bc0d1aea4ecf746bbbfd1369e2c7a1d98a357c",
   "launcher_update": "The desktop shortcuts open the palm replay. The app also includes sample inspection and alignment.",
   "base_public_commit_scope": "The commit the first version of this record was made from. It is not the current head; previous_public_commit names the commit the rows were last compared with.",
   "file_row_scope": {
     "refreshed_paths": [
+      "docs/live-motion/index.html",
+      "docs/live-motion/recorder.css",
+      "docs/live-motion/setup.css",
+      "docs/live-motion/setup.js",
       "docs/projects/index.html",
       "docs/projects/technical.html"
     ],
     "preserved_other_rows": true,
     "latest_change_paths": [
       "EXPERIMENTAL-PREVIEWS.json",
+      "docs/live-motion/index.html",
+      "docs/live-motion/recorder.css",
+      "docs/live-motion/setup.css",
+      "docs/live-motion/setup.js",
       "docs/projects/index.html",
       "docs/projects/technical.html"
     ]
@@ -36866,7 +36894,8 @@
         "bytes": 83673414,
         "sha256": "275476efcb816a29f5581ff0449788e84e339d49a4b273225157f74dcb9cf4fd"
       }
-    ]
+    ],
+    "setup": "https://eliminatenoise.github.io/NeuroTranslation/live-motion/"
   },
   "theatre_surge": {
     "program_sha256": "980e8588a903c96a401e62a730be0606a34e3148c4c3ebf85aae6b1eeab24272",

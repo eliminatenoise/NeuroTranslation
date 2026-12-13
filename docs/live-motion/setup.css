@@ -1,0 +1,11 @@
+html, body { background: #0b1215; margin: 0; color: #f3f5f6; font: 100%/1.45 system-ui, sans-serif; }
+main { width: min(32rem, 84%); margin: 12svh auto; }
+h1 { font-size: clamp(1.65rem, 5.7vw, 2.6rem); font-weight: 620; line-height: 1.08; }
+a { color: #99ebd5; text-underline-offset: .2em; }
+a:focus-visible { outline: .17rem solid #ffdfa7; outline-offset: .15rem; }
+iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #0b1215; }
+#state::before { content: ''; display: inline-block; width: .58em; height: .58em; margin-right: .5em; border: .1em solid #9cdbcc; vertical-align: .02em; border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  #state::before { animation: pulse 1.4s infinite alternate ease-in-out; }
+}
+@keyframes pulse { to { background: #9cdbcc; box-shadow: 0 0 .72rem #9cdbcc5e; } }
