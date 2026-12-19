@@ -1,3 +1,12 @@
+(() => {
+'use strict';
+// The explicit index filename also works when the folder is opened directly.
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  for (const home of document.querySelectorAll('a[data-project-home]')) {
+    home.setAttribute('href', './');
+  }
+}
+
 const filters = document.querySelector('.filters');
 const projectFilter = document.querySelector('.project-filter');
 const choices = [...projectFilter.querySelectorAll('button')];
@@ -99,3 +108,4 @@ projectFilter.hidden = false;
 filters.hidden = false;
 status.hidden = false;
 document.querySelector('[data-fallback-jumps]')?.setAttribute('hidden', '');
+})();

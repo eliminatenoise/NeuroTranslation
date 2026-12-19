@@ -192,7 +192,7 @@
       "@type": "ReadAction",
       "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#grip-force-timing",
       "identifier": "grip-force-timing",
-      "name": "Replay grip timing in simulation",
+      "name": "Compare grip forecasts using frozen Qwen4 layers or force history",
       "description": "Compare grip forecasts from two Qwen layers, 40 Qwen layers and force history at the same sensor age and motor response. Inspect the contact force and jaw motion in three simulated grippers.",
       "target": {
         "@type": "EntryPoint",
@@ -205,7 +205,7 @@
       "@type": "ReadAction",
       "@id": "https://eliminatenoise.github.io/NeuroTranslation/agent-resources.json#grip-force-timing-data",
       "identifier": "grip-force-timing-data",
-      "name": "Read grip timing results and traces",
+      "name": "Read grip errors in percentage points for frozen Qwen4 layers and force history",
       "description": "Read 108 aggregate replay conditions with recorded grip, predicted grip, simulated contact and simulated jaw position. Forecast errors and contact errors use percentage points of recorded maximum grip.",
       "target": {
         "@type": "EntryPoint",
@@ -786,5 +786,12 @@
         "contentType": "text/html"
       }
     }
+  ],
+  "relatedLink": [
+    "https://eliminatenoise.github.io/Papers-and-Publications/",
+    "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-simple.html",
+    "https://eliminatenoise.github.io/Papers-and-Publications/papers/brain2body-technical.html",
+    "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-simple.html",
+    "https://eliminatenoise.github.io/Papers-and-Publications/papers/neurotranslation-technical.html"
   ]
 }

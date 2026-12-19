@@ -1,12 +1,12 @@
 # NeuroTranslate models
 
-The [grip replay](https://eliminatenoise.github.io/NeuroTranslation/grip-force-timing/) puts the same force forecast through three simulated grippers. Change the jaws or the motor delay. The forecast stays the same, but the force at contact can change. The replay scores both against a person’s recorded grip.
+The [grip replay](https://eliminatenoise.github.io/NeuroTranslation/grip-force-timing/) puts the same force forecast through three simulated grippers. Change the jaws or the motor response. The forecast stays the same, but the force at contact can change. The replay scores both against a person’s recorded grip.
 
 NeuroTranslate aims to carry an intended action from one body to another. During training, a physics engine would check simulated movement and load against recordings. In use, it would check commands against the mechanics of the receiving body. The next sensor reading would tell the controller how to correct the movement. The downloads below test individual parts of that design. [How the parts fit together](neuromechanics/)
 
 **Model versions** · Try **0.0** in your browser or run a **0.1** walking model locally. **0.2** is in development with Qwen4-35B-A3B. The November plan for a shared movement model keeps its original version number in the archive. [Simple guide](versions/SIMPLE.md) · [Technical guide](versions/TECHNICAL.md)
 
-Start with the movement you want to predict. The walking models forecast foot loading. The finger models forecast joint angles. For each task, compare the fitted model with a rule that uses readings already in hand. In the floor-force replay, delay the force reading to see how much the muscle signal helps.
+Start with the movement you want to predict. The walking examples include foot loading and knee angles. One model predicts 15 finger angles 300 milliseconds ahead on the recording clock. Software estimates the reference angles in degrees from video. The study reports a timing offset of about 300 milliseconds between instruments. The prediction lead in live use remains uncertain. Two other studies check predictions against glove sensors. One forecasts the sensor readings. The other forecasts the average size of the changes between readings. For each task, compare the fitted model with a rule that uses readings already in hand. In the floor-force replay, delay the force reading to see whether the muscle signal reduces the error.
 
 ## Current downloads
 
