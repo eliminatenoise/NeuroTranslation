@@ -1,23 +1,55 @@
 # NeuroTranslate model versions · Simple
 
-To try a movement forecast now, open a **0.0** browser example. **0.1** includes downloadable walking models. **0.2** is a study of whether learning from a wider range of recordings improves forecasts for new people. Its trained model and scores on new people have yet to be released. [Technical guide](TECHNICAL.md) · [Model downloads](../README.md#current-downloads)
+Open the [0.0 movement demo](https://eliminatenoise.github.io/NeuroTranslation/shared-motion/) to try a forecast in your browser. The **0.1** downloads include walking models. **0.2** is the model in development, based on [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B). The [grip replay](https://eliminatenoise.github.io/NeuroTranslation/grip-force-timing/) lets you see one reason for testing a small part of Qwen4 alongside the whole model.
 
-## 0.0 · Run a forecast
+[Technical guide](TECHNICAL.md) · [Model downloads](../README.md#current-downloads)
 
-Open shared motion and choose what to forecast. You can start with the invented readings or enter your own. The model uses those earlier readings to estimate what happens next. For the separately trained joint model, extract the 0.0 download and open the Demo launcher for your operating system. It runs locally with Python and NumPy. [Open shared motion](https://eliminatenoise.github.io/NeuroTranslation/shared-motion/) · [Joint-model setup](https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/) · [Download 0.0](../neurotranslate-0.0.zip)
+## 0.2 · Grip strength and contact
 
-One early 0.0 model learned from wrist movement recorded by a headset and from a rat moving along a track. Its shared calculation used **5,184 learned numbers**. That count belongs to the part reused by those tasks. The 0.2 study includes it as a comparison. In five earlier tests cited by the study, a simpler forecast matched it or did better on new people. Other 0.0 models have their own weights. [Description of this comparison model](../neurotranslate-0.2/PROTOCOL-SIMPLE.md#the-earlier-shared-encoder-neurotranslate-00)
+Imagine a gripper that takes time to close. Its last force reading is already half a second old. Even if it could reproduce the force in that reading exactly, your grip might have changed by the time the jaws met.
 
-## 0.1 · Compare walking models
+The replay uses a person’s recorded grip as the reference. First a model estimates how hard the person will squeeze. Then a physics engine called MuJoCo moves the simulated jaws in response to a command based on that estimate. A good estimate can still produce a poor grip if the jaws close too late.
 
-On a treadmill at another lab, eight people new to the model walked while force plates measured the push under their feet. The models saw earlier force readings. Extending the recent trend gave an average error of **9.64 newton-seconds (N·s)** in the force accumulated over the next tenth of a second. This accumulated force is called impulse. A steady force of 100 newtons for a tenth of a second gives an impulse of 10 newton-seconds. The best Research Edition setting for this forecast, three passes, gave **10.69 N·s**. One pass gave the lowest squared error for a different outcome, the chance that a belt would start carrying a new load. [Eight-person treadmill test](../../benchmarks/expanded-walking-research/cross-lab-force/SIMPLE.md)
+### Compare the forecasts
 
-The Research Edition reads the last 200 milliseconds of muscle activity and vertical force on a floor plate. It estimates the chance that the plate starts carrying weight and how much upward or downward force will build over the next tenth of a second. The treadmill test supplied force readings alone. Run the expanded walking fit with the TML-d24 Research Edition base, the larger set of weights named in the setup instructions. The companion 0.1 walking fit uses the Inkling 2 Mini base. Each fit needs its own base. [Research Edition walking download and setup](https://github.com/eliminatenoise/NeuroTranslation/releases/tag/expanded-walking-2026-11-24) · [Inkling walking example](../neurotranslate-0.1/README.md)
+1. In the [grip replay](https://eliminatenoise.github.io/NeuroTranslation/grip-force-timing/), choose **Short hinged jaws**. Set **Sensor reading age** to **500 ms old**. That hides the last half-second of readings.
+2. Choose **80 ms, slower response** and **After fatigue**. Read the **Forecast** column. Each number measures how far the estimated grip missed the recorded grip, averaged without letting high and low misses cancel each other out.
+3. Switch **Force forecast** to see the same movement with each estimate. Change the gripper and watch the contact columns. The jaws can deliver a different force even when the forecast stays the same.
 
-The pass count tells you how many times part of the model works on the same input. The values learned in training stay fixed. On nine previously scored walks from three people, three passes gave smaller errors for both forecasts than two or four passes. [Walking study comparing two, three and four passes](../../benchmarks/expanded-walking-research/pass-count/near-three/SIMPLE.md)
+| Readings used to make the forecast | Average error after fatigue |
+|---|---:|
+| Output from the first two layers of Qwen4 | 9.89 points |
+| Output from all 40 layers | 10.66 points |
+| The recent force readings alone | 10.22 points |
 
-## 0.2 · Test learning across recordings
+Each point is one hundredth of the person’s measured maximum grip. If a person exerted 50% of their maximum grip and the model predicted 60%, the error would be 10 points. The target was the person’s average grip from 65 to 100 milliseconds after the forecast. For contact, the replay compares the force the jaws delivered over the final 40 milliseconds of that tenth of a second with the same target.
 
-A wrist camera, a muscle electrode and a force plate each record something different about movement. The 0.2 plan pools training recordings so one model can learn patterns that might carry between tasks. The plan keeps the shared weights fixed for testing and fits small parts that turn the output into each required forecast. One human test predicts the movement of body markers in the Gait120 study. The other predicts the movement of the wrists in AJILE12. Both start with earlier movement alone. Separate comparisons add electrical readings from muscle or from the surface of the brain.
+The three methods started with the same eight force readings. Two used Qwen4 to turn the readings into numbers that a small predictor could use. The third kept eight numbers for the force history itself. Another 96 numbers let it fit a curved relationship between the earlier readings and the later grip. The researchers used recordings from three people to fit the predictors. They compared the forecasts at 4,932 times for each reading age across 36 trials from two other people. Both had taken part in earlier analyses. They kept Qwen4 itself fixed. Each person counts equally in the reported average.
 
-A longer recording supplies more short pieces of movement to train on. To test the effect of variety, the study gives models the same number of pieces while changing the mix of recording sources. A separate comparison varies the number of pieces. The published inventory lists the training material counted for these tests. Success will depend on the forecasts scored against later measurements. [Study plan](../neurotranslate-0.2/PROTOCOL-SIMPLE.md) · [Training inventory](../neurotranslate-0.2/MIXTURE-MANIFEST.json)
+The estimate based on the first two layers came closest in this example. These scores describe a [test of the original Qwen4 weights](../../docs/grip-force-timing/simple.md). They leave open how well a trained NeuroTranslate 0.2 will work for a new person.
+
+## 0.1 · The start of a step and the load it carries
+
+A force plate in the floor records the push under a foot. The walking model reads the last 200 milliseconds of force and electrical activity in the muscles. It forecasts the chance that the plate starts carrying weight during the next tenth of a second. It also forecasts the upward or downward force accumulated over that time.
+
+The accumulated force is called **impulse**. A steady push of 100 newtons for a tenth of a second gives an impulse of 10 newton-seconds (N·s).
+
+In a test at a different laboratory, eight people new to the model walked on a treadmill. Only force readings were available to the model. A simple rule extended the recent trend in force. Its average error was **9.64 N·s**. The best Research Edition setting for impulse, three passes, gave **10.69 N·s**. One pass gave the lowest squared error for the chance of a new load. [Eight-person treadmill test](../../benchmarks/expanded-walking-research/cross-lab-force/SIMPLE.md)
+
+A pass runs the calculation through the middle 12 of the model’s 24 layers. With three passes those 12 layers run three times on the same example. The numbers learned during training stay fixed. In a separate comparison on nine walks from three people, three passes gave smaller average errors on both forecasts than two or four. Those walks had already been scored. [Pass-count comparison](../../benchmarks/expanded-walking-research/pass-count/near-three/SIMPLE.md)
+
+Choose the base model that matches your download. The [expanded Research Edition](https://github.com/eliminatenoise/NeuroTranslation/releases/tag/expanded-walking-2026-11-24) uses **TML-d24-varloop-research**. The [companion walking model](../neurotranslate-0.1/README.md) uses **Inkling 2 Mini**. Each download contains the parts fitted to walking. The setup instructions show where to get the rest.
+
+## 0.0 · Try a movement forecast
+
+Open [shared motion](https://eliminatenoise.github.io/NeuroTranslation/shared-motion/), choose a movement and enter earlier readings or try the invented example. For the separately trained joint model, [download 0.0](../neurotranslate-0.0.zip), extract the folder and use the Demo launcher for your operating system. It runs locally with Python and NumPy. [Joint model setup](https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/)
+
+One early model learned from wrist movements recorded by a headset and from a rat moving along a track. Both tasks used the same **5,184 learned numbers** in one part of the model. That count applies to this shared part alone. In five earlier tests on new people, a simpler forecast matched it or did better. [The comparison model](../neurotranslate-0.2/PROTOCOL-SIMPLE.md#the-earlier-shared-encoder-neurotranslate-00)
+
+## The November study
+
+The [plan dated 28 November 2026](../neurotranslate-0.2/PROTOCOL-SIMPLE.md) used the name 0.2 for an earlier design. Its [training inventory](../neurotranslate-0.2/MIXTURE-MANIFEST.json) belongs to that study.
+
+The plan proposes training one part of a model to recognise patterns in movement across several sources. The next step would be to hold that part fixed and train smaller parts to use its output. One test predicts where body markers will move in Gait120. The other predicts where a wrist will move in AJILE12. Both start with movement alone. Separate comparisons add electrical readings from the muscles or the surface of the brain.
+
+A long recording can supply many short examples of the same movement. To find out whether variety helps, the plan calls for changing the mix of sources while keeping the number of examples the same. A separate comparison would change the number of examples.

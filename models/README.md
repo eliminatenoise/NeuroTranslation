@@ -1,10 +1,12 @@
 # NeuroTranslate models
 
-The aim is to reuse what a model learns about an intended action when the body changes. Training would compare simulated movement and load with recordings. A deployed model would use the receiving body's mechanics to check a command and the next sensor reading to correct it. The downloads below run individual parts of this design. [How the parts fit together](neuromechanics/)
+The [grip replay](https://eliminatenoise.github.io/NeuroTranslation/grip-force-timing/) puts the same force forecast through three simulated grippers. Change the jaws or the motor delay. The forecast stays the same, but the force at contact can change. The replay scores both against a person’s recorded grip.
 
-Start with the movement you want to predict. The walking models forecast foot loading. The finger models forecast joint angles. For each task, compare a fitted model with a rule that uses readings already in hand. For example, the floor-force replay lets you delay the force sensor and see how much the muscle signal then helps.
+NeuroTranslate aims to carry an intended action from one body to another. During training, a physics engine would check simulated movement and load against recordings. In use, it would check commands against the mechanics of the receiving body. The next sensor reading would tell the controller how to correct the movement. The downloads below test individual parts of that design. [How the parts fit together](neuromechanics/)
 
-**Model versions** · 0.0 browser forecasts, 0.1 walking fits and the 0.2 pooled training study. [Simple guide](versions/SIMPLE.md) · [Technical guide](versions/TECHNICAL.md)
+**Model versions** · Try **0.0** in your browser or run a **0.1** walking model locally. **0.2** is in development with Qwen4-35B-A3B. The November plan for a shared movement model keeps its original version number in the archive. [Simple guide](versions/SIMPLE.md) · [Technical guide](versions/TECHNICAL.md)
+
+Start with the movement you want to predict. The walking models forecast foot loading. The finger models forecast joint angles. For each task, compare the fitted model with a rule that uses readings already in hand. In the floor-force replay, delay the force reading to see how much the muscle signal helps.
 
 ## Current downloads
 
@@ -27,7 +29,7 @@ Choose a joint in the 3D viewer and reveal where it was measured 120 ms later. T
 
 [Human camera motion · interactive viewer](https://eliminatenoise.github.io/NeuroTranslation/camera-motion/) · [Small model and offline viewer](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-viewer-20261212-r2/NeuroTranslate-Camera-Motion.zip) · [Full Research Edition](https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-motion-2026-11-29/NeuroTranslate-Camera-Research.zip) · [Setup and results](camera-motion/)
 
-[NeuroTranslate 0.1 walking checkpoint](https://github.com/eliminatenoise/NeuroTranslation/releases/download/expanded-walking-2026-11-24/NeuroTranslate-0.1-Expanded-Walking.zip). The ZIP contains the saved training changes and a runnable example with invented readings for two force plates. Run the forecast on Linux with a separately downloaded 19.53 GB base model. [Setup](https://github.com/eliminatenoise/NeuroTranslation/releases/tag/expanded-walking-2026-11-24) · [Simple results](../benchmarks/expanded-walking-research/SIMPLE.md) · [Technical results](../benchmarks/expanded-walking-research/TECHNICAL.md)
+[NeuroTranslate 0.1 walking checkpoint](https://github.com/eliminatenoise/NeuroTranslation/releases/download/expanded-walking-2026-11-24/NeuroTranslate-0.1-Expanded-Walking.zip). The ZIP contains the saved training changes and a runnable example with invented readings for two force plates. Run the forecast on Linux with the separately downloaded 19.53 GB TML-d24-varloop-research base model. [Setup](https://github.com/eliminatenoise/NeuroTranslation/releases/tag/expanded-walking-2026-11-24) · [Simple results](../benchmarks/expanded-walking-research/SIMPLE.md) · [Technical results](../benchmarks/expanded-walking-research/TECHNICAL.md)
 
 [Overground walking results](neurotranslate-0.0/compact-walking/overground-simple.md) · [Technical methods](neurotranslate-0.0/compact-walking/overground-technical.md) · [Offline overground example](https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/main/models/neurotranslate-0.0/compact-walking/overground-preview.zip). Run the Compact heel forecast with the person's steady travel accounted for.
 
@@ -42,8 +44,8 @@ A checkpoint is the set of weights a model saved after fitting. The downloads in
 | [NeuroTranslate 0.1 walking force and heels](neurotranslate-0.1/paired-plates/neurotranslate-paired-plates-preview.zip) | Use recent heel positions and vertical force under both feet to forecast the next 100 milliseconds. Extract the ZIP and use its walking launcher with Python 3.9 or later. [Treadmill setup and results](neurotranslate-0.1/paired-plates/WALKING.md) · [Shorter histories for overground walking](neurotranslate-0.1/paired-plates/OVERGROUND.md) · [Ramp results](neurotranslate-0.1/paired-plates/RAMP.md) |
 | [NeuroTranslate 0.0 walking force preview](neurotranslate-0.0/recorded-force/expanded.zip) | Use recent muscle and force readings from a walk to forecast new load and force accumulated over the next 100 milliseconds. Run `python predict.py --model past-load-gate --check-example` after setup. The comparison uses the fitting walks. [Setup and results](neurotranslate-0.0/recorded-force/expanded/) |
 | [NeuroTranslate 0.0](neurotranslate-0.0.zip) | Open the seven-task joint demo or try the new walking force experiment in the same download. [Walking force instructions](neurotranslate-0.0/recorded-force/) |
-| [Earlier NeuroTranslate 0.1 Research Edition](neurotranslate-0.1/research-edition.zip) | Try two invented walking inputs with the repeated decoder and see its 100 ms force forecasts. The full example runs on Linux CPU and uses a separate Inkling checkpoint. [Setup and validation results](neurotranslate-0.1/research-edition/) |
-| [NeuroTranslate 0.1](neurotranslate-0.1.zip) | Run the new walking force input and output layers with the separately downloaded Inkling 2 Mini model. [Setup and example](neurotranslate-0.1/) |
+| [Earlier NeuroTranslate 0.1 Research Edition](neurotranslate-0.1/research-edition.zip) | Try two invented walking inputs with the repeated decoder and see its 100 ms force forecasts. The full example runs on Linux CPU and uses the separate TML-d24-varloop-research checkpoint. [Setup and validation results](neurotranslate-0.1/research-edition/) |
+| [NeuroTranslate 0.1](neurotranslate-0.1.zip) | Run the walking force input and output layers with the separately downloaded Inkling 2 Mini model. [Setup and example](neurotranslate-0.1/) |
 | [Walking force comparisons](force-baselines/) | Try simpler fits that read recent force, muscle activity, or both. The files contain multiple candidate settings for later evaluation. |
 
 The walking force models use past muscle and force readings to look 100 milliseconds ahead. One output estimates the chance that a plate will start carrying load. The other estimates the signed vertical force added up over that time. The Research Edition guide reports a comparison on three people whose recordings were kept out of fitting. A separate group is reserved for the final test.
@@ -113,7 +115,7 @@ A turn of the virtual scene gives two clocks the same starting point. Electrodes
 
 ## Balance after a visual rotation
 
-The walker sees the scene tilt. What can the voltage recorded at the scalp tell us about the next 125 ms of motion? Change the inputs to a Transformer trained on beam-walking recordings. On 880 qualifying rotations from six people outside the fit, the separately trained model without scalp voltage had the lower average error at both markers. [Try the forecast](https://eliminatenoise.github.io/NeuroTranslation/visual-balance/) · [Source, weights and scores](visual-balance/) · [Download the model](visual-balance-model.zip) · [Compare the shared model](https://eliminatenoise.github.io/NeuroTranslation/visual-balance-controls/) · [Read the study](https://eliminatenoise.github.io/NeuroTranslation/papers/visual-balance/)
+The scene tilts in front of a person walking on a beam. Compare forecasts of the next 125 ms of movement with and without voltage readings from the scalp. On 880 qualifying rotations from six people outside the fit, the separately trained model without scalp voltage had the lower average error at both markers. [Try the forecast](https://eliminatenoise.github.io/NeuroTranslation/visual-balance/) · [Source, weights and scores](visual-balance/) · [Download the model](visual-balance-model.zip) · [Compare the shared model](https://eliminatenoise.github.io/NeuroTranslation/visual-balance-controls/) · [Read the study](https://eliminatenoise.github.io/NeuroTranslation/papers/visual-balance/)
 
 <a name="what-do-two-walking-instructions-add"></a>
 
@@ -179,7 +181,7 @@ The shared checkpoint now takes six sagittal joint angles to estimate both knee 
 
 ## Predicting the five glove sensors
 
-How much will each finger move when the screen names one of them? In a single recording, the cue alone gave lower errors than a model that also received cortical activity. The target was the average size of the changes between four future glove readings. [Study and saved models](finger-motion/) · [Try the browser model](https://eliminatenoise.github.io/NeuroTranslation/finger-motion/) · [Complete offline download](finger-motion.zip)
+A screen names one finger. The model forecasts how much each finger will move. In a single recording, the cue alone gave lower errors than a model that also received cortical activity. The target was the average size of the changes between four future glove readings. [Study and saved models](finger-motion/) · [Try the browser model](https://eliminatenoise.github.io/NeuroTranslation/finger-motion/) · [Complete offline download](finger-motion.zip)
 
 A glove recorded how far each finger bent in the device’s own units. Recent glove readings and the word on the screen forecast readings three glove samples ahead. Keeping the last reading gave the lowest average error. Adding a recording from the surface of the brain worsened both fitted forecasts in this one-person experiment. [Study, source and fitted models](cortical-glove/) · [Try the offline-capable reader](https://eliminatenoise.github.io/NeuroTranslation/finger-signals/)
 
